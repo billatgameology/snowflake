@@ -1,0 +1,210 @@
+{
+  "recordedAt": "2026-11-22T20:32:31.404053+00:00",
+  "scope": "Registered saved-data analysis, shared-context Codex/GPT-6-family subagent. Existing geometry/event/retained-state scientific readers unchanged. Cohort selectors chunked to bound memory; incomplete pairs explicitly unavailable.",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\c-t3p5\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:25:43.380390+00:00",
+      "finishedAt": "2026-11-22T20:26:03.353918+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\c-t4\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:26:03.354404+00:00",
+      "finishedAt": "2026-11-22T20:26:25.046601+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\c-t5p5\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:26:25.047041+00:00",
+      "finishedAt": "2026-11-22T20:26:50.317640+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\c-t6\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:26:50.318110+00:00",
+      "finishedAt": "2026-11-22T20:27:15.888064+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\b-t4p5-f0p05\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:27:15.888509+00:00",
+      "finishedAt": "2026-11-22T20:27:36.843056+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\b-t4p5-f0p1\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:27:36.843532+00:00",
+      "finishedAt": "2026-11-22T20:27:59.228685+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\b-t5-f0p05\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:27:59.229152+00:00",
+      "finishedAt": "2026-11-22T20:28:21.331328+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\b-t5-f0p1\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:28:21.331794+00:00",
+      "finishedAt": "2026-11-22T20:28:43.828892+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\a-t4p5-f0p05\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:28:43.829346+00:00",
+      "finishedAt": "2026-11-22T20:29:01.107276+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\a-t4p5-f0p1\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:29:01.107782+00:00",
+      "finishedAt": "2026-11-22T20:29:19.390502+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\a-t5-f0p05\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:29:19.390956+00:00",
+      "finishedAt": "2026-11-22T20:29:37.961340+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\a-t5-f0p1\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:29:37.961885+00:00",
+      "finishedAt": "2026-11-22T20:29:55.370142+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\temperature-f0p05-w3\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:29:55.370577+00:00",
+      "finishedAt": "2026-11-22T20:30:01.548322+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\temperature-f0p05-w4\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:30:01.548994+00:00",
+      "finishedAt": "2026-11-22T20:30:07.396954+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\temperature-f0p1-w3\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:30:07.397418+00:00",
+      "finishedAt": "2026-11-22T20:30:14.214588+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "out\\hil-exploration-analysis-20261122\\temperature-f0p1-w4\\analyze.mjs"
+      ],
+      "startedAt": "2026-11-22T20:30:14.215048+00:00",
+      "finishedAt": "2026-11-22T20:30:20.797152+00:00",
+      "exitCode": 0
+    }
+  ],
+  "counts": {
+    "uniqueRows": 216,
+    "newRows": 192,
+    "reusedControls": 24,
+    "newSizeEndpoints": 189,
+    "newFailures": 3,
+    "successfulRowsWithRetainedSemanticReadout": 213,
+    "uniqueRetainedStatesDecoded": 7039,
+    "rowsWithCompleteNamedLabels": 213,
+    "blockStatuses": {
+      "a": {
+        "size-endpoint": 45,
+        "invalid": 3
+      },
+      "b": {
+        "size-endpoint": 64
+      },
+      "c": {
+        "size-endpoint": 64
+      },
+      "d": {
+        "size-endpoint": 16
+      }
+    }
+  },
+  "allExitsZero": true,
+  "sourceRecipe": "out/hil-pressure-analysis-20261118/warm/analyze.mjs",
+  "changes": "Registered source roots/cohort selectors, bounded independent chunking, explicit unavailable-pair handling for preserved invalid rows; scientific helpers unchanged.",
+  "artifacts": [
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\analysis-artifacts.json",
+      "bytes": 24837,
+      "sha256": "2808a06089f13ba04a4e5a4868d6dcc0aa2e06ec6d6414a393ad430f7504582c"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\concise-summary.json",
+      "bytes": 45988,
+      "sha256": "fcb0c16298058b867d25a1cdcfd9ddb06f82c55c1e3587e4548371c5f49ea01c"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\summarize.py",
+      "bytes": 11181,
+      "sha256": "8ceb6d74baee9ed3ce2d6d70515e43eaef528db792f4c96a63030ed996cb0e40"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\claim-witness-check.json",
+      "bytes": 2311,
+      "sha256": "a527d976ff4f99e8504422427bb01bf24270fb3b9a0267189db63b36ff610af2"
+    }
+  ],
+  "limits": [
+    "No physical causal law, grid/domain/continuum convergence, exact threshold or fitted material parameter.",
+    "Primary A cohorts with failed members are unavailable; valid individual/subgroup results do not replace the missing full comparison.",
+    "Current D qualification covers closed baseline conditions, not new positive long preparations or seed reversals.",
+    "Changing seeds changes starting mass/geometry and selection; a failed-to-establish original opening is not erased memory.",
+    "Temperature at fixed fraction changes absolute supply and kinetics together; proposed fixed-sigma cases hold supply but still do not identify a unique mechanism.",
+    "Opposite signed opening intervals are not independent cavities; occupancy excludes partial fill and is not physical deposited mass.",
+    "Physical-time samples use complete-cohort minimum terminal age with adjacent-event alternatives; exact-size endpoints separately retained.",
+    "Three failed rows are retained as invalid and not semantically reconstructed by this size-endpoint analysis; separate failure diagnosis owns their checkpoint decoding."
+  ]
+}

@@ -1,0 +1,1403 @@
+{
+  "recordedAt": "2026-11-22T20:32:31.404053+00:00",
+  "scope": "Registered saved-data analysis, shared-context Codex/GPT-6-family subagent. Existing geometry/event/retained-state scientific readers unchanged. Cohort selectors chunked to bound memory; incomplete pairs explicitly unavailable.",
+  "counts": {
+    "uniqueRows": 216,
+    "newRows": 192,
+    "reusedControls": 24,
+    "newSizeEndpoints": 189,
+    "newFailures": 3,
+    "successfulRowsWithRetainedSemanticReadout": 213,
+    "uniqueRetainedStatesDecoded": 7039,
+    "rowsWithCompleteNamedLabels": 213,
+    "blockStatuses": {
+      "a": {
+        "size-endpoint": 45,
+        "invalid": 3
+      },
+      "b": {
+        "size-endpoint": 64
+      },
+      "c": {
+        "size-endpoint": 64
+      },
+      "d": {
+        "size-endpoint": 16
+      }
+    }
+  },
+  "registeredCohorts": {
+    "A-primary": {
+      "total": 4,
+      "available": 1,
+      "unavailable": [
+        "A-primary-t-4.5-f0.05",
+        "A-primary-t-5-f0.05",
+        "A-primary-t-5-f0.1"
+      ],
+      "commonTimes": [
+        {
+          "id": "A-primary-t-4.5-f0.1",
+          "seconds": 30.235371300340862
+        }
+      ]
+    },
+    "B-primary": {
+      "total": 4,
+      "available": 4,
+      "unavailable": [],
+      "commonTimes": [
+        {
+          "id": "B-primary-t-4.5-f0.05",
+          "seconds": 107.86357311386062
+        },
+        {
+          "id": "B-primary-t-4.5-f0.1",
+          "seconds": 44.67198554229007
+        },
+        {
+          "id": "B-primary-t-5-f0.05",
+          "seconds": 111.71058769042514
+        },
+        {
+          "id": "B-primary-t-5-f0.1",
+          "seconds": 44.959305421167535
+        }
+      ]
+    },
+    "C-primary": {
+      "total": 8,
+      "available": 8,
+      "unavailable": [],
+      "commonTimes": [
+        {
+          "id": "C-primary-t-3.5-f0.05",
+          "seconds": 114.25134298345274
+        },
+        {
+          "id": "C-primary-t-3.5-f0.1",
+          "seconds": 52.44482287638895
+        },
+        {
+          "id": "C-primary-t-4-f0.05",
+          "seconds": 120.49173890222106
+        },
+        {
+          "id": "C-primary-t-4-f0.1",
+          "seconds": 52.16709447681105
+        },
+        {
+          "id": "C-primary-t-5.5-f0.05",
+          "seconds": 138.79060609067494
+        },
+        {
+          "id": "C-primary-t-5.5-f0.1",
+          "seconds": 51.33225845965453
+        },
+        {
+          "id": "C-primary-t-6-f0.05",
+          "seconds": 144.28603392710778
+        },
+        {
+          "id": "C-primary-t-6-f0.1",
+          "seconds": 51.4976282170302
+        }
+      ]
+    },
+    "D-cfl-pair": {
+      "total": 16,
+      "available": 16,
+      "unavailable": [],
+      "commonTimes": [
+        {
+          "id": "D-cfl-pair-t-3.5-f0.05-w3",
+          "seconds": 122.00308481049707
+        },
+        {
+          "id": "D-cfl-pair-t-3.5-f0.05-w4",
+          "seconds": 121.8656847085996
+        },
+        {
+          "id": "D-cfl-pair-t-3.5-f0.1-w3",
+          "seconds": 54.1206615181913
+        },
+        {
+          "id": "D-cfl-pair-t-3.5-f0.1-w4",
+          "seconds": 54.033247606161446
+        },
+        {
+          "id": "D-cfl-pair-t-4-f0.05-w3",
+          "seconds": 128.30285763254173
+        },
+        {
+          "id": "D-cfl-pair-t-4-f0.05-w4",
+          "seconds": 128.29371111191716
+        },
+        {
+          "id": "D-cfl-pair-t-4-f0.1-w3",
+          "seconds": 53.881655805840104
+        },
+        {
+          "id": "D-cfl-pair-t-4-f0.1-w4",
+          "seconds": 54.033228894284015
+        },
+        {
+          "id": "D-cfl-pair-t-5.5-f0.05-w3",
+          "seconds": 144.6898275936233
+        },
+        {
+          "id": "D-cfl-pair-t-5.5-f0.05-w4",
+          "seconds": 144.75966927650438
+        },
+        {
+          "id": "D-cfl-pair-t-5.5-f0.1-w3",
+          "seconds": 52.88267225725087
+        },
+        {
+          "id": "D-cfl-pair-t-5.5-f0.1-w4",
+          "seconds": 52.949389698507964
+        },
+        {
+          "id": "D-cfl-pair-t-6-f0.05-w3",
+          "seconds": 150.14907743335937
+        },
+        {
+          "id": "D-cfl-pair-t-6-f0.05-w4",
+          "seconds": 150.0278220537511
+        },
+        {
+          "id": "D-cfl-pair-t-6-f0.1-w3",
+          "seconds": 52.51490688111214
+        },
+        {
+          "id": "D-cfl-pair-t-6-f0.1-w4",
+          "seconds": 52.372369003281634
+        }
+      ]
+    },
+    "T-baseline": {
+      "total": 4,
+      "available": 4,
+      "unavailable": [],
+      "commonTimes": [
+        {
+          "id": "T-baseline-f0.05-w3",
+          "seconds": 122.35567268881523
+        },
+        {
+          "id": "T-baseline-f0.05-w4",
+          "seconds": 122.26289682153461
+        },
+        {
+          "id": "T-baseline-f0.1-w3",
+          "seconds": 52.60711026835816
+        },
+        {
+          "id": "T-baseline-f0.1-w4",
+          "seconds": 52.491674011120075
+        }
+      ]
+    }
+  },
+  "allComparisonCohorts": {
+    "total": 116,
+    "available": 104,
+    "unavailable": 12
+  },
+  "cost": {
+    "successfulDenominator": 189,
+    "minHours": 3.7313894444444444,
+    "medianHours": 6.3612319444444445,
+    "maxHours": 10.965899166666667,
+    "lastFinishedAt": "2026-11-22T09:33:53.012Z"
+  },
+  "findings": [
+    {
+      "claim": "At registered extent29 endpoints, all12 wider-seed width3 cases lose original openings, while all8 wider-seed width4 cases with1.5x/2x preparation preserve them. These8 positive width4 depths also survive complete B cohort common-age and adjacent-event checks.",
+      "witnesses": [
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w3-s8",
+          "tempC": -4.5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 8,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w3-s12",
+          "tempC": -4.5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 12,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w3-s16",
+          "tempC": -4.5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8",
+          "tempC": -4.5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 8,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0.35
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s12",
+          "tempC": -4.5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 12,
+          "terminalDepthUm": 2.0999999999999996,
+          "originalSurvivingSignedIntervals": 6,
+          "originalPostSwitchAdvanceUm": 1.4
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s16",
+          "tempC": -4.5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 2.4499999999999997,
+          "originalSurvivingSignedIntervals": 8,
+          "originalPostSwitchAdvanceUm": 1.4
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w3-s3",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 3,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w3-s4p5",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w3-s6",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w4-s3",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 3,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w4-s4p5",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 2.0999999999999996,
+          "originalSurvivingSignedIntervals": 2,
+          "originalPostSwitchAdvanceUm": 2.0999999999999996
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w4-s6",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 2.0999999999999996,
+          "originalSurvivingSignedIntervals": 4,
+          "originalPostSwitchAdvanceUm": 1.75
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p05-pnormal-r3-h1-w3-s8",
+          "tempC": -5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 8,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p05-pnormal-r3-h1-w3-s12",
+          "tempC": -5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 12,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p05-pnormal-r3-h1-w3-s16",
+          "tempC": -5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p05-pnormal-r3-h1-w4-s8",
+          "tempC": -5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 8,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0.35
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p05-pnormal-r3-h1-w4-s12",
+          "tempC": -5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 12,
+          "terminalDepthUm": 2.4499999999999997,
+          "originalSurvivingSignedIntervals": 6,
+          "originalPostSwitchAdvanceUm": 1.75
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p05-pnormal-r3-h1-w4-s16",
+          "tempC": -5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 2.8,
+          "originalSurvivingSignedIntervals": 8,
+          "originalPostSwitchAdvanceUm": 1.75
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p1-pnormal-r3-h1-w3-s3",
+          "tempC": -5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 3,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p1-pnormal-r3-h1-w3-s4p5",
+          "tempC": -5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p1-pnormal-r3-h1-w3-s6",
+          "tempC": -5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p1-pnormal-r3-h1-w4-s3",
+          "tempC": -5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 3,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0.35
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p1-pnormal-r3-h1-w4-s4p5",
+          "tempC": -5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 2.0999999999999996,
+          "originalSurvivingSignedIntervals": 2,
+          "originalPostSwitchAdvanceUm": 1.75
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p1-pnormal-r3-h1-w4-s6",
+          "tempC": -5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            3,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 2.4499999999999997,
+          "originalSurvivingSignedIntervals": 4,
+          "originalPostSwitchAdvanceUm": 2.0999999999999996
+        }
+      ]
+    },
+    {
+      "claim": "Width4 is not generally closing: all8 original/thick-seed width4 cases at2x preparation preserve original openings. Earlier1x/1.5x cases close in these B cohorts.",
+      "witnesses": [
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r2-h1-w4-s16",
+          "tempC": -4.5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 1.75,
+          "originalSurvivingSignedIntervals": 4,
+          "originalPostSwitchAdvanceUm": 1.0499999999999998
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w4-s16",
+          "tempC": -4.5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            3
+          ],
+          "width": 4,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 1.75,
+          "originalSurvivingSignedIntervals": 4,
+          "originalPostSwitchAdvanceUm": 1.0499999999999998
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r2-h1-w4-s6",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 2.0999999999999996,
+          "originalSurvivingSignedIntervals": 2,
+          "originalPostSwitchAdvanceUm": 1.75
+        },
+        {
+          "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r2-h3-w4-s6",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            3
+          ],
+          "width": 4,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 2.0999999999999996,
+          "originalSurvivingSignedIntervals": 2,
+          "originalPostSwitchAdvanceUm": 2.0999999999999996
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p05-pnormal-r2-h1-w4-s16",
+          "tempC": -5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 1.75,
+          "originalSurvivingSignedIntervals": 4,
+          "originalPostSwitchAdvanceUm": 1.4
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p05-pnormal-r2-h3-w4-s16",
+          "tempC": -5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            3
+          ],
+          "width": 4,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 1.75,
+          "originalSurvivingSignedIntervals": 2,
+          "originalPostSwitchAdvanceUm": 1.4
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p1-pnormal-r2-h1-w4-s6",
+          "tempC": -5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 2.4499999999999997,
+          "originalSurvivingSignedIntervals": 2,
+          "originalPostSwitchAdvanceUm": 2.0999999999999996
+        },
+        {
+          "rowId": "ex18-hil-b-t5-f0p1-pnormal-r2-h3-w4-s6",
+          "tempC": -5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            3
+          ],
+          "width": 4,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 2.4499999999999997,
+          "originalSurvivingSignedIntervals": 2,
+          "originalPostSwitchAdvanceUm": 2.0999999999999996
+        }
+      ]
+    },
+    {
+      "claim": "Longer preparation transfers width3 persistence to-4/-5.5/-6C in the named positive cases. At-3.5 all16 duration/width/supply cases lose originals. AllC width4 cases close.",
+      "witnesses": [
+        {
+          "rowId": "ex18-hil-c-t4-f0p05-pnormal-r2-h1-w3-s12",
+          "tempC": -4,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 12,
+          "terminalDepthUm": 1.75,
+          "originalSurvivingSignedIntervals": 6,
+          "originalPostSwitchAdvanceUm": 1.0499999999999998
+        },
+        {
+          "rowId": "ex18-hil-c-t4-f0p05-pnormal-r2-h1-w3-s16",
+          "tempC": -4,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 2.0999999999999996,
+          "originalSurvivingSignedIntervals": 8,
+          "originalPostSwitchAdvanceUm": 1.0499999999999998
+        },
+        {
+          "rowId": "ex18-hil-c-t4-f0p1-pnormal-r2-h1-w3-s4p5",
+          "tempC": -4,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 2.0999999999999996,
+          "originalSurvivingSignedIntervals": 4,
+          "originalPostSwitchAdvanceUm": 1.75
+        },
+        {
+          "rowId": "ex18-hil-c-t4-f0p1-pnormal-r2-h1-w3-s6",
+          "tempC": -4,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 2.4499999999999997,
+          "originalSurvivingSignedIntervals": 6,
+          "originalPostSwitchAdvanceUm": 1.75
+        },
+        {
+          "rowId": "ex18-hil-c-t5p5-f0p05-pnormal-r2-h1-w3-s12",
+          "tempC": -5.5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 12,
+          "terminalDepthUm": 2.8,
+          "originalSurvivingSignedIntervals": 6,
+          "originalPostSwitchAdvanceUm": 2.0999999999999996
+        },
+        {
+          "rowId": "ex18-hil-c-t5p5-f0p05-pnormal-r2-h1-w3-s16",
+          "tempC": -5.5,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 3.15,
+          "originalSurvivingSignedIntervals": 8,
+          "originalPostSwitchAdvanceUm": 2.0999999999999996
+        },
+        {
+          "rowId": "ex18-hil-c-t5p5-f0p1-pnormal-r2-h1-w3-s4p5",
+          "tempC": -5.5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 3.15,
+          "originalSurvivingSignedIntervals": 6,
+          "originalPostSwitchAdvanceUm": 2.4499999999999997
+        },
+        {
+          "rowId": "ex18-hil-c-t5p5-f0p1-pnormal-r2-h1-w3-s6",
+          "tempC": -5.5,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 3.15,
+          "originalSurvivingSignedIntervals": 6,
+          "originalPostSwitchAdvanceUm": 2.0999999999999996
+        },
+        {
+          "rowId": "ex18-hil-c-t6-f0p05-pnormal-r2-h1-w3-s16",
+          "tempC": -6,
+          "fraction": 0.05,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 16,
+          "terminalDepthUm": 2.8,
+          "originalSurvivingSignedIntervals": 6,
+          "originalPostSwitchAdvanceUm": 2.0999999999999996
+        },
+        {
+          "rowId": "ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s4p5",
+          "tempC": -6,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 2.8,
+          "originalSurvivingSignedIntervals": 4,
+          "originalPostSwitchAdvanceUm": 2.4499999999999997
+        },
+        {
+          "rowId": "ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s6",
+          "tempC": -6,
+          "fraction": 0.1,
+          "pressurePa": 101325,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 2.8,
+          "originalSurvivingSignedIntervals": 4,
+          "originalPostSwitchAdvanceUm": 2.4499999999999997
+        }
+      ]
+    },
+    {
+      "claim": "All16 baseline-duration C/D pairs remain closed at both CFL settings. These do not qualify the newly positive longer-duration outcomes.",
+      "cohortIds": [
+        "D-cfl-pair-t-3.5-f0.05-w3",
+        "D-cfl-pair-t-3.5-f0.05-w4",
+        "D-cfl-pair-t-3.5-f0.1-w3",
+        "D-cfl-pair-t-3.5-f0.1-w4",
+        "D-cfl-pair-t-4-f0.05-w3",
+        "D-cfl-pair-t-4-f0.05-w4",
+        "D-cfl-pair-t-4-f0.1-w3",
+        "D-cfl-pair-t-4-f0.1-w4",
+        "D-cfl-pair-t-5.5-f0.05-w3",
+        "D-cfl-pair-t-5.5-f0.05-w4",
+        "D-cfl-pair-t-5.5-f0.1-w3",
+        "D-cfl-pair-t-5.5-f0.1-w4",
+        "D-cfl-pair-t-6-f0.05-w3",
+        "D-cfl-pair-t-6-f0.05-w4",
+        "D-cfl-pair-t-6-f0.1-w3",
+        "D-cfl-pair-t-6-f0.1-w4"
+      ]
+    },
+    {
+      "claim": "Only the A T-4.5/f.10 complete primary cohort is available: half-pressure short1.5s loses originals,3/4.5/6s preserve them; double-pressure width3 needs6s among sampled durations to preserve originals. Other three primary A cohorts retain failures and remain unavailable.",
+      "witnesses": [
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w3-s1p5",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 50662.5,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 1.5,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w3-s4p5",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 50662.5,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 3.15,
+          "originalSurvivingSignedIntervals": 8,
+          "originalPostSwitchAdvanceUm": 1.75
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w3-s6",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 50662.5,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 3.5,
+          "originalSurvivingSignedIntervals": 12,
+          "originalPostSwitchAdvanceUm": 1.75
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w4-s1p5",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 50662.5,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 1.5,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w4-s4p5",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 50662.5,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0.35
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w4-s6",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 50662.5,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 2.4499999999999997,
+          "originalSurvivingSignedIntervals": 6,
+          "originalPostSwitchAdvanceUm": 1.75
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w3-s1p5",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 202650,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 1.5,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w3-s4p5",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 202650,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0.7
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w3-s6",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 202650,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 3,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 2.4499999999999997,
+          "originalSurvivingSignedIntervals": 4,
+          "originalPostSwitchAdvanceUm": 2.0999999999999996
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w4-s1p5",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 202650,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 1.5,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w4-s4p5",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 202650,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 4.5,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        },
+        {
+          "rowId": "ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w4-s6",
+          "tempC": -4.5,
+          "fraction": 0.1,
+          "pressurePa": 202650,
+          "seed": [
+            2,
+            1
+          ],
+          "width": 4,
+          "cutoffSeconds": 6,
+          "terminalDepthUm": 0,
+          "originalSurvivingSignedIntervals": 0,
+          "originalPostSwitchAdvanceUm": 0
+        }
+      ]
+    }
+  ],
+  "failedRows": [
+    {
+      "rowId": "ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w3-s16",
+      "status": "invalid",
+      "checked": {
+        "rowId": "ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w3-s16",
+        "directory": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w3-s16",
+        "disposition": "invalid",
+        "stopReason": "solver-error",
+        "exitCode": 1,
+        "completedUpdates": 621,
+        "physicalTimeSeconds": 31.607968991851017,
+        "extent": 9,
+        "timelineEventTimeSeconds": null,
+        "postEventSeconds": null,
+        "cutoffReached": true,
+        "postCutoffUpdateObserved": true,
+        "postUpdateSizeCrossings": [
+          {
+            "extent": 5,
+            "cycle": 1,
+            "physicalTimeSeconds": 0.05422523135774121
+          },
+          {
+            "extent": 9,
+            "cycle": 486,
+            "physicalTimeSeconds": 26.054633064275404
+          },
+          {
+            "extent": 13,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          },
+          {
+            "extent": 17,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          },
+          {
+            "extent": 21,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          },
+          {
+            "extent": 25,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          }
+        ],
+        "errors": [
+          "Error: aggregate boundary solve did not converge (cell 141280: sigma_b 1e-323 vs iterate 0)\n    at LKSolver.solveAggregateBoundary (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:1729:13)\n    at LKSolver.sweepAggregate (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:2006:29)\n    at LKSolver.sweep (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:2069:17)\n    at LKSolver.relaxField (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:2108:75)\n    at runDiscoveryRow (file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/post-phase10-discovery.ts:914:33)\n    at runPostPhase10DiscoveryRow (file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/post-phase10-discovery.ts:650:16)\n    at runExplorationBatch (file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/hil-exploration-nov18-main.ts:24:20)\n    at file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/hil-exploration-nov18-main.ts:36:3\n    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)"
+        ]
+      },
+      "row": {
+        "conditional": false,
+        "lane": "cavity-mechanism",
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ],
+        "id": "ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w3-s16",
+        "tempC": -4.5,
+        "fraction": 0.05,
+        "pressurePa": 202650,
+        "cflFill": 0.0125,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "sigmaInfinity": 0.00225,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 16
+        }
+      },
+      "producer": "54352a3dbc222fa58608c9448a232fd70a32e877"
+    },
+    {
+      "rowId": "ex18-hil-a-t5-f0p05-pdouble-r2-h1-w3-s12",
+      "status": "invalid",
+      "checked": {
+        "rowId": "ex18-hil-a-t5-f0p05-pdouble-r2-h1-w3-s12",
+        "directory": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-a-t5-f0p05-pdouble-r2-h1-w3-s12",
+        "disposition": "invalid",
+        "stopReason": "solver-error",
+        "exitCode": 1,
+        "completedUpdates": 652,
+        "physicalTimeSeconds": 34.19116620366844,
+        "extent": 9,
+        "timelineEventTimeSeconds": null,
+        "postEventSeconds": null,
+        "cutoffReached": true,
+        "postCutoffUpdateObserved": true,
+        "postUpdateSizeCrossings": [
+          {
+            "extent": 5,
+            "cycle": 1,
+            "physicalTimeSeconds": 0.052358623912657505
+          },
+          {
+            "extent": 9,
+            "cycle": 429,
+            "physicalTimeSeconds": 24.804262034611757
+          },
+          {
+            "extent": 13,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          },
+          {
+            "extent": 17,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          },
+          {
+            "extent": 21,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          },
+          {
+            "extent": 25,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          }
+        ],
+        "errors": [
+          "Error: aggregate boundary solve did not converge (cell 137184: sigma_b 1e-323 vs iterate 0)\n    at LKSolver.solveAggregateBoundary (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:1729:13)\n    at LKSolver.sweepAggregate (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:2006:29)\n    at LKSolver.sweep (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:2069:17)\n    at LKSolver.relaxField (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:2108:75)\n    at runDiscoveryRow (file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/post-phase10-discovery.ts:914:33)\n    at runPostPhase10DiscoveryRow (file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/post-phase10-discovery.ts:650:16)\n    at runExplorationBatch (file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/hil-exploration-nov18-main.ts:24:20)\n    at file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/hil-exploration-nov18-main.ts:36:3\n    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)"
+        ]
+      },
+      "row": {
+        "conditional": false,
+        "lane": "cavity-mechanism",
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ],
+        "id": "ex18-hil-a-t5-f0p05-pdouble-r2-h1-w3-s12",
+        "tempC": -5,
+        "fraction": 0.05,
+        "pressurePa": 202650,
+        "cflFill": 0.0125,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "sigmaInfinity": 0.0025000000000000005,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 12
+        }
+      },
+      "producer": "54352a3dbc222fa58608c9448a232fd70a32e877"
+    },
+    {
+      "rowId": "ex18-hil-a-t5-f0p1-pdouble-r2-h1-w3-s6",
+      "status": "invalid",
+      "checked": {
+        "rowId": "ex18-hil-a-t5-f0p1-pdouble-r2-h1-w3-s6",
+        "directory": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-a-t5-f0p1-pdouble-r2-h1-w3-s6",
+        "disposition": "invalid",
+        "stopReason": "solver-error",
+        "exitCode": 1,
+        "completedUpdates": 1275,
+        "physicalTimeSeconds": 31.324334026295638,
+        "extent": 15,
+        "timelineEventTimeSeconds": null,
+        "postEventSeconds": null,
+        "cutoffReached": true,
+        "postCutoffUpdateObserved": true,
+        "postUpdateSizeCrossings": [
+          {
+            "extent": 5,
+            "cycle": 1,
+            "physicalTimeSeconds": 0.025342765377414322
+          },
+          {
+            "extent": 9,
+            "cycle": 312,
+            "physicalTimeSeconds": 7.500451407861788
+          },
+          {
+            "extent": 13,
+            "cycle": 798,
+            "physicalTimeSeconds": 18.90206039288142
+          },
+          {
+            "extent": 17,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          },
+          {
+            "extent": 21,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          },
+          {
+            "extent": 25,
+            "cycle": null,
+            "physicalTimeSeconds": null
+          }
+        ],
+        "errors": [
+          "Error: aggregate boundary solve did not converge (cell 137184: sigma_b 1e-323 vs iterate 0)\n    at LKSolver.solveAggregateBoundary (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:1729:13)\n    at LKSolver.sweepAggregate (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:2006:29)\n    at LKSolver.sweep (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:2069:17)\n    at LKSolver.relaxField (file:///C:/Users/biao3/Documents/GitHub/snowflake/solver-cpu/src/lk-solver.ts:2108:75)\n    at runDiscoveryRow (file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/post-phase10-discovery.ts:914:33)\n    at runPostPhase10DiscoveryRow (file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/post-phase10-discovery.ts:650:16)\n    at runExplorationBatch (file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/hil-exploration-nov18-main.ts:24:20)\n    at file:///C:/Users/biao3/Documents/GitHub/snowflake/runner/src/hil-exploration-nov18-main.ts:36:3\n    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)"
+        ]
+      },
+      "row": {
+        "conditional": false,
+        "lane": "cavity-mechanism",
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ],
+        "id": "ex18-hil-a-t5-f0p1-pdouble-r2-h1-w3-s6",
+        "tempC": -5,
+        "fraction": 0.1,
+        "pressurePa": 202650,
+        "cflFill": 0.0125,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "sigmaInfinity": 0.005000000000000001,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 6
+        }
+      },
+      "producer": "54352a3dbc222fa58608c9448a232fd70a32e877"
+    }
+  ],
+  "limits": [
+    "No physical causal law, grid/domain/continuum convergence, exact threshold or fitted material parameter.",
+    "Primary A cohorts with failed members are unavailable; valid individual/subgroup results do not replace the missing full comparison.",
+    "Current D qualification covers closed baseline conditions, not new positive long preparations or seed reversals.",
+    "Changing seeds changes starting mass/geometry and selection; a failed-to-establish original opening is not erased memory.",
+    "Temperature at fixed fraction changes absolute supply and kinetics together; proposed fixed-sigma cases hold supply but still do not identify a unique mechanism.",
+    "Opposite signed opening intervals are not independent cavities; occupancy excludes partial fill and is not physical deposited mass.",
+    "Physical-time samples use complete-cohort minimum terminal age with adjacent-event alternatives; exact-size endpoints separately retained.",
+    "Three failed rows are retained as invalid and not semantically reconstructed by this size-endpoint analysis; separate failure diagnosis owns their checkpoint decoding."
+  ],
+  "artifacts": [
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\chunks.json",
+      "bytes": 41039,
+      "sha256": "0d4b8f42f5f885d7c14ea51aac5833f5f508f7d69ab16218bfe330c75a7dbc1f"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\run-chunks.py",
+      "bytes": 870,
+      "sha256": "d4c283acc518e201a22dea542708d03decb33066188176ad9cd514d647b6a06c"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\execution-results.json",
+      "bytes": 4075,
+      "sha256": "3b7ef1abce7b6e6a5b421ccfb8da4b884cf6ae36d2eca638f19137e10d3c8fe0"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\row-table.json",
+      "bytes": 1022886,
+      "sha256": "2b3ed4c75aade6839e015712a0137b150e1a52e60f2541113f3eceedb02859c4"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\cohort-summary.json",
+      "bytes": 344932,
+      "sha256": "66dbd3c0b3fc347fe521c3a4b8f131948b5019e72ce9ee7cce601c9c9eac18f1"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\switch-observations.json",
+      "bytes": 3219425,
+      "sha256": "bb9da179c4dd3c2e7a81f26466e36ced64c0ec6d19f4d5ba324729919ae0527b"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\post-switch-comparisons.json",
+      "bytes": 721850,
+      "sha256": "61d1f953cf99b0cebc5c29cec8bafcfb314ec6895838f20e179b8a261ff285a2"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\cost.json",
+      "bytes": 90419,
+      "sha256": "2445fd21c9dd4da614fa614fc5e0581a40181fa4330acd86fe06e3bc73559812"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\analysis-artifacts.json",
+      "bytes": 24837,
+      "sha256": "2808a06089f13ba04a4e5a4868d6dcc0aa2e06ec6d6414a393ad430f7504582c"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\summarize.py",
+      "bytes": 11181,
+      "sha256": "8ceb6d74baee9ed3ce2d6d70515e43eaef528db792f4c96a63030ed996cb0e40"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-analysis-20261122\\claim-witness-check.json",
+      "bytes": 2311,
+      "sha256": "a527d976ff4f99e8504422427bb01bf24270fb3b9a0267189db63b36ff610af2"
+    }
+  ]
+}

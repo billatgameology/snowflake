@@ -1,7 +1,7 @@
 # Plan - HIL preparation, seed and temperature exploration
 
 - **Phase:** active Phase 10; charter sections 2.4, 2.5 and 3.2; accepted ADRs 0058, 0059, 0060 and 0062.
-- **Status:** terminal November22:189 size endpoints,3 preserved solver errors; matched analysis/NAS recovery pending.
+- **Status:** terminal November22:189 size endpoints,3 preserved solver errors; matched analysis complete; NAS recovery in progress.
 - **Started:** 2026-11-18. **Last touched:** 2026-11-22 by Codex.
 - **Checkout:** primary main, explicitly requested by the maker; no new branch or worktree.
 
@@ -224,13 +224,37 @@ Main can advance now because its queue is terminal; keep fine producer aa20f96 f
 execute the registered matched readouts and diagnose the3failure cases separately, followed by
 NAS publication/fresh recovery. Bulk output remains local; nothing was restarted or deleted.
 
+## Matched analysis and diagnosis - November22
+
+The [readout](../../evidence/hil-exploration-2026-11-18/analysis-nov22.json) and
+[receipt](../../evidence/hil-exploration-2026-11-18/analysis-nov22-receipt.json) cover216rows,
+including24reused controls,213successful semantic readouts and7039unique decoded states.
+Available primary comparisons: A1/4, B4/4, C8/8, D16/16 and temperature-baseline4/4. Acrossall116
+registered primary/subcomparisons,104are available and12retain explicit failure-based unavailability.
+
+The wider r3h1seed loses original openings under width3 in all12tested histories, whereas width4
+preserves them in all8longer-preparation histories; those8also remain positive at complete-cohort
+common age and adjacent-event alternatives. Original/thick seeds can likewise rescue width4 at
+longer preparation. Temperature transfer includes new positive long-preparation outcomes; the
+baseline closed-state timestep controls do not qualify those positives. These are implementation
+findings, not a universal width law or physical causality. The [180-case successor](hil-transfer-nov22.md)
+qualifies the reversal/rescues and separates absolute-supply and seed/pressure questions.
+
+The [bounded failure diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json)
+reproduces the3errors from their complete-cycle checkpoints in1.05-1.563s each, with no original
+output mutation or surface advance. Positive-subnormal local iteration rounds to zero; the rough
+coefficient changes at zero and the recomputed map misses the unchanged one-ULP residual bound.
+No production solver fix or unchanged retry was made. A numerical repair needs its own registered
+contract/checks. [NAS preservation](hil-exploration-nov18-preservation.md) includes complete
+attempts, controls, analysis and diagnosis; source copies remain.
+
 ## Steps
 
 - [x] Commit protocol9cf9228, literal operands, reused controls and latest saved-data analysis.
 - [x] Implement thin entry/roster/wrapper;34 focused tests, both typechecks and bounded review pass.
 - [x] Pushed producer54352a3; launched16 with176pending and verified first16 states/checkpoints.
 - [x] Queue terminal with189 endpoints and3 classified solver errors.
-- [ ] Execute registered complete comparisons; missing failed members remain unavailable.
+- [x] Execute registered comparisons; failed members remain unavailable, analysis-nov22 records coverage.
 - [ ] Preserve bulk output and detailed readouts on NAS with fresh recovery before closeout.
 
 ## Out of scope

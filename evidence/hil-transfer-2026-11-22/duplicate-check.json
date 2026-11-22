@@ -1,0 +1,27 @@
+{
+  "scope": "All named tracked roster modules; comparisons treat supersaturation within1e-14 as same and exclude rowIDs/labels, avoiding false uniqueness from rounding.",
+  "historicalRosterModules": [
+    "bld-growth-dynamics-oct21-roster.ts",
+    "hil-adventures-nov12-roster.ts",
+    "hil-batch2-roster.ts",
+    "hil-bld-batch-roster.ts",
+    "hil-central-filling-nov11-roster.ts",
+    "hil-domain-seed-oct19-roster.ts",
+    "hil-exploration-nov18-roster.ts",
+    "hil-exploration-oct10-roster.ts",
+    "hil-facet-pressure-oct19-roster.ts",
+    "hil-growth-dynamics-oct21-roster.ts",
+    "hil-large-batch-oct11-roster.ts",
+    "hil-onset-followup-nov13-roster.ts",
+    "hil-onset-pressure-nov16-roster.ts",
+    "hil-pressure-check-nov17-roster.ts",
+    "hil-supplement-roster.ts",
+    "hil-supply-onset-nov13-roster.ts",
+    "hil-two-day-oct12-roster.ts",
+    "hil-warm-refinement-roster.ts"
+  ],
+  "historicalExportedRows": 914,
+  "newRows": 180,
+  "duplicatesWithin": [],
+  "duplicatesHistorical": []
+}

@@ -1,0 +1,123 @@
+{
+  "recordedAt": "2026-11-22T20:28:15.224834+00:00",
+  "scope": "Three retained ex18 failures, unchanged source/runtime, one failed relaxation per fresh in-memory checkpoint restore. No production retry or implementation amendment.",
+  "source": "54352a3dbc222fa58608c9448a232fd70a32e877",
+  "node": "v24.13.1",
+  "v8": "13.6.233.17-node.40",
+  "outcome": "All three reproduce the same rough-site zero-crossing iteration failure in1.05-1.563 seconds each.",
+  "mechanism": [
+    "Every thrown call is a rough-class boundary cell with positive sigmaOpp exactly2*Number.MIN_VALUE; independently enumerated/sorted opposing operands reproduce the mean.",
+    "At these double-pressure ratios dx/X0 approximately4.905-4.910, alphaHK=1 at positive sigma gives sigmaOpp/(1+ratio)=0 after binary64 rounding.",
+    "The damped iteration moves2ULP ->1ULP, then accepts the1ULP update to0 under its existing1ULP tolerance.",
+    "The final coefficient evaluation at exact0 returns alphaHK=0 by the no-growth branch, so the recomputed map returns2ULP. Its2ULP residual exceeds the1ULP bound and the code throws.",
+    "This is a deterministic numerical edge case in the local boundary solve, not a lack of CPU time, wall timeout or scientific negative finding. No field convergence or surface advance occurred for the failing cycle."
+  ],
+  "rows": [
+    {
+      "rowId": "ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w3-s16",
+      "tick": 621,
+      "simTimeSeconds": 31.607968991851017,
+      "cell": 141280,
+      "facet": "rough",
+      "ratioDxOverX0": 4.909672761746783,
+      "sigmaOpp": 1e-323,
+      "sigmaOppUlps": 2,
+      "finalResidualUlps": 2,
+      "replayWallSeconds": 1.337,
+      "checkpoint": {
+        "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w3-s16\\resume\\generation-621-76e2a945-955d-4c42-be04-439a66c755d2\\solver.bin",
+        "bytes": 4460177,
+        "sha256": "deef48d34d8ddd41d17f8bfbc45ac7da3e1175dbfc57a54a5f94ea44c0b2a089",
+        "manifestSha256": "36f79962cc68bda48e1f95378c72daa378dce27e88963e2aab0fb14d87bd470d"
+      }
+    },
+    {
+      "rowId": "ex18-hil-a-t5-f0p05-pdouble-r2-h1-w3-s12",
+      "tick": 652,
+      "simTimeSeconds": 34.19116620366844,
+      "cell": 137184,
+      "facet": "rough",
+      "ratioDxOverX0": 4.905101796449186,
+      "sigmaOpp": 1e-323,
+      "sigmaOppUlps": 2,
+      "finalResidualUlps": 2,
+      "replayWallSeconds": 1.05,
+      "checkpoint": {
+        "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-a-t5-f0p05-pdouble-r2-h1-w3-s12\\resume\\generation-652-42cf88e1-83c7-4173-b026-b94c941b518a\\solver.bin",
+        "bytes": 4460185,
+        "sha256": "6da710f0047bcd4e86fd1a23d4c5ec0c24f415d8e44c1fa9f54ccb11a32c336c",
+        "manifestSha256": "41440799fc96f5e33fbf92cf86def14003c9890d4f26999aeb23fbeed7396c06"
+      }
+    },
+    {
+      "rowId": "ex18-hil-a-t5-f0p1-pdouble-r2-h1-w3-s6",
+      "tick": 1275,
+      "simTimeSeconds": 31.324334026295638,
+      "cell": 137184,
+      "facet": "rough",
+      "ratioDxOverX0": 4.905101796449186,
+      "sigmaOpp": 1e-323,
+      "sigmaOppUlps": 2,
+      "finalResidualUlps": 2,
+      "replayWallSeconds": 1.563,
+      "checkpoint": {
+        "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-a-t5-f0p1-pdouble-r2-h1-w3-s6\\resume\\generation-1275-7e215949-ac08-4da2-b8ed-9c3946fe9a44\\solver.bin",
+        "bytes": 4461881,
+        "sha256": "43daaa971072518a4ce77913966dc0b6dfca11c63e74c37ebe12aac331578e62",
+        "manifestSha256": "7eb4ebc9ff12162783fedc9e0e7f539b0f724407c87cf2464695c5333bbd9c58"
+      }
+    }
+  ],
+  "nearestExistingProtection": {
+    "path": "solver-cpu/test/lk-solver.test.ts:267",
+    "test": "accepts a one-ULP positive-subnormal aggregate boundary update",
+    "gap": "Uses a constant test override at-24C and expects a positive MIN_VALUE result. It does not exercise production rough-site coefficient1 for positive sigma changing to0 at exact zero, nor the larger dx/X0 that rounds2ULP division to0."
+  },
+  "historicalRepair": {
+    "path": "docs/plans/post-phase10-adaptive-discovery.md:911",
+    "source": "60487f597061d7d6f9e452d01c40625ca79db401",
+    "scope": "September8 repair floors iteration and residual tolerances at one positive binary64 ULP while preserving the equation, damping, cap and nonpositive branch. Current failure residual is2ULP, so it is outside that repair, not justification to widen the tolerance silently."
+  },
+  "nextBatchRecommendation": [
+    "Do not retry these exact three cases unchanged or treat their missing comparisons as absent effects.",
+    "Use completed normal/half-pressure comparisons for the next independent questions; avoid another broad double-pressure duration scan before repairing this seam.",
+    "The error is not proven exclusive to double pressure; temperature, dx and local depletion affect the rounding regime. No safe-parameter universal guarantee is established."
+  ],
+  "futureRepairCandidate": "Register a minimal numerical repair before implementation. At the zero-crossing failure, evaluate the previous positive representable candidate and its coupled alphaHK under the same residual tolerance rather than blindly accepting a zero next iterate and reevaluating its discontinuous coefficient. The actual MIN_VALUE candidate has alphaHK1 and residual1ULP in all three observed maps. Returning that residual-qualified candidate would be a deliberate solver behavior change; do not apply it without reviewing how the cached boundary/fill pair and returned sigma satisfy the contract. A monotone residual/bracket solve is an alternative, not required scope.",
+  "futureChecks": [
+    "A production-coefficient rough-site regression at this ratio and sigmaOpp=2*MIN_VALUE; no constant test override that hides the discontinuity.",
+    "Explicit zero, minimum-positive, normal-field and residual-too-large refusal controls; inspect cached coefficient/sigma and fill coupling, not only absence of an exception.",
+    "Replay these three frozen checkpoint witnesses through the corrected local seam and subsequent complete cycle; verify D6h, divergence/drift and ledger requirements remain enforced.",
+    "Exact npm test at one stable scientific implementation checkpoint, with proper plan/ADR or spec amendment if the returned-value/zero-branch contract changes; preserve all historical evidence and producer identity.",
+    "Only after acceptance, issue separately identified selective continuation/rerun records; original failures remain immutable."
+  ],
+  "limits": [
+    "No solver fix was implemented or validated.",
+    "No physical pressure/SDAK conclusion follows from this numerical failure.",
+    "The full trajectories were not rerun; only the immediately failing relaxation from each complete-cycle checkpoint was reproduced.",
+    "The same error text in older campaigns was not independently replayed here.",
+    "The three-point candidate enumeration covers representable values0,MIN_VALUE,2*MIN_VALUE for the observed scalar map only."
+  ],
+  "files": [
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-failure-diagnosis-20261122\\replay.mjs",
+      "bytes": 6211,
+      "sha256": "d6dabe3eff09f65be83c39f8f46aa019f03d92a4297a356b5b1a9aa5df5d12ff"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-failure-diagnosis-20261122\\replay.log",
+      "bytes": 1355,
+      "sha256": "6c2bb707021389d707f05e5e6f89ac093e05974997d6e29ca0cc48b7d5d5ad6e"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-failure-diagnosis-20261122\\replay-command.json",
+      "bytes": 198,
+      "sha256": "f3dae3f1c95783afbe26bacad19fee949150d1af68d305edc7368f9f9db4f4df"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-failure-diagnosis-20261122\\replay-diagnosis.json",
+      "bytes": 12311,
+      "sha256": "39c22d83d6c906480591789ba983e8fc1c88650cd981a89bf58795ab26fb1b72"
+    }
+  ]
+}
