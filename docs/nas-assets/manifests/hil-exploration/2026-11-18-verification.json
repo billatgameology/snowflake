@@ -1,0 +1,229 @@
+{
+  "identity": "hil-exploration@2026-11-18",
+  "verifiedAt": "2026-11-22T12:41:21.7951007-08:00",
+  "payload": {
+    "fileCount": 10,
+    "totalBytes": 4180556927,
+    "treeSha256": "d81aff1dd7ddb68db6a37dd1eedde4c3d32bc78a8bb6a36242e4c81cbb386e4a"
+  },
+  "ownerManifest": {
+    "manifest": "docs/nas-assets/manifests/hil-exploration/2026-11-18.json",
+    "manifestBytes": 2374,
+    "manifestSha256": "aaada23a9ce9290d2e159da958307245f2ee507aa87a7c95c4b60d007b036e99"
+  },
+  "publicationReceiptPath": "_control/receipts/publication/hil-exploration/2026-11-18/hil-exploration-20261118-publish.json",
+  "publicationReceiptSha256": "c71018a501dfcad98722449ca9550f3c22192221d1324206d401071ca412a218",
+  "restoreReceiptPath": "_control/receipts/restore/hil-exploration/2026-11-18/hil-exploration-20261118-restore.json",
+  "restoreReceiptSha256": "0327893f0507eb632b3c9cc103efeda586a0e8ba21cb6335bdf3edd131666e66",
+  "archiveMemberCheck": {
+    "command": "python docs/nas-assets/manifests/hil-exploration/2026-11-18-verify-archives.py out/restores/hil-exploration-2026-11-18",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T12:37:11.9570660-08:00",
+    "finishedAt": "2026-11-22T12:38:02.9437668-08:00",
+    "restoredPayload": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\restores\\hil-exploration-2026-11-18",
+    "archives": [
+      {
+        "label": "ex18-campaign",
+        "files": 24685,
+        "bytes": 32830030981,
+        "archiveSha256": "e580a075615b5343bbac1541257604d4d15f5b3aa5cebd2fe53e5ab81e9633f1",
+        "allMembersMatch": true
+      },
+      {
+        "label": "op16-campaign",
+        "files": 2074,
+        "bytes": 2713734377,
+        "archiveSha256": "871cdd20c127915bf1d3066be9dfec5a8eae7d95461d2c735b8a4b2b71222f4e",
+        "allMembersMatch": true
+      },
+      {
+        "label": "pc17-campaign",
+        "files": 1906,
+        "bytes": 2546844095,
+        "archiveSha256": "427e766dee9943e2b69ed1d621ddb01381ccc667cd4476cc162a037eb295766e",
+        "allMembersMatch": true
+      },
+      {
+        "label": "so13-campaign",
+        "files": 2085,
+        "bytes": 2721167562,
+        "archiveSha256": "10a37eed59ca6e6963a26c42d0857561dcdc18f9d489924f38079ba2c3f23f49",
+        "allMembersMatch": true
+      },
+      {
+        "label": "nov22-analysis",
+        "files": 114,
+        "bytes": 170216155,
+        "archiveSha256": "4845808bc3fdbbb98e7dea07871d0cbcedc33d593ed6fbaa6382f60d036107c8",
+        "allMembersMatch": true
+      }
+    ],
+    "files": 30864,
+    "bytes": 40981993170
+  },
+  "lifecycleCommands": [
+    {
+      "finishedAt": "2026-11-22T12:31:39.8080254-08:00",
+      "command": "python docs/nas-assets/manifests/hil-exploration/2026-11-18-pack.py ex18-campaign op16-campaign pc17-campaign so13-campaign",
+      "startedAt": "2026-11-22T12:29:31.9041913-08:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-exploration-2026-11-18/pack-campaigns.log",
+      "logSha256": "35c8bc8625330c59da70a86af2d429ffd064820413ab5a99439c81373be74363"
+    },
+    {
+      "finishedAt": "2026-11-22T12:33:26.4770101-08:00",
+      "exitCode": 0,
+      "startedAt": "2026-11-22T12:33:25.6744657-08:00",
+      "command": "python docs/nas-assets/manifests/hil-exploration/2026-11-18-pack.py nov22-analysis",
+      "log": "out/nas-save-hil-exploration-2026-11-18/pack-analysis.log",
+      "logSha256": "a0f5511d4c60f02bd2989143ca23a11b6e15be14740bd4f5be2029d0bea3a97c"
+    },
+    {
+      "startedAt": "2026-11-22T12:33:34.1138609-08:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-22T12:33:37.2512603-08:00",
+      "command": "node docs/nas-assets/manifests/hil-exploration/2026-11-18-preserve.mjs prepare",
+      "log": "out/nas-save-hil-exploration-2026-11-18/prepare.log",
+      "logSha256": "f1d96037b95f0b5e68f72e76e8ce1ad258175512486c8bde0c9fba39c9303d11"
+    },
+    {
+      "finishedAt": "2026-11-22T12:35:11.2050905-08:00",
+      "command": "node docs/nas-assets/manifests/hil-exploration/2026-11-18-preserve.mjs publish",
+      "startedAt": "2026-11-22T12:33:44.5967805-08:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-exploration-2026-11-18/publish.log",
+      "logSha256": "2876e28a30c1bd10726ecb7c68222c123fe364d3258cc58657cbf6d01735303a"
+    },
+    {
+      "command": "node docs/nas-assets/manifests/hil-exploration/2026-11-18-preserve.mjs restore",
+      "finishedAt": "2026-11-22T12:36:55.7691015-08:00",
+      "exitCode": 0,
+      "startedAt": "2026-11-22T12:36:03.1740198-08:00",
+      "log": "out/nas-save-hil-exploration-2026-11-18/restore.log",
+      "logSha256": "865cd3dd65d424f8a33a4cbd96b32d17c1ea6d59b17ce0f67d0d9404d8d0743f"
+    },
+    {
+      "command": "python docs/nas-assets/manifests/hil-exploration/2026-11-18-verify-archives.py out/restores/hil-exploration-2026-11-18",
+      "exitCode": 0,
+      "startedAt": "2026-11-22T12:37:11.9570660-08:00",
+      "finishedAt": "2026-11-22T12:38:02.9437668-08:00",
+      "log": "out/nas-save-hil-exploration-2026-11-18/restored-members.json",
+      "logSha256": "ee43e69c71b61638d982ea3ef3784f8424028585a46576acb6748533cd82fcdf"
+    },
+    {
+      "command": "node docs/nas-assets/manifests/hil-exploration/2026-11-18-preserve.mjs register",
+      "exitCode": 0,
+      "startedAt": "2026-11-22T12:39:42.7192894-08:00",
+      "finishedAt": "2026-11-22T12:39:42.8349111-08:00",
+      "log": "out/nas-save-hil-exploration-2026-11-18/register.log",
+      "logSha256": "5917bc3502cb1d7fcdcf213625a9e59408b01432824d297acb3443bd171b962a"
+    }
+  ],
+  "checks": [
+    {
+      "command": "npm.cmd run assets:verify -- --collection hil-exploration@2026-11-18 --full",
+      "exitCode": 0,
+      "startedAt": "2026-11-22T12:41:05.9882183-08:00",
+      "finishedAt": "2026-11-22T12:41:21.7951007-08:00",
+      "report": {
+        "format": "snowflake-nas-assets-readonly-report-v1",
+        "command": "verify",
+        "ok": true,
+        "scope": "explicit-single-collection-full-hash",
+        "mount": "attached",
+        "collections": [
+          {
+            "identity": "hil-exploration@2026-11-18",
+            "state": "active",
+            "manifest": "verified",
+            "aggregate": "verified",
+            "payload": "verified-full"
+          }
+        ],
+        "overlays": [],
+        "defects": [],
+        "limitations": [],
+        "fullPayloadTotals": {
+          "files": 10,
+          "bytes": 4180556927
+        },
+        "limits": [
+          "Payload hashing was limited to the one explicitly selected collection and its registered selector rows.",
+          "No publication, restoration, movement, quarantine, or deletion is available in this command."
+        ]
+      },
+      "log": "out/nas-save-hil-exploration-2026-11-18/verify-full.log",
+      "logSha256": "82a0574f0037738f30bd14277145b42b21b5b2d5601d5c64827a5ab0f3031d1e"
+    },
+    {
+      "command": "npm.cmd run assets:verify-restored -- --collection hil-exploration@2026-11-18 --from out/restores/hil-exploration-2026-11-18",
+      "exitCode": 0,
+      "startedAt": "2026-11-22T12:41:06.0002321-08:00",
+      "finishedAt": "2026-11-22T12:41:09.7029688-08:00",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "verify",
+        "ok": true,
+        "collection": "hil-exploration@2026-11-18",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 10,
+        "totalBytes": 4180556927,
+        "treeSha256": "d81aff1dd7ddb68db6a37dd1eedde4c3d32bc78a8bb6a36242e4c81cbb386e4a",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      },
+      "log": "out/nas-save-hil-exploration-2026-11-18/verify-restored.log",
+      "logSha256": "fca97799c39cb6e00b179c93b401319b8b4856dc6415d74d588eb3fb87154573"
+    }
+  ],
+  "additionalReadOnlyChecksStatus": "passed",
+  "recipeProvenance": {
+    "baseCommitAtReceiptAssembly": "96bc619f4e51beced1d540b2530b6dc5d85a6f57",
+    "recipesWereUncommittedAtExecution": true,
+    "files": [
+      {
+        "path": "docs/nas-assets/manifests/hil-exploration/2026-11-18-pack.py",
+        "bytes": 4030,
+        "sha256": "81d0d8acddadb3741934b293014ef4004803eb354bc4761584cd67740af7804d"
+      },
+      {
+        "path": "docs/nas-assets/manifests/hil-exploration/2026-11-18-preserve.mjs",
+        "bytes": 6535,
+        "sha256": "250687a87ea36e72cdc3f607584c06db25e9a93eb9d8f9a326956294e20d1643"
+      },
+      {
+        "path": "docs/nas-assets/manifests/hil-exploration/2026-11-18-verify-archives.py",
+        "bytes": 2226,
+        "sha256": "bb1489b5c7b914a27af6a03be18ecef69edc36828c12eed7fc5a7659226fc1f5"
+      },
+      {
+        "path": "docs/nas-assets/manifests/hil-exploration/2026-11-18-sources.json",
+        "bytes": 2734,
+        "sha256": "5106b51ae3405a349009c2bda39589212d57727ba5cb81c05dbddb970a28e2a0"
+      }
+    ],
+    "limits": "The base commit does not contain the new recipe files. Exact recipe hashes bind their executed source; source-list role descriptions were spaced after packing without changing source roots or selections."
+  },
+  "independentWorkstationCopy": {
+    "domain": "hil-workstation-c",
+    "sourceRecord": "docs/nas-assets/manifests/hil-exploration/2026-11-18-sources.json",
+    "originalsRetained": true,
+    "allSourceFilesRehashedAfterPacking": true,
+    "preparedPayload": "out/nas-save-hil-exploration-2026-11-18/payload",
+    "pruneAuthorized": false
+  },
+  "interpretationCorrection": {
+    "authoritativeRecord": "evidence/hil-exploration-2026-11-18/analysis-nov22.json",
+    "note": "The immutable archive retains the initial concise-summary wording. The tracked analysis corrects two cohort descriptions: wider-seed width 3 has zero surviving original openings in all 12 rows, with 10 never established at the switch and 2 established then lost; the C -3.5 cohort has 8 never established at the switch and 8 later closed. Raw row-table scientific bytes are unchanged."
+  },
+  "limits": [
+    "All original worktrees and outputs retained; no pruning or closure.",
+    "SMB durability is reopen/hash verified, not hardware crash-certified or off-site recovery.",
+    "Archives contain the source out/ contents; extraction does not introduce another out/ directory.",
+    "This record verifies preservation and recovery, not scientific interpretation or a phase gate. Repository verification belongs to the parent task record."
+  ]
+}

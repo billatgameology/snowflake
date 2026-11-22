@@ -1,0 +1,166 @@
+{
+  "recordedAt": "2026-11-22T20:41:45.703398+00:00",
+  "reviewer": "Codex/GPT-6-family subagent, inherited parent context; distinct from new batch implementation author; exact model build not exposed",
+  "sharedContext": true,
+  "scope": "One bounded review of finite roster/entry/wrapper/test routing and its registered controls; no production execution or scientific source changes",
+  "sourceFiles": [
+    {
+      "path": "runner\\src\\hil-transfer-nov22-roster.ts",
+      "bytes": 4547,
+      "sha256": "2baf71535a202d5fbc9313737032d86a32c6cdabe93d9e4f46ff8f173d9cf491"
+    },
+    {
+      "path": "runner\\src\\hil-transfer-nov22-main.ts",
+      "bytes": 2496,
+      "sha256": "47c42bc6729c1627ac5cd7b8abb40b507fbdbd49ce49e0d7a9bc50b094f309c9"
+    },
+    {
+      "path": "runner\\test\\hil-transfer-nov22.test.ts",
+      "bytes": 7834,
+      "sha256": "060d356de27e929ebd7f958c992c38f32cffe4c7e3295dad58fef56b6424abc7"
+    },
+    {
+      "path": "scripts\\start-hil-transfer-nov22.ps1",
+      "bytes": 2361,
+      "sha256": "cad1742b82aeef806388b1666785bacf4356d075ff33c0052230125752b1f131"
+    }
+  ],
+  "planRead": "docs/plans/hil-transfer-nov22.md",
+  "executedChecks": [
+    {
+      "name": "Real list CLI and independent literal operand/order comparison",
+      "command": [
+        "node",
+        "runner/src/hil-transfer-nov22-main.ts",
+        "list",
+        "HIL"
+      ],
+      "exitCode": 0,
+      "rows": 180,
+      "counts": {
+        "a": 48,
+        "b": 24,
+        "c": 60,
+        "d": 48
+      },
+      "sigmaCheck": "Block C exact literal .0025/.005; other derived quantities/fractions compared within registered1e-14."
+    },
+    {
+      "name": "Reused control provenance, successful endpoints and comparison structure",
+      "controlRows": 92,
+      "filesRehashed": 368,
+      "newToControlMappings": 180,
+      "completeCohorts": {
+        "a": 4,
+        "b": 6,
+        "c": 6,
+        "d": 4
+      },
+      "cohortSizes": {
+        "a": 24,
+        "b": 8,
+        "c": 12,
+        "d": 24
+      },
+      "passed": true
+    },
+    {
+      "name": "Direct observation validator and campaign binding/refusal checks",
+      "command": [
+        "node",
+        "out/hil-transfer-nov22-verification/review-observations.mjs"
+      ],
+      "exitCode": 0,
+      "rows": 180,
+      "seedPatchOffsets": [
+        1,
+        2
+      ],
+      "workerCeiling": 16
+    },
+    {
+      "name": "PowerShell wrapper AST parse",
+      "command": "System.Management.Automation.Language.Parser.ParseFile scripts/start-hil-transfer-nov22.ps1",
+      "parseErrors": 0
+    }
+  ],
+  "inspectedNotReexecuted": [
+    "All360 create/resume routes in the focused test use mocked row execution; both entry branches pass matching retained observations and checkpoint modes. This review inspected that test but did not rerun Vitest.",
+    "Thin main passes16-worker ceiling to unchanged shared dispatcher; dispatcher refills finite pending rows, records separate attempts, retains source/host/runtime matching and passes no hardWallSeconds.",
+    "Fixed C sigmaInfinity reaches the existing LKSolver constructor through candidate.sigmaInfinity; fraction is not substituted later.",
+    "Wrapper pins .nvmrc Node, launches hidden, and records separate stdout/stderr/exit paths.",
+    "No numerical, recorder, codec, shared dispatcher or scientific readout source edit is part of these four files."
+  ],
+  "findings": [
+    {
+      "severity": "non-blocking representation clarification",
+      "status": "resolved in plan before final review",
+      "detail": "New C values are exact literals, whereas12 reused-5C controls are one binary64 ULP higher from historical table*fraction evaluation. Plan now limits the six-temperature contrast to nominal fixed supply within that explicit difference and reserves bitwise-identical supply for five new temperatures. No extra runs or solver changes required.",
+      "evidence": {
+        "affectedMappings": 60,
+        "uniqueControls": 12,
+        "maxDifference": 8.673617379884035e-19,
+        "allDifferencesOneUlp": true,
+        "witnesses": [
+          {
+            "new": "tr22-hil-c-t3p5-q0p0025-pnormal-r2-h1-w3-s8",
+            "control": "so13-hil-a-t5-f0p05-w3-s8",
+            "newSigma": 0.0025,
+            "oldSigma": 0.0025000000000000005,
+            "difference": 4.336808689942018e-19,
+            "controlUlps": 1.0
+          },
+          {
+            "new": "tr22-hil-c-t3p5-q0p0025-pnormal-r2-h1-w3-s12",
+            "control": "ex18-hil-b-t5-f0p05-pnormal-r2-h1-w3-s12",
+            "newSigma": 0.0025,
+            "oldSigma": 0.0025000000000000005,
+            "difference": 4.336808689942018e-19,
+            "controlUlps": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "analysisCorrection": {
+    "trackedCurrent": "evidence/hil-exploration-2026-11-18/analysis-nov22.json",
+    "checkedWitnessCensus": {
+      "widerSeedWidth3Rows": 12,
+      "noOriginalOpeningEstablished": 10,
+      "establishedThenClosed": 2
+    },
+    "originalLocalSummarySha256": "fcb0c16298058b867d25a1cdcfd9ddb06f82c55c1e3587e4548371c5f49ea01c",
+    "originalSummaryMatchesDeclaredSupersededHash": true,
+    "interpretation": "Current tracked wording distinguishes non-establishment from later closure; original compact summary remains unchanged as archived history. The complete7039-state scientific analysis was not rerun by this review."
+  },
+  "unresolvedBlockers": 0,
+  "limits": [
+    "No simulations or production launch/resume executed.",
+    "No full suite or root typecheck rerun; root owns the required stable checks and final receipts.",
+    "No new independent physics or numerical convergence certification; the three prior errors remain unresolved production failures.",
+    "NAS publication/fresh restore is outside this bounded review; only original local summary hash preservation was checked.",
+    "Actual first16 states/checkpoints, live workers and164queued count must be verified after launch."
+  ],
+  "artifacts": [
+    {
+      "path": "out\\hil-transfer-nov22-verification\\review-executed.json",
+      "bytes": 1200,
+      "sha256": "420c07dfd35966d14aafffcb42af0c5a52c81475805a4f8249f732d6eae3478b"
+    },
+    {
+      "path": "out\\hil-transfer-nov22-verification\\review-cli-list.json",
+      "bytes": 153950,
+      "sha256": "aa05d8d3603029e37c5649f67545bc570b3df5fa9b7f69e4eb5016cffdbd9aec"
+    },
+    {
+      "path": "out\\hil-transfer-nov22-verification\\review-observations.json",
+      "bytes": 276,
+      "sha256": "ecb2c04da7413f577d7226be3a3022bc7d4703ba6dd546feb5c314dbf0ab15ef"
+    },
+    {
+      "path": "out\\hil-transfer-nov22-verification\\review-observations.mjs",
+      "bytes": 1619,
+      "sha256": "628f7fbcb82e709a20eea36b9be3436382e16ef9e294e8ef00b20bf3c2976f96"
+    }
+  ]
+}

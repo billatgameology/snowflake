@@ -12,7 +12,7 @@
         "hil-status-20261122"
       ],
       "producer": "54352a3dbc222fa58608c9448a232fd70a32e877",
-      "role": "Complete192attempt campaign, permanent captures, rolling restart generations, logs, launch and status receipts; includes3solver-error prefixes"
+      "role": "Complete 192-attempt campaign, permanent captures, rolling restart generations, logs, launch and status receipts; includes 3 solver-error prefixes"
     },
     {
       "label": "op16-campaign",
@@ -23,7 +23,7 @@
         "hil-onset-pressure-nov16-verification"
       ],
       "producer": "bbf1cf18eb61a0c41d89f368f2bc0e2fdff27921",
-      "role": "Complete16case predecessor campaign and operational controls;8rows reused by ex18"
+      "role": "Complete 16-case predecessor campaign and operational controls; 8 rows reused by ex18"
     },
     {
       "label": "pc17-campaign",
@@ -35,7 +35,7 @@
         "hil-pressure-analysis-20261118"
       ],
       "producer": "8df617e43ac9b7f6d3271b7128dc15bc24a07169",
-      "role": "Complete16case pressure qualification and subsequent32row saved-state analysis;8rows reused by ex18"
+      "role": "Complete 16-case pressure qualification and subsequent 32-row saved-state analysis; 8 rows reused by ex18"
     },
     {
       "label": "so13-campaign",
@@ -46,7 +46,7 @@
         "hil-supply-onset-nov13-verification"
       ],
       "producer": "fc39356c81c20414a5405548bb58a590422bf6fe",
-      "role": "Complete16case supply-onset campaign and operational controls;8rows reused by ex18"
+      "role": "Complete 16-case supply-onset campaign and operational controls; 8 rows reused by ex18"
     },
     {
       "label": "nov22-analysis",
@@ -60,5 +60,5 @@
     }
   ],
   "originalsRetained": true,
-  "exclusions": "Active fine campaign and producer, other completed campaigns not used as these24controls, dependencies, unrelated education/product/private sources, newwave and live checks. Scientific filepaths in archived producer records retain their original identity; restoring bytes does not authorize changed-source resume."
+  "exclusions": "Active fine campaign and producer, other completed campaigns not used as these 24 controls, dependencies, unrelated education/product/private sources, new wave and live checks. Scientific filepaths in archived producer records retain their original identity; restoring bytes does not authorize changed-source resume."
 }

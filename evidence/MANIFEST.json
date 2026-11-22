@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1451,
- "totalBytes": 330457403,
+ "fileCount": 1457,
+ "totalBytes": 330586984,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -5799,8 +5799,8 @@
    "sha256": "9fccf2b57a7a64fb112444d3a3ac60335b23d84daf39245920ce3ad3bcd292ee"
   },
   "hil-exploration-2026-11-18/analysis-nov22.json": {
-   "bytes": 45988,
-   "sha256": "fcb0c16298058b867d25a1cdcfd9ddb06f82c55c1e3587e4548371c5f49ea01c"
+   "bytes": 50436,
+   "sha256": "749cfb703e290ed10c3a28f919010d9e94999f173b33331addd7dbca6757b35e"
   },
   "hil-exploration-2026-11-18/analysis-nov22-receipt.json": {
    "bytes": 7686,
@@ -5809,6 +5809,30 @@
   "hil-exploration-2026-11-18/failure-diagnosis-nov22.json": {
    "bytes": 8216,
    "sha256": "6031195d3bd139c41e5477079f4bec1405f644c2c8573e8a8e03792798e46ae1"
+  },
+  "hil-transfer-2026-11-22/review.json": {
+   "bytes": 6946,
+   "sha256": "9e8a3a80eb67c3e367d478ab8f03685d031c328a297cf66df3f6e87792eb1749"
+  },
+  "hil-transfer-2026-11-22/controls-rehash.json": {
+   "bytes": 114,
+   "sha256": "7523f67ab40ea69ee16822e454068d2a568d0c93cf7722dccef0c2a500853e05"
+  },
+  "hil-transfer-2026-11-22/full-test.log": {
+   "bytes": 112426,
+   "sha256": "78081c633468db117ab6e997df4a5921c9907f717af21bf93c0ed5ebbdfdac7b"
+  },
+  "hil-transfer-2026-11-22/full-test-result.json": {
+   "bytes": 1831,
+   "sha256": "35a844f9263e4e58ee6ec37cff9ed870df9747f2039216e4808a1a3cdaec9e85"
+  },
+  "hil-transfer-2026-11-22/full-test-source.json": {
+   "bytes": 1520,
+   "sha256": "98cd3956e8a087beaabeadba368ff6e4b4d3e6c124419056a13f29affb2d9085"
+  },
+  "hil-transfer-2026-11-22/verification.json": {
+   "bytes": 2296,
+   "sha256": "c1c83f5bdf2317b663689faaab347832c6f78cdf03a23dc5ea95490bc3398573"
   }
  }
 }

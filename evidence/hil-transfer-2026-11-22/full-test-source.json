@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-11-22T20:41:19.844395+00:00",
+  "baseHead": "96bc619f4e51beced1d540b2530b6dc5d85a6f57",
+  "testedIndexTree": "3fe597f95bfcbd6f6ac53106399715c82d0ac8a4",
+  "stagedPaths": [
+    "docs/PROGRESS.md",
+    "docs/nas-assets.json",
+    "docs/nas-assets/manifests/hil-exploration/2026-11-18-pack.py",
+    "docs/nas-assets/manifests/hil-exploration/2026-11-18-preserve.mjs",
+    "docs/nas-assets/manifests/hil-exploration/2026-11-18-publication-receipt.json",
+    "docs/nas-assets/manifests/hil-exploration/2026-11-18-restore-receipt.json",
+    "docs/nas-assets/manifests/hil-exploration/2026-11-18-source-census.json",
+    "docs/nas-assets/manifests/hil-exploration/2026-11-18-verification.json",
+    "docs/nas-assets/manifests/hil-exploration/2026-11-18-verify-archives.py",
+    "docs/nas-assets/manifests/hil-exploration/2026-11-18.json",
+    "docs/plans/hil-exploration-nov18-preservation.md",
+    "docs/plans/hil-exploration-nov18.md",
+    "docs/plans/hil-transfer-nov22.md",
+    "evidence/MANIFEST.json",
+    "evidence/hil-exploration-2026-11-18/analysis-nov22.json",
+    "runner/src/hil-transfer-nov22-main.ts",
+    "runner/src/hil-transfer-nov22-roster.ts",
+    "runner/test/hil-transfer-nov22.test.ts",
+    "runner/test/nas-assets-catalog.test.ts",
+    "scripts/start-hil-transfer-nov22.ps1"
+  ],
+  "scope": "Implementation/index snapshot at full test start. Subsequent edits limited to prose, verification receipts and evidence manifest, unless recorded otherwise."
+}

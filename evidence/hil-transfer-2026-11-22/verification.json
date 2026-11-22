@@ -1,0 +1,61 @@
+{
+  "recordedAt": "2026-11-22T20:59:48.393988+00:00",
+  "scope": "November22 queue implementation, bounded NAS preservation recipes and current records. No solver behavior changes.",
+  "fullSuite": {
+    "command": "npm.cmd test",
+    "exitCode": 0,
+    "passedFiles": 257,
+    "passedTests": 3149,
+    "skippedTests": 23,
+    "elapsedSeconds": 1116.6349752000533,
+    "baseHead": "96bc619f4e51beced1d540b2530b6dc5d85a6f57",
+    "testedIndexTree": "3fe597f95bfcbd6f6ac53106399715c82d0ac8a4",
+    "log": {
+      "path": "evidence/hil-transfer-2026-11-22/full-test.log",
+      "bytes": 112426,
+      "sha256": "78081c633468db117ab6e997df4a5921c9907f717af21bf93c0ed5ebbdfdac7b"
+    },
+    "result": {
+      "path": "evidence/hil-transfer-2026-11-22/full-test-result.json",
+      "bytes": 1831,
+      "sha256": "35a844f9263e4e58ee6ec37cff9ed870df9747f2039216e4808a1a3cdaec9e85"
+    },
+    "sourceSnapshot": {
+      "path": "evidence/hil-transfer-2026-11-22/full-test-source.json",
+      "bytes": 1520,
+      "sha256": "98cd3956e8a087beaabeadba368ff6e4b4d3e6c124419056a13f29affb2d9085"
+    }
+  },
+  "focused": {
+    "command": "npx.cmd vitest run runner/test/hil-transfer-nov22.test.ts",
+    "exitCode": 0,
+    "tests": 5,
+    "routeCalls": 360,
+    "registeredRows": 180
+  },
+  "typecheck": {
+    "command": "npm.cmd run typecheck",
+    "exitCode": 0,
+    "scope": "root and app"
+  },
+  "review": {
+    "path": "evidence/hil-transfer-2026-11-22/review.json",
+    "bytes": 6946,
+    "sha256": "9e8a3a80eb67c3e367d478ab8f03685d031c328a297cf66df3f6e87792eb1749"
+  },
+  "controls": {
+    "path": "evidence/hil-transfer-2026-11-22/controls-rehash.json",
+    "bytes": 114,
+    "sha256": "7523f67ab40ea69ee16822e454068d2a568d0c93cf7722dccef0c2a500853e05"
+  },
+  "nasVerification": {
+    "path": "docs/nas-assets/manifests/hil-exploration/2026-11-18-verification.json",
+    "bytes": 10519,
+    "sha256": "965a7515a095633ac4099dd247af35a8e07212aa5c36b9112e78ec87bd6208c4"
+  },
+  "limits": [
+    "Full suite is repository verification, not a physical gate.",
+    "Only prose, receipts and evidence index changes follow the tested implementation snapshot.",
+    "Actual production launch follows this commit; inspect out/hil-transfer-nov22-controls/launch-verification.json before launching or resuming."
+  ]
+}

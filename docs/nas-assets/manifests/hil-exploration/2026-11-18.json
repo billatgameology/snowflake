@@ -1,0 +1,58 @@
+{
+  "format": "snowflake-nas-ledger-v1",
+  "collection": "hil-exploration@2026-11-18",
+  "locator": "collections/hil-exploration/2026-11-18/payload",
+  "treeSha256": "d81aff1dd7ddb68db6a37dd1eedde4c3d32bc78a8bb6a36242e4c81cbb386e4a",
+  "files": [
+    {
+      "path": "collections/hil-exploration/2026-11-18/payload/ex18-campaign-archive.json",
+      "bytes": 8099535,
+      "sha256": "2ca9b7a0fdfe3281e2ef7f5cf8dc96f6b0434861702cb0f0cec941db12332be1"
+    },
+    {
+      "path": "collections/hil-exploration/2026-11-18/payload/ex18-campaign-output.tar.gz",
+      "bytes": 3339756988,
+      "sha256": "e580a075615b5343bbac1541257604d4d15f5b3aa5cebd2fe53e5ab81e9633f1"
+    },
+    {
+      "path": "collections/hil-exploration/2026-11-18/payload/nov22-analysis-archive.json",
+      "bytes": 28922,
+      "sha256": "e1402204886a0b90ee92a49d27c1a93f04a944be8a5aeb006c95cf36bb7c5a21"
+    },
+    {
+      "path": "collections/hil-exploration/2026-11-18/payload/nov22-analysis-output.tar.gz",
+      "bytes": 16645073,
+      "sha256": "4845808bc3fdbbb98e7dea07871d0cbcedc33d593ed6fbaa6382f60d036107c8"
+    },
+    {
+      "path": "collections/hil-exploration/2026-11-18/payload/op16-campaign-archive.json",
+      "bytes": 652026,
+      "sha256": "a2f35e81868c5a60ce4449d9fdf20a4f257a47b5843cdbe212c066a1a6ae9d61"
+    },
+    {
+      "path": "collections/hil-exploration/2026-11-18/payload/op16-campaign-output.tar.gz",
+      "bytes": 274959526,
+      "sha256": "871cdd20c127915bf1d3066be9dfec5a8eae7d95461d2c735b8a4b2b71222f4e"
+    },
+    {
+      "path": "collections/hil-exploration/2026-11-18/payload/pc17-campaign-archive.json",
+      "bytes": 604116,
+      "sha256": "599171728b241ca06c119583a133ff541cab6d42cce34c9c8c5a0bf2c2bdc911"
+    },
+    {
+      "path": "collections/hil-exploration/2026-11-18/payload/pc17-campaign-output.tar.gz",
+      "bytes": 263860367,
+      "sha256": "427e766dee9943e2b69ed1d621ddb01381ccc667cd4476cc162a037eb295766e"
+    },
+    {
+      "path": "collections/hil-exploration/2026-11-18/payload/so13-campaign-archive.json",
+      "bytes": 646831,
+      "sha256": "e1bacf27223786d3ee93c11e5d5f642ca9e913f07e165c1a57a71cd5e2a69829"
+    },
+    {
+      "path": "collections/hil-exploration/2026-11-18/payload/so13-campaign-output.tar.gz",
+      "bytes": 275303543,
+      "sha256": "10a37eed59ca6e6963a26c42d0857561dcdc18f9d489924f38079ba2c3f23f49"
+    }
+  ]
+}

@@ -3509,17 +3509,30 @@
     {
       "assetId": "hil-exploration",
       "version": "2026-11-18",
-      "state": "provisional",
+      "state": "active",
       "ownerWorkstream": "hil-exploration-nov18",
       "locator": "collections/hil-exploration/2026-11-18/payload",
       "historicalRepoPath": null,
       "legacyAliases": [],
       "storageClass": "external-evidence",
       "aggregate": {
-        "files": 0,
-        "bytes": 0
+        "files": 10,
+        "bytes": 4180556927
       },
-      "ownerManifest": null,
+      "ownerManifest": {
+        "storage": "tracked",
+        "path": "docs/nas-assets/manifests/hil-exploration/2026-11-18.json",
+        "format": "snowflake-nas-ledger-v1",
+        "bytes": 2374,
+        "sha256": "aaada23a9ce9290d2e159da958307245f2ee507aa87a7c95c4b60d007b036e99",
+        "selector": {
+          "kind": "path-prefixes",
+          "include": [
+            "collections/hil-exploration/2026-11-18/payload"
+          ],
+          "exclude": []
+        }
+      },
       "rights": {
         "kind": "project-owned",
         "redistribution": "allowed"
@@ -3556,7 +3569,7 @@
       },
       "provenance": {
         "record": "docs/plans/hil-exploration-nov18-preservation.md",
-        "producerCommit": "aa38b31",
+        "producerCommit": null,
         "command": "python docs/nas-assets/manifests/hil-exploration/2026-11-18-pack.py <registered-source-labels>"
       },
       "reproducibility": {
@@ -3564,34 +3577,38 @@
         "record": "docs/plans/hil-exploration-nov18-preservation.md"
       },
       "restore": {
-        "status": "documented",
-        "command": "npm run assets:restore -- --collection hil-exploration@2026-11-18 --to out/restores/hil-exploration-fresh",
-        "verifyCommand": "npm run assets:verify-restored -- --collection hil-exploration@2026-11-18 --from out/restores/hil-exploration-fresh",
+        "status": "tested",
+        "command": "npm run assets:restore -- --collection hil-exploration@2026-11-18 --to out/restores/hil-exploration-2026-11-18",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-exploration@2026-11-18 --from out/restores/hil-exploration-2026-11-18",
         "record": "docs/plans/hil-exploration-nov18-preservation.md"
       },
       "verification": {
-        "status": "unavailable",
-        "at": null,
-        "host": null,
-        "receipt": null,
+        "status": "full-hash",
+        "at": "2026-11-22",
+        "host": "HIL",
+        "receipt": "_control/receipts/publication/hil-exploration/2026-11-18/hil-exploration-20261118-publish.json",
         "limits": [
-          "Pending stable-source inventory, immutable publication and fresh restore/member verification."
+          "Publication receipt SHA-256 c71018a501dfcad98722449ca9550f3c22192221d1324206d401071ca412a218.",
+          "Restore receipt _control/receipts/restore/hil-exploration/2026-11-18/hil-exploration-20261118-restore.json SHA-256 0327893f0507eb632b3c9cc103efeda586a0e8ba21cb6335bdf3edd131666e66.",
+          "Detailed checks: docs/nas-assets/manifests/hil-exploration/2026-11-18-verification.json.",
+          "Windows SMB durability is verification-based. Original workstation files remain; no pruning or off-site recovery claim.",
+          "Four completed HIL campaigns, their operational support and completed November22 analysis/diagnosis; exact source list and archive inventories are retained. All workstation originals remain."
         ]
       },
       "storageDomains": [
         "snowcrystal-nas"
       ],
       "backup": {
-        "status": "required-missing",
+        "status": "verified",
         "independentDomains": [
           "hil-workstation-c"
         ],
-        "receipts": []
+        "receipts": [
+          "docs/nas-assets/manifests/hil-exploration/2026-11-18-verification.json"
+        ]
       },
       "supersedes": [],
-      "unresolved": [
-        "Publication and fresh recovery pending; all original workstation files retained."
-      ]
+      "unresolved": []
     }
   ],
   "overlays": [

@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-11-22T20:31:11.500099+00:00",
+  "scope": "Directory size census only; no payload hashes or publication claim. Final stable archive inventory covers support records too.",
+  "rows": [
+    {
+      "label": "ex18",
+      "source": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18",
+      "files": 24648,
+      "bytes": 32828676606
+    },
+    {
+      "label": "op16",
+      "source": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-onset-pressure-nov16",
+      "files": 2053,
+      "bytes": 2713632308
+    },
+    {
+      "label": "pc17",
+      "source": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-pressure-check-nov17",
+      "files": 1871,
+      "bytes": 2524676148
+    },
+    {
+      "label": "so13",
+      "source": "C:\\Users\\biao3\\.codex\\worktrees\\hil-supply-onset-nov13\\snowflake\\out\\hil-supply-onset-nov13",
+      "files": 2063,
+      "bytes": 2721084842
+    }
+  ],
+  "files": 30635,
+  "bytes": 40788069904
+}

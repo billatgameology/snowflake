@@ -1,7 +1,7 @@
 # Plan - HIL seed reversal and temperature transfer
 
 - **Phase:** active Phase10, charter2.4/2.5/3.2 and accepted ADR0058/0059/0060/0062.
-- **Status:** protocol registration before implementation and launch.
+- **Status:** implemented and verified for immediate dispatch after the final producer commit; actual launch state is indexed below.
 - **Started / last touched:** 2026-11-22 by Codex.
 - **Checkout:** primary main by explicit maker direction; no new branch/worktree.
 
@@ -84,6 +84,9 @@ rerun controls for load. All are successful endpoints; NAS scope includes their 
   crossing2widths,2long durations and2CFLs. Include both newly positive and closed contrasts.
 - C:6complete12-member cohorts, one per absolute sigma/duration, crossing6temperatures and
   2widths. The sixth temperature,-5C, reuses12normal-pressure baseline/long-duration controls.
+  Those reused controls carry .0025000000000000005/.005000000000000001 from table multiplication,
+  one binary64 ULP above the new literals. The six-temperature contrast is nominal fixed supply
+  within that explicit difference; only the five new temperatures have bitwise identical sigma.
   Compare original-opening survival, new openings, depth and post-switch advance. The earlier
   fixed-fraction result supplies motivation; the registered primary contrast is fixed sigma.
 - D:4complete24-member cohorts, one perT/fraction, crossing2altered seeds,2widths,3durations
@@ -158,11 +161,22 @@ in the bounded check; no novelty assessment or new source fit. Pressure limitati
 
 ## Steps
 
-- [ ] Commit protocol, literal operands, controls and completed analysis/diagnosis.
-- [ ] Implement thin queue and pass focused checks, both typechecks and bounded review.
-- [ ] Finish prior NAS publication/fresh recovery, exact required full check and committed bindings.
+- [x] Protocol, literal operands, controls and completed analysis/diagnosis committed as96bc619.
+- [x] Thin queue implemented;5 focused tests and both typechecks passed. Bounded review found
+  no unresolved blocker; the one-ULP reused-control caveat is recorded above.
+- [x] Prior NAS publication/fresh recovery and exact required full check passed; bindings included in the final producer commit.
 - [ ] Push clean producer, launch16 and verify16advancing/164pending; retain four fine workers.
 - [ ] Analyze completed cohorts and preserve new output on NAS before closeout.
+
+## Verified execution preparation - November 22
+
+The [verification record](../../evidence/hil-transfer-2026-11-22/verification.json) binds exact
+`npm.cmd test` exit 0: 257 files / 3149 tests passed, 23 skipped, plus focused routing,
+both typechecks and the bounded review. No implementation changes followed that stable checkpoint.
+The prior collection is published and freshly restored; all originals remain. Dispatch follows
+this producer commit. Inspect `out/hil-transfer-nov22-controls/launch-verification.json` and live
+writers before invoking the launch command; its actual 16-worker/164-pending census supersedes
+this pre-dispatch record. Keep main at the producer while active.
 
 ## Out of scope
 

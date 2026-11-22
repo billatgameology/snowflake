@@ -213,7 +213,7 @@
   },
   "findings": [
     {
-      "claim": "At registered extent29 endpoints, all12 wider-seed width3 cases lose original openings, while all8 wider-seed width4 cases with1.5x/2x preparation preserve them. These8 positive width4 depths also survive complete B cohort common-age and adjacent-event checks.",
+      "claim": "At registered extent29 endpoints, none of the12 wider-seed width3 cases retain original openings:10 had none established at switch, and2 established openings that subsequently closed. All8 wider-seed width4 cases with1.5x/2x preparation preserve original openings. These8 positive width4 depths also survive complete B cohort common-age and adjacent-event checks.",
       "witnesses": [
         {
           "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w3-s8",
@@ -578,7 +578,7 @@
       ]
     },
     {
-      "claim": "Width4 is not generally closing: all8 original/thick-seed width4 cases at2x preparation preserve original openings. Earlier1x/1.5x cases close in these B cohorts.",
+      "claim": "All8 original/thick-seed width4 cases at2x preparation preserve original openings. None of the earlier1x/1.5x cases in these B cohorts retain original openings at their endpoints; non-establishment and subsequent closure remain distinct in the row table.",
       "witnesses": [
         {
           "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r2-h1-w4-s16",
@@ -703,7 +703,7 @@
       ]
     },
     {
-      "claim": "Longer preparation transfers width3 persistence to-4/-5.5/-6C in the named positive cases. At-3.5 all16 duration/width/supply cases lose originals. AllC width4 cases close.",
+      "claim": "Longer preparation transfers width3 persistence to-4/-5.5/-6C in the named positive cases. At-3.5 none of the16 duration/width/supply cases retain originals:8 had none established at switch and8 subsequently closed. AllC width4 endpoints have no surviving original openings.",
       "witnesses": [
         {
           "rowId": "ex18-hil-c-t4-f0p05-pnormal-r2-h1-w3-s12",
@@ -1399,5 +1399,132 @@
       "bytes": 2311,
       "sha256": "a527d976ff4f99e8504422427bb01bf24270fb3b9a0267189db63b36ff610af2"
     }
-  ]
+  ],
+  "correction": {
+    "recordedAt": "2026-11-22T20:38:15.666064+00:00",
+    "supersedesSummarySha256": "fcb0c16298058b867d25a1cdcfd9ddb06f82c55c1e3587e4548371c5f49ea01c",
+    "change": "Replaces loses original openings in all12 with none survive;10 never established original openings at switch and2 subsequently closed. Raw row-table and comparison values unchanged. NAS retains original summary bytes as history; this tracked summary is current. The same non-establishment/closure distinction is applied to the B shorter-history and C summaries; C-3.5 has8 non-established and8 subsequently closed cases.",
+    "witnesses": [
+      {
+        "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w3-s8",
+        "originalIntervals": {
+          "count": 0,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w3-s12",
+        "originalIntervals": {
+          "count": 0,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w3-s16",
+        "originalIntervals": {
+          "count": 2,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w3-s3",
+        "originalIntervals": {
+          "count": 0,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w3-s4p5",
+        "originalIntervals": {
+          "count": 2,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w3-s6",
+        "originalIntervals": {
+          "count": 0,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t5-f0p05-pnormal-r3-h1-w3-s8",
+        "originalIntervals": {
+          "count": 0,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t5-f0p05-pnormal-r3-h1-w3-s12",
+        "originalIntervals": {
+          "count": 0,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t5-f0p05-pnormal-r3-h1-w3-s16",
+        "originalIntervals": {
+          "count": 0,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t5-f0p1-pnormal-r3-h1-w3-s3",
+        "originalIntervals": {
+          "count": 0,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t5-f0p1-pnormal-r3-h1-w3-s4p5",
+        "originalIntervals": {
+          "count": 0,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      },
+      {
+        "rowId": "ex18-hil-b-t5-f0p1-pnormal-r3-h1-w3-s6",
+        "originalIntervals": {
+          "count": 0,
+          "survivingAtStop": 0,
+          "maxPostCutoffTipAdvanceUm": 0,
+          "maxTipAdvanceWhileOpenUm": 0,
+          "maxDepthUm": 0
+        }
+      }
+    ]
+  }
 }

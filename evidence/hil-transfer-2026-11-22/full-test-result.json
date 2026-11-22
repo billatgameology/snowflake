@@ -1,0 +1,18 @@
+{
+  "command": "npm.cmd test",
+  "cwd": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake",
+  "source": "96bc619f4e51beced1d540b2530b6dc5d85a6f57",
+  "workingChanges": "M  docs/PROGRESS.md\nM  docs/nas-assets.json\nA  docs/nas-assets/manifests/hil-exploration/2026-11-18-pack.py\nA  docs/nas-assets/manifests/hil-exploration/2026-11-18-preserve.mjs\nA  docs/nas-assets/manifests/hil-exploration/2026-11-18-publication-receipt.json\nA  docs/nas-assets/manifests/hil-exploration/2026-11-18-restore-receipt.json\nA  docs/nas-assets/manifests/hil-exploration/2026-11-18-source-census.json\n M docs/nas-assets/manifests/hil-exploration/2026-11-18-sources.json\nA  docs/nas-assets/manifests/hil-exploration/2026-11-18-verification.json\nA  docs/nas-assets/manifests/hil-exploration/2026-11-18-verify-archives.py\nA  docs/nas-assets/manifests/hil-exploration/2026-11-18.json\nM  docs/plans/hil-exploration-nov18-preservation.md\nM  docs/plans/hil-exploration-nov18.md\nM  docs/plans/hil-transfer-nov22.md\nM  evidence/MANIFEST.json\nM  evidence/hil-exploration-2026-11-18/analysis-nov22.json\nA  runner/src/hil-transfer-nov22-main.ts\nA  runner/src/hil-transfer-nov22-roster.ts\nA  runner/test/hil-transfer-nov22.test.ts\nM  runner/test/nas-assets-catalog.test.ts\nA  scripts/start-hil-transfer-nov22.ps1\n",
+  "changedFileHashes": [
+    {
+      "path": "docs/nas-assets/manifests/hil-exploration/2026-11-18-sources.json",
+      "sha256": "5106b51ae3405a349009c2bda39589212d57727ba5cb81c05dbddb970a28e2a0"
+    }
+  ],
+  "startedAt": "2026-11-22T20:40:54.391433+00:00",
+  "pid": 19120,
+  "finishedAt": "2026-11-22T20:59:31.029532+00:00",
+  "elapsedSeconds": 1116.6349752000533,
+  "exitCode": 0,
+  "log": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-transfer-nov22-verification\\full-test-20261122T124054.log"
+}
