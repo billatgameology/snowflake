@@ -1,0 +1,64 @@
+{
+  "collection": "hil-exploration@2026-11-18",
+  "sources": [
+    {
+      "label": "ex18-campaign",
+      "root": "C:/Users/biao3/Documents/GitHub/snowflake/out",
+      "include": [
+        "hil-exploration-nov18",
+        "hil-exploration-nov18-controls",
+        "hil-exploration-nov18-design",
+        "hil-exploration-nov18-verification",
+        "hil-status-20261122"
+      ],
+      "producer": "54352a3dbc222fa58608c9448a232fd70a32e877",
+      "role": "Complete192attempt campaign, permanent captures, rolling restart generations, logs, launch and status receipts; includes3solver-error prefixes"
+    },
+    {
+      "label": "op16-campaign",
+      "root": "C:/Users/biao3/Documents/GitHub/snowflake/out",
+      "include": [
+        "hil-onset-pressure-nov16",
+        "hil-onset-pressure-nov16-controls",
+        "hil-onset-pressure-nov16-verification"
+      ],
+      "producer": "bbf1cf18eb61a0c41d89f368f2bc0e2fdff27921",
+      "role": "Complete16case predecessor campaign and operational controls;8rows reused by ex18"
+    },
+    {
+      "label": "pc17-campaign",
+      "root": "C:/Users/biao3/Documents/GitHub/snowflake/out",
+      "include": [
+        "hil-pressure-check-nov17",
+        "hil-pressure-check-nov17-controls",
+        "hil-pressure-check-nov17-verification",
+        "hil-pressure-analysis-20261118"
+      ],
+      "producer": "8df617e43ac9b7f6d3271b7128dc15bc24a07169",
+      "role": "Complete16case pressure qualification and subsequent32row saved-state analysis;8rows reused by ex18"
+    },
+    {
+      "label": "so13-campaign",
+      "root": "C:/Users/biao3/.codex/worktrees/hil-supply-onset-nov13/snowflake/out",
+      "include": [
+        "hil-supply-onset-nov13",
+        "hil-supply-onset-nov13-controls",
+        "hil-supply-onset-nov13-verification"
+      ],
+      "producer": "fc39356c81c20414a5405548bb58a590422bf6fe",
+      "role": "Complete16case supply-onset campaign and operational controls;8rows reused by ex18"
+    },
+    {
+      "label": "nov22-analysis",
+      "root": "C:/Users/biao3/Documents/GitHub/snowflake/out",
+      "include": [
+        "hil-exploration-analysis-20261122",
+        "hil-failure-diagnosis-20261122"
+      ],
+      "producer": "aa38b31",
+      "role": "Completed ex18 matched analysis and bounded failure diagnosis; inventory only after both producers declare stable"
+    }
+  ],
+  "originalsRetained": true,
+  "exclusions": "Active fine campaign and producer, other completed campaigns not used as these24controls, dependencies, unrelated education/product/private sources, newwave and live checks. Scientific filepaths in archived producer records retain their original identity; restoring bytes does not authorize changed-source resume."
+}

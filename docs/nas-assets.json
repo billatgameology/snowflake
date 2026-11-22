@@ -3505,6 +3505,93 @@
       },
       "supersedes": [],
       "unresolved": []
+    },
+    {
+      "assetId": "hil-exploration",
+      "version": "2026-11-18",
+      "state": "provisional",
+      "ownerWorkstream": "hil-exploration-nov18",
+      "locator": "collections/hil-exploration/2026-11-18/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/hil-exploration-nov18-preservation.md",
+          "docs/plans/hil-exploration-nov18.md"
+        ],
+        "claimRefs": [
+          "docs/plans/hil-exploration-nov18.md",
+          "evidence/hil-exploration-2026-11-18/status-nov22.json"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/hil-exploration-nov18-preservation.md",
+        "producerCommit": "aa38b31",
+        "command": "python docs/nas-assets/manifests/hil-exploration/2026-11-18-pack.py <registered-source-labels>"
+      },
+      "reproducibility": {
+        "kind": "exact-recipe",
+        "record": "docs/plans/hil-exploration-nov18-preservation.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection hil-exploration@2026-11-18 --to out/restores/hil-exploration-fresh",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-exploration@2026-11-18 --from out/restores/hil-exploration-fresh",
+        "record": "docs/plans/hil-exploration-nov18-preservation.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Pending stable-source inventory, immutable publication and fresh restore/member verification."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "Publication and fresh recovery pending; all original workstation files retained."
+      ]
     }
   ],
   "overlays": [
