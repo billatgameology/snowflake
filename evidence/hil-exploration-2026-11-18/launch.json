@@ -1,0 +1,430 @@
+{
+  "recordedAt": "2026-11-19T00:51:07.910825+00:00",
+  "source": "54352a3dbc222fa58608c9448a232fd70a32e877",
+  "producerRoot": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake",
+  "branch": "main",
+  "node": "v24.13.1",
+  "v8": "13.6.233.17-node.40",
+  "startedAt": "2026-11-18T16:49:53.0910205-08:00",
+  "exactCommand": [
+    "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe",
+    "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts",
+    "launch",
+    "HIL",
+    "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18",
+    "--workers",
+    "16"
+  ],
+  "wrapperPid": 23484,
+  "coordinatorPid": 29304,
+  "logs": {
+    "stdout": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18-controls\\campaign-launch-20261118T164953342.stdout.log",
+    "stderr": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18-controls\\campaign-launch-20261118T164953342.stderr.log"
+  },
+  "actualNewWorkers": 16,
+  "continuingFineWorkers": 4,
+  "totalScientificWorkers": 20,
+  "queuedRows": 176,
+  "totalNewRows": 192,
+  "observedAt": "2026-11-19T00:50:59.732Z",
+  "rows": [
+    {
+      "rowId": "ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s4",
+      "pid": 20716,
+      "initialManifestSha256": "a30a154f763d8266f9e4a9e0d2273d97d0389617b801ab2b0c89f470c1fe7a15",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "de9e5edd602a6c569c2cc2420c366fad97037ee0c0fe6ba10297a81485ff324f"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "27d9cce660eff2c2931ec7d74f76b889baf036102c8dea55692cf4f43f369329",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s12",
+      "pid": 31984,
+      "initialManifestSha256": "69168adf469fe81c8d50822a4d515bded2e48eeaa724eb303935daedaf53c1da",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "def9ea0a806b179de871e00e06127d49e7acb053e544ea6225b3fc4a0c27087f"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "2f33f7c7f32e59b2788954447feb245653af01e9dc2e43e43fb994bfa861cefd",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s16",
+      "pid": 32208,
+      "initialManifestSha256": "3acbed13810ac96a2bff4e906cb548e08ebf03c8c9d49a599489930d691ca126",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "86896c73ea0b7620955b3631954cd3ac475e270f7b7a0caccff64bf3822edfd5"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "0f3aa032c9efbb367b7eee9f52ff3aaaffeb0f2a48946351c34dad78488cec11",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w4-s4",
+      "pid": 26976,
+      "initialManifestSha256": "c9347a2d7cbdafcb246bd370683190b662c298a0d9ba31a78d24b7fb382850fc",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "a810390e0787a8a49718bff93277593d0a4cfef89881ebea9c9bb68324090c3c"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "f2049bbe4bf5fd5004ea1a3a16aabde6dcee0c9273d59a6156fef25155fbe0c4",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s8",
+      "pid": 30868,
+      "initialManifestSha256": "22cf4e2ec588754e1fa2c0c2d4e560fdfdb74d31a2f562b165076d39ca2ba175",
+      "initialSolver": {
+        "bytes": 4458749,
+        "sha256": "2237f907a3f1177d2916bd8ed759281b0c045c21c32b5063ae6d35e2f8a09205"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 57,
+      "latestTick": 2,
+      "latestManifestSha256": "60e63e7cda9ac1ac9e5562f8c83bf93415e81aea2d42ca88c9e6f588f261bca0",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s12",
+      "pid": 9024,
+      "initialManifestSha256": "3beb28ec9a7c3b7df7f7cc427a4e390ef49731dc2cd5d82aa3dfe3208e46ddb8",
+      "initialSolver": {
+        "bytes": 4458749,
+        "sha256": "876e361f908c0c61d3737105c611b2038ccda75593b66e4c1de7e0bead18ad31"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 57,
+      "latestTick": 2,
+      "latestManifestSha256": "10aa01e2b647084232cb9be7b88337c1e01ef48b4446f4fa79f10b343f6f50a2",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s16",
+      "pid": 20568,
+      "initialManifestSha256": "312579fa5cc939dd1775e125fd2a462d13edb2a759758a112b73eb1eba1df22b",
+      "initialSolver": {
+        "bytes": 4458749,
+        "sha256": "5a6f3a34560a280b73fe588bf2a36ebfdc68ee6a770a019b9d9023f1e4348d3d"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 57,
+      "latestTick": 2,
+      "latestManifestSha256": "c7c814933b173949331318480d9c1629729e258c2b05810a2f87063a10bfcea8",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w4-s8",
+      "pid": 3236,
+      "initialManifestSha256": "e140fb8326b8eff93ff6398f5d6b16dc120bf9a30a338b5e5ed1ff424d09138f",
+      "initialSolver": {
+        "bytes": 4458749,
+        "sha256": "d42ea6fb48a6bec88a67a8e72d859f6540a60e3eee0a7d84bff5c25b8f84d877"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 57,
+      "latestTick": 2,
+      "latestManifestSha256": "e994a5a292d112c63d39fe2d9b75f7a9ff130ca578ecf65feefe26e4b981fe35",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s4",
+      "pid": 33516,
+      "initialManifestSha256": "f79872e1b20af97ea283c43f48cc40f41147b5944d74e77313de26eac63b92fc",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "d3b663c986ff9b75a975e2ee28b9277d3acbe249f5b6ab2472eb141116671471"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "96d00026f1e8ddac243e3bb8be5b05b8a23cc3031de5f2849c42d2b0ca2b507d",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s8",
+      "pid": 23792,
+      "initialManifestSha256": "dfdeb435487a09aed344b290f55cd85fc5d82a3afa5f29ea61d113b5c4b5bfe2",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "39f7d60898d062e8a037c18ff4dc78591696441b3f5df51ed62b968b2a9a16b5"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "df1efaea42c43d1ae2462047f08e77a092db6cdd8b785104f5a53b6df5e54ed3",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s12",
+      "pid": 34412,
+      "initialManifestSha256": "8ef074ba432e1c171b966ff46619a5c87758eb3c6a3a4fc36f6b2991905b28aa",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "b701a7a2ce52be8fb1586ec5651b8ed23300b9e068426151ff1de197f34331b8"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "f4d09c719070a32ad6c4b257b909847e09b06884e3e99153ccd349e8a53c0f5a",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s16",
+      "pid": 2872,
+      "initialManifestSha256": "68240f85a7f3caf1031dcecfa5310d8aa199cc8d810a1f97acfce33904046a17",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "215881413a3dbe8c0e4f2a0dffd20966dc2b7b822e65d42b584d32d8e51b7b3b"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "73b55123b32c081c48861be06bd18b103dc228afcf21edaa7ff9a2b6f48deb74",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-d-t3p5-f0p05-pnormal-r2-h1-w3-s8",
+      "pid": 33380,
+      "initialManifestSha256": "c3f1ef59f1f57fa5293672795b74998f81e177bdac1c6a2d59281bb881dcef3d",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "d316be99faacd0898c17b9c6e79511b72bdc25a2591ecd67721023b948c1c0bc"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "5f7e687e1545d849b50e5db80761cda6620f9880a3d1a162260a8dd3cb6ff09c",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-d-t3p5-f0p05-pnormal-r2-h1-w4-s8",
+      "pid": 12136,
+      "initialManifestSha256": "eb7e3b60192fe1dd7af9c184987516dd19a56e755a262f4246e4c90c0d669f48",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "3534179b1bc0a344846fdbb4d6765f816202581e4a1e53f18527f4f027dc440d"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "bd6b7d02ab838f127e61d3eda27f5adcc40469f8678aaae6be9dbc993ff6ca69",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-d-t3p5-f0p1-pnormal-r2-h1-w3-s3",
+      "pid": 21608,
+      "initialManifestSha256": "8e83e84a0d8a0b0aa715deaebefa3d78c73fb9d524d272363e6a371ec66cfa8d",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "01cdc188a5a505bd3ff69d749e6dd40ecf8c47d83208dc30d73c56d40c0277a7"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "7c669951279eeae9ef546b83e0c8c8e5ee15d938d1f00e14871806bfb39e890f",
+      "stderrBytes": 0
+    },
+    {
+      "rowId": "ex18-hil-d-t3p5-f0p1-pnormal-r2-h1-w4-s3",
+      "pid": 13724,
+      "initialManifestSha256": "4d0b0b3a59d6e1d4d15cc0a1b9868ddcb59dc58fa93cc306f1e86017396a1734",
+      "initialSolver": {
+        "bytes": 4458605,
+        "sha256": "8f2c56e385e1a6bfa030e4891503348f1c4b25110736b9a65e3822b9fed247f4"
+      },
+      "strictDecode": true,
+      "initialTick": 0,
+      "initialTimeSeconds": 0,
+      "seedSites": 19,
+      "latestTick": 2,
+      "latestManifestSha256": "57e4030c412863b77d419bbcf4b021044f63be11271a39fa9c7d751cec3d3599",
+      "stderrBytes": 0
+    }
+  ],
+  "currentCoordinatorStderrBytes": 0,
+  "liveProcesses": [
+    {
+      "ProcessId": 27176,
+      "ParentProcessId": 21904,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\runner\\src\\hil-central-filling-nov11-main.ts resume-row cf11-hil-c-h1-w8-s5 C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\out\\hil-central-filling-nov11\\rows\\cf11-hil-c-h1-w8-s5"
+    },
+    {
+      "ProcessId": 26236,
+      "ParentProcessId": 21904,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\runner\\src\\hil-central-filling-nov11-main.ts resume-row cf11-hil-c-h3-w6-s5 C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\out\\hil-central-filling-nov11\\rows\\cf11-hil-c-h3-w6-s5"
+    },
+    {
+      "ProcessId": 12460,
+      "ParentProcessId": 21904,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\runner\\src\\hil-central-filling-nov11-main.ts resume-row cf11-hil-c-h3-w8-s5 C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\out\\hil-central-filling-nov11\\rows\\cf11-hil-c-h3-w8-s5"
+    },
+    {
+      "ProcessId": 612,
+      "ParentProcessId": 30832,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\runner\\src\\hil-central-filling-nov11-main.ts resume-row cf11-hil-c-h1-w6-s5 C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\out\\hil-central-filling-nov11\\rows\\cf11-hil-c-h1-w6-s5"
+    },
+    {
+      "ProcessId": 20716,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s4 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s4"
+    },
+    {
+      "ProcessId": 31984,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s12 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s12"
+    },
+    {
+      "ProcessId": 32208,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s16 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s16"
+    },
+    {
+      "ProcessId": 26976,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w4-s4 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w4-s4"
+    },
+    {
+      "ProcessId": 30868,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s8 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s8"
+    },
+    {
+      "ProcessId": 9024,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s12 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s12"
+    },
+    {
+      "ProcessId": 20568,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s16 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s16"
+    },
+    {
+      "ProcessId": 3236,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w4-s8 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w4-s8"
+    },
+    {
+      "ProcessId": 33516,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s4 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s4"
+    },
+    {
+      "ProcessId": 23792,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s8 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s8"
+    },
+    {
+      "ProcessId": 34412,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s12 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s12"
+    },
+    {
+      "ProcessId": 2872,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s16 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s16"
+    },
+    {
+      "ProcessId": 33380,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-d-t3p5-f0p05-pnormal-r2-h1-w3-s8 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-d-t3p5-f0p05-pnormal-r2-h1-w3-s8"
+    },
+    {
+      "ProcessId": 12136,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-d-t3p5-f0p05-pnormal-r2-h1-w4-s8 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-d-t3p5-f0p05-pnormal-r2-h1-w4-s8"
+    },
+    {
+      "ProcessId": 21608,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-d-t3p5-f0p1-pnormal-r2-h1-w3-s3 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-d-t3p5-f0p1-pnormal-r2-h1-w3-s3"
+    },
+    {
+      "ProcessId": 13724,
+      "ParentProcessId": 29304,
+      "CommandLine": "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\runner\\src\\hil-exploration-nov18-main.ts run-row ex18-hil-d-t3p5-f0p1-pnormal-r2-h1-w4-s3 C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18\\rows\\ex18-hil-d-t3p5-f0p1-pnormal-r2-h1-w4-s3"
+    }
+  ],
+  "resumeCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/start-hil-exploration-nov18.ps1 -Mode resume -Workers 16",
+  "resumeCwd": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake",
+  "producerRule": "Keep main clean at this commit until terminal. Inspect writers before resume. No new worktree.",
+  "noWallDeadline": true,
+  "targetExtent": 29,
+  "dimsN": 64,
+  "files": [
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18-verification\\check-launch.mjs",
+      "bytes": 3627,
+      "sha256": "f2a188cb4301d784c2c4c188979365302c502e32f2a362b54e17351b7377e38c"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18-verification\\launch-state-check.json",
+      "bytes": 154358,
+      "sha256": "f3c3b85ad9fa458ebb69ed6bd0d864e04b154713c3c0800c8a7e0b696fd4774a"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18-verification\\metadata-result.json",
+      "bytes": 305,
+      "sha256": "45ebfc152a0775ff8445c298068fdb7592496548e491f464d52c158a08dcda7b"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18-controls\\campaign-launch-20261118T164953342-invocation.json",
+      "bytes": 1060,
+      "sha256": "e97608e340e7e688e73b61656170968d028b84f06eb450e5c636f40b6f8a6880"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18-controls\\bootstrap-20261118T164953089.json",
+      "bytes": 824,
+      "sha256": "3f7fdc3ea8dd5c61b094306f66e00bceb100c07abd4817c9f2775d84a2f7a0c7"
+    },
+    {
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\hil-exploration-nov18-controls\\live-processes.json",
+      "bytes": 8820,
+      "sha256": "10b623d43e40239e40a99ac8badc1dd15f2c87beefef0a3486ceeda2ea2a82ee"
+    }
+  ],
+  "preservation": "Local output and receipt indexed by committed PROGRESS/plan; governed NAS publication remains pending."
+}

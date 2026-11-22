@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1442,
- "totalBytes": 329755116,
+ "fileCount": 1445,
+ "totalBytes": 330042407,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -5773,6 +5773,18 @@
   "hil-exploration-2026-11-18/verification/typecheck.log": {
    "bytes": 84,
    "sha256": "51bcdf34980a17f4afbc6fa075186ba067a673569bc37098441f73a31b975087"
+  },
+  "hil-exploration-2026-11-18/status-nov22.json": {
+   "bytes": 252174,
+   "sha256": "bce44cd6dab696cbb99bae7d5c47fee719ded199b320fedebb763be81d180c7b"
+  },
+  "hil-exploration-2026-11-18/fine-status-nov22.json": {
+   "bytes": 13098,
+   "sha256": "2f4509a7d3cc29217c2c20f3a9709ebc02fd59029d123ee415d65d0c18fd8a11"
+  },
+  "hil-exploration-2026-11-18/launch.json": {
+   "bytes": 22019,
+   "sha256": "b940d893c86ca7c0993bef2197c65e0a645a293ab5fade3c68311c965fb2b9df"
   }
  }
 }

@@ -1,8 +1,8 @@
 # Plan - HIL preparation, seed and temperature exploration
 
 - **Phase:** active Phase 10; charter sections 2.4, 2.5 and 3.2; accepted ADRs 0058, 0059, 0060 and 0062.
-- **Status:** protocol committed, implementation/checks complete; launch receipt below is live authority for dispatch.
-- **Started / last touched:** 2026-11-18 by Codex.
+- **Status:** terminal November22:189 size endpoints,3 preserved solver errors; matched analysis/NAS recovery pending.
+- **Started:** 2026-11-18. **Last touched:** 2026-11-22 by Codex.
 - **Checkout:** primary main, explicitly requested by the maker; no new branch or worktree.
 
 ## Goal
@@ -190,12 +190,47 @@ verification after launch; check it before deciding whether work is pending. Whi
 workers remain live, monitor instead of launching/resuming again and keep main at its recorded source.
 No tracked launch update is made while the exact producer must remain fixed.
 
+## Terminal status - November22
+
+The [launch](../../evidence/hil-exploration-2026-11-18/launch.json) and
+[operational census](../../evidence/hil-exploration-2026-11-18/status-nov22.json) record192
+terminal attempts:189 reached extent29 with exit0/no errors;3 stopped with solver-error/exit1.
+Block counts are A45/48, B64/64, C64/64 and D16/16 successful endpoints. No pending or active
+new rows remain. Coordinator abortReason is null and wrapper exit2 honestly reports worker
+failures. Last completion2026-11-22T09:33:53.750Z (01:33Pacific); elapsed80.73336888888889h.
+Successful-row active runtime spans3.7313894444444444-10.965899166666667h, median6.3612319444444445h,
+denominator189. This is an observed cost census, not a future timing guarantee.
+
+All192 initial,192 last-active,192 first-inactive and192 terminal labels are present; their
+referenced manifests,960unique solver payloads and named boundary-map hashes verify. This is
+operational custody/integrity, not full-state semantic decoding or scientific interpretation.
+All three failures retained switch and terminal states at their last committed cycle boundary.
+
+| Failed A row (all double pressure, width3, seed2/1) | Cutoff | Updates / extent | Error cell |
+|---|---:|---:|---:|
+| T-4.5 C, fraction.05 |16s|621 /9|141280|
+| T-5 C, fraction.05 |12s|652 /9|137184|
+| T-5 C, fraction.10 |6s|1275 /15|137184|
+
+Each reports aggregate boundary nonconvergence: sigma_b1e-323 versus iterate0. This matches the
+near-zero error signature seen in earlier retained failures, but does not establish its full
+root cause. Preserve exact attempts; no unchanged retry or convergence-contract edit is made.
+Failed members make their full-cohort comparisons unavailable; do not call them absent effects.
+
+The [fine snapshot](../../evidence/hil-exploration-2026-11-18/fine-status-nov22.json) at10:47Pacific
+has2754/3129/3153/3179updates, extents41/43/43/43 toward57, current checkpoint/prefix hashes
+matching, active CPU and empty current stderr/errors. Those4workers continue unchanged.
+Main can advance now because its queue is terminal; keep fine producer aa20f96 fixed. Next
+execute the registered matched readouts and diagnose the3failure cases separately, followed by
+NAS publication/fresh recovery. Bulk output remains local; nothing was restarted or deleted.
+
 ## Steps
 
 - [x] Commit protocol9cf9228, literal operands, reused controls and latest saved-data analysis.
 - [x] Implement thin entry/roster/wrapper;34 focused tests, both typechecks and bounded review pass.
-- [ ] Commit/push clean producer; launch16 and verify initial states, checkpoints and176 pending rows.
-- [ ] Monitor finite queue; classify every endpoint/failure and execute complete comparisons.
+- [x] Pushed producer54352a3; launched16 with176pending and verified first16 states/checkpoints.
+- [x] Queue terminal with189 endpoints and3 classified solver errors.
+- [ ] Execute registered complete comparisons; missing failed members remain unavailable.
 - [ ] Preserve bulk output and detailed readouts on NAS with fresh recovery before closeout.
 
 ## Out of scope
