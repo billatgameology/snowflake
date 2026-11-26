@@ -3682,8 +3682,8 @@
       },
       "restore": {
         "status": "tested",
-        "command": "npm run assets:restore -- --collection hil-growth-dynamics@2026-10-21-v1 --to out/restores/hil-growth-dynamics-2026-10-21-v1-fresh",
-        "verifyCommand": "npm run assets:verify-restored -- --collection hil-growth-dynamics@2026-10-21-v1 --from out/restores/hil-growth-dynamics-2026-10-21-v1-fresh",
+        "command": "npm run assets:restore -- --collection hil-growth-dynamics@2026-10-21-v1 --to out/restores/hil-growth-dynamics-2026-10-21-v1",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-growth-dynamics@2026-10-21-v1 --from out/restores/hil-growth-dynamics-2026-10-21-v1",
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "verification": {
@@ -3783,8 +3783,8 @@
       },
       "restore": {
         "status": "tested",
-        "command": "npm run assets:restore -- --collection hil-adventures@2026-11-12 --to out/restores/hil-adventures-2026-11-12-fresh",
-        "verifyCommand": "npm run assets:verify-restored -- --collection hil-adventures@2026-11-12 --from out/restores/hil-adventures-2026-11-12-fresh",
+        "command": "npm run assets:restore -- --collection hil-adventures@2026-11-12 --to out/restores/hil-adventures-2026-11-12",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-adventures@2026-11-12 --from out/restores/hil-adventures-2026-11-12",
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "verification": {
@@ -3884,8 +3884,8 @@
       },
       "restore": {
         "status": "tested",
-        "command": "npm run assets:restore -- --collection hil-onset-followup@2026-11-13 --to out/restores/hil-onset-followup-2026-11-13-fresh",
-        "verifyCommand": "npm run assets:verify-restored -- --collection hil-onset-followup@2026-11-13 --from out/restores/hil-onset-followup-2026-11-13-fresh",
+        "command": "npm run assets:restore -- --collection hil-onset-followup@2026-11-13 --to out/restores/hil-onset-followup-2026-11-13",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-onset-followup@2026-11-13 --from out/restores/hil-onset-followup-2026-11-13",
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "verification": {
@@ -3985,8 +3985,8 @@
       },
       "restore": {
         "status": "tested",
-        "command": "npm run assets:restore -- --collection hil-transfer@2026-11-22 --to out/restores/hil-transfer-2026-11-22-fresh",
-        "verifyCommand": "npm run assets:verify-restored -- --collection hil-transfer@2026-11-22 --from out/restores/hil-transfer-2026-11-22-fresh",
+        "command": "npm run assets:restore -- --collection hil-transfer@2026-11-22 --to out/restores/hil-transfer-2026-11-22",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-transfer@2026-11-22 --from out/restores/hil-transfer-2026-11-22",
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "verification": {

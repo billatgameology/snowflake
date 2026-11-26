@@ -192,6 +192,10 @@ describe("tracked NAS asset catalogue", () => {
       "bld-growth-dynamics@2026-10-21-v1": ["active", 2, 196_041_058],
       "warm-switch-recovery@2026-11-11": ["active", 103, 56_351_044],
       "hil-exploration@2026-11-18": ["active", 10, 4_180_556_927],
+      "hil-growth-dynamics@2026-10-21-v1": ["active", 4, 264_715_578],
+      "hil-adventures@2026-11-12": ["active", 4, 616_142_225],
+      "hil-onset-followup@2026-11-13": ["active", 4, 240_789_173],
+      "hil-transfer@2026-11-22": ["active", 8, 3_305_372_868],
     } as const;
 
     expect(Object.fromEntries(CATALOG.collections.map((collection) => [

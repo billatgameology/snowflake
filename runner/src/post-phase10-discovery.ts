@@ -646,8 +646,18 @@ export function runPostPhase10DiscoveryRow(
   options: RunDiscoveryRowOptions = {},
 ): DiscoveryTerminalResult {
   if (options.checkpoint === undefined) return runDiscoveryRow(candidate, outputDirectory, options);
+  const checkpoint = options.checkpoint;
+  return withCheckpointedDiscoveryRow(candidate, outputDirectory, run => run({ ...options, checkpoint }));
+}
+
+/** A staged worker retains the same exclusive row lease across its pause, observation and continuation. */
+export function withCheckpointedDiscoveryRow(
+  candidate: DiscoveryRow,
+  outputDirectory: string,
+  operation: (run: (options: RunDiscoveryRowOptions & { checkpoint: "create" | "resume" }) => DiscoveryTerminalResult) => DiscoveryTerminalResult,
+): DiscoveryTerminalResult {
   const release = acquireDiscoveryRowLease(resolve(outputDirectory));
-  try { return runDiscoveryRow(candidate, outputDirectory, options); } finally { release(); }
+  try { return operation(options => runDiscoveryRow(candidate, outputDirectory, options)); } finally { release(); }
 }
 
 function runDiscoveryRow(candidate: DiscoveryRow, outputDirectory: string, options: RunDiscoveryRowOptions): DiscoveryTerminalResult {

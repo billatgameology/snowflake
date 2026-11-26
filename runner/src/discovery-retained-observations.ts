@@ -11,6 +11,8 @@ export interface DiscoveryRetainedObservations {
   readonly centralAttachments?: {
     readonly maxHexRadiusCells: number;
     readonly absoluteZOffsets: readonly number[];
+    /** Save the converged boundary immediately before a matching attachment update. */
+    readonly retainBoundary?: boolean;
   };
 }
 
@@ -101,6 +103,7 @@ export function validateDiscoveryRetainedObservations(value: DiscoveryRetainedOb
   }
   const central = value.centralAttachments;
   if (central !== undefined && (!Number.isSafeInteger(central.maxHexRadiusCells) || central.maxHexRadiusCells < 0 ||
+    (central.retainBoundary !== undefined && typeof central.retainBoundary !== "boolean") ||
     !Array.isArray(central.absoluteZOffsets) || central.absoluteZOffsets.length === 0 ||
     central.absoluteZOffsets.some((z, i) => !Number.isSafeInteger(z) || z < 1 ||
       (i > 0 && z <= central.absoluteZOffsets[i - 1])))) throw new Error("invalid retained central attachment region");
@@ -130,7 +133,21 @@ export class DiscoveryRetainedObservationStore {
   }
 
   needsBoundary(historyActive: boolean | undefined): boolean {
-    return this.config.widthHistorySwitch && (historyActive === true || !existsSync(resolve(this.labels, "width-first-inactive.json")));
+    return this.config.centralAttachments?.retainBoundary === true ||
+      (this.config.widthHistorySwitch && (historyActive === true || !existsSync(resolve(this.labels, "width-first-inactive.json"))));
+  }
+
+  private retainBoundary(cycle: RetainedCycleObservation, trigger: string) {
+    const boundary = cycle.boundary;
+    if (boundary === undefined || boundary.rowId !== this.row.id ||
+      boundary.timing !== "after-converged-relaxation-before-surface-advance" ||
+      boundary.completedCycles !== cycle.tick - 1 || boundary.simTimeSeconds !== cycle.beforeTimeSeconds) {
+      throw new Error(`missing or shifted retained ${trigger} boundary map`);
+    }
+    const path = `captures/boundaries/cycle-${cycle.tick}.json`;
+    immutableJson(resolve(this.output, path), boundary);
+    const bytes = readFileSync(resolve(this.output, path));
+    return { path, bytes: bytes.length, sha256: digest(bytes) };
   }
 
   prepareInitial(): void {
@@ -150,17 +167,12 @@ export class DiscoveryRetainedObservationStore {
       const lastActive = cycle.historyActive === true && cycle.afterTimeSeconds >= cutoff;
       const firstInactive = cycle.historyActive === false && !existsSync(resolve(this.labels, "width-first-inactive.json"));
       if (lastActive || firstInactive) {
-        if (cycle.boundary === undefined || cycle.boundary.completedCycles !== cycle.tick - 1 ||
-          cycle.boundary.simTimeSeconds !== cycle.beforeTimeSeconds) throw new Error("missing or shifted retained switch boundary map");
         if (firstInactive && !existsSync(resolve(this.labels, "width-last-active.json"))) {
           throw new Error("first inactive observation is missing its retained active predecessor");
         }
-        const path = `captures/boundaries/cycle-${cycle.tick}.json`;
-        immutableJson(resolve(this.output, path), cycle.boundary);
-        const bytes = readFileSync(resolve(this.output, path));
         const kind = lastActive ? "width-last-active" : "width-first-inactive";
         intents.push({ kind, label: kind, ticks: pair, requestedAgeSeconds: cutoff,
-          boundary: { path, bytes: bytes.length, sha256: digest(bytes) } });
+          boundary: this.retainBoundary(cycle, "switch") });
       }
     }
     const region = this.config.centralAttachments;
@@ -171,7 +183,8 @@ export class DiscoveryRetainedObservationStore {
           region.absoluteZOffsets.includes(Math.abs(z));
       });
       if (central.length > 0) intents.push({ kind: "central-attachments", label: `central-attachments-cycle-${cycle.tick}`,
-        ticks: pair, centralAttachedIndices: central.map(({ index }) => index) });
+        ticks: pair, centralAttachedIndices: central.map(({ index }) => index),
+        ...(region.retainBoundary === true ? { boundary: this.retainBoundary(cycle, "central attachment") } : {}) });
     }
     if (cycle.terminalStopReason !== null) intents.push({ kind: "terminal", label: "terminal", ticks: [cycle.tick],
       terminalStopReason: cycle.terminalStopReason, terminalTiming: "last-committed-cycle-boundary" });
@@ -229,7 +242,8 @@ export class DiscoveryRetainedObservationStore {
     }
   }
 
-  private retainGeneration(tick: number): DiscoveryRetainedStateReference {
+  /** Pin an available complete generation before its rolling restart slot is reused. */
+  retainGeneration(tick: number): DiscoveryRetainedStateReference {
     const directory = `captures/generations/tick-${tick}`;
     const target = resolve(this.output, directory);
     if (!existsSync(target)) {

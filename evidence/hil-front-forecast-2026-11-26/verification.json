@@ -1,0 +1,505 @@
+{
+  "schema": "hil-front-forecast-2026-11-26-verification-v1",
+  "scope": "Prelaunch checks. Historical and operational witnesses do not score the thirteen prospective rows.",
+  "registeredProtocol": "4491436188f4ca5604f758af54f481291e108216",
+  "fullSuite": {
+    "startUtc": "2026-11-26T21:55:44.0952450Z",
+    "stdout": "out/hil-front-forecast-nov26-verification/full-test-20261126T135544093.stdout.log",
+    "command": "npm.cmd test",
+    "exitCode": 0,
+    "finishUtc": "2026-11-26T22:13:29.9166772Z",
+    "stderr": "out/hil-front-forecast-nov26-verification/full-test-20261126T135544093.stderr.log",
+    "summary": [
+      "Test Files  258 passed (258)",
+      "Tests  3154 passed | 23 skipped (3177)"
+    ],
+    "logFiles": [
+      {
+        "path": "out/hil-front-forecast-nov26-verification/full-test-20261126T135544093.stdout.log",
+        "bytes": 78704,
+        "sha256": "2de6c8ee9da7569e2868bc0f2736f737abce85bb683917263ff52f67f83bfe61"
+      },
+      {
+        "path": "out/hil-front-forecast-nov26-verification/full-test-20261126T135544093.stderr.log",
+        "bytes": 33067,
+        "sha256": "667d8a99627b9ff9e62c42712f7991ae44b1eb048a7f568b4b935054ad333a1a"
+      }
+    ]
+  },
+  "hostAdmission": {
+    "UTC": "2026-11-26T21:47:40.8747205Z",
+    "FreePhysicalGiB": 45.9,
+    "FreeCommitGiB": 42.71,
+    "FreeDiskGiB": 2771.21,
+    "LogicalProcessors": 24,
+    "PlannedNewWorkers": 13
+  },
+  "executableFiles": {
+    "runner/src/discovery-retained-observations.ts": "b38a9c6a1974ef5068a2ca3f162b8092984f8fc859ea3ff911c239e29db7ac79",
+    "runner/src/post-phase10-discovery.ts": "b629271e2b6a81139fbde74b1813104a1e19b81434d91ed15100da32c43e6f49",
+    "runner/test/discovery-retained-observations.test.ts": "ce702ad9e0c64671384c37292273e5319cca19251c3f9e52f224699650d3f5a6",
+    "scripts/start-hil-front-forecast-nov26.ps1": "7400779cb7711867303720e0cb09e66a27758bd0b927e286a3a4a412d820ca77",
+    "evidence/hil-front-forecast-2026-11-26/grade.mjs": "2ec610dcc316025ee9cbc40ddb95609cec45a21aaa2d029ef670f6643a3c4873",
+    "runner/src/hil-front-forecast-nov26-main.ts": "00f0edce241a691a55ee69041aaa20b571d5ba39a20917c8a45746ac0c7fdbba",
+    "runner/src/hil-front-forecast-nov26-roster.ts": "25ab05c37fd344a70efb95ed743a1df9ef107a7fd9183dd3391f453c46155846",
+    "runner/src/hil-front-forecast-score.ts": "42eaf7a5ce881d9c7c830da23e9ed3fa81541cfc300c1d9f2bc0fc29f84612d6",
+    "runner/src/hil-front-forecast-worker.ts": "d42397142d1a683fb2a2e35b3beeb6c97ac6b7f69a551ff7eb39815b97b31bbb",
+    "runner/test/hil-front-forecast-nov26.test.ts": "fe7ccc595fe6e6de76d08e0e10a5036fc7e98971b41f898c48c1a9575d64c577"
+  },
+  "observedRestart": {
+    "file": {
+      "path": "out/hil-front-forecast-nov26-verification/stage-witness-aR7VI7/verification.json",
+      "bytes": 7302,
+      "sha256": "f10f10c630b99654aea65a16fc764c1093507495305e697726fc3bac00125212"
+    },
+    "scientificRestart": {
+      "before": {
+        "tick": 3,
+        "solverSha256": "b66171cd0f2b90afcec3d248acdc3b37fa628ff00fca82793c3f6c1b4618ba1a"
+      },
+      "after": {
+        "tick": 3,
+        "solverSha256": "b66171cd0f2b90afcec3d248acdc3b37fa628ff00fca82793c3f6c1b4618ba1a"
+      },
+      "throughFinal": {
+        "tick": 8,
+        "solverSha256": "50c86b41e21562cc0fd4a42b22c00c0ea5a63aab01dc99107d227a1ddf087b4f"
+      },
+      "controlFinal": {
+        "tick": 8,
+        "solverSha256": "50c86b41e21562cc0fd4a42b22c00c0ea5a63aab01dc99107d227a1ddf087b4f"
+      },
+      "scientificEventCyclesMatched": 8,
+      "forecastReceiptSha256": "336812a87846165d4a9a32b551ec12806bae35114f12b6adc534cf2d083354fb",
+      "issuedAtUtc": "2026-11-26T21:48:33.816Z",
+      "scope": "secondary-other-stage",
+      "stageTicks": [
+        2,
+        3
+      ],
+      "reopenedFinalCycles": 8
+    },
+    "historicalAnchors": [
+      {
+        "id": "on13-hil-a-t4p5-w3-s4p25",
+        "ticks": [
+          433,
+          434
+        ],
+        "states": [
+          {
+            "tick": 433,
+            "simTimeSeconds": 7.999470841090065,
+            "directory": "captures/generations/tick-433",
+            "manifestSha256": "90c2c1fd828fdbb115563c193bad4bc9a1169236ee86bf98ec810eca785a8f94",
+            "solver": {
+              "bytes": 4459737,
+              "sha256": "40005f34987cf97dffaea6fa5c110909973e500523ca83317fe1eafe4624d82e"
+            }
+          },
+          {
+            "tick": 434,
+            "simTimeSeconds": 8.014894418318056,
+            "directory": "captures/generations/tick-434",
+            "manifestSha256": "9028276131b700cba3776028fb001cd1435de59dfd19092a62306e751b499d48",
+            "solver": {
+              "bytes": 4459737,
+              "sha256": "f3d49c48651a2920eaaaeab078de57db95f4380f6d5484bdbf98b96ffcd41438"
+            }
+          }
+        ],
+        "geometry": "reference-geometry-and-order",
+        "occupiedSha256": "e75ea1c0a90b10993fbee13fae069f5be9f070d74fb1321bf97995761696c906",
+        "positiveCandidates": 176,
+        "forecast": {
+          "additionalUpdates": 43,
+          "indices": [
+            124705,
+            124707,
+            124767,
+            124772,
+            124893,
+            124900,
+            125020,
+            125027,
+            125148,
+            125153,
+            125213,
+            125215,
+            141089,
+            141091,
+            141151,
+            141156,
+            141277,
+            141284,
+            141404,
+            141411,
+            141532,
+            141537,
+            141597,
+            141599
+          ],
+          "group": "lateral24",
+          "highestFillIndices": [
+            128992,
+            128993,
+            129055,
+            129057,
+            129119,
+            129120,
+            137184,
+            137185,
+            137247,
+            137249,
+            137311,
+            137312
+          ],
+          "highestGainIndices": [
+            128800,
+            128804,
+            129052,
+            129060,
+            129308,
+            129312,
+            136992,
+            136996,
+            137244,
+            137252,
+            137500,
+            137504
+          ]
+        },
+        "observed": {
+          "cycle": 477,
+          "sortedIndices": [
+            124705,
+            124707,
+            124767,
+            124772,
+            124893,
+            124900,
+            125020,
+            125027,
+            125148,
+            125153,
+            125213,
+            125215,
+            141089,
+            141091,
+            141151,
+            141156,
+            141277,
+            141284,
+            141404,
+            141411,
+            141532,
+            141537,
+            141597,
+            141599
+          ]
+        }
+      },
+      {
+        "id": "on13-hil-a-t4p5-w3-s4p5",
+        "ticks": [
+          432,
+          433
+        ],
+        "states": [
+          {
+            "tick": 432,
+            "simTimeSeconds": 7.999786269966444,
+            "directory": "captures/generations/tick-432",
+            "manifestSha256": "7c39234217d8fb12041a46403e7362d2449b5dff451bf827a5e525849e48eff3",
+            "solver": {
+              "bytes": 4459737,
+              "sha256": "c339094530544cac8c12e27a68cfc025bf3a0d88dcdae7782450d28652ceabe5"
+            }
+          },
+          {
+            "tick": 433,
+            "simTimeSeconds": 8.015210077222394,
+            "directory": "captures/generations/tick-433",
+            "manifestSha256": "46b3c5f9ca82c6b229e7c2f4d2c6cf37973a893fcc381638595ed06651e3e081",
+            "solver": {
+              "bytes": 4459737,
+              "sha256": "7951c9fa87a32aef4f9213d587b420145e4ead3cb7fb7f017c527a571951f1a1"
+            }
+          }
+        ],
+        "geometry": "reference-geometry-and-order",
+        "occupiedSha256": "e75ea1c0a90b10993fbee13fae069f5be9f070d74fb1321bf97995761696c906",
+        "positiveCandidates": 176,
+        "forecast": {
+          "additionalUpdates": 24,
+          "indices": [
+            120736,
+            120738,
+            120862,
+            120866,
+            120990,
+            120992,
+            145312,
+            145314,
+            145438,
+            145442,
+            145566,
+            145568
+          ],
+          "group": "axial12",
+          "highestFillIndices": [
+            120736,
+            120738,
+            120862,
+            120866,
+            120990,
+            120992,
+            145312,
+            145314,
+            145438,
+            145442,
+            145566,
+            145568
+          ],
+          "highestGainIndices": [
+            128800,
+            128804,
+            129052,
+            129060,
+            129308,
+            129312,
+            136992,
+            136996,
+            137244,
+            137252,
+            137500,
+            137504
+          ]
+        },
+        "observed": {
+          "cycle": 457,
+          "sortedIndices": [
+            120736,
+            120738,
+            120862,
+            120866,
+            120990,
+            120992,
+            145312,
+            145314,
+            145438,
+            145442,
+            145566,
+            145568
+          ]
+        }
+      }
+    ]
+  },
+  "closure": {
+    "finished": "2026-11-26T22:03:37.435Z",
+    "checkpoint": "checkpoint-pause",
+    "matchedHistoricalCycles": 522,
+    "row": "on13-hil-a-t4p5-w3-s4p25",
+    "maps": [
+      {
+        "tick": 520,
+        "central": 12,
+        "preAdvanceSites": 284,
+        "sourceHash": "df1eb2edcbd56eb4385eaa595cad0c7452f3b6a14b62b35e8a89a2b2b186befd",
+        "beforeTime": 9.337039691348084,
+        "afterTime": 9.354357715729023
+      },
+      {
+        "tick": 521,
+        "central": 2,
+        "preAdvanceSites": 272,
+        "sourceHash": "761a98f5542b9d1f101bbc6aa1dd1256d5f469910fa81cdf9e51663a84f44217",
+        "beforeTime": 9.354357715729023,
+        "afterTime": 9.37167261877892
+      }
+    ],
+    "config": {
+      "ageSeconds": [
+        8
+      ],
+      "widthHistorySwitch": true,
+      "centralAttachments": {
+        "maxHexRadiusCells": 1,
+        "absoluteZOffsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "retainBoundary": true
+      }
+    },
+    "sourceHashes": {
+      "runner/src/discovery-retained-observations.ts": "b38a9c6a1974ef5068a2ca3f162b8092984f8fc859ea3ff911c239e29db7ac79",
+      "runner/src/post-phase10-discovery.ts": "b629271e2b6a81139fbde74b1813104a1e19b81434d91ed15100da32c43e6f49"
+    }
+  },
+  "grader": {
+    "file": {
+      "path": "out/fw26-grader-checks/20261126T215509664159Z/verification.json",
+      "bytes": 928,
+      "sha256": "2385be69d5e0213cfd4d11ad4993ec218f7b96ef7054c5409f04f539de7fdde5"
+    },
+    "checks": [
+      "uncommitted complete future event and partial tail ignored",
+      "published event then graded",
+      "wrong bound captured prefix rejected",
+      "13 row denominator and all incomplete pressure cohorts named",
+      "both pressure controls match original count, depth and +20 agreement",
+      "all eight matched A cohorts explicitly held unless all members complete including available historical sources",
+      "synthetic completed intermediate-pressure pair and three-pressure cohort use actual common age brackets",
+      "historical wrong-site/right-time and right-site/wrong-time mutations executed in anchor command"
+    ]
+  },
+  "independentReview": {
+    "reviewer": "Codex, GPT-6.2 Astra, shared parent context. Reviewer authored neither the forecast worker nor its author tests; participated in the earlier phase review.",
+    "utc": "2026-11-26T21:52:00.072Z",
+    "scope": "One bounded prelaunch operational and scientific read of the thirteen-case prospective producer, capture changes and fixtures. No experimental claim.",
+    "actualCli": {
+      "command": "runner/src/hil-front-forecast-nov26-main.ts list HIL",
+      "rosterSha256": "156108d17a32218e7b8c54a607675330e914424add0c9f97dd77692722e8f4bb",
+      "count": 13,
+      "unregisteredHostAndRowRejected": true
+    },
+    "historicalProducerInputs": [
+      {
+        "id": "adv12-hil-onset-t4p5-w3-s4p25",
+        "boundFilesRehashed": 14
+      },
+      {
+        "id": "adv12-hil-onset-t4p5-w3-s4p5",
+        "boundFilesRehashed": 14
+      },
+      {
+        "id": "on13-hil-a-t4p5-w3-s4p25",
+        "boundFilesRehashed": 19
+      },
+      {
+        "id": "on13-hil-a-t4p5-w3-s4p5",
+        "boundFilesRehashed": 19
+      },
+      {
+        "id": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8",
+        "boundFilesRehashed": 15
+      },
+      {
+        "id": "tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s8",
+        "boundFilesRehashed": 15
+      }
+    ],
+    "independentReexecution": [
+      {
+        "id": "on13-hil-a-t4p5-w3-s4p25",
+        "observedInputTicks": [
+          433,
+          434
+        ],
+        "registeredAbsoluteFutureStage": 434,
+        "positiveSites": 176,
+        "integerDelay": 43,
+        "tiedSites": 24,
+        "observedNextCycle": 477,
+        "observedSetEqualsProjection": true,
+        "highestFillExact": false,
+        "highestGainExact": false
+      },
+      {
+        "id": "on13-hil-a-t4p5-w3-s4p5",
+        "observedInputTicks": [
+          432,
+          433
+        ],
+        "registeredAbsoluteFutureStage": 434,
+        "positiveSites": 176,
+        "integerDelay": 24,
+        "tiedSites": 12,
+        "observedNextCycle": 457,
+        "observedSetEqualsProjection": true,
+        "highestFillExact": true,
+        "highestGainExact": false
+      }
+    ],
+    "checksRead": [
+      "Lease spans run, stage freeze and same-row resume. Two retained generation manifests and solver payloads, and both cumulative event-prefix hashes are checked before scoring; reconstruction checks both S-minus-one and S geometry and time. Atomic same-directory rename commits forecast before continuation. Already beyond the stage without a signed-off forecast or rolled-back published checkpoint fails closed.",
+      "Shared discovery code converges before evaluating boundary cells. Map is captured prior to the interface update, keyed to the cycle and previous simulation age. The post-advance central attachment event filters radius one in integer hex coordinates across signed offsets 1 through 28 and pins complete before/after state, kinetic and hole-fill events. Original and later layer survival is an endpoint-analysis responsibility.",
+      "Producer test compares real predecessor, post-issue and terminal restart outcomes and identical scientific event streams with uninterrupted N16 control; terminal unavailability, altered receipt, stage rollback and late issuance are exercised. Historical order path/geometry flags and integer ties/both single-variable baselines follow registration. The read reviews staged launch and instrumentation; thirteen new case outcomes remain unobserved."
+    ],
+    "operationalDependency": "Keep primary HIL HEAD on the launched clean producer while A workers issue forecasts and after that when resuming. Each A worker invokes the Git-bound solver again after the pause. Even a documentation-only commit before that second call can interrupt the worker. Store live status in ignored paths while workers continue.",
+    "limits": [
+      "The independent numeric reconstruction exercises two N64 historical age-8 state pairs against future events. One pair is ticks 432 to 433, distinct from the new absolute tick-434 routine. The other historical CFL has no retained complete fixed-stage pair for numeric backcasting. Exact stage eligibility in fresh cases, especially 868, is prospective.",
+      "No new producer row, full-suite reexecution or terminal grading in this review. The operator remains a numerical model. The parent assesses final grading implementation and the clean release."
+    ],
+    "closureEvidence": {
+      "artifactSha256": "7b5c46db283084cb7b23b303a1d1ae126eca8522fa508d13f7a1034214ca01cf",
+      "originalScientificEventCyclesReproducedByWitness": 522,
+      "independentlyInspectedSavedPair": [
+        {
+          "tick": 520,
+          "upperCenter": [
+            32,
+            32,
+            33
+          ],
+          "centralAttached": 12,
+          "geometricHoleFillCount": 0,
+          "independentlyCountedUpperCenterNeighbors": [
+            0,
+            1
+          ],
+          "mapTime": 9.337039691348084,
+          "postTime": 9.354357715729023,
+          "mapSha256": "df1eb2edcbd56eb4385eaa595cad0c7452f3b6a14b62b35e8a89a2b2b186befd"
+        },
+        {
+          "tick": 521,
+          "upperCenter": [
+            32,
+            32,
+            33
+          ],
+          "centralAttached": 2,
+          "geometricHoleFillCount": 2,
+          "independentlyCountedUpperCenterNeighbors": [
+            6,
+            1
+          ],
+          "mapTime": 9.354357715729023,
+          "postTime": 9.37167261877892,
+          "mapSha256": "761a98f5542b9d1f101bbc6aa1dd1256d5f469910fa81cdf9e51663a84f44217"
+        }
+      ]
+    },
+    "verdict": "No scientific or operational implementation defect found that requires changing these thirteen inputs, the forecast, or their captures. Keep the source commit fixed as recorded; full repository suite and release authority remain with parent.",
+    "completedUtc": "2026-11-26T22:03:50.600Z"
+  }
+}

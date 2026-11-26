@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { decodeDiscoveryResumeCheckpoint } from "@vcc/core";
 import { LKSolver } from "@vcc/solver-cpu";
 import { POST_PHASE10_SMOKE_ROWS, runPostPhase10DiscoveryRow, type DiscoveryRow } from "../src/post-phase10-discovery.ts";
-import { type DiscoveryRetainedObservation, type DiscoveryRetainedObservations } from "../src/discovery-retained-observations.ts";
+import { type DiscoveryRetainedBoundary, type DiscoveryRetainedObservation, type DiscoveryRetainedObservations } from "../src/discovery-retained-observations.ts";
 
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 const directory = () => mkdtempSync(resolve(tmpdir(), "vcc-retained-observations-"));
@@ -95,10 +95,11 @@ describe("permanent discovery observations", () => {
     }
   });
 
-  it("captures each intersecting central attachment batch and independently checks its geometry", () => {
+  it.each([false, true])("captures central attachment batches with their requested boundary setting (%s)", (retainBoundary) => {
     const root = directory();
     const candidate = { ...row, maxSteps: 30, targetExtent: 15 };
-    const result = runPostPhase10DiscoveryRow(candidate, root, { checkpoint: "create", retainedObservations: config });
+    const observations = retainBoundary ? { ...config, centralAttachments: { ...config.centralAttachments!, retainBoundary } } : config;
+    const result = runPostPhase10DiscoveryRow(candidate, root, { checkpoint: "create", retainedObservations: observations });
     expect(result.integrityErrors).toEqual([]);
     const initial = solver(root, label(root, "initial").states[0]);
     const intersects = (coords: number[]) => {
@@ -114,6 +115,20 @@ describe("permanent discovery observations", () => {
       expect(capture.centralAttachedIndices).toEqual(event.attached.filter((cell: { coords: number[] }) => intersects(cell.coords))
         .map((cell: { index: number }) => cell.index));
       const before = solver(root, capture.states[0]), after = solver(root, capture.states[1]);
+      expect(capture.boundary !== undefined).toBe(retainBoundary);
+      if (capture.boundary !== undefined) {
+        const boundary: DiscoveryRetainedBoundary = json(resolve(root, capture.boundary.path));
+        expect(boundary.completedCycles).toBe(before.tick);
+        expect(boundary.simTimeSeconds).toBe(before.simTimeSeconds);
+        expect(boundary.attachedCount).toBe(before.attachedCount);
+        expect(before.relaxField().converged).toBe(true);
+        expect(boundary.cells.map((cell) => cell.index)).toEqual([...before.boundaryCells()]);
+        for (const index of capture.centralAttachedIndices!) {
+          expect(boundary.cells.find((cell) => cell.index === index)).toMatchObject({
+            fill: before.f[index], neighborCounts: before.neighborCounts(index), ...before.boundaryState(index),
+          });
+        }
+      }
       for (const index of capture.centralAttachedIndices!) {
         expect(before.a[index]).toBe(0); expect(after.a[index]).toBe(1);
       }

@@ -1,0 +1,1449 @@
+{
+  "scope": "Read-only deterministic model comparison; completed November 18/22 source rosters. No rule refitted. Interval survival is continuous witness retention through extent 29.",
+  "units": "Seconds since seed except the explicitly labeled switch+20 s bracket; fill is the dimensionless LK filled fraction. Signed layer z and integer hex radius are in cells at 0.35 micrometres per cell. A side tip is the occupied axial envelope. Depth is the difference in side-tip and open-layer position.",
+  "subjectId": "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6",
+  "closestHistoryControlId": "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s4p5",
+  "forecastAtIssue": {
+    "id": "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6",
+    "count": 4,
+    "volumeSites": 28,
+    "forecast": "predict-loss",
+    "volumeForecast": "predict-loss",
+    "openAt20": 4,
+    "openAtSize": 4,
+    "forecastSha256": "737d2836645a65e23b75e6eaa503dae3b0c3a7502f65e0da18e42f948062766c",
+    "secondsBeforeResultWrite": 20540.138662576675
+  },
+  "frozenCutoffThresholds": {
+    "minimumSignedLayers": 6,
+    "minimumEnclosedSites": 42
+  },
+  "interpretation": [
+    "Exactly the same counts (4 signed open layers, 28 enclosed sites) led to opposite outcomes within the same temperature, supersaturation, pressure, seed and timestep, changing only preparation duration. Changing either threshold cannot separate this pair.",
+    "The long preparation had already lost the innermost pair and formed a new outer pair at its own cutoff. The shared pair at absolute layer 2 also diverged. Near physical age 6 the two inner rings at that layer were filled to very different fractions. These observations distinguish histories that the cutoff totals collapse.",
+    "The first differing sets by batch rank occurred on a common 171-site geometry. The surviving case advanced the registered 12 axial sites; the control advanced six equatorial sites. The 223-site nine-batch stage and registered 24-site lateral alternative from the new −4.5 C protocol differ from this setting. Only the shorter trajectory retained a complete state at the common 171-site geometry; an equivalent two-history pre-event rate comparison is unavailable.",
+    "The four-plane, 28-site survivor is a counterexample to treating six planes or 42 sites as necessary for survival in this model. Both frozen rules are empirical classifiers. The natural mechanism and the transfer of this event ordering to other conditions remain open."
+  ],
+  "recovery": [
+    "docs/nas-assets/manifests/hil-transfer/2026-11-22.json (tr22-campaign and phase-review payloads)",
+    "docs/nas-assets/manifests/hil-exploration/2026-11-18.json (ex18-campaign payload)"
+  ],
+  "recipeSha256": "47372d75ce0806ce3612b9183e29cec591f571193b23df1b61c4e00af68fc45c",
+  "preterminalFile": {
+    "path": "evidence/phase10-review-2026-11-26/preterminal-score.json",
+    "sha256": "95e5e97f899a5a8efbd8982ac1e3351b0ad49637f9c8851294d37f197854724b",
+    "bytes": 7546
+  },
+  "sourceIndex": {
+    "out/hil-review-nov25/opening-prediction/nov18.json": {
+      "sha256": "1c7a76e2e42a162b073bb01dfafd0aef24d715e356e0a872e9ba5f0136728f90",
+      "bytes": 164355
+    },
+    "out/hil-review-nov25/opening-prediction/nov22-terminal180.json": {
+      "sha256": "76075c0e118a8afb6666943d477392a48aa7d98d44f2d8d6b34dcc3550bb6ca5",
+      "bytes": 140796
+    }
+  },
+  "oneFactorExtent29Census": [
+    [
+      "ex18-hil-b-t5-f0p1-pnormal-r2-h1-w3-s6",
+      [
+        [
+          "tempC",
+          -5
+        ]
+      ]
+    ],
+    [
+      "ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s6",
+      [
+        [
+          "sigmaInfinity",
+          0.00604
+        ]
+      ]
+    ],
+    [
+      "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s3",
+      [
+        [
+          "cutoff",
+          3
+        ]
+      ]
+    ],
+    [
+      "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s4p5",
+      [
+        [
+          "cutoff",
+          4.5
+        ]
+      ]
+    ],
+    [
+      "tr22-hil-c-t3p5-q0p005-pnormal-r2-h1-w3-s6",
+      [
+        [
+          "tempC",
+          -3.5
+        ]
+      ]
+    ],
+    [
+      "tr22-hil-c-t4-q0p005-pnormal-r2-h1-w3-s6",
+      [
+        [
+          "tempC",
+          -4
+        ]
+      ]
+    ],
+    [
+      "tr22-hil-c-t4p5-q0p005-pnormal-r2-h1-w3-s6",
+      [
+        [
+          "tempC",
+          -4.5
+        ]
+      ]
+    ],
+    [
+      "tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w3-s6",
+      [
+        [
+          "tempC",
+          -5.5
+        ]
+      ]
+    ],
+    [
+      "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6",
+      []
+    ],
+    [
+      "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s6",
+      [
+        [
+          "experimentalBasalWidthCells",
+          4
+        ]
+      ]
+    ]
+  ],
+  "pairedEarlyPrefix": {
+    "throughCycle": 290,
+    "cutoffSeconds": 4.506781975447477,
+    "sameScientificEventClockAndAttachmentsThroughCutoff": true,
+    "occupiedSha256": "0dcdaa2cd8aeb5cdfc312c6a1c38fa4c077c73ec88bda709f222054c4e9d7425",
+    "fillSha256": "bd718133c1bda615ff4bd4abc6c13d156c418e34da99b198d81152edd2dd0c22",
+    "firstDivergentNonemptyAttachmentBatch": {
+      "sixSecond": {
+        "tick": 342,
+        "seconds": 5.1615280297543125,
+        "count": 157,
+        "halfAxialCells": 2,
+        "hexRadiusCells": 3,
+        "attachmentIndices": [
+          128992,
+          128993,
+          129055,
+          129057,
+          129119,
+          129120,
+          137184,
+          137185,
+          137247,
+          137249,
+          137311,
+          137312
+        ]
+      },
+      "shorter": {
+        "tick": 327,
+        "seconds": 4.922904356961258,
+        "count": 157,
+        "halfAxialCells": 2,
+        "hexRadiusCells": 3,
+        "attachmentIndices": [
+          128992,
+          128993,
+          129055,
+          129057,
+          129119,
+          129120,
+          137184,
+          137185,
+          137247,
+          137249,
+          137311,
+          137312
+        ]
+      }
+    },
+    "firstDifferentIndexSetByBatchRank": {
+      "nonemptyBatchSinceSeed": 13,
+      "sixSecond": {
+        "tick": 355,
+        "seconds": 5.336448104292665,
+        "count": 183,
+        "halfAxialCells": 3,
+        "hexRadiusCells": 3,
+        "attachmentIndices": [
+          120736,
+          120738,
+          120862,
+          120866,
+          120990,
+          120992,
+          145312,
+          145314,
+          145438,
+          145442,
+          145566,
+          145568
+        ]
+      },
+      "shorter": {
+        "tick": 383,
+        "seconds": 6.030794179638864,
+        "count": 177,
+        "halfAxialCells": 2,
+        "hexRadiusCells": 4,
+        "attachmentIndices": [
+          132898,
+          133022,
+          133028,
+          133276,
+          133282,
+          133406
+        ]
+      },
+      "priorCommonOccupancySha256": "0c339a65d1702f06ebbff904a36f007b3108fd0a85edfbc7b2fbd2c81e350b8a",
+      "priorCommonAttachedCount": 171,
+      "retainedPriorCommonGeometryTicks": {
+        "shorter": [
+          381,
+          382
+        ],
+        "sixSecond": []
+      },
+      "sixSecondHexRadiusAndAbsZ": [
+        "2,3"
+      ],
+      "shorterHexRadiusAndAbsZ": [
+        "4,0"
+      ],
+      "registeredReference": {
+        "path": "evidence/hil-front-forecast-2026-11-26/registered-comparisons.json",
+        "sha256": "1e65b6a83164041e2434ae66a3b1a4fca025d6adac9d888f06749d94bc2d26a2",
+        "bytes": 15096,
+        "sixSecondEqualsAxial12": true,
+        "shorterEqualsLateral24": false
+      }
+    }
+  },
+  "rows": {
+    "ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s6": {
+      "changedInput": [
+        [
+          "sigmaInfinity",
+          0.00604
+        ]
+      ],
+      "source": {
+        "summaryPath": "out/hil-exploration-analysis-20261122/c-t6/warm-retained.json",
+        "summarySha256": "3d21ec7e672f5a29190acabc28c3301829861e49ba035891464914efdbe4e92d",
+        "events": {
+          "path": "out/hil-exploration-nov18/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s6/events.jsonl",
+          "bytes": 11358803,
+          "sha256": "b7ec94cf3f8009ab8ccda11393d36d226d5c83e99782eab200a528ea6c98e758"
+        },
+        "spec": {
+          "path": "out/hil-exploration-nov18/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s6/spec.json",
+          "bytes": 1507,
+          "sha256": "22ff43b1a39d40d41e20fcf02b2067c363d59fddc5b654965626f33349ea2b47"
+        },
+        "result": {
+          "path": "out/hil-exploration-nov18/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s6/result.json",
+          "bytes": 2403,
+          "sha256": "d2bf704b559a8acf615212947fa0b37dd1a05c40d7d7528bb8222f822eda21d2"
+        }
+      },
+      "cutoff": {
+        "tick": 504,
+        "seconds": 6.003667976528516,
+        "count": 327,
+        "halfAxialCells": 3,
+        "hexRadiusCells": 4,
+        "nOriginals": 4,
+        "offsets": [
+          -3,
+          -2,
+          2,
+          3
+        ],
+        "enclosedSites": 28
+      },
+      "postSwitch20SecondBrackets": [
+        {
+          "tick": 1913,
+          "seconds": 26.001544314770424,
+          "count": 3219,
+          "halfAxialCells": 7,
+          "hexRadiusCells": 8,
+          "survivingOriginals": 4
+        },
+        {
+          "tick": 1914,
+          "seconds": 26.046229929085495,
+          "count": 3231,
+          "halfAxialCells": 7,
+          "hexRadiusCells": 9,
+          "survivingOriginals": 4
+        }
+      ],
+      "endpoint": {
+        "tick": 3344,
+        "seconds": 54.48972061484802,
+        "count": 11469,
+        "halfAxialCells": 10,
+        "hexRadiusCells": 14,
+        "extent": 29,
+        "survivingOriginals": 4,
+        "maxStraightOpenDepthAtTerminalUm": 2.8,
+        "newlyEstablishedSignedIntervals": 14,
+        "newSignedIntervalsStillOpen": 14
+      },
+      "originalAndNeighborIntervalPairs": [
+        {
+          "absOffset": 2,
+          "start": [
+            204,
+            2.6875833969726926
+          ],
+          "end": null,
+          "origin": "open-at-cutoff-boundary",
+          "tipAdvanceFromReferenceUm": 2.4499999999999997,
+          "axisOccupiedOnLoss": null
+        },
+        {
+          "absOffset": 3,
+          "start": [
+            363,
+            4.457464768326011
+          ],
+          "end": null,
+          "origin": "open-at-cutoff-boundary",
+          "tipAdvanceFromReferenceUm": 2.4499999999999997,
+          "axisOccupiedOnLoss": null
+        }
+      ],
+      "firstTipAt3Or4": [
+        {
+          "tick": 349,
+          "seconds": 4.291316660405336,
+          "count": 169,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 3
+        },
+        {
+          "tick": 563,
+          "seconds": 6.649520294914111,
+          "count": 387,
+          "halfAxialCells": 4,
+          "hexRadiusCells": 4
+        }
+      ],
+      "firstHexRadius4": {
+        "tick": 357,
+        "seconds": 4.39057921180167,
+        "count": 175,
+        "halfAxialCells": 3,
+        "hexRadiusCells": 4
+      },
+      "negativeAndPositivePlaneFieldsEqual": true,
+      "intervalSymmetry": "Each entry in the interval list describes both the lower negative and upper positive plane with matching start/end cycles.",
+      "retainedFrames": [
+        {
+          "name": "cut",
+          "tick": 504,
+          "seconds": 6.003667976528516,
+          "location": "captures/generations/tick-504",
+          "manifestSha256": "b57f20eebb976c653e3c41547c74039579d31182ac891458b04cbfe221f338d1",
+          "solver": {
+            "bytes": 4459881,
+            "sha256": "15b9b1c20e4f1fc96716384c35226fbbfc7ea5651e41118ddd8b9cd9b9989a0f"
+          },
+          "occupiedSha256": "ec83f50dfa6a3608fab70cc4ad9d8b2b6a3559c8a90271ac033b747e0efc6da0",
+          "fillSha256": "963a1066b3e09e6129548ab953d3df23de63eb3a8e3d84d26c25ea1642533f4e"
+        }
+      ]
+    },
+    "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s3": {
+      "changedInput": [
+        [
+          "cutoff",
+          3
+        ]
+      ],
+      "source": {
+        "summaryPath": "out/hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-cc098a2cf05f/warm-retained.json",
+        "summarySha256": "6e9f31eb691253e62a0ea1de1a19c6e27bbf9bfe0f61e18c1b194d075abd1ec4",
+        "events": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s3/events.jsonl",
+          "bytes": 10627016,
+          "sha256": "cd8ae1400c7240556c9227027097f1cac33f85a34677a0182df4ffd0176396ba"
+        },
+        "spec": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s3/spec.json",
+          "bytes": 1523,
+          "sha256": "c237560f74314eadad19c5aeca74030b27ce94254558561395e163b29c56263f"
+        },
+        "result": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s3/result.json",
+          "bytes": 2405,
+          "sha256": "f74809ae012937080745af0a580e9b25c15b4e565eafe1ef2462951ead502613"
+        }
+      },
+      "cutoff": {
+        "tick": 170,
+        "seconds": 3.0007188616178766,
+        "count": 55,
+        "halfAxialCells": 1,
+        "hexRadiusCells": 3,
+        "nOriginals": 2,
+        "offsets": [
+          -1,
+          1
+        ],
+        "enclosedSites": 14
+      },
+      "postSwitch20SecondBrackets": [
+        {
+          "tick": 1346,
+          "seconds": 22.998436051378114,
+          "count": 1593,
+          "halfAxialCells": 5,
+          "hexRadiusCells": 7,
+          "survivingOriginals": 0
+        },
+        {
+          "tick": 1347,
+          "seconds": 23.01453610408068,
+          "count": 1593,
+          "halfAxialCells": 5,
+          "hexRadiusCells": 7,
+          "survivingOriginals": 0
+        }
+      ],
+      "endpoint": {
+        "tick": 3113,
+        "seconds": 67.81458208481145,
+        "count": 10417,
+        "halfAxialCells": 9,
+        "hexRadiusCells": 14,
+        "extent": 29,
+        "survivingOriginals": 0,
+        "maxStraightOpenDepthAtTerminalUm": 0,
+        "newlyEstablishedSignedIntervals": 16,
+        "newSignedIntervalsStillOpen": 0
+      },
+      "originalAndNeighborIntervalPairs": [
+        {
+          "absOffset": 1,
+          "start": [
+            83,
+            1.4913916459179266
+          ],
+          "end": [
+            215,
+            3.503355737395743
+          ],
+          "origin": "open-at-cutoff-boundary",
+          "tipAdvanceFromReferenceUm": 0.35,
+          "axisOccupiedOnLoss": true
+        }
+      ],
+      "firstTipAt3Or4": [
+        {
+          "tick": 578,
+          "seconds": 8.649406440398797,
+          "count": 317,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 4
+        },
+        {
+          "tick": 968,
+          "seconds": 15.2422078087717,
+          "count": 847,
+          "halfAxialCells": 4,
+          "hexRadiusCells": 6
+        }
+      ],
+      "firstHexRadius4": {
+        "tick": 380,
+        "seconds": 5.899203553647427,
+        "count": 191,
+        "halfAxialCells": 2,
+        "hexRadiusCells": 4
+      },
+      "negativeAndPositivePlaneFieldsEqual": true,
+      "intervalSymmetry": "Each entry in the interval list describes both the lower negative and upper positive plane with matching start/end cycles.",
+      "retainedFrames": [
+        {
+          "name": "cut",
+          "tick": 170,
+          "seconds": 3.0007188616178766,
+          "location": "captures/generations/tick-170",
+          "manifestSha256": "d31f9897aa9bce5bfd20012aa6fd219e02f04af9532c93adefae716fd9f8872a",
+          "solver": {
+            "bytes": 4459137,
+            "sha256": "9d72b08e4facd800e039a2fa2a220066f0beb0b7792616d66bc52523db38b60e"
+          },
+          "occupiedSha256": "454f57fb8280c2d7ec09f6da3121623be86126bd9164e47325c2f606e0a01b2f",
+          "fillSha256": "90f63f2b24bd9d9c0a8c1107e1bd87a606a10b6bcea35b28608bd312ee374a6a"
+        }
+      ]
+    },
+    "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s4p5": {
+      "changedInput": [
+        [
+          "cutoff",
+          4.5
+        ]
+      ],
+      "source": {
+        "summaryPath": "out/hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-1da407a4d379/warm-retained.json",
+        "summarySha256": "361bc109628ab822c063a5bcc1df733c80ff5eeb6d270313d059c9362b79ebb5",
+        "events": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s4p5/events.jsonl",
+          "bytes": 11127520,
+          "sha256": "84b5efc3082746fafd728511bee07480fe1b815b38ef4421b201d7c063a2da5e"
+        },
+        "spec": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s4p5/spec.json",
+          "bytes": 1529,
+          "sha256": "d6f9d807d6828fd959ff8f06b4e735a3ac1c143083cb196cdca647b2bcb06072"
+        },
+        "result": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s4p5/result.json",
+          "bytes": 2412,
+          "sha256": "0715a0003f6f92b833e1b3de00f6c84dab77c5fdae6dca4a70e10e46944ed145"
+        }
+      },
+      "cutoff": {
+        "tick": 290,
+        "seconds": 4.506781975447477,
+        "count": 145,
+        "halfAxialCells": 2,
+        "hexRadiusCells": 3,
+        "nOriginals": 4,
+        "offsets": [
+          -2,
+          -1,
+          1,
+          2
+        ],
+        "enclosedSites": 28
+      },
+      "postSwitch20SecondBrackets": [
+        {
+          "tick": 1483,
+          "seconds": 24.470184384052338,
+          "count": 1859,
+          "halfAxialCells": 5,
+          "hexRadiusCells": 7,
+          "survivingOriginals": 0
+        },
+        {
+          "tick": 1484,
+          "seconds": 24.52397495442294,
+          "count": 1859,
+          "halfAxialCells": 5,
+          "hexRadiusCells": 7,
+          "survivingOriginals": 0
+        }
+      ],
+      "endpoint": {
+        "tick": 3249,
+        "seconds": 68.80617575346966,
+        "count": 10897,
+        "halfAxialCells": 10,
+        "hexRadiusCells": 14,
+        "extent": 29,
+        "survivingOriginals": 0,
+        "maxStraightOpenDepthAtTerminalUm": 0,
+        "newlyEstablishedSignedIntervals": 14,
+        "newSignedIntervalsStillOpen": 0
+      },
+      "originalAndNeighborIntervalPairs": [
+        {
+          "absOffset": 1,
+          "start": [
+            83,
+            1.4913916459179266
+          ],
+          "end": [
+            328,
+            4.93414299040673
+          ],
+          "origin": "open-at-cutoff-boundary",
+          "tipAdvanceFromReferenceUm": 0,
+          "axisOccupiedOnLoss": true
+        },
+        {
+          "absOffset": 2,
+          "start": [
+            194,
+            3.286366940043152
+          ],
+          "end": [
+            470,
+            7.108085290354353
+          ],
+          "origin": "open-at-cutoff-boundary",
+          "tipAdvanceFromReferenceUm": 0.35,
+          "axisOccupiedOnLoss": true
+        },
+        {
+          "absOffset": 3,
+          "start": [
+            419,
+            6.465144548392542
+          ],
+          "end": [
+            638,
+            9.207503757776442
+          ],
+          "origin": "new-post-cutoff-interval",
+          "tipAdvanceFromReferenceUm": 0,
+          "axisOccupiedOnLoss": true
+        },
+        {
+          "absOffset": 4,
+          "start": [
+            862,
+            12.818258398390379
+          ],
+          "end": [
+            937,
+            13.925458125966749
+          ],
+          "origin": "new-post-cutoff-interval",
+          "tipAdvanceFromReferenceUm": 0,
+          "axisOccupiedOnLoss": true
+        }
+      ],
+      "nearAxisAttachmentBatches": [
+        {
+          "tick": 327,
+          "seconds": 4.922904356961258,
+          "count": 157,
+          "halfAxialCells": 2,
+          "hexRadiusCells": 3,
+          "groups": {
+            "1,1,rough": 12
+          }
+        },
+        {
+          "tick": 328,
+          "seconds": 4.93414299040673,
+          "count": 159,
+          "halfAxialCells": 2,
+          "hexRadiusCells": 3,
+          "groups": {
+            "1,0,rough": 2
+          }
+        },
+        {
+          "tick": 469,
+          "seconds": 7.095860068751194,
+          "count": 297,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 4,
+          "groups": {
+            "2,1,rough": 12
+          }
+        },
+        {
+          "tick": 470,
+          "seconds": 7.108085290354353,
+          "count": 299,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 4,
+          "groups": {
+            "2,0,rough": 2
+          }
+        },
+        {
+          "tick": 637,
+          "seconds": 9.195594033207822,
+          "count": 413,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 4,
+          "groups": {
+            "3,1,rough": 12
+          }
+        },
+        {
+          "tick": 638,
+          "seconds": 9.207503757776442,
+          "count": 415,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 4,
+          "groups": {
+            "3,0,rough": 2
+          }
+        }
+      ],
+      "firstTipAt3Or4": [
+        {
+          "tick": 406,
+          "seconds": 6.30058075142182,
+          "count": 213,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 4
+        },
+        {
+          "tick": 859,
+          "seconds": 12.770655841782329,
+          "count": 649,
+          "halfAxialCells": 4,
+          "hexRadiusCells": 5
+        }
+      ],
+      "firstHexRadius4": {
+        "tick": 383,
+        "seconds": 6.030794179638864,
+        "count": 177,
+        "halfAxialCells": 2,
+        "hexRadiusCells": 4
+      },
+      "negativeAndPositivePlaneFieldsEqual": true,
+      "intervalSymmetry": "Each entry in the interval list describes both the lower negative and upper positive plane with matching start/end cycles.",
+      "retainedFrames": [
+        {
+          "name": "age4.5",
+          "tick": 290,
+          "seconds": 4.506781975447477,
+          "location": "captures/generations/tick-290",
+          "manifestSha256": "97fcb26a4499070d42a4bb7a9116b8feee1df28cd7e5123d86e3a38bd2daf943",
+          "solver": {
+            "bytes": 4459521,
+            "sha256": "6c9f643cbc4c775ca854ff7c0832c8efa3b1e6fbcdb53fe28820c6074d374c47"
+          },
+          "occupiedSha256": "0dcdaa2cd8aeb5cdfc312c6a1c38fa4c077c73ec88bda709f222054c4e9d7425",
+          "fillSha256": "bd718133c1bda615ff4bd4abc6c13d156c418e34da99b198d81152edd2dd0c22",
+          "nearAxisFields": [
+            {
+              "offset": 1,
+              "axisOccupied": 0,
+              "axisFill": 0.6322492046511281,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.9545582229158439
+            },
+            {
+              "offset": 2,
+              "axisOccupied": 0,
+              "axisFill": 0,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.19027783471868645
+            },
+            {
+              "offset": 3,
+              "axisOccupied": 0,
+              "axisFill": 0,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0
+            }
+          ]
+        },
+        {
+          "name": "age6",
+          "tick": 382,
+          "seconds": 6.003055675372203,
+          "location": "captures/generations/tick-382",
+          "manifestSha256": "6207f63eb7f652e91cf6651f1ce76008a6c30d4271ec505a266784ae236a787d",
+          "solver": {
+            "bytes": 4459521,
+            "sha256": "213827f4e6490c28d9acd44da1e8db6be4016bb4f63e2253e53d89efbde209bc"
+          },
+          "occupiedSha256": "0c339a65d1702f06ebbff904a36f007b3108fd0a85edfbc7b2fbd2c81e350b8a",
+          "fillSha256": "6296d9404c9f0bfcc46cd6977cda58dbc1b47995bc96bad971eef18d60579118",
+          "nearAxisFields": [
+            {
+              "offset": 1,
+              "axisOccupied": 1,
+              "axisFill": 1,
+              "eachInnerRingOccupied": 1,
+              "eachInnerRingFill": 1
+            },
+            {
+              "offset": 2,
+              "axisOccupied": 0,
+              "axisFill": 0.03937219810780797,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.7742333271747379
+            },
+            {
+              "offset": 3,
+              "axisOccupied": 0,
+              "axisFill": 0,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0
+            }
+          ]
+        },
+        {
+          "name": "age8",
+          "tick": 540,
+          "seconds": 8.011496403198848,
+          "location": "captures/generations/tick-540",
+          "manifestSha256": "7af52fcb62eba23b42c592be513813395880b088bd0b906fd37d1dd61aacce98",
+          "solver": {
+            "bytes": 4459833,
+            "sha256": "54a0872d560406ecebd4d0358140f59b6eab72714608bf08eae6df23a517e5ad"
+          },
+          "occupiedSha256": "2bdc266e53d1cba73552b89c1b2794102c91c90fa53ebe215432567b603cd6f0",
+          "fillSha256": "0a70c7dec733f3c94aaf09d76b434363e58473b7232938b5a0e057c554c1d4d3",
+          "nearAxisFields": [
+            {
+              "offset": 1,
+              "axisOccupied": 1,
+              "axisFill": 1,
+              "eachInnerRingOccupied": 1,
+              "eachInnerRingFill": 1
+            },
+            {
+              "offset": 2,
+              "axisOccupied": 1,
+              "axisFill": 1,
+              "eachInnerRingOccupied": 1,
+              "eachInnerRingFill": 1
+            },
+            {
+              "offset": 3,
+              "axisOccupied": 0,
+              "axisFill": 0.020777155229161105,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.5053183012254937
+            }
+          ]
+        },
+        {
+          "name": "terminal",
+          "tick": 3249,
+          "seconds": 68.80617575346966,
+          "location": "captures/generations/tick-3249",
+          "manifestSha256": "cc1af680dab97ae6a213d29d5ea93436b830191448bc49af638a7eba85e4da40",
+          "solver": {
+            "bytes": 4470129,
+            "sha256": "3f2c59584501fe46ade877e2bb93e1d9352f07a9396d1ec2a3e5143d22e4fd82"
+          },
+          "occupiedSha256": "b43b69a71fb7d5b972cafef1d76a4453d65c1dfbdbbf7eb70e5aab4cf212e4df",
+          "fillSha256": "5b3e719f4f8b1cbb8481538da2c0294eab5b0708a014b62856f125ebebca3093",
+          "nearAxisFields": [
+            {
+              "offset": 1,
+              "axisOccupied": 1,
+              "axisFill": 1,
+              "eachInnerRingOccupied": 1,
+              "eachInnerRingFill": 1
+            },
+            {
+              "offset": 2,
+              "axisOccupied": 1,
+              "axisFill": 1,
+              "eachInnerRingOccupied": 1,
+              "eachInnerRingFill": 1
+            },
+            {
+              "offset": 3,
+              "axisOccupied": 1,
+              "axisFill": 1,
+              "eachInnerRingOccupied": 1,
+              "eachInnerRingFill": 1
+            }
+          ]
+        }
+      ]
+    },
+    "tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w3-s6": {
+      "changedInput": [
+        [
+          "tempC",
+          -5.5
+        ]
+      ],
+      "source": {
+        "summaryPath": "out/hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-132e7b13bf07/warm-retained.json",
+        "summarySha256": "6bbafd321600a3f536f4b97ae6607c40bace5f6c864af2383c148e18360b783c",
+        "events": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w3-s6/events.jsonl",
+          "bytes": 11343171,
+          "sha256": "2d4706875c103d66dd34c8b42436f23f896adad33186ac20c41487de7b7f1011"
+        },
+        "spec": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w3-s6/spec.json",
+          "bytes": 1527,
+          "sha256": "240cbeaf220e17dd18da879af48f38954b973204def3c70e079174c733b8adca"
+        },
+        "result": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w3-s6/result.json",
+          "bytes": 2407,
+          "sha256": "046c7d73c56d0ce0ad9afd83ead36969262383868276cbf58cfad862817bf9ae"
+        }
+      },
+      "cutoff": {
+        "tick": 433,
+        "seconds": 6.004470556161118,
+        "count": 235,
+        "halfAxialCells": 3,
+        "hexRadiusCells": 4,
+        "nOriginals": 6,
+        "offsets": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "enclosedSites": 42
+      },
+      "postSwitch20SecondBrackets": [
+        {
+          "tick": 1737,
+          "seconds": 26.00013056578588,
+          "count": 2725,
+          "halfAxialCells": 6,
+          "hexRadiusCells": 8,
+          "survivingOriginals": 6
+        },
+        {
+          "tick": 1738,
+          "seconds": 26.014010637814483,
+          "count": 2737,
+          "halfAxialCells": 6,
+          "hexRadiusCells": 8,
+          "survivingOriginals": 6
+        }
+      ],
+      "endpoint": {
+        "tick": 3337,
+        "seconds": 62.33785890719027,
+        "count": 11443,
+        "halfAxialCells": 10,
+        "hexRadiusCells": 14,
+        "extent": 29,
+        "survivingOriginals": 6,
+        "maxStraightOpenDepthAtTerminalUm": 3.15,
+        "newlyEstablishedSignedIntervals": 14,
+        "newSignedIntervalsStillOpen": 14
+      },
+      "originalAndNeighborIntervalPairs": [
+        {
+          "absOffset": 1,
+          "start": [
+            83,
+            1.3051882391429919
+          ],
+          "end": null,
+          "origin": "open-at-cutoff-boundary",
+          "tipAdvanceFromReferenceUm": 2.4499999999999997,
+          "axisOccupiedOnLoss": null
+        },
+        {
+          "absOffset": 2,
+          "start": [
+            186,
+            2.846836379745522
+          ],
+          "end": null,
+          "origin": "open-at-cutoff-boundary",
+          "tipAdvanceFromReferenceUm": 2.4499999999999997,
+          "axisOccupiedOnLoss": null
+        },
+        {
+          "absOffset": 3,
+          "start": [
+            333,
+            4.703589212881626
+          ],
+          "end": null,
+          "origin": "open-at-cutoff-boundary",
+          "tipAdvanceFromReferenceUm": 2.4499999999999997,
+          "axisOccupiedOnLoss": null
+        }
+      ],
+      "firstTipAt3Or4": [
+        {
+          "tick": 318,
+          "seconds": 4.508671602221141,
+          "count": 157,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 3
+        },
+        {
+          "tick": 532,
+          "seconds": 7.201762037659847,
+          "count": 349,
+          "halfAxialCells": 4,
+          "hexRadiusCells": 4
+        }
+      ],
+      "firstHexRadius4": {
+        "tick": 380,
+        "seconds": 5.354834785523991,
+        "count": 187,
+        "halfAxialCells": 3,
+        "hexRadiusCells": 4
+      },
+      "negativeAndPositivePlaneFieldsEqual": true,
+      "intervalSymmetry": "Each entry in the interval list describes both the lower negative and upper positive plane with matching start/end cycles.",
+      "retainedFrames": [
+        {
+          "name": "cut",
+          "tick": 433,
+          "seconds": 6.004470556161118,
+          "location": "captures/generations/tick-433",
+          "manifestSha256": "0ed07d210e6edb1653a8d1a7983a53958ab4e4a3458f4b23be64bc7854ec2caa",
+          "solver": {
+            "bytes": 4459833,
+            "sha256": "e06dc60f6b77415eeb40a7f7460a7c37c1121e5933032ae2c317ec05a30c7c4e"
+          },
+          "occupiedSha256": "30bca0d91308ab08da2f82c181910cefff62b2a5236b4659eb3525d876fc4557",
+          "fillSha256": "7e1b7b89b23752746e02e4c52ccad993110b5e072822431ef23f657288f1633b"
+        }
+      ]
+    },
+    "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6": {
+      "changedInput": [],
+      "source": {
+        "summaryPath": "out/hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-132e7b13bf07/warm-retained.json",
+        "summarySha256": "6bbafd321600a3f536f4b97ae6607c40bace5f6c864af2383c148e18360b783c",
+        "events": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6/events.jsonl",
+          "bytes": 11247226,
+          "sha256": "be02886a088074c284d7083ba68a8c26cd3a0a3cc0f6feacb7244d6eebcbe6ab"
+        },
+        "spec": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6/spec.json",
+          "bytes": 1523,
+          "sha256": "0b17e28ee3b02a4135e32878c4da764b167344179df56bba9c79783404b6f295"
+        },
+        "result": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6/result.json",
+          "bytes": 2405,
+          "sha256": "8ad24e66ada54744d0f436c386f266d1e21947529801df8d0eb702323266fe0f"
+        }
+      },
+      "cutoff": {
+        "tick": 401,
+        "seconds": 6.003409254095924,
+        "count": 219,
+        "halfAxialCells": 3,
+        "hexRadiusCells": 3,
+        "nOriginals": 4,
+        "offsets": [
+          -3,
+          -2,
+          2,
+          3
+        ],
+        "enclosedSites": 28
+      },
+      "postSwitch20SecondBrackets": [
+        {
+          "tick": 1528,
+          "seconds": 25.993307921039154,
+          "count": 2031,
+          "halfAxialCells": 6,
+          "hexRadiusCells": 7,
+          "survivingOriginals": 4
+        },
+        {
+          "tick": 1529,
+          "seconds": 26.00917804726407,
+          "count": 2031,
+          "halfAxialCells": 6,
+          "hexRadiusCells": 7,
+          "survivingOriginals": 4
+        }
+      ],
+      "endpoint": {
+        "tick": 3315,
+        "seconds": 69.77107165086692,
+        "count": 11469,
+        "halfAxialCells": 10,
+        "hexRadiusCells": 14,
+        "extent": 29,
+        "survivingOriginals": 4,
+        "maxStraightOpenDepthAtTerminalUm": 2.8,
+        "newlyEstablishedSignedIntervals": 14,
+        "newSignedIntervalsStillOpen": 14
+      },
+      "originalAndNeighborIntervalPairs": [
+        {
+          "absOffset": 1,
+          "start": [
+            83,
+            1.4913916459179266
+          ],
+          "end": [
+            343,
+            5.174115234900117
+          ],
+          "origin": "ended-before-cutoff",
+          "tipAdvanceFromReferenceUm": null,
+          "axisOccupiedOnLoss": null
+        },
+        {
+          "absOffset": 2,
+          "start": [
+            194,
+            3.286366940043152
+          ],
+          "end": null,
+          "origin": "open-at-cutoff-boundary",
+          "tipAdvanceFromReferenceUm": 2.4499999999999997,
+          "axisOccupiedOnLoss": null
+        },
+        {
+          "absOffset": 3,
+          "start": [
+            367,
+            5.509950682608707
+          ],
+          "end": null,
+          "origin": "open-at-cutoff-boundary",
+          "tipAdvanceFromReferenceUm": 2.4499999999999997,
+          "axisOccupiedOnLoss": null
+        },
+        {
+          "absOffset": 4,
+          "start": [
+            710,
+            10.600003718143297
+          ],
+          "end": null,
+          "origin": "new-post-cutoff-interval",
+          "tipAdvanceFromReferenceUm": 2.0999999999999996,
+          "axisOccupiedOnLoss": null
+        }
+      ],
+      "nearAxisAttachmentBatches": [
+        {
+          "tick": 342,
+          "seconds": 5.1615280297543125,
+          "count": 157,
+          "halfAxialCells": 2,
+          "hexRadiusCells": 3,
+          "groups": {
+            "1,1,rough": 12
+          }
+        },
+        {
+          "tick": 343,
+          "seconds": 5.174115234900117,
+          "count": 159,
+          "halfAxialCells": 2,
+          "hexRadiusCells": 3,
+          "groups": {
+            "1,0,rough": 2
+          }
+        },
+        {
+          "tick": 692,
+          "seconds": 10.238802574232354,
+          "count": 411,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 4,
+          "groups": {
+            "3,1,rough": 12
+          }
+        }
+      ],
+      "firstTipAt3Or4": [
+        {
+          "tick": 355,
+          "seconds": 5.336448104292665,
+          "count": 183,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 3
+        },
+        {
+          "tick": 696,
+          "seconds": 10.406267333468449,
+          "count": 423,
+          "halfAxialCells": 4,
+          "hexRadiusCells": 4
+        }
+      ],
+      "firstHexRadius4": {
+        "tick": 422,
+        "seconds": 6.244620889667402,
+        "count": 225,
+        "halfAxialCells": 3,
+        "hexRadiusCells": 4
+      },
+      "negativeAndPositivePlaneFieldsEqual": true,
+      "intervalSymmetry": "Each entry in the interval list describes both the lower negative and upper positive plane with matching start/end cycles.",
+      "retainedFrames": [
+        {
+          "name": "age4.5",
+          "tick": 290,
+          "seconds": 4.506781975447477,
+          "location": "captures/generations/tick-290",
+          "manifestSha256": "015fbf9bf825f8a3d4cf51156ae9bb7b9bb1dce67b9c6dae0a15567ea2ed3965",
+          "solver": {
+            "bytes": 4459521,
+            "sha256": "47a0c1851a28c12b7b9e82e2bd5d703363340e74aa42f204d2ed3dfc26cba8dc"
+          },
+          "occupiedSha256": "0dcdaa2cd8aeb5cdfc312c6a1c38fa4c077c73ec88bda709f222054c4e9d7425",
+          "fillSha256": "bd718133c1bda615ff4bd4abc6c13d156c418e34da99b198d81152edd2dd0c22",
+          "nearAxisFields": [
+            {
+              "offset": 1,
+              "axisOccupied": 0,
+              "axisFill": 0.6322492046511281,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.9545582229158439
+            },
+            {
+              "offset": 2,
+              "axisOccupied": 0,
+              "axisFill": 0,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.19027783471868645
+            },
+            {
+              "offset": 3,
+              "axisOccupied": 0,
+              "axisFill": 0,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0
+            }
+          ]
+        },
+        {
+          "name": "age6",
+          "tick": 401,
+          "seconds": 6.003409254095924,
+          "location": "captures/generations/tick-401",
+          "manifestSha256": "5ff2f81a880980f8b95fcae0b6c768de9011c9a77503d4974abe2ec0c6f21efd",
+          "solver": {
+            "bytes": 4459809,
+            "sha256": "dbad66ab1365c9d7ffba80ca6b512781600881ceda5660be38c1bdb20375e63e"
+          },
+          "occupiedSha256": "ab43644e048bd3d0e349d1baa5d613df608a46222ccf0dfa9e7416c8ba85c18d",
+          "fillSha256": "2413101f1922b4737f70849adbe549be77f4472ed0643b8f3edf51a5df8ca6a9",
+          "nearAxisFields": [
+            {
+              "offset": 1,
+              "axisOccupied": 1,
+              "axisFill": 1,
+              "eachInnerRingOccupied": 1,
+              "eachInnerRingFill": 1
+            },
+            {
+              "offset": 2,
+              "axisOccupied": 0,
+              "axisFill": 0.033480900838596804,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.40370761973806657
+            },
+            {
+              "offset": 3,
+              "axisOccupied": 0,
+              "axisFill": 0,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.07305416953624852
+            }
+          ]
+        },
+        {
+          "name": "age8",
+          "tick": 567,
+          "seconds": 8.006771981560126,
+          "location": "captures/generations/tick-567",
+          "manifestSha256": "97e260b3bba57d41f6e1cdff4963aac2761a3d4864f3d872a1079c697a9cb36e",
+          "solver": {
+            "bytes": 4459977,
+            "sha256": "d34a206f7c302f3e6f09e36032f1346383dec2869741b6b8269629ffe0b36a7f"
+          },
+          "occupiedSha256": "112727c83a70349c372195c6d71e4fa5b67f2b335f0df084263290912964a423",
+          "fillSha256": "f5be7595890f505510206f0f52aaf419b0c091f7b33a0f3956fccdf31a7edff6",
+          "nearAxisFields": [
+            {
+              "offset": 1,
+              "axisOccupied": 1,
+              "axisFill": 1,
+              "eachInnerRingOccupied": 1,
+              "eachInnerRingFill": 1
+            },
+            {
+              "offset": 2,
+              "axisOccupied": 0,
+              "axisFill": 0.03348233086569344,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.6116330587309659
+            },
+            {
+              "offset": 3,
+              "axisOccupied": 0,
+              "axisFill": 0,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.5185335817293565
+            }
+          ]
+        },
+        {
+          "name": "terminal",
+          "tick": 3315,
+          "seconds": 69.77107165086692,
+          "location": "captures/generations/tick-3315",
+          "manifestSha256": "5950a4a194456e4ba1c5b4d64e3c243451b6ea591b7cebedb65b10307d5fc26d",
+          "solver": {
+            "bytes": 4470473,
+            "sha256": "f1a357809bceb5b21ca1e490c69ac4380de6f405497f70de3800480da8943505"
+          },
+          "occupiedSha256": "1f869a6c6dbe2f3d5615e815a9b6e8a5b7515b11cfb6d5667d03f2dc19e1cab6",
+          "fillSha256": "71825590a9dcdec8af023df0d87ec9b57c3a13dd74f1cae11809022f0e1ec1e0",
+          "nearAxisFields": [
+            {
+              "offset": 1,
+              "axisOccupied": 1,
+              "axisFill": 1,
+              "eachInnerRingOccupied": 1,
+              "eachInnerRingFill": 1
+            },
+            {
+              "offset": 2,
+              "axisOccupied": 0,
+              "axisFill": 0.0334835671270737,
+              "eachInnerRingOccupied": 0,
+              "eachInnerRingFill": 0.8574008457155202
+            },
+            {
+              "offset": 3,
+              "axisOccupied": 0,
+              "axisFill": 0,
+              "eachInnerRingOccupied": 1,
+              "eachInnerRingFill": 1
+            }
+          ]
+        }
+      ]
+    },
+    "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s6": {
+      "changedInput": [
+        [
+          "experimentalBasalWidthCells",
+          4
+        ]
+      ],
+      "source": {
+        "summaryPath": "out/hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-132e7b13bf07/warm-retained.json",
+        "summarySha256": "6bbafd321600a3f536f4b97ae6607c40bace5f6c864af2383c148e18360b783c",
+        "events": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s6/events.jsonl",
+          "bytes": 11229992,
+          "sha256": "2a360261c0d2923fb12462cc01f727274484b511a4836371b78857c795412697"
+        },
+        "spec": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s6/spec.json",
+          "bytes": 1523,
+          "sha256": "f314c054e7884bd7e671a1682f6a355bf268d63f5dc67bcbb97b91ac466db42b"
+        },
+        "result": {
+          "path": "out/hil-transfer-nov22/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s6/result.json",
+          "bytes": 2406,
+          "sha256": "41a8682bde7651bbc923f6eb01fc56b0a6ddd03b03fa8a1c4e1b2d772602581c"
+        }
+      },
+      "cutoff": {
+        "tick": 386,
+        "seconds": 6.010430712627267,
+        "count": 185,
+        "halfAxialCells": 2,
+        "hexRadiusCells": 3,
+        "nOriginals": 0,
+        "offsets": [],
+        "enclosedSites": 0
+      },
+      "postSwitch20SecondBrackets": [
+        {
+          "tick": 1491,
+          "seconds": 25.97739980063079,
+          "count": 1859,
+          "halfAxialCells": 5,
+          "hexRadiusCells": 7,
+          "survivingOriginals": 0
+        },
+        {
+          "tick": 1492,
+          "seconds": 26.0311903710559,
+          "count": 1859,
+          "halfAxialCells": 5,
+          "hexRadiusCells": 7,
+          "survivingOriginals": 0
+        }
+      ],
+      "endpoint": {
+        "tick": 3278,
+        "seconds": 69.11225742172365,
+        "count": 11353,
+        "halfAxialCells": 10,
+        "hexRadiusCells": 14,
+        "extent": 29,
+        "survivingOriginals": 0,
+        "maxStraightOpenDepthAtTerminalUm": 0,
+        "newlyEstablishedSignedIntervals": 16,
+        "newSignedIntervalsStillOpen": 2
+      },
+      "originalAndNeighborIntervalPairs": [],
+      "firstTipAt3Or4": [
+        {
+          "tick": 406,
+          "seconds": 6.342041799138521,
+          "count": 215,
+          "halfAxialCells": 3,
+          "hexRadiusCells": 4
+        },
+        {
+          "tick": 804,
+          "seconds": 11.99050778130442,
+          "count": 637,
+          "halfAxialCells": 4,
+          "hexRadiusCells": 5
+        }
+      ],
+      "firstHexRadius4": {
+        "tick": 390,
+        "seconds": 6.155746744065424,
+        "count": 191,
+        "halfAxialCells": 2,
+        "hexRadiusCells": 4
+      },
+      "negativeAndPositivePlaneFieldsEqual": true,
+      "intervalSymmetry": "Each entry in the interval list describes both the lower negative and upper positive plane with matching start/end cycles.",
+      "retainedFrames": [
+        {
+          "name": "cut",
+          "tick": 386,
+          "seconds": 6.010430712627267,
+          "location": "captures/generations/tick-386",
+          "manifestSha256": "6ad0a581667f2563f0c66bfa38d87a1803e2d995c2378ff09415632dd04f1729",
+          "solver": {
+            "bytes": 4459521,
+            "sha256": "04e2564786eefd125d08387b556639aed5d01abcd2f98ce7a7a09226256eafab"
+          },
+          "occupiedSha256": "f0c2fbdeced614105b1bb9b782bbc8b64960e558327d2a9c37e05cbc5aa9e64b",
+          "fillSha256": "3a1ec4db42ace19d5c141384fee4a3ca90a9fb5b90e612824f21fb47f24432d5"
+        }
+      ]
+    }
+  }
+}

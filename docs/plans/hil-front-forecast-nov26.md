@@ -1,7 +1,7 @@
 # HIL prospective attachment-order and pressure experiment
 
 - **Phase** 10 exploration, authorized under ADR 0062.
-- **Status** Protocol registered before implementation. Run after the November 22 transfer queue terminates; the existing fine rows use a separate fixed producer.
+- **Status** Registered 13-row successor to the completed November 22 batch. The separate fine rows remain on their original producer. The actual launch, source and row dispositions are recorded in the primary checkout under the paths below.
 - **Owner** HIL, primary main. The maker authorized an autonomous research review and a finite successor on this host.
 - **Durable inputs** [Ordered native roster](../../evidence/hil-front-forecast-2026-11-26/registered-roster.json), [forecast and comparisons](../../evidence/hil-front-forecast-2026-11-26/registered-comparisons.json), [historical control bindings](../../evidence/hil-front-forecast-2026-11-26/historical-inputs.json).
 
@@ -75,9 +75,16 @@ This wave advances when the fixed 13 rows have explicit dispositions, prospectiv
 ## Steps
 
 - [x] Register the thirteen scientific inputs, six control identities, two baseline scoring rules and stage-miss dispositions.
-- [ ] Implement the observation and two-stage worker using the existing discovery cycle, checkpoint and HIL queue.
-- [ ] Execute the interrupted-stage/capture witness and scientific checks, commit the clean producer, and dispatch.
+- [x] Implement the observation and two-stage worker using the existing discovery cycle, checkpoint and HIL queue.
+- [x] Execute the interrupted-stage, capture and scientific checks. [Verification](../../evidence/hil-front-forecast-2026-11-26/verification.json) records exact `npm.cmd test`, 258 passing files, 3,154 passing tests and 23 skips. A 522-cycle historical replay captured both the 12 first-ring sites and the two centers that attached on consecutive updates.
+- [ ] Dispatch the clean producer once. The operational launch and first advancing generations are captured in the primary checkout at `out/hil-front-forecast-nov26-controls/launch-verification.json` when available.
 - [ ] Collect prospective timing/group/size outcomes, score pressure and survival landmarks, and preserve output on NAS.
+
+## Operating the registered experiment
+
+From the primary HIL checkout, use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/start-hil-front-forecast-nov26.ps1 -Mode launch -Workers 13` once. The source, host, roster and actual invocation are in `out/hil-front-forecast-nov26/campaign.json`. The wrapper records its coordinator PID, timestamps, stdout, stderr and exit in `out/hil-front-forecast-nov26-controls/`. Each row has an individual event stream and a latest complete generation. A pause at the registered cycle is an intermediate forecast boundary. The row is terminal only after its final scientific stop is verified.
+
+Leave main at the campaign commit through all active work. After an actual interruption, check the campaign owner, row workers and last completed checkpoints. With the same clean producer and runtime, use the identical wrapper with `-Mode resume -Workers 13`. The forecast processor restores its issued artifact before passing the stage again. Independently score the committed observations with `node evidence/hil-front-forecast-2026-11-26/grade.mjs`. This command reads the last published event prefix for each row and prints JSON. Report primary and alternative stages, exact site set, timing, original opening at switch, +20-second fate and terminal fate separately. Keep all bulk states local during active execution and publish the completed collection under Rule 15 before moving or closing its owner.
 
 ## Tried and rejected
 
