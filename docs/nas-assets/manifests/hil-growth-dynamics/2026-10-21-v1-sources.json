@@ -1,0 +1,51 @@
+{
+  "collection": "hil-growth-dynamics@2026-10-21-v1",
+  "sources": [
+    {
+      "label": "hil-gd21-campaign",
+      "root": "C:\\Users\\biao3\\.codex\\worktrees\\hil-growth-dynamics-oct21\\snowflake\\out",
+      "include": [
+        "hil-growth-dynamics-oct21",
+        "hil-growth-dynamics-control",
+        "hil-growth-dynamics-oct21-controls"
+      ],
+      "state": "quiescent, producer 2f2d605"
+    },
+    {
+      "label": "hil-gd21-analysis",
+      "root": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out",
+      "include": [
+        "hil-results-review-2026-11-11",
+        "hil-growth-dynamics-status-2026-10-23"
+      ],
+      "state": "quiescent; complete Nov11 analysis and Oct23 campaign status"
+    }
+  ],
+  "registeredStagedGroups": [
+    {
+      "label": "hil-gd21-campaign",
+      "files": 982,
+      "bytes": 2392536569,
+      "memberIndex": "hil-gd21-campaign-archive.json",
+      "memberIndexBytes": 283168,
+      "memberIndexSha256": "fd76641bb67ed102c1d3d8d9fdf911128736e0335a5b72848afd6808ef3740d9",
+      "archive": "hil-gd21-campaign-output.tar.gz",
+      "archiveBytes": 263767771,
+      "archiveSha256": "7b62ee779bc0e91ad30fefa40d79808f68e49619274d2948e1b379875347fb16"
+    },
+    {
+      "label": "hil-gd21-analysis",
+      "files": 43,
+      "bytes": 6867642,
+      "memberIndex": "hil-gd21-analysis-archive.json",
+      "memberIndexBytes": 10762,
+      "memberIndexSha256": "3d7adcff6a5b8dfeb3c6dcf4e699bb9b108fdab30b95fd21c334cfc2959eea60",
+      "archive": "hil-gd21-analysis-output.tar.gz",
+      "archiveBytes": 653877,
+      "archiveSha256": "920bc2823f12a170ac0f3120940af5f8f3d24a8eef797313090604c2df936e9c"
+    }
+  ],
+  "inputProducer": "2f2d605f0ed8fdb8d78cdea02a58102a7001cb53",
+  "originalsRetained": true,
+  "scope": "Source selection matches each existing local archive's source description. Original HIL absolute roots locate the only writable producer copy. Archive lookup uses the portable group label and member path."
+}

@@ -1,0 +1,7 @@
+# Phase 10 portfolio review, November 26
+
+The November 22 campaign finished on HIL at 13:35 Pacific on November 26. All 180 registered rows reached their size target with admissible results, empty integrity-error lists and zero exits. The coordinator and wrapper exited zero. The exact terminal records are under primary `out/hil-transfer-nov22/` and `out/hil-transfer-nov22-controls/`. The four separate November 11 fine runs remain active. Their producer stays fixed. [Transfer protocol](hil-transfer-nov22.md)
+
+The earlier archive and the completed numerical pairs identify two model-development leads. Warm preparation can change which site group grows first and whether an original opening remains. The cold prism comparison distinguishes tip advance from completion of the inner rings at 2.80 µm. Neither result explains the natural temperature of a plate–column transition. The next test records a forecast of site identities and timing before allowing the row to continue, and a separate forecast of the terminal opening. [Registered follow-up](hil-front-forecast-nov26.md)
+
+The terminal readout, pre-terminal forecast scoring, four verified NAS restorations and complete portfolio synthesis are in progress. Use the primary workspace directory `out/hil-review-nov25/` for the dated source reports, checks, figures and input bindings during this interval. [Preservation plan](hil-phase10-nov26-preservation.md)

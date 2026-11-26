@@ -1,0 +1,537 @@
+{
+  "schema": "hil-front-width-nov26-registered-roster-v1",
+  "host": "HIL",
+  "phase": "Phase 10 exploratory model development",
+  "counts": {
+    "A": 9,
+    "B": 4,
+    "new": 13,
+    "distinctHistoricalControls": 6
+  },
+  "queueOrder": "Ascending queuePosition; each ID appears once. Forecast stage is an operational pause in the same A row.",
+  "precision": {
+    "source": "runner/src/phase6-protocol.ts#phase6SigmaWaterFromTable",
+    "temperatureC": -4.5,
+    "waterTable": {
+      "value": 0.045,
+      "binary64BigEndianHex": "3fa70a3d70a3d70a"
+    },
+    "A": {
+      "fraction": {
+        "value": 0.075,
+        "binary64BigEndianHex": "3fb3333333333333"
+      },
+      "sigmaInfinity": {
+        "value": 0.003375,
+        "binary64BigEndianHex": "3f6ba5e353f7ced9"
+      }
+    },
+    "B": {
+      "fraction": {
+        "value": 0.05,
+        "binary64BigEndianHex": "3fa999999999999a"
+      },
+      "sigmaInfinity": {
+        "value": 0.00225,
+        "binary64BigEndianHex": "3f626e978d4fdf3b"
+      }
+    }
+  },
+  "fixed": {
+    "engine": "CPU float64",
+    "domain": "hexPrism",
+    "surfacePolicy": "aggregate-hv-g1h1-v6",
+    "farField": "monopole-matched",
+    "prismKinetics": "M1 broad, no experimental facet dips",
+    "rngSeed": 1,
+    "noiseEpsilon": 0,
+    "relaxTol": 1e-09,
+    "divTol": 1e-07,
+    "relaxMaxSweeps": 200000,
+    "checkpoint": "every complete cycle; preserve row state across pauses; no wall-time limit",
+    "endpointCenterSpanUm": 9.8
+  },
+  "rows": [
+    {
+      "queuePosition": 1,
+      "block": "A",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": 218,
+      "row": {
+        "id": "fw26-hil-a-s4p3125-c025",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.075,
+        "sigmaInfinity": 0.003375,
+        "pressurePa": 101325,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 4.3125
+        },
+        "cflFill": 0.025,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 2,
+      "block": "A",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": 434,
+      "row": {
+        "id": "fw26-hil-a-s4p3125-c0125",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.075,
+        "sigmaInfinity": 0.003375,
+        "pressurePa": 101325,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 4.3125
+        },
+        "cflFill": 0.0125,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 3,
+      "block": "A",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": 218,
+      "row": {
+        "id": "fw26-hil-a-s4p375-c025",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.075,
+        "sigmaInfinity": 0.003375,
+        "pressurePa": 101325,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 4.375
+        },
+        "cflFill": 0.025,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 4,
+      "block": "A",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": 434,
+      "row": {
+        "id": "fw26-hil-a-s4p375-c0125",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.075,
+        "sigmaInfinity": 0.003375,
+        "pressurePa": 101325,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 4.375
+        },
+        "cflFill": 0.0125,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 5,
+      "block": "A",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": 218,
+      "row": {
+        "id": "fw26-hil-a-s4p4375-c025",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.075,
+        "sigmaInfinity": 0.003375,
+        "pressurePa": 101325,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 4.4375
+        },
+        "cflFill": 0.025,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 6,
+      "block": "A",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": 434,
+      "row": {
+        "id": "fw26-hil-a-s4p4375-c0125",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.075,
+        "sigmaInfinity": 0.003375,
+        "pressurePa": 101325,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 4.4375
+        },
+        "cflFill": 0.0125,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 7,
+      "block": "A",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": 868,
+      "row": {
+        "id": "fw26-hil-a-s4p25-c00625",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.075,
+        "sigmaInfinity": 0.003375,
+        "pressurePa": 101325,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 4.25
+        },
+        "cflFill": 0.00625,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 8,
+      "block": "A",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": 868,
+      "row": {
+        "id": "fw26-hil-a-s4p375-c00625",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.075,
+        "sigmaInfinity": 0.003375,
+        "pressurePa": 101325,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 4.375
+        },
+        "cflFill": 0.00625,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 9,
+      "block": "A",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": 868,
+      "row": {
+        "id": "fw26-hil-a-s4p5-c00625",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.075,
+        "sigmaInfinity": 0.003375,
+        "pressurePa": 101325,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 2,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 3,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 4.5
+        },
+        "cflFill": 0.00625,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 10,
+      "block": "B",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": null,
+      "row": {
+        "id": "fw26-hil-b-pnormal-c00625",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.05,
+        "sigmaInfinity": 0.00225,
+        "pressurePa": 101325,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 3,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 4,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 8
+        },
+        "cflFill": 0.00625,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 11,
+      "block": "B",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": null,
+      "row": {
+        "id": "fw26-hil-b-phalf-c00625",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.05,
+        "sigmaInfinity": 0.00225,
+        "pressurePa": 50662.5,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 3,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 4,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 8
+        },
+        "cflFill": 0.00625,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 12,
+      "block": "B",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": null,
+      "row": {
+        "id": "fw26-hil-b-p075atm-c0125",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.05,
+        "sigmaInfinity": 0.00225,
+        "pressurePa": 75993.75,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 3,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 4,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 8
+        },
+        "cflFill": 0.0125,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "queuePosition": 13,
+      "block": "B",
+      "host": "HIL",
+      "track": "warm-history",
+      "forecastPauseAfterCycles": null,
+      "row": {
+        "id": "fw26-hil-b-p075atm-c00625",
+        "lane": "cavity-mechanism",
+        "conditional": false,
+        "tempC": -4.5,
+        "fraction": 0.05,
+        "sigmaInfinity": 0.00225,
+        "pressurePa": 75993.75,
+        "paramSet": "M1",
+        "dimsN": 64,
+        "dxUm": 0.35,
+        "seedRadius": 3,
+        "seedThickness": 1,
+        "experimentalBasalWidthCells": 4,
+        "experimentalBasalWidthHistory": {
+          "mode": "early-only",
+          "cutoffSeconds": 8
+        },
+        "cflFill": 0.00625,
+        "targetExtent": 29,
+        "maxSteps": 100000,
+        "spatialSampleExtents": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25
+        ]
+      }
+    }
+  ]
+}

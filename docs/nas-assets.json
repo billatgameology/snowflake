@@ -3609,6 +3609,354 @@
       },
       "supersedes": [],
       "unresolved": []
+    },
+    {
+      "assetId": "hil-growth-dynamics",
+      "version": "2026-10-21-v1",
+      "state": "provisional",
+      "ownerWorkstream": "hil-bld-growth-dynamics-oct21",
+      "locator": "collections/hil-growth-dynamics/2026-10-21-v1/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/hil-phase10-nov26-preservation.md",
+          "docs/plans/hil-bld-growth-dynamics-oct21.md"
+        ],
+        "claimRefs": [
+          "docs/plans/hil-bld-growth-dynamics-oct21.md",
+          "evidence/hil-results-review-2026-11-11/README.md"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/hil-phase10-nov26-preservation.md",
+        "producerCommit": "2f2d605f0ed8fdb8d78cdea02a58102a7001cb53",
+        "command": "python docs/nas-assets/phase10-nov26/archives.py hil-growth-dynamics@2026-10-21-v1 check-staged"
+      },
+      "reproducibility": {
+        "kind": "exact-recipe",
+        "record": "docs/plans/hil-phase10-nov26-preservation.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection hil-growth-dynamics@2026-10-21-v1 --to out/restores/hil-growth-dynamics-2026-10-21-v1-fresh",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-growth-dynamics@2026-10-21-v1 --from out/restores/hil-growth-dynamics-2026-10-21-v1-fresh",
+        "record": "docs/plans/hil-phase10-nov26-preservation.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Local records describe provisional source scope. Immutable NAS publication, independent restored-member comparison and catalogue activation are pending."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "No NAS placement or recovery receipt yet. Keep all original workstation sources."
+      ]
+    },
+    {
+      "assetId": "hil-adventures",
+      "version": "2026-11-12",
+      "state": "provisional",
+      "ownerWorkstream": "hil-adventures-nov12",
+      "locator": "collections/hil-adventures/2026-11-12/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/hil-phase10-nov26-preservation.md",
+          "docs/plans/hil-adventures-nov12.md"
+        ],
+        "claimRefs": [
+          "docs/plans/hil-adventures-nov12.md",
+          "evidence/hil-adventures-2026-11-12/analysis-2026-11-13/README.md"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/hil-phase10-nov26-preservation.md",
+        "producerCommit": "2d94c2dd4683ee80f9583c53cf00563eb0d6d597",
+        "command": "python docs/nas-assets/phase10-nov26/archives.py hil-adventures@2026-11-12 check-staged"
+      },
+      "reproducibility": {
+        "kind": "exact-recipe",
+        "record": "docs/plans/hil-phase10-nov26-preservation.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection hil-adventures@2026-11-12 --to out/restores/hil-adventures-2026-11-12-fresh",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-adventures@2026-11-12 --from out/restores/hil-adventures-2026-11-12-fresh",
+        "record": "docs/plans/hil-phase10-nov26-preservation.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Local records describe provisional source scope. Immutable NAS publication, independent restored-member comparison and catalogue activation are pending."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "No NAS placement or recovery receipt yet. Keep all original workstation sources."
+      ]
+    },
+    {
+      "assetId": "hil-onset-followup",
+      "version": "2026-11-13",
+      "state": "provisional",
+      "ownerWorkstream": "hil-onset-followup-nov13",
+      "locator": "collections/hil-onset-followup/2026-11-13/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/hil-phase10-nov26-preservation.md",
+          "docs/plans/hil-onset-followup-nov13.md"
+        ],
+        "claimRefs": [
+          "docs/plans/hil-onset-followup-nov13.md",
+          "evidence/hil-onset-followup-2026-11-13/analysis/README.md"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/hil-phase10-nov26-preservation.md",
+        "producerCommit": "4f18ed5de547520dfe308df0abdd0f85c8523024",
+        "command": "python docs/nas-assets/phase10-nov26/archives.py hil-onset-followup@2026-11-13 check-staged"
+      },
+      "reproducibility": {
+        "kind": "exact-recipe",
+        "record": "docs/plans/hil-phase10-nov26-preservation.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection hil-onset-followup@2026-11-13 --to out/restores/hil-onset-followup-2026-11-13-fresh",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-onset-followup@2026-11-13 --from out/restores/hil-onset-followup-2026-11-13-fresh",
+        "record": "docs/plans/hil-phase10-nov26-preservation.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Local records describe provisional source scope. Immutable NAS publication, independent restored-member comparison and catalogue activation are pending."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "No NAS placement or recovery receipt yet. Keep all original workstation sources."
+      ]
+    },
+    {
+      "assetId": "hil-transfer",
+      "version": "2026-11-22",
+      "state": "provisional",
+      "ownerWorkstream": "hil-transfer-nov22",
+      "locator": "collections/hil-transfer/2026-11-22/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/hil-phase10-nov26-preservation.md",
+          "docs/plans/hil-transfer-nov22.md"
+        ],
+        "claimRefs": [
+          "docs/plans/hil-transfer-nov22.md",
+          "evidence/hil-transfer-2026-11-22/registered-roster.json"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/hil-phase10-nov26-preservation.md",
+        "producerCommit": "1defb40a15d988f6b2d1142b09aa8355dfe29bf1",
+        "command": "python docs/nas-assets/phase10-nov26/archives.py hil-transfer@2026-11-22 pack"
+      },
+      "reproducibility": {
+        "kind": "exact-recipe",
+        "record": "docs/plans/hil-phase10-nov26-preservation.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection hil-transfer@2026-11-22 --to out/restores/hil-transfer-2026-11-22-fresh",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-transfer@2026-11-22 --from out/restores/hil-transfer-2026-11-22-fresh",
+        "record": "docs/plans/hil-phase10-nov26-preservation.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Local records describe provisional source scope. Immutable NAS publication, independent restored-member comparison and catalogue activation are pending."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "No NAS placement or recovery receipt yet. Keep all original workstation sources."
+      ]
     }
   ],
   "overlays": [

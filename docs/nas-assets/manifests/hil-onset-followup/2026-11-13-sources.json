@@ -1,0 +1,51 @@
+{
+  "collection": "hil-onset-followup@2026-11-13",
+  "sources": [
+    {
+      "label": "on13-campaign",
+      "root": "C:\\Users\\biao3\\.codex\\worktrees\\hil-onset-followup-nov13\\snowflake\\out",
+      "include": [
+        "hil-onset-followup-nov13",
+        "hil-onset-followup-nov13-controls",
+        "hil-onset-followup-nov13-verification"
+      ]
+    },
+    {
+      "label": "on13-primary-analysis",
+      "root": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out",
+      "include": [
+        "hil-followup-analysis-20261113",
+        "hil-status-20261113T2212",
+        "hil-onset-followup-nov13-launch-observation.json",
+        "hil-onset-followup-nov13-postlaunch-processes.json"
+      ]
+    }
+  ],
+  "registeredStagedGroups": [
+    {
+      "label": "on13-campaign",
+      "files": 1867,
+      "bytes": 2371445800,
+      "memberIndex": "on13-campaign-archive.json",
+      "memberIndexBytes": 579131,
+      "memberIndexSha256": "e7d5891e432226db2509266c6cad1b311e26b770d4cb554d56919b5247f9a95a",
+      "archive": "on13-campaign-output.tar.gz",
+      "archiveBytes": 238273397,
+      "archiveSha256": "79a3b84e493bb3d4a361a58456507607c82429b4e3066680203b3af27979b78a"
+    },
+    {
+      "label": "on13-primary-analysis",
+      "files": 10,
+      "bytes": 19610864,
+      "memberIndex": "on13-primary-analysis-archive.json",
+      "memberIndexBytes": 3125,
+      "memberIndexSha256": "994838c1089d1768527a077e10469c45eac438f54fbe8cc157c586e39fb4efeb",
+      "archive": "on13-primary-analysis-output.tar.gz",
+      "archiveBytes": 1933520,
+      "archiveSha256": "c0debe030b38074f87d0b3586371070c3859a46cca22e22be6f422a1131aac87"
+    }
+  ],
+  "inputProducer": "4f18ed5de547520dfe308df0abdd0f85c8523024",
+  "originalsRetained": true,
+  "scope": "Source selection matches each existing local archive's source description. Original HIL absolute roots locate the only writable producer copy. Archive lookup uses the portable group label and member path."
+}

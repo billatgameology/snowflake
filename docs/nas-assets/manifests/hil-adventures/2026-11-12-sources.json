@@ -1,0 +1,50 @@
+{
+  "collection": "hil-adventures@2026-11-12",
+  "sources": [
+    {
+      "label": "adv12-campaign",
+      "root": "C:\\Users\\biao3\\.codex\\worktrees\\hil-adventures-nov12\\snowflake\\out",
+      "include": [
+        "hil-adventures-nov12",
+        "hil-adventures-nov12-controls",
+        "hil-adventures-nov12-verification",
+        "adventures-implementation-focused-20261112T2035.log",
+        "adventures-implementation-typecheck-20261112T2035.log"
+      ]
+    },
+    {
+      "label": "adv12-primary-analysis",
+      "root": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out",
+      "include": [
+        "hil-adventures-review-2026-11-13"
+      ]
+    }
+  ],
+  "registeredStagedGroups": [
+    {
+      "label": "adv12-campaign",
+      "files": 4942,
+      "bytes": 6182753030,
+      "memberIndex": "adv12-campaign-archive.json",
+      "memberIndexBytes": 1586133,
+      "memberIndexSha256": "554cb77bac7806dfb4a8ad8accaf8cfb95da8537efd5d8f9a95298c4585571bf",
+      "archive": "adv12-campaign-output.tar.gz",
+      "archiveBytes": 612357991,
+      "archiveSha256": "d38d74bfdffa615bbcbea159f278a9b73f5d927ec8b3f69a8eec76a20fb369ee"
+    },
+    {
+      "label": "adv12-primary-analysis",
+      "files": 45,
+      "bytes": 21442627,
+      "memberIndex": "adv12-primary-analysis-archive.json",
+      "memberIndexBytes": 11251,
+      "memberIndexSha256": "8cb3bfd74896d01c6cfa866605c6a4cfe04864d655fd1a09a55629b7898c7102",
+      "archive": "adv12-primary-analysis-output.tar.gz",
+      "archiveBytes": 2186850,
+      "archiveSha256": "69b454233e2aefebdbfc440acc1d3e0be05d64ff8411a1ac56374f4259888dc9"
+    }
+  ],
+  "inputProducer": "2d94c2dd4683ee80f9583c53cf00563eb0d6d597",
+  "originalsRetained": true,
+  "scope": "Source selection matches each existing local archive's source description. Original HIL absolute roots locate the only writable producer copy. Archive lookup uses the portable group label and member path."
+}

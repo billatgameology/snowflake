@@ -1,0 +1,921 @@
+{
+  "schema": "hil-front-width-nov26-historical-inputs-v1",
+  "pathConvention": "All files within a row are relative to rowDirectoryInOwnerCheckout. Bind the same bytes on an alternate mount using SHA-256 and byte size. Producer denotes the original solver/runner source. No assumed home/user or share drive.",
+  "custody": {
+    "published-ex18": {
+      "collection": "hil-exploration@2026-11-18",
+      "payload": "collections/hil-exploration/2026-11-18/payload",
+      "ownerManifest": "docs/nas-assets/manifests/hil-exploration/2026-11-18.json",
+      "ownerManifestSha256": "aaada23a9ce9290d2e159da958307245f2ee507aa87a7c95c4b60d007b036e99",
+      "memberInventory": "ex18-campaign-archive.json",
+      "memberInventorySha256": "2ca9b7a0fdfe3281e2ef7f5cf8dc96f6b0434861702cb0f0cec941db12332be1",
+      "archive": "ex18-campaign-output.tar.gz",
+      "archiveSha256": "e580a075615b5343bbac1541257604d4d15f5b3aa5cebd2fe53e5ab81e9633f1",
+      "procedure": "docs/plans/hil-exploration-nov18-preservation.md",
+      "restore": "npm run assets:restore -- --collection hil-exploration@2026-11-18 --to out/restores/hil-exploration-2026-11-18",
+      "verify": "npm run assets:verify-restored -- --collection hil-exploration@2026-11-18 --from out/restores/hil-exploration-2026-11-18",
+      "memberResolution": "archiveMemberRoot plus row-relative file; all bound member hashes checked against the registered archive inventory."
+    },
+    "local-owner-staging": {
+      "status": "Local authoritative row directory; a published, fresh-restored full-row collection has not been verified for these operands. Public Git carries only concise results and hashes. Retain owner checkout and output.",
+      "tr22": "Transfer collection hil-transfer@2026-11-22 remains pending at protocol assembly. Consult the current NAS catalogue if it is subsequently published."
+    }
+  },
+  "controls": [
+    {
+      "id": "adv12-hil-onset-t4p5-w3-s4p25",
+      "owner": "worktree:hil-adventures-nov12",
+      "producer": "2d94c2dd4683ee80f9583c53cf00563eb0d6d597",
+      "rowDirectoryInOwnerCheckout": "out/hil-adventures-nov12/rows/adv12-hil-onset-t4p5-w3-s4p25",
+      "trackedProvenance": "evidence/hil-adventures-2026-11-12/analysis-2026-11-13/README.md",
+      "scope": "local-owner-staging",
+      "archiveMemberRoot": null,
+      "termination": {
+        "exitCode": 0,
+        "stopReason": "size-target",
+        "extent": 29
+      },
+      "actualSwitchCycle": 109,
+      "actualSwitchSeconds": 4.274608592844379,
+      "labels": {
+        "width-last-active": {
+          "label": "captures/labels/width-last-active.json",
+          "states": [
+            {
+              "tick": 108,
+              "simTimeSeconds": 4.241845591005462,
+              "manifest": "captures/generations/tick-108/manifest.json",
+              "solver": "captures/generations/tick-108/solver.bin"
+            },
+            {
+              "tick": 109,
+              "simTimeSeconds": 4.274608592844379,
+              "manifest": "captures/generations/tick-109/manifest.json",
+              "solver": "captures/generations/tick-109/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-109.json"
+        },
+        "width-first-inactive": {
+          "label": "captures/labels/width-first-inactive.json",
+          "states": [
+            {
+              "tick": 109,
+              "simTimeSeconds": 4.274608592844379,
+              "manifest": "captures/generations/tick-109/manifest.json",
+              "solver": "captures/generations/tick-109/solver.bin"
+            },
+            {
+              "tick": 110,
+              "simTimeSeconds": 4.305762178212638,
+              "manifest": "captures/generations/tick-110/manifest.json",
+              "solver": "captures/generations/tick-110/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-110.json"
+        },
+        "age-8": null
+      },
+      "stage": {
+        "forecastStageCycle": 218,
+        "stageInputs": [
+          {
+            "tick": 217,
+            "retainedState": null
+          },
+          {
+            "tick": 218,
+            "retainedState": null
+          }
+        ],
+        "stageGeometryFromOriginalEventPrefix": {
+          "switchCycle": 109,
+          "ninthBatchCycle": 215,
+          "tenthBatchCycle": 239,
+          "firstUnequalIndicesGroup": "lateral24",
+          "actualStageTimeSeconds": 8.070218483367332
+        },
+        "historicalScorerPositiveControl": null
+      },
+      "files": {
+        "spec.json": {
+          "bytes": 1481,
+          "sha256": "7099010228044999a92ba85ebefd28b5b62c25f502b1f5120b3e22a2c9cfc37e"
+        },
+        "events.jsonl": {
+          "bytes": 5322149,
+          "sha256": "31f8147bf5ec4756ece5e2f7b567a053e2ec80ffef90d367000b9a0b176bced4"
+        },
+        "result.json": {
+          "bytes": 2393,
+          "sha256": "20c608e3e18300b55d9b70a9c7d132b6f2ae353221e3404fa8623993c743ab06"
+        },
+        "exit.json": {
+          "bytes": 458,
+          "sha256": "a4334015f4609b7aba7bcb713d4f0d9f1a40bf904c9994b5cf4bf1e274a15449"
+        },
+        "captures/labels/width-last-active.json": {
+          "bytes": 1092,
+          "sha256": "9e7a515bf7d16edfafcb890c7fea6b04f74fa7aa38650ec08ec6903bfbadd86f"
+        },
+        "captures/boundaries/cycle-109.json": {
+          "bytes": 61760,
+          "sha256": "0af74d165f9a6af2592f33dd11fafa7c60ff2e7bdff27efb61ba2e00c2fc54fd"
+        },
+        "captures/generations/tick-108/manifest.json": {
+          "bytes": 2373,
+          "sha256": "b473d9230fdb6a07fcf637321a221fac40fcf51df0b3b2d8443750e12bb00273"
+        },
+        "captures/generations/tick-108/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "0b13ed27e690139f068df23c21aa427d7ce9d1272f8a01b3f916554483ffe79c"
+        },
+        "captures/generations/tick-109/manifest.json": {
+          "bytes": 2373,
+          "sha256": "549e0867bdf4bef5e4d2be553daa8259e1176270aba0ee6178ec8edd9df8015d"
+        },
+        "captures/generations/tick-109/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "1db46516a2c6b257f5ddef52a033f1196788270f2ab0b35c29affa49d3c841a7"
+        },
+        "captures/labels/width-first-inactive.json": {
+          "bytes": 1098,
+          "sha256": "5a3a47acd424c56476f66f4a5575c7d42b370dea4efb4d2033c759a3b9fc7506"
+        },
+        "captures/boundaries/cycle-110.json": {
+          "bytes": 61814,
+          "sha256": "4337d911a1b82d8e2e3781a81e162e681b74a5bc8979dae374d723b5eb2bdb85"
+        },
+        "captures/generations/tick-110/manifest.json": {
+          "bytes": 2373,
+          "sha256": "ae73a624bfb18a506bda1188ad21b8debf20f12eea4ab26b1d943d2a1a381e46"
+        },
+        "captures/generations/tick-110/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "a101d8bd533ee7dce6c97c609e1b805eaa124b1768aa026da3d817ecdeab74c3"
+        }
+      }
+    },
+    {
+      "id": "adv12-hil-onset-t4p5-w3-s4p5",
+      "owner": "worktree:hil-adventures-nov12",
+      "producer": "2d94c2dd4683ee80f9583c53cf00563eb0d6d597",
+      "rowDirectoryInOwnerCheckout": "out/hil-adventures-nov12/rows/adv12-hil-onset-t4p5-w3-s4p5",
+      "trackedProvenance": "evidence/hil-adventures-2026-11-12/analysis-2026-11-13/README.md",
+      "scope": "local-owner-staging",
+      "archiveMemberRoot": null,
+      "termination": {
+        "exitCode": 0,
+        "stopReason": "size-target",
+        "extent": 29
+      },
+      "actualSwitchCycle": 116,
+      "actualSwitchSeconds": 4.503949605746254,
+      "labels": {
+        "width-last-active": {
+          "label": "captures/labels/width-last-active.json",
+          "states": [
+            {
+              "tick": 115,
+              "simTimeSeconds": 4.471186603902126,
+              "manifest": "captures/generations/tick-115/manifest.json",
+              "solver": "captures/generations/tick-115/solver.bin"
+            },
+            {
+              "tick": 116,
+              "simTimeSeconds": 4.503949605746254,
+              "manifest": "captures/generations/tick-116/manifest.json",
+              "solver": "captures/generations/tick-116/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-116.json"
+        },
+        "width-first-inactive": {
+          "label": "captures/labels/width-first-inactive.json",
+          "states": [
+            {
+              "tick": 116,
+              "simTimeSeconds": 4.503949605746254,
+              "manifest": "captures/generations/tick-116/manifest.json",
+              "solver": "captures/generations/tick-116/solver.bin"
+            },
+            {
+              "tick": 117,
+              "simTimeSeconds": 4.535103191114227,
+              "manifest": "captures/generations/tick-117/manifest.json",
+              "solver": "captures/generations/tick-117/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-117.json"
+        },
+        "age-8": null
+      },
+      "stage": {
+        "forecastStageCycle": 218,
+        "stageInputs": [
+          {
+            "tick": 217,
+            "retainedState": null
+          },
+          {
+            "tick": 218,
+            "retainedState": null
+          }
+        ],
+        "stageGeometryFromOriginalEventPrefix": {
+          "switchCycle": 116,
+          "ninthBatchCycle": 216,
+          "tenthBatchCycle": 224,
+          "firstUnequalIndicesGroup": "axial12",
+          "actualStageTimeSeconds": 8.081381063473636
+        },
+        "historicalScorerPositiveControl": null
+      },
+      "files": {
+        "spec.json": {
+          "bytes": 1478,
+          "sha256": "936a05a8a2313580de360600c3872dd1e7c737002c8ce75797fb13e3889c44b0"
+        },
+        "events.jsonl": {
+          "bytes": 5224181,
+          "sha256": "90900a9a69348fa6d936bcd5680c6e0b4af5a0e3d31de2b96536f6f0fe11e8ba"
+        },
+        "result.json": {
+          "bytes": 2389,
+          "sha256": "48013b0ac32189fb0c83fbfe223f4f04db6cc6302aeda69bc85c10b08983b62a"
+        },
+        "exit.json": {
+          "bytes": 456,
+          "sha256": "d5beb145c5f42955beb7678443b3e0e98721fe376692af07257a469444b63872"
+        },
+        "captures/labels/width-last-active.json": {
+          "bytes": 1090,
+          "sha256": "78faebcb4eb59c53f3cceb1bd835fe55f15d5c019d0beed47c8bfae7d3f6dc74"
+        },
+        "captures/boundaries/cycle-116.json": {
+          "bytes": 61799,
+          "sha256": "4ccd8e6e080d7c22098c7b6c536599fb983c175b672c72778efcb9d45cae7b02"
+        },
+        "captures/generations/tick-115/manifest.json": {
+          "bytes": 2371,
+          "sha256": "c62d9ad4fdde1ccbe7cf7585adce8222664bdd5a4b07b733aac0c90976fbcbab"
+        },
+        "captures/generations/tick-115/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "a1fe59633a7b5f82e26bf058dfa59919397c060ebecb09158e7da7fc95683647"
+        },
+        "captures/generations/tick-116/manifest.json": {
+          "bytes": 2371,
+          "sha256": "d7218f3d14ba1234f5c0dcbbb30cc7240645f96ed982bf687664bf7789ab4c8e"
+        },
+        "captures/generations/tick-116/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "6c50860c609df953728363d24adc6441ca497de59abd819d09f44e6e2cb1ccde"
+        },
+        "captures/labels/width-first-inactive.json": {
+          "bytes": 1096,
+          "sha256": "0b2d991784016b7bf864b28630ccf8c603b525e19dc604a59d3cd14fe98fb5be"
+        },
+        "captures/boundaries/cycle-117.json": {
+          "bytes": 61821,
+          "sha256": "f4c86d78764681d611bb935dc2b6b3b4db176f4b3dff0abf664fe16e495ea1e6"
+        },
+        "captures/generations/tick-117/manifest.json": {
+          "bytes": 2370,
+          "sha256": "c7603f48c230a2315c7f73567c1e9521b668a63ef31a9434f725a18b14996810"
+        },
+        "captures/generations/tick-117/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "b67724ea522aa5fabfa30b025830b2961d1995fe94f38e9f55dc487a4c8e17ed"
+        }
+      }
+    },
+    {
+      "id": "on13-hil-a-t4p5-w3-s4p25",
+      "owner": "worktree:hil-onset-followup-nov13",
+      "producer": "4f18ed5de547520dfe308df0abdd0f85c8523024",
+      "rowDirectoryInOwnerCheckout": "out/hil-onset-followup-nov13/rows/on13-hil-a-t4p5-w3-s4p25",
+      "trackedProvenance": "evidence/hil-onset-followup-2026-11-13/analysis/README.md",
+      "scope": "local-owner-staging",
+      "archiveMemberRoot": null,
+      "termination": {
+        "exitCode": 0,
+        "stopReason": "size-target",
+        "extent": 29
+      },
+      "actualSwitchCycle": 217,
+      "actualSwitchSeconds": 4.265972216037084,
+      "labels": {
+        "width-last-active": {
+          "label": "captures/labels/width-last-active.json",
+          "states": [
+            {
+              "tick": 216,
+              "simTimeSeconds": 4.24959071511502,
+              "manifest": "captures/generations/tick-216/manifest.json",
+              "solver": "captures/generations/tick-216/solver.bin"
+            },
+            {
+              "tick": 217,
+              "simTimeSeconds": 4.265972216037084,
+              "manifest": "captures/generations/tick-217/manifest.json",
+              "solver": "captures/generations/tick-217/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-217.json"
+        },
+        "width-first-inactive": {
+          "label": "captures/labels/width-first-inactive.json",
+          "states": [
+            {
+              "tick": 217,
+              "simTimeSeconds": 4.265972216037084,
+              "manifest": "captures/generations/tick-217/manifest.json",
+              "solver": "captures/generations/tick-217/solver.bin"
+            },
+            {
+              "tick": 218,
+              "simTimeSeconds": 4.281549008721071,
+              "manifest": "captures/generations/tick-218/manifest.json",
+              "solver": "captures/generations/tick-218/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-218.json"
+        },
+        "age-8": {
+          "label": "captures/labels/age-8.json",
+          "states": [
+            {
+              "tick": 433,
+              "simTimeSeconds": 7.999470841090065,
+              "manifest": "captures/generations/tick-433/manifest.json",
+              "solver": "captures/generations/tick-433/solver.bin"
+            },
+            {
+              "tick": 434,
+              "simTimeSeconds": 8.014894418318056,
+              "manifest": "captures/generations/tick-434/manifest.json",
+              "solver": "captures/generations/tick-434/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": null
+        }
+      },
+      "stage": {
+        "forecastStageCycle": 434,
+        "stageInputs": [
+          {
+            "tick": 433,
+            "manifest": "captures/generations/tick-433/manifest.json",
+            "solver": "captures/generations/tick-433/solver.bin"
+          },
+          {
+            "tick": 434,
+            "manifest": "captures/generations/tick-434/manifest.json",
+            "solver": "captures/generations/tick-434/solver.bin"
+          }
+        ],
+        "stageGeometryFromOriginalEventPrefix": {
+          "switchCycle": 217,
+          "ninthBatchCycle": 430,
+          "tenthBatchCycle": 477,
+          "firstUnequalIndicesGroup": "lateral24",
+          "actualStageTimeSeconds": 8.014894418318056
+        },
+        "historicalScorerPositiveControl": {
+          "inputLabel": "age-8",
+          "scoreTimeSeconds": 8.014894418318056,
+          "expectedNextCycle": 477,
+          "expectedNextIndicesGroup": "lateral24",
+          "expectedAdditionalUpdates": 43
+        }
+      },
+      "files": {
+        "spec.json": {
+          "bytes": 1486,
+          "sha256": "f9cd5de694c0a7b9d2e9068c74b0b2e461be952e8e6d6af48c65ccc0607cd2bd"
+        },
+        "events.jsonl": {
+          "bytes": 10245270,
+          "sha256": "5e088cf6ed51a6204ade83fade0983a122521315c343ab07eec88e6d8a18e718"
+        },
+        "result.json": {
+          "bytes": 2391,
+          "sha256": "a60878ac29630f30ba93448a2801655ae69c6a7f9b9b8e2b7502d7222cc20895"
+        },
+        "exit.json": {
+          "bytes": 453,
+          "sha256": "0a6f9a8d01e3ddd1afbde391c60ee9c0a6dcd8d412c0d686e4c117ba7a750ce2"
+        },
+        "captures/labels/width-last-active.json": {
+          "bytes": 1086,
+          "sha256": "a36a15ada5be8daca54768ac810b57c736d0b70911e8a82797eb239b1087b3af"
+        },
+        "captures/boundaries/cycle-217.json": {
+          "bytes": 61734,
+          "sha256": "629354921870892bbd5c45aea18df60b941335e51fcf249947b741d8b3876d35"
+        },
+        "captures/generations/tick-216/manifest.json": {
+          "bytes": 2370,
+          "sha256": "a747988d221675b886247278451ad7baf4778c2ed926fb7d53d6f2180ddf795b"
+        },
+        "captures/generations/tick-216/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "6d87eb18c4cbeffe6de26176a04d5057f4f316c73c62df748576c9fb5a39137e"
+        },
+        "captures/generations/tick-217/manifest.json": {
+          "bytes": 2370,
+          "sha256": "53f7e5cc025466b14b4cc02b6bc9413941ce68d5534a494464c29f5cc1ff2232"
+        },
+        "captures/generations/tick-217/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "a46d871b60d091bc67d6416008157a64211166a690f0a07e7412747ba8f0fb87"
+        },
+        "captures/labels/width-first-inactive.json": {
+          "bytes": 1093,
+          "sha256": "ace5f7142c77752f1697682e929a0f521558cc9615d00b12c01edfc7c115260f"
+        },
+        "captures/boundaries/cycle-218.json": {
+          "bytes": 61859,
+          "sha256": "9dbd63213e34a8574fef02dbf7664bfb42f17d625dd9f79807059c04d2b4d9dc"
+        },
+        "captures/generations/tick-218/manifest.json": {
+          "bytes": 2370,
+          "sha256": "43c6cf93180b92d2d908eb354457cebb5f9e8aa80312943d6b67ba1a2a77fe67"
+        },
+        "captures/generations/tick-218/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "aed9735f30ce4bceb790e85b3ba97a827560abff668bac64592a3e039670c1dd"
+        },
+        "captures/labels/age-8.json": {
+          "bytes": 886,
+          "sha256": "13b418d452a9de081d59254d38fefd16af39fb4d370a16867d0ab84b126c8cca"
+        },
+        "captures/generations/tick-433/manifest.json": {
+          "bytes": 2700,
+          "sha256": "90c2c1fd828fdbb115563c193bad4bc9a1169236ee86bf98ec810eca785a8f94"
+        },
+        "captures/generations/tick-433/solver.bin": {
+          "bytes": 4459737,
+          "sha256": "40005f34987cf97dffaea6fa5c110909973e500523ca83317fe1eafe4624d82e"
+        },
+        "captures/generations/tick-434/manifest.json": {
+          "bytes": 2700,
+          "sha256": "9028276131b700cba3776028fb001cd1435de59dfd19092a62306e751b499d48"
+        },
+        "captures/generations/tick-434/solver.bin": {
+          "bytes": 4459737,
+          "sha256": "f3d49c48651a2920eaaaeab078de57db95f4380f6d5484bdbf98b96ffcd41438"
+        }
+      }
+    },
+    {
+      "id": "on13-hil-a-t4p5-w3-s4p5",
+      "owner": "worktree:hil-onset-followup-nov13",
+      "producer": "4f18ed5de547520dfe308df0abdd0f85c8523024",
+      "rowDirectoryInOwnerCheckout": "out/hil-onset-followup-nov13/rows/on13-hil-a-t4p5-w3-s4p5",
+      "trackedProvenance": "evidence/hil-onset-followup-2026-11-13/analysis/README.md",
+      "scope": "local-owner-staging",
+      "archiveMemberRoot": null,
+      "termination": {
+        "exitCode": 0,
+        "stopReason": "size-target",
+        "extent": 29
+      },
+      "actualSwitchCycle": 232,
+      "actualSwitchSeconds": 4.511694729886613,
+      "labels": {
+        "width-last-active": {
+          "label": "captures/labels/width-last-active.json",
+          "states": [
+            {
+              "tick": 231,
+              "simTimeSeconds": 4.495313228962251,
+              "manifest": "captures/generations/tick-231/manifest.json",
+              "solver": "captures/generations/tick-231/solver.bin"
+            },
+            {
+              "tick": 232,
+              "simTimeSeconds": 4.511694729886613,
+              "manifest": "captures/generations/tick-232/manifest.json",
+              "solver": "captures/generations/tick-232/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-232.json"
+        },
+        "width-first-inactive": {
+          "label": "captures/labels/width-first-inactive.json",
+          "states": [
+            {
+              "tick": 232,
+              "simTimeSeconds": 4.511694729886613,
+              "manifest": "captures/generations/tick-232/manifest.json",
+              "solver": "captures/generations/tick-232/solver.bin"
+            },
+            {
+              "tick": 233,
+              "simTimeSeconds": 4.527271522570473,
+              "manifest": "captures/generations/tick-233/manifest.json",
+              "solver": "captures/generations/tick-233/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-233.json"
+        },
+        "age-8": {
+          "label": "captures/labels/age-8.json",
+          "states": [
+            {
+              "tick": 432,
+              "simTimeSeconds": 7.999786269966444,
+              "manifest": "captures/generations/tick-432/manifest.json",
+              "solver": "captures/generations/tick-432/solver.bin"
+            },
+            {
+              "tick": 433,
+              "simTimeSeconds": 8.015210077222394,
+              "manifest": "captures/generations/tick-433/manifest.json",
+              "solver": "captures/generations/tick-433/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": null
+        }
+      },
+      "stage": {
+        "forecastStageCycle": 434,
+        "stageInputs": [
+          {
+            "tick": 433,
+            "manifest": "captures/generations/tick-433/manifest.json",
+            "solver": "captures/generations/tick-433/solver.bin"
+          },
+          {
+            "tick": 434,
+            "retainedState": null
+          }
+        ],
+        "stageGeometryFromOriginalEventPrefix": {
+          "switchCycle": 232,
+          "ninthBatchCycle": 430,
+          "tenthBatchCycle": 457,
+          "firstUnequalIndicesGroup": "axial12",
+          "actualStageTimeSeconds": 8.030633654451837
+        },
+        "historicalScorerPositiveControl": {
+          "inputLabel": "age-8",
+          "scoreTimeSeconds": 8.015210077222394,
+          "expectedNextCycle": 457,
+          "expectedNextIndicesGroup": "axial12",
+          "expectedAdditionalUpdates": 24
+        }
+      },
+      "files": {
+        "spec.json": {
+          "bytes": 1483,
+          "sha256": "2361eaeb9e8426a5c5d1222f32df107acdc5b90f3514b3a5f702c580382f1f74"
+        },
+        "events.jsonl": {
+          "bytes": 9984283,
+          "sha256": "a58419598229a47fed2e7510e4dfe4a1b6aa678aa6a708963212705a40791d72"
+        },
+        "result.json": {
+          "bytes": 2390,
+          "sha256": "e12c8d92accb68d500e05a1e136c113f22f9263051ffba645ed8b4730a46871f"
+        },
+        "exit.json": {
+          "bytes": 451,
+          "sha256": "9cf374f7cae42446025ad95474560ea08c63c2e860c77dddae6b70a38e3ae99b"
+        },
+        "captures/labels/width-last-active.json": {
+          "bytes": 1085,
+          "sha256": "b0b0fa57a9b96531a333aac5e2cc9cb78f61a21d6142d0359dddce61501cbdb7"
+        },
+        "captures/boundaries/cycle-232.json": {
+          "bytes": 61784,
+          "sha256": "d90cee372613ad1c327369660f8ace8b12fde78b9b471c7f94f7e8f31337c8cb"
+        },
+        "captures/generations/tick-231/manifest.json": {
+          "bytes": 2368,
+          "sha256": "475d9121ea600862f2e3ee86cae35a56f85610ac257c52f95efb24797402aeb1"
+        },
+        "captures/generations/tick-231/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "6e0a45c1bed200a7c5aef2f6a50deadd91ebdb8d0090f283f9039eb1827919ea"
+        },
+        "captures/generations/tick-232/manifest.json": {
+          "bytes": 2368,
+          "sha256": "298e1f252828769b5aa2a208e7ee0b411d8aad6d516477eb1c41f8b7121faf86"
+        },
+        "captures/generations/tick-232/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "797842a798bad2794b8623c1e05079182759b3765e0411d75b6192ab2c01dc5f"
+        },
+        "captures/labels/width-first-inactive.json": {
+          "bytes": 1091,
+          "sha256": "ce53bff7f7d4aedad7029bb46593d5aa58b6b15d959c39fda73b7183209c64ab"
+        },
+        "captures/boundaries/cycle-233.json": {
+          "bytes": 61708,
+          "sha256": "44b21f8e101ffaf532a4ba04fe07bf7d41a26f21fbeefdb5cd478f81be0afc3a"
+        },
+        "captures/generations/tick-233/manifest.json": {
+          "bytes": 2368,
+          "sha256": "c4a9ce5ba11f1d1e4758827265dd92159e6dd053c006bf912eb55390596b2c8a"
+        },
+        "captures/generations/tick-233/solver.bin": {
+          "bytes": 4459377,
+          "sha256": "14279697c87de038b1459300e16c29ab73d6de6a13e968a5b01babd80c1ebed2"
+        },
+        "captures/labels/age-8.json": {
+          "bytes": 885,
+          "sha256": "7d911432d0785d545e824f9265488d48396b6fc0367d54143cc39dffc3c51411"
+        },
+        "captures/generations/tick-432/manifest.json": {
+          "bytes": 2697,
+          "sha256": "7c39234217d8fb12041a46403e7362d2449b5dff451bf827a5e525849e48eff3"
+        },
+        "captures/generations/tick-432/solver.bin": {
+          "bytes": 4459737,
+          "sha256": "c339094530544cac8c12e27a68cfc025bf3a0d88dcdae7782450d28652ceabe5"
+        },
+        "captures/generations/tick-433/manifest.json": {
+          "bytes": 2697,
+          "sha256": "46b3c5f9ca82c6b229e7c2f4d2c6cf37973a893fcc381638595ed06651e3e081"
+        },
+        "captures/generations/tick-433/solver.bin": {
+          "bytes": 4459737,
+          "sha256": "7951c9fa87a32aef4f9213d587b420145e4ead3cb7fb7f017c527a571951f1a1"
+        }
+      }
+    },
+    {
+      "id": "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8",
+      "owner": "primary-main",
+      "producer": "54352a3dbc222fa58608c9448a232fd70a32e877",
+      "rowDirectoryInOwnerCheckout": "out/hil-exploration-nov18/rows/ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8",
+      "trackedProvenance": "evidence/hil-exploration-2026-11-18/analysis-nov22.json",
+      "scope": "published-ex18",
+      "archiveMemberRoot": "hil-exploration-nov18/rows/ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8",
+      "termination": {
+        "exitCode": 0,
+        "stopReason": "size-target",
+        "extent": 29
+      },
+      "actualSwitchCycle": 218,
+      "actualSwitchSeconds": 8.006799109556942,
+      "labels": {
+        "width-last-active": {
+          "label": "captures/labels/width-last-active.json",
+          "states": [
+            {
+              "tick": 217,
+              "simTimeSeconds": 7.9672453037777275,
+              "manifest": "captures/generations/tick-217/manifest.json",
+              "solver": "captures/generations/tick-217/solver.bin"
+            },
+            {
+              "tick": 218,
+              "simTimeSeconds": 8.006799109556942,
+              "manifest": "captures/generations/tick-218/manifest.json",
+              "solver": "captures/generations/tick-218/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-218.json"
+        },
+        "width-first-inactive": {
+          "label": "captures/labels/width-first-inactive.json",
+          "states": [
+            {
+              "tick": 218,
+              "simTimeSeconds": 8.006799109556942,
+              "manifest": "captures/generations/tick-218/manifest.json",
+              "solver": "captures/generations/tick-218/solver.bin"
+            },
+            {
+              "tick": 219,
+              "simTimeSeconds": 8.057957125169978,
+              "manifest": "captures/generations/tick-219/manifest.json",
+              "solver": "captures/generations/tick-219/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-219.json"
+        },
+        "age-8": {
+          "label": "captures/labels/age-8.json",
+          "states": [
+            {
+              "tick": 217,
+              "simTimeSeconds": 7.9672453037777275,
+              "manifest": "captures/generations/tick-217/manifest.json",
+              "solver": "captures/generations/tick-217/solver.bin"
+            },
+            {
+              "tick": 218,
+              "simTimeSeconds": 8.006799109556942,
+              "manifest": "captures/generations/tick-218/manifest.json",
+              "solver": "captures/generations/tick-218/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": null
+        }
+      },
+      "stage": null,
+      "files": {
+        "spec.json": {
+          "bytes": 1513,
+          "sha256": "102da7e26eb653f35b783832c9a3ef7c239603021a500d6879a785726ca9232f"
+        },
+        "events.jsonl": {
+          "bytes": 9367595,
+          "sha256": "769b4036f88ccda50605edb127bb1f5a6991280967a88c0d11d10bbe36681b95"
+        },
+        "result.json": {
+          "bytes": 2406,
+          "sha256": "e709cc6360308d13c41dafa348a85f9c9249c7cc2edc412a961d3a0da3b18afc"
+        },
+        "exit.json": {
+          "bytes": 467,
+          "sha256": "ce0569e0a3993c90d20ef80e1f424dc5291926b712ce7778625ab7418caea08d"
+        },
+        "captures/labels/width-last-active.json": {
+          "bytes": 1102,
+          "sha256": "7c9ae6e50e311fa0646a2d77b52a705a57c351bd62d2bfea75f75393c68b934d"
+        },
+        "captures/boundaries/cycle-218.json": {
+          "bytes": 88262,
+          "sha256": "729b889571e1b5ee640d08c2556cd65577314f929e44551ddba28b6b450173c6"
+        },
+        "captures/generations/tick-217/manifest.json": {
+          "bytes": 2380,
+          "sha256": "466af7be00d9616b1d284fdb26d115f413f593f1e3d073485c5a64fb5236ce33"
+        },
+        "captures/generations/tick-217/solver.bin": {
+          "bytes": 4459617,
+          "sha256": "deb724fd9e1cf039eb574200b4a78b474626bad8cbc55d32e709fc496d78edd3"
+        },
+        "captures/generations/tick-218/manifest.json": {
+          "bytes": 2380,
+          "sha256": "f1ed217ab25ed4f88550f08596558502abdacd565df6c7f415822608e3ba5ac5"
+        },
+        "captures/generations/tick-218/solver.bin": {
+          "bytes": 4459617,
+          "sha256": "b9e64e9ac3aee74acca9721dc094a03e9975fb779dae41f57822f12d8c4c53e2"
+        },
+        "captures/labels/width-first-inactive.json": {
+          "bytes": 1107,
+          "sha256": "1ae3e02f1d38135cc88627fdb6496fad78631aeda9aaab096cf6799c8d3a0b27"
+        },
+        "captures/boundaries/cycle-219.json": {
+          "bytes": 82457,
+          "sha256": "1c88d3cc1c8f20a2fd56cf35bd4587037f1ea6063ad3933419b0047b5177daa6"
+        },
+        "captures/generations/tick-219/manifest.json": {
+          "bytes": 2380,
+          "sha256": "fdebf452ab57691af9dc027c1007bfc28b71873f865c527d802ff08102ed548f"
+        },
+        "captures/generations/tick-219/solver.bin": {
+          "bytes": 4459569,
+          "sha256": "435083208cec6ba177aa76260312b07813a5ca15890465eaf8ee5568ca8177a0"
+        },
+        "captures/labels/age-8.json": {
+          "bytes": 904,
+          "sha256": "27cc1ab98124156bb06756faf40b5fbff61b5253cc1e0e54d7b485eef2c06e74"
+        }
+      }
+    },
+    {
+      "id": "tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s8",
+      "owner": "primary-main",
+      "producer": "1defb40a15d988f6b2d1142b09aa8355dfe29bf1",
+      "rowDirectoryInOwnerCheckout": "out/hil-transfer-nov22/rows/tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s8",
+      "trackedProvenance": "evidence/hil-transfer-2026-11-22/registered-roster.json",
+      "scope": "local-owner-staging",
+      "archiveMemberRoot": null,
+      "termination": {
+        "exitCode": 0,
+        "stopReason": "size-target",
+        "extent": 29
+      },
+      "actualSwitchCycle": 426,
+      "actualSwitchSeconds": 8.014470945393072,
+      "labels": {
+        "width-last-active": {
+          "label": "captures/labels/width-last-active.json",
+          "states": [
+            {
+              "tick": 425,
+              "simTimeSeconds": 7.999326949903261,
+              "manifest": "captures/generations/tick-425/manifest.json",
+              "solver": "captures/generations/tick-425/solver.bin"
+            },
+            {
+              "tick": 426,
+              "simTimeSeconds": 8.014470945393072,
+              "manifest": "captures/generations/tick-426/manifest.json",
+              "solver": "captures/generations/tick-426/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-426.json"
+        },
+        "width-first-inactive": {
+          "label": "captures/labels/width-first-inactive.json",
+          "states": [
+            {
+              "tick": 426,
+              "simTimeSeconds": 8.014470945393072,
+              "manifest": "captures/generations/tick-426/manifest.json",
+              "solver": "captures/generations/tick-426/solver.bin"
+            },
+            {
+              "tick": 427,
+              "simTimeSeconds": 8.02880997254405,
+              "manifest": "captures/generations/tick-427/manifest.json",
+              "solver": "captures/generations/tick-427/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": "captures/boundaries/cycle-427.json"
+        },
+        "age-8": {
+          "label": "captures/labels/age-8.json",
+          "states": [
+            {
+              "tick": 425,
+              "simTimeSeconds": 7.999326949903261,
+              "manifest": "captures/generations/tick-425/manifest.json",
+              "solver": "captures/generations/tick-425/solver.bin"
+            },
+            {
+              "tick": 426,
+              "simTimeSeconds": 8.014470945393072,
+              "manifest": "captures/generations/tick-426/manifest.json",
+              "solver": "captures/generations/tick-426/solver.bin"
+            }
+          ],
+          "solvedPreAdvanceBoundary": null
+        }
+      },
+      "stage": null,
+      "files": {
+        "spec.json": {
+          "bytes": 1513,
+          "sha256": "0d640bbe9346aabc2fadc24bb39ca1102db00d42258f18000584480b5ccb97ca"
+        },
+        "events.jsonl": {
+          "bytes": 9820297,
+          "sha256": "a1661accfeea0683d837d7488b0d435bb065e0c738f6d390faf6e871b3b3c2b6"
+        },
+        "result.json": {
+          "bytes": 2403,
+          "sha256": "88d4c18f03a872aa535ae76d4839ca878575a98a49d421156c266e9b00f52ee7"
+        },
+        "exit.json": {
+          "bytes": 465,
+          "sha256": "e276b9b64d4d44659c7dea76f85ad8e554939db97cc655f3114002dbac86eed9"
+        },
+        "captures/labels/width-last-active.json": {
+          "bytes": 1100,
+          "sha256": "6a7938261d35cd9b3e252669d691730dcb8c8f5832c0f17c8c791da61e12a380"
+        },
+        "captures/boundaries/cycle-426.json": {
+          "bytes": 149221,
+          "sha256": "459adcf9c54b003a1c2d940ff1ba5a692dc016ba7d7a0d77c5afbf2b49602592"
+        },
+        "captures/generations/tick-425/manifest.json": {
+          "bytes": 2708,
+          "sha256": "07a32d5020e53ae85c45a14d17e0ae41dc17d10e4d6f272d9a2725d8a5dc4600"
+        },
+        "captures/generations/tick-425/solver.bin": {
+          "bytes": 4460265,
+          "sha256": "4443d14cdf604843a94d5c7eb8138322bc582ad11dc6b6abd699484bc721d848"
+        },
+        "captures/generations/tick-426/manifest.json": {
+          "bytes": 2708,
+          "sha256": "f8d7b33d3e8c025c39f21a4793147cdb5fed61613567d17f958044e01b52e406"
+        },
+        "captures/generations/tick-426/solver.bin": {
+          "bytes": 4460265,
+          "sha256": "1d2c810194d9d47c746172a7ada94b6faf4c579db4e63c2fbb04325c04a98132"
+        },
+        "captures/labels/width-first-inactive.json": {
+          "bytes": 1105,
+          "sha256": "01c60ccdab718f2359681aaa489da56ee0344023ad2b6fadd9fdf4ec50b9828b"
+        },
+        "captures/boundaries/cycle-427.json": {
+          "bytes": 149095,
+          "sha256": "684d6e1020eea6e3d146a9ee670d1aa70829c459d48b5f4995167a815040d7ee"
+        },
+        "captures/generations/tick-427/manifest.json": {
+          "bytes": 2708,
+          "sha256": "cfc0fd800d29716b3fb74518eaab08b1270bd575a69a6bf5eb5c05e931590692"
+        },
+        "captures/generations/tick-427/solver.bin": {
+          "bytes": 4460265,
+          "sha256": "c9615e9a140b8109b34b8968e5e5232839989716e37c76e66eaa0fefe4bfa195"
+        },
+        "captures/labels/age-8.json": {
+          "bytes": 901,
+          "sha256": "c94790ca6881f40c04a13e765a5d42c971cbf8b1c70bfe3afa4d7a84c900cc3f"
+        }
+      }
+    }
+  ]
+}

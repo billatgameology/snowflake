@@ -1,0 +1,478 @@
+{
+  "schema": "hil-front-width-nov26-registered-comparisons-v1",
+  "historicalReference": {
+    "dims": [
+      64,
+      64,
+      64
+    ],
+    "occupancySha256Representation": "SHA-256 over all 262144 contiguous uint8 occupancy entries in project lattice index order.",
+    "switchOccupiedSites": 103,
+    "switchOccupiedSha256": "7b1a7e1047f6aa8f1acb004c8b3860420c9876bfba00533366c4747569be61f8",
+    "stageOccupiedSites": 223,
+    "stageOccupiedSha256": "e75ea1c0a90b10993fbee13fae069f5be9f070d74fb1321bf97995761696c906",
+    "orderedNineNonemptyPostSwitchBatches": [
+      [
+        132960,
+        132963,
+        133149,
+        133155,
+        133341,
+        133344
+      ],
+      [
+        124769,
+        124770,
+        124831,
+        124835,
+        124894,
+        124899,
+        125021,
+        125026,
+        125085,
+        125089,
+        125150,
+        125151,
+        141153,
+        141154,
+        141215,
+        141219,
+        141278,
+        141283,
+        141405,
+        141410,
+        141469,
+        141473,
+        141534,
+        141535
+      ],
+      [
+        128864,
+        128867,
+        129053,
+        129059,
+        129245,
+        129248,
+        137056,
+        137059,
+        137245,
+        137251,
+        137437,
+        137440
+      ],
+      [
+        124768,
+        124771,
+        124957,
+        124963,
+        125149,
+        125152,
+        141152,
+        141155,
+        141341,
+        141347,
+        141533,
+        141536
+      ],
+      [
+        132898,
+        133022,
+        133028,
+        133276,
+        133282,
+        133406
+      ],
+      [
+        128802,
+        128926,
+        128932,
+        129180,
+        129186,
+        129310,
+        136994,
+        137118,
+        137124,
+        137372,
+        137378,
+        137502
+      ],
+      [
+        132897,
+        132899,
+        132959,
+        132964,
+        133085,
+        133092,
+        133212,
+        133219,
+        133340,
+        133345,
+        133405,
+        133407
+      ],
+      [
+        124706,
+        124830,
+        124836,
+        125084,
+        125090,
+        125214,
+        141090,
+        141214,
+        141220,
+        141468,
+        141474,
+        141598
+      ],
+      [
+        128801,
+        128803,
+        128863,
+        128868,
+        128989,
+        128996,
+        129116,
+        129123,
+        129244,
+        129249,
+        129309,
+        129311,
+        136993,
+        136995,
+        137055,
+        137060,
+        137181,
+        137188,
+        137308,
+        137315,
+        137436,
+        137441,
+        137501,
+        137503
+      ]
+    ],
+    "candidateSiteGroups": {
+      "lateral24": [
+        124705,
+        124707,
+        124767,
+        124772,
+        124893,
+        124900,
+        125020,
+        125027,
+        125148,
+        125153,
+        125213,
+        125215,
+        141089,
+        141091,
+        141151,
+        141156,
+        141277,
+        141284,
+        141404,
+        141411,
+        141532,
+        141537,
+        141597,
+        141599
+      ],
+      "axial12": [
+        120736,
+        120738,
+        120862,
+        120866,
+        120990,
+        120992,
+        145312,
+        145314,
+        145438,
+        145442,
+        145566,
+        145568
+      ]
+    },
+    "groupDefinitions": {
+      "lateral24": "Observed historical 24-site set at integer radius 4 and both |z|=2 planes, earlier 4.25s treatment.",
+      "axial12": "Observed historical 12-site set at integer radius 2 and both |z|=3 planes, later 4.50s treatment."
+    }
+  },
+  "forecast": {
+    "input": "Pause A at the registered absolute S, preserve and bind complete states S-1 and S, compare same occupancy before using any post-S event. Store forecast atomically before resuming. Stage ticks 218/434/868 for CFL .025/.0125/.00625.",
+    "candidateSet": "All unattached sites with positive finite f[S]-f[S-1]. Both baselines use this identical set.",
+    "primary": "ceil((1-f[S])/(f[S]-f[S-1])); predict the full set tied at the minimum integer step and compare against the next complete attachment batch. Record integer update-count error independently.",
+    "baselines": [
+      "all ties for largest f[S] among advancing sites",
+      "all ties for largest f[S]-f[S-1] among advancing sites"
+    ],
+    "coverage": "Same 223-site mask, nine historical groups in registered order and unchanged occupancy across the pair are required for the historical-order comparison. Preserve label for passed, not yet observed, or alternative path, and report generic stable-geometry forecasts separately. No post-S state selection.",
+    "secondaryAge8": "Fixed age-8 bracketing pair; descriptive sensitivity only.",
+    "originalOutcomeAssociation": {
+      "lateral24": "predict all original intervals close by size target",
+      "axial12": "predict one or more original intervals survive at size target",
+      "otherOrMixed": "No directional late-fate prediction; retain complete observed next set."
+    }
+  },
+  "survival": {
+    "controls": "Original intervals open at the actual crossing state C; later-born intervals separate. No original at C is unestablished.",
+    "earlyEndpoint": "C+20 simulated seconds, at-or-before plus next completed update; track agreement of original signed-plane counts and depth separately from case survival. A trajectory ending before the age has unavailable coverage.",
+    "sizeEndpoint": "extent29, largest coordinate-center span 9.8 µm. Continue after +20 s.",
+    "prediction": "The +20 s binary original-survival class agrees with the class at extent29 in new cases. Score eligible denominator, misses and coverage explicitly.",
+    "matchedAge": "Within each complete matched cohort use the shortest terminal physical age and quarter-age/bracketing observations, reporting exact-size vs common-age results separately.",
+    "pressurePrediction": "At CFL .00625 half pressure preserves at least one established original and normal pressure closes all originals present; record absence of establishment separately. Intermediate pressure is two-sided.",
+    "features": [
+      "switch extent, geometry and original interval count",
+      "terminal and selected common-age original survival, later intervals, post-switch tip advance, opening depth in µm",
+      "original signed-plane count and depth at both C+20 brackets",
+      "size-terminal classification and missing statuses"
+    ]
+  },
+  "observation": {
+    "required": [
+      "initial and terminal state as in existing retained route",
+      "named width-last-active and width-first-inactive full states plus solved pre-advance boundary maps",
+      "named absolute age 8 s complete-state bracket",
+      "Arm A named S-1/S complete stage states permanently retained outside rolling resume",
+      "complete angle-independent per-cycle attachments and hole-fill counts",
+      "named precursor/closure boundaries and before/after full states on near-axis triggers"
+    ],
+    "axisCapture": {
+      "maxHexRadiusCells": 1,
+      "absoluteZOffsets": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "fields": "Converged pre-advance solved boundary supersaturation/attachment coefficient, site coordinates, neighbor counts, fill and facet at relevant planes; label separately from cycle-boundary solver fields.",
+      "prediction": "Each lost original straight-open signed-plane interval closes by own-plane geometric center completion; report kinetic, farther-axis or multi-blocking exceptions and all later-born intervals separately.",
+      "precursors": "Determine whether previous attachment completed the six in-plane neighbors or provided the last axial neighbor, other cases explicitly. Loss/precursor score from actual captured geometry and events, never from the prediction."
+    }
+  },
+  "cohorts": [
+    {
+      "id": "A-prospective-next-attachment",
+      "purpose": "Primary: one time-ordered immutable forecast per new A row, with exact next site set, timing separately, both simple baselines and unavailable counts.",
+      "rowIds": [
+        "fw26-hil-a-s4p3125-c025",
+        "fw26-hil-a-s4p3125-c0125",
+        "fw26-hil-a-s4p375-c025",
+        "fw26-hil-a-s4p375-c0125",
+        "fw26-hil-a-s4p4375-c025",
+        "fw26-hil-a-s4p4375-c0125",
+        "fw26-hil-a-s4p25-c00625",
+        "fw26-hil-a-s4p375-c00625",
+        "fw26-hil-a-s4p5-c00625"
+      ]
+    },
+    {
+      "id": "A-preparation-c025",
+      "purpose": "Secondary: within-step effect of cutoff on switch geometry, forecast and original opening survival at matched size and age.",
+      "rowIds": [
+        "adv12-hil-onset-t4p5-w3-s4p25",
+        "fw26-hil-a-s4p3125-c025",
+        "fw26-hil-a-s4p375-c025",
+        "fw26-hil-a-s4p4375-c025",
+        "adv12-hil-onset-t4p5-w3-s4p5"
+      ]
+    },
+    {
+      "id": "A-preparation-c0125",
+      "purpose": "Secondary: within-step effect of cutoff on switch geometry, forecast and original opening survival at matched size and age.",
+      "rowIds": [
+        "on13-hil-a-t4p5-w3-s4p25",
+        "fw26-hil-a-s4p3125-c0125",
+        "fw26-hil-a-s4p375-c0125",
+        "fw26-hil-a-s4p4375-c0125",
+        "on13-hil-a-t4p5-w3-s4p5"
+      ]
+    },
+    {
+      "id": "A-preparation-c00625",
+      "purpose": "Secondary: within-step effect of cutoff on switch geometry, forecast and original opening survival at matched size and age.",
+      "rowIds": [
+        "fw26-hil-a-s4p25-c00625",
+        "fw26-hil-a-s4p375-c00625",
+        "fw26-hil-a-s4p5-c00625"
+      ]
+    },
+    {
+      "id": "A-timestep-s4p25",
+      "purpose": "Secondary: matched timestep comparison at one preparation cutoff.",
+      "rowIds": [
+        "adv12-hil-onset-t4p5-w3-s4p25",
+        "on13-hil-a-t4p5-w3-s4p25",
+        "fw26-hil-a-s4p25-c00625"
+      ]
+    },
+    {
+      "id": "A-timestep-s4p3125",
+      "purpose": "Secondary: matched timestep comparison at one preparation cutoff.",
+      "rowIds": [
+        "fw26-hil-a-s4p3125-c025",
+        "fw26-hil-a-s4p3125-c0125"
+      ]
+    },
+    {
+      "id": "A-timestep-s4p375",
+      "purpose": "Secondary: matched timestep comparison at one preparation cutoff.",
+      "rowIds": [
+        "fw26-hil-a-s4p375-c025",
+        "fw26-hil-a-s4p375-c0125",
+        "fw26-hil-a-s4p375-c00625"
+      ]
+    },
+    {
+      "id": "A-timestep-s4p4375",
+      "purpose": "Secondary: matched timestep comparison at one preparation cutoff.",
+      "rowIds": [
+        "fw26-hil-a-s4p4375-c025",
+        "fw26-hil-a-s4p4375-c0125"
+      ]
+    },
+    {
+      "id": "A-timestep-s4p5",
+      "purpose": "Secondary: matched timestep comparison at one preparation cutoff.",
+      "rowIds": [
+        "adv12-hil-onset-t4p5-w3-s4p5",
+        "on13-hil-a-t4p5-w3-s4p5",
+        "fw26-hil-a-s4p5-c00625"
+      ]
+    },
+    {
+      "id": "B-pressure-by-timestep",
+      "purpose": "Primary: complete 3-pressure by 2-timestep cohort. Order is by pressure then step. Compare original establishment and persistence.",
+      "rowIds": [
+        "tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s8",
+        "fw26-hil-b-phalf-c00625",
+        "fw26-hil-b-p075atm-c0125",
+        "fw26-hil-b-p075atm-c00625",
+        "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8",
+        "fw26-hil-b-pnormal-c00625"
+      ]
+    },
+    {
+      "id": "B-pressure-c0125",
+      "purpose": "Three matched pressure settings at one timestep.",
+      "rowIds": [
+        "tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s8",
+        "fw26-hil-b-p075atm-c0125",
+        "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8"
+      ]
+    },
+    {
+      "id": "B-pressure-c00625",
+      "purpose": "Three matched pressure settings at one timestep.",
+      "rowIds": [
+        "fw26-hil-b-phalf-c00625",
+        "fw26-hil-b-p075atm-c00625",
+        "fw26-hil-b-pnormal-c00625"
+      ]
+    },
+    {
+      "id": "B-timestep-phalf",
+      "purpose": "Two matched timesteps at one pressure.",
+      "rowIds": [
+        "tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s8",
+        "fw26-hil-b-phalf-c00625"
+      ]
+    },
+    {
+      "id": "B-timestep-p075atm",
+      "purpose": "Two matched timesteps at one pressure.",
+      "rowIds": [
+        "fw26-hil-b-p075atm-c0125",
+        "fw26-hil-b-p075atm-c00625"
+      ]
+    },
+    {
+      "id": "B-timestep-pnormal",
+      "purpose": "Two matched timesteps at one pressure.",
+      "rowIds": [
+        "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8",
+        "fw26-hil-b-pnormal-c00625"
+      ]
+    },
+    {
+      "id": "ALL-original-survival-plus20",
+      "purpose": "Secondary: prospectively compare original survival at actual C+20 s with extent29 for all 13.",
+      "rowIds": [
+        "fw26-hil-a-s4p3125-c025",
+        "fw26-hil-a-s4p3125-c0125",
+        "fw26-hil-a-s4p375-c025",
+        "fw26-hil-a-s4p375-c0125",
+        "fw26-hil-a-s4p4375-c025",
+        "fw26-hil-a-s4p4375-c0125",
+        "fw26-hil-a-s4p25-c00625",
+        "fw26-hil-a-s4p375-c00625",
+        "fw26-hil-a-s4p5-c00625",
+        "fw26-hil-b-pnormal-c00625",
+        "fw26-hil-b-phalf-c00625",
+        "fw26-hil-b-p075atm-c0125",
+        "fw26-hil-b-p075atm-c00625"
+      ]
+    },
+    {
+      "id": "ALL-axis-closure",
+      "purpose": "Secondary: original-vs-later loss sites, attribution and precursor event across all 13.",
+      "rowIds": [
+        "fw26-hil-a-s4p3125-c025",
+        "fw26-hil-a-s4p3125-c0125",
+        "fw26-hil-a-s4p375-c025",
+        "fw26-hil-a-s4p375-c0125",
+        "fw26-hil-a-s4p4375-c025",
+        "fw26-hil-a-s4p4375-c0125",
+        "fw26-hil-a-s4p25-c00625",
+        "fw26-hil-a-s4p375-c00625",
+        "fw26-hil-a-s4p5-c00625",
+        "fw26-hil-b-pnormal-c00625",
+        "fw26-hil-b-phalf-c00625",
+        "fw26-hil-b-p075atm-c0125",
+        "fw26-hil-b-p075atm-c00625"
+      ]
+    },
+    {
+      "id": "A-historical-scorer-anchors",
+      "purpose": "Replay the scalar scorer on both preserved age-8 source pairs; held-in controls only.",
+      "rowIds": [
+        "on13-hil-a-t4p5-w3-s4p25",
+        "on13-hil-a-t4p5-w3-s4p5"
+      ]
+    },
+    {
+      "id": "A-historical-shape-order",
+      "purpose": "Verify first nine groups and tenth-set distinction at both historical timesteps using the bound events.",
+      "rowIds": [
+        "adv12-hil-onset-t4p5-w3-s4p25",
+        "adv12-hil-onset-t4p5-w3-s4p5",
+        "on13-hil-a-t4p5-w3-s4p25",
+        "on13-hil-a-t4p5-w3-s4p5"
+      ]
+    }
+  ]
+}
