@@ -1,0 +1,19 @@
+{
+  "format": "snowflake-nas-restore-receipt-v1",
+  "transactionId": "hil-onset-followup-2026-11-13-restore",
+  "identity": "hil-onset-followup@2026-11-13",
+  "locator": "collections/hil-onset-followup/2026-11-13/payload",
+  "publicationTransactionId": "hil-onset-followup-2026-11-13-publish",
+  "publicationReceiptPath": "_control/receipts/publication/hil-onset-followup/2026-11-13/hil-onset-followup-2026-11-13-publish.json",
+  "publicationReceiptSha256": "fed4471c600581c97d433aa5f15689b51eef84904337007c930ac2790b774d36",
+  "restored": {
+    "fileCount": 4,
+    "totalBytes": 240789173,
+    "treeSha256": "3fc11b400f8b57d79f4c03cef2a5fcbdf42a56c0fd58c827b1fcb07668d11c57"
+  },
+  "verifiedAt": "2026-11-26T21:44:09.723Z",
+  "limits": [
+    "The receipt binds exact restored bytes but omits the host destination and all private filenames.",
+    "Claim-specific verifier adapters and tracked catalogue registration are outside this fixture core."
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "identity": "hil-growth-dynamics@2026-10-21-v1",
+  "operations": [
+    {
+      "identity": "hil-growth-dynamics@2026-10-21-v1",
+      "action": "check-staged",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-growth-dynamics@2026-10-21-v1",
+        "check-staged"
+      ],
+      "startedUtc": "2026-11-26T21:41:48.102514+00:00",
+      "finishedUtc": "2026-11-26T21:41:52.352482+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-growth-dynamics-2026-10-21-v1/20261126T214148102514Z-check-staged.log",
+      "logSha256": "d4bf1ebb821609731040a61f4eca2c08311dc7bbbbaa1c5b4f01992351efd355",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "9ff51ca1ee2a3fa526f69753e654475bcb047c7cb04ec19aa8c314e57cc419df"
+      }
+    },
+    {
+      "identity": "hil-growth-dynamics@2026-10-21-v1",
+      "action": "prepare",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-growth-dynamics@2026-10-21-v1",
+        "prepare"
+      ],
+      "startedUtc": "2026-11-26T21:43:12.741906+00:00",
+      "finishedUtc": "2026-11-26T21:43:13.026532+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-growth-dynamics-2026-10-21-v1/20261126T214312741906Z-prepare.log",
+      "logSha256": "bafdc7ac89f8f61d611386552fdcaaf513ec83e5dc4ede7831c9221d87502a74",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-growth-dynamics@2026-10-21-v1",
+      "action": "publish",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-growth-dynamics@2026-10-21-v1",
+        "publish"
+      ],
+      "startedUtc": "2026-11-26T21:43:13.027140+00:00",
+      "finishedUtc": "2026-11-26T21:43:18.406912+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-growth-dynamics-2026-10-21-v1/20261126T214313027140Z-publish.log",
+      "logSha256": "564c3abfc8b3e0f2fb466d297439be99af35e729cfe301d87bf47747976a45ff",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-growth-dynamics@2026-10-21-v1",
+      "action": "restore",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-growth-dynamics@2026-10-21-v1",
+        "restore"
+      ],
+      "startedUtc": "2026-11-26T21:43:18.407439+00:00",
+      "finishedUtc": "2026-11-26T21:43:21.121277+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-growth-dynamics-2026-10-21-v1/20261126T214318407439Z-restore.log",
+      "logSha256": "becdb1420868223a86b7edc0e4eb3bd0db9cc49d733eb33b342a05b108d20a00",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-growth-dynamics@2026-10-21-v1",
+      "action": "verify-restored",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-growth-dynamics@2026-10-21-v1",
+        "verify-restored"
+      ],
+      "startedUtc": "2026-11-26T21:43:21.121834+00:00",
+      "finishedUtc": "2026-11-26T21:43:25.273773+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-growth-dynamics-2026-10-21-v1/20261126T214321121834Z-verify-restored.log",
+      "logSha256": "907fa4e41f1d0048903ba961973e880f228a1bef43942b0e7a51289f4f8d8b41",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "9ff51ca1ee2a3fa526f69753e654475bcb047c7cb04ec19aa8c314e57cc419df"
+      }
+    },
+    {
+      "identity": "hil-growth-dynamics@2026-10-21-v1",
+      "action": "register",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-growth-dynamics@2026-10-21-v1",
+        "register"
+      ],
+      "startedUtc": "2026-11-26T21:43:25.274287+00:00",
+      "finishedUtc": "2026-11-26T21:43:25.584724+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-growth-dynamics-2026-10-21-v1/20261126T214325274287Z-register.log",
+      "logSha256": "6f940f62d0bc6f97c3224b68bf1d2304ce82d76ed19c4aad69a7720bd59ec7b0",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-growth-dynamics@2026-10-21-v1",
+      "action": "full-catalogue",
+      "command": [
+        "npm.cmd",
+        "run",
+        "assets:verify",
+        "--",
+        "--collection",
+        "hil-growth-dynamics@2026-10-21-v1",
+        "--full"
+      ],
+      "startedUtc": "2026-11-26T21:43:25.585368+00:00",
+      "finishedUtc": "2026-11-26T21:43:26.072797+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-growth-dynamics-2026-10-21-v1/20261126T214325585368Z-full-catalogue.log",
+      "logSha256": "5fb6a1565e1579af87c192c38298641132e027710ee28cea016b770b0e8a180c",
+      "executedRecipeSha256": {}
+    },
+    {
+      "identity": "hil-growth-dynamics@2026-10-21-v1",
+      "action": "catalogue-restored",
+      "command": [
+        "npm.cmd",
+        "run",
+        "assets:verify-restored",
+        "--",
+        "--collection",
+        "hil-growth-dynamics@2026-10-21-v1",
+        "--from",
+        "out/restores/hil-growth-dynamics-2026-10-21-v1"
+      ],
+      "startedUtc": "2026-11-26T21:43:26.073302+00:00",
+      "finishedUtc": "2026-11-26T21:43:26.625020+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-growth-dynamics-2026-10-21-v1/20261126T214326073302Z-catalogue-restored.log",
+      "logSha256": "310a7606e1d51a8f9d001be7daac5161b1af6082c5869ecbdeec7192d043df09",
+      "executedRecipeSha256": {}
+    }
+  ],
+  "recipesAtExecution": "Per-command digests bind the implementation used.",
+  "disposition": "Published, freshly restored and independently verified against all archive members and the registered catalogue."
+}

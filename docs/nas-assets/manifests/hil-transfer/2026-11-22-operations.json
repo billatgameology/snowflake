@@ -1,0 +1,193 @@
+{
+  "identity": "hil-transfer@2026-11-22",
+  "operations": [
+    {
+      "identity": "hil-transfer@2026-11-22",
+      "action": "pack-base",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-transfer@2026-11-22",
+        "pack-base"
+      ],
+      "startedUtc": "2026-11-26T21:41:48.083714+00:00",
+      "finishedUtc": "2026-11-26T21:43:48.324274+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-transfer-2026-11-22/20261126T214148083714Z-pack-base.log",
+      "logSha256": "09c37cc851a793b103a81141b330bf70e3488ed5e4d62379b13c63e9641333b5",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "9ff51ca1ee2a3fa526f69753e654475bcb047c7cb04ec19aa8c314e57cc419df",
+        "docs/nas-assets/manifests/hil-exploration/2026-11-18-pack.py": "81d0d8acddadb3741934b293014ef4004803eb354bc4761584cd67740af7804d"
+      }
+    },
+    {
+      "identity": "hil-transfer@2026-11-22",
+      "action": "freeze-review",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-transfer@2026-11-22",
+        "freeze-review"
+      ],
+      "startedUtc": "2026-11-26T21:45:25.369204+00:00",
+      "finishedUtc": "2026-11-26T21:45:25.835481+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-transfer-2026-11-22/20261126T214525369204Z-freeze-review.log",
+      "logSha256": "5f46d0573e447b84148ee4d8afd324c625c487a290f03664f790ba668fedd08e",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "9ff51ca1ee2a3fa526f69753e654475bcb047c7cb04ec19aa8c314e57cc419df",
+        "docs/nas-assets/phase10-nov26/terminal_review.py": "5fa871be11af2a9137dd36cb10bae307f3193e6ccb379f87a6c61a681a70688b"
+      }
+    },
+    {
+      "identity": "hil-transfer@2026-11-22",
+      "action": "pack",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-transfer@2026-11-22",
+        "pack"
+      ],
+      "startedUtc": "2026-11-26T21:45:25.836164+00:00",
+      "finishedUtc": "2026-11-26T21:46:31.905313+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-transfer-2026-11-22/20261126T214525836164Z-pack.log",
+      "logSha256": "17638e8b1a5c7518550a8ac74afac08b56a75bb15ccef6b6742b145f91e1edc7",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "9ff51ca1ee2a3fa526f69753e654475bcb047c7cb04ec19aa8c314e57cc419df",
+        "docs/nas-assets/manifests/hil-exploration/2026-11-18-pack.py": "81d0d8acddadb3741934b293014ef4004803eb354bc4761584cd67740af7804d"
+      }
+    },
+    {
+      "identity": "hil-transfer@2026-11-22",
+      "action": "prepare",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-transfer@2026-11-22",
+        "prepare"
+      ],
+      "startedUtc": "2026-11-26T21:46:31.905894+00:00",
+      "finishedUtc": "2026-11-26T21:46:34.352812+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-transfer-2026-11-22/20261126T214631905894Z-prepare.log",
+      "logSha256": "295a778bae960c80ae718aa5ad096eb583ebb902b1ebe8f8b9cc1f7d0f74d0be",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-transfer@2026-11-22",
+      "action": "publish",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-transfer@2026-11-22",
+        "publish"
+      ],
+      "startedUtc": "2026-11-26T21:46:34.353342+00:00",
+      "finishedUtc": "2026-11-26T21:47:42.290302+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-transfer-2026-11-22/20261126T214634353342Z-publish.log",
+      "logSha256": "acf61f29382395f8eec034d04d676bc20fcce83161855215953d00137fc085e7",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-transfer@2026-11-22",
+      "action": "restore",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-transfer@2026-11-22",
+        "restore"
+      ],
+      "startedUtc": "2026-11-26T21:47:42.290818+00:00",
+      "finishedUtc": "2026-11-26T21:48:11.603133+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-transfer-2026-11-22/20261126T214742290818Z-restore.log",
+      "logSha256": "62c7fc379a89a0f19f1fe993526f1a50fb41716782b582dd8ea2b4aa40f9be01",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-transfer@2026-11-22",
+      "action": "verify-restored",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-transfer@2026-11-22",
+        "verify-restored"
+      ],
+      "startedUtc": "2026-11-26T21:48:11.603688+00:00",
+      "finishedUtc": "2026-11-26T21:49:14.533984+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-transfer-2026-11-22/20261126T214811603688Z-verify-restored.log",
+      "logSha256": "cf012c46c6bafdf6bc0619fd8d034e5d2376b78acb8c6322ef3b389657dd9eee",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "9ff51ca1ee2a3fa526f69753e654475bcb047c7cb04ec19aa8c314e57cc419df"
+      }
+    },
+    {
+      "identity": "hil-transfer@2026-11-22",
+      "action": "register",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-transfer@2026-11-22",
+        "register"
+      ],
+      "startedUtc": "2026-11-26T21:49:14.534514+00:00",
+      "finishedUtc": "2026-11-26T21:49:17.020332+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-transfer-2026-11-22/20261126T214914534514Z-register.log",
+      "logSha256": "8b36b6b45b2335f3363aea9272b4aa3c2e25f19de1cd3a3a56713a45345ac830",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-transfer@2026-11-22",
+      "action": "full-catalogue",
+      "command": [
+        "npm.cmd",
+        "run",
+        "assets:verify",
+        "--",
+        "--collection",
+        "hil-transfer@2026-11-22",
+        "--full"
+      ],
+      "startedUtc": "2026-11-26T21:49:17.020856+00:00",
+      "finishedUtc": "2026-11-26T21:49:29.418150+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-transfer-2026-11-22/20261126T214917020856Z-full-catalogue.log",
+      "logSha256": "4c0c2e3a6b4e5b2d9cbb19c8fb13a6261e59473fa75559dabb6263b6d454ae35",
+      "executedRecipeSha256": {}
+    },
+    {
+      "identity": "hil-transfer@2026-11-22",
+      "action": "catalogue-restored",
+      "command": [
+        "npm.cmd",
+        "run",
+        "assets:verify-restored",
+        "--",
+        "--collection",
+        "hil-transfer@2026-11-22",
+        "--from",
+        "out/restores/hil-transfer-2026-11-22"
+      ],
+      "startedUtc": "2026-11-26T21:49:29.418758+00:00",
+      "finishedUtc": "2026-11-26T21:49:32.153561+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-transfer-2026-11-22/20261126T214929418758Z-catalogue-restored.log",
+      "logSha256": "9e0d15e8fbf0faa86d2bab1a306980e3b8db4097b6a806a6ccadcf7d434d8a6a",
+      "executedRecipeSha256": {}
+    }
+  ],
+  "recipesAtExecution": "Per-command digests bind the implementation used.",
+  "disposition": "Published, freshly restored and independently verified against all archive members and the registered catalogue."
+}

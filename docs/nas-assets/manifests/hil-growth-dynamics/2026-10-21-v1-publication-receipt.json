@@ -1,0 +1,26 @@
+{
+  "format": "snowflake-nas-publication-receipt-v1",
+  "transactionId": "hil-growth-dynamics-2026-10-21-v1-publish",
+  "identity": "hil-growth-dynamics@2026-10-21-v1",
+  "locator": "collections/hil-growth-dynamics/2026-10-21-v1/payload",
+  "source": {
+    "fileCount": 4,
+    "totalBytes": 264715578,
+    "treeSha256": "2adb91141f09c91890fbb144e94051807dae926260b74cc535baa081d0221cf9"
+  },
+  "staged": {
+    "fileCount": 4,
+    "totalBytes": 264715578,
+    "treeSha256": "2adb91141f09c91890fbb144e94051807dae926260b74cc535baa081d0221cf9"
+  },
+  "final": {
+    "fileCount": 4,
+    "totalBytes": 264715578,
+    "treeSha256": "2adb91141f09c91890fbb144e94051807dae926260b74cc535baa081d0221cf9"
+  },
+  "verifiedAt": "2026-11-26T21:43:18.371Z",
+  "limits": [
+    "This receipt contains aggregate digests only; private filenames and host paths are intentionally omitted.",
+    "Tracked catalogue registration and a committed Git binding are outside this fixture transaction core."
+  ]
+}

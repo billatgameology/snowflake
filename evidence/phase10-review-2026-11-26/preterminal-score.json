@@ -1,0 +1,226 @@
+{
+  "snapshot": "snapshot-20261126T214021Z.json",
+  "snapshotSha256": "9b4538e1858e547467125e1444f6acc20f73841e7b9fc5a26cd2c775ac1dd5e6",
+  "selectionSha256": "1ebc2c4d765ae268fa2609293cf7292f494360e48ac847e92e0b376f3df0743d",
+  "gradedUtc": "2026-11-26T21:41:32.271561+00:00",
+  "rows": [
+    {
+      "id": "tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w4-s4p5",
+      "count": 0,
+      "volumeSites": 0,
+      "forecast": "no-original-at-cutoff",
+      "volumeForecast": "no-original-at-cutoff",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "98dc5df0185b2841e66b1969eacdaf50939efdef90438c8de3594242fe976164",
+      "secondsBeforeResultWrite": 865.7147831916809
+    },
+    {
+      "id": "tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w4-s6",
+      "count": 2,
+      "volumeSites": 14,
+      "forecast": "predict-loss",
+      "volumeForecast": "predict-loss",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "3c4e75d0b1ab84e9db71d50ffa733fed7542285f65f726f9f5b22bf37a616cf5",
+      "secondsBeforeResultWrite": 1208.1551043987274
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s12",
+      "count": 4,
+      "volumeSites": 28,
+      "forecast": "predict-loss",
+      "volumeForecast": "predict-loss",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "c2900a4bcb42c3bf3319617e6ed6d627023bf44364a1df5e5f50351b2f7534a1",
+      "secondsBeforeResultWrite": 13324.824971199036
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s16",
+      "count": 2,
+      "volumeSites": 14,
+      "forecast": "predict-loss",
+      "volumeForecast": "predict-loss",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "685565f6a939010cc23c2786c7201ba408bfca1da0c56dfaff3f6645c8370a36",
+      "secondsBeforeResultWrite": 15714.464339971542
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s8",
+      "count": 2,
+      "volumeSites": 14,
+      "forecast": "predict-loss",
+      "volumeForecast": "predict-loss",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "1d8aa21e311e37a7cd36c0a2165e1d5ed4673a38d8589f3df196d0f46cee557f",
+      "secondsBeforeResultWrite": 10072.498505830765
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s12",
+      "count": 2,
+      "volumeSites": 14,
+      "forecast": "predict-loss",
+      "volumeForecast": "predict-loss",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "e19777e5fad6e83b1171e0eb18331036f509b224f244280a0f0222bf89704a1e",
+      "secondsBeforeResultWrite": 15881.2077627182
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s16",
+      "count": 0,
+      "volumeSites": 0,
+      "forecast": "no-original-at-cutoff",
+      "volumeForecast": "no-original-at-cutoff",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "4ed0469388f520759abfd9ceab8cee93bead924c89f48dfa1e998b464b2d7b08",
+      "secondsBeforeResultWrite": 17878.615222215652
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s8",
+      "count": 2,
+      "volumeSites": 14,
+      "forecast": "predict-loss",
+      "volumeForecast": "predict-loss",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "3c1c884fed1c74815cb95a106b9d75a7a1c740e11b6decb5002d863697a0edb3",
+      "secondsBeforeResultWrite": 12857.968650341034
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s3",
+      "count": 2,
+      "volumeSites": 14,
+      "forecast": "predict-loss",
+      "volumeForecast": "predict-loss",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "f2fd0b1dd8af74588df768b998b5d0a9960835c8c63060f20e10ba7a12da816c",
+      "secondsBeforeResultWrite": 16638.858002901077
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s4p5",
+      "count": 4,
+      "volumeSites": 28,
+      "forecast": "predict-loss",
+      "volumeForecast": "predict-loss",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "65ae5c4777b7e212955ca8c6e4db585e0f41516e5fd0193638e273db1c86721a",
+      "secondsBeforeResultWrite": 20023.53551054001
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6",
+      "count": 4,
+      "volumeSites": 28,
+      "forecast": "predict-loss",
+      "volumeForecast": "predict-loss",
+      "openAt20": 4,
+      "openAtSize": 4,
+      "forecastSha256": "737d2836645a65e23b75e6eaa503dae3b0c3a7502f65e0da18e42f948062766c",
+      "secondsBeforeResultWrite": 20540.138662576675
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s3",
+      "count": 0,
+      "volumeSites": 0,
+      "forecast": "no-original-at-cutoff",
+      "volumeForecast": "no-original-at-cutoff",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "2577861be53d35cb1743068f93a6c9f2fa92d96d9a2323ba40dad6bd3ab20f7f",
+      "secondsBeforeResultWrite": 20343.432763814926
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s4p5",
+      "count": 0,
+      "volumeSites": 0,
+      "forecast": "no-original-at-cutoff",
+      "volumeForecast": "no-original-at-cutoff",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "539b12f2221b54b0e076918af81d3e8e1a818ac555f927749ada774d41624076",
+      "secondsBeforeResultWrite": 22144.241566181183
+    },
+    {
+      "id": "tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s6",
+      "count": 0,
+      "volumeSites": 0,
+      "forecast": "no-original-at-cutoff",
+      "volumeForecast": "no-original-at-cutoff",
+      "openAt20": 0,
+      "openAtSize": 0,
+      "forecastSha256": "9b4a3b55885c62d37d90726db27793261b959d0ec882279d39b3587ed411fda7",
+      "secondsBeforeResultWrite": 21124.85617375374
+    },
+    {
+      "id": "tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s3",
+      "count": 4,
+      "volumeSites": 76,
+      "forecast": "predict-loss",
+      "volumeForecast": "predict-survival",
+      "openAt20": 4,
+      "openAtSize": 4,
+      "forecastSha256": "e857b3e76a5f9ec9bab63827c038adea00b923d7f079bb9317f88a61784f0f04",
+      "secondsBeforeResultWrite": 413.06252241134644
+    },
+    {
+      "id": "tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s4p5",
+      "count": 6,
+      "volumeSites": 90,
+      "forecast": "predict-survival",
+      "volumeForecast": "predict-survival",
+      "openAt20": 6,
+      "openAtSize": 6,
+      "forecastSha256": "e51423c096dbbf2c20bde020519c1735dccbc2be7b7647be837f8baf26d3864d",
+      "secondsBeforeResultWrite": 5273.908143758774
+    },
+    {
+      "id": "tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s6",
+      "count": 8,
+      "volumeSites": 128,
+      "forecast": "predict-survival",
+      "volumeForecast": "predict-survival",
+      "openAt20": 8,
+      "openAtSize": 8,
+      "forecastSha256": "d8ce77feae19646d4cc61a6f076421c9c0d4f2be7abc1cea136c4671fa673af9",
+      "secondsBeforeResultWrite": 8275.79051399231
+    }
+  ],
+  "awaiting": [],
+  "scores": {
+    "forecast": {
+      "openAt20": {
+        "TN": 8,
+        "noOriginalAtCutoff": 5,
+        "FN": 2,
+        "TP": 2
+      },
+      "openAtSize": {
+        "TN": 8,
+        "noOriginalAtCutoff": 5,
+        "FN": 2,
+        "TP": 2
+      }
+    },
+    "volumeForecast": {
+      "openAt20": {
+        "TN": 8,
+        "noOriginalAtCutoff": 5,
+        "FN": 1,
+        "TP": 3
+      },
+      "openAtSize": {
+        "TN": 8,
+        "noOriginalAtCutoff": 5,
+        "FN": 1,
+        "TP": 3
+      }
+    }
+  }
+}

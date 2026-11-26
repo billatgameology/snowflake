@@ -1,0 +1,59 @@
+{
+  "identity": "hil-adventures@2026-11-12",
+  "sourceRecord": "docs/nas-assets/manifests/hil-adventures/2026-11-12-sources.json",
+  "sourceRecordSha256": "4384731057d3b0aa602fe7f8b6c3457221b6e5feb9cd87da786a93200b2ad4ce",
+  "payload": {
+    "fileCount": 4,
+    "totalBytes": 616142225,
+    "treeSha256": "c13167900404c7d77141f45f4d01d2c380518e4589a60f500f47adfba93406d6"
+  },
+  "ownerManifest": {
+    "path": "docs/nas-assets/manifests/hil-adventures/2026-11-12.json",
+    "bytes": 1112,
+    "sha256": "087dec97c74cc84512d082d8df5c3de9b0ba1220ffdfb35d810ea3b0c985087c"
+  },
+  "publication": {
+    "at": "2026-11-26T21:43:39.357Z",
+    "path": "_control/receipts/publication/hil-adventures/2026-11-12/hil-adventures-2026-11-12-publish.json",
+    "sha256": "69034f345b89893e35713dcd494133f1bb0b5022f0b9710e68f3137dfef83e40"
+  },
+  "restore": {
+    "at": "2026-11-26T21:43:44.704Z",
+    "path": "_control/receipts/restore/hil-adventures/2026-11-12/hil-adventures-2026-11-12-restore.json",
+    "sha256": "28acc0220f7150c8342deff6fc8b484320df9b823d38473df70a30dcf4677365"
+  },
+  "memberVerification": {
+    "identity": "hil-adventures@2026-11-12",
+    "restoredPayload": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\restores\\hil-adventures-2026-11-12",
+    "archives": [
+      {
+        "label": "adv12-campaign",
+        "files": 4942,
+        "bytes": 6182753030,
+        "archiveSha256": "d38d74bfdffa615bbcbea159f278a9b73f5d927ec8b3f69a8eec76a20fb369ee",
+        "memberIndexSha256": "554cb77bac7806dfb4a8ad8accaf8cfb95da8537efd5d8f9a95298c4585571bf",
+        "allMembersMatch": true
+      },
+      {
+        "label": "adv12-primary-analysis",
+        "files": 45,
+        "bytes": 21442627,
+        "archiveSha256": "69b454233e2aefebdbfc440acc1d3e0be05d64ff8411a1ac56374f4259888dc9",
+        "memberIndexSha256": "8cb3bfd74896d01c6cfa866605c6a4cfe04864d655fd1a09a55629b7898c7102",
+        "allMembersMatch": true
+      }
+    ],
+    "files": 4987,
+    "bytes": 6204195657
+  },
+  "independentWorkstationDomain": {
+    "id": "hil-workstation-c",
+    "verifiedArchivePayload": "out/nas-save-hil-adventures-2026-11-12/payload",
+    "allOriginalSourcesRetained": true,
+    "lastCopyPruningAuthorized": false
+  },
+  "limits": [
+    "Fresh recovery and member hashes confirm the saved bytes. They confer no scientific validation or authority to resume active fine rows.",
+    "Windows SMB storage was verified by reopen and hash. The workstation and NAS are separate domains at the same site."
+  ]
+}

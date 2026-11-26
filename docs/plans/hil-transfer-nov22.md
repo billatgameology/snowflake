@@ -40,6 +40,8 @@ the existing one-ULP bound. No code is repaired and no failed production case is
 A separately registered numerical repair and its scientific checks remain future work. This
 queue uses normal/half pressure; no universal safe-parameter claim is made.
 
+The [November 26 chronology correction](../../evidence/phase10-review-2026-11-26/chronology.md) distinguishes no opening through switch-off, earlier intervals that already resealed, openings present at switch-off and their subsequent fate, and later-born intervals. All 180 new cases reached their target. The [final phase review](phase10-review-nov26.md) records all 20 primary cohorts and 120 pair comparisons.
+
 ## Frozen operands and queue
 
 The independently prepared [literal180-row fixture](../../evidence/hil-transfer-2026-11-22/registered-roster.json)
@@ -165,8 +167,8 @@ in the bounded check; no novelty assessment or new source fit. Pressure limitati
 - [x] Thin queue implemented;5 focused tests and both typechecks passed. Bounded review found
   no unresolved blocker; the one-ULP reused-control caveat is recorded above.
 - [x] Prior NAS publication/fresh recovery and exact required full check passed; bindings included in the final producer commit.
-- [ ] Push clean producer, launch16 and verify16advancing/164pending; retain four fine workers.
-- [ ] Analyze completed cohorts and preserve new output on NAS before closeout.
+- [x] Producer 1defb40 dispatched the 16-worker queue alongside the four fine workers.
+- [x] Analyze completed cohorts and preserve new output on NAS. All 180 endpoints and 120 paired comparisons are in the [phase review](phase10-review-nov26.md). The [fresh restore](../nas-assets/manifests/hil-transfer/2026-11-22-verification.json) verified 23,816 archive members and 31,932,736,670 original bytes.
 
 ## Verified execution preparation - November 22
 

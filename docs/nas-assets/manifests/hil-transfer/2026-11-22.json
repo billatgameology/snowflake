@@ -1,0 +1,48 @@
+{
+  "format": "snowflake-nas-ledger-v1",
+  "collection": "hil-transfer@2026-11-22",
+  "locator": "collections/hil-transfer/2026-11-22/payload",
+  "treeSha256": "738053f7fa1236325533256e094d5773ae5ff68e38e2b44bac91383b740710aa",
+  "files": [
+    {
+      "path": "collections/hil-transfer/2026-11-22/payload/tr22-campaign-archive.json",
+      "bytes": 7468478,
+      "sha256": "6f23de3e78b4fe2b55ad74f42581b44011e4456928d580562e774a71bdf3c13c"
+    },
+    {
+      "path": "collections/hil-transfer/2026-11-22/payload/tr22-campaign-output.tar.gz",
+      "bytes": 3228737347,
+      "sha256": "b01d46b9e4c22e19579bce132e84eb1f27cb499cdaabbd57ef3281c076e342fc"
+    },
+    {
+      "path": "collections/hil-transfer/2026-11-22/payload/tr22-phase-review-archive.json",
+      "bytes": 259965,
+      "sha256": "8b4c0421e760738cb401789b3b7069cc7465bb1028a936bdb5c158bc057cbe32"
+    },
+    {
+      "path": "collections/hil-transfer/2026-11-22/payload/tr22-phase-review-output.tar.gz",
+      "bytes": 52069625,
+      "sha256": "0be6fa781b5dfec5927d094d091d75ad2cbc7785953dfcbcd638e9e3520d0000"
+    },
+    {
+      "path": "collections/hil-transfer/2026-11-22/payload/tr22-review-inputs-archive.json",
+      "bytes": 8718,
+      "sha256": "6ff2fe19d94c411511e2c0d2de2b45dffd2861aad675c464a8dd9b4810e6755c"
+    },
+    {
+      "path": "collections/hil-transfer/2026-11-22/payload/tr22-review-inputs-output.tar.gz",
+      "bytes": 16704923,
+      "sha256": "40c582f18f04f28b2f35e76b810c53094a9383b0adc176beb8421147a4539252"
+    },
+    {
+      "path": "collections/hil-transfer/2026-11-22/payload/tr22-support-archive.json",
+      "bytes": 10248,
+      "sha256": "b05127f8d4276b40c03c14f3278c514ec0e18c1841483975e1b868bc22a2b935"
+    },
+    {
+      "path": "collections/hil-transfer/2026-11-22/payload/tr22-support-output.tar.gz",
+      "bytes": 113564,
+      "sha256": "45388af2f993c1ed695b74eaf283763e601a009baedb51735c0914c8b50b3a82"
+    }
+  ]
+}

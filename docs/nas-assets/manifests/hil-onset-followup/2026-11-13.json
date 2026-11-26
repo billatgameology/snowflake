@@ -1,0 +1,28 @@
+{
+  "format": "snowflake-nas-ledger-v1",
+  "collection": "hil-onset-followup@2026-11-13",
+  "locator": "collections/hil-onset-followup/2026-11-13/payload",
+  "treeSha256": "3fc11b400f8b57d79f4c03cef2a5fcbdf42a56c0fd58c827b1fcb07668d11c57",
+  "files": [
+    {
+      "path": "collections/hil-onset-followup/2026-11-13/payload/on13-campaign-archive.json",
+      "bytes": 579131,
+      "sha256": "e7d5891e432226db2509266c6cad1b311e26b770d4cb554d56919b5247f9a95a"
+    },
+    {
+      "path": "collections/hil-onset-followup/2026-11-13/payload/on13-campaign-output.tar.gz",
+      "bytes": 238273397,
+      "sha256": "79a3b84e493bb3d4a361a58456507607c82429b4e3066680203b3af27979b78a"
+    },
+    {
+      "path": "collections/hil-onset-followup/2026-11-13/payload/on13-primary-analysis-archive.json",
+      "bytes": 3125,
+      "sha256": "994838c1089d1768527a077e10469c45eac438f54fbe8cc157c586e39fb4efeb"
+    },
+    {
+      "path": "collections/hil-onset-followup/2026-11-13/payload/on13-primary-analysis-output.tar.gz",
+      "bytes": 1933520,
+      "sha256": "c0debe030b38074f87d0b3586371070c3859a46cca22e22be6f422a1131aac87"
+    }
+  ]
+}

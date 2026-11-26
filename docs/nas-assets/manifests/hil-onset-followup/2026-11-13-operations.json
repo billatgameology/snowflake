@@ -1,0 +1,154 @@
+{
+  "identity": "hil-onset-followup@2026-11-13",
+  "operations": [
+    {
+      "identity": "hil-onset-followup@2026-11-13",
+      "action": "check-staged",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-onset-followup@2026-11-13",
+        "check-staged"
+      ],
+      "startedUtc": "2026-11-26T21:41:48.083759+00:00",
+      "finishedUtc": "2026-11-26T21:41:53.659985+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-onset-followup-2026-11-13/20261126T214148083759Z-check-staged.log",
+      "logSha256": "ffbcb0f4ec39ba7bbe20254b40cae4e7ac1fd2f764c920f0ad1e1e49ee9d613d",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "9ff51ca1ee2a3fa526f69753e654475bcb047c7cb04ec19aa8c314e57cc419df"
+      }
+    },
+    {
+      "identity": "hil-onset-followup@2026-11-13",
+      "action": "prepare",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-onset-followup@2026-11-13",
+        "prepare"
+      ],
+      "startedUtc": "2026-11-26T21:44:02.649627+00:00",
+      "finishedUtc": "2026-11-26T21:44:02.922405+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-onset-followup-2026-11-13/20261126T214402649627Z-prepare.log",
+      "logSha256": "68897466fca22f1f2c300bc9e9d72f56aaec5a29de738132a1fdd87473e13302",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-onset-followup@2026-11-13",
+      "action": "publish",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-onset-followup@2026-11-13",
+        "publish"
+      ],
+      "startedUtc": "2026-11-26T21:44:02.922931+00:00",
+      "finishedUtc": "2026-11-26T21:44:07.672903+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-onset-followup-2026-11-13/20261126T214402922931Z-publish.log",
+      "logSha256": "c95125a100189581c7d13b11ad165dda2719c831e409e3208e4948300234c18b",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-onset-followup@2026-11-13",
+      "action": "restore",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-onset-followup@2026-11-13",
+        "restore"
+      ],
+      "startedUtc": "2026-11-26T21:44:07.673414+00:00",
+      "finishedUtc": "2026-11-26T21:44:09.940880+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-onset-followup-2026-11-13/20261126T214407673414Z-restore.log",
+      "logSha256": "07a9b634294601aedbe5ed6d1d5b7f49ec3d9b457860ade4ce47357a1c914f05",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-onset-followup@2026-11-13",
+      "action": "verify-restored",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-onset-followup@2026-11-13",
+        "verify-restored"
+      ],
+      "startedUtc": "2026-11-26T21:44:09.941480+00:00",
+      "finishedUtc": "2026-11-26T21:44:15.226843+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-onset-followup-2026-11-13/20261126T214409941480Z-verify-restored.log",
+      "logSha256": "2c413f64aa7ab2ee0f5c3b398eca1628b378029d3a8a2a3f6bc0ddd3390ba353",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "9ff51ca1ee2a3fa526f69753e654475bcb047c7cb04ec19aa8c314e57cc419df"
+      }
+    },
+    {
+      "identity": "hil-onset-followup@2026-11-13",
+      "action": "register",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-onset-followup@2026-11-13",
+        "register"
+      ],
+      "startedUtc": "2026-11-26T21:44:15.227352+00:00",
+      "finishedUtc": "2026-11-26T21:44:15.515022+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-onset-followup-2026-11-13/20261126T214415227352Z-register.log",
+      "logSha256": "d2c139562b6fd60d238a1bd9493f70b16c4038402e9124bd94dc4aefc64230c2",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-onset-followup@2026-11-13",
+      "action": "full-catalogue",
+      "command": [
+        "npm.cmd",
+        "run",
+        "assets:verify",
+        "--",
+        "--collection",
+        "hil-onset-followup@2026-11-13",
+        "--full"
+      ],
+      "startedUtc": "2026-11-26T21:44:15.515545+00:00",
+      "finishedUtc": "2026-11-26T21:44:15.972522+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-onset-followup-2026-11-13/20261126T214415515545Z-full-catalogue.log",
+      "logSha256": "2465e8e03b75cb0d79b98134d98c29789a7e0296116e4afc4888a5bd87efd293",
+      "executedRecipeSha256": {}
+    },
+    {
+      "identity": "hil-onset-followup@2026-11-13",
+      "action": "catalogue-restored",
+      "command": [
+        "npm.cmd",
+        "run",
+        "assets:verify-restored",
+        "--",
+        "--collection",
+        "hil-onset-followup@2026-11-13",
+        "--from",
+        "out/restores/hil-onset-followup-2026-11-13"
+      ],
+      "startedUtc": "2026-11-26T21:44:15.973182+00:00",
+      "finishedUtc": "2026-11-26T21:44:16.494226+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-onset-followup-2026-11-13/20261126T214415973182Z-catalogue-restored.log",
+      "logSha256": "ad2cdab5a0e49d7d4cd99b3fc7b6087777cbc8f2b902f53044f4c294c564c52a",
+      "executedRecipeSha256": {}
+    }
+  ],
+  "recipesAtExecution": "Per-command digests bind the implementation used.",
+  "disposition": "Published, freshly restored and independently verified against all archive members and the registered catalogue."
+}

@@ -1,0 +1,154 @@
+{
+  "identity": "hil-adventures@2026-11-12",
+  "operations": [
+    {
+      "identity": "hil-adventures@2026-11-12",
+      "action": "check-staged",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-adventures@2026-11-12",
+        "check-staged"
+      ],
+      "startedUtc": "2026-11-26T21:41:48.110115+00:00",
+      "finishedUtc": "2026-11-26T21:42:02.437229+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-adventures-2026-11-12/20261126T214148110115Z-check-staged.log",
+      "logSha256": "d8982284376575c717a442cbdebb4dfd46dc6f9911a7a9020896c060ee580344",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "9ff51ca1ee2a3fa526f69753e654475bcb047c7cb04ec19aa8c314e57cc419df"
+      }
+    },
+    {
+      "identity": "hil-adventures@2026-11-12",
+      "action": "prepare",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-adventures@2026-11-12",
+        "prepare"
+      ],
+      "startedUtc": "2026-11-26T21:43:26.771255+00:00",
+      "finishedUtc": "2026-11-26T21:43:27.307446+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-adventures-2026-11-12/20261126T214326771255Z-prepare.log",
+      "logSha256": "4d3707cfe2bdc0285f50f322a975dd975cd4665d05c59c7673f26d54c45d0e35",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-adventures@2026-11-12",
+      "action": "publish",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-adventures@2026-11-12",
+        "publish"
+      ],
+      "startedUtc": "2026-11-26T21:43:27.308126+00:00",
+      "finishedUtc": "2026-11-26T21:43:39.394745+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-adventures-2026-11-12/20261126T214327308126Z-publish.log",
+      "logSha256": "d15d617eb610dab25d242b5c6b0a253fc84e2760dab999f1dcf11ab84f413db5",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-adventures@2026-11-12",
+      "action": "restore",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-adventures@2026-11-12",
+        "restore"
+      ],
+      "startedUtc": "2026-11-26T21:43:39.395321+00:00",
+      "finishedUtc": "2026-11-26T21:43:45.240628+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-adventures-2026-11-12/20261126T214339395321Z-restore.log",
+      "logSha256": "dcf9743727df717176691b94a3acc830547d8e3c186f291209f1697fb099ea74",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-adventures@2026-11-12",
+      "action": "verify-restored",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-adventures@2026-11-12",
+        "verify-restored"
+      ],
+      "startedUtc": "2026-11-26T21:43:45.241164+00:00",
+      "finishedUtc": "2026-11-26T21:43:58.507438+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-adventures-2026-11-12/20261126T214345241164Z-verify-restored.log",
+      "logSha256": "914cb1682e69fd89757da49f953f91405b8cbaf1ed7ab7a2ac987addc65976c8",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "9ff51ca1ee2a3fa526f69753e654475bcb047c7cb04ec19aa8c314e57cc419df"
+      }
+    },
+    {
+      "identity": "hil-adventures@2026-11-12",
+      "action": "register",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-adventures@2026-11-12",
+        "register"
+      ],
+      "startedUtc": "2026-11-26T21:43:58.507921+00:00",
+      "finishedUtc": "2026-11-26T21:43:59.077962+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-adventures-2026-11-12/20261126T214358507921Z-register.log",
+      "logSha256": "aca36abc69ae05e5fe7d46132ac88b49ea0aec40e3a14339d29f38b32b625729",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "29d6bad4490b5f2228867058de259a5b3b3eb7c6602de7923a9d39aabba4da54"
+      }
+    },
+    {
+      "identity": "hil-adventures@2026-11-12",
+      "action": "full-catalogue",
+      "command": [
+        "npm.cmd",
+        "run",
+        "assets:verify",
+        "--",
+        "--collection",
+        "hil-adventures@2026-11-12",
+        "--full"
+      ],
+      "startedUtc": "2026-11-26T21:43:59.078471+00:00",
+      "finishedUtc": "2026-11-26T21:44:01.724508+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-adventures-2026-11-12/20261126T214359078471Z-full-catalogue.log",
+      "logSha256": "a73cbb618d7bcdade46a0e2cc80e1bdca608f6565646bceb34328bd961a9c0e8",
+      "executedRecipeSha256": {}
+    },
+    {
+      "identity": "hil-adventures@2026-11-12",
+      "action": "catalogue-restored",
+      "command": [
+        "npm.cmd",
+        "run",
+        "assets:verify-restored",
+        "--",
+        "--collection",
+        "hil-adventures@2026-11-12",
+        "--from",
+        "out/restores/hil-adventures-2026-11-12"
+      ],
+      "startedUtc": "2026-11-26T21:44:01.725044+00:00",
+      "finishedUtc": "2026-11-26T21:44:02.516403+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-adventures-2026-11-12/20261126T214401725044Z-catalogue-restored.log",
+      "logSha256": "171e8a4bead29de36b552543300ab35325bec238479245cef3a3943442cb08b9",
+      "executedRecipeSha256": {}
+    }
+  ],
+  "recipesAtExecution": "Per-command digests bind the implementation used.",
+  "disposition": "Published, freshly restored and independently verified against all archive members and the registered catalogue."
+}

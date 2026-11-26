@@ -1,0 +1,3 @@
+# Recovery receipts identify the exact executable bytes used on HIL.
+*.py -text
+*.mjs -text

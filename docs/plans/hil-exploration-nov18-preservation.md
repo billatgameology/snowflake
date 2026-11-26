@@ -23,6 +23,8 @@ Parent runs Rule 6 exact `npm test` once at its stable implementation checkpoint
 executable preservation recipe, plus relevant metadata checks. A test suite is not a recovery proof.
 This storage slice does not close Phase 10 or validate any scientific finding.
 
+The [November 26 chronology correction](../../evidence/phase10-review-2026-11-26/chronology.md) distinguishes no opening through switch-off, earlier intervals that already resealed, openings present at switch-off and their subsequent fate, and later-born intervals. The immutable archive records the original calculation.
+
 ## Classification and exact scope
 
 External evidence under ADR 0061 with ADR 0051 lifecycle; project-owned/public metadata, serving

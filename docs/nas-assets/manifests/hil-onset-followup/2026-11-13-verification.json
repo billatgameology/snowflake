@@ -1,0 +1,59 @@
+{
+  "identity": "hil-onset-followup@2026-11-13",
+  "sourceRecord": "docs/nas-assets/manifests/hil-onset-followup/2026-11-13-sources.json",
+  "sourceRecordSha256": "9d59163bb27bcd624fecdec4528c7451c01f4e8df22adc5ca805335fbb049063",
+  "payload": {
+    "fileCount": 4,
+    "totalBytes": 240789173,
+    "treeSha256": "3fc11b400f8b57d79f4c03cef2a5fcbdf42a56c0fd58c827b1fcb07668d11c57"
+  },
+  "ownerManifest": {
+    "path": "docs/nas-assets/manifests/hil-onset-followup/2026-11-13.json",
+    "bytes": 1130,
+    "sha256": "d8142acc41497daaaeadc773f87abb6a5b27f17f8eed0d95b37ca1d45c57a9f0"
+  },
+  "publication": {
+    "at": "2026-11-26T21:44:07.638Z",
+    "path": "_control/receipts/publication/hil-onset-followup/2026-11-13/hil-onset-followup-2026-11-13-publish.json",
+    "sha256": "fed4471c600581c97d433aa5f15689b51eef84904337007c930ac2790b774d36"
+  },
+  "restore": {
+    "at": "2026-11-26T21:44:09.723Z",
+    "path": "_control/receipts/restore/hil-onset-followup/2026-11-13/hil-onset-followup-2026-11-13-restore.json",
+    "sha256": "0e216af738b6b04fafe848de0f141fd599941404253ca6d0114743563fd842f4"
+  },
+  "memberVerification": {
+    "identity": "hil-onset-followup@2026-11-13",
+    "restoredPayload": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\restores\\hil-onset-followup-2026-11-13",
+    "archives": [
+      {
+        "label": "on13-campaign",
+        "files": 1867,
+        "bytes": 2371445800,
+        "archiveSha256": "79a3b84e493bb3d4a361a58456507607c82429b4e3066680203b3af27979b78a",
+        "memberIndexSha256": "e7d5891e432226db2509266c6cad1b311e26b770d4cb554d56919b5247f9a95a",
+        "allMembersMatch": true
+      },
+      {
+        "label": "on13-primary-analysis",
+        "files": 10,
+        "bytes": 19610864,
+        "archiveSha256": "c0debe030b38074f87d0b3586371070c3859a46cca22e22be6f422a1131aac87",
+        "memberIndexSha256": "994838c1089d1768527a077e10469c45eac438f54fbe8cc157c586e39fb4efeb",
+        "allMembersMatch": true
+      }
+    ],
+    "files": 1877,
+    "bytes": 2391056664
+  },
+  "independentWorkstationDomain": {
+    "id": "hil-workstation-c",
+    "verifiedArchivePayload": "out/nas-save-hil-onset-followup-2026-11-13/payload",
+    "allOriginalSourcesRetained": true,
+    "lastCopyPruningAuthorized": false
+  },
+  "limits": [
+    "Fresh recovery and member hashes confirm the saved bytes. They confer no scientific validation or authority to resume active fine rows.",
+    "Windows SMB storage was verified by reopen and hash. The workstation and NAS are separate domains at the same site."
+  ]
+}

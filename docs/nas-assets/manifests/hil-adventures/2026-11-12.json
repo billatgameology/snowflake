@@ -1,0 +1,28 @@
+{
+  "format": "snowflake-nas-ledger-v1",
+  "collection": "hil-adventures@2026-11-12",
+  "locator": "collections/hil-adventures/2026-11-12/payload",
+  "treeSha256": "c13167900404c7d77141f45f4d01d2c380518e4589a60f500f47adfba93406d6",
+  "files": [
+    {
+      "path": "collections/hil-adventures/2026-11-12/payload/adv12-campaign-archive.json",
+      "bytes": 1586133,
+      "sha256": "554cb77bac7806dfb4a8ad8accaf8cfb95da8537efd5d8f9a95298c4585571bf"
+    },
+    {
+      "path": "collections/hil-adventures/2026-11-12/payload/adv12-campaign-output.tar.gz",
+      "bytes": 612357991,
+      "sha256": "d38d74bfdffa615bbcbea159f278a9b73f5d927ec8b3f69a8eec76a20fb369ee"
+    },
+    {
+      "path": "collections/hil-adventures/2026-11-12/payload/adv12-primary-analysis-archive.json",
+      "bytes": 11251,
+      "sha256": "8cb3bfd74896d01c6cfa866605c6a4cfe04864d655fd1a09a55629b7898c7102"
+    },
+    {
+      "path": "collections/hil-adventures/2026-11-12/payload/adv12-primary-analysis-output.tar.gz",
+      "bytes": 2186850,
+      "sha256": "69b454233e2aefebdbfc440acc1d3e0be05d64ff8411a1ac56374f4259888dc9"
+    }
+  ]
+}

@@ -3613,17 +3613,30 @@
     {
       "assetId": "hil-growth-dynamics",
       "version": "2026-10-21-v1",
-      "state": "provisional",
+      "state": "active",
       "ownerWorkstream": "hil-bld-growth-dynamics-oct21",
       "locator": "collections/hil-growth-dynamics/2026-10-21-v1/payload",
       "historicalRepoPath": null,
       "legacyAliases": [],
       "storageClass": "external-evidence",
       "aggregate": {
-        "files": 0,
-        "bytes": 0
+        "files": 4,
+        "bytes": 264715578
       },
-      "ownerManifest": null,
+      "ownerManifest": {
+        "storage": "tracked",
+        "path": "docs/nas-assets/manifests/hil-growth-dynamics/2026-10-21-v1.json",
+        "format": "snowflake-nas-ledger-v1",
+        "bytes": 1154,
+        "sha256": "0cb6a5d319225b8ace957b4c7ec4fda0767cb314c517e427473e32d4f5c5bbac",
+        "selector": {
+          "kind": "path-prefixes",
+          "include": [
+            "collections/hil-growth-dynamics/2026-10-21-v1/payload"
+          ],
+          "exclude": []
+        }
+      },
       "rights": {
         "kind": "project-owned",
         "redistribution": "allowed"
@@ -3668,49 +3681,63 @@
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "restore": {
-        "status": "documented",
+        "status": "tested",
         "command": "npm run assets:restore -- --collection hil-growth-dynamics@2026-10-21-v1 --to out/restores/hil-growth-dynamics-2026-10-21-v1-fresh",
         "verifyCommand": "npm run assets:verify-restored -- --collection hil-growth-dynamics@2026-10-21-v1 --from out/restores/hil-growth-dynamics-2026-10-21-v1-fresh",
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "verification": {
-        "status": "unavailable",
-        "at": null,
-        "host": null,
-        "receipt": null,
+        "status": "full-hash",
+        "at": "2026-11-26",
+        "host": "HIL",
+        "receipt": "_control/receipts/publication/hil-growth-dynamics/2026-10-21-v1/hil-growth-dynamics-2026-10-21-v1-publish.json",
         "limits": [
-          "Local records describe provisional source scope. Immutable NAS publication, independent restored-member comparison and catalogue activation are pending."
+          "Verification record docs/nas-assets/manifests/hil-growth-dynamics/2026-10-21-v1-verification.json.",
+          "Publication SHA-256 f9a3f34eaadd755b41324ffbd8824dccf0d91466d01789fa8147c54f23ab7547. Restore SHA-256 3fbb0b435e6af2e0b3a805385dec2eb2a872fa780024a8a595a59fc685d08064."
         ]
       },
       "storageDomains": [
         "snowcrystal-nas"
       ],
       "backup": {
-        "status": "required-missing",
+        "status": "verified",
         "independentDomains": [
           "hil-workstation-c"
         ],
-        "receipts": []
+        "receipts": [
+          "docs/nas-assets/manifests/hil-growth-dynamics/2026-10-21-v1-verification.json"
+        ]
       },
       "supersedes": [],
-      "unresolved": [
-        "No NAS placement or recovery receipt yet. Keep all original workstation sources."
-      ]
+      "unresolved": []
     },
     {
       "assetId": "hil-adventures",
       "version": "2026-11-12",
-      "state": "provisional",
+      "state": "active",
       "ownerWorkstream": "hil-adventures-nov12",
       "locator": "collections/hil-adventures/2026-11-12/payload",
       "historicalRepoPath": null,
       "legacyAliases": [],
       "storageClass": "external-evidence",
       "aggregate": {
-        "files": 0,
-        "bytes": 0
+        "files": 4,
+        "bytes": 616142225
       },
-      "ownerManifest": null,
+      "ownerManifest": {
+        "storage": "tracked",
+        "path": "docs/nas-assets/manifests/hil-adventures/2026-11-12.json",
+        "format": "snowflake-nas-ledger-v1",
+        "bytes": 1112,
+        "sha256": "087dec97c74cc84512d082d8df5c3de9b0ba1220ffdfb35d810ea3b0c985087c",
+        "selector": {
+          "kind": "path-prefixes",
+          "include": [
+            "collections/hil-adventures/2026-11-12/payload"
+          ],
+          "exclude": []
+        }
+      },
       "rights": {
         "kind": "project-owned",
         "redistribution": "allowed"
@@ -3755,49 +3782,63 @@
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "restore": {
-        "status": "documented",
+        "status": "tested",
         "command": "npm run assets:restore -- --collection hil-adventures@2026-11-12 --to out/restores/hil-adventures-2026-11-12-fresh",
         "verifyCommand": "npm run assets:verify-restored -- --collection hil-adventures@2026-11-12 --from out/restores/hil-adventures-2026-11-12-fresh",
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "verification": {
-        "status": "unavailable",
-        "at": null,
-        "host": null,
-        "receipt": null,
+        "status": "full-hash",
+        "at": "2026-11-26",
+        "host": "HIL",
+        "receipt": "_control/receipts/publication/hil-adventures/2026-11-12/hil-adventures-2026-11-12-publish.json",
         "limits": [
-          "Local records describe provisional source scope. Immutable NAS publication, independent restored-member comparison and catalogue activation are pending."
+          "Verification record docs/nas-assets/manifests/hil-adventures/2026-11-12-verification.json.",
+          "Publication SHA-256 69034f345b89893e35713dcd494133f1bb0b5022f0b9710e68f3137dfef83e40. Restore SHA-256 28acc0220f7150c8342deff6fc8b484320df9b823d38473df70a30dcf4677365."
         ]
       },
       "storageDomains": [
         "snowcrystal-nas"
       ],
       "backup": {
-        "status": "required-missing",
+        "status": "verified",
         "independentDomains": [
           "hil-workstation-c"
         ],
-        "receipts": []
+        "receipts": [
+          "docs/nas-assets/manifests/hil-adventures/2026-11-12-verification.json"
+        ]
       },
       "supersedes": [],
-      "unresolved": [
-        "No NAS placement or recovery receipt yet. Keep all original workstation sources."
-      ]
+      "unresolved": []
     },
     {
       "assetId": "hil-onset-followup",
       "version": "2026-11-13",
-      "state": "provisional",
+      "state": "active",
       "ownerWorkstream": "hil-onset-followup-nov13",
       "locator": "collections/hil-onset-followup/2026-11-13/payload",
       "historicalRepoPath": null,
       "legacyAliases": [],
       "storageClass": "external-evidence",
       "aggregate": {
-        "files": 0,
-        "bytes": 0
+        "files": 4,
+        "bytes": 240789173
       },
-      "ownerManifest": null,
+      "ownerManifest": {
+        "storage": "tracked",
+        "path": "docs/nas-assets/manifests/hil-onset-followup/2026-11-13.json",
+        "format": "snowflake-nas-ledger-v1",
+        "bytes": 1130,
+        "sha256": "d8142acc41497daaaeadc773f87abb6a5b27f17f8eed0d95b37ca1d45c57a9f0",
+        "selector": {
+          "kind": "path-prefixes",
+          "include": [
+            "collections/hil-onset-followup/2026-11-13/payload"
+          ],
+          "exclude": []
+        }
+      },
       "rights": {
         "kind": "project-owned",
         "redistribution": "allowed"
@@ -3842,49 +3883,63 @@
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "restore": {
-        "status": "documented",
+        "status": "tested",
         "command": "npm run assets:restore -- --collection hil-onset-followup@2026-11-13 --to out/restores/hil-onset-followup-2026-11-13-fresh",
         "verifyCommand": "npm run assets:verify-restored -- --collection hil-onset-followup@2026-11-13 --from out/restores/hil-onset-followup-2026-11-13-fresh",
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "verification": {
-        "status": "unavailable",
-        "at": null,
-        "host": null,
-        "receipt": null,
+        "status": "full-hash",
+        "at": "2026-11-26",
+        "host": "HIL",
+        "receipt": "_control/receipts/publication/hil-onset-followup/2026-11-13/hil-onset-followup-2026-11-13-publish.json",
         "limits": [
-          "Local records describe provisional source scope. Immutable NAS publication, independent restored-member comparison and catalogue activation are pending."
+          "Verification record docs/nas-assets/manifests/hil-onset-followup/2026-11-13-verification.json.",
+          "Publication SHA-256 fed4471c600581c97d433aa5f15689b51eef84904337007c930ac2790b774d36. Restore SHA-256 0e216af738b6b04fafe848de0f141fd599941404253ca6d0114743563fd842f4."
         ]
       },
       "storageDomains": [
         "snowcrystal-nas"
       ],
       "backup": {
-        "status": "required-missing",
+        "status": "verified",
         "independentDomains": [
           "hil-workstation-c"
         ],
-        "receipts": []
+        "receipts": [
+          "docs/nas-assets/manifests/hil-onset-followup/2026-11-13-verification.json"
+        ]
       },
       "supersedes": [],
-      "unresolved": [
-        "No NAS placement or recovery receipt yet. Keep all original workstation sources."
-      ]
+      "unresolved": []
     },
     {
       "assetId": "hil-transfer",
       "version": "2026-11-22",
-      "state": "provisional",
+      "state": "active",
       "ownerWorkstream": "hil-transfer-nov22",
       "locator": "collections/hil-transfer/2026-11-22/payload",
       "historicalRepoPath": null,
       "legacyAliases": [],
       "storageClass": "external-evidence",
       "aggregate": {
-        "files": 0,
-        "bytes": 0
+        "files": 8,
+        "bytes": 3305372868
       },
-      "ownerManifest": null,
+      "ownerManifest": {
+        "storage": "tracked",
+        "path": "docs/nas-assets/manifests/hil-transfer/2026-11-22.json",
+        "format": "snowflake-nas-ledger-v1",
+        "bytes": 1928,
+        "sha256": "4ba2e75760c6d905999d0f6bc8fa2567ba7d626eb42345de9504ac262f438378",
+        "selector": {
+          "kind": "path-prefixes",
+          "include": [
+            "collections/hil-transfer/2026-11-22/payload"
+          ],
+          "exclude": []
+        }
+      },
       "rights": {
         "kind": "project-owned",
         "redistribution": "allowed"
@@ -3929,34 +3984,35 @@
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "restore": {
-        "status": "documented",
+        "status": "tested",
         "command": "npm run assets:restore -- --collection hil-transfer@2026-11-22 --to out/restores/hil-transfer-2026-11-22-fresh",
         "verifyCommand": "npm run assets:verify-restored -- --collection hil-transfer@2026-11-22 --from out/restores/hil-transfer-2026-11-22-fresh",
         "record": "docs/plans/hil-phase10-nov26-preservation.md"
       },
       "verification": {
-        "status": "unavailable",
-        "at": null,
-        "host": null,
-        "receipt": null,
+        "status": "full-hash",
+        "at": "2026-11-26",
+        "host": "HIL",
+        "receipt": "_control/receipts/publication/hil-transfer/2026-11-22/hil-transfer-2026-11-22-publish.json",
         "limits": [
-          "Local records describe provisional source scope. Immutable NAS publication, independent restored-member comparison and catalogue activation are pending."
+          "Verification record docs/nas-assets/manifests/hil-transfer/2026-11-22-verification.json.",
+          "Publication SHA-256 b867e8f90650e029d0ad3d4ea088326bfc609ec94ec45d86521b395956a73ac8. Restore SHA-256 d0b6b412373de71102624b2ad6e4e119deb35866cc797190d8413bb936b10911."
         ]
       },
       "storageDomains": [
         "snowcrystal-nas"
       ],
       "backup": {
-        "status": "required-missing",
+        "status": "verified",
         "independentDomains": [
           "hil-workstation-c"
         ],
-        "receipts": []
+        "receipts": [
+          "docs/nas-assets/manifests/hil-transfer/2026-11-22-verification.json"
+        ]
       },
       "supersedes": [],
-      "unresolved": [
-        "No NAS placement or recovery receipt yet. Keep all original workstation sources."
-      ]
+      "unresolved": []
     }
   ],
   "overlays": [

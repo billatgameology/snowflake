@@ -1,0 +1,75 @@
+{
+  "identity": "hil-transfer@2026-11-22",
+  "sourceRecord": "docs/nas-assets/manifests/hil-transfer/2026-11-22-sources.json",
+  "sourceRecordSha256": "59fe3f74d0d706c363a6f78b2fd75b7d8e11fc6cd82123c01b5b26e154831419",
+  "payload": {
+    "fileCount": 8,
+    "totalBytes": 3305372868,
+    "treeSha256": "738053f7fa1236325533256e094d5773ae5ff68e38e2b44bac91383b740710aa"
+  },
+  "ownerManifest": {
+    "path": "docs/nas-assets/manifests/hil-transfer/2026-11-22.json",
+    "bytes": 1928,
+    "sha256": "4ba2e75760c6d905999d0f6bc8fa2567ba7d626eb42345de9504ac262f438378"
+  },
+  "publication": {
+    "at": "2026-11-26T21:47:42.248Z",
+    "path": "_control/receipts/publication/hil-transfer/2026-11-22/hil-transfer-2026-11-22-publish.json",
+    "sha256": "b867e8f90650e029d0ad3d4ea088326bfc609ec94ec45d86521b395956a73ac8"
+  },
+  "restore": {
+    "at": "2026-11-26T21:48:08.911Z",
+    "path": "_control/receipts/restore/hil-transfer/2026-11-22/hil-transfer-2026-11-22-restore.json",
+    "sha256": "d0b6b412373de71102624b2ad6e4e119deb35866cc797190d8413bb936b10911"
+  },
+  "memberVerification": {
+    "identity": "hil-transfer@2026-11-22",
+    "restoredPayload": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\restores\\hil-transfer-2026-11-22",
+    "archives": [
+      {
+        "label": "tr22-campaign",
+        "files": 22986,
+        "bytes": 31326144059,
+        "archiveSha256": "b01d46b9e4c22e19579bce132e84eb1f27cb499cdaabbd57ef3281c076e342fc",
+        "memberIndexSha256": "6f23de3e78b4fe2b55ad74f42581b44011e4456928d580562e774a71bdf3c13c",
+        "allMembersMatch": true
+      },
+      {
+        "label": "tr22-support",
+        "files": 41,
+        "bytes": 1019823,
+        "archiveSha256": "45388af2f993c1ed695b74eaf283763e601a009baedb51735c0914c8b50b3a82",
+        "memberIndexSha256": "b05127f8d4276b40c03c14f3278c514ec0e18c1841483975e1b868bc22a2b935",
+        "allMembersMatch": true
+      },
+      {
+        "label": "tr22-phase-review",
+        "files": 769,
+        "bytes": 467276207,
+        "archiveSha256": "0be6fa781b5dfec5927d094d091d75ad2cbc7785953dfcbcd638e9e3520d0000",
+        "memberIndexSha256": "8b4c0421e760738cb401789b3b7069cc7465bb1028a936bdb5c158bc057cbe32",
+        "allMembersMatch": true
+      },
+      {
+        "label": "tr22-review-inputs",
+        "files": 20,
+        "bytes": 138296581,
+        "archiveSha256": "40c582f18f04f28b2f35e76b810c53094a9383b0adc176beb8421147a4539252",
+        "memberIndexSha256": "6ff2fe19d94c411511e2c0d2de2b45dffd2861aad675c464a8dd9b4810e6755c",
+        "allMembersMatch": true
+      }
+    ],
+    "files": 23816,
+    "bytes": 31932736670
+  },
+  "independentWorkstationDomain": {
+    "id": "hil-workstation-c",
+    "verifiedArchivePayload": "out/nas-save-hil-transfer-2026-11-22/payload",
+    "allOriginalSourcesRetained": true,
+    "lastCopyPruningAuthorized": false
+  },
+  "limits": [
+    "Fresh recovery and member hashes confirm the saved bytes. They confer no scientific validation or authority to resume active fine rows.",
+    "Windows SMB storage was verified by reopen and hash. The workstation and NAS are separate domains at the same site."
+  ]
+}

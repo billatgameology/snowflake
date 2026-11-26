@@ -232,7 +232,7 @@ including24reused controls,213successful semantic readouts and7039unique decoded
 Available primary comparisons: A1/4, B4/4, C8/8, D16/16 and temperature-baseline4/4. Acrossall116
 registered primary/subcomparisons,104are available and12retain explicit failure-based unavailability.
 
-The wider r3h1seed has no surviving original openings under width3 in all12tested histories (10not established at switch,2later closed), whereas width4
+The [chronology correction](../../evidence/phase10-review-2026-11-26/chronology.md) distinguishes earlier resealing from an absent opening throughout preparation. The wider r3h1seed has no surviving original openings under width3 in all12tested histories (six did not open through switch, four had already resealed, two lost their originals later), whereas width4
 preserves them in all8longer-preparation histories; those8also remain positive at complete-cohort
 common age and adjacent-event alternatives. Original/thick seeds can likewise rescue width4 at
 longer preparation. Temperature transfer includes new positive long-preparation outcomes; the

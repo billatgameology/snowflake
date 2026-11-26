@@ -1,0 +1,3935 @@
+{
+  "collection": "hil-transfer@2026-11-22",
+  "label": "tr22-phase-review",
+  "sourceSelectionSha256": "59fe3f74d0d706c363a6f78b2fd75b7d8e11fc6cd82123c01b5b26e154831419",
+  "snapshot": "hil-review-nov25/transfer-analysis/snapshot-20261126T214021Z.json",
+  "snapshotSha256": "9b4538e1858e547467125e1444f6acc20f73841e7b9fc5a26cd2c775ac1dd5e6",
+  "terminalDispositions": {
+    "size-endpoint": 180
+  },
+  "forecastRows": 17,
+  "elapsedSeconds": [
+    5,
+    10,
+    20
+  ],
+  "scienceReceipt": "hil-review-nov25/transfer-analysis/terminal-receipt-20261126T214021Z.json",
+  "scienceReceiptSha256": "054f8746fcf5d0db54cfc4485dde51d8f37d600106e13a2fe1ff79d907b9f63e",
+  "requiredScientificFiles": [
+    "closure-mechanism/eligibility-snapshot-20261126T214021Z.json",
+    "closure-mechanism/inputs-snapshot-20261126T214021Z.json",
+    "closure-mechanism/precursor.py",
+    "closure-mechanism/summarize.py",
+    "closure-mechanism/summary-snapshot-20261126T214021Z.json",
+    "closure-mechanism/terminal-20261126T214021Z.md",
+    "closure-mechanism/trace.py",
+    "cold-transfer/findings.md",
+    "figure/one-layer-closure-provenance.json",
+    "figure/one-layer-closure.png",
+    "figure/plot-closure.py",
+    "figure/plot.py",
+    "figure/provenance.json",
+    "figure/warm-growth-review.png",
+    "fine-front-race.json",
+    "fine-review.md",
+    "fine-switch-witness.json",
+    "opening-prediction/elapsed-terminal/elapsed.py",
+    "opening-prediction/elapsed-terminal/rows.json",
+    "opening-prediction/elapsed-terminal/scores.json",
+    "opening-prediction/elapsed/rows.json",
+    "opening-prediction/elapsed/scores.json",
+    "opening-prediction/nov22-frozen144.json",
+    "opening-prediction/nov22-terminal180.json",
+    "physical-comparison.md",
+    "portfolio-review.md",
+    "prereg/registered-roster.json",
+    "preterminal-forecasts/issue.mjs",
+    "preterminal-forecasts/score-20261126T214021Z.json",
+    "preterminal-forecasts/score.py",
+    "preterminal-forecasts/selection.json",
+    "preterminal-forecasts/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w4-s4p5.json",
+    "preterminal-forecasts/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w4-s6.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s12.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s16.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s8.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s12.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s16.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s8.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s3.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s4p5.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s3.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s4p5.json",
+    "preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s6.json",
+    "preterminal-forecasts/tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s3.json",
+    "preterminal-forecasts/tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s4p5.json",
+    "preterminal-forecasts/tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s6.json",
+    "review.md",
+    "terminal-review.md",
+    "transfer-analysis/fixed-supply-20261126T214021Z.json",
+    "transfer-analysis/matched-20261126T214021Z.json",
+    "transfer-analysis/pressure-20261126T214021Z.json",
+    "transfer-analysis/qualify-fixed-supply.py",
+    "transfer-analysis/qualify-pressure.py",
+    "transfer-analysis/qualify-timesteps.py",
+    "transfer-analysis/readout-20261126T214021Z.md",
+    "transfer-analysis/refresh.py",
+    "transfer-analysis/snapshot-20261126T214021Z.json",
+    "transfer-analysis/summarize.py",
+    "transfer-analysis/switch-chronology-terminal-20261126T214021Z.md",
+    "transfer-analysis/switch-history-audit-20261126T214021Z.json",
+    "transfer-analysis/switch-history-audit.py",
+    "transfer-analysis/terminal-20261126T214021Z.md",
+    "transfer-analysis/terminal-receipt-20261126T214021Z.json",
+    "transfer-analysis/timestep-20261126T214021Z.json"
+  ],
+  "fileCount": 769,
+  "totalBytes": 467276207,
+  "files": [
+    {
+      "path": "hil-review-nov25/closure-mechanism/eligibility-snapshot-20261126T053958Z.json",
+      "bytes": 144052,
+      "sha256": "9374a0c149d9cf89a643551fb33db442cb294e06037282b0383529e10e6297ff"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/eligibility-snapshot-20261126T214021Z.json",
+      "bytes": 159758,
+      "sha256": "da7cae1fba58adb1944620347bbb553e562832543a7323476419ad1a3b2dbd5e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/inputs-snapshot-20261126T053958Z.json",
+      "bytes": 82744,
+      "sha256": "7025f770394c2547231772e142c0c6fdfc2f535f6ed7b04f32195d71afb835bd"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/inputs-snapshot-20261126T214021Z.json",
+      "bytes": 90060,
+      "sha256": "bdb67e8ea4493debf40ea208a3b8bb3f5eaf9216cde250ed3d4d301997d1d29a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/precursor.py",
+      "bytes": 2888,
+      "sha256": "3e47b86858123bfcb45ab3d1395b8dcba26bbc84e668f381d00111e063ffc5c7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/readout.md",
+      "bytes": 8414,
+      "sha256": "6c299a3947663641fc91e7422a115ef2400bb295b55e4ca37422df362e468ee8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/adv12-hil-onset-t4p5-w3-s4p25.json",
+      "bytes": 7618,
+      "sha256": "2cbf1655e3d20fd0c177a8bd6ff5b9c2bed455bf36f3548e309f1064f6e8f36a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/adv12-hil-onset-t4p5-w3-s4p5.json",
+      "bytes": 676,
+      "sha256": "93b1729a92a186a62351c9e0c55cbfa0a82cef13a8cc4b6d152e6834c7e87276"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w3-s12.json",
+      "bytes": 684,
+      "sha256": "d01eb2ed42a143959cd9877162edaf6e894a8f98ae82f74c1b4c4225c79f8ce3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w3-s4.json",
+      "bytes": 5641,
+      "sha256": "c6f0989fc38ba557c537d4f49a4527fc0b4d67f0f7e25b77ff53873ad571b1bc"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w4-s12.json",
+      "bytes": 6634,
+      "sha256": "6c609b79f0d4ac3d9e56502a3489f25516bbd459e8d130115da52fd1af961d97"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w4-s16.json",
+      "bytes": 7630,
+      "sha256": "575ba18804491d351a9d47519621a884e35ba069a76802e78bfb0121cca4f456"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w4-s4.json",
+      "bytes": 5639,
+      "sha256": "a0abf2d3639bc3c0a5cadb41c7b372bb60b3056d9c3cbc7e61ef8f06acb846e0"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s12.json",
+      "bytes": 682,
+      "sha256": "c35d323dd634476ebea29b6ed548cec5fe7522942e81743bba5e76c55a5c2037"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s16.json",
+      "bytes": 682,
+      "sha256": "1c3326855cd05b8fb6f260570388b787ac09f5f51a239f045a7ec842c020609d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w3-s4.json",
+      "bytes": 6637,
+      "sha256": "6559e0283aa93464c60ceb6825ffcf5e5d96a7f904ccdb01bc1c0c5546e21886"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w4-s12.json",
+      "bytes": 9619,
+      "sha256": "4bc78074d8aa1b5da21025cc2dd8fdc954a31955644a380ee29b685d08334569"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w4-s16.json",
+      "bytes": 4649,
+      "sha256": "171e915b232530264b4665797e4a9eed191451f08650dd14d0a4ccccd3171dad"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p05-phalf-r2-h1-w4-s4.json",
+      "bytes": 6635,
+      "sha256": "b675d3f82359747644bbcd710786027ebdac65c46c3608cd40692e8668cb57e8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w3-s1p5.json",
+      "bytes": 6627,
+      "sha256": "35ee75d909404f4cd54784f392f29847e6314407f938c62bc4b354e7229f90db"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w3-s4p5.json",
+      "bytes": 7628,
+      "sha256": "c5b0ab662816fa2e2f583db27d26fbd3661fa33315a71f957fa1799fd56293c7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w3-s6.json",
+      "bytes": 680,
+      "sha256": "b483149de540f4a86a116696ace77932470fba54a4238b2b68bdb6a9f7aeecb9"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w4-s1p5.json",
+      "bytes": 6629,
+      "sha256": "45083abb20969567e3650879a0e613f8fb1ee04ae39c6a53da304da164021395"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w4-s4p5.json",
+      "bytes": 7624,
+      "sha256": "1521bbee7215884a88815f23d3a7abb9536634a5adb1b502455a1a8a5bb490e7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-pdouble-r2-h1-w4-s6.json",
+      "bytes": 8616,
+      "sha256": "14aff46f479f6261d903d66f1dad03a9a823ade50a8cbc108381916986658a4b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w3-s1p5.json",
+      "bytes": 8616,
+      "sha256": "5ac5508c3f9d661f3e6db5c071d9b27ee8e15caa081181bf3ebbfff0242f2c2b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w3-s4p5.json",
+      "bytes": 680,
+      "sha256": "83436008cab8172a00a7e398ff19313de24d54516a6ad623fce292b276753c28"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w3-s6.json",
+      "bytes": 678,
+      "sha256": "835a5b38212b76fe12ef988b0e5bd19b9c003f88428534dc5fd7f913231d1096"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w4-s1p5.json",
+      "bytes": 8616,
+      "sha256": "27a8fda684f46d6002ed4c84496768b3e0a0556ea5148e7456933d751077594d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w4-s4p5.json",
+      "bytes": 9621,
+      "sha256": "802880c384cbd805b55e3003b4562acd1f3267303177868e65f64f268b583434"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t4p5-f0p1-phalf-r2-h1-w4-s6.json",
+      "bytes": 2663,
+      "sha256": "3dd288e13d00eefe85366de324a4d66c3b6ab74c29ae7ee390ad5f06afd09984"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-pdouble-r2-h1-w3-s16.json",
+      "bytes": 680,
+      "sha256": "f11f595b8f61efb5052365383cac11898c0812f6a3c068ee086a1fd46703d9af"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-pdouble-r2-h1-w3-s4.json",
+      "bytes": 6623,
+      "sha256": "090c98dc7cb0d46b8a27e59c81bf00680225a92333e8a07e8d25f72f4dfd0d9b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-pdouble-r2-h1-w4-s12.json",
+      "bytes": 7624,
+      "sha256": "f99f1326a594274dc2a2e9bcfe137b79e12249b0d8448ab4085f7556f8bddd93"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-pdouble-r2-h1-w4-s16.json",
+      "bytes": 8618,
+      "sha256": "7e85aa0d1e32b0685599cb6213d4529717d2d73d36f9d98d7570a600c19f1784"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-pdouble-r2-h1-w4-s4.json",
+      "bytes": 6623,
+      "sha256": "1a817d3d11b87c001bf8bec0846d6e3bdfa5b784377b18bb32ec33dd4a2f4f7c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-phalf-r2-h1-w3-s12.json",
+      "bytes": 678,
+      "sha256": "95db3d121d18a340f812de6078d483e1d49371b5205a219f19d54dd42a641fa2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-phalf-r2-h1-w3-s16.json",
+      "bytes": 678,
+      "sha256": "8eb10eb580ce4e3779d37d0e4d12efe49a394a1494bd46bd3ff0de6a3ba9082d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-phalf-r2-h1-w3-s4.json",
+      "bytes": 7627,
+      "sha256": "760843f58796fa12dcc89c2c069cf63129f4b5dc1bbecb4344ceebf8a132ccd7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-phalf-r2-h1-w4-s12.json",
+      "bytes": 10608,
+      "sha256": "c2598a48bea0a23cdfec602a3a8fc7d32ecfcfa3835969f66ef6e87cc29b7b44"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-phalf-r2-h1-w4-s16.json",
+      "bytes": 4645,
+      "sha256": "3204973465a18f0eddbeeb713bdb0695cc95b929b59cebf2f4db93fe47719695"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p05-phalf-r2-h1-w4-s4.json",
+      "bytes": 7617,
+      "sha256": "9f5fdff1af8478577fd4e24f91779a4901955a60d3e6f88199dfd2f5e0a36e88"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-pdouble-r2-h1-w3-s1p5.json",
+      "bytes": 7611,
+      "sha256": "79b4aded60a33df6d96a5899683327ec7ea3d3d74a50aa264b50b2b716c4af24"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-pdouble-r2-h1-w3-s4p5.json",
+      "bytes": 680,
+      "sha256": "c4357c315ab3affc0e6529ea807dbe9a903984b56b2afc619e09da819222ca7b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-pdouble-r2-h1-w4-s1p5.json",
+      "bytes": 7625,
+      "sha256": "422acc7897a83b964509849f18730e2980e016a31a04eb8967bc731ba00273f0"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-pdouble-r2-h1-w4-s4p5.json",
+      "bytes": 8606,
+      "sha256": "65a63252c7920c53e4c8034cc506c447aee06aa540c41175235e5c8884d0a6ec"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-pdouble-r2-h1-w4-s6.json",
+      "bytes": 8616,
+      "sha256": "5be6cf57b11333ca19c99c840f4ddfd9ad4fd3589199a27a872d8b3ed3f3eb27"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-phalf-r2-h1-w3-s1p5.json",
+      "bytes": 8612,
+      "sha256": "daddb0141c9c9dc2e6e8475332e52cf039446367531ca72ef2761e56ba29748b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-phalf-r2-h1-w3-s4p5.json",
+      "bytes": 678,
+      "sha256": "ca28d6a002d8e97f6ce834631bc3b2ca9ea8e2a77cd2f2b22dc16b341c7367ac"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-phalf-r2-h1-w3-s6.json",
+      "bytes": 674,
+      "sha256": "1ecdccf00a40a9d43a3760b46381ca7332189baa8ed3ec1a0d5a52ba32a6ad79"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-phalf-r2-h1-w4-s1p5.json",
+      "bytes": 8610,
+      "sha256": "5c0702a9290a614b973d3ccea4cba88f5c99e46555f4a40e63ea5f72100358cc"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-phalf-r2-h1-w4-s4p5.json",
+      "bytes": 10598,
+      "sha256": "290cb08e8627ff73c1b2e87a3b8ba82060433b14fa4ac529f18e83a0e6955ccc"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-a-t5-f0p1-phalf-r2-h1-w4-s6.json",
+      "bytes": 3651,
+      "sha256": "4516176db9ebae108bceabc56cf62062e95163d151f839f73fa925cc71040fb6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 684,
+      "sha256": "0c20b06b7b0476e2279a1a94668184aae75466d88a6fa3b26ee3f179d13a4ad7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 684,
+      "sha256": "cd75e463daf7f146316d13ddd2602e4d239a78715c9acec8a97383c1bebb089a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 7634,
+      "sha256": "42c62b4fde45d3d22cf15d48b005a0b5b492d9f16227af4d5213391c8d2b233b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 2669,
+      "sha256": "a83aff3c3ed1e5d1118bc67b8808131ecb18dad74dcf74469fd63ca82d0d6492"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s12.json",
+      "bytes": 684,
+      "sha256": "4c7aef1d141c14287c45e08829df4f9945809a4d31691cf8d8c2185eddb7c6a2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s16.json",
+      "bytes": 684,
+      "sha256": "117148989904c3ddf53b454b46ef3334493293a66bedc5828e21625f01a89e8e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w3-s8.json",
+      "bytes": 682,
+      "sha256": "70c2336ebc3abc85afedaa2bd59c736d8df0492e8cc89a9e1d7a0ce6e2ed3f14"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w4-s12.json",
+      "bytes": 7632,
+      "sha256": "45e4523965d824cbd1506c2523c78799711d291ea947646ee9fc38cc8654a73e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w4-s16.json",
+      "bytes": 2669,
+      "sha256": "f146bdadfd9427c7d7b608a569547338702adf7736a2d051d1e37316ca96220e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r2-h3-w4-s8.json",
+      "bytes": 6632,
+      "sha256": "2c52e410faa7ea5afa6cff318d7afd2dea7d85ba54a4b97916b4302dcf46cd06"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w3-s12.json",
+      "bytes": 4644,
+      "sha256": "71d0ad6210d23d44698b4a05cdcd512c469b2e81eebf1851124d69f9d9e64a48"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w3-s16.json",
+      "bytes": 4654,
+      "sha256": "54a9c2333dd37eee468251c965559cd21b75e5e4dae8757eb7bd0b457ba8b98d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w3-s8.json",
+      "bytes": 4642,
+      "sha256": "6f86bc3f3f8d109e9f705efb432e0ee4a2a41267bf141dab4aea2e78b0922af0"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s12.json",
+      "bytes": 684,
+      "sha256": "d4288364b08fbfb3a0180a0a86e1dcba8e3782b13a56da47e8f414b84900ab95"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s16.json",
+      "bytes": 684,
+      "sha256": "99a22248ce373784d7e6f64c1f952571e397ca117356590d571342fd13a785a3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8.json",
+      "bytes": 6641,
+      "sha256": "2b5ed631b980ec0a363e01e5ce315e034a29e0937d5332cf8b3e90e72a910c7a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 684,
+      "sha256": "1f476e823751db2caa1a7af3ca173c4d02ee89633ee88f614d3e40ac5a7a41df"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 680,
+      "sha256": "f2214e4f31414bed319cac8c0acea420ee826979c7eaadf3ca607e834e739ba1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 8622,
+      "sha256": "9d9efb343143220062714941c730eebf34cc62fcc4a1b24acc36353ab828bd3c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 2669,
+      "sha256": "f500d58d4f3c4cab71c5e47d2308e63e34d701747923b90bd8344d4ccca62f4f"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r2-h3-w3-s3.json",
+      "bytes": 8625,
+      "sha256": "40b6bd4408ef1a87ebc0433f6f3b2bd97b94ae67d3b7dc2625ff9341179e166c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r2-h3-w3-s4p5.json",
+      "bytes": 684,
+      "sha256": "4a4266a2d9d7ea18c675b9a50d09eee4de72f09e896844145e818db293cdb521"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r2-h3-w3-s6.json",
+      "bytes": 680,
+      "sha256": "2a11197906d86a0532a2bca98df427724bd2088b8d6f3e8dc721b5cf65e55ba8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r2-h3-w4-s3.json",
+      "bytes": 8615,
+      "sha256": "7a0472b25e85711a33c349f0ca7688e0a01333a09dfa809ecc13aeaba75c71d7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r2-h3-w4-s4p5.json",
+      "bytes": 8627,
+      "sha256": "da8ecd16868bae2a783378664d4bd1476998422f47f21f2a19c145ff5c19614d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r2-h3-w4-s6.json",
+      "bytes": 2667,
+      "sha256": "1463652a962b30eb7f725c0e2c795f836a172d57475ec453e1a864380296af26"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w3-s3.json",
+      "bytes": 5637,
+      "sha256": "3677700a28d997db0ebb36f37ecc28755fb6b8eae37fdca994cea259a3ef6ff9"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w3-s4p5.json",
+      "bytes": 6639,
+      "sha256": "644b6f648cb35f3a4aae24f0c58feb3d8f2cf84fe28b27f9359b7fc50dc36be2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w3-s6.json",
+      "bytes": 6633,
+      "sha256": "b3f1d3df02538826d79e1b816aa381959440f4d9d4e9fd7d9400a6b0bc2df613"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w4-s3.json",
+      "bytes": 7627,
+      "sha256": "301cd3f63fe1dec94c1b8b0a9982b764ccb99177225714a1191d40b825d36cb9"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w4-s4p5.json",
+      "bytes": 1680,
+      "sha256": "75668fd614e9234ccec7de85c898b36f6155db84a36e38cdb53365d35bee037d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t4p5-f0p1-pnormal-r3-h1-w4-s6.json",
+      "bytes": 1676,
+      "sha256": "59a95a945c914a27d833658c726e0fae96995b684529a73e05af659428c8144e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 680,
+      "sha256": "e6243bc37c177f8fc5242ac08f7cf60239e658aa2816bcb8c9b277b8fe9853b8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 682,
+      "sha256": "a42ff74f0ef57e6da964d842fe1817742b19058c5f41e388f4817e6964653508"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 8620,
+      "sha256": "8c1a1be8b33ce87992290f0ac542eeedead3d8dbab2094e8360dc1482daaa1ec"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 3659,
+      "sha256": "97713ded8c0c39607d703f8047fc37b7db58dbbb63fb06490844aa368dfbf1e1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r2-h3-w3-s12.json",
+      "bytes": 680,
+      "sha256": "4cb63b6f37358f90ef427461c8998cfdcf29ff48a616d7fcb05b899cb7eb7311"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r2-h3-w3-s16.json",
+      "bytes": 682,
+      "sha256": "f37cd6e288aa0cd51752fd1cc4469b815171ce40cf1abca3708bef6765fdfa3b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r2-h3-w3-s8.json",
+      "bytes": 678,
+      "sha256": "e278c5844a2ecfb639dbd4fa9f08a3c6c9b84b1211cb41f23f65ce10a91a8068"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r2-h3-w4-s12.json",
+      "bytes": 8617,
+      "sha256": "5e2fed2660b7386511b660ddc1040f73c742a6e411c24b58946dab65db3725ef"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r2-h3-w4-s16.json",
+      "bytes": 3659,
+      "sha256": "29489a98106d7993ade1daea46b483332ff34866dbbf31677c3fba07f1fcc100"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r2-h3-w4-s8.json",
+      "bytes": 7622,
+      "sha256": "5bb5ed7911a08aae1a66360c41d3078ff23b7dca2b0bf35c248e5ddffcd8ac4e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r3-h1-w3-s12.json",
+      "bytes": 4640,
+      "sha256": "d8bc2fee7d6447bbd5ca452e8924b5bbbfee32d6c7bbee4dd6b1bba4aaf1cc7c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r3-h1-w3-s16.json",
+      "bytes": 5643,
+      "sha256": "1b5e7237f71abcea9034414e31c4b1e161663df17036d211d9d6515cb66d28f7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r3-h1-w3-s8.json",
+      "bytes": 4640,
+      "sha256": "d774cd299c8e3cdfd34686eeea0920089c10c1a288373f675b77749eb70eaa0f"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r3-h1-w4-s12.json",
+      "bytes": 680,
+      "sha256": "c2f5e6ac1908e8370447c9832b408933c89dc268ddfe43a84d4dc6323a38efb6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r3-h1-w4-s16.json",
+      "bytes": 680,
+      "sha256": "3b6992966e51f7bb761d6691e11979364ddcc21e9aa35ae9d6c16aab2aa3cd41"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p05-pnormal-r3-h1-w4-s8.json",
+      "bytes": 7629,
+      "sha256": "d15fc70d310cdd59a403faead6bdb24ac35d7f10d3f0d49ef37f79529b38cbdf"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 680,
+      "sha256": "826da0c1371473a332c3adc9cd0a7f781d5ee01f102fffb45177515e62a9e9c5"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 676,
+      "sha256": "530d69551d0e63116559d07d51fa9bcf8ff7cc417ba6d0b4afef9dc502e07004"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 9611,
+      "sha256": "9f36e2dfc1d8d66bae74c94e76508fdaa47736ef6c3bdc5d5000927c0aa663e0"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 2663,
+      "sha256": "893a1fb20f9bd80213bfaba4cc8044895bf6bbb0df5540d721040cd0bc690ad3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r2-h3-w3-s3.json",
+      "bytes": 1669,
+      "sha256": "70a3faa6359ac427f515dc885793a033b6b21e8aee75a48d7a8c5962e74d8c50"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r2-h3-w3-s4p5.json",
+      "bytes": 680,
+      "sha256": "95e8c8bbcb160d21a95cc8377427fb174490fdf26bb9d273879dfa12dbb55084"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r2-h3-w3-s6.json",
+      "bytes": 676,
+      "sha256": "f685ed3a438ef473bfa679f0059449ec4d79c5a8c214c56b0c431fc7ced6cf15"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r2-h3-w4-s3.json",
+      "bytes": 8607,
+      "sha256": "a5a1497db9a815bfaf39b95f6ce98dd8e89527afab25af67dd32103b68a68e09"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r2-h3-w4-s4p5.json",
+      "bytes": 9620,
+      "sha256": "160cfd3560d870a7a8a44cc9d0d0a611220f599d2f1e034a7838790a480adef8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r2-h3-w4-s6.json",
+      "bytes": 2663,
+      "sha256": "2050343e10976f58e95b33d978461c914e7f8d47f88dd2a0a9c88cee73dd75a7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r3-h1-w3-s3.json",
+      "bytes": 6623,
+      "sha256": "28ce5f1f797d65411428c0d97ecdea089425c8d023ca1d65198baa6465637c99"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r3-h1-w3-s4p5.json",
+      "bytes": 6623,
+      "sha256": "005fea68880c42ee1e58c68ee03b4f8ecc56a4728da1cdbb9cd3de97462b209c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r3-h1-w3-s6.json",
+      "bytes": 6625,
+      "sha256": "60b609602cf04b2372c26be01ba5364ed936baf406392c117e2470032cdf619c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r3-h1-w4-s3.json",
+      "bytes": 7633,
+      "sha256": "03cba547cc34ef596a95cfeeeea6ee0999feb71b3545e9c683601cbbb24ad780"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r3-h1-w4-s4p5.json",
+      "bytes": 1674,
+      "sha256": "9f28ba3e712001d20aefda5e62365294813a1d87cbf3923731707458a9f026c7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-b-t5-f0p1-pnormal-r3-h1-w4-s6.json",
+      "bytes": 1670,
+      "sha256": "5ccf8657b16e7edc71fdbe504a8607de1ea7497652686f25a57a8b4e587ecae2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 5646,
+      "sha256": "9e36a58dbb822082db79d4579bc3994330dde36dc0ae159f281de2c2e80d42cd"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 5653,
+      "sha256": "1cfd9105e8a6d85e68e6506c28a0d2f6d0ed2cac02eda6c5cf6484d3acd86023"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s4.json",
+      "bytes": 3657,
+      "sha256": "b045e593de868570837b19e80840200eb52c801a7bed478006728d0260f76435"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w3-s8.json",
+      "bytes": 4641,
+      "sha256": "b1c9b230525785df261a92278c295cacc70d9ede5950aa3d0bc1a466de747150"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 4644,
+      "sha256": "13bb76f2b234e4915e6d84529ca7332aef9fa32ac796f828de572eab80ed284e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 5637,
+      "sha256": "3b2bf4e6c1a99aed0bbd492c82a4a3479ce1033a5fc050e36307a68ec0a9a7ff"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w4-s4.json",
+      "bytes": 3649,
+      "sha256": "308571d5cee704924fdad3c806dcdd2608afe3164ce0f2168d1b7e79aabc3e0c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p05-pnormal-r2-h1-w4-s8.json",
+      "bytes": 4644,
+      "sha256": "3ccf3b49680f7e428d614fb4b3a0b9544dc65eecd8c626472c3b9df83d22a2d1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p1-pnormal-r2-h1-w3-s1p5.json",
+      "bytes": 5630,
+      "sha256": "0ac0a3f49aebc6e72f93765eba28955c36fca30ec78100da40c9eaba94aee82c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p1-pnormal-r2-h1-w3-s3.json",
+      "bytes": 6629,
+      "sha256": "c2103ecdcfcb7f19a248510291124abbb48ff93e906b6d478f300bde31065bd2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 6645,
+      "sha256": "7b3c15d8cb3e73e94d8cb823de266d55324c5b7f9baadd02cc482d1ee28036e1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 6637,
+      "sha256": "b38fef7b4968f363363d00880bf284e4d2acd558b80247ea2217b147d35191b3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p1-pnormal-r2-h1-w4-s1p5.json",
+      "bytes": 5642,
+      "sha256": "dc834b76e71021f45fa576aa5a557bb53b979d2031d6209de1f02b26e26e95c5"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p1-pnormal-r2-h1-w4-s3.json",
+      "bytes": 6629,
+      "sha256": "d27a199ce412565f02d894e99017ff7c57abcf6edd41071f869af640cc527eaf"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 6631,
+      "sha256": "35dd4fc40a1beac87d61b31838ebd63ec78322c3dcf6229b75bebfb0fc9f0a1b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t3p5-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 6633,
+      "sha256": "986b5b8a9518e1bfb225c5ce51ea271399e75ee0a58e068313d2dceb93ac67a0"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 680,
+      "sha256": "c63d17a8ef56b96d050b382e4b36c6152adf55b4fef4de28322732cd30aa00d9"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 680,
+      "sha256": "f961f5dc53dea470920c75517fbb8cb8e4fa9599ffcd66fbac8aa9fdb2fd6f76"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p05-pnormal-r2-h1-w3-s4.json",
+      "bytes": 4639,
+      "sha256": "aee70fb3644cfe983e41c50ed020cb3f7bab72be0276032868067581e3687d02"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p05-pnormal-r2-h1-w3-s8.json",
+      "bytes": 5643,
+      "sha256": "75213e983c7536f78ff63d0a22fc5a9289167d857cc38b52741a29a09d988be6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 6624,
+      "sha256": "130789cbffeb867dab0f07de2d4fd3cc288bfdddfd529fbfacf864aac262c103"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 6630,
+      "sha256": "b24034e89f616248fca8d747253abd77a254c3747cc0dcf017dbc07f698bdf7a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p05-pnormal-r2-h1-w4-s4.json",
+      "bytes": 4650,
+      "sha256": "b4ae9797404588c937a51c7ccc1e10cd0f028c41c2b1d3975ae714a3030c7b69"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p05-pnormal-r2-h1-w4-s8.json",
+      "bytes": 5633,
+      "sha256": "d471d0cc94a682519d728bb90beae143b7a125f562ba2d38708290b712bf0f78"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p1-pnormal-r2-h1-w3-s1p5.json",
+      "bytes": 6633,
+      "sha256": "36287decacaf2d20c9696bddfc5eee02aebbc2d44659fedd62c302a306721d24"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p1-pnormal-r2-h1-w3-s3.json",
+      "bytes": 7619,
+      "sha256": "dc8b8828c1eacfe04b20a6042d32bb1ed15a8448727f2127a165093114f87ef3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 679,
+      "sha256": "489e761ab4ad00deaf3df4d2a57e1bccbe7bd03fabf6ae13cb00492e91a70073"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 675,
+      "sha256": "efd636496567592e42c39def66c3035b328cf2ae44e2cda539cc2178395a670b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p1-pnormal-r2-h1-w4-s1p5.json",
+      "bytes": 6625,
+      "sha256": "2a3be3c730d0881f2e9598557f8f1467adec7173ac469c61fdd752df5870defc"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p1-pnormal-r2-h1-w4-s3.json",
+      "bytes": 7621,
+      "sha256": "2daeb937dd0d90d1ebc186fe85720cb7293b85a710a2e8ce21dce9c6b3652177"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 7621,
+      "sha256": "1892753eb62c73ee70bf86fdaa326fb9f6405eec1cdf19f8c0546b8edf387a3a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t4-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 8619,
+      "sha256": "7360aefe02efeabff5dff5625524669a41c5d9946f314f504d5926b54a240c0f"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 684,
+      "sha256": "2e282c26ffcf6ccddac092c394afee50efd7303ced29eb4759079f5f4bf59e59"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 684,
+      "sha256": "f3b31d40ccea9ae6a6e6c6fcd07e6697472b8ca61d7f31dff213a35771043c0f"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p05-pnormal-r2-h1-w3-s4.json",
+      "bytes": 7625,
+      "sha256": "2fa4c6cf3e613dd45df008654804aa8cd6d1ff54e9f51921c42b7564fbdb7e59"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p05-pnormal-r2-h1-w3-s8.json",
+      "bytes": 8622,
+      "sha256": "ea4e993c130292e36554635d71d647f00e6c4894cfd0ba7a747ced4cff737741"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 9609,
+      "sha256": "6fd209bd2290e1b113ae3a1f838cf52cc540580ec6345fcb4bf73aaf53f33ce4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 9613,
+      "sha256": "0119b6cd0cb68c5f63ea4ee658839b56f342dc5dd219b298f433aac27a20554b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p05-pnormal-r2-h1-w4-s4.json",
+      "bytes": 7619,
+      "sha256": "fc26d187ae32636a302f9181ae515be1447f013b2b2fdc21bb27752e75fb9819"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p05-pnormal-r2-h1-w4-s8.json",
+      "bytes": 8618,
+      "sha256": "207d7ac782b8b4704f9d4c231a8642537a85c23d56aa2898209694eba2fe15c9"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p1-pnormal-r2-h1-w3-s1p5.json",
+      "bytes": 8624,
+      "sha256": "8fa80b89a2a2ad93d93100fb9f510819f9c955a10462884dc2b98278d81d7039"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p1-pnormal-r2-h1-w3-s3.json",
+      "bytes": 9621,
+      "sha256": "a398c04bcc752352d59485dd2c70de502bc46565a402be0eaf12eef175c7d5a0"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 684,
+      "sha256": "c57f7ea9f067265061200f27da3c49ad12d4d213b4ecf1605600d9efacdb59be"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 680,
+      "sha256": "c3ac1e714979d21f96de58cc7293d7c6026777aaa4637760273a3bb2a6a318d0"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p1-pnormal-r2-h1-w4-s1p5.json",
+      "bytes": 8624,
+      "sha256": "e6a0bf39220e0c36eb15f8c4422b9d101d03d2b6bc891d797c53f1908a2d7ad3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p1-pnormal-r2-h1-w4-s3.json",
+      "bytes": 9609,
+      "sha256": "2f1c8d7b88a19010f0411d281afbac85f41627ec7402de41a9e273451f00f99f"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 9617,
+      "sha256": "53c4518eecf1d6463db2b38e7958c5ab1ffcb12706f811f5126e9d8517a266a5"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t5p5-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 10620,
+      "sha256": "3f215faf7f3877975f4931434b7e80fe6188fa5ecad559e864132c1daabdc5c9"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 9611,
+      "sha256": "d09e7b1c2c0779c26c3b5a5401b42d8277daf6f0ec7c3a3e31cd41a64ab169b4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 1673,
+      "sha256": "ec1d61741bb1767175f83057f08caf5774d7c5038f6b2be50086166dd493bde5"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p05-pnormal-r2-h1-w3-s4.json",
+      "bytes": 8614,
+      "sha256": "e77975e1ac34d841a7a11a782824af9fb19f889218ccdcfe23981ad3e095991a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p05-pnormal-r2-h1-w3-s8.json",
+      "bytes": 9605,
+      "sha256": "6f98ffec68ef7650e4853dcfdba4f977903acecdca85ee7fc8fb2f65f4a73376"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 9603,
+      "sha256": "92e7f0185540017197630597e999630ab2a69b1a2197720a8000dbd1819c5bde"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 10604,
+      "sha256": "6dba8713b8ad9c4bcee6c78ec2e2cc8a1d816fbfb9efc10113b4022378b4ce54"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p05-pnormal-r2-h1-w4-s4.json",
+      "bytes": 8614,
+      "sha256": "3de1765ff3128d69f09b00b64df54fd918bb4aa8524f50ea64bb502184c73560"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p05-pnormal-r2-h1-w4-s8.json",
+      "bytes": 9603,
+      "sha256": "e079b1834e8401e42f5d3024cb770490b4daa8572d16809762d4f81057da3dfd"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s1p5.json",
+      "bytes": 8616,
+      "sha256": "8b0d4068e51132984fb81053faa9c51db173906315ca9a9c57fd8310d991dfda"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s3.json",
+      "bytes": 9605,
+      "sha256": "a0f856ea0810f55a22c598bdfcf9cff8935dcbc51237111a79fe16889f475d50"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 1673,
+      "sha256": "68ffd95100ef4b6132d36df10f17b86afc50b7b020a479e6fa00f7c3c8c5d836"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 1669,
+      "sha256": "4a4c24b4138ff07750d30ddbde31b6a8f7f9bdeffc1845508abbd439e676c9d2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w4-s1p5.json",
+      "bytes": 8620,
+      "sha256": "dbd07b93292edbbe6486f58b7ee69b4f76c6add45c03cc0d29fdf80ce95b8b17"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w4-s3.json",
+      "bytes": 9615,
+      "sha256": "ee33398feb71ad071b44c0e1e0c9beda45dccdd4ad4ffabb127273e07ed595c8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 9609,
+      "sha256": "5577b019bcdb513d1208e0342f0144e9cacd64d93805e8e8e8bcb2b9a4b355ee"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-c-t6-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 10604,
+      "sha256": "63183eb008970e00b141b88c1b048c7eced0a9e55f1ec4ea682686df7d59f1e4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t3p5-f0p05-pnormal-r2-h1-w3-s8.json",
+      "bytes": 4647,
+      "sha256": "3f4425e218132687c04c7685b6935c5a8f1d9f1bfbc3b3c70ce23edc868e7346"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t3p5-f0p05-pnormal-r2-h1-w4-s8.json",
+      "bytes": 4645,
+      "sha256": "50ded7313cd90503d284ae84012d54c27910bc7acae41839b13c2f35aa3eda20"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t3p5-f0p1-pnormal-r2-h1-w3-s3.json",
+      "bytes": 6638,
+      "sha256": "d51ce823f9f10724dc93e38a1cabf255a41c3600affb3c5131673cdc6064506c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t3p5-f0p1-pnormal-r2-h1-w4-s3.json",
+      "bytes": 6640,
+      "sha256": "91207ebbad2d6e266f2664d37d44eb0d12ebf2baf8592e358aa7dc54fe974270"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t4-f0p05-pnormal-r2-h1-w3-s8.json",
+      "bytes": 5648,
+      "sha256": "3d0a3f83819e5bbac37604b7dea5f617d61a8703825d2dee3f125f14142d2638"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t4-f0p05-pnormal-r2-h1-w4-s8.json",
+      "bytes": 5642,
+      "sha256": "2c6926d2a8fa6caa649ad2ece4edc9d794705d36eeb4ef6922860129f0a92903"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t4-f0p1-pnormal-r2-h1-w3-s3.json",
+      "bytes": 7620,
+      "sha256": "1801410832cf14431c3063ca441a5f6bba45e7ac6620cdc36677d1e37ed7839a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t4-f0p1-pnormal-r2-h1-w4-s3.json",
+      "bytes": 7622,
+      "sha256": "683586290f7e6c712aee2494d6a86e858b81a79fc62eef6c4b3e1a97347f9884"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t5p5-f0p05-pnormal-r2-h1-w3-s8.json",
+      "bytes": 8638,
+      "sha256": "4f27c227d4b80aadba3c06d79b03c2cf0c404951d327146e1d00aba3f56fd0e6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t5p5-f0p05-pnormal-r2-h1-w4-s8.json",
+      "bytes": 8618,
+      "sha256": "8fbd248356222dfeca65fa3386a575677e509ad8aecc3eac4d3f0b1dce876282"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t5p5-f0p1-pnormal-r2-h1-w3-s3.json",
+      "bytes": 9619,
+      "sha256": "05942510fb81f2047b86418c134f7e281ad3c6e46c75a8d0ee31113bf5a70d58"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t5p5-f0p1-pnormal-r2-h1-w4-s3.json",
+      "bytes": 9615,
+      "sha256": "61d28e2df8dd4ff4e3a8b9894b62af131f6ddad13776df44ec33f9943e33a951"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t6-f0p05-pnormal-r2-h1-w3-s8.json",
+      "bytes": 9609,
+      "sha256": "347ba77525f8b98ffff75465390cedbe162c144382e7c949f2cfde5239275c6a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t6-f0p05-pnormal-r2-h1-w4-s8.json",
+      "bytes": 9609,
+      "sha256": "dd9ec0703bd5e8926759a1ab76abd0c5e134cf213b11167c92654d6379445f6a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t6-f0p1-pnormal-r2-h1-w3-s3.json",
+      "bytes": 9619,
+      "sha256": "afb4d65acf4799daac7fe02f5027d22f46fa917b4f2cc1048a5a54f53c867903"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/ex18-hil-d-t6-f0p1-pnormal-r2-h1-w4-s3.json",
+      "bytes": 9619,
+      "sha256": "05ddcbb235aa73583affef67b107987fabc0419c47f3f3b103d775b667c41d1a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/on13-hil-a-t4p5-w3-s4p25.json",
+      "bytes": 7625,
+      "sha256": "25864af2e79c1741a654d626252a1d2621817d0a86e96770d46cf1fae7d4ea6a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/on13-hil-a-t4p5-w3-s4p5.json",
+      "bytes": 674,
+      "sha256": "e75a0b4497dce1777e5d99ff04f486edc2c0653914cb04c8a554039df65899b2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/op16-hil-b-t4p5-f0p05-s8-pdouble.json",
+      "bytes": 6622,
+      "sha256": "ad2637436467adea62f52029fd46811ca124252a4290f90d48cdf36f8d2b38af"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/op16-hil-b-t4p5-f0p05-s8-phalf.json",
+      "bytes": 663,
+      "sha256": "c435306ef522258be4e80824680b4a293edfb1d5643d77e55b1026533724a68d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/op16-hil-b-t4p5-f0p1-s3-pdouble.json",
+      "bytes": 7606,
+      "sha256": "f40d09f7d002df81a6516df2a74d7fed1dd537d2babce035a00868b4400a695a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/op16-hil-b-t4p5-f0p1-s3-phalf.json",
+      "bytes": 661,
+      "sha256": "873d60e184bcc27174d3cdcd8dc3a9ea6a65f58c6311c436af6f8de4f8c403c4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/op16-hil-b-t5-f0p05-s8-pdouble.json",
+      "bytes": 6621,
+      "sha256": "395a38904d31d16533f19bc8336a538062afef1c9fec4bffd1d6646c47f6c426"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/op16-hil-b-t5-f0p05-s8-phalf.json",
+      "bytes": 659,
+      "sha256": "fa62a0b60832a1417124d72136d7628482a95096a27f8569101676340282f7af"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/op16-hil-b-t5-f0p1-s3-pdouble.json",
+      "bytes": 7603,
+      "sha256": "664177ebe9a71a86d49d659f95cf8f2ed793c5e0eea548e1d3c9565050174e3a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/op16-hil-b-t5-f0p1-s3-phalf.json",
+      "bytes": 657,
+      "sha256": "c6914049cc899c9d2760c6af68425369cba8e3b8048155cc507306c13a7b06a4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/pc17-hil-b-t4p5-f0p05-s8-pdouble.json",
+      "bytes": 5628,
+      "sha256": "678166ad8f834bb0375fd065344fde7bc4d868e2615b2c3da0575b4d70012cf1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/pc17-hil-b-t4p5-f0p05-s8-phalf.json",
+      "bytes": 8593,
+      "sha256": "a2fda4484b741d8b93932a80d0b5724612626e040e994dc099bb3e6506af5610"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/pc17-hil-b-t4p5-f0p1-s3-pdouble.json",
+      "bytes": 7600,
+      "sha256": "b81a45eaf9f0324eeeda5a30749207bb36f1bf622270ee471cd5af748bd69562"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/pc17-hil-b-t4p5-f0p1-s3-phalf.json",
+      "bytes": 8603,
+      "sha256": "eb551dcdca5d1cf2f692470f62003675e7bff2731cd1e7a40b78ac9d970596be"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/pc17-hil-b-t5-f0p05-s8-pdouble.json",
+      "bytes": 6612,
+      "sha256": "6f49d0427782896784a4e88f817b98594c2aa17dee6e98b565c252e4e53557eb"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/pc17-hil-b-t5-f0p05-s8-phalf.json",
+      "bytes": 9590,
+      "sha256": "e22510ba5cd0289a99c884f4a5b72a31dbd10abeac9de9f88f955495e5b4a526"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/pc17-hil-b-t5-f0p1-s3-pdouble.json",
+      "bytes": 7603,
+      "sha256": "656b2da5d41addfc1aa0562534af975cad83158e21b43412f1a87bf6463e5ef6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/pc17-hil-b-t5-f0p1-s3-phalf.json",
+      "bytes": 9592,
+      "sha256": "2f2829b6734f81ef4ca98af19005f8984f47b77fa222aa3d620f8591872fa96d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/so13-hil-a-t4p5-f0p05-w3-s8.json",
+      "bytes": 679,
+      "sha256": "dded27f9bb5bad833bd351c4a2251b35603c8400b5241eaa5d9cd57b3f00b3e7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/so13-hil-a-t4p5-f0p05-w4-s8.json",
+      "bytes": 6631,
+      "sha256": "f3374f9f08b8bd8338fd91dd208127c756167c0e01b2c9659edc142a3db56b8c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/so13-hil-a-t4p5-f0p1-w3-s3.json",
+      "bytes": 676,
+      "sha256": "59a74e45a0f25268a85d794d30cfa3de2c8af8b313956c00ee3958fcc1d75e25"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/so13-hil-a-t4p5-f0p1-w4-s3.json",
+      "bytes": 8615,
+      "sha256": "939b78aa62a3cd42bb3339538a6c8058da527737653011657f5ed93e227e04a1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/so13-hil-a-t5-f0p05-w3-s8.json",
+      "bytes": 675,
+      "sha256": "8eb49e39ce05971f6b2dc13edd9d5aef26fee3284817218c1d78ab01905ace5a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/so13-hil-a-t5-f0p05-w4-s8.json",
+      "bytes": 7619,
+      "sha256": "edd5651ed8644fc17f6dbf0dd6c4e5f59cbee9022836d5abe38a7618caa2fe90"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/so13-hil-a-t5-f0p1-w3-s3.json",
+      "bytes": 673,
+      "sha256": "4fb49eb5c7c928356698c7424a04bc748442228e1e9b96476df886425c9d2b96"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/so13-hil-a-t5-f0p1-w4-s3.json",
+      "bytes": 8613,
+      "sha256": "3406535e9baa9165022e7c25543ce0759db98fc142acefc6fec6e92d755e826e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 679,
+      "sha256": "fdbcec13f8acf85ebe7fb2316690a5cbf2d9ed3c924f56d77e0dd66980396844"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 679,
+      "sha256": "651fbf3a070613c3e0a68c2b2969def59b264a4fe8621de064b0010c69495b69"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 7639,
+      "sha256": "c1eefbb14b607b3e2c2f09831d0a1d86842666840eb2e8f6f16116da271d597a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 2668,
+      "sha256": "3392ddb17e57f9dc9caf1e2c97bbff9b4401eeaa94c59283bc612c8ef2b575dd"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r2-h3-w3-s12.json",
+      "bytes": 679,
+      "sha256": "52fdeb1b2c01bd639ac247cf94856e50b526f26febae46f4b1218d05c43136aa"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r2-h3-w3-s16.json",
+      "bytes": 679,
+      "sha256": "571e0c26d9ba30d56155d58259ea9912c8d68c865d4f05bf1e8441323139e974"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r2-h3-w4-s12.json",
+      "bytes": 7633,
+      "sha256": "d1c8a25206e74e6e6088fbc57d00c9cd258ef67c8e49e2aa2251d81f25ff4132"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r2-h3-w4-s16.json",
+      "bytes": 2666,
+      "sha256": "3fa9f6998fd77eabf2089053ce0a6f7f9dad7a66fde141202aa717670a546ce5"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r3-h1-w3-s12.json",
+      "bytes": 4648,
+      "sha256": "887092d5f4dd46fd07414ce886dd68bfd3a75223f566c4bd44bcf6278b5113ed"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r3-h1-w3-s16.json",
+      "bytes": 4652,
+      "sha256": "bfa10ffc1a583149210952cb746abc1fb7fdaeab80fffe58f16df76243469d51"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r3-h1-w4-s12.json",
+      "bytes": 679,
+      "sha256": "40e797dcea46ccded4ecc95e725fe57d8501311a210952ecacfdc0f25fe7df17"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p05-pnormal-r3-h1-w4-s16.json",
+      "bytes": 679,
+      "sha256": "94c7fb2727363d635e2a7c080e636baff7dc0d3442bd345e84290fa24cf3b837"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 679,
+      "sha256": "d1ea024a479939d829b0721c89f320b0da554d03a7026be9ecb293cea337b0f3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 675,
+      "sha256": "8bd5a3d543cfd25bf2693c72acd535ae2bc2a0435c1aaad34de262fbaf3ab6c0"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 8621,
+      "sha256": "560d11a30b38e56edd553b68defc0f9e0160304de631296aac4d53c5f3b154a7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 2666,
+      "sha256": "1c2237cc9dde206e22c5070cf4e2b8a1654ca65754773ffa962dc3c44b5faec1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r2-h3-w3-s4p5.json",
+      "bytes": 679,
+      "sha256": "034bb2ab00d893f7aa7e480eb0d6c097ddd50360db427ecfc0f47077ec8bf6f6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r2-h3-w3-s6.json",
+      "bytes": 675,
+      "sha256": "f475c3df026ec3bb1c4c7c3acb2e2186b07d544af793bcac139e657393170195"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r2-h3-w4-s4p5.json",
+      "bytes": 8630,
+      "sha256": "a0d5451744becc9d37c0c08e770b9a9e228cf49dd1a7a99904c7c4ff826e3a6b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r2-h3-w4-s6.json",
+      "bytes": 2664,
+      "sha256": "d36d1eb3a317be39db985781dd2d23d4f828ec8c65c15e7b6485f0a64de377c4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r3-h1-w3-s4p5.json",
+      "bytes": 6639,
+      "sha256": "becb620eda83064f369511e5d4a3236a49e265226ddeb6300497ba2fa20abd83"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r3-h1-w3-s6.json",
+      "bytes": 6631,
+      "sha256": "0dd2128066d209ef56ed1722b6dfabd641a965631d3ba35934278cad6ed558d1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r3-h1-w4-s4p5.json",
+      "bytes": 1676,
+      "sha256": "7e8371850601cf63bd20ac59935104b8ef26ec2d9e740bb9e80e170e8332af38"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t4p5-f0p1-pnormal-r3-h1-w4-s6.json",
+      "bytes": 1672,
+      "sha256": "d9a64ddb0ea1c735c0c0f1bc5a8b50196fe570418fcc0bbb6f236749a22ddea4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 675,
+      "sha256": "79dfed736b38962a201e9e7266234e6d73f34ebdc3e660ab278000021de3202f"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 677,
+      "sha256": "ace24e64fa3dce4117a15c5b50a06309157c512f39167511472044d6524ce04e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 8633,
+      "sha256": "bec91978149f4f1ed76b70b8e3d3a9e7e4276d7d5ce4754ddd9bda714b976fb2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 3664,
+      "sha256": "714190a4bbe035376d321a1f2b25daf24a3538ddfd43bd16748d33b33c993db4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r2-h3-w3-s12.json",
+      "bytes": 675,
+      "sha256": "77eb7972566df2f6175d0b722d765811009bcd6f1d8aaa9db3506d2d2effed0c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r2-h3-w3-s16.json",
+      "bytes": 677,
+      "sha256": "6df0967c699a6ec3a01500b7a693de310f3c8b7d03452b5be718884f4954d351"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r2-h3-w4-s12.json",
+      "bytes": 8622,
+      "sha256": "6b6028090b3c632477a616b69352deee98c23a7d8363e3fd145499ba765941cf"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r2-h3-w4-s16.json",
+      "bytes": 3664,
+      "sha256": "5311fa31c72f2ab9a1dd101950bb2829329373a45dead50fffa0155a87f7486c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r3-h1-w3-s12.json",
+      "bytes": 4644,
+      "sha256": "9388854e39d23c3fbd757ad04439af368bd72ee509d0cb89226266d0da2b6fbd"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r3-h1-w3-s16.json",
+      "bytes": 5637,
+      "sha256": "8b5ad10cab4fcd9abfea06a69e5c2d4ced66c613502ba25a17f46ac88637fe2e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r3-h1-w4-s12.json",
+      "bytes": 675,
+      "sha256": "1735f124a052f5aedd614638c21e5f893d4a4e6a074869055dc5dfb9c23d9ca6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p05-pnormal-r3-h1-w4-s16.json",
+      "bytes": 675,
+      "sha256": "d3619a50f3e0aadc044c517f5b69a4d83c9c0db0e9705c0d90e643992e955903"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 675,
+      "sha256": "6e3bbf18bef6c59814a06851ac89ee7a9d7034ef219097da28ee3b529a89ca80"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 671,
+      "sha256": "dd37855d66ed45d9f96df57dfa91dc2b2ba50c2d6a0b02640c94581e600cdaa8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 9616,
+      "sha256": "44ff41b161fc986d54f12f427dbc1b385d0daf7ba364aebb46c00433d93ebfed"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 2660,
+      "sha256": "7f8053dedc3fbf9eae0d55e54692b4801df3af702fe4473c774dff2516dd7367"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r2-h3-w3-s4p5.json",
+      "bytes": 675,
+      "sha256": "bf1564c40f09ad1729e1c2099142f1e9f2cf175c2665cdd117e02227e999d6b7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r2-h3-w3-s6.json",
+      "bytes": 671,
+      "sha256": "4a56eb213e0ad01b2f4a776360f1707ce6619b6caf344ded077fe25912c014ea"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r2-h3-w4-s4p5.json",
+      "bytes": 9613,
+      "sha256": "fe1d6107385ae59fdd5c7e6de526c9a9d1eafd895bd353082ececd02aad2b027"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r2-h3-w4-s6.json",
+      "bytes": 2658,
+      "sha256": "def6792170ce28887ece1aee27dab428908e82415da42c5b16234f1bfc231494"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r3-h1-w3-s4p5.json",
+      "bytes": 6635,
+      "sha256": "fa2ecd4d5adcf533497ea9c2c631b4a6b8576744f35fe895fa25eeeca7a2395d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r3-h1-w3-s6.json",
+      "bytes": 6627,
+      "sha256": "78fc2872f71ad56a02d8b9b9cfafda1cb77a694bd8bb0496ad9be88fba45ae44"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r3-h1-w4-s4p5.json",
+      "bytes": 1672,
+      "sha256": "8519cb4bbae79a96cb7cde8ec4ac2cfb40faeaf8c79333164fa2e8da6de24075"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-a-t5-f0p1-pnormal-r3-h1-w4-s6.json",
+      "bytes": 1670,
+      "sha256": "1cdaf57aa52bd08927274712b500dfee60293037e27acb3707d987ff6ca5e646"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t4-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 675,
+      "sha256": "3347e028f30600076f1fd48b2471d827e722cc96e08e6877bdb8fc5f679fa286"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t4-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 675,
+      "sha256": "0b2dd2f938d4b6bf21ee40998f57a576f242d7abc7ddefd879252620afdd4c7a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t4-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 6631,
+      "sha256": "91577007aebc030337e6a5de30291619f90a11dc393b5f12d97d78595b995b65"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t4-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 6635,
+      "sha256": "af4684078ba072f86a33219b41ff40aa9f16b30e2caf905ad09ab2f8eda644f1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t4-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 675,
+      "sha256": "725ad0a9050d750fc672b895a02cb85feecf60de1badba96479a51fd1de57a5c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t4-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 671,
+      "sha256": "e1d353fe9f5335f3f3cfc5b3cfe2759403626a5ac4ef15da186fb57d4eab41a2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t4-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 7625,
+      "sha256": "729e194464d6a18c325a7e7e0363a263b3cadef4a6210afda6b3bc6689b01126"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t4-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 8609,
+      "sha256": "4007c6ea0a10d76e80733da0952dbac22730a225e6d048906ebfcc4a2d7c6071"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t5p5-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 679,
+      "sha256": "f8ae504626c0d43e1ac658425a4eb0a9c44c8ec7c7f6dcff1c70f75948fc074c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t5p5-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 679,
+      "sha256": "39f603337cae3ecbbe58d229ea0b5e4c56a723239cfffaef886eaac409673591"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t5p5-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 9612,
+      "sha256": "4f757415d761c7d152f42c7c8d42a9d29be0d8ee7073b6d9bb3aca4533887d63"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t5p5-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 9616,
+      "sha256": "b457c6797c467b877cde59a6b656bb5a07bd910d49bb0b4cd49e6001b9b31efd"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t5p5-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 679,
+      "sha256": "81f3fa761578014bdde3e7a58a35b06ba03a305ee642568aa7799479ce77721d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t5p5-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 675,
+      "sha256": "70ce114d502580a26fefc24f5b8b58218bc2388ebc5b599a6e387156df0784eb"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t5p5-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 9612,
+      "sha256": "d39ed9dea0ac4ead255c1db97e6bb98bef718c351aaf06bf877a9400c5789e49"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t5p5-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 10609,
+      "sha256": "25bfc7aca3d142b036ccf69a930b8f4939b6ec4a0cc0de4c33c1feca1331fe4c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t6-f0p05-pnormal-r2-h1-w3-s12.json",
+      "bytes": 9620,
+      "sha256": "9026821b3e79f9d8fed7d8ae50330cc3ba1e2f25326432c3301664a836015288"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t6-f0p05-pnormal-r2-h1-w3-s16.json",
+      "bytes": 1670,
+      "sha256": "07ce56ae50c3667a4d9f805a42760d8fb59b956951ca4934b0dc60be8ae9fa32"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t6-f0p05-pnormal-r2-h1-w4-s12.json",
+      "bytes": 9616,
+      "sha256": "1d08aae17c259e6eb8638574b05f79caaea09aa130a7a3fbcc072d6c61fa71aa"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t6-f0p05-pnormal-r2-h1-w4-s16.json",
+      "bytes": 10611,
+      "sha256": "fa27e675e96b9fa5e5df876c7bc15cb7694f72aefa867da0d05ca3b6a84a6bf1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t6-f0p1-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 1674,
+      "sha256": "60439858b1e2133c784c287292ece6d485ee172be5597ef32935b7d83225c148"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t6-f0p1-pnormal-r2-h1-w3-s6.json",
+      "bytes": 1670,
+      "sha256": "88df6ae21bb3ede868571229824f8c8d695f425f1b98039166c091e33cb59915"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t6-f0p1-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 9610,
+      "sha256": "d4f60d1980d8a724c9d2486ba27332c10214e92fd98d1331b369bce4b63ee975"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-b-t6-f0p1-pnormal-r2-h1-w4-s6.json",
+      "bytes": 10607,
+      "sha256": "f855f20b5cd91a73d015c898e35fd61dfe2fab09ec5b79f9bc4f971bb415d0b6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p0025-pnormal-r2-h1-w3-s12.json",
+      "bytes": 6646,
+      "sha256": "807d64f2065b9b8804931dbb9c0fad9f553d59a78adff5f4ed3c5cee041813af"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p0025-pnormal-r2-h1-w3-s16.json",
+      "bytes": 1676,
+      "sha256": "759640efba286c0c80c0ebbf1ab04bb21571c47a834d56bb00de879bda1a68b7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p0025-pnormal-r2-h1-w3-s8.json",
+      "bytes": 6638,
+      "sha256": "40e65fbe1c44a9c70571dd1b4e49cc01d80a04fc2ad7153212a93bc9d47910ef"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p0025-pnormal-r2-h1-w4-s12.json",
+      "bytes": 6635,
+      "sha256": "aeafc8a5de91b2ad2ca47dfcdb49718552da1aab14afc2928c333b62534c4800"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p0025-pnormal-r2-h1-w4-s16.json",
+      "bytes": 6644,
+      "sha256": "fb4cebd3dde2106a10701f2bd230f226ed813f7fe2633738afe9d4c0eaeb6693"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p0025-pnormal-r2-h1-w4-s8.json",
+      "bytes": 5636,
+      "sha256": "0e579e3a16d9823ff63230b5970a9cc1f706542174f5765c824750b83e3caf24"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p005-pnormal-r2-h1-w3-s3.json",
+      "bytes": 6634,
+      "sha256": "e1c130117a79db7a26b7cb48f034d538ddc1c312dceb34ec37b30800a5cf2b98"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p005-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 681,
+      "sha256": "bad6df6aff59f6fd092c8e7f375e2c95753e9667f5cfb4211a085636b33d0be3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p005-pnormal-r2-h1-w3-s6.json",
+      "bytes": 677,
+      "sha256": "23355882eb2aca55806d06e717375ade0ec8ae43b129e08be252b39b9467c1a7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p005-pnormal-r2-h1-w4-s3.json",
+      "bytes": 6625,
+      "sha256": "28e24ce0f2a61205408b2ff1050bc8a8b5b020619515a12ef548c849a6057e59"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p005-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 7626,
+      "sha256": "8961bbe9f3019b1132fcbb2eb3101fc35a94c9c4981607ddbebd2bec31b1ffa5"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t3p5-q0p005-pnormal-r2-h1-w4-s6.json",
+      "bytes": 7628,
+      "sha256": "f8d9caf501093d7880ec8f78ab674c743e722d6421bb2af4096292d1b1e727fe"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p0025-pnormal-r2-h1-w3-s12.json",
+      "bytes": 679,
+      "sha256": "2936c3522d956ce30abdc215d1e3dbe7171e28c88e93677e41d86a07fa0b2ad4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p0025-pnormal-r2-h1-w3-s16.json",
+      "bytes": 679,
+      "sha256": "3aff78b39c5e13edf76d042dd16587f37611aca0e165ca8a338b0d177d4b0c4a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p0025-pnormal-r2-h1-w3-s8.json",
+      "bytes": 677,
+      "sha256": "4bc36a7a3a8a997cc34315fda9a806e447a1cb5f1b248914837cd409b595934c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p0025-pnormal-r2-h1-w4-s12.json",
+      "bytes": 7625,
+      "sha256": "d9966737ce3cf103fb7e3ea4ce74b3da68b981d6750c57197cf97dab3bccfc48"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p0025-pnormal-r2-h1-w4-s16.json",
+      "bytes": 8617,
+      "sha256": "2456eb090cd60236bc49368626fa87e319b6538d3a3b8a0d67d04a53c5ffda30"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p0025-pnormal-r2-h1-w4-s8.json",
+      "bytes": 6627,
+      "sha256": "38f6f2214067265c99c10209fff3cbd1bcdb3bcac2a22567d610127f1a43d8f6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p005-pnormal-r2-h1-w3-s3.json",
+      "bytes": 674,
+      "sha256": "514240cf0bfa9ba4641d233416c408e4fcc1faca0439a025e8bd89b494df1719"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p005-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 678,
+      "sha256": "b942aefa8b039aaae63b6d33b9c25524876a2f702e1876113b59622081b816f3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p005-pnormal-r2-h1-w3-s6.json",
+      "bytes": 674,
+      "sha256": "f667eee0222fc702ac626b3fa617685122edfcf01ad871631bbc0721eba27224"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p005-pnormal-r2-h1-w4-s3.json",
+      "bytes": 7620,
+      "sha256": "73a4ba60214ca1878ac30898bc9612219985f87e1dea8a47c71181e57650952a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p005-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 8622,
+      "sha256": "4fc04fd76896482e568f90a6aa49fb538479339f9368f4bf5bfc8fd179a8846b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4-q0p005-pnormal-r2-h1-w4-s6.json",
+      "bytes": 2661,
+      "sha256": "bcc3111b17c0246552f25bfc03e286f46ed1d9baa30a7049d2d0b4a12b8529dd"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p0025-pnormal-r2-h1-w3-s12.json",
+      "bytes": 683,
+      "sha256": "019f5b98097d00746aa86ee55ca23498fa3fef7aa7ec8c91927e3fd1acf1c25b"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p0025-pnormal-r2-h1-w3-s16.json",
+      "bytes": 685,
+      "sha256": "16d3af6f6e264e31b5048a5505f05518ad89c023d763e7efeb32dee955f32e60"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p0025-pnormal-r2-h1-w3-s8.json",
+      "bytes": 681,
+      "sha256": "0475addc456141c4e64c83a710c53e2a5e1374ddd8b8ec6a71968c203824e252"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p0025-pnormal-r2-h1-w4-s12.json",
+      "bytes": 8627,
+      "sha256": "2a7d82bef1d5707edf288f2f6bd24b9e8b707739d9ae5dc0999132a222fa0afa"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p0025-pnormal-r2-h1-w4-s16.json",
+      "bytes": 2670,
+      "sha256": "62ebdc9912ddc18a86d057702837324d88bb2654b50c82d9fb5ec4f41ec115e2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p0025-pnormal-r2-h1-w4-s8.json",
+      "bytes": 7629,
+      "sha256": "3580dd9ed3f2999697b84a7ec7f9f048aba540a326d3fe997a5313efada8f0eb"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p005-pnormal-r2-h1-w3-s3.json",
+      "bytes": 679,
+      "sha256": "4583591b5f79bb14b00d1acc09c260c767250a9fcee2bc2f2d939af0d60384c3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p005-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 683,
+      "sha256": "4a38b0a3e18ac42ba845ed339bd781ce5acc2edd481b71a05452dcf4d644ef2a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p005-pnormal-r2-h1-w3-s6.json",
+      "bytes": 679,
+      "sha256": "cb57e1d6f0a5846425ceaa3fba5aedbd7699a0095d43edf31f47e941daa8c493"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p005-pnormal-r2-h1-w4-s3.json",
+      "bytes": 8623,
+      "sha256": "8319680f9b1cebf5413b1dcae0af7f0acf4bbc2d8d0079563804cf69fb7949d5"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p005-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 9620,
+      "sha256": "85f858588ed98d9533bd4a4147f1a8a84ae9663f5039a9125384b1069d9f3026"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t4p5-q0p005-pnormal-r2-h1-w4-s6.json",
+      "bytes": 2668,
+      "sha256": "37318664e43fc51cfbf345ce9c3764ee20940caaa159b8ef2182fa495c78614d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p0025-pnormal-r2-h1-w3-s12.json",
+      "bytes": 683,
+      "sha256": "0046c6f51b7d146da74527078bcca4f9422df8e17b879a2b8c747ba35c5e3a75"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p0025-pnormal-r2-h1-w3-s16.json",
+      "bytes": 683,
+      "sha256": "c5f88480a09d367bfab4e7ea32c6af73c6f0b7ebd47c363a7ec602b1e2d1a358"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p0025-pnormal-r2-h1-w3-s8.json",
+      "bytes": 7625,
+      "sha256": "d0880338fa063ad2f377fdabd31e0c3a3bb06a5c0357e250d9403d57c34439e2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p0025-pnormal-r2-h1-w4-s12.json",
+      "bytes": 8625,
+      "sha256": "1159c3127b69ff587cba8a687c9293adb3b60567a5950558a99061b87c5db2b6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p0025-pnormal-r2-h1-w4-s16.json",
+      "bytes": 9616,
+      "sha256": "e1bf96de4fe48acae5331b1e5199df5259a4a703bf820dcfa9df3677e84e209d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p0025-pnormal-r2-h1-w4-s8.json",
+      "bytes": 7625,
+      "sha256": "2bc5be37d3b5adad8f8b4321890b395500df13f4737b1ea67fdc60f1c8f46e7a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w3-s3.json",
+      "bytes": 8619,
+      "sha256": "a1a9c5cc155214f1a39ab961da62cf6c5070ccced67f7cd86d63530aa749822a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 683,
+      "sha256": "513b54bc4986661333ed000ab718aecd18deb6ae0d3d8dbf0ad2ab8b76c1819e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w3-s6.json",
+      "bytes": 679,
+      "sha256": "cdd72bc6025764e526d341c2db4abfd8c08a66ffcac2624862d6832caa970894"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w4-s3.json",
+      "bytes": 8621,
+      "sha256": "5d761f4783770fa82b1233a2c15430ff4961cefaea0f771123627e0c4c6e1a3f"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 9614,
+      "sha256": "e401400f60491dd7322c7dbe4743a7dc97e6290eae5fa2da16a7aff2944c0fff"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w4-s6.json",
+      "bytes": 9610,
+      "sha256": "30ad777b9759b71ffbce28d0d1c5cd5e0d79886288969a7485f8f6a859df7d0f"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s12.json",
+      "bytes": 8619,
+      "sha256": "36f4eab273124f56d57a10afae9dba51caacd4ae871f68d8c0f15c8cbdcaa06a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s16.json",
+      "bytes": 9614,
+      "sha256": "7772c497245613422374287cb4455e7fac46f8b4769e73626ed7a17686299da8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s8.json",
+      "bytes": 8615,
+      "sha256": "982d8e26b8a2ccd88517debb5a73c622ca8bbba841d50fa726ae6793cf447696"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s12.json",
+      "bytes": 9616,
+      "sha256": "199e28794261c018d426efc2b43fdce71d0c87b095294db48273c30943981689"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s16.json",
+      "bytes": 9610,
+      "sha256": "1a381d1631c0e3e9afa481cdc00fc9d1d85df089f687d16b557a08006aef88fa"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s8.json",
+      "bytes": 8611,
+      "sha256": "c54d41c3b694dcf2ce47a0f7c4ae5cf9e58dd1f2a9d5e3cf9a8b26027bc8e673"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s3.json",
+      "bytes": 9600,
+      "sha256": "a6253953c4d0726aede320daa726dbd8530e186b6a604f40f9f93c2cdf37da71"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 9606,
+      "sha256": "ed98f7981fe07aea5312f57f309941cdfd6f30077aef764412f024f01d89acea"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6.json",
+      "bytes": 1668,
+      "sha256": "18f17366c32a26ae6accc5ffef4633b5636cee46f15cd1d8ca1415e54226946f"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s3.json",
+      "bytes": 9600,
+      "sha256": "0bbcdf99aef9b156a02a0aa63823aba8571e5f405efce0594ad2ce047aba4691"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 9608,
+      "sha256": "fe9e5ee6ec89b951bd876d826d0a9ba68cd0f34689589df81941638da6e34e78"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s6.json",
+      "bytes": 9600,
+      "sha256": "74caf18716e41ffc20c40e1139442de1e9ed45491b629f554ab35cbd8e937535"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r2-h3-w3-s12.json",
+      "bytes": 677,
+      "sha256": "d446db23479211bf12d790850415dacd2aa2e9a8ccadc9a421ae1931eb6295c1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r2-h3-w3-s16.json",
+      "bytes": 677,
+      "sha256": "c83202e3cdbc04836dfc80ae7bfd4b67451ab1d14449d3e9d2cccfd0a38bd46d"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r2-h3-w3-s8.json",
+      "bytes": 673,
+      "sha256": "23a92538f2a2e82624372d4a9f17f52702f12f263a44b4189c80817d194a97f3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r2-h3-w4-s12.json",
+      "bytes": 9627,
+      "sha256": "2850bf236a2609f84c3e9767d8f15bae913e938ebee593d5669171fba74bd949"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r2-h3-w4-s16.json",
+      "bytes": 4646,
+      "sha256": "036feab1ac188e4371c3c6b42749e750ef6bdcbfa3b91a424f68cb13c5fb34e4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r2-h3-w4-s8.json",
+      "bytes": 8604,
+      "sha256": "360e865a91dfe979df3df3916811ff00d29382ab35580282f2ad73f407f30872"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w3-s12.json",
+      "bytes": 4639,
+      "sha256": "3294fa57c6ad8fa6ddebc5fbf7943ecd0124a0b393719d23b83f33f205e38ca4"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w3-s16.json",
+      "bytes": 5638,
+      "sha256": "89df457163c44baf4431dcf989a8a16ec074546436ef5a346968e7772075e4c7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w3-s8.json",
+      "bytes": 4637,
+      "sha256": "4cafa6143e1d9ce41d0eb1a3284de5f99dc2b21eab03a1a7d59a6db678fb2fc6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s12.json",
+      "bytes": 1668,
+      "sha256": "d0c8d561bfa6dea2e79a3fc9391f61853f9292a2c9a6b5507815f9892c505b30"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s16.json",
+      "bytes": 1670,
+      "sha256": "f583ce8c1170086d63263c6439bf7ba632d173ddd5904095bc373d89a13c4c50"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s8.json",
+      "bytes": 1667,
+      "sha256": "fdb9e29c05b863536086f31ac0e13914930dc4c47124ebea1f21ceca160c36dc"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r2-h3-w3-s3.json",
+      "bytes": 671,
+      "sha256": "c4d72d3989539df33c08df870f4233eb81c49be8cdbc747f07264279a9078fc3"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r2-h3-w3-s4p5.json",
+      "bytes": 675,
+      "sha256": "688c6db4c839a9a347b1ebc003b9312cbea3d09d65e0a9fb65aa36df6b2fd35a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r2-h3-w3-s6.json",
+      "bytes": 673,
+      "sha256": "5a2c573377f83c284b3d91877279e353ad7545c71c6cf8eebff773c6d104ce72"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r2-h3-w4-s3.json",
+      "bytes": 9611,
+      "sha256": "8b5b14bcb68139adae2c0c8c09e02a0a66fd1d3893cd1cc317653a667ae110e5"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r2-h3-w4-s4p5.json",
+      "bytes": 10610,
+      "sha256": "771e0735c9df3e354bbb396def5bf09313c51d2bbf9bb9b46826cc36ea1910e8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r2-h3-w4-s6.json",
+      "bytes": 2660,
+      "sha256": "39de77d35ee196317ea865cf63409524c23473f8fbd189dc2bb7ac59a5a45c68"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r3-h1-w3-s3.json",
+      "bytes": 6622,
+      "sha256": "e641c758efb9e32600a744b754a9f6a81e39c38a1792a38740ffc5c10e0374f9"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r3-h1-w3-s4p5.json",
+      "bytes": 6634,
+      "sha256": "0a2f828269b4c523493706ad4e7b3347c0d247bd1119322335e9b27850f6f0b7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r3-h1-w3-s6.json",
+      "bytes": 6636,
+      "sha256": "fb1a5cd895b953d127af2ac39b9f3e3ba1fb50e078f98a813a9a5c54528f432a"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r3-h1-w4-s3.json",
+      "bytes": 1667,
+      "sha256": "0fef56c3535152a841a9aed7c85484c9d1c2e6fa6e02948daef9da32b7add002"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r3-h1-w4-s4p5.json",
+      "bytes": 1669,
+      "sha256": "a730e7a55ceb5dc8d27ba29d4380d489674970750e0a78933adcd1d8d767c4b1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t4p5-f0p1-phalf-r3-h1-w4-s6.json",
+      "bytes": 1666,
+      "sha256": "7282d5403c6c90f628af9629cfeebe7e51edfff125b32a1f8659771a2a699ff6"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r2-h3-w3-s12.json",
+      "bytes": 673,
+      "sha256": "ad0d5b98f5c4a4b75aa1277d3a5b4aabd14409c4912728cc82461d71240ff4da"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r2-h3-w3-s16.json",
+      "bytes": 673,
+      "sha256": "a2501a6325c769a2646961e9e98cbf8099191beb1b645452b400783696a5b234"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r2-h3-w3-s8.json",
+      "bytes": 669,
+      "sha256": "a9c2fe29b42dd66f1bbb79d607b62a03b46deaa2e9112ea1a2e8dcaa53dc6bd8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r2-h3-w4-s12.json",
+      "bytes": 10612,
+      "sha256": "a237064c87905da5d29971b1811bcbb31601a0d59eb3b2983f3d12538a6dfdcc"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r2-h3-w4-s16.json",
+      "bytes": 4642,
+      "sha256": "e0fea5e5eaaa1b518b63075b2ee258062a06b4b157aa5ae8a10f700b4a859fc2"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r2-h3-w4-s8.json",
+      "bytes": 9603,
+      "sha256": "8e5b3262fb83764d7a28275539d0043b5b4b8a7015f1a1f118a436eec679bc77"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r3-h1-w3-s12.json",
+      "bytes": 5630,
+      "sha256": "baaaf993e358d043b99eb72980a019c903e589b0eb9579b9043c65abf4206db7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r3-h1-w3-s16.json",
+      "bytes": 5638,
+      "sha256": "9ac7891db8bd8b3179385592ff7e767ca080c1cf37b8b26def8d06c09a9926f7"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r3-h1-w3-s8.json",
+      "bytes": 4631,
+      "sha256": "05c5707bc398524fcbb41739a1c99582527fb985b74d89804ef792bfb4f4ceb8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r3-h1-w4-s12.json",
+      "bytes": 1664,
+      "sha256": "25ce190c579f641adc29101f51e524837079cf11416f1a3a3ba04894a6ad3b3c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r3-h1-w4-s16.json",
+      "bytes": 1666,
+      "sha256": "aa2490905fb079f3baa9bf6cb46227e3788f911d0aa1c1451cef61c8d3aa4257"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p05-phalf-r3-h1-w4-s8.json",
+      "bytes": 1662,
+      "sha256": "f74c5cfc81f7d8ad9715e672a0346e581e0d93478a7f06e308672485805e70e8"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r2-h3-w3-s3.json",
+      "bytes": 667,
+      "sha256": "1843368ad0dea50981e3a540060f4a2a55faf5e9cd5c30866f0f0773f035dc0e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r2-h3-w3-s4p5.json",
+      "bytes": 673,
+      "sha256": "22aed925854683e33a80107e3291c33486f1cc59337298ec09e89085c9ff7692"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r2-h3-w3-s6.json",
+      "bytes": 669,
+      "sha256": "2707ff4c84cff85da3bc5a08dfee47513cc95076579444ac27ba161ae27b4e06"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r2-h3-w4-s3.json",
+      "bytes": 9603,
+      "sha256": "472e7d70550cad3b007519e83b4aaba59b7582c35ff7051160ea1870b2793061"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r2-h3-w4-s4p5.json",
+      "bytes": 10602,
+      "sha256": "11471805482abd6f14766d6bceee824353ea506a61efbbbd0b6bb35d111e0728"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r2-h3-w4-s6.json",
+      "bytes": 3646,
+      "sha256": "1ed40eb1155045718413494e8c980dcecfd6aac76a577587c684d332f8b8398e"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r3-h1-w3-s3.json",
+      "bytes": 6620,
+      "sha256": "3fb155a749760cf5d564c0f4a3585df6501999fe1670470d38ca5d248d7dcdfc"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r3-h1-w3-s4p5.json",
+      "bytes": 6628,
+      "sha256": "675931123e2a8a7ea61181d886b85d4b84ed0667bc0a2b3640f00bbfcd33f7e1"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r3-h1-w3-s6.json",
+      "bytes": 7620,
+      "sha256": "34622f63756cd99f1296e981335a2c195ac3e496b3ec3e257192e4e7358a35ef"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s3.json",
+      "bytes": 1661,
+      "sha256": "1b1df0e46e4fb8a5e12ce113075a7ab2aaebddeee1cfb0f148e3dc5e7c4817cd"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s4p5.json",
+      "bytes": 1666,
+      "sha256": "ec89110f8755246f974d8ed47a9feec37942f6fe6df86bce66829f3dce57c7eb"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/rows/tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s6.json",
+      "bytes": 1662,
+      "sha256": "1cfa1ddc952a1e213e4f5e774ddb24d0b7f646ff12cd9f40ad6919b66026e334"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/summarize.py",
+      "bytes": 3040,
+      "sha256": "522beb43f726513be6cb9419f5231e9239ba32ed32d1eb2d378480744257738f"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/summary-snapshot-20261126T053958Z.json",
+      "bytes": 5234,
+      "sha256": "d5f371de3d3ac853a9d97bb468574bb809cb6fb46b1393ecc3123fa9346dbd2c"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/summary-snapshot-20261126T214021Z.json",
+      "bytes": 5236,
+      "sha256": "6a8ca0596ae26b5ca8d954666135878968a6aa2dac20cb68f1223184b8ff9f29"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/terminal-20261126T214021Z.md",
+      "bytes": 4570,
+      "sha256": "48d5f29914368103dd1236843c54de8e9b7a3b7c43d51b4952c28fd64e9a46ef"
+    },
+    {
+      "path": "hil-review-nov25/closure-mechanism/trace.py",
+      "bytes": 10455,
+      "sha256": "0f3743c6484cf4a8bca2f700d65309a25acf12632f856e85e2a818459c0b7aa8"
+    },
+    {
+      "path": "hil-review-nov25/cold-stage-audit.json",
+      "bytes": 42448,
+      "sha256": "c6cc4448fd9619b86a55aa23e74fc85d15c3c747c2a42fa6e9ceb99641342ed5"
+    },
+    {
+      "path": "hil-review-nov25/cold-stage-audit.py",
+      "bytes": 7230,
+      "sha256": "2b1b0673c5e6dfbc09f7386d85b207d35e04dbeb2a2c87dbf3c29159c25db7d5"
+    },
+    {
+      "path": "hil-review-nov25/cold-transfer/anchor.json",
+      "bytes": 17406,
+      "sha256": "5e4b4e1b4d528155c09603bb87414ba2ea6a3f7429eb58837cd450c3e6d5022b"
+    },
+    {
+      "path": "hil-review-nov25/cold-transfer/findings.md",
+      "bytes": 7108,
+      "sha256": "2f33231bc0333addc114f290d01b6333420fb3ead4b6b78802814507a9cafd88"
+    },
+    {
+      "path": "hil-review-nov25/cold-transfer/measure.py",
+      "bytes": 7164,
+      "sha256": "19b3906aa5763f31130a28e88506c31658fc5c9bf8b40aa83c9dcde31a4e39bc"
+    },
+    {
+      "path": "hil-review-nov25/cold-transfer/november.json",
+      "bytes": 65920,
+      "sha256": "21c93266c59153763d74e0d51fc6be9323cf22513acdd2c15116e4bcbd31eedc"
+    },
+    {
+      "path": "hil-review-nov25/cold-transfer/october.json",
+      "bytes": 49191,
+      "sha256": "07d3556052b858b265fdd6f88ca4aa1399d7d306f9c87fb5cb6668ce72fc6dc1"
+    },
+    {
+      "path": "hil-review-nov25/cold-transfer/prediction.md",
+      "bytes": 3201,
+      "sha256": "564f7aa06204bef2758eb8c732ee7ccd0458e2c35b3259582708dc6ca4d95983"
+    },
+    {
+      "path": "hil-review-nov25/figure/one-layer-closure-provenance.json",
+      "bytes": 12370,
+      "sha256": "69e4039fc8d32af46376ede2fae7c14c25e9a3c1ed4f9c9a221ceba05793714c"
+    },
+    {
+      "path": "hil-review-nov25/figure/one-layer-closure.png",
+      "bytes": 260351,
+      "sha256": "3fdac006d4b57d9a2685747a9b76ec21bf8acd97e34abf38791d04769f7e3bfa"
+    },
+    {
+      "path": "hil-review-nov25/figure/plot-closure.py",
+      "bytes": 8330,
+      "sha256": "5b13af0ffe0ab08949bac89e8b7a1a580896b068cf17536eff3cf786118e6f52"
+    },
+    {
+      "path": "hil-review-nov25/figure/plot.py",
+      "bytes": 7390,
+      "sha256": "bb4b859466605fd3c4ea193becbc0b8eda64c0d817852a7912b829d0241171d7"
+    },
+    {
+      "path": "hil-review-nov25/figure/provenance.json",
+      "bytes": 1992,
+      "sha256": "0343df05dafdcce9b28c08cf5d851ff49de7ebb846d8d25468f68d0e65180aa4"
+    },
+    {
+      "path": "hil-review-nov25/figure/warm-growth-review.png",
+      "bytes": 184060,
+      "sha256": "6d9a75cc4629d13f8137ce04410ae222391191a07975ea6d203b69824251e41a"
+    },
+    {
+      "path": "hil-review-nov25/fine-common-stage/analyze.mjs",
+      "bytes": 8218,
+      "sha256": "058b2f919dd27964cbd03c429c17044f1a6286d6951c530280c8488ba7a3313e"
+    },
+    {
+      "path": "hil-review-nov25/fine-common-stage/bindings.json",
+      "bytes": 7369,
+      "sha256": "1360b24ea64a13be75624cbeeb69e8db1f566f19b776fb0f617e8370463f0b98"
+    },
+    {
+      "path": "hil-review-nov25/fine-common-stage/check.py",
+      "bytes": 4099,
+      "sha256": "64ba42e11cb721ee4063a110711882ab8c3f73706254860c0f56f2f22ae281b1"
+    },
+    {
+      "path": "hil-review-nov25/fine-common-stage/design.md",
+      "bytes": 3887,
+      "sha256": "bcfc99ea6db18da8acd1aface0887fe9d2f0c9ed74c90054e7e5a9de83c10a8e"
+    },
+    {
+      "path": "hil-review-nov25/fine-common-stage/frames.json",
+      "bytes": 404191,
+      "sha256": "3dc5e969517860f18dfa26f5f919db2ee4492b2f672eca754175a8124fa4b335"
+    },
+    {
+      "path": "hil-review-nov25/fine-common-stage/pin.py",
+      "bytes": 3483,
+      "sha256": "25a16d792ed1b8e49909d2ecef9ef4b61bdbb39859aade5eee2fe18a73e55ec1"
+    },
+    {
+      "path": "hil-review-nov25/fine-common-stage/summary.md",
+      "bytes": 6725,
+      "sha256": "defe76e8de992be27c9fa46bcb8d131477c90fd2eb2c462cf2368a5e4946f5c8"
+    },
+    {
+      "path": "hil-review-nov25/fine-common-stage/verification.json",
+      "bytes": 1348,
+      "sha256": "36f1baa596051d95c8a7f08d570286e0564cef3f1565aa947f3af75e5879dd49"
+    },
+    {
+      "path": "hil-review-nov25/fine-front-race.json",
+      "bytes": 11083,
+      "sha256": "e874e450b2331100aa3416aac5665c7e38b0ba60cb5b4ca58459b518cfab2b32"
+    },
+    {
+      "path": "hil-review-nov25/fine-front-race.mjs",
+      "bytes": 4586,
+      "sha256": "fc5447fec61b81827f12cbcc931a7b785b35339c06a406243d06827b747b5d06"
+    },
+    {
+      "path": "hil-review-nov25/fine-front-rate-sensitivity.json",
+      "bytes": 132626,
+      "sha256": "2c21a82bd601952645037d4bf9059234a06b6ccea62fd8670db15a4ae5cbae84"
+    },
+    {
+      "path": "hil-review-nov25/fine-front-rate-sensitivity.md",
+      "bytes": 3436,
+      "sha256": "9f37980f3872f68ab47b417b84cd435bcbd7f09f78e8bf369f431c94332418dc"
+    },
+    {
+      "path": "hil-review-nov25/fine-front-rate-sensitivity.mjs",
+      "bytes": 8959,
+      "sha256": "0fa85f52a67de7bc60a88c65b90e9714c69ae1d77252c6d5866f60e486b135ab"
+    },
+    {
+      "path": "hil-review-nov25/fine-prefix-observations.json",
+      "bytes": 8828,
+      "sha256": "ed004bec43d2540f7d40a14fda0e57d38c220a122c3530858baa2937722c46d9"
+    },
+    {
+      "path": "hil-review-nov25/fine-prefix-observations.mjs",
+      "bytes": 4354,
+      "sha256": "d7ab071908d5f026dfec989d2497c0d994764f3ae21a6eba82c69a5087018925"
+    },
+    {
+      "path": "hil-review-nov25/fine-review.md",
+      "bytes": 11217,
+      "sha256": "ff2f20d32a80c8a734a8c7c27aefe63fb0feec8479f31652019dd0f947e8209f"
+    },
+    {
+      "path": "hil-review-nov25/fine-switch-witness.json",
+      "bytes": 116110,
+      "sha256": "e1a3a8adc827b6edcbab7050344407cc6fb5d1c2d8ed9b12ffe61f4cc8bdb3c4"
+    },
+    {
+      "path": "hil-review-nov25/fine-switch-witness.mjs",
+      "bytes": 10021,
+      "sha256": "65de33ebe6b5cd884923cc081de3b6bc7222d8134ec195a9f6a9438a22acea1a"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/bindings.json",
+      "bytes": 7369,
+      "sha256": "1360b24ea64a13be75624cbeeb69e8db1f566f19b776fb0f617e8370463f0b98"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/cf11-hil-c-h1-w6-s5/events-prefix.jsonl",
+      "bytes": 14467902,
+      "sha256": "1d26a70c9bd7f730398a95a654c9530336dffd00c1d66b9a73e9119cbb60e9bf"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/cf11-hil-c-h1-w6-s5/spec.json",
+      "bytes": 1449,
+      "sha256": "333b5a4dc60ebd61edf536318059e6444ee06aec677534f7507e912837a05e58"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/cf11-hil-c-h1-w8-s5/events-prefix.jsonl",
+      "bytes": 16421383,
+      "sha256": "a3e821732f33ff3be23f19372b42330b1c35747113c4d3c34c322139c75121a3"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/cf11-hil-c-h1-w8-s5/spec.json",
+      "bytes": 1449,
+      "sha256": "e8612489d7c77a3e9464d14c15dfb72528baec35379d8babf9a11899d63e6f1c"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/cf11-hil-c-h3-w6-s5/events-prefix.jsonl",
+      "bytes": 16564933,
+      "sha256": "d74f78cefd961113b002e514140988e2c4ca382a1a22264c71ddeec07e45a11a"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/cf11-hil-c-h3-w6-s5/spec.json",
+      "bytes": 1449,
+      "sha256": "fec31e96638c27384485521a969b1436006cb5c93206dd18d8c07262863f814e"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/cf11-hil-c-h3-w8-s5/events-prefix.jsonl",
+      "bytes": 16740975,
+      "sha256": "4a1dd2ab3511766c30a30110560debafef5642bf0bd3ded00b4b6525b464272b"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/cf11-hil-c-h3-w8-s5/spec.json",
+      "bytes": 1449,
+      "sha256": "308ce27f9cae0b55feb7ba180b135bd064326a855cea7de43dd62b7ae55912ac"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/fine-prefix-observations.json",
+      "bytes": 8828,
+      "sha256": "ed004bec43d2540f7d40a14fda0e57d38c220a122c3530858baa2937722c46d9"
+    },
+    {
+      "path": "hil-review-nov25/frozen-fine-inputs/verification.json",
+      "bytes": 1348,
+      "sha256": "36f1baa596051d95c8a7f08d570286e0564cef3f1565aa947f3af75e5879dd49"
+    },
+    {
+      "path": "hil-review-nov25/next-wave-draft.md",
+      "bytes": 16572,
+      "sha256": "a71525ff9faf4e94eb8f45f05b9eb55a8780385ac7ba27d06ac022353609f538"
+    },
+    {
+      "path": "hil-review-nov25/next-wave-dupcheck.json",
+      "bytes": 7105,
+      "sha256": "4f5d35274a7d2ba750bdd258182d6a6cccded53df0de55aa75b81231195b7c79"
+    },
+    {
+      "path": "hil-review-nov25/next-wave-stage-check.json",
+      "bytes": 4173,
+      "sha256": "56a6c413ec36651bf5a7dfb6db8e5a07232e587af10cd63622a68d988de1f1af"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/design.md",
+      "bytes": 3177,
+      "sha256": "230129518732c3d528a56f9ec5a74e5a83e832c412f1a03c4f03347efa3055b7"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/elapsed-terminal/elapsed.py",
+      "bytes": 12329,
+      "sha256": "d4f9a85d6d7f397e7c725d120c995996ed2aae51efd60457fbe54c12ffeba6ae"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/elapsed-terminal/rows.json",
+      "bytes": 1472995,
+      "sha256": "1cc899ba41de84dc881dfaf4606f3564e0deef6ddb4de2986c2512f332635daf"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/elapsed-terminal/scores.json",
+      "bytes": 91041,
+      "sha256": "c40cd0673f3251a2b1cdaea795d85ee7bd9e5c6fdba72e8d8c45386576cdf339"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/elapsed/elapsed.py",
+      "bytes": 12118,
+      "sha256": "17be40a5d09c226acf2f86b66f5f5c1cc0c4da4327b4375391d26edbb81d09bb"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/elapsed/rows.json",
+      "bytes": 1346859,
+      "sha256": "d75a872160a789f977b06bf28bc9bf31cb8176456c5a29b2b26b93f830866900"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/elapsed/scores.json",
+      "bytes": 89336,
+      "sha256": "bdc3bd60fc7c9720cd62342b9f116c21e83586eb4fdddf4cc9175ef2ee78c1c7"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/elapsed/summary.md",
+      "bytes": 6603,
+      "sha256": "e0bca62211d60b420804d04b86216cdad98bdbbf8138701d2f6f10d7d61b6178"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/nov18.json",
+      "bytes": 164355,
+      "sha256": "1c7a76e2e42a162b073bb01dfafd0aef24d715e356e0a872e9ba5f0136728f90"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/nov22-frozen144.json",
+      "bytes": 114869,
+      "sha256": "60c3b6d59368602983f2735c401f2a9b1bb2c5034f5f737af6fb8e831a71b884"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/nov22-partial.json",
+      "bytes": 99983,
+      "sha256": "f15352eccbea2fc34a6866693c4e3ea38ef29b564fe171a82f2ff633580ac3ee"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/nov22-terminal180.json",
+      "bytes": 140796,
+      "sha256": "76075c0e118a8afb6666943d477392a48aa7d98d44f2d8d6b34dcc3550bb6ca5"
+    },
+    {
+      "path": "hil-review-nov25/opening-prediction/predict.py",
+      "bytes": 6788,
+      "sha256": "9f53e1f35c35eb4b9ad86c3f26006e495c333ed393111ef7508a7b35f92a5234"
+    },
+    {
+      "path": "hil-review-nov25/physical-comparison.md",
+      "bytes": 9151,
+      "sha256": "9c7bd9772d796e0b8720b2e95eed39d428a8cfd711e701d2b36c44bb2b6e580c"
+    },
+    {
+      "path": "hil-review-nov25/plan-ready.md",
+      "bytes": 20260,
+      "sha256": "73411ff770c1e72db7879eff9e93c315279c90803b47d2b46886674c3f0effc4"
+    },
+    {
+      "path": "hil-review-nov25/portfolio-review.md",
+      "bytes": 14316,
+      "sha256": "76d3d646cfd9f7b62aec69d1a1e371670aee43544683e80bb0e9b875d87f0008"
+    },
+    {
+      "path": "hil-review-nov25/prereg/README.md",
+      "bytes": 3548,
+      "sha256": "01535883d724522bd109ebbb339e67f9070cf009dd3a0a46226d1bb829290930"
+    },
+    {
+      "path": "hil-review-nov25/prereg/historical-inputs.json",
+      "bytes": 37438,
+      "sha256": "3cbe961b6bdb38d5076f9097ce2c252fd853233433726bb68e60c9a9fec6b60a"
+    },
+    {
+      "path": "hil-review-nov25/prereg/registered-comparisons.json",
+      "bytes": 15096,
+      "sha256": "1e65b6a83164041e2434ae66a3b1a4fca025d6adac9d888f06749d94bc2d26a2"
+    },
+    {
+      "path": "hil-review-nov25/prereg/registered-roster.json",
+      "bytes": 13559,
+      "sha256": "da3c163457b57cfa913ed9f486c3abbbca42dad0fbda0fafbfbaf85ebcf77d48"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/issue.mjs",
+      "bytes": 4509,
+      "sha256": "c76156ab93a2cf30390e101f39fe13599a23b8e84465b043391b8d35989ca49f"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/score-20261126T175512Z.json",
+      "bytes": 3742,
+      "sha256": "f6d67ba1f915379f0781953a958300b0dac56e734e37dcf932c4a38a401929a6"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/score-20261126T214021Z.json",
+      "bytes": 7546,
+      "sha256": "95e5e97f899a5a8efbd8982ac1e3351b0ad49637f9c8851294d37f197854724b"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/score.py",
+      "bytes": 3674,
+      "sha256": "010ab2c288b0ddc3321c076b049d96befdfab2862f067d4fd96764095770d364"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/selection.json",
+      "bytes": 3044,
+      "sha256": "1ebc2c4d765ae268fa2609293cf7292f494360e48ac847e92e0b376f3df0743d"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 1018,
+      "sha256": "98dc5df0185b2841e66b1969eacdaf50939efdef90438c8de3594242fe976164"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t5p5-q0p005-pnormal-r2-h1-w4-s6.json",
+      "bytes": 1146,
+      "sha256": "3c4e75d0b1ab84e9db71d50ffa733fed7542285f65f726f9f5b22bf37a616cf5"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s12.json",
+      "bytes": 1292,
+      "sha256": "c2900a4bcb42c3bf3319617e6ed6d627023bf44364a1df5e5f50351b2f7534a1"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s16.json",
+      "bytes": 1146,
+      "sha256": "685565f6a939010cc23c2786c7201ba408bfca1da0c56dfaff3f6645c8370a36"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w3-s8.json",
+      "bytes": 1144,
+      "sha256": "1d8aa21e311e37a7cd36c0a2165e1d5ed4673a38d8589f3df196d0f46cee557f"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s12.json",
+      "bytes": 1146,
+      "sha256": "e19777e5fad6e83b1171e0eb18331036f509b224f244280a0f0222bf89704a1e"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s16.json",
+      "bytes": 1016,
+      "sha256": "4ed0469388f520759abfd9ceab8cee93bead924c89f48dfa1e998b464b2d7b08"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p0025-pnormal-r2-h1-w4-s8.json",
+      "bytes": 1144,
+      "sha256": "3c1c884fed1c74815cb95a106b9d75a7a1c740e11b6decb5002d863697a0edb3"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s3.json",
+      "bytes": 1145,
+      "sha256": "f2fd0b1dd8af74588df768b998b5d0a9960835c8c63060f20e10ba7a12da816c"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s4p5.json",
+      "bytes": 1291,
+      "sha256": "65ae5c4777b7e212955ca8c6e4db585e0f41516e5fd0193638e273db1c86721a"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w3-s6.json",
+      "bytes": 1289,
+      "sha256": "737d2836645a65e23b75e6eaa503dae3b0c3a7502f65e0da18e42f948062766c"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s3.json",
+      "bytes": 1015,
+      "sha256": "2577861be53d35cb1743068f93a6c9f2fa92d96d9a2323ba40dad6bd3ab20f7f"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s4p5.json",
+      "bytes": 1017,
+      "sha256": "539b12f2221b54b0e076918af81d3e8e1a818ac555f927749ada774d41624076"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-c-t6-q0p005-pnormal-r2-h1-w4-s6.json",
+      "bytes": 1014,
+      "sha256": "9b4a3b55885c62d37d90726db27793261b959d0ec882279d39b3587ed411fda7"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s3.json",
+      "bytes": 1294,
+      "sha256": "e857b3e76a5f9ec9bab63827c038adea00b923d7f079bb9317f88a61784f0f04"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s4p5.json",
+      "bytes": 1444,
+      "sha256": "e51423c096dbbf2c20bde020519c1735dccbc2be7b7647be837f8baf26d3864d"
+    },
+    {
+      "path": "hil-review-nov25/preterminal-forecasts/tr22-hil-d-t5-f0p1-phalf-r3-h1-w4-s6.json",
+      "bytes": 1591,
+      "sha256": "d8ce77feae19646d4cc61a6f076421c9c0d4f2be7abc1cea136c4671fa673af9"
+    },
+    {
+      "path": "hil-review-nov25/review.md",
+      "bytes": 14322,
+      "sha256": "ef0595062e38be4b9595ba7d0319bc5e9e6d7f32966c1cebd3b1122066b6abbf"
+    },
+    {
+      "path": "hil-review-nov25/terminal-review.md",
+      "bytes": 14293,
+      "sha256": "894e3fee573f9adac8770312ac8edc4e5f31a20540ab499f85f96f0d3bafe182"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.05-e4f9a2709ff2/analyze.mjs",
+      "bytes": 19690,
+      "sha256": "449eca62ad8494e4cfc8da24f83114d15cdf3fd0bf529185c754ea5a2fdd629f"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.05-e4f9a2709ff2/execution.json",
+      "bytes": 395,
+      "sha256": "f230250e3552d97ecffe427bf5d2cf874567d0de8f9b847a9306d4c942e02d0c"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.05-e4f9a2709ff2/execution.log",
+      "bytes": 2529,
+      "sha256": "db96ee64a8edd06ecc873be4d02b5a0f0a4da4bf6f393889691aaab1e36e642a"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.05-e4f9a2709ff2/inputs.json",
+      "bytes": 701718,
+      "sha256": "95bcb3149ef83167229a0ccebd62ce8977a19540cd1fc3fc381f9f86c59d0d03"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.05-e4f9a2709ff2/warm-comparisons.json",
+      "bytes": 1509807,
+      "sha256": "bb0cf38d5d4c98325da6bdaeec08a3fc4fcacea48d6180578ffebbb7e7b0b7ad"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.05-e4f9a2709ff2/warm-retained.json",
+      "bytes": 14237687,
+      "sha256": "971cf7d98331e1eb8959e608f95f905fc86cfbb95ff4e298aaa9e1c446ca00db"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.1-12812babfeff/analyze.mjs",
+      "bytes": 19581,
+      "sha256": "be5c8801a6b72efe907d732d8041db1bc74d6f62ad158d23bbd108fa8b13fbe3"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.1-12812babfeff/execution.json",
+      "bytes": 394,
+      "sha256": "9c34f8c63f42009bf8718f3645788d147f22aec838a60be3bbdc635a2e71bfb4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.1-12812babfeff/execution.log",
+      "bytes": 2486,
+      "sha256": "5d22a07c3361a4923f7f777f32d421dd6a21f76ec3139b9e1bfcbdc04e29f078"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.1-12812babfeff/inputs.json",
+      "bytes": 709630,
+      "sha256": "1ca8539cd836146002b80375c16bc343b3abe54ba1e003093fa5ed2b46301517"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.1-12812babfeff/warm-comparisons.json",
+      "bytes": 1518837,
+      "sha256": "bc6a8b567d397ecb43a3a0115a8926264c72faafb4fb0bc2b95870612d59bfc4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-4.5-f0.1-12812babfeff/warm-retained.json",
+      "bytes": 15399628,
+      "sha256": "e047450c92ec82f225fed8488f4f5dd58915ebeefebf3e3e04b1eaa85314944d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.05-4f7cd43f39ed/analyze.mjs",
+      "bytes": 19472,
+      "sha256": "8eb7b6b2b85db917ad24a911479635caff8f93d1a4d2b023b87e029186b69a6e"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.05-4f7cd43f39ed/execution.json",
+      "bytes": 393,
+      "sha256": "13d6120c7d254b922121e9539209e259e849e4c30ac8aaea2cffbc478ec3c495"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.05-4f7cd43f39ed/execution.log",
+      "bytes": 2452,
+      "sha256": "992db6ab741bc78d5ff368dd797a6d92234fd99fb622dc490e58b332c9a00733"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.05-4f7cd43f39ed/inputs.json",
+      "bytes": 696970,
+      "sha256": "859f403bf8917717ebba22bccfd1667c05cd571d9b05eaa904bae88317a3f2bc"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.05-4f7cd43f39ed/warm-comparisons.json",
+      "bytes": 1509506,
+      "sha256": "cea528baf916d7bcee7310011c1fe8ca7f38bfccde59f5a80c7e3a09c57d3ba9"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.05-4f7cd43f39ed/warm-retained.json",
+      "bytes": 14376580,
+      "sha256": "bde34fd3d82f937eb6878a42083f84df482fcb25d2c467332ca759edaad3342d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-0c3f9f5ad026/analyze.mjs",
+      "bytes": 17160,
+      "sha256": "f74585192319e3b7750d33d412d1a1762459aaaaa45952112089b0dfb54e9a9b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-0c3f9f5ad026/execution.json",
+      "bytes": 392,
+      "sha256": "dcc74d450dde2cb54af669a22e2a0bcfc4c4b9479bc6995d2c19e28687dd69c0"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-0c3f9f5ad026/execution.log",
+      "bytes": 1967,
+      "sha256": "d26b110f80864d6622d76aade55c9d6a8bdabb8d5110e44a9389755e878092c4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-0c3f9f5ad026/inputs.json",
+      "bytes": 615104,
+      "sha256": "8c284cc76b0b22195b829e1ee6e648c13dbc956a4487b02249650d210fa8a2f8"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-0c3f9f5ad026/warm-comparisons.json",
+      "bytes": 825180,
+      "sha256": "b6931d132f3cb0a5d73485f156464171c0f18fa7cc83756902ecdf6f4d8adc93"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-0c3f9f5ad026/warm-retained.json",
+      "bytes": 13514706,
+      "sha256": "62a74a1317862a2a00a46744a823b6ce8ad811c60d4d672d8fd6e4bdcea59079"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-223794184d11/analyze.mjs",
+      "bytes": 15330,
+      "sha256": "b5d7b05d83b630d7ad79df942300ebc623b7a86d4fc3edba7d9a1c0309ee070a"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-223794184d11/execution.json",
+      "bytes": 392,
+      "sha256": "03a5f296ec2337cf49e9a59cc7c7e8aae2aa09ef6dd375a0bfa8bcb176eb7d11"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-223794184d11/execution.log",
+      "bytes": 1295,
+      "sha256": "5de316a9c1e67844e8316474ff1d5a061a94cc317a5d25ea30e2a6b566df60f4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-223794184d11/inputs.json",
+      "bytes": 470134,
+      "sha256": "00c2ec47d826d98791c5484d80a0c1af1bf298737a4e597624e169f84f49fcae"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-223794184d11/warm-comparisons.json",
+      "bytes": 508879,
+      "sha256": "2d37c3dd5b8bbe4187e6d3fbd24a65764b51028f44eaa3eedd0860b1d861b54b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-223794184d11/warm-retained.json",
+      "bytes": 10349205,
+      "sha256": "727ca42a9e4bc560850cfc591abbf989c14db866aeaed4cea60dfab03c18523b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-5b51e183bf3d/analyze.mjs",
+      "bytes": 19363,
+      "sha256": "063fa3c777ce5a335a05ac46ac4ac31a33a8798a19b0b8ad6453c2961558979b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-5b51e183bf3d/execution.json",
+      "bytes": 392,
+      "sha256": "72619c618a8bfdecc56d52068917e7e08b8e58064f31e56990170052185f6edb"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-5b51e183bf3d/execution.log",
+      "bytes": 2414,
+      "sha256": "0d0e981d2484c198eeedec40626c173bd5ea45f4e8e5d66ad702546fef46d681"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-5b51e183bf3d/inputs.json",
+      "bytes": 704838,
+      "sha256": "eccae52460cbeb01163adcdbf9aba942069798488ad7ee9ae397d6c9fc09f224"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-5b51e183bf3d/warm-comparisons.json",
+      "bytes": 1510918,
+      "sha256": "a23491cef349393e5c1a3ecba05f2c92038f64b722c00b51530801065c153239"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/A-t-5-f0.1-5b51e183bf3d/warm-retained.json",
+      "bytes": 15555010,
+      "sha256": "ed2b9f7f9b2a9677191e226720224ddc169d1e88b23b0ad5c165ba4b856d7227"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.05-ddde62196e5f/analyze.mjs",
+      "bytes": 14447,
+      "sha256": "c3c8b5d55f86d827f058b27c2f4be5856ea363580dbb20a63e0c666ebf64a701"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.05-ddde62196e5f/execution.json",
+      "bytes": 393,
+      "sha256": "584756f7f2a0ac8d32ab2477267aba465b5281c190b8733e559c3fc24f27a578"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.05-ddde62196e5f/execution.log",
+      "bytes": 913,
+      "sha256": "ab9520d9bf44166f4001337efd919aaf34fa5a6e7fcef4b5de3158eca9ac1ebb"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.05-ddde62196e5f/inputs.json",
+      "bytes": 230164,
+      "sha256": "ec5b4c42fac77fb68fdb6e38ddc669a5d87f40ad56ba3f5453ef6c9dd22248de"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.05-ddde62196e5f/warm-comparisons.json",
+      "bytes": 497169,
+      "sha256": "6469e942b3380b8b22f58cc31b1ef00fd11023300be89eec61e0667e922fd813"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.05-ddde62196e5f/warm-retained.json",
+      "bytes": 4400838,
+      "sha256": "34fa4d3ebe38f082f14b1d4e8b33f7dbd1b029242b158dc83f2f1e42fbeb19ef"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.1-d6ea6aecc011/analyze.mjs",
+      "bytes": 14410,
+      "sha256": "36d1bbc35450eebf0e3cd2b03a2ac11441fcc865d960d5c7d55f9b8ffe93ce07"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.1-d6ea6aecc011/execution.json",
+      "bytes": 392,
+      "sha256": "fe490ea075f809c2d693d253547b9328fc6497134c1329328159cef23ddbf605"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.1-d6ea6aecc011/execution.log",
+      "bytes": 896,
+      "sha256": "6b78fb7c9926d07a756380ec44f9b4523e44d4e101a3616192bd5bf0ccebb368"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.1-d6ea6aecc011/inputs.json",
+      "bytes": 231954,
+      "sha256": "e570dce9a06f7cdd10fe4e1b68b7deef50f3c024f0dd374360b112da5d514e83"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.1-d6ea6aecc011/warm-comparisons.json",
+      "bytes": 497809,
+      "sha256": "731a61af8ef93e1c4a2ff96d10b92dcc62944c6b01307d8614d6188e22ea0960"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-4-f0.1-d6ea6aecc011/warm-retained.json",
+      "bytes": 4826362,
+      "sha256": "16c6b75ff87f56e9a876106f22848c078529b6737cb8f48823760cf67ea015cf"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.05-0b8e59148216/analyze.mjs",
+      "bytes": 14521,
+      "sha256": "cd11cfc9c29e66fe766026933ab412e17bf6095312f230af5f1cb83d3eefd430"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.05-0b8e59148216/execution.json",
+      "bytes": 395,
+      "sha256": "6f02a56d2ddfee9ffeb86ae386ac9e1f190f88739111ceb8428214d2fd11a53d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.05-0b8e59148216/execution.log",
+      "bytes": 937,
+      "sha256": "501b94f0b41f0695eb44d4ac93aeb629929ce57b6cdb5f820201e45eee821661"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.05-0b8e59148216/inputs.json",
+      "bytes": 235408,
+      "sha256": "7c312876c02fe49d4c48b08829cf76ce8a1576ef9ced8f18658552d9fe61d8ed"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.05-0b8e59148216/warm-comparisons.json",
+      "bytes": 495684,
+      "sha256": "1f5710019b448f3adb134093a8e1eacfa6a4679abc3990aa693520cf0dd9a522"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.05-0b8e59148216/warm-retained.json",
+      "bytes": 4743998,
+      "sha256": "e273bcd9f7691b71e8f733594ae2ab051edd734f5827ac0ba9b47a284be654f2"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.1-e64f5c8d1726/analyze.mjs",
+      "bytes": 14484,
+      "sha256": "20fddcbf9b286b5bd4123762a2c697f5bc49f6004b94944f26972d0a16d9c52b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.1-e64f5c8d1726/execution.json",
+      "bytes": 394,
+      "sha256": "d7c55ad35c8a03e91d93467397d83b8fb5c55b1b59d66aae69d97865a27db637"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.1-e64f5c8d1726/execution.log",
+      "bytes": 921,
+      "sha256": "e629c845c30804bca504693a2e4223c26ee01ec7373794deea590418a042f982"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.1-e64f5c8d1726/inputs.json",
+      "bytes": 234774,
+      "sha256": "95fecc587284ebc42531988935989e6cea300732f5b099b008bfb30ef0f321a1"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.1-e64f5c8d1726/warm-comparisons.json",
+      "bytes": 495623,
+      "sha256": "022d051758801dd6612d08c244a6505b2e077bd33f6c2c8aafd1901d7a1deb41"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-5.5-f0.1-e64f5c8d1726/warm-retained.json",
+      "bytes": 5132743,
+      "sha256": "78e30a562cffde58136250c6620f14b27aa18f7db0d28ad07d374d5af3679a89"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.05-4f3d0e471d3d/analyze.mjs",
+      "bytes": 14447,
+      "sha256": "5ee1a3268ddc708fb07fce8eb26647d27e205ff104f5405357a5efe32346b5fe"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.05-4f3d0e471d3d/execution.json",
+      "bytes": 393,
+      "sha256": "0a6aa318c6089b29a5061cef5e209bf17bed07c6423deb813ce9bc478e399819"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.05-4f3d0e471d3d/execution.log",
+      "bytes": 913,
+      "sha256": "f4d3b18313261b9854d28c004ecb5e9f2929f880e4e92589c6662b3f37a59fe5"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.05-4f3d0e471d3d/inputs.json",
+      "bytes": 243568,
+      "sha256": "fae60bf6688df450fb0f07edd4dfead604e162a600fe4c0ab057e33d53d94790"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.05-4f3d0e471d3d/warm-comparisons.json",
+      "bytes": 490598,
+      "sha256": "f36e10780f50a019bc49869b31880e9a8da1c8d4d5f90ba0be5686e1afb2c132"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.05-4f3d0e471d3d/warm-retained.json",
+      "bytes": 4797643,
+      "sha256": "dead94b472495f3ab2c96f98d17a5fa17476bd5aeeb7b2a79dca7bac31d0b463"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.1-94a6ff632199/analyze.mjs",
+      "bytes": 14410,
+      "sha256": "d581f3287f601f353de3355402376177bbd5996a4239cf7aaf7b9133c251de69"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.1-94a6ff632199/execution.json",
+      "bytes": 392,
+      "sha256": "b046a7ea6e9fed678a3308cfb6a7686ecf1455cc2b315cff026fd22028e44df4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.1-94a6ff632199/execution.log",
+      "bytes": 897,
+      "sha256": "f2bc257c0eddf8cd498d59e54a44b8a0ec2c8bc8471514557a206e44665a2271"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.1-94a6ff632199/inputs.json",
+      "bytes": 242950,
+      "sha256": "02bb1cb4661c6f5cc316ac8db23ca3ad26577a5311f114f08e283865185cc5b4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.1-94a6ff632199/warm-comparisons.json",
+      "bytes": 505989,
+      "sha256": "e4c3fc03f711269a193a79f30d9d20ec6b94436cda069c6da7d4fe2b909e4174"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/B-t-6-f0.1-94a6ff632199/warm-retained.json",
+      "bytes": 5183337,
+      "sha256": "b4c0404add4e17eaf6a1bd8a6d9a33da7c853bb800f1642713107146d08d84ee"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-595f7ee558f2/analyze.mjs",
+      "bytes": 14501,
+      "sha256": "92c96628aa37cdb62ffd81bc203afaa7ff22aac318addd38e4adb046d24df9d7"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-595f7ee558f2/execution.json",
+      "bytes": 394,
+      "sha256": "804da1b6ebdb84642ac1c7c84b695ff07d3908e44504e1c136dcc5c330bfe44b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-595f7ee558f2/execution.log",
+      "bytes": 806,
+      "sha256": "32f30ea67a4ea40741d0a85d8c1c8d89af578bd8c51ca277d549e811000630a4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-595f7ee558f2/inputs.json",
+      "bytes": 359137,
+      "sha256": "d0d62bfdddc5d580c7e222800bfa48c5c0402c0e0642c8d63d6ad46a1a833d41"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-595f7ee558f2/warm-comparisons.json",
+      "bytes": 482014,
+      "sha256": "6d41eab6e4c1bb6fa15b29c065385f55bcdb3d13467867354449610f30153795"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-595f7ee558f2/warm-retained.json",
+      "bytes": 6894906,
+      "sha256": "5e332271c0ef492bed53a65ba22d20702cf169158f38c7c615ffc843f33ce3f5"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-5d503e134b8c/analyze.mjs",
+      "bytes": 13562,
+      "sha256": "c4d3afd1c821f7bfe9e4bd7abeee2b91985457858f87556877eb035a530d0991"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-5d503e134b8c/execution.json",
+      "bytes": 394,
+      "sha256": "42dd9d77718b5ebd8a5e49180b0e66bcfc0ad928f0b437ba20ce1e50d02739e7"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-5d503e134b8c/execution.log",
+      "bytes": 646,
+      "sha256": "63305f533b21278b264a2eabcf8e3766de1cb96e7d061800cc66e9f90bca5743"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-5d503e134b8c/inputs.json",
+      "bytes": 299547,
+      "sha256": "e05c9d8097dd55b267d9b01ae5f96d516481cb9dd55beb4b207602d95b2e41be"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-5d503e134b8c/warm-comparisons.json",
+      "bytes": 202147,
+      "sha256": "a74e9662399aab59aae7eadeada396b155c303197508cc1b64c710ead9494576"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-5d503e134b8c/warm-retained.json",
+      "bytes": 5761146,
+      "sha256": "c08af04df71b3601929669799be8aed419c95b71682ccb8e34e5a103fcea71a2"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-68fee8651704/analyze.mjs",
+      "bytes": 13731,
+      "sha256": "f5f092a9dd642514f248ed35fb2bdad86456b39fd4db3e07f43c3c9daad2287b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-68fee8651704/execution.json",
+      "bytes": 394,
+      "sha256": "0b99e0117e61c83d8be3ce1406b3df89dd0fe770f58dfaa638f111a1e889df62"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-68fee8651704/execution.log",
+      "bytes": 703,
+      "sha256": "96ac6eef13ed62a812f6c9935f4c13e0b500ae5b6b90d447296b0356fb1844a4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-68fee8651704/inputs.json",
+      "bytes": 329650,
+      "sha256": "81f4f4030886479d254219e3357ebe2fc7f7493b701fba96470ec9549bf5fea5"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-68fee8651704/warm-comparisons.json",
+      "bytes": 220917,
+      "sha256": "44bb628495b2ca7af05c99cbe959108b250ff84b9f530b18f480accb3430a1e4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1-68fee8651704/warm-retained.json",
+      "bytes": 6337964,
+      "sha256": "d5e21d456254b8bb13a3cf084c9fccabe9478409f50f99ea0fe71f3711b486fa"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-3200975e02f6/analyze.mjs",
+      "bytes": 13588,
+      "sha256": "e3f4dfc53873c649e940a99fe4f3885245a0a73dfba13b0eae9aa6038dd669b8"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-3200975e02f6/execution.json",
+      "bytes": 396,
+      "sha256": "c9ad7ce2e3b53e45f3cc84af063b0508800c5e7a07387d85a972988c70da4911"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-3200975e02f6/execution.log",
+      "bytes": 684,
+      "sha256": "7e6858297a908ea13a3fb75dd994b4f1c4215b01cba5b5124db53e0bf5f6dcb4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-3200975e02f6/inputs.json",
+      "bytes": 295963,
+      "sha256": "ed29ec8059fb3749118090f92ffaa0aed6fb5f2c6ac3caaece527ca3f3ecb6ba"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-3200975e02f6/warm-comparisons.json",
+      "bytes": 201993,
+      "sha256": "80e478465b1c47ce2d94acb9d761118a6a5d04a838b0204b19d5c40f17767bda"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-3200975e02f6/warm-retained.json",
+      "bytes": 5841276,
+      "sha256": "336798c1fb8dd7f431f7c101ec51d52eac88c79ed53649a833dcf94805775dd4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-6a3e988b382c/analyze.mjs",
+      "bytes": 13413,
+      "sha256": "449cbbe0b2dc66a67077c64fc52748287bb04f2c748262421c4b5321e8934719"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-6a3e988b382c/execution.json",
+      "bytes": 396,
+      "sha256": "154cf927398470067a698a4abff87cb1a321315b5fa02bbfa52389cc5e645645"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-6a3e988b382c/execution.log",
+      "bytes": 623,
+      "sha256": "a9c9867e689a024cb4ba2f96be378db773f0c9c7a698afee2e5146df6d2c69ab"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-6a3e988b382c/inputs.json",
+      "bytes": 265555,
+      "sha256": "2f1321198a23fcf464172c2e09f8177c24921290926a8aed56739335470c72c1"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-6a3e988b382c/warm-comparisons.json",
+      "bytes": 183174,
+      "sha256": "17a1e98be5875dc780325f5649d0b94bc4ed3404d87209488a5b813d0f676326"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-6a3e988b382c/warm-retained.json",
+      "bytes": 5259366,
+      "sha256": "262c2903ead757aa2e3f173a9870f8c8ed09355a83a665274aacd5f981f3af25"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-f0a3ae8369a4/analyze.mjs",
+      "bytes": 14573,
+      "sha256": "98f1d277b88946a3af279b72dd6dc0778db02fe854f156bbd9edb728f404cbd6"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-f0a3ae8369a4/execution.json",
+      "bytes": 396,
+      "sha256": "afed884ea61a7b54f0f65ae0fc2313abd6fe8b6f1b421e802d171342ea270a2d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-f0a3ae8369a4/execution.log",
+      "bytes": 848,
+      "sha256": "12d55e142ad20463412f6d54315a5d35b17ab4b7be4fa192a968bb73d9054380"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-f0a3ae8369a4/inputs.json",
+      "bytes": 355759,
+      "sha256": "a9d606eaf6f736d5894d457e2e11fd0150e48a5bae1def877c10919544fbe6ab"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-f0a3ae8369a4/warm-comparisons.json",
+      "bytes": 486120,
+      "sha256": "c2f1458f031cfa1278ea64b5144e6628512c95c727da7f01c861ef451e7234a3"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x1.5-f0a3ae8369a4/warm-retained.json",
+      "bytes": 7008979,
+      "sha256": "d33f9eb077c4b9951fa0b1253550a2fb55f87a82ea93573923a0c8a1321b7013"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-755d7898b33a/analyze.mjs",
+      "bytes": 13588,
+      "sha256": "bfceb517884fe38aec917edd5668dba9dae5a8f6ca3b88112d2a5b2c3255f70f"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-755d7898b33a/execution.json",
+      "bytes": 394,
+      "sha256": "24f8188b209480d0b67ec81dce4a1ae1462a5b9c60045253af5b21d31a52b76c"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-755d7898b33a/execution.log",
+      "bytes": 684,
+      "sha256": "47ba00143daa092d749537ef865d72a02a2ff23a2535f0a943d0361e36f0ae75"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-755d7898b33a/inputs.json",
+      "bytes": 295966,
+      "sha256": "3dd1a7e9f158aad808b22448369e9beb58928681d808befc580e35e21c1d2223"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-755d7898b33a/warm-comparisons.json",
+      "bytes": 211067,
+      "sha256": "6be446c0e20f1b32612e71694afd3a891d3e202493788b167eb3edcfd26e475d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-755d7898b33a/warm-retained.json",
+      "bytes": 5943019,
+      "sha256": "ba3fae42c99f6abc6ddb1f4eef2209e28e1dbac6812e1907a36c29a4cfe0a63d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-e69132f2bd8a/analyze.mjs",
+      "bytes": 14571,
+      "sha256": "02a0be9facc69cc401e6fbc727a70fb6989030ee86add4715d23d6f4dda25e30"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-e69132f2bd8a/execution.json",
+      "bytes": 394,
+      "sha256": "69f90972eacfa31612d6ef581c9ca7f09850bc165ef7ba39b7854f726fb6032a"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-e69132f2bd8a/execution.log",
+      "bytes": 846,
+      "sha256": "de726c21a71b5cb81795b9fe8792e7e4d0280621f6dd4d084747502866bf08bd"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-e69132f2bd8a/inputs.json",
+      "bytes": 355760,
+      "sha256": "c69e39ead1c51b2aaa5282d71e295e4ffd37a9e1a248651484d97cad792e6ac3"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-e69132f2bd8a/warm-comparisons.json",
+      "bytes": 492310,
+      "sha256": "2b0e5292395ca738f5d9463265afa5d544601b00a672a95ea6d81b46af519a66"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-e69132f2bd8a/warm-retained.json",
+      "bytes": 7101269,
+      "sha256": "5e74bb967b4eac0b1dd44a5a86584ea4301a981e0fe0c064cdfefd9bf7ee9083"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-f5c1624a08f7/analyze.mjs",
+      "bytes": 13413,
+      "sha256": "fcdfeb639d248bdc0bca30c17ec730b1047a5c1124f056b6676fbabaabd28c45"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-f5c1624a08f7/execution.json",
+      "bytes": 394,
+      "sha256": "371000159972bb5fe359855041bdc66d055bc3af5652498a5238259bcba8d305"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-f5c1624a08f7/execution.log",
+      "bytes": 623,
+      "sha256": "8922bb7e3817082861550075df65c9feea4f2a9aa85e7a377e2f3dfb95013543"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-f5c1624a08f7/inputs.json",
+      "bytes": 265558,
+      "sha256": "949a515e615e7de7a157df99706c2110be0b9f425c057005c1be2e19218c98ea"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-f5c1624a08f7/warm-comparisons.json",
+      "bytes": 192201,
+      "sha256": "a2a72edeeccedd169be46e812360cc44828e1eabc7facd2af1288c6ddb62c59e"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.0025-x2-f5c1624a08f7/warm-retained.json",
+      "bytes": 5357416,
+      "sha256": "a2d681127c309cff6cef223e9b4e7abb8acc2d83e6a2de822fda1bc81afbab83"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-cc098a2cf05f/analyze.mjs",
+      "bytes": 14464,
+      "sha256": "669ea1457c922a944c84c01197c5a542af8a3915beed46567e9e7636e84dc5db"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-cc098a2cf05f/execution.json",
+      "bytes": 393,
+      "sha256": "dbf301ce05bf7b4b5e48a270e7e5578bcea17aa7aaa4f2ec0e3be8a3cc46fa08"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-cc098a2cf05f/execution.log",
+      "bytes": 793,
+      "sha256": "4379c5b32f3761d78579c199e1ccb2ab6cfef8b4a37b3e0d85ad0c38fce85860"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-cc098a2cf05f/inputs.json",
+      "bytes": 358195,
+      "sha256": "e8d69fe5c48767270c1280cc2f566b9d2dbccaac8eacd8c8b9e78f322af409e9"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-cc098a2cf05f/warm-comparisons.json",
+      "bytes": 491500,
+      "sha256": "091892d98b06d5f5608b82c71eda477626aaac2036adca26183cc46755992612"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-cc098a2cf05f/warm-retained.json",
+      "bytes": 7424537,
+      "sha256": "6e9f31eb691253e62a0ea1de1a19c6e27bbf9bfe0f61e18c1b194d075abd1ec4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-dbff73ad2fc7/analyze.mjs",
+      "bytes": 13542,
+      "sha256": "59ac6717b156255cd05d96be9bbe5b906856fae94306dbf3968d78e065f9333a"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-dbff73ad2fc7/execution.json",
+      "bytes": 393,
+      "sha256": "f9822e903373b240d3434a836e1e6a203587ba5cfb33b2da61b35f0cadbed2c5"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-dbff73ad2fc7/execution.log",
+      "bytes": 636,
+      "sha256": "4502983646fa71fd740fed9ab04f927e4c8cbdbab1de9953c9c680c81af773c7"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-dbff73ad2fc7/inputs.json",
+      "bytes": 298751,
+      "sha256": "955c17012fe88c6a910d0824f4b9db2aecab78bf2c08e9d5a81aff4ef200cec8"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-dbff73ad2fc7/warm-comparisons.json",
+      "bytes": 211341,
+      "sha256": "5193004b3940dd1298350d247240fcb95c8a4979afbd4d23b2b98e6e82d5fb3f"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-dbff73ad2fc7/warm-retained.json",
+      "bytes": 6191989,
+      "sha256": "43f20cddbc8b22e247331160cf5065e1653002727e21998f28ba59dec34a7157"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e4fe00161497/analyze.mjs",
+      "bytes": 13371,
+      "sha256": "e34314369c87987b522c0d24337aab87965dd3e3011bc2ce653df9992609825b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e4fe00161497/execution.json",
+      "bytes": 393,
+      "sha256": "98ab4d6b5228a93ac8009e8f616e40a51edad8e8a279120e5e795842837627be"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e4fe00161497/execution.log",
+      "bytes": 577,
+      "sha256": "86f5c9cc684cf05d390ce466cce925ae5205ffc824178782f3c6856220262b6d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e4fe00161497/inputs.json",
+      "bytes": 268521,
+      "sha256": "bdae3f81a7fe45e9ffa081ed69bc324f3cce2200fd27282eda2f554599c5f2c3"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e4fe00161497/warm-comparisons.json",
+      "bytes": 188820,
+      "sha256": "043ea8859fd9176291a51cb2c0d6823685b5af59ed40d6b36b568d4873ec9027"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e4fe00161497/warm-retained.json",
+      "bytes": 5571632,
+      "sha256": "ee039b78c527084835eea9056d8db2b6b4f7782785b4895d18625468930793e8"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e9f02f24bf8d/analyze.mjs",
+      "bytes": 13200,
+      "sha256": "7b34ab8b590d31844a7bb9bc1137b7f0b5960636e251caa2b6893578cf677a12"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e9f02f24bf8d/execution.json",
+      "bytes": 393,
+      "sha256": "feb8cef7d3a5c32a27693c8ad52c4abbc755a789bf910c4d75d08477b6281e78"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e9f02f24bf8d/execution.log",
+      "bytes": 519,
+      "sha256": "4677e36dc403dfcf12b9ad248f7384c34852cc87859353ce622e49b66b216f81"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e9f02f24bf8d/inputs.json",
+      "bytes": 238291,
+      "sha256": "3bc663607ba4429099286f4d4892340f90325589669f9912f7c81c1640c738b9"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e9f02f24bf8d/warm-comparisons.json",
+      "bytes": 166449,
+      "sha256": "9e00f237487c123036930cac9d44947d6172b792b4eff9eec0c4bb606177d0c6"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1-e9f02f24bf8d/warm-retained.json",
+      "bytes": 4919797,
+      "sha256": "95132ce04b28511297180f669f3442b479be740197d121fb02f70e6442959dff"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-1da407a4d379/analyze.mjs",
+      "bytes": 14572,
+      "sha256": "879b71cc34c837b8c5ffdb5bdafcd49f7814223f9702d89ec0022e2d38a9f943"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-1da407a4d379/execution.json",
+      "bytes": 395,
+      "sha256": "b0af71e8868c03704af6f7558fa7916422d1165eea73e1c7e78c2553184adde6"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-1da407a4d379/execution.log",
+      "bytes": 847,
+      "sha256": "9c52fe9074bbe6298f161860b8ee66134fdc229cb6f4598161363762ec5c4b50"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-1da407a4d379/inputs.json",
+      "bytes": 353572,
+      "sha256": "1c2211f1bdc3409193881f538d86ed9593f5ea2aa31b3932d5cb63db544e68c5"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-1da407a4d379/warm-comparisons.json",
+      "bytes": 487234,
+      "sha256": "135140b8920a24152972fe4850a4e4d80b99d3963d6d31c34c5ad82b7b3bab2a"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-1da407a4d379/warm-retained.json",
+      "bytes": 7540231,
+      "sha256": "361bc109628ab822c063a5bcc1df733c80ff5eeb6d270313d059c9362b79ebb5"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-6ee77d181356/analyze.mjs",
+      "bytes": 13413,
+      "sha256": "a57143262ce1088ba239ff90549d4752c3a19b140994a879e7e4f8a843c20b39"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-6ee77d181356/execution.json",
+      "bytes": 395,
+      "sha256": "f971dd06b1fb73d324b35c1d5e776a4f9c922e01248e9418187cc6cd9155acfa"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-6ee77d181356/execution.log",
+      "bytes": 623,
+      "sha256": "5655f28fcf11b2515147b0ec6ae7dc74fafa45217a06e79b0ae208bc6c58a6d6"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-6ee77d181356/inputs.json",
+      "bytes": 263284,
+      "sha256": "2f797c4f149f981be53f4929610b6f542c7afc2166dc765a4036ef82109d4434"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-6ee77d181356/warm-comparisons.json",
+      "bytes": 184394,
+      "sha256": "f11e0989a51c8be08fb60a79f3b521d8d702ac0fbb3978c673c86516124fbce3"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-6ee77d181356/warm-retained.json",
+      "bytes": 5661975,
+      "sha256": "4f51e8d95de4651186a7bd8924285714b6093c19ca07489f8717883f93eb6cc9"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-8bbfee77bb88/analyze.mjs",
+      "bytes": 13588,
+      "sha256": "1aed6bf2064476b698112040cb650f130bc784797d0cbb0f6c493906d2f04d89"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-8bbfee77bb88/execution.json",
+      "bytes": 395,
+      "sha256": "0f59f58b0657c53b183b0d7f42c7044e77e067f82f2582536d880c75ad948dc7"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-8bbfee77bb88/execution.log",
+      "bytes": 684,
+      "sha256": "62dae4fbb9d47c8972517a988b103d88d70daf0609c2d67132e3860414c1346c"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-8bbfee77bb88/inputs.json",
+      "bytes": 293720,
+      "sha256": "25123131d8c603ee5e1dc15e3526cce78ed2c78baa27604f2d9a8c3878ebf00e"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-8bbfee77bb88/warm-comparisons.json",
+      "bytes": 203132,
+      "sha256": "560e25b43f9935f0818643fd1662ebbd967515a876ca503b12e2cd240d62c5be"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-8bbfee77bb88/warm-retained.json",
+      "bytes": 6284487,
+      "sha256": "907b0b09520242c3dc5f7b1864d994af69bef39c812b32a38d9c8eb3844b51e6"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-e0ce2f700f00/analyze.mjs",
+      "bytes": 13238,
+      "sha256": "3ec1d1ca040f02b1eadad80b06890115a803ee5e6e97457fb73778c35533cbb8"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-e0ce2f700f00/execution.json",
+      "bytes": 395,
+      "sha256": "7b850cd450153dfa1d53bd6968e488135e8f25f203b8312d6141fa464300db1f"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-e0ce2f700f00/execution.log",
+      "bytes": 563,
+      "sha256": "802eb191196dafff4d872160ed54fbe52092b73e672017bc59b87d08a6881f01"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-e0ce2f700f00/inputs.json",
+      "bytes": 235306,
+      "sha256": "ac02227a78c66a4dacbf72da7a0ec967206fe5c5a53a05d1df02f1504591ca35"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-e0ce2f700f00/warm-comparisons.json",
+      "bytes": 162589,
+      "sha256": "972226ed0dd81f45cd38498330b9a34a390c6fe596d76a93f41d8075e6066e1d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x1.5-e0ce2f700f00/warm-retained.json",
+      "bytes": 5043886,
+      "sha256": "7ae91050ed9d2e03f4ebd377f68bcf7e381e5442f01980f36f94603a1210f3a8"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-132e7b13bf07/analyze.mjs",
+      "bytes": 14498,
+      "sha256": "bbc5d21454931feafd53497627714391def3658afa828d05ff99577e021218dc"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-132e7b13bf07/execution.json",
+      "bytes": 393,
+      "sha256": "a7ab801b15b1e0a7754249a63f6816f008349587a027734b8984028a6a9903c9"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-132e7b13bf07/execution.log",
+      "bytes": 821,
+      "sha256": "81d7d719559b185bf8faba1b5856a2475cc183b3e421313b460fc2eed49af0b0"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-132e7b13bf07/inputs.json",
+      "bytes": 351195,
+      "sha256": "d9c63da4c6981088053d740915cb03876d8b761ee4959e717afb330e1a0535c7"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-132e7b13bf07/warm-comparisons.json",
+      "bytes": 499169,
+      "sha256": "752d14162254cdadd4135188a9928e1e67865883f8428997c9673020f267e824"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-132e7b13bf07/warm-retained.json",
+      "bytes": 7630348,
+      "sha256": "6bbafd321600a3f536f4b97ae6607c40bace5f6c864af2383c148e18360b783c"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-b8b0da5e5f39/analyze.mjs",
+      "bytes": 13548,
+      "sha256": "5cd354a74f8c2d7a872a8e19c632f718c9ac9ac681b73fb521b0aa4dc206bb13"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-b8b0da5e5f39/execution.json",
+      "bytes": 393,
+      "sha256": "29c61ef948d9ac1ed35d286ae4a0ef9000373e0e666b4108602b7bc5b4676117"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-b8b0da5e5f39/execution.log",
+      "bytes": 664,
+      "sha256": "f40c30ea98aae92cb6606fd69401cd517c641b6db643670befc76f63cd836800"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-b8b0da5e5f39/inputs.json",
+      "bytes": 291751,
+      "sha256": "25ed1e94dfa512727e4af2bac90fe6d3846d9b74260ab348f22ad006772c6ab3"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-b8b0da5e5f39/warm-comparisons.json",
+      "bytes": 212245,
+      "sha256": "5d7319068cf8f4e677aac4a60693d767dbb1ae50fa67686a9dcf0b4ef732d5a5"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-b8b0da5e5f39/warm-retained.json",
+      "bytes": 6381740,
+      "sha256": "ebbc55dd5269d6582ac5a6379a6326c7662eef5ed6486d8161c45d2341cc33a8"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-c06b03ed0318/analyze.mjs",
+      "bytes": 13206,
+      "sha256": "06c0fc490c426b0d87a09ed72f0ee486e85347921ae1add917a0408e7ef11700"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-c06b03ed0318/execution.json",
+      "bytes": 393,
+      "sha256": "8f96bcde87404af38b3a2c363fd65b6b96e2c95f71585abdf4c15dfa47fb5fc1"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-c06b03ed0318/execution.log",
+      "bytes": 547,
+      "sha256": "58dbcd5e4b13cc19e0c327eb634413802414bafc4189e091e8b9b98e21691652"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-c06b03ed0318/inputs.json",
+      "bytes": 233732,
+      "sha256": "38e2fb5e5017981efb865b272e9903e271fb0a4877caa39806e84c6e0db75c2e"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-c06b03ed0318/warm-comparisons.json",
+      "bytes": 171628,
+      "sha256": "7a65787f392322e4509bc0c962256263eaa497e67458e54ef5b27848d9a67d6d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/C-q0.005-x2-c06b03ed0318/warm-retained.json",
+      "bytes": 5123260,
+      "sha256": "7745317535ff41525b1918ff5b8e00901a11fd4c8972b1a3810db1918b0ac3d4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.05-dc6dbe7153b9/analyze.mjs",
+      "bytes": 19534,
+      "sha256": "3a14c5fa98e7a97e45fc8a53b881cdb0421effa46bad6c804c899d75a14e42cc"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.05-dc6dbe7153b9/execution.json",
+      "bytes": 395,
+      "sha256": "c62406087fcbb2b4bb541692f04e3773d538e11699e1e70bf1fae09d3c2dd089"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.05-dc6dbe7153b9/execution.log",
+      "bytes": 2459,
+      "sha256": "947138778057ef1c88d3b4187a6cacc90f88f7982c7a333190e2b1452726ce05"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.05-dc6dbe7153b9/inputs.json",
+      "bytes": 706347,
+      "sha256": "64050aa23f645997181331ef68a68391d1576b732cf16132a0581978e0aa3abf"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.05-dc6dbe7153b9/warm-comparisons.json",
+      "bytes": 1502722,
+      "sha256": "8d665a953d8e8fff13439b15026a779780bdb74a82d702ab8a5570989328b429"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.05-dc6dbe7153b9/warm-retained.json",
+      "bytes": 14786083,
+      "sha256": "03c63bc6d4cb2cf6d2a5db93ccb587eabb8a6e567ffeea66d3b6efcda690839f"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.1-d8ab2d5445e0/analyze.mjs",
+      "bytes": 19425,
+      "sha256": "d808d3b12be0106279862f84f7a9f0cfd288b7966e86aacd11e71c4daf4b6565"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.1-d8ab2d5445e0/execution.json",
+      "bytes": 394,
+      "sha256": "eeb4905c6b22dcd7ea4ee868da41d1bf0d56ebc90fcfac6daf54c655c78522f6"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.1-d8ab2d5445e0/execution.log",
+      "bytes": 2427,
+      "sha256": "1f13eccb1cc0ce2427fc94298cac16c12ebedde174d00478da3f795a00e2c6fd"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.1-d8ab2d5445e0/inputs.json",
+      "bytes": 711275,
+      "sha256": "15cf220d9899e13865530a150cb60bbb425882bb4151132a126ba5792709744c"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.1-d8ab2d5445e0/warm-comparisons.json",
+      "bytes": 1503578,
+      "sha256": "f4ab6de2ef0ba9cbe561211aa2b0cce0acd6985af810b29a80bc5193801b90fb"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-4.5-f0.1-d8ab2d5445e0/warm-retained.json",
+      "bytes": 15989806,
+      "sha256": "0be71e40599cd8f00cfeeaf95b4537f52f27707b0a99a4ec75f434d086876d5c"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.05-21c8386f3232/analyze.mjs",
+      "bytes": 19316,
+      "sha256": "d56e0dbc038e45bbc5b527e61256f4bacf21003d339d406379f1ead0e8b2b43c"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.05-21c8386f3232/execution.json",
+      "bytes": 393,
+      "sha256": "8ca9fcaec7514d4390fa3ab582e2b7d0feaa895c50aa5ef2fc6f30c8a99124b2"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.05-21c8386f3232/execution.log",
+      "bytes": 2382,
+      "sha256": "1e6e9e8d11d73f7e71a9484efce2ccf5baf77b411af4ab8dbebf7a3c3d1b3b48"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.05-21c8386f3232/inputs.json",
+      "bytes": 703365,
+      "sha256": "5a8592e13b419aa1a03ac16345f6e8c9e22dc22b36bae99a8fee15debf9c9f3d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.05-21c8386f3232/warm-comparisons.json",
+      "bytes": 1501935,
+      "sha256": "79f183426da99d181c8c8133bde4bcf3ae4759d55f313aa6c917c29d3106b5bd"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.05-21c8386f3232/warm-retained.json",
+      "bytes": 14928430,
+      "sha256": "3f47b8aacc14acee60c90a14a7009d10ac716fedda91a0383f25e1111d24297b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-526decbeff43/analyze.mjs",
+      "bytes": 15280,
+      "sha256": "72e81f8abded05bd1a3b6589bb1e8f75e7c01baeae5d6467f6b2e6d81ed55a11"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-526decbeff43/execution.json",
+      "bytes": 392,
+      "sha256": "bd42fd79f7d5fca8e9117934090ccdbe58974ac490111082284092d131f77f5c"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-526decbeff43/execution.log",
+      "bytes": 1266,
+      "sha256": "b4015b5adfa90dd8bcf3d10eb5ce0ffcc2568c0c22968bfc725793d4b08b0390"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-526decbeff43/inputs.json",
+      "bytes": 471214,
+      "sha256": "182239623e60f7ce9a135e03c52fa60f2638992e2a499fecfcffaebb6c008498"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-526decbeff43/warm-comparisons.json",
+      "bytes": 512406,
+      "sha256": "c2d1221d5c9fee062caeb26099bb97be54ec6709424f590b5f8ad18b1d6dbeb1"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-526decbeff43/warm-retained.json",
+      "bytes": 10791465,
+      "sha256": "c8b42b53d79e56fd6ee3b5463780bb5256b199aa206ee9428c303b58f6365d44"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-573c67128081/analyze.mjs",
+      "bytes": 16708,
+      "sha256": "3986c761e38bfe58ca962c204f0ca8f30e8513886c82a98103147722d0b25260"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-573c67128081/execution.json",
+      "bytes": 392,
+      "sha256": "0e5a9f74ddab3b89b8e7cfa796ce8124bd671f4b032f0291a738eebca328d278"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-573c67128081/execution.log",
+      "bytes": 1787,
+      "sha256": "0930c08e4b81cf1695fd552a4b022993b09c56b2011d37f8cf9a108e46096a05"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-573c67128081/inputs.json",
+      "bytes": 590143,
+      "sha256": "993493ed553b7533d969ef2bfb09f7a43f98592e00c70470cae57679113fb22a"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-573c67128081/warm-comparisons.json",
+      "bytes": 767747,
+      "sha256": "3fe145d7b83c1ce42a08d876c3909fbef800f9f07b3b1f8df32cdc402838840b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-573c67128081/warm-retained.json",
+      "bytes": 13511819,
+      "sha256": "4406b058abf734f6a92b6aa7b648e707b8de19085a14c3c13a9061d931d04477"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-77df00b6e25d/analyze.mjs",
+      "bytes": 17412,
+      "sha256": "d1ee2577a0f8e2d7e4d2d5e4a31ead2ec408f8bf033fdab74fd9a40a530eaa76"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-77df00b6e25d/execution.json",
+      "bytes": 392,
+      "sha256": "626787a62cf797f1bbbfa2bce82fe4befa8fdcad40bfaf66996972c3c065a498"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-77df00b6e25d/execution.log",
+      "bytes": 2045,
+      "sha256": "4a5db76d2bb50066453998449b65a113421191fe850c0a0c2255ff920fe61347"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-77df00b6e25d/inputs.json",
+      "bytes": 649397,
+      "sha256": "c29d80ae2724b26490c5a5f5be6919307d91c9346b26eebef098f8527feadad6"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-77df00b6e25d/warm-comparisons.json",
+      "bytes": 895803,
+      "sha256": "e0bb313862149959fdafc42ec0ce09615e79d66b5959e990c6197d169b06cc5a"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-77df00b6e25d/warm-retained.json",
+      "bytes": 14798392,
+      "sha256": "9be96db116c1f02ae34f1612e66b61b2198423a9afc07d89745468f57131dccf"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-9c5f57f0d5d9/analyze.mjs",
+      "bytes": 19207,
+      "sha256": "971ada4b978ea388c4f78cdaecca497a4602e6c8df840b2c86660c787eddffda"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-9c5f57f0d5d9/execution.json",
+      "bytes": 392,
+      "sha256": "81f88cd1268b713befc8e33ed371b4c10a7d8802dff9f27f723d75c39fa4b3a9"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-9c5f57f0d5d9/execution.log",
+      "bytes": 2352,
+      "sha256": "47d906df2ecdb635d61b72d1bc7e4ace4715587f9eb4c026b8424fed0c64fda7"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-9c5f57f0d5d9/inputs.json",
+      "bytes": 708863,
+      "sha256": "1e77b268fc72295eebbc33c0a5ad4e0ce78cee515a53cb518335700ac5555b32"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-9c5f57f0d5d9/warm-comparisons.json",
+      "bytes": 1515655,
+      "sha256": "c5530ed7bd29982493ce1fa1d7f03c0425f5776562a41433a4657fcba0ec8d00"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/chunks/D-t-5-f0.1-9c5f57f0d5d9/warm-retained.json",
+      "bytes": 16246948,
+      "sha256": "e9fa78ed75601325f4999cf93a6c7ba6b059536fe039071537a6f88a3298e076"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/compare-snapshots.py",
+      "bytes": 4059,
+      "sha256": "6f7beaf498004e934b1968972a77d6b5f392220e3430aaca973288c9f4e2a5b8"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/delta-20261126T053958Z--20261126T102830Z.json",
+      "bytes": 29657,
+      "sha256": "14d9fc35d388ff86be5188481f2b47bd19eec112e38a7219629b9b3e637a805b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/fixed-supply-20261126T214021Z.json",
+      "bytes": 229711,
+      "sha256": "9b9d8cfc7be7f9589d62096c9b030cb504ac220a339ce90d5c91efc8c21e2ec6"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/interpretation.md",
+      "bytes": 7832,
+      "sha256": "1799d8d4b84f77a99b6daaf1736f38be0005c46ee6de09740bf2f4ef053282dd"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/matched-20261126T053958Z.json",
+      "bytes": 2228650,
+      "sha256": "292958a084bbfffdf40ca58f5ece1ac20f113886bfacc5e6a2f57b4620f0341f"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/matched-20261126T102830Z.json",
+      "bytes": 2369002,
+      "sha256": "f0c36512a6a3d3212d3295de4de7fd0ec698e6ab33f69e88432c8973aa5009ef"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/matched-20261126T154631Z.json",
+      "bytes": 2463047,
+      "sha256": "07a426a74516e17d9d8a06e1a21b27152055787a46fe2ff61348e1ba9e4b906b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/matched-20261126T175512Z.json",
+      "bytes": 2499273,
+      "sha256": "6c621b430d5168c698b7d263bb0dfd6242834aeed3e7d64bc315e8d36e4f7d0a"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/matched-20261126T214021Z.json",
+      "bytes": 2614981,
+      "sha256": "ec3f81ade0466ab1119db7e1f089e596393a5b3b37e8868173b7aff46eec6c60"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/pressure-20261126T175512Z.json",
+      "bytes": 550348,
+      "sha256": "e1a3c1157e4a60deb4a638c1abf741ba605cbc5279bb9416821678918b9cfde8"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/pressure-20261126T214021Z.json",
+      "bytes": 550348,
+      "sha256": "3f64868443b1e7e6d58ce9bf26a083a0b8f113ef6522ac9cb4dc76136fb4f3b9"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/pressure-qualification-20261126T175512Z.md",
+      "bytes": 6757,
+      "sha256": "3c72189c7bf80f04fbf6096f01da55c6cb29c827f8ea801036be2da702ae8f28"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/qualify-fixed-supply.py",
+      "bytes": 5437,
+      "sha256": "441de791694a1ccc11d3b50f47b7e2bfc287aa89677f0354d051bc260e71b897"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/qualify-pressure.py",
+      "bytes": 7216,
+      "sha256": "da08ef7f234929a17cd18805c655184407716af9c5379014674ee12000a1bcc4"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/qualify-timesteps.py",
+      "bytes": 8769,
+      "sha256": "4a3422fa9f806b2535969b0c4113adc417e9eea129f708f1bbcc0a8534371caa"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/readout-20261126T053958Z.md",
+      "bytes": 11946,
+      "sha256": "da4f8570cd3764b18b857a4987fcd2be35f3722c2306d3f6768cc4add5261200"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/readout-20261126T102830Z.md",
+      "bytes": 12198,
+      "sha256": "7daebcd3c936901266e196eae4d1e1adb40ba111ff03abc033aa37e7a07e809d"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/readout-20261126T154631Z.md",
+      "bytes": 12822,
+      "sha256": "cba21d1d3053e38238f15f937242e43b6ba1061854634d4639af8d6e7205e7b5"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/readout-20261126T175512Z.md",
+      "bytes": 13488,
+      "sha256": "07a7596650f71fd17013f8f9add6b6ab9a61c1b913aaa74059db9ff9460b82e9"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/readout-20261126T214021Z.md",
+      "bytes": 16550,
+      "sha256": "adfe299d609960546fbd7857e3f778abc6430236fc8c652fbc270764bea780bd"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/refresh.py",
+      "bytes": 6893,
+      "sha256": "1e0b2f857bc8c82f7d2591a281e692de3d47022f1b9168469d0dfab1263bae32"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/snapshot-20261126T053958Z.json",
+      "bytes": 78841,
+      "sha256": "5f067f6ee0e768875df73006e5062f881a8936f20a5e33afe9411edb0eaa4399"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/snapshot-20261126T102830Z.json",
+      "bytes": 77506,
+      "sha256": "da23fbfe75ed670ea89f769696befa32c5bedea240f71f099103830496ba3ae0"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/snapshot-20261126T154631Z.json",
+      "bytes": 76654,
+      "sha256": "c2d04ed9d6676de533218364529eff086fb7f61cff481a75adf91dc533691741"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/snapshot-20261126T175512Z.json",
+      "bytes": 76349,
+      "sha256": "5de85e6b37c53a68ba926a95ea599bdf6a14e903cb0e157a2000d952a4473071"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/snapshot-20261126T214021Z.json",
+      "bytes": 75571,
+      "sha256": "9b4538e1858e547467125e1444f6acc20f73841e7b9fc5a26cd2c775ac1dd5e6"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/summarize.py",
+      "bytes": 17594,
+      "sha256": "b095c4b6a9b24925602063b0e462f2b926c94ccbf0913cf1e85aede17880ef85"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/switch-chronology-corrigendum.md",
+      "bytes": 5308,
+      "sha256": "8a16eaec7568f94891f5ca68ded56f3c3bdc8a146f9625f8cde95366cfec0239"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/switch-chronology-terminal-20261126T214021Z.md",
+      "bytes": 1386,
+      "sha256": "fcfa07f46cfcc59143c3a59fb0cc34899e0d58f16827610ee81a1c8e94a61a84"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/switch-history-audit-20261126T102830Z.json",
+      "bytes": 930453,
+      "sha256": "c899ec167ee44246df7cdc5ed1e3aa99c05d612f7e5800cd5b0f4a66a201b32e"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/switch-history-audit-20261126T214021Z.json",
+      "bytes": 1045469,
+      "sha256": "f2767f9fd95fa1ce1ef4ff4b8e2dc2a876344c14134e1b8f9ba8512ed8a805ae"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/switch-history-audit.py",
+      "bytes": 4785,
+      "sha256": "036372887ace4aa77c627828880c98c1d17bf7f0fc755c3adaeb80cb262e86d0"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/terminal-20261126T214021Z.md",
+      "bytes": 9955,
+      "sha256": "2c05d52b99ef6023c1aa122748134836dbbd378a550991a8eb734c198b146f7b"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/terminal-receipt-20261126T214021Z.json",
+      "bytes": 5896,
+      "sha256": "054f8746fcf5d0db54cfc4485dde51d8f37d600106e13a2fe1ff79d907b9f63e"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/timestep-20261126T154631Z.json",
+      "bytes": 845455,
+      "sha256": "3646e7a8b3b773f685184e62a1b05f9022243eda3b84898607ad97abf16ae1be"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/timestep-20261126T214021Z.json",
+      "bytes": 845455,
+      "sha256": "e510fd1439b1cc40adaaaad3122da16277e685e8a0faa288daa66d5d121369ff"
+    },
+    {
+      "path": "hil-review-nov25/transfer-analysis/timestep-qualification-20261126T154631Z.md",
+      "bytes": 4884,
+      "sha256": "ab331f49170151fac89aa82e741691f928654c603872d4d91380deba16ec2e01"
+    }
+  ]
+}

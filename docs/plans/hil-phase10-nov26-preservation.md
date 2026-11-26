@@ -1,10 +1,10 @@
 # Plan — Preserve four Phase 10 HIL collections
 
-**November 26, 2026 · Plan stage · Primary HIL checkout**
+**November 26, 2026 · All four NAS collections published and freshly restored · Primary HIL checkout**
 
 ## Goal and done criteria
 
-Recover the original campaign inputs behind the Phase 10 review on another machine, including the review outputs needed to reproduce its decisions. Three historical campaigns have quiescent, locally staged archives. The November 22 transfer archive will own the terminal transfer campaign and the November 25–26 research review. Its final source census is due after the transfer and analysis writers finish.
+Recover the original campaign inputs behind the Phase 10 review on another machine, including the review outputs needed to reproduce its decisions. The three historical campaign owners and the November 22 transfer collection preserve the terminal inputs for the November 25–26 phase review. The executed recovery record below gives source and payload totals for each.
 
 Complete each identity independently. The source/member census, local payload inventory, immutable NAS publication receipt, fresh restore receipt, every restored member’s path/type/size/SHA-256, tested catalogue recovery recipe and the retained original workstation copy must agree. Record the executed commands, exit codes and hashes with each owner manifest. This storage task earns no science gate or Phase 10 closure.
 
@@ -17,7 +17,7 @@ Use external evidence, project-owned rights with redistribution allowed, public 
 | [hil-growth-dynamics@2026-10-21-v1](../nas-assets/manifests/hil-growth-dynamics/2026-10-21-v1-sources.json) | Oct 21 HIL campaign and controls, Nov 11 analysis and Oct 23 status | 1,025 | 2,399,404,211 | 4 / 264,715,578 |
 | [hil-adventures@2026-11-12](../nas-assets/manifests/hil-adventures/2026-11-12-sources.json) | Nov 12 campaign, its controls and verification, and primary analysis | 4,987 | 6,204,195,657 | 4 / 616,142,225 |
 | [hil-onset-followup@2026-11-13](../nas-assets/manifests/hil-onset-followup/2026-11-13-sources.json) | Nov 13 campaign, its controls and verification, and primary analysis | 1,877 | 2,391,056,664 | 4 / 240,789,173 |
-| [hil-transfer@2026-11-22](../nas-assets/manifests/hil-transfer/2026-11-22-sources.json) | Transfer campaign, support, complete phase review, frozen replay inputs | Due at terminal census | Due at terminal census | 8 expected / due at pack |
+| [hil-transfer@2026-11-22](../nas-assets/manifests/hil-transfer/2026-11-22-sources.json) | Transfer campaign, support, complete phase review, frozen replay inputs | 23,816 | 31,932,736,670 | 8 / 3,305,372,868 |
 
 The three staged payload counts include a gzip tar and full member inventory per archive group. The selectors bind exact group identities, file counts, bytes, compressed archive hashes and member-index hashes. Source inventories matched before and after packing. The Nov 12/13 archives have already passed individual local member verification. Check all three again before publication, including every Oct 21 member. Keep the existing local packs at `out/nas-save-<asset-id>-<version>/payload/`. The published destination for each is `collections/<asset-id>/<version>/payload/`. No envelope or catalogue entry existed on the marked share or in the project catalogue, respectively, at the initial inspection.
 
@@ -25,7 +25,7 @@ Each collection owns its complete original campaign and attached support within 
 
 ## Terminal transfer needs
 
-Hold the November 22 pack until the original 180 registered attempts have terminal dispositions and the transfer coordinator and all review writers have closed their outputs. Account for size endpoints, solver failures, early stops and missing coverage explicitly. Resolve failures to the original attempt and its actual captures. Do not run a case again for archive completeness.
+The coordinator closed November 26 at 21:35:33 UTC with 180 size endpoints. Its campaign, support and frozen replay sources could then be packed while the two scientific owners finalized their readouts. Both owners released the scientific files before the terminal list was frozen and its archive packed. Preserve solver failures, early stops and missing coverage in their named categories if present. Do not run a case again for archive completeness.
 
 Require these outputs under `out/hil-review-nov25` and name their final relative paths and SHA-256 in `docs/nas-assets/manifests/hil-transfer/2026-11-22-terminal-files.json` before packing.
 
@@ -57,6 +57,7 @@ $collections = @(
 $archives = 'docs/nas-assets/phase10-nov26/archives.py'
 $transaction = 'docs/nas-assets/phase10-nov26/preserve.mjs'
 
+python $archives hil-transfer@2026-11-22 pack-base
 python $archives hil-transfer@2026-11-22 freeze-review
 foreach ($identity in $collections) {
   if ($identity -eq 'hil-transfer@2026-11-22') {
@@ -75,7 +76,7 @@ foreach ($identity in $collections) {
 }
 ```
 
-Attach the owner manifest, publication and restore receipts, classification, complete archive/list verification and exact CLI results to each catalogue record. Keep the workstation domain listed only when its copy has been independently verified. Record a failure in the affected collection without activating it. The proposed bounded executable recipes affect publication and recovery. The implementation owner runs exact `npm test` once at its stable checkpoint under Rule 6. Verify claims of recovered bytes with the actual fresh restore in addition to that suite.
+The [archive recipe](../nas-assets/phase10-nov26/archives.py), [terminal selector](../nas-assets/phase10-nov26/terminal_review.py) and [bounded transaction calls](../nas-assets/phase10-nov26/preserve.mjs) implement this sequence. `pack-base` stages only the three quiescent November 22 groups. `pack` checks the archived members in any previously staged groups before packing the terminal phase review. The histories can proceed independently, one owner at a time, after their own staged checks. The HIL execution recorded each command, start, finish, exit, output digest and source hash in its local operation directory. `node $transaction $identity seal` gathers these dated JSON command records, including both standard CLI verifications, into each `-operations.json` after registration. The parent runs exact `npm test` once at its stable checkpoint under Rule 6.
 
 For later recovery, use the four exact destinations derived below in a workspace where they are absent. The generic restore command recovers the payload files from the catalogue-approved immutable collection. The member verifier checks the contents of every compressed archive. Extract verified archives into separate, empty destination directories only if further analysis requires it.
 
@@ -96,6 +97,22 @@ foreach ($identity in $collections) {
   python docs/nas-assets/phase10-nov26/archives.py $identity verify $fresh
 }
 ```
+
+## Executed recovery on November 26
+
+The HIL workstation retained its original inputs and hashed local archives. The four NAS transactions below committed immutable versions, reopened the final payloads, restored them to absent local destinations and verified every compressed member. The two catalogue CLI checks for each owner completed with exit 0. Times are UTC on November 26.
+
+| Collection and verification | Published | Fresh restore | Verified archive members | Uncompressed source bytes | Payload files / bytes | Commands and exits |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [hil-growth-dynamics@2026-10-21-v1](../nas-assets/manifests/hil-growth-dynamics/2026-10-21-v1-verification.json) | 21:43:18.371 | 21:43:20.866 | 1,025 | 2,399,404,211 | 4 / 264,715,578 | [Operations](../nas-assets/manifests/hil-growth-dynamics/2026-10-21-v1-operations.json) |
+| [hil-adventures@2026-11-12](../nas-assets/manifests/hil-adventures/2026-11-12-verification.json) | 21:43:39.357 | 21:43:44.704 | 4,987 | 6,204,195,657 | 4 / 616,142,225 | [Operations](../nas-assets/manifests/hil-adventures/2026-11-12-operations.json) |
+| [hil-onset-followup@2026-11-13](../nas-assets/manifests/hil-onset-followup/2026-11-13-verification.json) | 21:44:07.638 | 21:44:09.723 | 1,877 | 2,391,056,664 | 4 / 240,789,173 | [Operations](../nas-assets/manifests/hil-onset-followup/2026-11-13-operations.json) |
+| [hil-transfer@2026-11-22](../nas-assets/manifests/hil-transfer/2026-11-22-verification.json) | 21:47:42.248 | 21:48:08.911 | 23,816 | 31,932,736,670 | 8 / 3,305,372,868 | [Operations](../nas-assets/manifests/hil-transfer/2026-11-22-operations.json) |
+| **Total** | | | **31,705** | **42,927,393,202** | **20 / 4,427,019,844** | |
+
+The fourth owner includes 769 released phase-review files (467,276,207 bytes), the distinct campaign and support groups, and the 20 frozen replay files. The terminal selector binds the 180 original size endpoints, individual scoring of all 17 issued predictions, the terminal closure and matched readouts, and the 5-, 10- and 20-second results. [Frozen file inventory](../nas-assets/manifests/hil-transfer/2026-11-22-terminal-files.json)
+
+Each verification record gives the exact marked-share publication and restore receipt path and digest, owner-manifest hash, payload tree hash, independent workstation domain and member totals per archive. Archive recovery from a new location uses the commands above. No workstation sources were pruned or worktrees closed.
 
 ## Exclusions and verification limits
 

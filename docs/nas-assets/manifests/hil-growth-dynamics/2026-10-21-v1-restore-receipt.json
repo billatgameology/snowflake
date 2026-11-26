@@ -1,0 +1,19 @@
+{
+  "format": "snowflake-nas-restore-receipt-v1",
+  "transactionId": "hil-growth-dynamics-2026-10-21-v1-restore",
+  "identity": "hil-growth-dynamics@2026-10-21-v1",
+  "locator": "collections/hil-growth-dynamics/2026-10-21-v1/payload",
+  "publicationTransactionId": "hil-growth-dynamics-2026-10-21-v1-publish",
+  "publicationReceiptPath": "_control/receipts/publication/hil-growth-dynamics/2026-10-21-v1/hil-growth-dynamics-2026-10-21-v1-publish.json",
+  "publicationReceiptSha256": "f9a3f34eaadd755b41324ffbd8824dccf0d91466d01789fa8147c54f23ab7547",
+  "restored": {
+    "fileCount": 4,
+    "totalBytes": 264715578,
+    "treeSha256": "2adb91141f09c91890fbb144e94051807dae926260b74cc535baa081d0221cf9"
+  },
+  "verifiedAt": "2026-11-26T21:43:20.866Z",
+  "limits": [
+    "The receipt binds exact restored bytes but omits the host destination and all private filenames.",
+    "Claim-specific verifier adapters and tracked catalogue registration are outside this fixture core."
+  ]
+}

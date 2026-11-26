@@ -1,0 +1,59 @@
+{
+  "identity": "hil-growth-dynamics@2026-10-21-v1",
+  "sourceRecord": "docs/nas-assets/manifests/hil-growth-dynamics/2026-10-21-v1-sources.json",
+  "sourceRecordSha256": "81e64f23dc2b293ccb62c5b8cd29480f860171dc9a9e8d87f393e7614e7f8f0a",
+  "payload": {
+    "fileCount": 4,
+    "totalBytes": 264715578,
+    "treeSha256": "2adb91141f09c91890fbb144e94051807dae926260b74cc535baa081d0221cf9"
+  },
+  "ownerManifest": {
+    "path": "docs/nas-assets/manifests/hil-growth-dynamics/2026-10-21-v1.json",
+    "bytes": 1154,
+    "sha256": "0cb6a5d319225b8ace957b4c7ec4fda0767cb314c517e427473e32d4f5c5bbac"
+  },
+  "publication": {
+    "at": "2026-11-26T21:43:18.371Z",
+    "path": "_control/receipts/publication/hil-growth-dynamics/2026-10-21-v1/hil-growth-dynamics-2026-10-21-v1-publish.json",
+    "sha256": "f9a3f34eaadd755b41324ffbd8824dccf0d91466d01789fa8147c54f23ab7547"
+  },
+  "restore": {
+    "at": "2026-11-26T21:43:20.866Z",
+    "path": "_control/receipts/restore/hil-growth-dynamics/2026-10-21-v1/hil-growth-dynamics-2026-10-21-v1-restore.json",
+    "sha256": "3fbb0b435e6af2e0b3a805385dec2eb2a872fa780024a8a595a59fc685d08064"
+  },
+  "memberVerification": {
+    "identity": "hil-growth-dynamics@2026-10-21-v1",
+    "restoredPayload": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\restores\\hil-growth-dynamics-2026-10-21-v1",
+    "archives": [
+      {
+        "label": "hil-gd21-campaign",
+        "files": 982,
+        "bytes": 2392536569,
+        "archiveSha256": "7b62ee779bc0e91ad30fefa40d79808f68e49619274d2948e1b379875347fb16",
+        "memberIndexSha256": "fd76641bb67ed102c1d3d8d9fdf911128736e0335a5b72848afd6808ef3740d9",
+        "allMembersMatch": true
+      },
+      {
+        "label": "hil-gd21-analysis",
+        "files": 43,
+        "bytes": 6867642,
+        "archiveSha256": "920bc2823f12a170ac0f3120940af5f8f3d24a8eef797313090604c2df936e9c",
+        "memberIndexSha256": "3d7adcff6a5b8dfeb3c6dcf4e699bb9b108fdab30b95fd21c334cfc2959eea60",
+        "allMembersMatch": true
+      }
+    ],
+    "files": 1025,
+    "bytes": 2399404211
+  },
+  "independentWorkstationDomain": {
+    "id": "hil-workstation-c",
+    "verifiedArchivePayload": "out/nas-save-hil-growth-dynamics-2026-10-21-v1/payload",
+    "allOriginalSourcesRetained": true,
+    "lastCopyPruningAuthorized": false
+  },
+  "limits": [
+    "Fresh recovery and member hashes confirm the saved bytes. They confer no scientific validation or authority to resume active fine rows.",
+    "Windows SMB storage was verified by reopen and hash. The workstation and NAS are separate domains at the same site."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "snowflake-nas-restore-receipt-v1",
+  "transactionId": "hil-adventures-2026-11-12-restore",
+  "identity": "hil-adventures@2026-11-12",
+  "locator": "collections/hil-adventures/2026-11-12/payload",
+  "publicationTransactionId": "hil-adventures-2026-11-12-publish",
+  "publicationReceiptPath": "_control/receipts/publication/hil-adventures/2026-11-12/hil-adventures-2026-11-12-publish.json",
+  "publicationReceiptSha256": "69034f345b89893e35713dcd494133f1bb0b5022f0b9710e68f3137dfef83e40",
+  "restored": {
+    "fileCount": 4,
+    "totalBytes": 616142225,
+    "treeSha256": "c13167900404c7d77141f45f4d01d2c380518e4589a60f500f47adfba93406d6"
+  },
+  "verifiedAt": "2026-11-26T21:43:44.704Z",
+  "limits": [
+    "The receipt binds exact restored bytes but omits the host destination and all private filenames.",
+    "Claim-specific verifier adapters and tracked catalogue registration are outside this fixture core."
+  ]
+}

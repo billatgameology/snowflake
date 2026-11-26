@@ -1,0 +1,26 @@
+{
+  "format": "snowflake-nas-publication-receipt-v1",
+  "transactionId": "hil-adventures-2026-11-12-publish",
+  "identity": "hil-adventures@2026-11-12",
+  "locator": "collections/hil-adventures/2026-11-12/payload",
+  "source": {
+    "fileCount": 4,
+    "totalBytes": 616142225,
+    "treeSha256": "c13167900404c7d77141f45f4d01d2c380518e4589a60f500f47adfba93406d6"
+  },
+  "staged": {
+    "fileCount": 4,
+    "totalBytes": 616142225,
+    "treeSha256": "c13167900404c7d77141f45f4d01d2c380518e4589a60f500f47adfba93406d6"
+  },
+  "final": {
+    "fileCount": 4,
+    "totalBytes": 616142225,
+    "treeSha256": "c13167900404c7d77141f45f4d01d2c380518e4589a60f500f47adfba93406d6"
+  },
+  "verifiedAt": "2026-11-26T21:43:39.357Z",
+  "limits": [
+    "This receipt contains aggregate digests only; private filenames and host paths are intentionally omitted.",
+    "Tracked catalogue registration and a committed Git binding are outside this fixture transaction core."
+  ]
+}

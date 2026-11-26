@@ -1,0 +1,158 @@
+{
+  "scope": "Phase 10 internal development review, November 26, 2026. Paths below are relative to original primary out/hil-review-nov25/; restore using the owner-bound NAS archive member map.",
+  "mainProducer": "1defb40a15d988f6b2d1142b09aa8355dfe29bf1",
+  "terminal": {
+    "newSizeEndpoints": 180,
+    "reusedControls": 92,
+    "decodedRetainedStates": 8957,
+    "completePrimaryCohorts": 20,
+    "completeRegisteredPairs": 120,
+    "coordinatorExit": 0,
+    "finishedUtc": "2026-11-26T21:35:33.5272192Z"
+  },
+  "collections": [
+    "hil-transfer@2026-11-22",
+    "hil-growth-dynamics@2026-10-21-v1",
+    "hil-adventures@2026-11-12",
+    "hil-onset-followup@2026-11-13",
+    "hil-exploration@2026-11-18"
+  ],
+  "analysisFiles": {
+    "portfolio-review.md": {
+      "bytes": 14316,
+      "sha256": "76d3d646cfd9f7b62aec69d1a1e371670aee43544683e80bb0e9b875d87f0008"
+    },
+    "fine-review.md": {
+      "bytes": 11217,
+      "sha256": "ff2f20d32a80c8a734a8c7c27aefe63fb0feec8479f31652019dd0f947e8209f"
+    },
+    "fine-front-race.json": {
+      "bytes": 11083,
+      "sha256": "e874e450b2331100aa3416aac5665c7e38b0ba60cb5b4ca58459b518cfab2b32"
+    },
+    "fine-front-rate-sensitivity.json": {
+      "bytes": 132626,
+      "sha256": "2c21a82bd601952645037d4bf9059234a06b6ccea62fd8670db15a4ae5cbae84"
+    },
+    "fine-switch-witness.json": {
+      "bytes": 116110,
+      "sha256": "e1a3a8adc827b6edcbab7050344407cc6fb5d1c2d8ed9b12ffe61f4cc8bdb3c4"
+    },
+    "fine-prefix-observations.json": {
+      "bytes": 8828,
+      "sha256": "ed004bec43d2540f7d40a14fda0e57d38c220a122c3530858baa2937722c46d9"
+    },
+    "fine-common-stage/bindings.json": {
+      "bytes": 7369,
+      "sha256": "1360b24ea64a13be75624cbeeb69e8db1f566f19b776fb0f617e8370463f0b98"
+    },
+    "fine-common-stage/frames.json": {
+      "bytes": 404191,
+      "sha256": "3dc5e969517860f18dfa26f5f919db2ee4492b2f672eca754175a8124fa4b335"
+    },
+    "fine-common-stage/verification.json": {
+      "bytes": 1348,
+      "sha256": "36f1baa596051d95c8a7f08d570286e0564cef3f1565aa947f3af75e5879dd49"
+    },
+    "cold-stage-audit.json": {
+      "bytes": 42448,
+      "sha256": "c6cc4448fd9619b86a55aa23e74fc85d15c3c747c2a42fa6e9ceb99641342ed5"
+    },
+    "cold-transfer/prediction.md": {
+      "bytes": 3201,
+      "sha256": "564f7aa06204bef2758eb8c732ee7ccd0458e2c35b3259582708dc6ca4d95983"
+    },
+    "cold-transfer/anchor.json": {
+      "bytes": 17406,
+      "sha256": "5e4b4e1b4d528155c09603bb87414ba2ea6a3f7429eb58837cd450c3e6d5022b"
+    },
+    "cold-transfer/november.json": {
+      "bytes": 65920,
+      "sha256": "21c93266c59153763d74e0d51fc6be9323cf22513acdd2c15116e4bcbd31eedc"
+    },
+    "cold-transfer/october.json": {
+      "bytes": 49191,
+      "sha256": "07d3556052b858b265fdd6f88ca4aa1399d7d306f9c87fb5cb6668ce72fc6dc1"
+    },
+    "cold-transfer/findings.md": {
+      "bytes": 7108,
+      "sha256": "2f33231bc0333addc114f290d01b6333420fb3ead4b6b78802814507a9cafd88"
+    },
+    "physical-comparison.md": {
+      "bytes": 9151,
+      "sha256": "9c7bd9772d796e0b8720b2e95eed39d428a8cfd711e701d2b36c44bb2b6e580c"
+    },
+    "opening-prediction/design.md": {
+      "bytes": 3177,
+      "sha256": "230129518732c3d528a56f9ec5a74e5a83e832c412f1a03c4f03347efa3055b7"
+    },
+    "opening-prediction/nov18.json": {
+      "bytes": 164355,
+      "sha256": "1c7a76e2e42a162b073bb01dfafd0aef24d715e356e0a872e9ba5f0136728f90"
+    },
+    "opening-prediction/nov22-terminal180.json": {
+      "bytes": 140796,
+      "sha256": "76075c0e118a8afb6666943d477392a48aa7d98d44f2d8d6b34dcc3550bb6ca5"
+    },
+    "opening-prediction/elapsed-terminal/scores.json": {
+      "bytes": 91041,
+      "sha256": "c40cd0673f3251a2b1cdaea795d85ee7bd9e5c6fdba72e8d8c45386576cdf339"
+    },
+    "opening-prediction/elapsed-terminal/rows.json": {
+      "bytes": 1472995,
+      "sha256": "1cc899ba41de84dc881dfaf4606f3564e0deef6ddb4de2986c2512f332635daf"
+    },
+    "preterminal-forecasts/selection.json": {
+      "bytes": 3044,
+      "sha256": "1ebc2c4d765ae268fa2609293cf7292f494360e48ac847e92e0b376f3df0743d"
+    },
+    "preterminal-forecasts/score-20261126T214021Z.json": {
+      "bytes": 7546,
+      "sha256": "95e5e97f899a5a8efbd8982ac1e3351b0ad49637f9c8851294d37f197854724b"
+    },
+    "figure/provenance.json": {
+      "bytes": 1992,
+      "sha256": "0343df05dafdcce9b28c08cf5d851ff49de7ebb846d8d25468f68d0e65180aa4"
+    },
+    "figure/one-layer-closure-provenance.json": {
+      "bytes": 12370,
+      "sha256": "69e4039fc8d32af46376ede2fae7c14c25e9a3c1ed4f9c9a221ceba05793714c"
+    },
+    "transfer-analysis/terminal-20261126T214021Z.md": {
+      "bytes": 9955,
+      "sha256": "2c05d52b99ef6023c1aa122748134836dbbd378a550991a8eb734c198b146f7b"
+    },
+    "transfer-analysis/snapshot-20261126T214021Z.json": {
+      "bytes": 75571,
+      "sha256": "9b4538e1858e547467125e1444f6acc20f73841e7b9fc5a26cd2c775ac1dd5e6"
+    },
+    "transfer-analysis/matched-20261126T214021Z.json": {
+      "bytes": 2614981,
+      "sha256": "ec3f81ade0466ab1119db7e1f089e596393a5b3b37e8868173b7aff46eec6c60"
+    },
+    "transfer-analysis/fixed-supply-20261126T214021Z.json": {
+      "bytes": 229711,
+      "sha256": "9b9d8cfc7be7f9589d62096c9b030cb504ac220a339ce90d5c91efc8c21e2ec6"
+    },
+    "transfer-analysis/pressure-20261126T214021Z.json": {
+      "bytes": 550348,
+      "sha256": "3f64868443b1e7e6d58ce9bf26a083a0b8f113ef6522ac9cb4dc76136fb4f3b9"
+    },
+    "transfer-analysis/timestep-20261126T214021Z.json": {
+      "bytes": 845455,
+      "sha256": "e510fd1439b1cc40adaaaad3122da16277e685e8a0faa288daa66d5d121369ff"
+    },
+    "transfer-analysis/switch-history-audit-20261126T214021Z.json": {
+      "bytes": 1045469,
+      "sha256": "f2767f9fd95fa1ce1ef4ff4b8e2dc2a876344c14134e1b8f9ba8512ed8a805ae"
+    },
+    "closure-mechanism/summary-snapshot-20261126T214021Z.json": {
+      "bytes": 5236,
+      "sha256": "6a8ca0596ae26b5ca8d954666135878968a6aa2dac20cb68f1223184b8ff9f29"
+    },
+    "closure-mechanism/eligibility-snapshot-20261126T214021Z.json": {
+      "bytes": 159758,
+      "sha256": "da7cae1fba58adb1944620347bbb553e562832543a7323476419ad1a3b2dbd5e"
+    }
+  }
+}
