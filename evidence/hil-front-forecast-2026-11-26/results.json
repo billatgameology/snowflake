@@ -1,0 +1,947 @@
+{
+  "scope": "Thirteen registered HIL model trajectories. Nine genuinely prospective local forecasts and four pressure rows, all reaching extent 29 (9.8 micrometres).",
+  "producer": "efd5904cf2fbc0f2567780f26f1266c19e6d9996",
+  "asOf": "2026-11-27T04:58:01.961Z",
+  "primary": {
+    "observed": 9,
+    "exactSites": 9,
+    "exactUpdates": 9,
+    "both": 9,
+    "highestFillSites": 4,
+    "highestGainSites": 0
+  },
+  "secondary": {
+    "observed": 0,
+    "exactSites": 0,
+    "exactUpdates": 0,
+    "both": 0,
+    "highestFillSites": 0,
+    "highestGainSites": 0
+  },
+  "pressureEndpointPredictions": [
+    {
+      "id": "fw26-hil-b-pnormal-c00625",
+      "expectation": "all-originals-closed",
+      "observed": "all-originals-closed",
+      "agrees": true
+    },
+    {
+      "id": "fw26-hil-b-phalf-c00625",
+      "expectation": "original-survives",
+      "observed": "original-survives",
+      "agrees": true
+    },
+    {
+      "id": "fw26-hil-b-p075atm-c0125",
+      "prediction": "two-sided"
+    },
+    {
+      "id": "fw26-hil-b-p075atm-c00625",
+      "prediction": "two-sided"
+    }
+  ],
+  "plus20AtSize": {
+    "attempted": 13,
+    "eligible": 13,
+    "agreementOnEveryAvailableBracket": 13,
+    "disagreementIds": [],
+    "unscoredIds": []
+  },
+  "rows": [
+    {
+      "id": "fw26-hil-a-s4p3125-c025",
+      "stageScope": "primary-historical-order",
+      "receiptSha256": "5cba2a50e0c0e942848e51460dd136a0f00202b06a049e4280628ce7db79349d",
+      "additionalUpdates": 22,
+      "group": "lateral24",
+      "sitesCorrect": true,
+      "updatesCorrect": true,
+      "highestFillCorrect": false,
+      "highestGainCorrect": false,
+      "switchCycle": 111,
+      "switchSeconds": 4.340134596528794,
+      "originalAtSwitch": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "originalAtPlus20": [],
+      "size": {
+        "cycle": 1498,
+        "simTimeSeconds": 76.98700967008438,
+        "extent": 29,
+        "attachedCount": 8229,
+        "originalPlanes": [],
+        "laterPlanes": [],
+        "originalDepthUm": 0,
+        "straightDepthUm": 0,
+        "originalMaxPostSwitchTipAdvanceUm": 0.35
+      },
+      "lateAssociation": {
+        "actualGroup": "lateral24",
+        "expected": "all-originals-closed",
+        "observed": "all-originals-closed",
+        "agrees": true
+      }
+    },
+    {
+      "id": "fw26-hil-a-s4p3125-c0125",
+      "stageScope": "primary-historical-order",
+      "receiptSha256": "e236acdccbfa9e886361bacb4bff95b88a3e63f020b061cc34d13bcf545d65ef",
+      "additionalUpdates": 44,
+      "group": "lateral24",
+      "sitesCorrect": true,
+      "updatesCorrect": true,
+      "highestFillCorrect": false,
+      "highestGainCorrect": false,
+      "switchCycle": 220,
+      "switchSeconds": 4.31511671880422,
+      "originalAtSwitch": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "originalAtPlus20": [],
+      "size": {
+        "cycle": 3015,
+        "simTimeSeconds": 76.6759824476693,
+        "extent": 29,
+        "attachedCount": 8229,
+        "originalPlanes": [],
+        "laterPlanes": [],
+        "originalDepthUm": 0,
+        "straightDepthUm": 0,
+        "originalMaxPostSwitchTipAdvanceUm": 0.35
+      },
+      "lateAssociation": {
+        "actualGroup": "lateral24",
+        "expected": "all-originals-closed",
+        "observed": "all-originals-closed",
+        "agrees": true
+      }
+    },
+    {
+      "id": "fw26-hil-a-s4p375-c025",
+      "stageScope": "primary-historical-order",
+      "receiptSha256": "e8f0fa8126fcde78e3037f3ae38c5ffed1c26b91982a76dd19adcb1b84f90bfd",
+      "additionalUpdates": 16,
+      "group": "axial12",
+      "sitesCorrect": true,
+      "updatesCorrect": true,
+      "highestFillCorrect": true,
+      "highestGainCorrect": false,
+      "switchCycle": 113,
+      "switchSeconds": 4.405660600214821,
+      "originalAtSwitch": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "originalAtPlus20": [],
+      "size": {
+        "cycle": 1492,
+        "simTimeSeconds": 76.900388903464,
+        "extent": 29,
+        "attachedCount": 8229,
+        "originalPlanes": [],
+        "laterPlanes": [],
+        "originalDepthUm": 0,
+        "straightDepthUm": 0,
+        "originalMaxPostSwitchTipAdvanceUm": 0.35
+      },
+      "lateAssociation": {
+        "actualGroup": "axial12",
+        "expected": "original-survives",
+        "observed": "all-originals-closed",
+        "agrees": false
+      }
+    },
+    {
+      "id": "fw26-hil-a-s4p375-c0125",
+      "stageScope": "primary-historical-order",
+      "receiptSha256": "03d1d3e85d45e8988e442c7446bb6fb4b65ba4be91a29e495d2f13d7b19c7148",
+      "additionalUpdates": 44,
+      "group": "lateral24",
+      "sitesCorrect": true,
+      "updatesCorrect": true,
+      "highestFillCorrect": false,
+      "highestGainCorrect": false,
+      "switchCycle": 224,
+      "switchSeconds": 4.380642722495915,
+      "originalAtSwitch": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "originalAtPlus20": [],
+      "size": {
+        "cycle": 3008,
+        "simTimeSeconds": 76.70671783930166,
+        "extent": 29,
+        "attachedCount": 8253,
+        "originalPlanes": [],
+        "laterPlanes": [],
+        "originalDepthUm": 0,
+        "straightDepthUm": 0,
+        "originalMaxPostSwitchTipAdvanceUm": 0.35
+      },
+      "lateAssociation": {
+        "actualGroup": "lateral24",
+        "expected": "all-originals-closed",
+        "observed": "all-originals-closed",
+        "agrees": true
+      }
+    },
+    {
+      "id": "fw26-hil-a-s4p4375-c025",
+      "stageScope": "primary-historical-order",
+      "receiptSha256": "1c418f7cb4b177edc44a2d3842454227c81405e42178d91e5e420863af5d57df",
+      "additionalUpdates": 13,
+      "group": "axial12",
+      "sitesCorrect": true,
+      "updatesCorrect": true,
+      "highestFillCorrect": true,
+      "highestGainCorrect": false,
+      "switchCycle": 114,
+      "switchSeconds": 4.4384236020583145,
+      "originalAtSwitch": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "originalAtPlus20": [],
+      "size": {
+        "cycle": 1492,
+        "simTimeSeconds": 76.89335909509018,
+        "extent": 29,
+        "attachedCount": 8229,
+        "originalPlanes": [],
+        "laterPlanes": [],
+        "originalDepthUm": 0,
+        "straightDepthUm": 0,
+        "originalMaxPostSwitchTipAdvanceUm": 0.35
+      },
+      "lateAssociation": {
+        "actualGroup": "axial12",
+        "expected": "original-survives",
+        "observed": "all-originals-closed",
+        "agrees": false
+      }
+    },
+    {
+      "id": "fw26-hil-a-s4p4375-c0125",
+      "stageScope": "primary-historical-order",
+      "receiptSha256": "06a516ed71d2252369048127bd1b73a7f663fec3be635579a3978056f7338edb",
+      "additionalUpdates": 37,
+      "group": "axial12",
+      "sitesCorrect": true,
+      "updatesCorrect": true,
+      "highestFillCorrect": true,
+      "highestGainCorrect": false,
+      "switchCycle": 228,
+      "switchSeconds": 4.44616872619006,
+      "originalAtSwitch": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "originalAtPlus20": [],
+      "size": {
+        "cycle": 3010,
+        "simTimeSeconds": 76.54393963135378,
+        "extent": 29,
+        "attachedCount": 8229,
+        "originalPlanes": [],
+        "laterPlanes": [],
+        "originalDepthUm": 0,
+        "straightDepthUm": 0,
+        "originalMaxPostSwitchTipAdvanceUm": 0.35
+      },
+      "lateAssociation": {
+        "actualGroup": "axial12",
+        "expected": "original-survives",
+        "observed": "all-originals-closed",
+        "agrees": false
+      }
+    },
+    {
+      "id": "fw26-hil-a-s4p25-c00625",
+      "stageScope": "primary-historical-order",
+      "receiptSha256": "2c90c44755c9b578fe8d82f65710052ae313190cfb42678b8402cfc122846c10",
+      "additionalUpdates": 82,
+      "group": "lateral24",
+      "sitesCorrect": true,
+      "updatesCorrect": true,
+      "highestFillCorrect": false,
+      "highestGainCorrect": false,
+      "switchCycle": 432,
+      "switchSeconds": 4.25130797653888,
+      "originalAtSwitch": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "originalAtPlus20": [],
+      "size": {
+        "cycle": 6060,
+        "simTimeSeconds": 76.42538362837139,
+        "extent": 29,
+        "attachedCount": 8229,
+        "originalPlanes": [],
+        "laterPlanes": [],
+        "originalDepthUm": 0,
+        "straightDepthUm": 0,
+        "originalMaxPostSwitchTipAdvanceUm": 0.35
+      },
+      "lateAssociation": {
+        "actualGroup": "lateral24",
+        "expected": "all-originals-closed",
+        "observed": "all-originals-closed",
+        "agrees": true
+      }
+    },
+    {
+      "id": "fw26-hil-a-s4p375-c00625",
+      "stageScope": "primary-historical-order",
+      "receiptSha256": "7f1741cf1beabcf68c62b9be5ce64d92dd28bd1b21dfb9688a0b5e6f869a138d",
+      "additionalUpdates": 83,
+      "group": "lateral24",
+      "sitesCorrect": true,
+      "updatesCorrect": true,
+      "highestFillCorrect": false,
+      "highestGainCorrect": false,
+      "switchCycle": 448,
+      "switchSeconds": 4.382359983941278,
+      "originalAtSwitch": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "originalAtPlus20": [],
+      "size": {
+        "cycle": 6014,
+        "simTimeSeconds": 76.45372376551337,
+        "extent": 29,
+        "attachedCount": 8229,
+        "originalPlanes": [],
+        "laterPlanes": [],
+        "originalDepthUm": 0,
+        "straightDepthUm": 0,
+        "originalMaxPostSwitchTipAdvanceUm": 0.35
+      },
+      "lateAssociation": {
+        "actualGroup": "lateral24",
+        "expected": "all-originals-closed",
+        "observed": "all-originals-closed",
+        "agrees": true
+      }
+    },
+    {
+      "id": "fw26-hil-a-s4p5-c00625",
+      "stageScope": "primary-historical-order",
+      "receiptSha256": "854ee4d6d9ee95ae405dc0235232df3f4f9763519bcc7bc7b30e01450c37d7b7",
+      "additionalUpdates": 32,
+      "group": "axial12",
+      "sitesCorrect": true,
+      "updatesCorrect": true,
+      "highestFillCorrect": true,
+      "highestGainCorrect": false,
+      "switchCycle": 463,
+      "switchSeconds": 4.505221240896979,
+      "originalAtSwitch": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "originalAtPlus20": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "size": {
+        "cycle": 5945,
+        "simTimeSeconds": 76.34532831141672,
+        "extent": 29,
+        "attachedCount": 8191,
+        "originalPlanes": [
+          -2,
+          -1,
+          1,
+          2
+        ],
+        "laterPlanes": [
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "originalDepthUm": 2.0999999999999996,
+        "straightDepthUm": 2.0999999999999996,
+        "originalMaxPostSwitchTipAdvanceUm": 1.75
+      },
+      "lateAssociation": {
+        "actualGroup": "axial12",
+        "expected": "original-survives",
+        "observed": "original-survives",
+        "agrees": true
+      }
+    },
+    {
+      "id": "fw26-hil-b-pnormal-c00625",
+      "stageScope": "not-applicable-pressure-arm",
+      "receiptSha256": null,
+      "additionalUpdates": null,
+      "group": null,
+      "sitesCorrect": null,
+      "updatesCorrect": null,
+      "highestFillCorrect": null,
+      "highestGainCorrect": null,
+      "switchCycle": 436,
+      "switchSeconds": 8.009118997465773,
+      "originalAtSwitch": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "originalAtPlus20": [],
+      "size": {
+        "cycle": 5569,
+        "simTimeSeconds": 126.89178937494981,
+        "extent": 29,
+        "attachedCount": 7159,
+        "originalPlanes": [],
+        "laterPlanes": [],
+        "originalDepthUm": 0,
+        "straightDepthUm": 0,
+        "originalMaxPostSwitchTipAdvanceUm": 0.35
+      },
+      "lateAssociation": null
+    },
+    {
+      "id": "fw26-hil-b-phalf-c00625",
+      "stageScope": "not-applicable-pressure-arm",
+      "receiptSha256": null,
+      "additionalUpdates": null,
+      "group": null,
+      "sitesCorrect": null,
+      "updatesCorrect": null,
+      "highestFillCorrect": null,
+      "highestGainCorrect": null,
+      "switchCycle": 852,
+      "switchSeconds": 8.006392392521096,
+      "originalAtSwitch": [
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "originalAtPlus20": [
+        -4,
+        -3,
+        -2,
+        2,
+        3,
+        4
+      ],
+      "size": {
+        "cycle": 5849,
+        "simTimeSeconds": 80.08263089824315,
+        "extent": 29,
+        "attachedCount": 8193,
+        "originalPlanes": [
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4
+        ],
+        "laterPlanes": [
+          -7,
+          -6,
+          -5,
+          5,
+          6,
+          7
+        ],
+        "originalDepthUm": 1.75,
+        "straightDepthUm": 1.75,
+        "originalMaxPostSwitchTipAdvanceUm": 1.0499999999999998
+      },
+      "lateAssociation": null
+    },
+    {
+      "id": "fw26-hil-b-p075atm-c0125",
+      "stageScope": "not-applicable-pressure-arm",
+      "receiptSha256": null,
+      "additionalUpdates": null,
+      "group": null,
+      "sitesCorrect": null,
+      "updatesCorrect": null,
+      "highestFillCorrect": null,
+      "highestGainCorrect": null,
+      "switchCycle": 289,
+      "switchSeconds": 8.002146001192598,
+      "originalAtSwitch": [
+        -3,
+        -2,
+        -1,
+        1,
+        2,
+        3
+      ],
+      "originalAtPlus20": [
+        -3,
+        -2,
+        2,
+        3
+      ],
+      "size": {
+        "cycle": 2838,
+        "simTimeSeconds": 103.22509870793779,
+        "extent": 29,
+        "attachedCount": 7113,
+        "originalPlanes": [
+          -3,
+          -2,
+          2,
+          3
+        ],
+        "laterPlanes": [
+          -6,
+          -5,
+          -4,
+          4,
+          5,
+          6
+        ],
+        "originalDepthUm": 1.4,
+        "straightDepthUm": 1.4,
+        "originalMaxPostSwitchTipAdvanceUm": 1.0499999999999998
+      },
+      "lateAssociation": null
+    },
+    {
+      "id": "fw26-hil-b-p075atm-c00625",
+      "stageScope": "not-applicable-pressure-arm",
+      "receiptSha256": null,
+      "additionalUpdates": null,
+      "group": null,
+      "sitesCorrect": null,
+      "updatesCorrect": null,
+      "highestFillCorrect": null,
+      "highestGainCorrect": null,
+      "switchCycle": 579,
+      "switchSeconds": 8.0079790082106,
+      "originalAtSwitch": [
+        -3,
+        -2,
+        -1,
+        1,
+        2,
+        3
+      ],
+      "originalAtPlus20": [
+        -3,
+        -2,
+        2,
+        3
+      ],
+      "size": {
+        "cycle": 5690,
+        "simTimeSeconds": 102.9905239071395,
+        "extent": 29,
+        "attachedCount": 7113,
+        "originalPlanes": [
+          -3,
+          -2,
+          2,
+          3
+        ],
+        "laterPlanes": [
+          -6,
+          -5,
+          -4,
+          4,
+          5,
+          6
+        ],
+        "originalDepthUm": 1.4,
+        "straightDepthUm": 1.4,
+        "originalMaxPostSwitchTipAdvanceUm": 1.0499999999999998
+      },
+      "lateAssociation": null
+    }
+  ],
+  "commonAgeCohorts": [
+    {
+      "id": "A-preparation-c025",
+      "members": [
+        "adv12-hil-onset-t4p5-w3-s4p25",
+        "fw26-hil-a-s4p3125-c025",
+        "fw26-hil-a-s4p375-c025",
+        "fw26-hil-a-s4p4375-c025",
+        "adv12-hil-onset-t4p5-w3-s4p5"
+      ],
+      "timeSeconds": [
+        0,
+        19.200716520626376,
+        38.40143304125275,
+        57.60214956187913,
+        76.8028660825055
+      ]
+    },
+    {
+      "id": "A-preparation-c0125",
+      "members": [
+        "on13-hil-a-t4p5-w3-s4p25",
+        "fw26-hil-a-s4p3125-c0125",
+        "fw26-hil-a-s4p375-c0125",
+        "fw26-hil-a-s4p4375-c0125",
+        "on13-hil-a-t4p5-w3-s4p5"
+      ],
+      "timeSeconds": [
+        0,
+        19.135984907838445,
+        38.27196981567689,
+        57.40795472351533,
+        76.54393963135378
+      ]
+    },
+    {
+      "id": "A-preparation-c00625",
+      "members": [
+        "fw26-hil-a-s4p25-c00625",
+        "fw26-hil-a-s4p375-c00625",
+        "fw26-hil-a-s4p5-c00625"
+      ],
+      "timeSeconds": [
+        0,
+        19.08633207785418,
+        38.17266415570836,
+        57.25899623356254,
+        76.34532831141672
+      ]
+    },
+    {
+      "id": "A-timestep-s4p25",
+      "members": [
+        "adv12-hil-onset-t4p5-w3-s4p25",
+        "on13-hil-a-t4p5-w3-s4p25",
+        "fw26-hil-a-s4p25-c00625"
+      ],
+      "timeSeconds": [
+        0,
+        19.106345907092848,
+        38.212691814185696,
+        57.31903772127855,
+        76.42538362837139
+      ]
+    },
+    {
+      "id": "A-timestep-s4p3125",
+      "members": [
+        "fw26-hil-a-s4p3125-c025",
+        "fw26-hil-a-s4p3125-c0125"
+      ],
+      "timeSeconds": [
+        0,
+        19.168995611917325,
+        38.33799122383465,
+        57.506986835751974,
+        76.6759824476693
+      ]
+    },
+    {
+      "id": "A-timestep-s4p375",
+      "members": [
+        "fw26-hil-a-s4p375-c025",
+        "fw26-hil-a-s4p375-c0125",
+        "fw26-hil-a-s4p375-c00625"
+      ],
+      "timeSeconds": [
+        0,
+        19.113430941378343,
+        38.22686188275669,
+        57.340292824135034,
+        76.45372376551337
+      ]
+    },
+    {
+      "id": "A-timestep-s4p4375",
+      "members": [
+        "fw26-hil-a-s4p4375-c025",
+        "fw26-hil-a-s4p4375-c0125"
+      ],
+      "timeSeconds": [
+        0,
+        19.135984907838445,
+        38.27196981567689,
+        57.40795472351533,
+        76.54393963135378
+      ]
+    },
+    {
+      "id": "A-timestep-s4p5",
+      "members": [
+        "adv12-hil-onset-t4p5-w3-s4p5",
+        "on13-hil-a-t4p5-w3-s4p5",
+        "fw26-hil-a-s4p5-c00625"
+      ],
+      "timeSeconds": [
+        0,
+        19.08633207785418,
+        38.17266415570836,
+        57.25899623356254,
+        76.34532831141672
+      ]
+    },
+    {
+      "id": "B-pressure-by-timestep",
+      "members": [
+        "tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s8",
+        "fw26-hil-b-phalf-c00625",
+        "fw26-hil-b-p075atm-c0125",
+        "fw26-hil-b-p075atm-c00625",
+        "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8",
+        "fw26-hil-b-pnormal-c00625"
+      ],
+      "timeSeconds": [
+        0,
+        20.020657724560788,
+        40.041315449121576,
+        60.06197317368236,
+        80.08263089824315
+      ]
+    },
+    {
+      "id": "B-pressure-c0125",
+      "members": [
+        "tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s8",
+        "fw26-hil-b-p075atm-c0125",
+        "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8"
+      ],
+      "timeSeconds": [
+        0,
+        20.070224179034806,
+        40.14044835806961,
+        60.210672537104415,
+        80.28089671613922
+      ]
+    },
+    {
+      "id": "B-pressure-c00625",
+      "members": [
+        "fw26-hil-b-phalf-c00625",
+        "fw26-hil-b-p075atm-c00625",
+        "fw26-hil-b-pnormal-c00625"
+      ],
+      "timeSeconds": [
+        0,
+        20.020657724560788,
+        40.041315449121576,
+        60.06197317368236,
+        80.08263089824315
+      ]
+    },
+    {
+      "id": "B-timestep-phalf",
+      "members": [
+        "tr22-hil-d-t4p5-f0p05-phalf-r3-h1-w4-s8",
+        "fw26-hil-b-phalf-c00625"
+      ],
+      "timeSeconds": [
+        0,
+        20.020657724560788,
+        40.041315449121576,
+        60.06197317368236,
+        80.08263089824315
+      ]
+    },
+    {
+      "id": "B-timestep-p075atm",
+      "members": [
+        "fw26-hil-b-p075atm-c0125",
+        "fw26-hil-b-p075atm-c00625"
+      ],
+      "timeSeconds": [
+        0,
+        25.747630976784876,
+        51.49526195356975,
+        77.24289293035463,
+        102.9905239071395
+      ]
+    },
+    {
+      "id": "B-timestep-pnormal",
+      "members": [
+        "ex18-hil-b-t4p5-f0p05-pnormal-r3-h1-w4-s8",
+        "fw26-hil-b-pnormal-c00625"
+      ],
+      "timeSeconds": [
+        0,
+        31.722947343737452,
+        63.445894687474905,
+        95.16884203121236,
+        126.89178937494981
+      ]
+    }
+  ],
+  "independentClosureReadout": {
+    "sourceUTC": "2026-11-27T04:58:01.961Z",
+    "rowCount": 13,
+    "sizeAdmitted": 13,
+    "endpointChecked": 13,
+    "plus20BothChecked": 13,
+    "intervals": 176,
+    "birthByTime": {
+      "after": 116,
+      "before": 60
+    },
+    "casesWithLoss": 12,
+    "lossUpdates": 65,
+    "signedLoss": 130,
+    "byFamily": {
+      "earlier-closed-by-switch": {
+        "signed": 0,
+        "withIntervalCases": 0,
+        "signedLost": 0,
+        "lossCases": 0,
+        "distinctUpdates": 0,
+        "signedStillOpen": 0,
+        "withOpenCases": 0,
+        "lossTopology": {},
+        "signedLostInMixedOperationUpdates": 0,
+        "blockersWithRoomExceedingMaximumKineticIncrement": 0,
+        "blockerOperations": {},
+        "lastEligibilityChange": {}
+      },
+      "original": {
+        "signed": 60,
+        "withIntervalCases": 13,
+        "signedLost": 42,
+        "lossCases": 12,
+        "distinctUpdates": 21,
+        "signedStillOpen": 18,
+        "withOpenCases": 4,
+        "lossTopology": {
+          "in-opening-plane": 42
+        },
+        "signedLostInMixedOperationUpdates": 6,
+        "blockersWithRoomExceedingMaximumKineticIncrement": 42,
+        "blockerOperations": {
+          "hole-fill": 42
+        },
+        "lastEligibilityChange": {
+          "six-ring-last": 42
+        }
+      },
+      "later": {
+        "signed": 116,
+        "withIntervalCases": 13,
+        "signedLost": 88,
+        "lossCases": 9,
+        "distinctUpdates": 44,
+        "signedStillOpen": 28,
+        "withOpenCases": 4,
+        "lossTopology": {
+          "in-opening-plane": 88
+        },
+        "signedLostInMixedOperationUpdates": 14,
+        "blockersWithRoomExceedingMaximumKineticIncrement": 88,
+        "blockerOperations": {
+          "hole-fill": 88
+        },
+        "lastEligibilityChange": {
+          "axial-neighbor-last": 4,
+          "six-ring-last": 84
+        }
+      }
+    },
+    "captureCoverageByDistinctUpdate": {
+      "precedingUpdate": {
+        "verified-named-map-and-two-states": 65
+      },
+      "closureUpdate": {
+        "verified-named-map-and-two-states": 65
+      },
+      "followingUpdate": {
+        "no-named-solved-map-for-update": 63,
+        "verified-named-map-and-two-states": 2
+      }
+    }
+  },
+  "recoverySources": [
+    {
+      "path": "out/hil-front-forecast-nov26-controls/grade-20261127T045801Z.json",
+      "bytes": 361564,
+      "sha256": "3fc4c11334ec42e6f67bd8fd6ddb8c49b11f6f2ad76dc3fd9afd4045721b9e9c"
+    },
+    {
+      "path": "out/hil-front-forecast-nov26-controls/status-20261127T045802Z.json",
+      "bytes": 8789,
+      "sha256": "4d3be3b4a1f55b1df5578ac0a4c32851cf5b1273d07a6f0477c818ab6e8dc8b9"
+    },
+    {
+      "path": "out/hil-front-forecast-nov26-controls/science/axis-closures-20261127T045801Z.json",
+      "bytes": 474544,
+      "sha256": "b310353a446ac71fea83a15f6f1a7b54d1ab1d162eb983b281f41dd1271289d4"
+    },
+    {
+      "path": "out/hil-front-forecast-nov26-controls/science/terminal-review-20261127T045801Z.md",
+      "bytes": 5412,
+      "sha256": "4ee4438511b3a2e38a55a9c00755eb5a853a7b90fd300b16218d765310af9fd4"
+    },
+    {
+      "path": "out/hil-front-forecast-nov26-controls/launch-verification.json",
+      "bytes": 14264,
+      "sha256": "bf6fe7d9ac0a9263edf2cd05fc62b75459d8ef915ba8d32c66fb727af1dcf591"
+    },
+    {
+      "path": "out/hil-front-forecast-nov26-controls/science/attachment-order-matrix-sources.json",
+      "bytes": 13460,
+      "sha256": "72bc891aff5b024e3f2a1dbc77422fef3d9a139bccfdd2f0f762ebfc492df695"
+    },
+    {
+      "path": "out/hil-front-forecast-nov26-controls/science/forecast-integrator-readout.json",
+      "bytes": 30992,
+      "sha256": "c298f8c3f6cf92ff0e151f6f7e5f35e2c8bfb55e62703f6ab3940e7e9a4da632"
+    },
+    {
+      "path": "out/hil-front-forecast-nov26-controls/science/after-axial-branch.json",
+      "bytes": 46940,
+      "sha256": "52cc6f8a64ad3727c21e865ea1d65b5635e5ff42ff97632ac8623fe4bcec543e"
+    },
+    {
+      "path": "out/hil-front-forecast-nov26-controls/science/cutoff-race-margins.json",
+      "bytes": 108989,
+      "sha256": "a09e55b78b36dadc547a47b3d69ec6a129446090146f4d6c11e6e4785808311c"
+    },
+    {
+      "path": "out/hil-front-forecast-nov26-controls/science/later-ring-design.json",
+      "bytes": 18290,
+      "sha256": "bde04c9171b0bc90887347f6134c40dbd32c48c12176d09fe7b1e34e479c5919"
+    }
+  ]
+}

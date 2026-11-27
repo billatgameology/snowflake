@@ -1,0 +1,794 @@
+{
+ "sourceBindings": {
+  "history": "3cbe961b6bdb38d5076f9097ce2c252fd853233433726bb68e60c9a9fec6b60a",
+  "grade": {
+   "path": "out/hil-front-forecast-nov26-controls/grade-20261126T234552Z.json",
+   "sha256": "14198bd28b9b4caf6418dcded885348ffea47eb3ed2fa087925656ab4f0880d8"
+  },
+  "priorTrace": "52cc6f8a64ad3727c21e865ea1d65b5635e5ff42ff97632ac8623fe4bcec543e",
+  "recipe": "7cc339bcbc93efff53541973434f4112d1e7771b453f762508c23445d863eba6"
+ },
+ "definition": "E is first complete cycle reaching the previously observed 529-site mask (post-switch nonempty rank 27 in these six). S=E+1. At E/S verify unchanged occupancy before any further update. Predict the first subsequent newly occupied radius-one sites at 1<=absolute z<=28, keeping ties and observing any intervening additions. Earlier fixed 223-state projection uses only actual S-1/S fields when both exist. No model evolution.",
+ "rows": [
+  {
+   "id": "fw26-hil-a-s4p375-c025",
+   "key": "new-s4p375-c025",
+   "source": {
+    "bytes": 2813699,
+    "sha256": "e62f6bfe8ccfc8c122a58bef37d3c033fe5ed4d8857ce820f950f02fe8c1b76d"
+   },
+   "originalForecastStage": 218,
+   "known223StageRetained": [
+    true,
+    true
+   ],
+   "earlier223RingProjection": {
+    "availability": "scored",
+    "sourceRefs": [
+     {
+      "tick": 217,
+      "simTimeSeconds": 8.045420807539704,
+      "directory": "captures/generations/tick-217",
+      "manifestSha256": "e06e3e73b05c254c49c8136d22b0b92f60a42ebf5aeaa8d02a44b27403bde999",
+      "solver": {
+       "bytes": 4459737,
+       "sha256": "d1e77b817fb81e6662ac510a690a9688ffbefde2a5834f3dd4bb0b161d6b7a62"
+      }
+     },
+     {
+      "tick": 218,
+      "simTimeSeconds": 8.076262553628132,
+      "directory": "captures/generations/tick-218",
+      "manifestSha256": "a64a30433526010648e00fc9499dff781ab8ab8adc699cf9fb098c1b3c312bbc",
+      "solver": {
+       "bytes": 4459737,
+       "sha256": "b5cf4de97c6e5b1dab8f4202d160f28970aee0e69da5bb5a56bcb944c7ebb8d1"
+      }
+     }
+    ],
+    "positiveCandidateSites": 24,
+    "fields": [
+     {
+      "absOffset": 2,
+      "sites": 12,
+      "fill": 0.7495390482693676,
+      "gain": 0.005432848681366953
+     },
+     {
+      "absOffset": 1,
+      "sites": 12,
+      "fill": 0.9076789977515403,
+      "gain": 0.0025346960992996825
+     }
+    ],
+    "predicted": {
+     "additionalUpdates": 37,
+     "sites": [
+      128992,
+      128993,
+      129055,
+      129057,
+      129119,
+      129120,
+      137184,
+      137185,
+      137247,
+      137249,
+      137311,
+      137312
+     ],
+     "absOffsets": [
+      1
+     ]
+    },
+    "matchesObservedRing": true
+   },
+   "triggerMask": "a78685f0041b338a8baceb14de6ebbea67e7dc49bdc2acab12440ddeec04bb92",
+   "entry": {
+    "tick": 371,
+    "seconds": 13.766698313722937,
+    "rank": 27
+   },
+   "score": {
+    "tick": 372,
+    "seconds": 13.800326884521615
+   },
+   "lastAtTriggerMask": 372,
+   "retainedAtTriggerMask": [
+    372
+   ],
+   "allExistingConsecutivePairsOnMask": [],
+   "triggerScore": {
+    "availability": "missing-pair"
+   },
+   "firstSubsequentAttachment": {
+    "tick": 373,
+    "seconds": 13.833895611831373,
+    "sites": 12
+   },
+   "actualFirstRadiusOneEvent": {
+    "tick": 373,
+    "seconds": 13.833895611831373,
+    "absOffsets": [
+     1
+    ],
+    "sites": [
+     128992,
+     128993,
+     129055,
+     129057,
+     129119,
+     129120,
+     137184,
+     137185,
+     137247,
+     137249,
+     137311,
+     137312
+    ],
+    "leadFromEplus1Updates": 1,
+    "leadFromEplus1Seconds": 0.03356872730975802,
+    "otherAttachmentsBetweenScoreAndRing": 0
+   },
+   "preRingPairImmediatelyBefore": [
+    [
+     371,
+     false
+    ],
+    [
+     372,
+     true
+    ]
+   ],
+   "crossing": null,
+   "coverageCensusSha256": "6e1ace5cbec90d3a1cc94a6022431fa7ef7327358071c5c3d3b06f0838299a28"
+  },
+  {
+   "id": "fw26-hil-a-s4p4375-c025",
+   "key": "new-s4p4375-c025",
+   "source": {
+    "bytes": 2835609,
+    "sha256": "dfbc224aa5cc15114728e56b5034883cb055c306542e4893ab3f9b73c0658e6d"
+   },
+   "originalForecastStage": 218,
+   "known223StageRetained": [
+    true,
+    true
+   ],
+   "earlier223RingProjection": {
+    "availability": "scored",
+    "sourceRefs": [
+     {
+      "tick": 217,
+      "simTimeSeconds": 8.047126977319223,
+      "directory": "captures/generations/tick-217",
+      "manifestSha256": "84e7fc62a4bd002032f407b0184fcbdc6f50fe2731a446d1865214a1d7f7dce6",
+      "solver": {
+       "bytes": 4459737,
+       "sha256": "f07fea7db1e0c801574f8ce1488722cc6ddf6e0992e2f3643556f4e1a4e33fda"
+      }
+     },
+     {
+      "tick": 218,
+      "simTimeSeconds": 8.07796872340765,
+      "directory": "captures/generations/tick-218",
+      "manifestSha256": "3a43d6d4942b0a6abf99fc70e5e00d02c808533c41c405bf6a789e9dfc472bcf",
+      "solver": {
+       "bytes": 4459737,
+       "sha256": "4c5162983ffe2473f2398d8052f0cea52cd8e9a2d56a1100959b427b33785f67"
+      }
+     }
+    ],
+    "positiveCandidateSites": 24,
+    "fields": [
+     {
+      "absOffset": 2,
+      "sites": 12,
+      "fill": 0.7471610877317085,
+      "gain": 0.005432848681366953
+     },
+     {
+      "absOffset": 1,
+      "sites": 12,
+      "fill": 0.9065438436832058,
+      "gain": 0.0025346960992996825
+     }
+    ],
+    "predicted": {
+     "additionalUpdates": 37,
+     "sites": [
+      128992,
+      128993,
+      129055,
+      129057,
+      129119,
+      129120,
+      137184,
+      137185,
+      137247,
+      137249,
+      137311,
+      137312
+     ],
+     "absOffsets": [
+      1
+     ]
+    },
+    "matchesObservedRing": true
+   },
+   "triggerMask": "a78685f0041b338a8baceb14de6ebbea67e7dc49bdc2acab12440ddeec04bb92",
+   "entry": {
+    "tick": 371,
+    "seconds": 13.76274146002517,
+    "rank": 27
+   },
+   "score": {
+    "tick": 372,
+    "seconds": 13.796370030823848
+   },
+   "lastAtTriggerMask": 379,
+   "retainedAtTriggerMask": [],
+   "allExistingConsecutivePairsOnMask": [],
+   "triggerScore": {
+    "availability": "missing-pair"
+   },
+   "firstSubsequentAttachment": {
+    "tick": 380,
+    "seconds": 14.064964337341117,
+    "sites": 6
+   },
+   "actualFirstRadiusOneEvent": {
+    "tick": 406,
+    "seconds": 14.923604491087486,
+    "absOffsets": [
+     1
+    ],
+    "sites": [
+     128992,
+     128993,
+     129055,
+     129057,
+     129119,
+     129120,
+     137184,
+     137185,
+     137247,
+     137249,
+     137311,
+     137312
+    ],
+    "leadFromEplus1Updates": 34,
+    "leadFromEplus1Seconds": 1.1272344602636384,
+    "otherAttachmentsBetweenScoreAndRing": 3
+   },
+   "preRingPairImmediatelyBefore": [
+    [
+     404,
+     false
+    ],
+    [
+     405,
+     true
+    ]
+   ],
+   "crossing": null,
+   "coverageCensusSha256": "617efdd0698e0bbfa9835d3b41279bacedbb267dcefec35a55dbb1d005783c87"
+  },
+  {
+   "id": "fw26-hil-a-s4p4375-c0125",
+   "key": "new-s4p4375-c0125",
+   "source": {
+    "bytes": 4632349,
+    "sha256": "3e9fa281a6410eb8b65a11e28a19a22ea1bce67256048cf024d35345f6ccd233"
+   },
+   "originalForecastStage": 434,
+   "known223StageRetained": [
+    true,
+    true
+   ],
+   "earlier223RingProjection": {
+    "availability": "scored",
+    "sourceRefs": [
+     {
+      "tick": 433,
+      "simTimeSeconds": 8.009981978525198,
+      "directory": "captures/generations/tick-433",
+      "manifestSha256": "6a6bfc0d2819e8b55f326cd33c7e7693fa7879212b2fcc7046b382077ff40851",
+      "solver": {
+       "bytes": 4459737,
+       "sha256": "473f904d6b93f104c478e20c0cdd07c756796caba01d5a21b34916c1cccf8f49"
+      }
+     },
+     {
+      "tick": 434,
+      "simTimeSeconds": 8.025405785799986,
+      "directory": "captures/generations/tick-434",
+      "manifestSha256": "dfeb94a18b64388c8ad79af4d6b00d961c23416d6474c94a873995143604d083",
+      "solver": {
+       "bytes": 4459737,
+       "sha256": "a5c8f57a5e504745ec1a918007347ac7ab1676887b3962562696ed3ca4c762ad"
+      }
+     }
+    ],
+    "positiveCandidateSites": 24,
+    "fields": [
+     {
+      "absOffset": 2,
+      "sites": 12,
+      "fill": 0.7394914241264208,
+      "gain": 0.002716566241264484
+     },
+     {
+      "absOffset": 1,
+      "sites": 12,
+      "fill": 0.8921763139735435,
+      "gain": 0.0012674144996188685
+     }
+    ],
+    "predicted": {
+     "additionalUpdates": 86,
+     "sites": [
+      128992,
+      128993,
+      129055,
+      129057,
+      129119,
+      129120,
+      137184,
+      137185,
+      137247,
+      137249,
+      137311,
+      137312
+     ],
+     "absOffsets": [
+      1
+     ]
+    },
+    "matchesObservedRing": true
+   },
+   "triggerMask": "a78685f0041b338a8baceb14de6ebbea67e7dc49bdc2acab12440ddeec04bb92",
+   "entry": {
+    "tick": 742,
+    "seconds": 13.710945982589081,
+    "rank": 27
+   },
+   "score": {
+    "tick": 743,
+    "seconds": 13.727760267990776
+   },
+   "lastAtTriggerMask": 755,
+   "retainedAtTriggerMask": [],
+   "allExistingConsecutivePairsOnMask": [],
+   "triggerScore": {
+    "availability": "missing-pair"
+   },
+   "firstSubsequentAttachment": {
+    "tick": 756,
+    "seconds": 13.945994893612776,
+    "sites": 6
+   },
+   "actualFirstRadiusOneEvent": {
+    "tick": 835,
+    "seconds": 15.247270459928332,
+    "absOffsets": [
+     1
+    ],
+    "sites": [
+     128992,
+     128993,
+     129055,
+     129057,
+     129119,
+     129120,
+     137184,
+     137185,
+     137247,
+     137249,
+     137311,
+     137312
+    ],
+    "leadFromEplus1Updates": 92,
+    "leadFromEplus1Seconds": 1.519510191937556,
+    "otherAttachmentsBetweenScoreAndRing": 4
+   },
+   "preRingPairImmediatelyBefore": [
+    [
+     833,
+     false
+    ],
+    [
+     834,
+     true
+    ]
+   ],
+   "crossing": null,
+   "coverageCensusSha256": "04f1ecb17c9f44f06301b46741d98d24947017551f2eb91b89e3ee8b09684858"
+  },
+  {
+   "id": "fw26-hil-a-s4p5-c00625",
+   "key": "new-s4p5-c00625",
+   "source": {
+    "bytes": 8776508,
+    "sha256": "b85fa9fbbb36f0e93e39f0b5f64f6b0dd86201825c276bf3248df7c8750210bb"
+   },
+   "originalForecastStage": 868,
+   "known223StageRetained": [
+    true,
+    true
+   ],
+   "earlier223RingProjection": {
+    "availability": "scored",
+    "sourceRefs": [
+     {
+      "tick": 867,
+      "simTimeSeconds": 8.036987826012124,
+      "directory": "captures/generations/tick-867",
+      "manifestSha256": "c1725b0cea01161acf2d7aab53f735586ca57d5407d8460bf27663fc5280bb80",
+      "solver": {
+       "bytes": 4459737,
+       "sha256": "33e7ccbdf812ccd2e20c91f5668cc7def91d8859f839720e3e5fa5b460596ed2"
+      }
+     },
+     {
+      "tick": 868,
+      "simTimeSeconds": 8.044699622840081,
+      "directory": "captures/generations/tick-868",
+      "manifestSha256": "9720598111884ff7689a6924af39b51d410c2f09c06dd3a1f56b26fa33485ac2",
+      "solver": {
+       "bytes": 4459737,
+       "sha256": "ce1292f366eab2fe49aeb52cbe0275d0f98bea1754e68805f5ea9cd138d688f3"
+      }
+     }
+    ],
+    "positiveCandidateSites": 24,
+    "fields": [
+     {
+      "absOffset": 2,
+      "sites": 12,
+      "fill": 0.7403385246352022,
+      "gain": 0.0013582779558601876
+     },
+     {
+      "absOffset": 1,
+      "sites": 12,
+      "fill": 0.8893050734245849,
+      "gain": 0.0006337048312209381
+     }
+    ],
+    "predicted": {
+     "additionalUpdates": 175,
+     "sites": [
+      128992,
+      128993,
+      129055,
+      129057,
+      129119,
+      129120,
+      137184,
+      137185,
+      137247,
+      137249,
+      137311,
+      137312
+     ],
+     "absOffsets": [
+      1
+     ]
+    },
+    "matchesObservedRing": false
+   },
+   "triggerMask": "a78685f0041b338a8baceb14de6ebbea67e7dc49bdc2acab12440ddeec04bb92",
+   "entry": {
+    "tick": 1468,
+    "seconds": 13.62128235044716,
+    "rank": 27
+   },
+   "score": {
+    "tick": 1469,
+    "seconds": 13.629689493148067
+   },
+   "lastAtTriggerMask": 1508,
+   "retainedAtTriggerMask": [],
+   "allExistingConsecutivePairsOnMask": [],
+   "triggerScore": {
+    "availability": "missing-pair"
+   },
+   "firstSubsequentAttachment": {
+    "tick": 1509,
+    "seconds": 13.965437981379642,
+    "sites": 6
+   },
+   "actualFirstRadiusOneEvent": {
+    "tick": 1627,
+    "seconds": 14.938586181222481,
+    "absOffsets": [
+     3
+    ],
+    "sites": [
+     120800,
+     120801,
+     120863,
+     120865,
+     120927,
+     120928,
+     145376,
+     145377,
+     145439,
+     145441,
+     145503,
+     145504
+    ],
+    "leadFromEplus1Updates": 158,
+    "leadFromEplus1Seconds": 1.3088966880744142,
+    "otherAttachmentsBetweenScoreAndRing": 4
+   },
+   "preRingPairImmediatelyBefore": [
+    [
+     1625,
+     false
+    ],
+    [
+     1626,
+     true
+    ]
+   ],
+   "crossing": [
+    {
+     "nominalCutoff": 4.4375,
+     "tick": 455,
+     "measuredCrossingSeconds": 4.439695237185434,
+     "precedingSeconds": 4.431504486721783,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.453125,
+     "tick": 457,
+     "measuredCrossingSeconds": 4.456076738112934,
+     "precedingSeconds": 4.447885987649151,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.46875,
+     "tick": 459,
+     "measuredCrossingSeconds": 4.4724582390406935,
+     "precedingSeconds": 4.464267488576781,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.484375,
+     "tick": 461,
+     "measuredCrossingSeconds": 4.48883973996871,
+     "precedingSeconds": 4.48064898950467,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.5,
+     "tick": 463,
+     "measuredCrossingSeconds": 4.505221240896979,
+     "precedingSeconds": 4.497030490432813,
+     "attachedCount": 103
+    }
+   ],
+   "coverageCensusSha256": "5336284f5178c6c38e156775d06c9f12f2d1b88ae4a3b09089a008f7cab079c5"
+  },
+  {
+   "id": "adv12-hil-onset-t4p5-w3-s4p5",
+   "key": "historical-c025",
+   "source": {
+    "bytes": 5224181,
+    "sha256": "90900a9a69348fa6d936bcd5680c6e0b4af5a0e3d31de2b96536f6f0fe11e8ba"
+   },
+   "originalForecastStage": 218,
+   "known223StageRetained": [
+    false,
+    false
+   ],
+   "earlier223RingProjection": {
+    "availability": "missing-pair"
+   },
+   "triggerMask": "a78685f0041b338a8baceb14de6ebbea67e7dc49bdc2acab12440ddeec04bb92",
+   "entry": {
+    "tick": 368,
+    "seconds": 13.722844597314694,
+    "rank": 27
+   },
+   "score": {
+    "tick": 369,
+    "seconds": 13.756473169492228
+   },
+   "lastAtTriggerMask": 379,
+   "retainedAtTriggerMask": [],
+   "allExistingConsecutivePairsOnMask": [],
+   "triggerScore": {
+    "availability": "missing-pair"
+   },
+   "firstSubsequentAttachment": {
+    "tick": 380,
+    "seconds": 14.125792442700622,
+    "sites": 6
+   },
+   "actualFirstRadiusOneEvent": {
+    "tick": 405,
+    "seconds": 14.949711211614456,
+    "absOffsets": [
+     3
+    ],
+    "sites": [
+     120800,
+     120801,
+     120863,
+     120865,
+     120927,
+     120928,
+     145376,
+     145377,
+     145439,
+     145441,
+     145503,
+     145504
+    ],
+    "leadFromEplus1Updates": 36,
+    "leadFromEplus1Seconds": 1.1932380421222284,
+    "otherAttachmentsBetweenScoreAndRing": 3
+   },
+   "preRingPairImmediatelyBefore": [
+    [
+     403,
+     false
+    ],
+    [
+     404,
+     false
+    ]
+   ],
+   "crossing": [
+    {
+     "nominalCutoff": 4.4375,
+     "tick": 114,
+     "measuredCrossingSeconds": 4.4384236020583145,
+     "precedingSeconds": 4.405660600214821,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.453125,
+     "tick": 115,
+     "measuredCrossingSeconds": 4.471186603902126,
+     "precedingSeconds": 4.4384236020583145,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.46875,
+     "tick": 115,
+     "measuredCrossingSeconds": 4.471186603902126,
+     "precedingSeconds": 4.4384236020583145,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.484375,
+     "tick": 116,
+     "measuredCrossingSeconds": 4.503949605746254,
+     "precedingSeconds": 4.471186603902126,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.5,
+     "tick": 116,
+     "measuredCrossingSeconds": 4.503949605746254,
+     "precedingSeconds": 4.471186603902126,
+     "attachedCount": 103
+    }
+   ],
+   "coverageCensusSha256": "0d66b02381e0fd8e0b606f636930f904e70b94b82f5ec8e2ff0bd55e48239a0c"
+  },
+  {
+   "id": "on13-hil-a-t4p5-w3-s4p5",
+   "key": "historical-c0125",
+   "source": {
+    "bytes": 9984283,
+    "sha256": "a58419598229a47fed2e7510e4dfe4a1b6aa678aa6a708963212705a40791d72"
+   },
+   "originalForecastStage": 434,
+   "known223StageRetained": [
+    true,
+    false
+   ],
+   "earlier223RingProjection": {
+    "availability": "missing-pair"
+   },
+   "triggerMask": "a78685f0041b338a8baceb14de6ebbea67e7dc49bdc2acab12440ddeec04bb92",
+   "entry": {
+    "tick": 739,
+    "seconds": 13.658356743241837,
+    "rank": 27
+   },
+   "score": {
+    "tick": 740,
+    "seconds": 13.675171028643435
+   },
+   "lastAtTriggerMask": 757,
+   "retainedAtTriggerMask": [],
+   "allExistingConsecutivePairsOnMask": [],
+   "triggerScore": {
+    "availability": "missing-pair"
+   },
+   "firstSubsequentAttachment": {
+    "tick": 758,
+    "seconds": 13.977343126633864,
+    "sites": 6
+   },
+   "actualFirstRadiusOneEvent": {
+    "tick": 822,
+    "seconds": 15.033018154006454,
+    "absOffsets": [
+     3
+    ],
+    "sites": [
+     120800,
+     120801,
+     120863,
+     120865,
+     120927,
+     120928,
+     145376,
+     145377,
+     145439,
+     145441,
+     145503,
+     145504
+    ],
+    "leadFromEplus1Updates": 82,
+    "leadFromEplus1Seconds": 1.357847125363019,
+    "otherAttachmentsBetweenScoreAndRing": 4
+   },
+   "preRingPairImmediatelyBefore": [
+    [
+     820,
+     false
+    ],
+    [
+     821,
+     false
+    ]
+   ],
+   "crossing": [
+    {
+     "nominalCutoff": 4.4375,
+     "tick": 228,
+     "measuredCrossingSeconds": 4.44616872619006,
+     "precedingSeconds": 4.429787225266296,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.453125,
+     "tick": 229,
+     "measuredCrossingSeconds": 4.462550227113974,
+     "precedingSeconds": 4.44616872619006,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.46875,
+     "tick": 230,
+     "measuredCrossingSeconds": 4.478931728038038,
+     "precedingSeconds": 4.462550227113974,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.484375,
+     "tick": 231,
+     "measuredCrossingSeconds": 4.495313228962251,
+     "precedingSeconds": 4.478931728038038,
+     "attachedCount": 103
+    },
+    {
+     "nominalCutoff": 4.5,
+     "tick": 232,
+     "measuredCrossingSeconds": 4.511694729886613,
+     "precedingSeconds": 4.495313228962251,
+     "attachedCount": 103
+    }
+   ],
+   "coverageCensusSha256": "8d25401fe3d599d293629efd764803e610651fcc5ffba32e1222408489a54c58"
+  }
+ ]
+}

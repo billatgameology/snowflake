@@ -1,0 +1,48 @@
+{
+  "format": "snowflake-nas-ledger-v1",
+  "collection": "hil-front-forecast@2026-11-26",
+  "locator": "collections/hil-front-forecast/2026-11-26/payload",
+  "treeSha256": "dfce5e1de298b0d1b5d80e5961116c34537cf8bd941009ef89698a7601bba81d",
+  "files": [
+    {
+      "path": "collections/hil-front-forecast/2026-11-26/payload/fw26-campaign-archive.json",
+      "bytes": 485081,
+      "sha256": "c4689141847412f09246a5c5a11b10f5e8441d446b3e85d31be188d5c27da55d"
+    },
+    {
+      "path": "collections/hil-front-forecast/2026-11-26/payload/fw26-campaign-output.tar.gz",
+      "bytes": 188787325,
+      "sha256": "aa5a0265a7982d0ddc7bcd300563cdb9062bd56065928f819a675031fb7cf352"
+    },
+    {
+      "path": "collections/hil-front-forecast/2026-11-26/payload/fw26-controls-archive.json",
+      "bytes": 5307,
+      "sha256": "225094fa42aa8c6fd9c82a0ae11b7ae776eb84bbc51925c697ff58509de5553e"
+    },
+    {
+      "path": "collections/hil-front-forecast/2026-11-26/payload/fw26-controls-output.tar.gz",
+      "bytes": 135157,
+      "sha256": "dfd99fd1b79a9b5ee0978a3175e3f2b18879a770770c03e8617c0b910561660c"
+    },
+    {
+      "path": "collections/hil-front-forecast/2026-11-26/payload/fw26-science-archive.json",
+      "bytes": 7013,
+      "sha256": "315259bed052a0528630382a3bc0234afe09b3ec22fa47e405dd2992d393fb60"
+    },
+    {
+      "path": "collections/hil-front-forecast/2026-11-26/payload/fw26-science-output.tar.gz",
+      "bytes": 706005,
+      "sha256": "53dda9f0fb671047dbeca18842eb1d2fdb36f8ddc7280d9f0cf71f537cb29fba"
+    },
+    {
+      "path": "collections/hil-front-forecast/2026-11-26/payload/fw26-verification-archive.json",
+      "bytes": 40066,
+      "sha256": "e527e4f5ef5bb047251f2c8359dac81d4f37f29aa523988759f75e1077f340c7"
+    },
+    {
+      "path": "collections/hil-front-forecast/2026-11-26/payload/fw26-verification-output.tar.gz",
+      "bytes": 4996467,
+      "sha256": "3276a7d022bf47eca22d1e0912cdb79397d78a5fa9bff5656dc4dc1b8ed1e44f"
+    }
+  ]
+}

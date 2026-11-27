@@ -1,0 +1,59 @@
+{
+  "scope": "Closed thirteen-row campaign and its registered NAS recovery. Exact full-suite exit after active recovery/census. The numerical experiment ran from efd5904.",
+  "fullSuite": {
+    "finishUtc": "2026-11-27T05:17:49.7028474Z",
+    "command": "npm.cmd test",
+    "exitCode": 0,
+    "stderr": "out/nas-save-hil-front-forecast-2026-11-26/terminal-full-test-20261126T210009449.stderr.log",
+    "startUtc": "2026-11-27T05:00:09.4507408Z",
+    "stdout": "out/nas-save-hil-front-forecast-2026-11-26/terminal-full-test-20261126T210009449.stdout.log",
+    "summary": [
+      "Test Files  258 passed (258)",
+      "Tests  3154 passed | 23 skipped (3177)"
+    ],
+    "logs": [
+      {
+        "path": "out/nas-save-hil-front-forecast-2026-11-26/terminal-full-test-20261126T210009449.stdout.log",
+        "bytes": 78609,
+        "sha256": "5b7d80bb6f594297d2bd205fb162be15056058ab8fb34051f6fb3ae18eebef2f"
+      },
+      {
+        "path": "out/nas-save-hil-front-forecast-2026-11-26/terminal-full-test-20261126T210009449.stderr.log",
+        "bytes": 33067,
+        "sha256": "ca9ca126ffa07187d283acf7496438505b42ef59d2242c683b2c3e9ed4f7d6f7"
+      }
+    ]
+  },
+  "terminalResults": {
+    "path": "evidence/hil-front-forecast-2026-11-26/results.json",
+    "bytes": 24398,
+    "sha256": "94dddefdb5c76d137eb6d68b44f0241ce6bbb59260c721eed6878e9c967efa7f"
+  },
+  "restoreVerification": {
+    "path": "docs/nas-assets/manifests/hil-front-forecast/2026-11-26-verification.json",
+    "bytes": 3177,
+    "sha256": "59c10463306d2dc6f21c970c63c5824a928bb3285980208fa17313e267f524d0"
+  },
+  "sourceDigests": [
+    {
+      "path": "docs/nas-assets/phase10-nov26/archives.py",
+      "bytes": 8430,
+      "sha256": "ef9557341057fc27d6ef92fdd595a3b50371368dd5cde2a52556543e2a46323c"
+    },
+    {
+      "path": "docs/nas-assets/phase10-nov26/preserve.mjs",
+      "bytes": 10969,
+      "sha256": "2d4a58b987e82a50ac9975520c8ef837c7d07201fcea5fe62ca7a2ee338a19b7"
+    },
+    {
+      "path": "docs/nas-assets/manifests/hil-front-forecast/2026-11-26-pack.py",
+      "bytes": 11571,
+      "sha256": "dabe7b1524856ec5a0ed1c02aa2cb5d05dd9958f8b7c047c21299641efb08726"
+    },
+    {
+      "path": "runner/test/nas-assets-catalog.test.ts",
+      "bytes": 19774,
+      "sha256": "346a48caeb562d95499efc7e1218214d073e5f36f713660c2f33e1d75ff592ce"
+    }
+  ]
+}

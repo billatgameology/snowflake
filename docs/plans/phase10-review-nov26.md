@@ -2,6 +2,8 @@
 
 **The warm experiments have reached a predictive question.** Two crystals with the same occupied sites can grow in different directions because their surface sites are at different stages of filling. In a matched historical pair, the remaining fill and its measured rate identified the next group of sites to attach. Across the larger sample, we can also identify the exact event that closes an original axial opening. The [13-case prospective experiment](hil-front-forecast-nov26.md) tests whether the local forecast predicts the later fate of the opening in cases chosen before the answer is known.
 
+**The prospective experiment is complete.** All 13 rows reached 9.8 µm. The model's stored partial fill predicted the immediate attachment group and update count in nine of nine held-out cases at the registered stage. That first group predicted eventual opening survival in six of nine. A later choice between an inner ring and an outer ring separated the closely matched cases that had looked alike after the first axial advance. At the size target, half, three-quarter and normal pressure preserved six, four and zero original planes respectively at both timesteps. [Results and recommended two-row test](hil-front-forecast-nov26.md#terminal-scientific-readout) · [Attachment matrix](../../evidence/hil-front-forecast-2026-11-26/attachment-order.png)
+
 ## What the phase established
 
 | Investigation | Result that survived its controls | Scientific limit or next decision |

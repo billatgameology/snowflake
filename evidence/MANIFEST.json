@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1469,
- "totalBytes": 331201782,
+ "fileCount": 1473,
+ "totalBytes": 331513721,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -5881,6 +5881,22 @@
   "hil-front-forecast-2026-11-26/verification.json": {
    "bytes": 17574,
    "sha256": "60527a8443ab8305ff85047ff57b8c837db1aa954b6034c26ef3a89fde22f270"
+  },
+  "hil-front-forecast-2026-11-26/attachment-order.png": {
+   "bytes": 266919,
+   "sha256": "b964e896f23f8bafe26088d62dc2426f81426d91d727e5eb027c178bcdddce00"
+  },
+  "hil-front-forecast-2026-11-26/later-ring-stage.json": {
+   "bytes": 18290,
+   "sha256": "bde04c9171b0bc90887347f6134c40dbd32c48c12176d09fe7b1e34e479c5919"
+  },
+  "hil-front-forecast-2026-11-26/results.json": {
+   "bytes": 24398,
+   "sha256": "94dddefdb5c76d137eb6d68b44f0241ce6bbb59260c721eed6878e9c967efa7f"
+  },
+  "hil-front-forecast-2026-11-26/terminal-checks.json": {
+   "bytes": 2332,
+   "sha256": "12493521577acae7b791c69839d03adc653f050c97aa3e4390c38e1e6d15339b"
   }
  }
 }

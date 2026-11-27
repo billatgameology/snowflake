@@ -4017,17 +4017,30 @@
     {
       "assetId": "hil-front-forecast",
       "version": "2026-11-26",
-      "state": "provisional",
+      "state": "active",
       "ownerWorkstream": "hil-front-forecast-nov26",
       "locator": "collections/hil-front-forecast/2026-11-26/payload",
       "historicalRepoPath": null,
       "legacyAliases": [],
       "storageClass": "external-evidence",
       "aggregate": {
-        "files": 0,
-        "bytes": 0
+        "files": 8,
+        "bytes": 195162421
       },
-      "ownerManifest": null,
+      "ownerManifest": {
+        "storage": "tracked",
+        "path": "docs/nas-assets/manifests/hil-front-forecast/2026-11-26.json",
+        "format": "snowflake-nas-ledger-v1",
+        "bytes": 1971,
+        "sha256": "912daa993de3ebc02465f6f8dfdf8a9667c1c5e4d6bf23ccbd9d651d7d3cd0cf",
+        "selector": {
+          "kind": "path-prefixes",
+          "include": [
+            "collections/hil-front-forecast/2026-11-26/payload"
+          ],
+          "exclude": []
+        }
+      },
       "rights": {
         "kind": "project-owned",
         "redistribution": "allowed"
@@ -4072,34 +4085,35 @@
         "record": "docs/plans/hil-front-forecast-nov26-preservation.md"
       },
       "restore": {
-        "status": "documented",
+        "status": "tested",
         "command": "npm run assets:restore -- --collection hil-front-forecast@2026-11-26 --to out/restores/hil-front-forecast-2026-11-26",
         "verifyCommand": "npm run assets:verify-restored -- --collection hil-front-forecast@2026-11-26 --from out/restores/hil-front-forecast-2026-11-26",
         "record": "docs/plans/hil-front-forecast-nov26-preservation.md"
       },
       "verification": {
-        "status": "unavailable",
-        "at": null,
-        "host": null,
-        "receipt": null,
+        "status": "full-hash",
+        "at": "2026-11-27",
+        "host": "HIL",
+        "receipt": "_control/receipts/publication/hil-front-forecast/2026-11-26/hil-front-forecast-2026-11-26-publish.json",
         "limits": [
-          "Provisional terminal owner. NAS placement and independent fresh restoration are pending."
+          "Verification record docs/nas-assets/manifests/hil-front-forecast/2026-11-26-verification.json.",
+          "Publication SHA-256 1b6b27abbe7dc82f032d139334ccd9c07d233d68be03bc12c94d365396d34b3b. Restore SHA-256 07f9d46397cb3c233b268fe066870d36e4bd675217f50026ad9bd369e32425f4."
         ]
       },
       "storageDomains": [
         "snowcrystal-nas"
       ],
       "backup": {
-        "status": "required-missing",
+        "status": "verified",
         "independentDomains": [
           "hil-workstation-c"
         ],
-        "receipts": []
+        "receipts": [
+          "docs/nas-assets/manifests/hil-front-forecast/2026-11-26-verification.json"
+        ]
       },
       "supersedes": [],
-      "unresolved": [
-        "Pending immutable publication, full member hashes and externally bound fresh restore; retain HIL originals."
-      ]
+      "unresolved": []
     }
   ],
   "overlays": [

@@ -1,0 +1,75 @@
+{
+  "identity": "hil-front-forecast@2026-11-26",
+  "sourceRecord": "docs/nas-assets/manifests/hil-front-forecast/2026-11-26-sources.json",
+  "sourceRecordSha256": "1b7d1ee94ce2b3230762467d9000479f65de0742dda9be937c1b1f7be4dd2637",
+  "payload": {
+    "fileCount": 8,
+    "totalBytes": 195162421,
+    "treeSha256": "dfce5e1de298b0d1b5d80e5961116c34537cf8bd941009ef89698a7601bba81d"
+  },
+  "ownerManifest": {
+    "path": "docs/nas-assets/manifests/hil-front-forecast/2026-11-26.json",
+    "bytes": 1971,
+    "sha256": "912daa993de3ebc02465f6f8dfdf8a9667c1c5e4d6bf23ccbd9d651d7d3cd0cf"
+  },
+  "publication": {
+    "at": "2026-11-27T04:59:37.041Z",
+    "path": "_control/receipts/publication/hil-front-forecast/2026-11-26/hil-front-forecast-2026-11-26-publish.json",
+    "sha256": "1b6b27abbe7dc82f032d139334ccd9c07d233d68be03bc12c94d365396d34b3b"
+  },
+  "restore": {
+    "at": "2026-11-27T04:59:39.037Z",
+    "path": "_control/receipts/restore/hil-front-forecast/2026-11-26/hil-front-forecast-2026-11-26-restore.json",
+    "sha256": "07f9d46397cb3c233b268fe066870d36e4bd675217f50026ad9bd369e32425f4"
+  },
+  "memberVerification": {
+    "identity": "hil-front-forecast@2026-11-26",
+    "restoredPayload": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\out\\restores\\hil-front-forecast-2026-11-26",
+    "archives": [
+      {
+        "label": "fw26-campaign",
+        "files": 1577,
+        "bytes": 1838696110,
+        "archiveSha256": "aa5a0265a7982d0ddc7bcd300563cdb9062bd56065928f819a675031fb7cf352",
+        "memberIndexSha256": "c4689141847412f09246a5c5a11b10f5e8441d446b3e85d31be188d5c27da55d",
+        "allMembersMatch": true
+      },
+      {
+        "label": "fw26-controls",
+        "files": 20,
+        "bytes": 1145476,
+        "archiveSha256": "dfd99fd1b79a9b5ee0978a3175e3f2b18879a770770c03e8617c0b910561660c",
+        "memberIndexSha256": "225094fa42aa8c6fd9c82a0ae11b7ae776eb84bbc51925c697ff58509de5553e",
+        "allMembersMatch": true
+      },
+      {
+        "label": "fw26-science",
+        "files": 28,
+        "bytes": 2256472,
+        "archiveSha256": "53dda9f0fb671047dbeca18842eb1d2fdb36f8ddc7280d9f0cf71f537cb29fba",
+        "memberIndexSha256": "315259bed052a0528630382a3bc0234afe09b3ec22fa47e405dd2992d393fb60",
+        "allMembersMatch": true
+      },
+      {
+        "label": "fw26-verification",
+        "files": 145,
+        "bytes": 52576935,
+        "archiveSha256": "3276a7d022bf47eca22d1e0912cdb79397d78a5fa9bff5656dc4dc1b8ed1e44f",
+        "memberIndexSha256": "e527e4f5ef5bb047251f2c8359dac81d4f37f29aa523988759f75e1077f340c7",
+        "allMembersMatch": true
+      }
+    ],
+    "files": 1770,
+    "bytes": 1894674993
+  },
+  "independentWorkstationDomain": {
+    "id": "hil-workstation-c",
+    "verifiedArchivePayload": "out/nas-save-hil-front-forecast-2026-11-26/payload",
+    "allOriginalSourcesRetained": true,
+    "lastCopyPruningAuthorized": false
+  },
+  "limits": [
+    "Fresh recovery and member hashes confirm the saved bytes. They confer no scientific validation or authority to resume active fine rows.",
+    "Windows SMB storage was verified by reopen and hash. The workstation and NAS are separate domains at the same site."
+  ]
+}

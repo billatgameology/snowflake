@@ -1,0 +1,173 @@
+{
+  "identity": "hil-front-forecast@2026-11-26",
+  "operations": [
+    {
+      "identity": "hil-front-forecast@2026-11-26",
+      "action": "pack",
+      "command": [
+        "python",
+        "docs/nas-assets/manifests/hil-front-forecast/2026-11-26-pack.py",
+        "pack"
+      ],
+      "startedUtc": "2026-11-27T04:59:21.493512+00:00",
+      "finishedUtc": "2026-11-27T04:59:28.745937+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-front-forecast-2026-11-26/20261127T045921493512Z-pack.log",
+      "logSha256": "6670b7a15423a26da1370ba8b808c71650d4ef1000116ba45c9935f88a488736",
+      "executedRecipeSha256": {
+        "docs/nas-assets/manifests/hil-front-forecast/2026-11-26-pack.py": "dabe7b1524856ec5a0ed1c02aa2cb5d05dd9958f8b7c047c21299641efb08726",
+        "docs/nas-assets/phase10-nov26/archives.py": "ef9557341057fc27d6ef92fdd595a3b50371368dd5cde2a52556543e2a46323c",
+        "docs/nas-assets/manifests/hil-exploration/2026-11-18-pack.py": "81d0d8acddadb3741934b293014ef4004803eb354bc4761584cd67740af7804d"
+      }
+    },
+    {
+      "identity": "hil-front-forecast@2026-11-26",
+      "action": "check-staged",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-front-forecast@2026-11-26",
+        "check-staged"
+      ],
+      "startedUtc": "2026-11-27T04:59:28.827411+00:00",
+      "finishedUtc": "2026-11-27T04:59:32.655158+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-front-forecast-2026-11-26/20261127T045928827411Z-check-staged.log",
+      "logSha256": "24bff79e297df1e796bc5a54b0c10bea4070b2de266c95cfe8d5d2afb0c1c005",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "ef9557341057fc27d6ef92fdd595a3b50371368dd5cde2a52556543e2a46323c"
+      }
+    },
+    {
+      "identity": "hil-front-forecast@2026-11-26",
+      "action": "prepare",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-front-forecast@2026-11-26",
+        "prepare"
+      ],
+      "startedUtc": "2026-11-27T04:59:32.735000+00:00",
+      "finishedUtc": "2026-11-27T04:59:32.960415+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-front-forecast-2026-11-26/20261127T045932735000Z-prepare.log",
+      "logSha256": "24febf485b23db81f5b4d709b7c2b867746dd303696ee1fe387cb61b38ac780c",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "2d4a58b987e82a50ac9975520c8ef837c7d07201fcea5fe62ca7a2ee338a19b7"
+      }
+    },
+    {
+      "identity": "hil-front-forecast@2026-11-26",
+      "action": "publish",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-front-forecast@2026-11-26",
+        "publish"
+      ],
+      "startedUtc": "2026-11-27T04:59:33.040376+00:00",
+      "finishedUtc": "2026-11-27T04:59:37.077730+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-front-forecast-2026-11-26/20261127T045933040376Z-publish.log",
+      "logSha256": "300f34aec38f19a56826ddfc3f3dbb24485b59ddeef987a85ff8959fe167d720",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "2d4a58b987e82a50ac9975520c8ef837c7d07201fcea5fe62ca7a2ee338a19b7"
+      }
+    },
+    {
+      "identity": "hil-front-forecast@2026-11-26",
+      "action": "restore",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-front-forecast@2026-11-26",
+        "restore"
+      ],
+      "startedUtc": "2026-11-27T04:59:37.156379+00:00",
+      "finishedUtc": "2026-11-27T04:59:39.233094+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-front-forecast-2026-11-26/20261127T045937156379Z-restore.log",
+      "logSha256": "932a270620aa7a4e548cf613b79b8b704781d988639340a1b9d9eccd433b551c",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "2d4a58b987e82a50ac9975520c8ef837c7d07201fcea5fe62ca7a2ee338a19b7"
+      }
+    },
+    {
+      "identity": "hil-front-forecast@2026-11-26",
+      "action": "verify-restored",
+      "command": [
+        "python",
+        "docs/nas-assets/phase10-nov26/archives.py",
+        "hil-front-forecast@2026-11-26",
+        "verify-restored"
+      ],
+      "startedUtc": "2026-11-27T04:59:39.312300+00:00",
+      "finishedUtc": "2026-11-27T04:59:43.154989+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-front-forecast-2026-11-26/20261127T045939312300Z-verify-restored.log",
+      "logSha256": "b0f346ca766ac4ddab2676f397ecfdc26612d4ca4727a61fcdeed61b66f2604d",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/archives.py": "ef9557341057fc27d6ef92fdd595a3b50371368dd5cde2a52556543e2a46323c"
+      }
+    },
+    {
+      "identity": "hil-front-forecast@2026-11-26",
+      "action": "register",
+      "command": [
+        "node",
+        "docs/nas-assets/phase10-nov26/preserve.mjs",
+        "hil-front-forecast@2026-11-26",
+        "register"
+      ],
+      "startedUtc": "2026-11-27T04:59:43.234179+00:00",
+      "finishedUtc": "2026-11-27T04:59:43.482686+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-front-forecast-2026-11-26/20261127T045943234179Z-register.log",
+      "logSha256": "028c219159ac811db2d064e6c62d062970622e5d50c879d258947e8c4b1996e7",
+      "executedRecipeSha256": {
+        "docs/nas-assets/phase10-nov26/preserve.mjs": "2d4a58b987e82a50ac9975520c8ef837c7d07201fcea5fe62ca7a2ee338a19b7"
+      }
+    },
+    {
+      "identity": "hil-front-forecast@2026-11-26",
+      "action": "full-catalogue",
+      "command": [
+        "npm.cmd",
+        "run",
+        "assets:verify",
+        "--",
+        "--collection",
+        "hil-front-forecast@2026-11-26",
+        "--full"
+      ],
+      "startedUtc": "2026-11-27T04:59:43.561149+00:00",
+      "finishedUtc": "2026-11-27T04:59:44.006334+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-front-forecast-2026-11-26/20261127T045943561149Z-full-catalogue.log",
+      "logSha256": "41397e272e6178922c8c20009c9af1a1c372f0366db8d72b77d9c2883743d7a8",
+      "executedRecipeSha256": {}
+    },
+    {
+      "identity": "hil-front-forecast@2026-11-26",
+      "action": "catalogue-restored",
+      "command": [
+        "npm.cmd",
+        "run",
+        "assets:verify-restored",
+        "--",
+        "--collection",
+        "hil-front-forecast@2026-11-26",
+        "--from",
+        "out/restores/hil-front-forecast-2026-11-26"
+      ],
+      "startedUtc": "2026-11-27T04:59:44.088351+00:00",
+      "finishedUtc": "2026-11-27T04:59:44.579542+00:00",
+      "exitCode": 0,
+      "log": "out/nas-save-hil-front-forecast-2026-11-26/20261127T045944088351Z-catalogue-restored.log",
+      "logSha256": "86d0c1e57f0e4eab5fc3a032d838c5c41a290aa27647e9df58cec810078fdd0d",
+      "executedRecipeSha256": {}
+    }
+  ],
+  "recipesAtExecution": "Per-command digests bind the implementation used.",
+  "disposition": "Published, freshly restored and independently verified against all archive members and the registered catalogue."
+}

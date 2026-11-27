@@ -1,6 +1,6 @@
 # Preserve the HIL prospective attachment and pressure wave
 
-**Phase 10 · Terminal recovery plan · November 26, 2026**
+**Phase 10 · Published and freshly restored November 27, 2026**
 
 The original HIL wrapper closed November 27 at 04:57:45.961 UTC with exit 0. All 13 original rows reached extent 29 with admissible results and exit 0, and the coordinator recorded 13 concurrent workers. The released `grade-20261127T045801Z.json` and `terminal-review-20261127T045801Z.md` are bound in the [terminal source selection](../nas-assets/manifests/hil-front-forecast/2026-11-26-sources.json). Its SHA-256 is `1b7d1ee94ce2b3230762467d9000479f65de0742dda9be937c1b1f7be4dd2637`.
 
@@ -46,6 +46,21 @@ npm.cmd run assets:restore -- --collection hil-front-forecast@2026-11-26 --to ou
 npm.cmd run assets:verify-restored -- --collection hil-front-forecast@2026-11-26 --from out/restores/hil-front-forecast-2026-11-26
 python docs/nas-assets/phase10-nov26/archives.py hil-front-forecast@2026-11-26 verify out/restores/hil-front-forecast-2026-11-26
 ```
+
+## Executed recovery
+
+The provisional protocol was committed as `a5bab25436bcb9115e3127023bd098ba5f42f7d1` before placement. All four source inventories matched before and after packing. Verified terminal material comprises **1,770 regular source files / 1,894,674,993 bytes**. The eight immutable payload files total **195,162,421 bytes**, tree SHA-256 `dfce5e1de298b0d1b5d80e5961116c34537cf8bd941009ef89698a7601bba81d`. [Owner manifest](../nas-assets/manifests/hil-front-forecast/2026-11-26.json) · [Complete member verification](../nas-assets/manifests/hil-front-forecast/2026-11-26-verification.json)
+
+| Archive | Recovered source files | Uncompressed bytes |
+| --- | ---: | ---: |
+| Campaign | 1,577 | 1,838,696,110 |
+| Controls and dated grades | 20 | 1,145,476 |
+| Scientific findings, source recipes and figure | 28 | 2,256,472 |
+| Release records and original witness runs | 145 | 52,576,935 |
+
+The marked NAS committed `collections/hil-front-forecast/2026-11-26/payload/` at **04:59:37.041 UTC**. Fresh restoration to the absent canonical `out/restores/hil-front-forecast-2026-11-26` finished at **04:59:39.037 UTC**. Its regular-file inventory, every compressed member and both destination-aware catalogue checks passed. All command exits were 0, and the strict catalogue suite passed its nine checks in both provisional and active states. The originals remain on HIL. [Publication receipt](../nas-assets/manifests/hil-front-forecast/2026-11-26-publication-receipt.json) · [Fresh restore receipt](../nas-assets/manifests/hil-front-forecast/2026-11-26-restore-receipt.json) · [Executed commands, timings and hashes](../nas-assets/manifests/hil-front-forecast/2026-11-26-operations.json)
+
+The final exact `npm.cmd test` completed successfully after activation and fresh restore, with 258 passing files, 3,154 passing tests and 23 skips. [Check receipt and tested custody files](../../evidence/hil-front-forecast-2026-11-26/terminal-checks.json)
 
 ## Tried and rejected
 

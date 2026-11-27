@@ -1,0 +1,19 @@
+{
+  "format": "snowflake-nas-restore-receipt-v1",
+  "transactionId": "hil-front-forecast-2026-11-26-restore",
+  "identity": "hil-front-forecast@2026-11-26",
+  "locator": "collections/hil-front-forecast/2026-11-26/payload",
+  "publicationTransactionId": "hil-front-forecast-2026-11-26-publish",
+  "publicationReceiptPath": "_control/receipts/publication/hil-front-forecast/2026-11-26/hil-front-forecast-2026-11-26-publish.json",
+  "publicationReceiptSha256": "1b6b27abbe7dc82f032d139334ccd9c07d233d68be03bc12c94d365396d34b3b",
+  "restored": {
+    "fileCount": 8,
+    "totalBytes": 195162421,
+    "treeSha256": "dfce5e1de298b0d1b5d80e5961116c34537cf8bd941009ef89698a7601bba81d"
+  },
+  "verifiedAt": "2026-11-27T04:59:39.037Z",
+  "limits": [
+    "The receipt binds exact restored bytes but omits the host destination and all private filenames.",
+    "Claim-specific verifier adapters and tracked catalogue registration are outside this fixture core."
+  ]
+}
