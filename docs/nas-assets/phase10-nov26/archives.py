@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 MANIFESTS = ROOT / "docs/nas-assets/manifests"
 TRANSFER = "hil-transfer@2026-11-22"
 IDENTITIES = {"hil-growth-dynamics@2026-10-21-v1", "hil-adventures@2026-11-12",
-              "hil-onset-followup@2026-11-13", TRANSFER}
+              "hil-onset-followup@2026-11-13", TRANSFER, "hil-front-forecast@2026-11-26"}
 
 
 def require(condition, message):

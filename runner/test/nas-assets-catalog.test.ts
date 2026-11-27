@@ -196,6 +196,7 @@ describe("tracked NAS asset catalogue", () => {
       "hil-adventures@2026-11-12": ["active", 4, 616_142_225],
       "hil-onset-followup@2026-11-13": ["active", 4, 240_789_173],
       "hil-transfer@2026-11-22": ["active", 8, 3_305_372_868],
+      "hil-front-forecast@2026-11-26": ["provisional", 0, 0],
     } as const;
 
     expect(Object.fromEntries(CATALOG.collections.map((collection) => [

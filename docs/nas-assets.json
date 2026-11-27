@@ -4013,6 +4013,93 @@
       },
       "supersedes": [],
       "unresolved": []
+    },
+    {
+      "assetId": "hil-front-forecast",
+      "version": "2026-11-26",
+      "state": "provisional",
+      "ownerWorkstream": "hil-front-forecast-nov26",
+      "locator": "collections/hil-front-forecast/2026-11-26/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/hil-front-forecast-nov26-preservation.md",
+          "docs/plans/hil-front-forecast-nov26.md"
+        ],
+        "claimRefs": [
+          "docs/plans/hil-front-forecast-nov26.md",
+          "evidence/hil-front-forecast-2026-11-26/registered-comparisons.json"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/hil-front-forecast-nov26-preservation.md",
+        "producerCommit": "efd5904cf2fbc0f2567780f26f1266c19e6d9996",
+        "command": "python docs/nas-assets/manifests/hil-front-forecast/2026-11-26-pack.py step pack"
+      },
+      "reproducibility": {
+        "kind": "exact-recipe",
+        "record": "docs/plans/hil-front-forecast-nov26-preservation.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection hil-front-forecast@2026-11-26 --to out/restores/hil-front-forecast-2026-11-26",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-front-forecast@2026-11-26 --from out/restores/hil-front-forecast-2026-11-26",
+        "record": "docs/plans/hil-front-forecast-nov26-preservation.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Provisional terminal owner. NAS placement and independent fresh restoration are pending."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "Pending immutable publication, full member hashes and externally bound fresh restore; retain HIL originals."
+      ]
     }
   ],
   "overlays": [

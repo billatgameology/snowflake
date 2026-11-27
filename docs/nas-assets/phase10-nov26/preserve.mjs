@@ -8,7 +8,7 @@ import { detectNasMount } from '../../../scripts/nas-root.ts';
 
 const [identity, mode] = process.argv.slice(2);
 const transfer = 'hil-transfer@2026-11-22';
-const allowed = ['hil-growth-dynamics@2026-10-21-v1', 'hil-adventures@2026-11-12', 'hil-onset-followup@2026-11-13', transfer];
+const allowed = ['hil-growth-dynamics@2026-10-21-v1', 'hil-adventures@2026-11-12', 'hil-onset-followup@2026-11-13', transfer, 'hil-front-forecast@2026-11-26'];
 if (!allowed.includes(identity)) throw Error('Unknown preservation collection');
 const [id, version] = identity.split('@');
 const root = resolve(import.meta.dirname, '../../..');
