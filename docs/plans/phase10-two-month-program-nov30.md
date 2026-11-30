@@ -314,6 +314,12 @@ largest ratio of cell size to kinetic length that converges.
       unobserved shape and crystal structure). Check: committed by Dec 11. The [results page](../../evidence/phase10-kinetic-sphere-v1/README.md)
       of 2026-11-29 has the scores, the fairness check and the limits; the figure is still to add.
 
+Verification of the WP2 code, 2026-11-29: exact `npm.cmd test` at clean `eda4a5c` on Node
+v24.13.1 exited 0 with 260 test files and 3176 tests passed, 23 skipped, in
+1079.42 s ([receipt and raw log](../../evidence/phase10-kinetic-sphere-v1/verification.json)). That is a
+repository check, not a scientific gate result. The scores themselves were recomputed
+independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/review.md).
+
 ### WP3 — Faster oracle with exact stepping (Dec 7 to Dec 18; needs 0063 and a further record)
 
 - [ ] Before any stepping code: a further decision record for the event-limited mode. Decision

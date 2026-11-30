@@ -1,0 +1,44 @@
+{
+ "schema": "phase10-kinetic-sphere-verification-v1",
+ "scope": "exact full repository check at the committed G1 implementation checkpoint; it covers Rule 7 lint, both typechecks and every Vitest suite. It is not a scientific gate result.",
+ "fullCheck": {
+  "command": "npm.cmd test",
+  "head": "eda4a5c0b734432136d5bea62927e35243ca6ed0",
+  "node": "v24.13.1",
+  "started": "2026-11-29T22:39:52-0800",
+  "finished": "2026-11-29T22:58:04-0800",
+  "exitCode": 0,
+  "testFilesPassed": 260,
+  "testFilesTotal": 260,
+  "testsPassed": 3176,
+  "testsSkipped": 23,
+  "testsTotal": 3199,
+  "durationSeconds": 1079.42,
+  "logSha256": "40013cb01a29d91953482f04a50ecbd8d7f9be5e608bf47ca74704368a2ee656",
+  "logByteLength": 148163,
+  "treeCleanBefore": true,
+  "treeCleanAfter": true,
+  "log": "npm-test-eda4a5c.log"
+ },
+ "earlierFullCheck": {
+  "note": "same command on the staged tree before the review-driven changes; the head line names the parent commit plus staged changes, and the log is not retained",
+  "command": "npm.cmd test",
+  "head": "35df3eb9417a3221abb37e1c4f874ed6c13cd414 (plus staged changes; tree bf2b9213206cf2aa6a813ce88e0207dae99e1f9e)",
+  "node": "v24.13.1",
+  "started": "2026-11-29T22:18:57-0800",
+  "finished": "2026-11-29T22:37:02-0800",
+  "exitCode": 0,
+  "testFilesPassed": 259,
+  "testFilesTotal": 259,
+  "testsPassed": 3169,
+  "testsSkipped": 23,
+  "testsTotal": 3192,
+  "durationSeconds": 1072.05,
+  "logSha256": "f776f36f5889c2c6eda45d9b5a4e89abd1d9be49e68c71e3734924d76954a42c",
+  "logByteLength": 147141
+ },
+ "limits": [
+  "The suite does not run the scorer on the private measurement rows; those numbers were recomputed independently in the gate review (review.md).",
+  "Files committed after this run (this receipt, its log, the progress index and plan updates) were checked by the focused metadata tests only."
+ ]
+}
