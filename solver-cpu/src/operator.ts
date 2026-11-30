@@ -19,7 +19,8 @@ export interface RelaxationReport {
   readonly residual: number | null;
   /** Policy-versioned global balance divided by |net surface exchange|; null under GGThreshold
       and reflecting LK. Legacy-v3 and aggregate-v4 use |shell clamp − exchange|. Aggregate-v5/v6
-      uses |shell clamp + directly metered float64 smoother drift − exchange| (ADR 0013).
+      uses |shell clamp + directly metered float64 smoother drift − exchange| (ADR 0013), and so
+      does balance-hv-facet-v7 (ADR 0064).
       Local exchange and smoother drift are numerical potential diagnostics, not uptake. */
   readonly divergenceResidual: number | null;
   /**
@@ -31,17 +32,19 @@ export interface RelaxationReport {
    */
   readonly shellClampDiagnostic: number | null;
   /** Signed net numerical surface-boundary exchange for the last sweep; null under
-      GGThreshold. Legacy-v3's value is its nonnegative Robin absorption total. This is a
-      relaxation diagnostic, never deposited fill or physical uptake. */
+      GGThreshold. Legacy-v3's value is its nonnegative Robin absorption total. Under
+      balance-hv-facet-v7 it is the summed per-pixel kinetic sink of that sweep (ADR 0064). This
+      is a relaxation diagnostic, never deposited fill or physical uptake. */
   readonly surfaceExchangeDiagnostic: number | null;
-  /** Aggregate-v5/v6 only: signed active-field change produced by the reflecting smoother before
-      boundary replacement and Dirichlet clamp. Directly metered in the same sweep; never
-      inferred from other report terms, and rejected if it exceeds decision 0014's independent
-      float64 roundoff bound. Null for GG, legacy-v3, and aggregate-v4. */
+  /** Aggregate-v5/v6 and balance-hv-facet-v7: signed active-field change produced by the
+      reflecting smoother before boundary replacement and Dirichlet clamp. Directly metered in
+      the same sweep; never inferred from other report terms, and rejected if it exceeds decision
+      0014's independent float64 roundoff bound. Null for GG, legacy-v3, and aggregate-v4. */
   readonly smootherDriftDiagnostic: number | null;
   /** Minimum local boundary-replacement exchange in the last aggregate-v4/v5/v6 sweep. It may be
-      negative because tangential potential redistribution is signed. Null under GGThreshold
-      and policies without an aggregate boundary replacement. */
+      negative because tangential potential redistribution is signed. Under balance-hv-facet-v7
+      it is the smallest per-pixel sink and is not negative when every boundary candidate is
+      positive. Null under GGThreshold and legacy-v3. */
   readonly minLocalSurfaceExchangeDiagnostic: number | null;
 }
 
@@ -72,7 +75,8 @@ export interface LedgerReport {
   /** LK: kinetic fill actually PLACED, ice-cell units. It is the deposited part of the
       computed demand; fillLedgerIceCells + saturationClippedFill equals the computed
       selected surface policy's Hertz-Knudsen kinetic demand exactly (§4.4 component 4):
-      per boundary pixel under aggregate v4, per contact under legacy v3. The clipping term is
+      per boundary pixel under aggregate v4, per contact under legacy v3, per boundary pixel over
+      its facet area under balance-hv-facet-v7. The clipping term is
       recorded UNAPPLIED numerical excess, not deposited ice or physical uptake. Null for GG. */
   readonly fillLedgerIceCells: number | null;
   /** LK: the PLACED fill in vapor-ledger units. Fixed-temperature runs equal

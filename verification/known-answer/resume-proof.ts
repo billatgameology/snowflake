@@ -4,11 +4,15 @@
 // starts a row, kills the process after its first saved field, starts the same command again and
 // compares the finished row with an uninterrupted run of the same row.
 //
-//   node verification/known-answer/resume-proof.ts <row> --out <proof dir> --compare <dir with the uninterrupted row>
+//   node verification/known-answer/resume-proof.ts <row> --out <proof dir> --compare <dir with the uninterrupted row> [--policy <name>]
+//
+// --policy is passed through to both runs of the row command; without it the row is the
+// registered aggregate-hv-g1h1-v6 row, as before. The proof records the policy both rows name.
 
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { isKnownAnswerPolicy, KNOWN_ANSWER_DEFAULT_POLICY, KNOWN_ANSWER_POLICIES } from "./static-solve.ts";
 
 const id = process.argv[2];
 function option(name: string): string {
@@ -26,8 +30,16 @@ const finalPath = join(directory, `${id}.lattice.json`);
 const stagePath = join(directory, `${id}.stage.json`);
 const proofPath = join(directory, `${id}.resume-proof.json`);
 if (existsSync(finalPath) || existsSync(proofPath)) throw new Error("proof directory already holds this row");
+const policyPosition = process.argv.indexOf("--policy");
+const policy = policyPosition === -1 ? KNOWN_ANSWER_DEFAULT_POLICY : process.argv[policyPosition + 1];
+if (!isKnownAnswerPolicy(policy)) {
+  throw new Error(`--policy must be one of ${KNOWN_ANSWER_POLICIES.join(", ")}; got ${String(policy)}`);
+}
 
-const args = ["verification/known-answer/main.ts", "lattice", id, "--out", outputDirectory, "--chunk", "250", "--stage-seconds", "2"];
+const args = [
+  "verification/known-answer/main.ts", "lattice", id, "--out", outputDirectory, "--chunk", "250", "--stage-seconds", "2",
+  ...(policy === KNOWN_ANSWER_DEFAULT_POLICY ? [] : ["--policy", policy]),
+];
 const command = `node ${args.join(" ")}`;
 
 const first = spawn(process.execPath, args, { stdio: "ignore" });
@@ -46,17 +58,31 @@ first.on("exit", (code, signal) => {
   if (second.status !== 0) throw new Error(`the restarted process exited ${String(second.status)}`);
   const resumed = JSON.parse(readFileSync(finalPath, "utf8"));
   const whole = JSON.parse(readFileSync(join(compareDirectory, `${id}.lattice.json`), "utf8"));
-  const pick = (row: { relaxation: { totalSweeps: number }; totals: { transportPerSweep: number; alphaHKSigmaSum: number } }) => ({
+  const pick = (row: {
+    relaxation: { totalSweeps: number };
+    totals: { transportPerSweep: number; alphaHKSigmaSum: number; balance?: { areaWeightedAlphaHKSigmaSum: number } };
+  }) => ({
     totalSweeps: row.relaxation.totalSweeps,
     transportPerSweep: row.totals.transportPerSweep,
     alphaHKSigmaSum: row.totals.alphaHKSigmaSum,
+    // balance-hv-facet-v7 rows only: the growth total's raw sum under that policy.
+    ...(row.totals.balance === undefined
+      ? {}
+      : { areaWeightedAlphaHKSigmaSum: row.totals.balance.areaWeightedAlphaHKSigmaSum }),
   });
   const a = pick(resumed);
   const b = pick(whole);
+  // Both rows must name the requested policy, in both places a row names it.
+  const policyOf = (row: { conditions?: { surfacePolicy?: unknown }; solver?: { surfacePolicy?: unknown } }): unknown =>
+    row.conditions?.surfacePolicy === row.solver?.surfacePolicy ? row.conditions?.surfacePolicy : null;
+  const samePolicy = policyOf(resumed) === policy && policyOf(whole) === policy;
   const identical =
+    samePolicy &&
     a.totalSweeps === b.totalSweeps &&
     a.transportPerSweep === b.transportPerSweep &&
-    a.alphaHKSigmaSum === b.alphaHKSigmaSum;
+    a.alphaHKSigmaSum === b.alphaHKSigmaSum &&
+    a.areaWeightedAlphaHKSigmaSum === b.areaWeightedAlphaHKSigmaSum &&
+    (policy === KNOWN_ANSWER_DEFAULT_POLICY) === (a.areaWeightedAlphaHKSigmaSum === undefined);
   // A restart that ignored the saved field and recomputed from the start would also be
   // bit-identical. The proof therefore also requires that the finished row records exactly one
   // resume, at the sweep count of the field that was on disk when the first process was killed.
@@ -75,6 +101,8 @@ first.on("exit", (code, signal) => {
     testMode: resumed.testMode,
     hooks: resumed.hooks,
     id,
+    // Recorded for rows of a named policy; the registered v6 proof keeps its committed keys.
+    ...(policy === KNOWN_ANSWER_DEFAULT_POLICY ? {} : { surfacePolicy: policy }),
     command,
     firstProcess: { exitCode: code, signal, killedAfterSavedFieldAtSweeps: stage.sweeps },
     restartedWithSameCommand: true,

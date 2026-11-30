@@ -67,6 +67,7 @@ import {
   pecletUpperBound,
   symmetryError,
   totalMass,
+  usesBoundaryPixelBalance,
   validateParams,
   GG_PRESETS,
   type Dims,
@@ -553,6 +554,16 @@ function parseLKArgs(argv: string[]): GrowLKOptions {
         const policy = value();
         if (!isLKSurfacePolicy(policy)) {
           throw new Error(`--surface-policy is invalid: ${policy}`);
+        }
+        if (usesBoundaryPixelBalance(policy)) {
+          // ADR 0064 item 8 and charter v1.33: a growth run under the balance policy is allowed
+          // only from a roster with a matched v6 control registered in the program plan. Until
+          // one exists this flag is not a route to it; that roster's change lifts this refusal.
+          throw new Error(
+            `--surface-policy ${policy} has no registered runner protocol: ADR 0064 allows a ` +
+              "growth run under it only from a roster with a matched v6 control registered in " +
+              "the program plan",
+          );
         }
         options.surfacePolicy = policy;
         break;

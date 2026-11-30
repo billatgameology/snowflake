@@ -490,6 +490,7 @@ Lessons and traps for whoever implements it (Rule 2):
 | A live audit of core's exports | `runner/test/phase10-c0v-s6-radial.test.ts` audits every module the core index exports and refuses `process`, `module`, `constructor`, `Reflect`, `require`, any `node:` import and the test-hook names | `runner/src/phase10-c0v-s6-import-audit.ts` | The new core module uses none of them; the test passes unmodified |
 | Symmetry lost in evaluated arithmetic | Gather-order reductions under v4 and v5 | Decisions 0023 and 0024 | The policy's boundary update reads one cell; the existing largest-step symmetry test is repeated under it |
 | Reporting a property the rule guarantees as a result | Growth equal to transport is true by construction | Rule 9 | Acceptance is against the independent references, not against that equality |
+| A vapor pocket decaying to the smallest doubles in a long growth run | The damped boundary solve throws "did not converge" when a candidate a few units above the smallest double meets a coefficient that steps from 1 to 0 at zero, as the rough class does, on a coarse grid. It ended an archived v6 run ([terminal readout](../../evidence/bld-growth-dynamics-2026-10-21/terminal-readout.json), "sigma_b 1e-323 vs iterate 0"), and the balance policy inherits it because the record's item 2 has it use the same solve and residual check (found 2026-11-30 by a reader's hand trace, then executed) | That readout; `solver-cpu/test/lk-balance-policy.test.ts`, "inherits the aggregate solve's loud failure" | The test shows a named throw under both policies at `Δx/X_0` 35 and a clean solve at 2.45, never a stored wrong value. It cannot arise in the static rows. The record that registers the first long growth roster under the policy has to say what a run does when it meets it |
 
 #### WP1b protocol (registered 2026-11-30, after acceptance and before any solver code or run under the policy)
 
@@ -1238,6 +1239,19 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   passages outside the record's list that describe the aggregate policies as the only ones
   (two glossary entries and one sentence of chapter 22); they are left for the commit that
   lands the code, when what they should say is settled.
+- **2026-11-30, WP1b implementation committed, before any registered row.** It follows protocol
+  items 0 to 2, with small additions, none of which changes the rule, the criteria or the
+  forecasts. The area negative controls sit in their own test file,
+  `solver-cpu/test/lk-balance-policy-negative-controls.test.ts`, because the module replacement
+  they use applies to a whole file. After a reader's completeness pass over the map, the decode
+  side of both resume formats and the second direction of the GPU conversion each gained a
+  refusal case with its control, where the protocol named only the exports and one GPU case.
+  A third glossary entry (surface policy) is scoped beside the two named, and chapter 22's line
+  citation, already stale, is replaced by the function's name. One inherited limit of the
+  boundary solve is recorded by an executed test and in WP1b's traps table (the last row).
+  The same pass named three live checks the map had not listed: the workpack's text rule for
+  `solver-cpu/src`, the suite-shape pins, and that manifest-listed evidence must be staged.
+  None fails.
 
 ## Open questions
 

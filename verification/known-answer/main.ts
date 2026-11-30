@@ -3,27 +3,46 @@
 // Node import in its source or tests.
 //
 //   node verification/known-answer/main.ts list
-//   node verification/known-answer/main.ts lattice <row> --out <dir> [--chunk <sweeps>] [--stage-seconds <s>]
+//   node verification/known-answer/main.ts lattice <row> --out <dir> [--policy <name>] [--chunk <sweeps>] [--stage-seconds <s>]
 //   node verification/known-answer/main.ts reference <row> --out <dir> [--walkers <n>]
-//   node verification/known-answer/main.ts table --in <dir> --out <file>
+//   node verification/known-answer/main.ts table --in <dir> --out <file> [--policy <name>] [--references <dir>]
+//   node verification/known-answer/main.ts acceptance --table <file> --control <file> --out <file> [--probe <file>]
 //
 // A lattice row restarted with the same command resumes from its last saved field: the field is
 // the whole state of the relaxation, and a hooked solver refuses every resume export, so this
 // harness-owned staging is the only restart path. Finished files are never overwritten.
+//
+// --policy is one of the two surface policies the harness admits (WP1b protocol, item 4). Without
+// it every command means the registered aggregate-hv-g1h1-v6, so the commands recorded for WP1
+// mean what they meant. Rows of the two policies go to different directories: a row will not
+// resume from a stage of another policy, and a table refuses a directory that holds a lattice
+// row of any policy but its own.
 
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isCliEntry } from "../../scripts/cli-entry.ts";
+import { assessAcceptance, CONTROL_TABLE_SHA256, probeSingleTotalsFromSummary } from "./acceptance.ts";
 import { KNOWN_ANSWER_CASES, knownAnswerCase } from "./cases.ts";
 import { computeReference, DEFAULT_REFERENCE_OPTIONS, type ReferenceRow } from "./reference.ts";
 import {
   buildCase,
   fieldSnapshot,
+  isKnownAnswerPolicy,
   readStaticTotals,
   relaxInChunks,
   restoreField,
+  KNOWN_ANSWER_DEFAULT_POLICY,
+  KNOWN_ANSWER_POLICIES,
+  type KnownAnswerPolicy,
 } from "./static-solve.ts";
-import { assembleLatticeRow, assembleTable, type LatticeRow } from "./table.ts";
+import {
+  assembleLatticeRow,
+  assembleTable,
+  assertSinglePolicy,
+  type KnownAnswerTable,
+  type LatticeRow,
+} from "./table.ts";
 
 interface Stage {
   readonly id: string;
@@ -33,6 +52,21 @@ interface Stage {
   readonly wallSecondsBefore: number;
   readonly startedAt: string;
   readonly resumedAtSweeps: readonly number[];
+  /**
+   * The surface policy the saved field was relaxed under. Absent on a stage written before the
+   * harness took a policy, which can only be the registered v6.
+   */
+  readonly surfacePolicy?: string;
+}
+
+/** The --policy option, checked against the harness's two admitted policies; v6 when absent. */
+function policyOption(args: readonly string[]): KnownAnswerPolicy {
+  const text = option(args, "--policy");
+  if (text === undefined) return KNOWN_ANSWER_DEFAULT_POLICY;
+  if (!isKnownAnswerPolicy(text)) {
+    throw new Error(`--policy must be one of ${KNOWN_ANSWER_POLICIES.join(", ")}; got ${text}`);
+  }
+  return text;
 }
 
 function option(args: readonly string[], name: string): string | undefined {
@@ -113,13 +147,25 @@ function runLatticeLocked(args: readonly string[]): void {
   const chunkSweeps = positiveInteger(option(args, "--chunk") ?? "2000", "--chunk");
   const stageSeconds = positiveInteger(option(args, "--stage-seconds") ?? "300", "--stage-seconds");
   const maxSweeps = positiveInteger(option(args, "--max-sweeps") ?? "2000000", "--max-sweeps");
+  const policy = policyOption(args);
   mkdirSync(directory, { recursive: true });
   const finalPath = join(directory, `${id}.lattice.json`);
   const stagePath = join(directory, `${id}.stage.json`);
   const fieldPrefix = `${id}.stage-`;
   if (existsSync(finalPath)) throw new Error(`refusing to overwrite ${finalPath}`);
+  // One directory, one policy: a finished row of another policy here means the wrong --out.
+  for (const name of readdirSync(directory).sort()) {
+    if (!name.endsWith(".lattice.json")) continue;
+    const other = JSON.parse(readFileSync(join(directory, name), "utf8")) as LatticeRow;
+    const otherPolicy: unknown = other.conditions?.surfacePolicy;
+    if (otherPolicy !== policy) {
+      throw new Error(
+        `${directory} holds ${name} of surface policy ${String(otherPolicy)}; rows of ${policy} go to their own directory`,
+      );
+    }
+  }
 
-  const built = buildCase(row, chunkSweeps);
+  const built = buildCase(row, chunkSweeps, policy);
   let sweepsDone = 0;
   let wallSecondsBefore = 0;
   let startedAt = new Date().toISOString();
@@ -128,6 +174,13 @@ function runLatticeLocked(args: readonly string[]): void {
   if (existsSync(stagePath)) {
     const stage = JSON.parse(readFileSync(stagePath, "utf8")) as Stage;
     if (stage.id !== id) throw new Error("stage file belongs to another row");
+    const stagePolicy = stage.surfacePolicy ?? KNOWN_ANSWER_DEFAULT_POLICY;
+    if (stagePolicy !== policy) {
+      throw new Error(
+        `stage file ${stagePath} was saved under surface policy ${stagePolicy}; this run is ${policy}. ` +
+          "A row does not resume from a field of another policy.",
+      );
+    }
     const bytes = readFileSync(join(directory, stage.fieldFile));
     const field = new Float64Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
     restoreField(built.solver, field);
@@ -162,6 +215,7 @@ function runLatticeLocked(args: readonly string[]): void {
         wallSecondsBefore: elapsed(),
         startedAt,
         resumedAtSweeps,
+        surfacePolicy: policy,
       };
       writeJsonAtomic(stagePath, stage);
       if (currentFieldFile !== null && currentFieldFile !== fieldFile) {
@@ -190,9 +244,9 @@ function runLatticeLocked(args: readonly string[]): void {
   }
   process.stdout.write(
     totals === null
-      ? `${id}: NOT CONVERGED after ${outcome.totalSweeps} sweeps\n`
+      ? `${id}: NOT CONVERGED after ${outcome.totalSweeps} sweeps (${policy})\n`
       : `${id}: converged in ${outcome.totalSweeps} sweeps; transport ${totals.transportCapacitanceCells} cells, ` +
-          `growth ${totals.growthCapacitanceCells} cells\n`,
+          `growth ${totals.growthCapacitanceCells} cells (${policy})\n`,
   );
   if (totals === null) process.exitCode = 2;
 }
@@ -233,6 +287,11 @@ function runReferenceLocked(args: readonly string[]): void {
 function runTable(args: readonly string[]): void {
   const directory = resolve(requiredOption(args, "--in"));
   const outputPath = resolve(requiredOption(args, "--out"));
+  const policy = policyOption(args);
+  // References do not depend on the surface policy, so a table of another policy may take the
+  // committed ones from where they are instead of a copy (WP1b protocol, item 3).
+  const referencesText = option(args, "--references");
+  const referenceDirectory = referencesText === undefined ? directory : resolve(referencesText);
   if (existsSync(outputPath)) throw new Error(`refusing to overwrite ${outputPath}`);
   const latticeRows = new Map<string, LatticeRow>();
   const referenceRows = new Map<string, ReferenceRow>();
@@ -241,18 +300,80 @@ function runTable(args: readonly string[]): void {
       const row = JSON.parse(readFileSync(join(directory, name), "utf8")) as LatticeRow;
       if (`${row.id}.lattice.json` !== name) throw new Error(`${name} holds another row's id`);
       latticeRows.set(row.id, row);
-    } else if (name.endsWith(".reference.json")) {
-      const row = JSON.parse(readFileSync(join(directory, name), "utf8")) as ReferenceRow;
+    }
+  }
+  for (const name of readdirSync(referenceDirectory).sort()) {
+    if (name.endsWith(".reference.json")) {
+      const row = JSON.parse(readFileSync(join(referenceDirectory, name), "utf8")) as ReferenceRow;
       if (`${row.id}.reference.json` !== name) throw new Error(`${name} holds another row's id`);
       referenceRows.set(row.id, row);
     }
   }
-  const table = assembleTable(latticeRows, referenceRows);
+  // A directory that holds a lattice row of any other policy gets no table at all.
+  assertSinglePolicy(latticeRows, policy);
+  const table = assembleTable(latticeRows, referenceRows, policy);
   writeNew(outputPath, `${JSON.stringify(table, null, 1)}\n`);
   process.stdout.write(
-    `table: ${table.rows.length} of ${table.registeredRows} rows scored, ${table.problems.length} refused, ` +
+    `table (${policy}): ${table.rows.length} of ${table.registeredRows} rows scored, ${table.problems.length} refused, ` +
       `${table.missing.length} missing; G2 complete ${String(table.gateG2.complete)}\n`,
   );
+  // A table of the new policy exists to be read by the acceptance step, which needs every row.
+  if (policy !== KNOWN_ANSWER_DEFAULT_POLICY && (table.problems.length > 0 || table.missing.length > 0)) {
+    process.exitCode = 3;
+  }
+}
+
+/**
+ * The acceptance reading (decision 0064 item 7; WP1b protocol items 6 to 8): two finished tables
+ * in, one report out. The control must be the committed v6 table, identified by its digest.
+ */
+function runAcceptance(args: readonly string[]): void {
+  const tablePath = resolve(requiredOption(args, "--table"));
+  const controlPath = resolve(requiredOption(args, "--control"));
+  const outputPath = resolve(requiredOption(args, "--out"));
+  const probeText = option(args, "--probe");
+  if (existsSync(outputPath)) throw new Error(`refusing to overwrite ${outputPath}`);
+  const digest = (path: string): { bytes: number; sha256: string } => {
+    const bytes = readFileSync(path);
+    return { bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") };
+  };
+  const controlIdentity = digest(controlPath);
+  if (controlIdentity.sha256 !== CONTROL_TABLE_SHA256) {
+    throw new Error(
+      `--control is not the committed v6 table: sha256 ${controlIdentity.sha256}, expected ${CONTROL_TABLE_SHA256}`,
+    );
+  }
+  const table = JSON.parse(readFileSync(tablePath, "utf8")) as KnownAnswerTable;
+  const control = JSON.parse(readFileSync(controlPath, "utf8")) as KnownAnswerTable;
+  const probe =
+    probeText === undefined
+      ? null
+      : probeSingleTotalsFromSummary(JSON.parse(readFileSync(resolve(probeText), "utf8")));
+  const report = assessAcceptance(table, control, probe);
+  const output = {
+    ...report,
+    inputs: {
+      table: { path: requiredOption(args, "--table"), ...digest(tablePath) },
+      control: { path: requiredOption(args, "--control"), ...controlIdentity },
+      probe: probeText === undefined ? null : { path: probeText, ...digest(resolve(probeText)) },
+    },
+    command: `node verification/known-answer/main.ts acceptance ${args.join(" ")}`,
+  };
+  writeNew(outputPath, `${JSON.stringify(output, null, 1)}\n`);
+  const verdict = (name: string, result: { passed: boolean; detail: string }): string =>
+    `  ${name}: ${result.passed ? "met" : "NOT MET"} (${result.detail})\n`;
+  process.stdout.write(
+    `acceptance (${report.surfacePolicy} against ${report.controlPolicy}): preconditions ` +
+      `${report.preconditions.met ? "met" : `NOT MET: ${report.preconditions.problems.join("; ")}`}\n` +
+      verdict("code is the rule, growth equals transport", report.codeIsTheRule.growthEqualsTransport) +
+      verdict("code is the rule, references reused", report.codeIsTheRule.referencesReused) +
+      verdict("(a) no regression of the field", report.criteria.a) +
+      verdict("(b) absolute bound", report.criteria.b) +
+      verdict("(c) registered trend", report.criteria.c) +
+      `  G2 (reported, not a criterion): worst band ${String(report.gateG2.worstBand)}, verdict ${String(report.gateG2.verdict)}\n` +
+      report.forecasts.map((mark) => `  ${mark.id}: ${mark.outcome} (${mark.detail})\n`).join(""),
+  );
+  if (!report.criteria.allPassed) process.exitCode = 4;
 }
 
 export function knownAnswerCli(argv: readonly string[]): void {
@@ -274,8 +395,15 @@ export function knownAnswerCli(argv: readonly string[]): void {
     case "table":
       runTable(rest);
       return;
+    case "acceptance":
+      runAcceptance(rest);
+      return;
     default:
-      throw new Error("usage: main.ts list | lattice <row> --out <dir> | reference <row> --out <dir> | table --in <dir> --out <file>");
+      throw new Error(
+        "usage: main.ts list | lattice <row> --out <dir> [--policy <name>] | reference <row> --out <dir> | " +
+          "table --in <dir> --out <file> [--policy <name>] [--references <dir>] | " +
+          "acceptance --table <file> --control <file> --out <file> [--probe <file>]",
+      );
   }
 }
 

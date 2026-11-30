@@ -374,8 +374,11 @@
         injection minus exchange. The form below has three. The third term was added four days
         later by ADR 0013, and it applies only to the newer aggregate policies &mdash;
         <code>aggregate-hv-g1h1-v5</code> when ADR 0013 was written, and its successor
-        <code>aggregate-hv-g1h1-v6</code> since. One function decides, so a later policy cannot be
-        added at one branch and missed at another (<code>core/src/libbrecht.ts:187&ndash;188</code>).
+        <code>aggregate-hv-g1h1-v6</code> since &mdash; and to one policy added after every run in
+        this chapter, <code>balance-hv-facet-v7</code> (ADR&nbsp;0064: opt-in, development evidence
+        only). One function decides, so a later policy cannot be added at one branch and missed at
+        another (<code>metersSmootherDrift</code>; since ADR&nbsp;0064 the solver reaches it through
+        <code>core/src/surface-policy.ts</code>).
         Results that had already been run keep the rule they ran
         under: &ldquo;<code>legacy-v3</code> and <code>aggregate-hv-g1h1-v4</code> retain the
         original two-term identity and report no smoother-drift term. Phase 4's completed v4

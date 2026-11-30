@@ -19,11 +19,19 @@
 //             no physical time in it. It equals the strength of the field's 1/rho term.
 //  growth     the kinetic demand alphaHK * vKin * sigma_b / dx summed over boundary cells, times
 //             the site volume: the volume rate the interface update credits, before clipping
-//             and hole filling. It is NOT the vapor the field removes; the two are equal only on
-//             an infinite flat basal facet (and differ by 4/3 on an infinite flat prism facet).
+//             and hole filling. Under aggregate-hv-g1h1-v6 it is NOT the vapor the field removes;
+//             the two are equal only on an infinite flat basal facet (and differ by 4/3 on an
+//             infinite flat prism facet).
 //
 // Both are reported as a capacitance in cells, C = (volume rate) / (4 pi x0 vKin sigmaInfinity dx),
 // so that a perfect-absorber sphere of radius R cells in free space would read R.
+//
+// A row names its surface policy (WP1b protocol, item 4). Two are admitted: the registered
+// aggregate-hv-g1h1-v6, whose rows keep the form above, and decision 0064's balance-hv-facet-v7.
+// Under the balance policy each boundary cell fills at A_b * alphaHK * vKin * sigma_b / dx, with
+// A_b = 2/sqrt(3) where (n_T, n_Z) = (2, 0) and 1 elsewhere, so the growth total is the
+// area-weighted sum, and by the policy's own identity it equals the transport total. That
+// equality is a check that the code is the rule, never a result.
 
 import { coordsOf, domainCenter, type Dims } from "@vcc/core";
 import { LKSolver, type LKSolverOptions, type RelaxationReport } from "@vcc/solver-cpu";
@@ -48,6 +56,42 @@ export const KNOWN_ANSWER_CONDITIONS = {
   rngSeed: 1,
   noiseEpsilon: 0,
 } as const;
+
+/** The registered WP1 policy and decision 0064's. The harness admits no other (WP1b protocol, item 4). */
+export const KNOWN_ANSWER_POLICIES = ["aggregate-hv-g1h1-v6", "balance-hv-facet-v7"] as const;
+export type KnownAnswerPolicy = (typeof KNOWN_ANSWER_POLICIES)[number];
+export const KNOWN_ANSWER_DEFAULT_POLICY = "aggregate-hv-g1h1-v6" as const;
+export const KNOWN_ANSWER_BALANCE_POLICY = "balance-hv-facet-v7" as const;
+
+export function isKnownAnswerPolicy(value: unknown): value is KnownAnswerPolicy {
+  return value === KNOWN_ANSWER_DEFAULT_POLICY || value === KNOWN_ANSWER_BALANCE_POLICY;
+}
+
+export type KnownAnswerConditions = Omit<typeof KNOWN_ANSWER_CONDITIONS, "surfacePolicy"> & {
+  readonly surfacePolicy: KnownAnswerPolicy;
+};
+
+/**
+ * Registered conditions of one admitted policy: the WP1 conditions with the surface policy
+ * replaced and nothing else (WP1b protocol, item 3). The key order is the registered one, which
+ * the table step compares by its JSON form. For v6 this is the registered object itself.
+ */
+export function knownAnswerConditions(policy: KnownAnswerPolicy): KnownAnswerConditions {
+  if (!isKnownAnswerPolicy(policy)) {
+    throw new Error(`surface policy ${String(policy)} is not admitted by the known-answer harness`);
+  }
+  if (policy === KNOWN_ANSWER_DEFAULT_POLICY) return KNOWN_ANSWER_CONDITIONS;
+  return { ...KNOWN_ANSWER_CONDITIONS, surfacePolicy: policy };
+}
+
+/**
+ * Facet area A_b of a boundary cell under balance-hv-facet-v7, in basal faces, from its raw
+ * neighbour counts. Written out here from the registered rule (decision 0064 item 3) and not
+ * imported, so the harness does not take the solver's or core's word for it.
+ */
+export function harnessFacetArea(nT: number, nZ: number): number {
+  return nT === 2 && nZ === 0 ? 2 / Math.sqrt(3) : 1;
+}
 
 /** Transport factor: per-sweep diffusivity (3/14) over site volume (sqrt(3)/2). */
 export const TRANSPORT_FACTOR = Math.sqrt(3) / 7;
@@ -82,11 +126,19 @@ export function caseDims(staticCase: StaticCase): Dims {
   return { nx: n, ny: n, nz: n };
 }
 
-/** Build the solver for one case. `chunkSweeps` is the most sweeps one relaxField call may take. */
-export function buildCase(staticCase: StaticCase, chunkSweeps: number): BuiltCase {
+/**
+ * Build the solver for one case. `chunkSweeps` is the most sweeps one relaxField call may take.
+ * The policy defaults to the registered WP1 policy, so every existing call builds what it built.
+ */
+export function buildCase(
+  staticCase: StaticCase,
+  chunkSweeps: number,
+  policy: KnownAnswerPolicy = KNOWN_ANSWER_DEFAULT_POLICY,
+): BuiltCase {
   if (!Number.isSafeInteger(chunkSweeps) || chunkSweeps <= 0) {
     throw new Error("chunk size must be a positive integer");
   }
+  const conditions = knownAnswerConditions(policy);
   const alphaHKConstant = staticCase.alphaHKConstant;
   if (!(alphaHKConstant > 0 && alphaHKConstant <= 1)) {
     throw new Error("constant alphaHK must lie in (0, 1]");
@@ -101,7 +153,7 @@ export function buildCase(staticCase: StaticCase, chunkSweeps: number): BuiltCas
       : { seedRadius: null, testExtraSeedSites: shapeSites(dims, center, shape) };
   if (shape.kind !== "hexPrism") hooks.push("testExtraSeedSites");
   const solver = new LKSolver({
-    surfacePolicy: KNOWN_ANSWER_CONDITIONS.surfacePolicy,
+    surfacePolicy: conditions.surfacePolicy,
     dims,
     center,
     domain: KNOWN_ANSWER_CONDITIONS.domain,
@@ -200,6 +252,31 @@ export interface StaticReadout {
   readonly boundaryCensus: Readonly<Record<string, number>>;
   /** Distance of boundary-cell centres from the centre site, in cells. */
   readonly boundaryRadius: { readonly mean: number; readonly min: number; readonly max: number };
+  /** balance-hv-facet-v7 rows only. Absent on aggregate-hv-g1h1-v6 rows, whose form is unchanged. */
+  readonly balance?: BalanceReadout;
+}
+
+/** What a balance-hv-facet-v7 row records beyond the two totals (WP1b protocol, item 4). */
+export interface BalanceReadout {
+  /**
+   * Sum over boundary cells of alphaHK_b * sigma_b, one entry per (n_T, n_Z) class, keys in
+   * sorted order. The table step weights these by A_b for itself.
+   */
+  readonly alphaHKSigmaSumByClass: Readonly<Record<string, number>>;
+  /** Those sums weighted by this module's A_b, added in sorted key order: the growth total's raw sum. */
+  readonly areaWeightedAlphaHKSigmaSum: number;
+  /** Boundary cells where the solver's facet area is not this module's. Must be zero. */
+  readonly facetAreaMismatchCells: number;
+  /**
+   * Largest |rebuilt exchange - (3/14)(dx/X_0) A_b alphaHK_b sigma_b| over the rebuilt candidate.
+   * A diagnostic: the candidate is rebuilt from the converged field, one sweep after the solver's
+   * own, so it carries the last sweep's change and not only rounding.
+   */
+  readonly maxIdentityResidualOverCandidate: number;
+  /** Smallest rebuilt local exchange (rebuilt candidate minus boundary value). Diagnostic. */
+  readonly minRebuiltLocalExchange: number;
+  /** Boundary cells whose rebuilt exchange is negative. Diagnostic. */
+  readonly negativeRebuiltExchangeCells: number;
 }
 
 /**
@@ -268,13 +345,25 @@ export function readStaticTotals(
   let radiusMin = Infinity;
   let radiusMax = 0;
   const census: Record<string, number> = {};
+  // balance-hv-facet-v7 only. Under v6 none of this is touched and the sums above keep their
+  // statements and their order, so a v6 row is bit for bit what it was.
+  const balancePolicy = solver.surfacePolicy === KNOWN_ANSWER_BALANCE_POLICY;
+  const cellOverKineticLength = solver.dxM / solver.x0M;
+  const classSums: Record<string, number> = {};
+  let facetAreaMismatchCells = 0;
+  let maxIdentityResidualOverCandidate = 0;
+  let minRebuiltLocalExchange = Infinity;
+  let negativeRebuiltExchangeCells = 0;
   for (const cell of boundary) {
-    const state = solver.boundaryState(cell);
+    const balanceState = balancePolicy ? solver.balanceBoundaryState(cell) : null;
+    const state = balanceState ?? solver.boundaryState(cell);
     if (state.alphaHKBoundary !== alphaHKConstant) bypassed++;
     if (state.sigmaBoundary !== sigma[cell]) {
       throw new Error("the stored field does not hold the imposed boundary value");
     }
-    transportPerSweep += smoothed(cell) - state.sigmaBoundary;
+    const candidate = smoothed(cell);
+    const localExchange = candidate - state.sigmaBoundary;
+    transportPerSweep += localExchange;
     alphaHKSigmaSum += state.alphaHKBoundary * state.sigmaBoundary;
     sigmaSum += state.sigmaBoundary;
     if (state.sigmaBoundary < minSigma) minSigma = state.sigmaBoundary;
@@ -282,6 +371,17 @@ export function readStaticTotals(
     const [nT, nZ] = solver.neighborCounts(cell);
     const key = `${nT},${nZ}`;
     census[key] = (census[key] ?? 0) + 1;
+    if (balanceState !== null) {
+      const area = harnessFacetArea(nT, nZ);
+      if (balanceState.facetArea !== area) facetAreaMismatchCells++;
+      classSums[key] = (classSums[key] ?? 0) + state.alphaHKBoundary * state.sigmaBoundary;
+      const demand =
+        (3 / 14) * cellOverKineticLength * area * state.alphaHKBoundary * state.sigmaBoundary;
+      const residual = Math.abs(localExchange - demand) / Math.abs(candidate);
+      if (residual > maxIdentityResidualOverCandidate) maxIdentityResidualOverCandidate = residual;
+      if (localExchange < minRebuiltLocalExchange) minRebuiltLocalExchange = localExchange;
+      if (localExchange < 0) negativeRebuiltExchangeCells++;
+    }
     const [i, j, k] = coordsOf(built.dims, cell);
     const radius = Math.sqrt(
       inPlaneSquared(i - built.center[0], j - built.center[1]) + (k - built.center[2]) ** 2,
@@ -291,11 +391,34 @@ export function readStaticTotals(
     if (radius > radiusMax) radiusMax = radius;
   }
 
+  // The growth total's raw sum. v6: the unweighted sum, as registered. Balance: the per-class
+  // sums weighted by A_b, added in sorted key order so the table step can repeat the addition.
+  let growthSum = alphaHKSigmaSum;
+  let balance: BalanceReadout | null = null;
+  if (balancePolicy) {
+    const alphaHKSigmaSumByClass: Record<string, number> = {};
+    let areaWeightedAlphaHKSigmaSum = 0;
+    for (const key of Object.keys(classSums).sort()) {
+      alphaHKSigmaSumByClass[key] = classSums[key];
+      const [nT, nZ] = key.split(",").map(Number);
+      areaWeightedAlphaHKSigmaSum += harnessFacetArea(nT, nZ) * classSums[key];
+    }
+    growthSum = areaWeightedAlphaHKSigmaSum;
+    balance = {
+      alphaHKSigmaSumByClass,
+      areaWeightedAlphaHKSigmaSum,
+      facetAreaMismatchCells,
+      maxIdentityResidualOverCandidate,
+      minRebuiltLocalExchange,
+      negativeRebuiltExchangeCells,
+    };
+  }
+
   const sigmaInfinity = solver.sigmaInfinity;
   const ratio = solver.dxM / solver.x0M;
   const transportCapacitanceCells = transportPerSweep / (TRANSPORT_FACTOR * 4 * Math.PI * sigmaInfinity);
   const growthCapacitanceCells =
-    (SITE_VOLUME_CELLS * ratio * alphaHKSigmaSum) / (4 * Math.PI * sigmaInfinity);
+    (SITE_VOLUME_CELLS * ratio * growthSum) / (4 * Math.PI * sigmaInfinity);
   const rateScale = 4 * Math.PI * solver.x0M * solver.vKinMS * sigmaInfinity * solver.dxM;
   return {
     transportPerSweep,
@@ -320,5 +443,6 @@ export function readStaticTotals(
     overrideBypassedCells: bypassed,
     boundaryCensus: census,
     boundaryRadius: { mean: radiusSum / boundary.length, min: radiusMin, max: radiusMax },
+    ...(balance === null ? {} : { balance }),
   };
 }

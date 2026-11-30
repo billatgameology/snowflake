@@ -9,14 +9,33 @@ import { KNOWN_ANSWER_CASES, type KnownAnswerCase } from "./cases.ts";
 import type { ReferenceRow } from "./reference.ts";
 import { shapeOffsets } from "./shapes.ts";
 import {
+  isKnownAnswerPolicy,
+  knownAnswerConditions,
+  KNOWN_ANSWER_BALANCE_POLICY,
   KNOWN_ANSWER_CLAIM_BOUNDARY,
-  KNOWN_ANSWER_CONDITIONS,
+  KNOWN_ANSWER_DEFAULT_POLICY,
   KNOWN_ANSWER_LABEL,
   type BuiltCase,
+  type KnownAnswerConditions,
   type KnownAnswerHook,
+  type KnownAnswerPolicy,
   type RelaxationOutcome,
   type StaticReadout,
 } from "./static-solve.ts";
+
+/**
+ * A row's schema follows its surface policy (WP1b protocol, item 4): the registered v6 rows keep
+ * the first schema and their committed form; a balance-hv-facet-v7 row is the second, which adds
+ * the balance readout.
+ */
+export const LATTICE_SCHEMA_V1 = "phase10-known-answer-lattice-v1" as const;
+export const LATTICE_SCHEMA_V2 = "phase10-known-answer-lattice-v2" as const;
+export const TABLE_SCHEMA_V1 = "phase10-known-answer-table-v1" as const;
+export const TABLE_SCHEMA_V2 = "phase10-known-answer-table-v2" as const;
+
+export function latticeSchemaFor(policy: KnownAnswerPolicy): typeof LATTICE_SCHEMA_V1 | typeof LATTICE_SCHEMA_V2 {
+  return policy === KNOWN_ANSWER_DEFAULT_POLICY ? LATTICE_SCHEMA_V1 : LATTICE_SCHEMA_V2;
+}
 
 export interface LatticeRunRecord {
   readonly command: string;
@@ -29,14 +48,14 @@ export interface LatticeRunRecord {
 }
 
 export interface LatticeRow {
-  readonly schema: "phase10-known-answer-lattice-v1";
+  readonly schema: typeof LATTICE_SCHEMA_V1 | typeof LATTICE_SCHEMA_V2;
   readonly label: typeof KNOWN_ANSWER_LABEL;
   readonly claimBoundary: string;
   readonly id: string;
   readonly case: KnownAnswerCase;
   readonly testMode: true;
   readonly hooks: readonly KnownAnswerHook[];
-  readonly conditions: typeof KNOWN_ANSWER_CONDITIONS;
+  readonly conditions: KnownAnswerConditions;
   readonly solver: {
     readonly surfacePolicy: string;
     readonly domain: string;
@@ -73,15 +92,20 @@ export function assembleLatticeRow(
   run: LatticeRunRecord,
 ): LatticeRow {
   const solver = built.solver;
+  // The policy is the solver's own record of what it ran, not a second argument that could differ.
+  const policy = solver.surfacePolicy;
+  if (!isKnownAnswerPolicy(policy)) {
+    throw new Error(`surface policy ${String(policy)} is not admitted by the known-answer harness`);
+  }
   return {
-    schema: "phase10-known-answer-lattice-v1",
+    schema: latticeSchemaFor(policy),
     label: KNOWN_ANSWER_LABEL,
     claimBoundary: KNOWN_ANSWER_CLAIM_BOUNDARY,
     id: row.id,
     case: row,
     testMode: true,
     hooks: built.hooks,
-    conditions: KNOWN_ANSWER_CONDITIONS,
+    conditions: knownAnswerConditions(policy),
     solver: {
       surfacePolicy: solver.surfacePolicy,
       domain: solver.domain,
@@ -112,6 +136,20 @@ export function assembleLatticeRow(
 
 /** Largest relative difference tolerated between the rebuilt exchange and the solver's diagnostic. */
 export const EXCHANGE_AGREEMENT_LIMIT = 1e-6;
+
+/**
+ * balance-hv-facet-v7: largest |growth / transport - 1| tolerated on a row (decision 0064 item 7,
+ * "to 1e-6 as the harness rebuilds the exchange from the stored field"; forecast F18).
+ */
+export const BALANCE_TOTALS_AGREEMENT_LIMIT = 1e-6;
+
+/**
+ * balance-hv-facet-v7: largest relative difference tolerated between the solver's last-sweep
+ * exchange and (3/14)(dx/X_0) times the area-weighted sum of the same sweep's stored pairs. Both
+ * sides come from one sweep, so the difference is rounding of two sums over the boundary and not
+ * the convergence tolerance.
+ */
+export const BALANCE_SINK_AGREEMENT_LIMIT = 1e-9;
 
 export type GateBand = "pass" | "recorded" | "stop-for-repair";
 
@@ -217,12 +255,25 @@ export function expectedHooks(row: KnownAnswerCase): readonly KnownAnswerHook[] 
  * row and stay the producer's: the residual of the last sweep and the count of boundary cells
  * where the coefficient override was bypassed.
  */
-export function joinRow(lattice: LatticeRow, reference: ReferenceRow): TableRow | RowProblem {
+export function joinRow(
+  lattice: LatticeRow,
+  reference: ReferenceRow,
+  policy: KnownAnswerPolicy = KNOWN_ANSWER_DEFAULT_POLICY,
+): TableRow | RowProblem {
   const id = lattice.id;
   const fail = (problem: string): RowProblem => ({ id, problem });
+  if (!isKnownAnswerPolicy(policy)) return fail("the table's surface policy is not admitted by the harness");
   if (reference.id !== id) return fail("reference row belongs to another id");
+  // A table is for one surface policy. A row that declares another is refused by name, before
+  // anything else about it is read (WP1b protocol, item 4).
+  const declaredPolicy: unknown = lattice.conditions?.surfacePolicy;
+  if (declaredPolicy !== policy) {
+    return fail(
+      `lattice row declares surface policy ${String(declaredPolicy)}; this table is registered for ${policy}`,
+    );
+  }
   if (
-    lattice.schema !== "phase10-known-answer-lattice-v1" ||
+    lattice.schema !== latticeSchemaFor(policy) ||
     reference.schema !== "phase10-known-answer-reference-v1"
   ) {
     return fail("schema is missing or unknown");
@@ -235,8 +286,8 @@ export function joinRow(lattice: LatticeRow, reference: ReferenceRow): TableRow 
     return fail("hooks are not the ones this row's shape needs");
   }
 
-  // Registered conditions, not the row's own copy of them.
-  const conditions = KNOWN_ANSWER_CONDITIONS;
+  // Registered conditions of the table's policy, not the row's own copy of them.
+  const conditions = knownAnswerConditions(policy);
   if (JSON.stringify(lattice.conditions) !== JSON.stringify(conditions)) {
     return fail("recorded conditions differ from the registered ones");
   }
@@ -309,15 +360,75 @@ export function joinRow(lattice: LatticeRow, reference: ReferenceRow): TableRow 
   const transportFactor = 3 / 14 / siteVolumeCells;
   const ratio = dxM / x0M;
   const fourPiSigma = 4 * Math.PI * conditions.sigmaInfinity;
+
+  // The growth total's raw sum. v6: the unweighted sum, H_b = 1. Balance: each (n_T, n_Z) class's
+  // stored sum weighted by A_b, with the area rule written out here and not taken from the row.
+  let growthSum = totals.alphaHKSigmaSum;
+  const balance = totals.balance;
+  if (policy === KNOWN_ANSWER_BALANCE_POLICY) {
+    if (balance === undefined || balance === null) return fail("balance row lacks its balance readout");
+    if (balance.facetAreaMismatchCells !== 0) {
+      return fail("the solver's facet area differs from the registered rule at a boundary cell");
+    }
+    const classKeys = Object.keys(balance.alphaHKSigmaSumByClass);
+    const censusKeys = Object.keys(totals.boundaryCensus).sort();
+    if (
+      JSON.stringify(classKeys) !== JSON.stringify([...classKeys].sort()) ||
+      JSON.stringify(classKeys) !== JSON.stringify(censusKeys)
+    ) {
+      return fail("per-class sums do not cover the boundary census in sorted order");
+    }
+    let weighted = 0;
+    let unweighted = 0;
+    for (const key of classKeys) {
+      const parts = key.split(",");
+      const nT = Number(parts[0]);
+      const nZ = Number(parts[1]);
+      if (parts.length !== 2 || !Number.isInteger(nT) || !Number.isInteger(nZ)) {
+        return fail("a per-class sum has a malformed class key");
+      }
+      const classSum = balance.alphaHKSigmaSumByClass[key];
+      if (!Number.isFinite(classSum) || classSum < 0) return fail("a per-class sum is not a finite non-negative number");
+      weighted += (nT === 2 && nZ === 0 ? 2 / Math.sqrt(3) : 1) * classSum;
+      unweighted += classSum;
+    }
+    if (
+      !sameWithin(weighted, balance.areaWeightedAlphaHKSigmaSum, 1e-12) ||
+      !sameWithin(unweighted, totals.alphaHKSigmaSum, 1e-12)
+    ) {
+      return fail("stored area-weighted sum does not follow from the per-class sums");
+    }
+    growthSum = weighted;
+  } else if (balance !== undefined) {
+    return fail("a row of the registered v6 policy carries a balance readout");
+  }
+
   const recomputed = {
     transport: totals.transportPerSweep / (transportFactor * fourPiSigma),
-    growth: (siteVolumeCells * ratio * totals.alphaHKSigmaSum) / fourPiSigma,
+    growth: (siteVolumeCells * ratio * growthSum) / fourPiSigma,
   };
   if (
     !sameWithin(recomputed.transport, totals.transportCapacitanceCells, 1e-12) ||
     !sameWithin(recomputed.growth, totals.growthCapacitanceCells, 1e-12)
   ) {
     return fail("stored capacitances do not follow from the stored sums");
+  }
+
+  if (policy === KNOWN_ANSWER_BALANCE_POLICY) {
+    // Checks that the code is the rule (decision 0064 item 7). None of them is a result.
+    const minimumLocal = report.minLocalSurfaceExchangeDiagnostic;
+    if (minimumLocal === null || !(minimumLocal >= 0)) {
+      return fail("a boundary cell had negative exchange in the last sweep under the balance policy");
+    }
+    // The solver's own last-sweep exchange against the summed kinetic sink of the same sweep.
+    const summedSink = (3 / 14) * ratio * growthSum;
+    if (!sameWithin(exchange, summedSink, BALANCE_SINK_AGREEMENT_LIMIT)) {
+      return fail("reported exchange differs from the summed kinetic sink under the balance policy");
+    }
+    // Growth against the transport total rebuilt from the stored field.
+    if (!(Math.abs(recomputed.growth / recomputed.transport - 1) <= BALANCE_TOTALS_AGREEMENT_LIMIT)) {
+      return fail("growth and transport differ under the balance policy");
+    }
   }
 
   // The registered reference route (protocol item 3), tied to the raw field it comes from.
@@ -427,9 +538,14 @@ export interface K4Pair {
 }
 
 export interface KnownAnswerTable {
-  readonly schema: "phase10-known-answer-table-v1";
+  readonly schema: typeof TABLE_SCHEMA_V1 | typeof TABLE_SCHEMA_V2;
   readonly label: typeof KNOWN_ANSWER_LABEL;
   readonly claimBoundary: string;
+  /**
+   * The table's surface policy. Present on the second schema only: the first schema is the
+   * registered WP1 table, which is aggregate-hv-g1h1-v6 by its protocol and keeps its committed keys.
+   */
+  readonly surfacePolicy?: KnownAnswerPolicy;
   readonly registeredRows: number;
   readonly rows: readonly TableRow[];
   readonly problems: readonly RowProblem[];
@@ -567,11 +683,55 @@ export function markForecasts(rows: readonly TableRow[], k4: readonly K4Pair[]):
   return marks;
 }
 
-/** Join every available pair and mark the gate and the forecasts. */
+/**
+ * The surface policy a lattice row declares, read from both places a row names it. Null when the
+ * two disagree or either is missing.
+ */
+export function declaredPolicy(lattice: LatticeRow): string | null {
+  const fromConditions: unknown = lattice.conditions?.surfacePolicy;
+  const fromSolver: unknown = lattice.solver?.surfacePolicy;
+  return typeof fromConditions === "string" && fromConditions === fromSolver ? fromConditions : null;
+}
+
+/**
+ * Refuse, by name, a set of lattice rows that is not all of one requested policy (WP1b protocol,
+ * item 4: "refuses a table that mixes policies"). Thrown, not recorded as row problems: a table
+ * assembled over the wrong directory must not be written at all.
+ */
+export function assertSinglePolicy(
+  latticeRows: ReadonlyMap<string, LatticeRow>,
+  policy: KnownAnswerPolicy,
+): void {
+  if (!isKnownAnswerPolicy(policy)) {
+    throw new Error(`surface policy ${String(policy)} is not admitted by the known-answer harness`);
+  }
+  const foreign: string[] = [];
+  for (const [id, row] of latticeRows) {
+    const declared = declaredPolicy(row);
+    if (declared !== policy) foreign.push(`${id} (${declared ?? "no single policy"})`);
+  }
+  if (foreign.length > 0) {
+    throw new Error(
+      `refusing a table for ${policy}: ${foreign.length} lattice row(s) are of another surface policy: ` +
+        foreign.join(", "),
+    );
+  }
+}
+
+/**
+ * Join every available pair and mark the gate. For the registered v6 policy (the default) the
+ * output is the WP1 table, forecasts F5 to F17 included, in its committed form. For
+ * balance-hv-facet-v7 it is the second schema: it records the policy and marks none of WP1's
+ * forecasts, which are statements about v6; decision 0064's are marked by the acceptance step.
+ */
 export function assembleTable(
   latticeRows: ReadonlyMap<string, LatticeRow>,
   referenceRows: ReadonlyMap<string, ReferenceRow>,
+  policy: KnownAnswerPolicy = KNOWN_ANSWER_DEFAULT_POLICY,
 ): KnownAnswerTable {
+  if (!isKnownAnswerPolicy(policy)) {
+    throw new Error(`surface policy ${String(policy)} is not admitted by the known-answer harness`);
+  }
   const rows: TableRow[] = [];
   const problems: RowProblem[] = [];
   const missing: string[] = [];
@@ -582,7 +742,7 @@ export function assembleTable(
       missing.push(registered.id);
       continue;
     }
-    const joined = joinRow(lattice, reference);
+    const joined = joinRow(lattice, reference, policy);
     if ("problem" in joined) problems.push(joined);
     else rows.push(joined);
   }
@@ -626,26 +786,43 @@ export function assembleTable(
   const complete = marks.length === markedIds.length && k4.length === expectedPairs && problems.length === 0;
   const worstBand = marks.length === markedIds.length ? marks.map((mark) => mark.band).reduce(worseBand) : null;
   const k4AllWithinOnePoint = k4.length === expectedPairs ? k4.every((pair) => pair.withinOnePoint) : null;
+  const gateG2 = {
+    rule:
+      "Pass at 5% at the marked resolutions and under 1 percentage point of domain change in K4; above 10% at a " +
+      "marked resolution, stop 3D science for a repair of at most one week; from 5% to 10% the error is recorded. " +
+      "Read on both totals; the verdict at each mark is the worse of the two.",
+    marks,
+    k4AllWithinOnePoint,
+    worstBand,
+    verdict: gateVerdictG2(complete, worstBand, k4AllWithinOnePoint),
+    complete,
+  };
+  if (policy === KNOWN_ANSWER_DEFAULT_POLICY) {
+    // The registered WP1 table: these keys, in this order, and nothing else.
+    return {
+      schema: TABLE_SCHEMA_V1,
+      label: KNOWN_ANSWER_LABEL,
+      claimBoundary: KNOWN_ANSWER_CLAIM_BOUNDARY,
+      registeredRows: KNOWN_ANSWER_CASES.length,
+      rows,
+      problems,
+      missing,
+      k4,
+      gateG2,
+      forecasts: markForecasts(rows, k4),
+    };
+  }
   return {
-    schema: "phase10-known-answer-table-v1",
+    schema: TABLE_SCHEMA_V2,
     label: KNOWN_ANSWER_LABEL,
     claimBoundary: KNOWN_ANSWER_CLAIM_BOUNDARY,
+    surfacePolicy: policy,
     registeredRows: KNOWN_ANSWER_CASES.length,
     rows,
     problems,
     missing,
     k4,
-    gateG2: {
-      rule:
-        "Pass at 5% at the marked resolutions and under 1 percentage point of domain change in K4; above 10% at a " +
-        "marked resolution, stop 3D science for a repair of at most one week; from 5% to 10% the error is recorded. " +
-        "Read on both totals; the verdict at each mark is the worse of the two.",
-      marks,
-      k4AllWithinOnePoint,
-      worstBand,
-      verdict: gateVerdictG2(complete, worstBand, k4AllWithinOnePoint),
-      complete,
-    },
-    forecasts: markForecasts(rows, k4),
+    gateG2,
+    forecasts: [],
   };
 }

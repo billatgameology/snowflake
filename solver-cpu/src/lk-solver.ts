@@ -11,6 +11,15 @@
 // once per boundary pixel with H_b=1; the adaptive fill-CFL and explicit saturation-clipping
 // ledger are unchanged.
 //
+// Decision 0064 adds one more named policy, balance-hv-facet-v7. It runs the same smoother, drift
+// meter, shell clamp and dual convergence, and differs at two places only. Each boundary pixel is
+// solved from its OWN post-smoother candidate over its facet area A_b,
+//   sigma_b = sigma_cand / (1 + (3/14) * A_b * alphaHK(class, sigma_b) * dx/X_0),
+// and fills at A_b * alphaHK * v_kin * sigma_b / dx (H_b = 1/A_b), with A_b = 2/sqrt(3) on [20] and
+// 1 elsewhere. The vapor a pixel gives up in a sweep is then its kinetic demand in the same
+// units. That is a property of the field solve, not a vapor-loss = ice-gain claim. No statement
+// or operand order of legacy-v3 or aggregate v4/v5/v6 is changed by it.
+//
 // Dispositions (§4.4 component 5): no kappa freezing (the selected boundary condition is the
 // only exchange path), no melting, hole-filling kept, noise is a per-cell multiplicative
 // alphaHK slowdown applied identically in the boundary condition and growth, drift unsupported.
@@ -27,6 +36,7 @@
 import {
   isNucleationParamSet,
   alphaHKFromPrepared,
+  balanceFacetArea,
   cSat,
 
   cellCount,
@@ -43,6 +53,7 @@ import {
   randomBit,
   takeDecodedLKResumeCheckpointV3,
   takeDecodedDiscoveryResumeCheckpoint,
+  usesBoundaryPixelBalance,
   usesCanonicalOpposingOrder,
   validateTimelineSchedule,
   vKin,
@@ -418,12 +429,23 @@ export class LKSolver implements SurfaceOperator {
    * sweep — millions of calls in a sustained run — so the policy is not re-tested per call.
    */
   private readonly canonicalOpposingOrder: boolean;
+  /**
+   * Decision 0064's flag, resolved once like the operand-order flag: true only under
+   * balance-hv-facet-v7, whose boundary pixels are solved from their own candidate.
+   */
+  private readonly boundaryPixelBalance: boolean;
   /** Legacy-v3 Robin absorption factor per boundary cell. */
   private readonly sEff: Float64Array;
-  /** Aggregate-v4/v5/v6 boundary pair cached from the last accepted relaxation sweep. */
+  /** Aggregate-v4/v5/v6 boundary pair cached from the last accepted relaxation sweep. Under
+      balance-hv-facet-v7 the first two hold its solved pair and `boundarySigmaOpp` stays zero. */
   private readonly boundaryAlphaHK: Float64Array;
   private readonly boundarySigma: Float64Array;
   private readonly boundarySigmaOpp: Float64Array;
+  /**
+   * balance-hv-facet-v7 only: each boundary pixel's post-smoother candidate from the last sweep,
+   * the value its boundary solve started from. Zero-length under every other policy.
+   */
+  private readonly boundarySigmaCandidate: Float64Array;
 
   private boundaryList: number[] = [];
   private readonly inBoundary: Uint8Array;
@@ -534,6 +556,8 @@ export class LKSolver implements SurfaceOperator {
 
       this.surfacePolicy = state.surfacePolicy;
       this.canonicalOpposingOrder = usesCanonicalOpposingOrder(state.surfacePolicy);
+      // Both resume formats are bound to aggregate-hv-g1h1-v6, so this is false on this path.
+      this.boundaryPixelBalance = usesBoundaryPixelBalance(state.surfacePolicy);
       this.dims = Object.freeze(state.dims);
       this._tempC = state.tempC;
       this._sigmaInfinity = state.sigmaInfinity;
@@ -615,6 +639,7 @@ export class LKSolver implements SurfaceOperator {
       this.boundaryAlphaHK = new Float64Array(n);
       this.boundarySigma = new Float64Array(n);
       this.boundarySigmaOpp = new Float64Array(n);
+      this.boundarySigmaCandidate = new Float64Array(this.boundaryPixelBalance ? n : 0);
       this.hasClampedShell = true;
 
       this._tick = state.tick;
@@ -638,6 +663,7 @@ export class LKSolver implements SurfaceOperator {
     const options = input as LKSolverOptions;
     this.surfacePolicy = options.surfacePolicy;
     this.canonicalOpposingOrder = usesCanonicalOpposingOrder(options.surfacePolicy);
+    this.boundaryPixelBalance = usesBoundaryPixelBalance(options.surfacePolicy);
     // Caller-owned objects are not continuation state. Snapshot their primitive values once so a
     // later mutation of the options object cannot shift lattice indexing or checkpoint metadata.
     this.dims = Object.freeze({
@@ -841,6 +867,7 @@ export class LKSolver implements SurfaceOperator {
     this.boundaryAlphaHK = new Float64Array(n);
     this.boundarySigma = new Float64Array(n);
     this.boundarySigmaOpp = new Float64Array(n);
+    this.boundarySigmaCandidate = new Float64Array(this.boundaryPixelBalance ? n : 0);
     this.inBoundary = new Uint8Array(n);
     this.nTAtt = new Uint8Array(n);
     this.nZAtt = new Uint8Array(n);
@@ -1224,6 +1251,14 @@ export class LKSolver implements SurfaceOperator {
       this.experimentalBasalWidthCells !== undefined) {
       throw new Error("experimental LK modes support constant environment only");
     }
+    if (this.boundaryPixelBalance) {
+      // Decision 0064 item 5: timeline events under this policy are refused until separately
+      // decided. Placed before beginMutation, so a refused call changes nothing.
+      throw new Error(
+        `${this.surfacePolicy} supports constant environment only: timeline events under it ` +
+          "need their own decision (ADR 0064)",
+      );
+    }
     if (this.cycleState !== "boundary") {
       throw new Error(
         `LK timeline environment requires a completed interface-cycle boundary (state=${this.cycleState})`,
@@ -1408,6 +1443,7 @@ export class LKSolver implements SurfaceOperator {
       this.boundaryAlphaHK.fill(0);
       this.boundarySigma.fill(0);
       this.boundarySigmaOpp.fill(0);
+      this.boundarySigmaCandidate.fill(0);
       this.lastRelaxation = null;
       this.lastMaxFillVelocityMS = 0;
       // ADR 0024's monopole shell is set from the LAST completed interface update's dV/dt. Every
@@ -1733,6 +1769,63 @@ export class LKSolver implements SurfaceOperator {
     return { alphaHKBoundary, sigmaBoundary: solved, sigmaOpp };
   }
 
+  /**
+   * balance-hv-facet-v7 boundary value (decision 0064 item 2): the pixel's own post-smoother
+   * candidate less its kinetic sink over the facet area A_b,
+   *
+   *   sigma_b = sigma_cand / (1 + (3/14) * A_b * alphaHK(class, sigma_b) * dx/X_0).
+   *
+   * 3/14 is the diffusion number of one smoother sweep, D*tau/dx^2, the weight of a vertical
+   * bond; a pixel that stands for A_b basal faces then loses (3/14)*A_b*alphaHK*(dx/X_0)*sigma_b
+   * of its value per sweep to the surface condition X_0*(d sigma/dn) = alphaHK*sigma_surf. The
+   * sink is taken at the new value, which is this division. The returned pair therefore satisfies
+   * sigma_cand - sigma_b = (3/14)*(dx/X_0)*A_b*alphaHK*sigma_b to rounding of the candidate: the
+   * vapor the pixel gives up is its kinetic demand in the same units.
+   *
+   * It mirrors solveAggregateBoundary on purpose: the same finite check, the same zero coefficient
+   * with the value kept (never clamped) at or below zero, the same damped fixed point, tolerances
+   * and failure. It reads no other cell, so it has no operand order to keep D6h-equivariant. The
+   * ratio is recomputed on every call, as there, and the coefficient stays the bare alphaHK.
+   */
+  private solveBalanceBoundary(index: number, sigmaCandidate: number): {
+    alphaHKBoundary: number;
+    sigmaBoundary: number;
+  } {
+    if (!Number.isFinite(sigmaCandidate)) {
+      throw new Error(
+        `balance boundary solve requires a finite candidate (cell ${index}, got ${String(sigmaCandidate)})`,
+      );
+    }
+    if (sigmaCandidate <= 0) {
+      // As under the aggregate policies: a subsaturated potential is preserved exactly and has
+      // zero kinetic demand. The coefficient function is not consulted, so a test override that
+      // returns a positive constant at a negative argument cannot add vapor here.
+      return { alphaHKBoundary: 0, sigmaBoundary: sigmaCandidate };
+    }
+    const sinkRatio =
+      (3 / 14) * balanceFacetArea(this.nTAtt[index], this.nZAtt[index]) * (this.dxM / this.x0M);
+    const iterationTolerance = Math.max(1e-13 * sigmaCandidate, Number.MIN_VALUE);
+    let sigmaBoundary = sigmaCandidate;
+    for (let iteration = 0; iteration < 60; iteration++) {
+      const coefficient = this.cellAlphaHK(index, sigmaBoundary);
+      const next = sigmaCandidate / (1 + coefficient * sinkRatio);
+      if (Math.abs(next - sigmaBoundary) <= iterationTolerance) {
+        sigmaBoundary = next;
+        break;
+      }
+      sigmaBoundary = 0.5 * (sigmaBoundary + next);
+    }
+    const alphaHKBoundary = this.cellAlphaHK(index, sigmaBoundary);
+    const solved = sigmaCandidate / (1 + alphaHKBoundary * sinkRatio);
+    const residualTolerance = Math.max(1e-9 * sigmaCandidate, Number.MIN_VALUE);
+    if (Math.abs(solved - sigmaBoundary) > residualTolerance) {
+      throw new Error(
+        `balance boundary solve did not converge (cell ${index}: sigma_b ${solved} vs iterate ${sigmaBoundary})`,
+      );
+    }
+    return { alphaHKBoundary, sigmaBoundary: solved };
+  }
+
   /** Legacy-v3 only: recompute the Robin factor from the current field (Picard). */
   private updateSEff(input: Float64Array): void {
     for (const x of this.boundaryList) {
@@ -1888,6 +1981,10 @@ export class LKSolver implements SurfaceOperator {
    * Aggregate-v4/v5/v6 sweep. The interior pass is the Phase 2a reflecting kernel. Boundary pixels
    * are then replaced by Eq. 5.34, and the signed replacement total is the numerical surface
    * exchange used only by the divergence diagnostic. Local exchange may be negative.
+   *
+   * balance-hv-facet-v7 (decision 0064) runs this same sweep and differs only in the boundary
+   * replacement: each pixel is solved from its own candidate by solveBalanceBoundary. Smoother,
+   * drift meter, shell clamp, residual and the returned tuple are shared and unchanged.
    */
   private sweepAggregate(
     src: Float64Array,
@@ -2002,14 +2099,32 @@ export class LKSolver implements SurfaceOperator {
     // dependent (a hidden Gauss-Seidel/D6h defect).
     let surfaceExchange = 0;
     let minLocalSurfaceExchange = Infinity;
-    for (const x of this.boundaryList) {
-      const boundary = this.solveAggregateBoundary(x, dst);
-      const localExchange = dst[x] - boundary.sigmaBoundary;
-      surfaceExchange += localExchange;
-      if (localExchange < minLocalSurfaceExchange) minLocalSurfaceExchange = localExchange;
-      this.boundaryAlphaHK[x] = boundary.alphaHKBoundary;
-      this.boundarySigma[x] = boundary.sigmaBoundary;
-      this.boundarySigmaOpp[x] = boundary.sigmaOpp;
+    if (this.boundaryPixelBalance) {
+      // Decision 0064. Each pixel is solved from its OWN candidate and reads no other cell, so
+      // there is no neighbourhood reduction here and the order of this loop cannot matter to the
+      // field. The local exchange is the pixel's kinetic sink for this sweep, metered by the same
+      // subtraction the divergence identity uses under the aggregate policies; it is not negative
+      // for a positive candidate. dst is still written only in the second loop below.
+      for (const x of this.boundaryList) {
+        const candidate = dst[x];
+        const boundary = this.solveBalanceBoundary(x, candidate);
+        const localExchange = candidate - boundary.sigmaBoundary;
+        surfaceExchange += localExchange;
+        if (localExchange < minLocalSurfaceExchange) minLocalSurfaceExchange = localExchange;
+        this.boundaryAlphaHK[x] = boundary.alphaHKBoundary;
+        this.boundarySigma[x] = boundary.sigmaBoundary;
+        this.boundarySigmaCandidate[x] = candidate;
+      }
+    } else {
+      for (const x of this.boundaryList) {
+        const boundary = this.solveAggregateBoundary(x, dst);
+        const localExchange = dst[x] - boundary.sigmaBoundary;
+        surfaceExchange += localExchange;
+        if (localExchange < minLocalSurfaceExchange) minLocalSurfaceExchange = localExchange;
+        this.boundaryAlphaHK[x] = boundary.alphaHKBoundary;
+        this.boundarySigma[x] = boundary.sigmaBoundary;
+        this.boundarySigmaOpp[x] = boundary.sigmaOpp;
+      }
     }
     for (const x of this.boundaryList) dst[x] = this.boundarySigma[x];
     if (minLocalSurfaceExchange === Infinity) minLocalSurfaceExchange = 0;
@@ -2092,6 +2207,7 @@ export class LKSolver implements SurfaceOperator {
     this.boundaryAlphaHK.fill(0);
     this.boundarySigma.fill(0);
     this.boundarySigmaOpp.fill(0);
+    this.boundarySigmaCandidate.fill(0);
     try {
       this.basalWidthUpdateActive = this.basalWidthHistoryActive();
       this.refreshBasalWidthCache();
@@ -2189,6 +2305,7 @@ export class LKSolver implements SurfaceOperator {
   /**
    * §4.4 interface update. Aggregate v4/v5 use the cached Eq. 5.34 `(alphaHK,sigma_b)` pair
    * and H_b=1 once per boundary pixel. Legacy v3 retains its named per-contact formula.
+   * balance-hv-facet-v7 uses its cached pair once per boundary pixel with H_b=1/A_b.
    * The adaptive fill-CFL bounds the selected policy's per-cell kinetic increment.
    */
   advanceSurface(): SurfaceReport {
@@ -2224,6 +2341,12 @@ export class LKSolver implements SurfaceOperator {
         const velocity = face.alphaHKFace * this.vKinMS * face.sigmaFace;
         const faceFactor = (2 / 3) * this.nTAtt[x] + this.nZAtt[x];
         rate = (faceFactor * velocity) / this.dxM;
+      } else if (this.boundaryPixelBalance) {
+        // Decision 0064 item 3: once per boundary pixel over its facet area, H_b = 1/A_b. The
+        // cached pair is the one the boundary value was solved with, and the area is read from
+        // the same raw counts, which do not change between the relaxation and this update.
+        const velocity = this.boundaryAlphaHK[x] * this.vKinMS * this.boundarySigma[x];
+        rate = (balanceFacetArea(this.nTAtt[x], this.nZAtt[x]) * velocity) / this.dxM;
       } else {
         const velocity = this.boundaryAlphaHK[x] * this.vKinMS * this.boundarySigma[x];
         rate = velocity / this.dxM; // H_b = 1 under aggregate-hv-g1h1-v4/v5/v6
@@ -2331,7 +2454,16 @@ export class LKSolver implements SurfaceOperator {
     const demandDescription =
       this.surfacePolicy === "legacy-v3"
         ? "legacy per-contact Hertz-Knudsen demand (sigma_face; 2/3 lateral / 1 vertical)"
-        : "geometry-adjusted per-boundary-pixel Hertz-Knudsen demand (sigma_b; G_b=H_b=1)";
+        : this.boundaryPixelBalance
+          ? "per-boundary-pixel Hertz-Knudsen demand over the pixel's facet area " +
+            "(sigma_b; H_b=1/A_b, A_b=2/sqrt(3) on [20] and 1 elsewhere)"
+          : "geometry-adjusted per-boundary-pixel Hertz-Knudsen demand (sigma_b; G_b=H_b=1)";
+    // Decision 0064: under the balance policy a local delta is the pixel's kinetic sink for that
+    // sweep. It is still a statement about the field solve, never deposited fill.
+    const localExchangeDescription = this.boundaryPixelBalance
+      ? "each boundary pixel's per-sweep exchange equals its kinetic demand by construction, " +
+        "a property of the field solve that is never deposited and is no vapor-loss = ice-gain claim"
+      : "local exchange is potential redistribution, not uptake";
     return {
       rule: "LibbrechtKinetics",
       claim:
@@ -2339,7 +2471,7 @@ export class LKSolver implements SurfaceOperator {
         "placed-fill vapor units accumulate each interface step at that step's M_ice; " +
         "clipping is unapplied numerical excess, not deposited ice; maintained-shell solve quality " +
         "is the divergence identity over signed net numerical boundary exchange, required for " +
-        "convergence there; local exchange is potential redistribution, not uptake; no " +
+        `convergence there; ${localExchangeDescription}; no ` +
         "Sigma(b+d) claim exists under this rule",
       totalMassBD: null,
       dirichletMeter: null,
@@ -2424,6 +2556,14 @@ export class LKSolver implements SurfaceOperator {
     if (this.surfacePolicy === "legacy-v3") {
       throw new Error("boundaryState is defined only for aggregate surface policies");
     }
+    if (this.boundaryPixelBalance) {
+      // An opposing-pixel value and unit geometry factors do not exist under this policy; a
+      // candidate reported as `sigmaOpp` would be a misnomer in every record that spreads it.
+      throw new Error(
+        "boundaryState is defined only for aggregate surface policies; " +
+          `${this.surfacePolicy} reports through balanceBoundaryState`,
+      );
+    }
     if (this.cycleState !== "ready") {
       throw new Error("boundaryState requires a currently accepted converged relaxation");
     }
@@ -2446,5 +2586,39 @@ export class LKSolver implements SurfaceOperator {
         basalWidthSelected: this.basalWidthUpdateActive && basalWidthCells <= this.experimentalBasalWidthCells };
     }
     return state;
+  }
+
+  /**
+   * Read-only balance-hv-facet-v7 boundary state after an accepted relaxation (decision 0064):
+   * the post-smoother candidate the pixel was solved from, the solved boundary value now in the
+   * field, the bare coefficient (noise included) and the facet area A_b. The pixel's exchange in
+   * the last sweep is `sigmaCandidate - sigmaBoundary`, and its fill rate is
+   * `facetArea * alphaHKBoundary * v_kin * sigmaBoundary / dx`.
+   */
+  balanceBoundaryState(index: number): {
+    readonly sigmaCandidate: number;
+    readonly sigmaBoundary: number;
+    readonly alphaHKBoundary: number;
+    readonly facetArea: number;
+  } {
+    if (!this.boundaryPixelBalance) {
+      throw new Error("balanceBoundaryState is defined only for balance-hv-facet-v7");
+    }
+    if (this.cycleState !== "ready") {
+      throw new Error("balanceBoundaryState requires a currently accepted converged relaxation");
+    }
+    if (!Number.isSafeInteger(index) || index < 0 || index >= this.a.length) {
+      throw new Error(`balanceBoundaryState index is out of range: ${String(index)}`);
+    }
+    if (this.inBoundary[index] !== 1 || this.a[index] === 1) {
+      throw new Error(`cell ${index} is not an active boundary pixel`);
+    }
+    const balance = {
+      sigmaCandidate: this.boundarySigmaCandidate[index],
+      sigmaBoundary: this.boundarySigma[index],
+      alphaHKBoundary: this.boundaryAlphaHK[index],
+      facetArea: balanceFacetArea(this.nTAtt[index], this.nZAtt[index]),
+    };
+    return balance;
   }
 }

@@ -16,14 +16,15 @@
 
 import { cellCount, hexDistance, type Dims } from "./lattice.ts";
 import {
-  isLKSurfacePolicy,
   isNucleationParamSet,
   kineticLength,
   mIce,
   vKin,
-  type LKSurfacePolicy,
   type NucleationParamSet,
 } from "./libbrecht.ts";
+// ADR 0064: a version-2 final snapshot may name balance-hv-facet-v7, so the policy guard and type
+// come from the registry that holds all five policies.
+import { isLKSurfacePolicy, type LKSurfacePolicy } from "./surface-policy.ts";
 import { totalMass } from "./metrics.ts";
 import { validateParams, type GGParams } from "./params.ts";
 import type { DomainShape, FarFieldCondition, SolverState } from "./state.ts";

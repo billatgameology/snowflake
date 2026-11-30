@@ -175,7 +175,10 @@ describe("alphaHK and versioned surface classification (ADR 0009)", () => {
     }
   });
 
-  it("recognizes exactly the four coupled LK surface policies", () => {
+  it("recognizes exactly the five coupled LK surface policies", () => {
+    // ADR 0064: the fifth is registered in core/src/surface-policy.ts, which this package
+    // re-exports; core/test/surface-policy.test.ts holds the executed four-policy guard beside it.
+    expect(isLKSurfacePolicy("balance-hv-facet-v7")).toBe(true);
     expect(isLKSurfacePolicy("legacy-v3")).toBe(true);
     expect(isLKSurfacePolicy("aggregate-hv-g1h1-v4")).toBe(true);
     expect(isLKSurfacePolicy("aggregate-hv-g1h1-v5")).toBe(true);
