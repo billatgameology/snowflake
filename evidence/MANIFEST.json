@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1596,
- "totalBytes": 332866204,
+ "fileCount": 1647,
+ "totalBytes": 333317530,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -6389,6 +6389,210 @@
   "phase10-closure-design-probe-v1/summary.json": {
    "bytes": 94586,
    "sha256": "1bc955db697d6b073a0def89d200df6c8263c57c2a338494c3d4307c1fc7cd5a"
+  },
+  "phase10-known-answer-balance-v1/README.md": {
+   "bytes": 10255,
+   "sha256": "65ac73599e0c83c686f1167d76d36747d6d1cb83da2e5a568a4b345e1c976913"
+  },
+  "phase10-known-answer-balance-v1/acceptance.json": {
+   "bytes": 24144,
+   "sha256": "77bdd9bf44d16ea03a881e720f477201bd38f629bd465905ec8251a882b5b3a7"
+  },
+  "phase10-known-answer-balance-v1/checks/cli-refusals.log": {
+   "bytes": 6742,
+   "sha256": "72d4a3c43c65a484a6e1f76fb83ed068bdc43f797bbd905856cb94512e85b376"
+  },
+  "phase10-known-answer-balance-v1/checks/cli-refusals.mjs": {
+   "bytes": 7246,
+   "sha256": "82a103b4a2f756c731b1279247808c447085ee1e3183bacc243f06a651d3e69a"
+  },
+  "phase10-known-answer-balance-v1/checks/mutate-acceptance.mjs": {
+   "bytes": 7525,
+   "sha256": "fada16472a40b914499f3fb490c9e71b8d2c254c14206a25bd18b83c903d1ea5"
+  },
+  "phase10-known-answer-balance-v1/checks/mutate-law.mjs": {
+   "bytes": 9424,
+   "sha256": "dd1bb527fa4047c6686676f4de962764aee7193561cf07e9d87b7d598c21d5b0"
+  },
+  "phase10-known-answer-balance-v1/checks/mutate-m16-bail.mjs": {
+   "bytes": 2380,
+   "sha256": "21580c96fc0916082cfc93a44beca61fb587476f3ea3402b434e0318cc3b1785"
+  },
+  "phase10-known-answer-balance-v1/checks/mutation-acceptance.json": {
+   "bytes": 7174,
+   "sha256": "b3fbc707d10c46e4415b5c7f1979f249c1ce8971727d01e4e64b2d840ed74770"
+  },
+  "phase10-known-answer-balance-v1/checks/mutation-law-m16.json": {
+   "bytes": 655,
+   "sha256": "9bdc1f07bfbb555668d8e9cb222858cb147e755d8274225f5b6b58240ef62fe8"
+  },
+  "phase10-known-answer-balance-v1/checks/mutation-law.json": {
+   "bytes": 15348,
+   "sha256": "8b17c0034907a3cb42e38c0cfdde7fd9878d539be1190e567f9ae6ac3b0af016"
+  },
+  "phase10-known-answer-balance-v1/notes.md": {
+   "bytes": 6855,
+   "sha256": "9ae8efb8f444caab1bde43916683a9b82b588db78753c352af23d4d847acb5ba"
+  },
+  "phase10-known-answer-balance-v1/npm-test-c47bf12.log": {
+   "bytes": 151193,
+   "sha256": "715c2287d3f504722237f8e0211288bc9cbfe5dcf001b4b6f973c48e3768f9ae"
+  },
+  "phase10-known-answer-balance-v1/resume-proof.json": {
+   "bytes": 1291,
+   "sha256": "b1006de2e8925eb29a8f2056dcf4427e85fe4daee068e2037799ead7a7296a20"
+  },
+  "phase10-known-answer-balance-v1/review.md": {
+   "bytes": 8635,
+   "sha256": "8f8f3812621f94e85c924330fa315390ec1b27344e235e98beaf1e901545c43b"
+  },
+  "phase10-known-answer-balance-v1/roster.log": {
+   "bytes": 2654,
+   "sha256": "6a9526aa18e87975a1f782c6fdb0a1162b971247e3520b003cc9e6b6ca62831c"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball12-a0p01-k4.lattice.json": {
+   "bytes": 3864,
+   "sha256": "639c1b417f6490dbb0ea1604dd8ade6f798a7380fc330995ddeb7cb5edb93598"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball12-a0p01.lattice.json": {
+   "bytes": 3847,
+   "sha256": "64e54c99c45a3ce774e4d1bb4472451cac4838efea7945f4c213d49c9a44ab73"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball12-a0p1-k4.lattice.json": {
+   "bytes": 3853,
+   "sha256": "0519ae73981807184850fb7468f41d2f1973c749c77d096f8eea304f0edd5b1b"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball12-a0p1.lattice.json": {
+   "bytes": 3833,
+   "sha256": "5d7fbe64a311563f0173f4f1469120253cc7bf600f4ec68b60c4a70b5e5f7708"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball12-a1-k4.lattice.json": {
+   "bytes": 3846,
+   "sha256": "75c29b3c8e029a7049198bf193c978cc8b8fb3507099ffb35a2fd0ee5470b22d"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball12-a1.lattice.json": {
+   "bytes": 3825,
+   "sha256": "a637e615e95b3e9840dd85e050671867edac0fc4c870e0a19476a9ebd5a97a5e"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball24-a0p01-k4.lattice.json": {
+   "bytes": 3869,
+   "sha256": "09e95a8a2e1b40f0ec9852c488c3f0a10dc05b6a161c5f62b502e19346549972"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball24-a0p01.lattice.json": {
+   "bytes": 3850,
+   "sha256": "0ecb420ed2c4e33755b290c7b00317710af7484e8889f84fb320e4a5eba06889"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball24-a0p1-k4.lattice.json": {
+   "bytes": 3858,
+   "sha256": "d5100b6e92838db6c0d9673721957d7e8ad2f129e8d3b73ff2ed84e9c2f96dae"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball24-a0p1.lattice.json": {
+   "bytes": 3841,
+   "sha256": "95dd1151c03ce7430734c6925746ac529c30ae3dacf414eb52772692c80424c0"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball24-a1-k4.lattice.json": {
+   "bytes": 3849,
+   "sha256": "52724b3f1b67c9a7c0b93af71eaa6d5837edd9be8b8f4b9a2b4e6e94f4754f7a"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball24-a1.lattice.json": {
+   "bytes": 3831,
+   "sha256": "fd837b061998d47c46e6ec8f82da225d5e11f9abe5ed394bc6b14f2a62c5c1c9"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball6-a0p01-k4.lattice.json": {
+   "bytes": 3861,
+   "sha256": "69515bb2a0596071cf4f2b278a9a014a8d2e155c050ee103f8eaafb5c413e303"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball6-a0p01.lattice.json": {
+   "bytes": 3836,
+   "sha256": "0a203834779375b9cd3fa069a7e74e11b15c3571731849c7be0c8f08c6815689"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball6-a0p1-k4.lattice.json": {
+   "bytes": 3833,
+   "sha256": "35c144ee5286a4686ee25c28e452e1b663e6f56c54e80232b7a78c07c67ce6b0"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball6-a0p1.lattice.json": {
+   "bytes": 3820,
+   "sha256": "585310938eb9c0643a6026c974d8834e439d85d49ab1811087812f9a52a73cdd"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball6-a1-k4.lattice.json": {
+   "bytes": 3830,
+   "sha256": "0a393c7dbddb820af164502ddd0f3bf1c18d1bd1aa73b7fb630931fb1d14cc03"
+  },
+  "phase10-known-answer-balance-v1/rows/k1-ball6-a1.lattice.json": {
+   "bytes": 3815,
+   "sha256": "11a437de38c5d69eb3beb81c298b5632f495caf9ea0848fa40e17afa5bd77883"
+  },
+  "phase10-known-answer-balance-v1/rows/k1p-ball12.lattice.json": {
+   "bytes": 3852,
+   "sha256": "edd7cff37d120a29262f329d94f53781f2cc9a3f67f99bfb615477b2094e91ff"
+  },
+  "phase10-known-answer-balance-v1/rows/k1p-ball24.lattice.json": {
+   "bytes": 3858,
+   "sha256": "5d5c62ffd34ba2ce21a9d06abe138225807988b5f6ee767e8ea98ec82614ff38"
+  },
+  "phase10-known-answer-balance-v1/rows/k1p-ball6.lattice.json": {
+   "bytes": 3833,
+   "sha256": "e30f70a457b76c833587ccbd1c205dfa2a58a710a8a8673d894f0ea473567b32"
+  },
+  "phase10-known-answer-balance-v1/rows/k2-oblate-16-4.lattice.json": {
+   "bytes": 3893,
+   "sha256": "536321fb9d9cc5de76241bd448861f2cc45099bdce8b4f130f8aea86b33c347e"
+  },
+  "phase10-known-answer-balance-v1/rows/k2-oblate-32-8.lattice.json": {
+   "bytes": 3897,
+   "sha256": "d055ea4b2c7020fffbb550e025a0bccc1f32e62da40bac2733424013f0b6d485"
+  },
+  "phase10-known-answer-balance-v1/rows/k2-prolate-4-16.lattice.json": {
+   "bytes": 3898,
+   "sha256": "9f8296443960dac2fc27d899ddc634ee05e423de8feb9a3265f1e7930e180be9"
+  },
+  "phase10-known-answer-balance-v1/rows/k2-prolate-8-32.lattice.json": {
+   "bytes": 3903,
+   "sha256": "ead8f0f522192f85d4786c5cb51c5468a271a0623d3f406bba0b56a3860bb522"
+  },
+  "phase10-known-answer-balance-v1/rows/k3-block-3-7.lattice.json": {
+   "bytes": 3648,
+   "sha256": "f9259615929fd5893a13031a3eb991221cf8d7aeb034ed5f9324033ed2ecfc10"
+  },
+  "phase10-known-answer-balance-v1/rows/k3-block-7-15-k4.lattice.json": {
+   "bytes": 3685,
+   "sha256": "634137ac2fc6446f60fa18db09363551165e81677af6ebbca18c5e78658c0546"
+  },
+  "phase10-known-answer-balance-v1/rows/k3-block-7-15.lattice.json": {
+   "bytes": 3663,
+   "sha256": "05a57ec0891fee2ec7107f806c35f3ae405c1e73c40a0691bdf8af747f2892e5"
+  },
+  "phase10-known-answer-balance-v1/rows/k3-column-3-29.lattice.json": {
+   "bytes": 3672,
+   "sha256": "4af7ba4178ecbcca1767086bf5ef297b549a7e86277bebd69139fa5626cb868f"
+  },
+  "phase10-known-answer-balance-v1/rows/k3-column-7-61-k4.lattice.json": {
+   "bytes": 3702,
+   "sha256": "742faf12a5b64c48f40e2f6938b8837c45d5cd34a812d87fb3908d994be045fc"
+  },
+  "phase10-known-answer-balance-v1/rows/k3-column-7-61.lattice.json": {
+   "bytes": 3676,
+   "sha256": "626700dc967476486d2ca5d2e5190f222949690da3c3f3a2a8674208b7e8729c"
+  },
+  "phase10-known-answer-balance-v1/rows/k3-plate-13-7.lattice.json": {
+   "bytes": 3651,
+   "sha256": "1c5c520a07398f2bb5beaef23660107c0a60223a1ed80519e0adcff32c38410f"
+  },
+  "phase10-known-answer-balance-v1/rows/k3-plate-25-13-k4.lattice.json": {
+   "bytes": 3683,
+   "sha256": "a3e5103a3ff60dea7c3075da6366a9155edfd01eab7903121a90d7525ffa2d5a"
+  },
+  "phase10-known-answer-balance-v1/rows/k3-plate-25-13.lattice.json": {
+   "bytes": 3656,
+   "sha256": "7115ace75a38e5b035c7cbcbbfb07379750c859b96450a851aa571115f5c2e53"
+  },
+  "phase10-known-answer-balance-v1/table.json": {
+   "bytes": 59066,
+   "sha256": "a8c4bfc340568c0a9827f483ee73bc691dc54b7e251ccbf4eae018fb685671bd"
+  },
+  "phase10-known-answer-balance-v1/verification.json": {
+   "bytes": 1408,
+   "sha256": "b292178f566635c2a421ad5d635b07e4bdcbac8aeb3c6d3bfc7e93649c0ab5e0"
   }
  }
 }

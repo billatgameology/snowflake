@@ -1,0 +1,741 @@
+{
+ "schema": "phase10-known-answer-acceptance-v1",
+ "label": "numerics verification",
+ "claimBoundary": "Numerics verification of the vapor solve with test hooks under balance-hv-facet-v7, read against the committed aggregate-hv-g1h1-v6 table. Not evidence about attachment kinetics, morphology or agreement with measurement, and no validation. Growth equal to transport is a property of the rule, not a result.",
+ "surfacePolicy": "balance-hv-facet-v7",
+ "controlPolicy": "aggregate-hv-g1h1-v6",
+ "preconditions": {
+  "met": true,
+  "problems": []
+ },
+ "tableProblems": {
+  "refused": [],
+  "missing": []
+ },
+ "rows": [
+  {
+   "id": "k1-ball6-a1",
+   "marked": false,
+   "probeKnown": true,
+   "singleTotalError": 0.09938562572916987,
+   "growthOverTransport": 1.000000000311339,
+   "controlTransportError": 0.1399889047233891,
+   "controlGrowthError": -0.3037946629219892,
+   "controlTransportMinusSingleTotal": 0.04060327899421923,
+   "allowance": 0.1449889047233891,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball6-a1-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.08933938799722285,
+   "growthOverTransport": 1.0000000000836626,
+   "controlTransportError": 0.12548642551413125,
+   "controlGrowthError": -0.31296463280848097,
+   "controlTransportMinusSingleTotal": 0.0361470375169084,
+   "allowance": 0.13048642551413125,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball6-a0p1",
+   "marked": false,
+   "probeKnown": true,
+   "singleTotalError": 0.06565725264316402,
+   "growthOverTransport": 1.0000000011275307,
+   "controlTransportError": 0.2786784522903476,
+   "controlGrowthError": -0.18316925461910594,
+   "controlTransportMinusSingleTotal": 0.21302119964718358,
+   "allowance": 0.2836784522903476,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball6-a0p1-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.061767827747799986,
+   "growthOverTransport": 1.0000000003243723,
+   "controlTransportError": 0.25994062032581944,
+   "controlGrowthError": -0.1956783926975887,
+   "controlTransportMinusSingleTotal": 0.19817279257801945,
+   "allowance": 0.26494062032581944,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball6-a0p01",
+   "marked": false,
+   "probeKnown": true,
+   "singleTotalError": 0.037160993066507775,
+   "growthOverTransport": 1.000000001782399,
+   "controlTransportError": 0.4701835276297912,
+   "controlGrowthError": -0.04516613873995656,
+   "controlTransportMinusSingleTotal": 0.43302253456328343,
+   "allowance": 0.4751835276297912,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball6-a0p01-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.03672568565786838,
+   "growthOverTransport": 1.0000000005631766,
+   "controlTransportError": 0.4638992529265211,
+   "controlGrowthError": -0.0500314059168433,
+   "controlTransportMinusSingleTotal": 0.42717356726865274,
+   "allowance": 0.4688992529265211,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1p-ball6",
+   "marked": false,
+   "probeKnown": true,
+   "singleTotalError": 0.11341502736362408,
+   "growthOverTransport": 1.0000000001218736,
+   "controlTransportError": 0.11395884275308865,
+   "controlGrowthError": -0.3352983818276589,
+   "controlTransportMinusSingleTotal": 0.0005438153894645747,
+   "allowance": 0.11895884275308866,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball12-a1",
+   "marked": true,
+   "probeKnown": true,
+   "singleTotalError": 0.05004061979236152,
+   "growthOverTransport": 1.0000000001455296,
+   "controlTransportError": 0.07009777712576093,
+   "controlGrowthError": -0.31635965990509096,
+   "controlTransportMinusSingleTotal": 0.02005715733339941,
+   "allowance": 0.07509777712576093,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball12-a1-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.04366047460227729,
+   "growthOverTransport": 1.0000000000378848,
+   "controlTransportError": 0.06111303184845407,
+   "controlGrowthError": -0.32246784372971804,
+   "controlTransportMinusSingleTotal": 0.01745255724617678,
+   "allowance": 0.06611303184845407,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball12-a0p1",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.017245643439084857,
+   "growthOverTransport": 1.000000000659286,
+   "controlTransportError": 0.13848573375104856,
+   "controlGrowthError": -0.2326674861746869,
+   "controlTransportMinusSingleTotal": 0.1212400903119637,
+   "allowance": 0.14348573375104856,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball12-a0p1-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.015547072426239206,
+   "growthOverTransport": 1.0000000001820357,
+   "controlTransportError": 0.12508439806767369,
+   "controlGrowthError": -0.2423950841253001,
+   "controlTransportMinusSingleTotal": 0.10953732564143448,
+   "allowance": 0.1300843980676737,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball12-a0p01",
+   "marked": false,
+   "probeKnown": true,
+   "singleTotalError": -0.03043654758125769,
+   "growthOverTransport": 1.0000000013219559,
+   "controlTransportError": 0.2831027231618217,
+   "controlGrowthError": -0.11766396037166182,
+   "controlTransportMinusSingleTotal": 0.3135392707430794,
+   "allowance": 0.2881027231618217,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball12-a0p01-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": -0.029801764703571543,
+   "growthOverTransport": 1.0000000004161107,
+   "controlTransportError": 0.275852858634986,
+   "controlGrowthError": -0.12375755364175423,
+   "controlTransportMinusSingleTotal": 0.30565462333855753,
+   "allowance": 0.280852858634986,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1p-ball12",
+   "marked": false,
+   "probeKnown": true,
+   "singleTotalError": 0.05935107172157039,
+   "growthOverTransport": 1.0000000000541704,
+   "controlTransportError": 0.05961639656076656,
+   "controlGrowthError": -0.3415081996557562,
+   "controlTransportMinusSingleTotal": 0.00026532483919616823,
+   "allowance": 0.06461639656076656,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball24-a1",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.028641398453741695,
+   "growthOverTransport": 1.0000000000994111,
+   "controlTransportError": 0.04011211001499748,
+   "controlGrowthError": -0.3261500257437042,
+   "controlTransportMinusSingleTotal": 0.011470711561255786,
+   "allowance": 0.04511211001499748,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball24-a1-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.02310508446996895,
+   "growthOverTransport": 1.0000000000244345,
+   "controlTransportError": 0.03250200569677064,
+   "controlGrowthError": -0.3319863592581387,
+   "controlTransportMinusSingleTotal": 0.009396921226801691,
+   "allowance": 0.03750200569677064,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball24-a0p1",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.0021059131468719183,
+   "growthOverTransport": 1.0000000005210055,
+   "controlTransportError": 0.07855403635449809,
+   "controlGrowthError": -0.25861396546080817,
+   "controlTransportMinusSingleTotal": 0.07644812320762617,
+   "allowance": 0.0835540363544981,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball24-a0p1-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.0013322746096118276,
+   "growthOverTransport": 1.0000000001347804,
+   "controlTransportError": 0.06638752420687721,
+   "controlGrowthError": -0.26845382567613185,
+   "controlTransportMinusSingleTotal": 0.06505524959726539,
+   "allowance": 0.07138752420687722,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball24-a0p01",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": -0.05591746238281847,
+   "growthOverTransport": 1.0000000013070416,
+   "controlTransportError": 0.19468664284580073,
+   "controlGrowthError": -0.16000665749041165,
+   "controlTransportMinusSingleTotal": 0.2506041052286192,
+   "allowance": 0.19968664284580073,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1-ball24-a0p01-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": -0.053293439364089146,
+   "growthOverTransport": 1.0000000004057297,
+   "controlTransportError": 0.1843769522931804,
+   "controlGrowthError": -0.1695916421587429,
+   "controlTransportMinusSingleTotal": 0.23767039165726955,
+   "allowance": 0.1893769522931804,
+   "withinAllowance": true
+  },
+  {
+   "id": "k1p-ball24",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.03478351943221103,
+   "growthOverTransport": 1.0000000000361382,
+   "controlTransportError": 0.03493419955576327,
+   "controlGrowthError": -0.3496847158153089,
+   "controlTransportMinusSingleTotal": 0.00015068012355223814,
+   "allowance": 0.039934199555763265,
+   "withinAllowance": true
+  },
+  {
+   "id": "k2-oblate-32-8",
+   "marked": true,
+   "probeKnown": false,
+   "singleTotalError": 0.042569044368949926,
+   "growthOverTransport": 1.000000000028433,
+   "controlTransportError": 0.04275010270834767,
+   "controlGrowthError": -0.2782856603746977,
+   "controlTransportMinusSingleTotal": 0.00018105833939774385,
+   "allowance": 0.04775010270834767,
+   "withinAllowance": true
+  },
+  {
+   "id": "k2-prolate-8-32",
+   "marked": true,
+   "probeKnown": false,
+   "singleTotalError": 0.05922053411621708,
+   "growthOverTransport": 1.0000000000194806,
+   "controlTransportError": 0.059434276452975165,
+   "controlGrowthError": -0.3017999045723109,
+   "controlTransportMinusSingleTotal": 0.00021374233675808263,
+   "allowance": 0.06443427645297517,
+   "withinAllowance": true
+  },
+  {
+   "id": "k2-oblate-16-4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.08607259995672512,
+   "growthOverTransport": 1.0000000001161633,
+   "controlTransportError": 0.08648351554653666,
+   "controlGrowthError": -0.2799592517080579,
+   "controlTransportMinusSingleTotal": 0.00041091558981154463,
+   "allowance": 0.09148351554653666,
+   "withinAllowance": true
+  },
+  {
+   "id": "k2-prolate-4-16",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.11566073512913211,
+   "growthOverTransport": 1.000000000082476,
+   "controlTransportError": 0.11614238045598713,
+   "controlGrowthError": -0.2936206312330293,
+   "controlTransportMinusSingleTotal": 0.00048164532685501804,
+   "allowance": 0.12114238045598713,
+   "withinAllowance": true
+  },
+  {
+   "id": "k3-plate-25-13",
+   "marked": true,
+   "probeKnown": false,
+   "singleTotalError": 0.0429132337021656,
+   "growthOverTransport": 1.0000000000487927,
+   "controlTransportError": 0.04304320124165928,
+   "controlGrowthError": -0.18230521150566747,
+   "controlTransportMinusSingleTotal": 0.00012996753949368056,
+   "allowance": 0.04804320124165928,
+   "withinAllowance": true
+  },
+  {
+   "id": "k3-plate-25-13-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.03322495912418666,
+   "growthOverTransport": 1.0000000000136706,
+   "controlTransportError": 0.03332383877099088,
+   "controlGrowthError": -0.1858366424930824,
+   "controlTransportMinusSingleTotal": 0.00009887964680421746,
+   "allowance": 0.038323838770990874,
+   "withinAllowance": true
+  },
+  {
+   "id": "k3-block-7-15",
+   "marked": true,
+   "probeKnown": true,
+   "singleTotalError": 0.08161157492392901,
+   "growthOverTransport": 1.0000000002011808,
+   "controlTransportError": 0.08191913457130284,
+   "controlGrowthError": -0.2405870293185487,
+   "controlTransportMinusSingleTotal": 0.000307559647373834,
+   "allowance": 0.08691913457130285,
+   "withinAllowance": true
+  },
+  {
+   "id": "k3-block-7-15-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.06840273608963465,
+   "growthOverTransport": 1.0000000000491742,
+   "controlTransportError": 0.06865912115204487,
+   "controlGrowthError": -0.2497622594287675,
+   "controlTransportMinusSingleTotal": 0.00025638506241021375,
+   "allowance": 0.07365912115204487,
+   "withinAllowance": true
+  },
+  {
+   "id": "k3-column-7-61",
+   "marked": true,
+   "probeKnown": false,
+   "singleTotalError": 0.04874347583094152,
+   "growthOverTransport": 1.0000000000235114,
+   "controlTransportError": 0.048888830329505195,
+   "controlGrowthError": -0.2523099760560493,
+   "controlTransportMinusSingleTotal": 0.00014535449856367677,
+   "allowance": 0.05388883032950519,
+   "withinAllowance": true
+  },
+  {
+   "id": "k3-column-7-61-k4",
+   "marked": false,
+   "probeKnown": false,
+   "singleTotalError": 0.043322751567103523,
+   "growthOverTransport": 1.000000000006201,
+   "controlTransportError": 0.04345041552615303,
+   "controlGrowthError": -0.25631088997890183,
+   "controlTransportMinusSingleTotal": 0.00012766395904950656,
+   "allowance": 0.04845041552615303,
+   "withinAllowance": true
+  },
+  {
+   "id": "k3-plate-13-7",
+   "marked": false,
+   "probeKnown": true,
+   "singleTotalError": 0.07052781994462265,
+   "growthOverTransport": 1.000000000132487,
+   "controlTransportError": 0.07079674903427557,
+   "controlGrowthError": -0.20826286436602826,
+   "controlTransportMinusSingleTotal": 0.00026892908965292506,
+   "allowance": 0.07579674903427558,
+   "withinAllowance": true
+  },
+  {
+   "id": "k3-block-3-7",
+   "marked": false,
+   "probeKnown": true,
+   "singleTotalError": 0.13826233400902077,
+   "growthOverTransport": 1.0000000002795069,
+   "controlTransportError": 0.1389680029803506,
+   "controlGrowthError": -0.28224342847519135,
+   "controlTransportMinusSingleTotal": 0.0007056689713298425,
+   "allowance": 0.14396800298035062,
+   "withinAllowance": true
+  },
+  {
+   "id": "k3-column-3-29",
+   "marked": false,
+   "probeKnown": true,
+   "singleTotalError": 0.09706740074201403,
+   "growthOverTransport": 1.000000000102293,
+   "controlTransportError": 0.09744463643198698,
+   "controlGrowthError": -0.266720332953181,
+   "controlTransportMinusSingleTotal": 0.00037723568997294343,
+   "allowance": 0.10244463643198698,
+   "withinAllowance": true
+  }
+ ],
+ "codeIsTheRule": {
+  "growthEqualsTransport": {
+   "passed": true,
+   "detail": "largest |growth/transport - 1| over 34 rows: 1.782e-9 (limit 0.000001)",
+   "failingRows": []
+  },
+  "largestGrowthOverTransportDeviation": 1.7823988951448655e-9,
+  "referencesReused": {
+   "passed": true,
+   "detail": "34 of 34 rows carry the committed reference, body and conditions bit for bit",
+   "failingRows": []
+  }
+ },
+ "criteria": {
+  "a": {
+   "passed": true,
+   "detail": "34 of 34 rows within the v6 transport error plus 0.5 points",
+   "failingRows": []
+  },
+  "b": {
+   "passed": true,
+   "detail": "largest |error| over the twelve rows: 5.592% (bound 10%)",
+   "failingRows": []
+  },
+  "c": {
+   "passed": true,
+   "detail": "alphaHKOne: +9.939%, +5.004%, +2.864%; perfectAbsorber: +11.342%, +5.935%, +3.478%",
+   "failingRows": []
+  },
+  "allPassed": true
+ },
+ "gateG2": {
+  "rule": "Pass at 5% at the marked resolutions and under 1 percentage point of domain change in K4; above 10% at a marked resolution, stop 3D science for a repair of at most one week; from 5% to 10% the error is recorded. Read on both totals; the verdict at each mark is the worse of the two.",
+  "marks": [
+   {
+    "id": "k1-ball12-a1",
+    "transportError": 0.05004061979236152,
+    "growthError": 0.05004061994517328,
+    "transportBand": "recorded",
+    "growthBand": "recorded",
+    "band": "recorded"
+   },
+   {
+    "id": "k2-oblate-32-8",
+    "transportError": 0.042569044368949926,
+    "growthError": 0.042569044398593325,
+    "transportBand": "pass",
+    "growthBand": "pass",
+    "band": "pass"
+   },
+   {
+    "id": "k2-prolate-8-32",
+    "transportError": 0.05922053411621708,
+    "growthError": 0.059220534136851244,
+    "transportBand": "recorded",
+    "growthBand": "recorded",
+    "band": "recorded"
+   },
+   {
+    "id": "k3-plate-25-13",
+    "transportError": 0.0429132337021656,
+    "growthError": 0.04291323375305245,
+    "transportBand": "pass",
+    "growthBand": "pass",
+    "band": "pass"
+   },
+   {
+    "id": "k3-block-7-15",
+    "transportError": 0.08161157492392901,
+    "growthError": 0.0816115751415285,
+    "transportBand": "recorded",
+    "growthBand": "recorded",
+    "band": "recorded"
+   },
+   {
+    "id": "k3-column-7-61",
+    "transportError": 0.04874347583094152,
+    "growthError": 0.048743475855598906,
+    "transportBand": "pass",
+    "growthBand": "pass",
+    "band": "pass"
+   }
+  ],
+  "k4AllWithinOnePoint": false,
+  "worstBand": "recorded",
+  "verdict": "domain-change-above-one-point",
+  "complete": true
+ },
+ "k4": [
+  {
+   "base": "k1-ball6-a1",
+   "larger": "k1-ball6-a1-k4",
+   "transportErrorChange": -0.010046237731947016,
+   "growthErrorChange": -0.010046237983091455,
+   "withinOnePoint": false,
+   "freeSpaceTransportErrorChange": -0.00008385558791301762
+  },
+  {
+   "base": "k1-ball6-a0p1",
+   "larger": "k1-ball6-a0p1-k4",
+   "transportErrorChange": -0.0038894248953640354,
+   "growthErrorChange": -0.0038894257525174947,
+   "withinOnePoint": true,
+   "freeSpaceTransportErrorChange": -0.00009706213325855195
+  },
+  {
+   "base": "k1-ball6-a0p01",
+   "larger": "k1-ball6-a0p01-k4",
+   "transportErrorChange": -0.000435307408639396,
+   "growthErrorChange": -0.0004353086734143474,
+   "withinOnePoint": true,
+   "freeSpaceTransportErrorChange": -0.000024785869118026937
+  },
+  {
+   "base": "k1-ball12-a1",
+   "larger": "k1-ball12-a1-k4",
+   "transportErrorChange": -0.00638014519008423,
+   "growthErrorChange": -0.006380145303356954,
+   "withinOnePoint": true,
+   "freeSpaceTransportErrorChange": -0.00008202987164773745
+  },
+  {
+   "base": "k1-ball12-a0p1",
+   "larger": "k1-ball12-a0p1-k4",
+   "transportErrorChange": -0.001698571012845651,
+   "growthErrorChange": -0.0016985714986357259,
+   "withinOnePoint": true,
+   "freeSpaceTransportErrorChange": -0.00014047770479108657
+  },
+  {
+   "base": "k1-ball12-a0p01",
+   "larger": "k1-ball12-a0p01-k4",
+   "transportErrorChange": 0.0006347828776861464,
+   "growthErrorChange": 0.0006347819996760373,
+   "withinOnePoint": true,
+   "freeSpaceTransportErrorChange": -0.000057564746537952516
+  },
+  {
+   "base": "k1-ball24-a1",
+   "larger": "k1-ball24-a1-k4",
+   "transportErrorChange": -0.005536313983772745,
+   "growthErrorChange": -0.005536314061032277,
+   "withinOnePoint": true,
+   "freeSpaceTransportErrorChange": -0.00023043000769673583
+  },
+  {
+   "base": "k1-ball24-a0p1",
+   "larger": "k1-ball24-a0p1-k4",
+   "transportErrorChange": -0.0007736385372600907,
+   "growthErrorChange": -0.000773638924402853,
+   "withinOnePoint": true,
+   "freeSpaceTransportErrorChange": -0.0003569502670264235
+  },
+  {
+   "base": "k1-ball24-a0p01",
+   "larger": "k1-ball24-a0p01-k4",
+   "transportErrorChange": 0.0026240230187293268,
+   "growthErrorChange": 0.002624022168881024,
+   "withinOnePoint": true,
+   "freeSpaceTransportErrorChange": -0.0002250902412473943
+  },
+  {
+   "base": "k3-plate-25-13",
+   "larger": "k3-plate-25-13-k4",
+   "transportErrorChange": -0.00968827457797894,
+   "growthErrorChange": -0.009688274614740644,
+   "withinOnePoint": true,
+   "freeSpaceTransportErrorChange": -0.000387270302939946
+  },
+  {
+   "base": "k3-block-7-15",
+   "larger": "k3-block-7-15-k4",
+   "transportErrorChange": -0.013208838834294356,
+   "growthErrorChange": -0.013208838999356098,
+   "withinOnePoint": false,
+   "freeSpaceTransportErrorChange": -0.00003066193860612465
+  },
+  {
+   "base": "k3-column-7-61",
+   "larger": "k3-column-7-61-k4",
+   "transportErrorChange": -0.005420724263837995,
+   "growthErrorChange": -0.0054207242820256685,
+   "withinOnePoint": true,
+   "freeSpaceTransportErrorChange": 0.000162441719789852
+  }
+ ],
+ "forecasts": [
+  {
+   "id": "F18",
+   "statement": "On the 23 unprobed rows growth over transport is 1 to within 1e-6, as the harness reads them",
+   "outcome": "hit",
+   "detail": "23 of 23 unprobed rows inside; largest deviation 1.307e-9"
+  },
+  {
+   "id": "F19",
+   "statement": "The four unprobed marks: oblate 32:8, plate (25, 13) and column (7, 61) within 5%, prolate 8:32 between 5% and 10%; worst band recorded",
+   "outcome": "hit",
+   "detail": "k2-oblate-32-8 +4.257%; k3-plate-25-13 +4.291%; k3-column-7-61 +4.874%; k2-prolate-8-32 +5.922%; gateG2.worstBand recorded"
+  },
+  {
+   "id": "F20",
+   "statement": "On each of the ten unprobed perfect-absorber rows the single total is the row's v6 transport error less 0.00 to 0.15 points",
+   "outcome": "hit",
+   "detail": "k1p-ball24 0.0151; k2-oblate-32-8 0.0181; k2-prolate-8-32 0.0214; k2-oblate-16-4 0.0411; k2-prolate-4-16 0.0482; k3-plate-25-13 0.0130; k3-plate-25-13-k4 0.0099; k3-block-7-15-k4 0.0256; k3-column-7-61 0.0145; k3-column-7-61-k4 0.0128 (points)"
+  },
+  {
+   "id": "F21",
+   "statement": "Ball of radius 24 at alphaHK 1 reads +2.5% to +3.4%",
+   "outcome": "hit",
+   "detail": "k1-ball24-a1 +2.864%"
+  },
+  {
+   "id": "F22",
+   "statement": "Balls at alphaHK 0.1: radius 12 reads +1% to +5% and radius 24 reads -1% to +3.5%",
+   "outcome": "hit",
+   "detail": "k1-ball12-a0p1 +1.725%; k1-ball24-a0p1 +0.211%"
+  },
+  {
+   "id": "F23",
+   "statement": "Ball of radius 24 at alphaHK 0.01 reads -9% to -2%",
+   "outcome": "hit",
+   "detail": "k1-ball24-a0p01 -5.592%"
+  },
+  {
+   "id": "F24",
+   "statement": "K4: at least nine of the twelve pairs change by under one point, the block (7, 15) pair does not, and the verdict reads domain-change-above-one-point",
+   "outcome": "hit",
+   "detail": "10 of 12 pairs under one point; block pair -1.321 points; gateG2.verdict domain-change-above-one-point"
+  }
+ ],
+ "probe": [
+  {
+   "id": "k1-ball6-a1",
+   "oracleSingleTotalError": 0.09938562572916987,
+   "probeSingleTotalError": 0.09938562607145118,
+   "difference": -3.422813144027259e-10
+  },
+  {
+   "id": "k1-ball6-a0p1",
+   "oracleSingleTotalError": 0.06565725264316402,
+   "probeSingleTotalError": 0.06565725384472731,
+   "difference": -1.2015632933071174e-9
+  },
+  {
+   "id": "k1-ball6-a0p01",
+   "oracleSingleTotalError": 0.037160993066507775,
+   "probeSingleTotalError": 0.03716099491514169,
+   "difference": -1.8486339126155826e-9
+  },
+  {
+   "id": "k1-ball12-a1",
+   "oracleSingleTotalError": 0.05004061979236152,
+   "probeSingleTotalError": 0.05004061994517239,
+   "difference": -1.5281087506480162e-10
+  },
+  {
+   "id": "k1-ball12-a0p01",
+   "oracleSingleTotalError": -0.03043654758125769,
+   "probeSingleTotalError": -0.030436546299536738,
+   "difference": -1.2817209515958439e-9
+  },
+  {
+   "id": "k1p-ball6",
+   "oracleSingleTotalError": 0.11341502736362408,
+   "probeSingleTotalError": 0.1134150274993222,
+   "difference": -1.3569811940783438e-10
+  },
+  {
+   "id": "k1p-ball12",
+   "oracleSingleTotalError": 0.05935107172157039,
+   "probeSingleTotalError": 0.05935107177895982,
+   "difference": -5.738942654431867e-11
+  },
+  {
+   "id": "k3-plate-13-7",
+   "oracleSingleTotalError": 0.07052781994462265,
+   "probeSingleTotalError": 0.07052782008645875,
+   "difference": -1.4183609842177702e-10
+  },
+  {
+   "id": "k3-block-3-7",
+   "oracleSingleTotalError": 0.13826233400902077,
+   "probeSingleTotalError": 0.13826233432717316,
+   "difference": -3.1815239331933753e-10
+  },
+  {
+   "id": "k3-block-7-15",
+   "oracleSingleTotalError": 0.08161157492392901,
+   "probeSingleTotalError": 0.08161157514152717,
+   "difference": -2.1759816171140756e-10
+  },
+  {
+   "id": "k3-column-3-29",
+   "oracleSingleTotalError": 0.09706740074201403,
+   "probeSingleTotalError": 0.09706740085423715,
+   "difference": -1.1222311968595022e-10
+  }
+ ],
+ "inputs": {
+  "table": {
+   "path": "out/phase10-known-answer-balance/table.json",
+   "bytes": 59066,
+   "sha256": "a8c4bfc340568c0a9827f483ee73bc691dc54b7e251ccbf4eae018fb685671bd"
+  },
+  "control": {
+   "path": "evidence/phase10-known-answer-v1/table.json",
+   "bytes": 60756,
+   "sha256": "6149ed8ace58c1bca55b7776f90bc854a912c2aae628bf365e65bdfd7e0b7e4c"
+  },
+  "probe": {
+   "path": "evidence/phase10-closure-design-probe-v1/summary.json",
+   "bytes": 94586,
+   "sha256": "1bc955db697d6b073a0def89d200df6c8263c57c2a338494c3d4307c1fc7cd5a"
+  }
+ },
+ "command": "node verification/known-answer/main.ts acceptance --table out/phase10-known-answer-balance/table.json --control evidence/phase10-known-answer-v1/table.json --probe evidence/phase10-closure-design-probe-v1/summary.json --out out/phase10-known-answer-balance/acceptance.json"
+}

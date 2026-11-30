@@ -1,0 +1,357 @@
+{
+ "tests": [
+  "core/test/surface-policy.test.ts",
+  "solver-cpu/test/lk-balance-policy.test.ts",
+  "solver-cpu/test/lk-balance-policy-negative-controls.test.ts",
+  "solver-cpu/test/known-answer-balance.test.ts",
+  "runner/test/grow-lk-balance-policy.test.ts"
+ ],
+ "files": {
+  "solver-cpu/src/lk-solver.ts": "56cb6645dff475796928d2793a121d103d673f3cb09907287a560da46bc482c1",
+  "core/src/surface-policy.ts": "ec7e2dbab5c9025908b0844398047ea4eb322686b2fe8ff81f75ad288e1c2764",
+  "verification/known-answer/static-solve.ts": "4e070293328acdfa0916996977186928d5a8def47d3a842d3603bee79e61921f",
+  "verification/known-answer/table.ts": "af6bd88aa8d71fea5ca91df9817c558162fc74791ad34f9220627cd6e574861f",
+  "runner/src/main.ts": "e7df061fcbd3e983aea8d156dbc3317d30db88cd9199ed822950808f4bbd95e7"
+ },
+ "restoredByteIdentical": true,
+ "baselineExit": 0,
+ "applied": 19,
+ "killed": 19,
+ "survived": [],
+ "notApplied": [],
+ "results": [
+  {
+   "mutant": "none (baseline)",
+   "applied": true,
+   "killed": null,
+   "exit": 0,
+   "failedFiles": [],
+   "failedTests": 0,
+   "firstFailed": [],
+   "summary": "106 passed (106)"
+  },
+  {
+   "mutant": "m1 fill omits A_b (the sink has it)",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (6 failed)",
+    "solver-cpu/test/known-answer-balance.test.ts (1 failed)",
+    "solver-cpu/test/lk-balance-policy-negative-controls.test.ts (3 failed)"
+   ],
+   "failedTests": 10,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, noise on: one multiplier in the boundary value and in the fill",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > block with a pit, noise on: one multiplier in the boundary value and in the fill",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > block with a one-layer groove, noise on: one multiplier in the boundary value and in the fill"
+   ],
+   "summary": "10 failed | 96 passed (106)"
+  },
+  {
+   "mutant": "m2 sink omits A_b (the fill has it)",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (42 failed)",
+    "solver-cpu/test/lk-balance-policy-negative-controls.test.ts (3 failed)"
+   ],
+   "failedTests": 45,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, constant coefficient, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production M1 at -15 C, uniform field"
+   ],
+   "summary": "45 failed | 31 passed (76)"
+  },
+  {
+   "mutant": "m3 coefficient evaluated at the candidate, not at the solved boundary value",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (26 failed)"
+   ],
+   "failedTests": 26,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production M1 at -15 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, positive field"
+   ],
+   "summary": "26 failed | 80 passed (106)"
+  },
+  {
+   "mutant": "m4a factor 1/7 instead of 3/14",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (43 failed)",
+    "solver-cpu/test/lk-balance-policy-negative-controls.test.ts (5 failed)"
+   ],
+   "failedTests": 48,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, constant coefficient, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production M1 at -15 C, uniform field"
+   ],
+   "summary": "48 failed | 28 passed (76)"
+  },
+  {
+   "mutant": "m4b factor 3/7 instead of 3/14",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (43 failed)",
+    "solver-cpu/test/lk-balance-policy-negative-controls.test.ts (5 failed)"
+   ],
+   "failedTests": 48,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, constant coefficient, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production M1 at -15 C, uniform field"
+   ],
+   "summary": "48 failed | 28 passed (76)"
+  },
+  {
+   "mutant": "m5a prism area also on [02]",
+   "file": "core/src/surface-policy.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (10 failed)",
+    "core/test/surface-policy.test.ts (1 failed)"
+   ],
+   "failedTests": 11,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > block with a one-layer groove, constant coefficient, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > block with a one-layer groove, production CAK_A1 at -5 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > block with a one-layer groove, production M1 at -15 C, uniform field"
+   ],
+   "summary": "11 failed | 95 passed (106)"
+  },
+  {
+   "mutant": "m5b prism area also on [01]",
+   "file": "core/src/surface-policy.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (43 failed)",
+    "core/test/surface-policy.test.ts (1 failed)",
+    "solver-cpu/test/lk-balance-policy-negative-controls.test.ts (5 failed)"
+   ],
+   "failedTests": 49,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, constant coefficient, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production M1 at -15 C, uniform field"
+   ],
+   "summary": "49 failed | 27 passed (76)"
+  },
+  {
+   "mutant": "m5c prism area on a clamped count (n_T of 2 or more, n_Z 0)",
+   "file": "core/src/surface-policy.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (11 failed)",
+    "core/test/surface-policy.test.ts (1 failed)"
+   ],
+   "failedTests": 12,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > block with a pit, constant coefficient, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > block with a pit, production CAK_A1 at -5 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > block with a pit, production M1 at -15 C, uniform field"
+   ],
+   "summary": "12 failed | 94 passed (106)"
+  },
+  {
+   "mutant": "m6 boundary value from the opposing pixel, as aggregate-hv-g1h1-v4, under the new name",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (49 failed)",
+    "solver-cpu/test/lk-balance-policy-negative-controls.test.ts (3 failed)"
+   ],
+   "failedTests": 52,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, constant coefficient, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production M1 at -15 C, uniform field"
+   ],
+   "summary": "52 failed | 24 passed (76)"
+  },
+  {
+   "mutant": "m7 drift meter not applied under the new policy",
+   "file": "core/src/surface-policy.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (2 failed)",
+    "solver-cpu/test/lk-balance-policy-negative-controls.test.ts (2 failed)",
+    "core/test/surface-policy.test.ts (1 failed)"
+   ],
+   "failedTests": 5,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > is not aggregate-hv-g1h1-v4 under another name",
+    "balance-hv-facet-v7 — converged maintained-shell solves > meets both convergence criteria and supplies exactly the summed kinetic demand",
+    "balance-hv-facet-v7 — executed negative controls on the prism area (ADR 0064 item 7) > the harness's growth-equals-transport check holds on a prism with the registered area"
+   ],
+   "summary": "5 failed | 71 passed (76)"
+  },
+  {
+   "mutant": "m8 noise in the sink coefficient but not in the fill",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (4 failed)"
+   ],
+   "failedTests": 4,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, noise on: one multiplier in the boundary value and in the fill",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > block with a pit, noise on: one multiplier in the boundary value and in the fill",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > block with a one-layer groove, noise on: one multiplier in the boundary value and in the fill"
+   ],
+   "summary": "4 failed | 102 passed (106)"
+  },
+  {
+   "mutant": "m9 timeline event not refused",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (1 failed)"
+   ],
+   "failedTests": 1,
+   "firstFailed": [
+    "balance-hv-facet-v7 — final snapshots, and every refusal by name > refuses a timeline event before any mutation"
+   ],
+   "summary": "1 failed | 105 passed (106)"
+  },
+  {
+   "mutant": "m10 accessor reports the value before the sweep as the candidate",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (28 failed)",
+    "solver-cpu/test/known-answer-balance.test.ts (1 failed)"
+   ],
+   "failedTests": 29,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, constant coefficient, positive field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, positive field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production M1 at -15 C, positive field"
+   ],
+   "summary": "29 failed | 77 passed (106)"
+  },
+  {
+   "mutant": "m12 harness reads the growth total without A_b",
+   "file": "verification/known-answer/static-solve.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy-negative-controls.test.ts (2 failed)"
+   ],
+   "failedTests": 2,
+   "firstFailed": [
+    "balance-hv-facet-v7 — executed negative controls on the prism area (ADR 0064 item 7) > the harness's growth-equals-transport check holds on a prism with the registered area",
+    "balance-hv-facet-v7 — executed negative controls on the prism area (ADR 0064 item 7) > FAILS it when the solver weights [20] by 1, and with the per-contact 4/3"
+   ],
+   "summary": "2 failed | 74 passed (76)"
+  },
+  {
+   "mutant": "m13 a row of one policy scored in a table of the other",
+   "file": "verification/known-answer/table.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/known-answer-balance.test.ts (1 failed)"
+   ],
+   "failedTests": 1,
+   "firstFailed": [
+    "known-answer table under balance-hv-facet-v7 > refuses, by name, a row of one policy in a table of the other"
+   ],
+   "summary": "1 failed | 105 passed (106)"
+  },
+  {
+   "mutant": "m14 boundary solve loosened: iteration tolerance 1e-8, residual tolerance 1e-6",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (24 failed)"
+   ],
+   "failedTests": 24,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production M1 at -15 C, uniform field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, positive field"
+   ],
+   "summary": "24 failed | 82 passed (106)"
+  },
+  {
+   "mutant": "m15 a candidate at or below zero clamped to zero",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "solver-cpu/test/lk-balance-policy.test.ts (12 failed)"
+   ],
+   "failedTests": 12,
+   "firstFailed": [
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, constant coefficient, mixed field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production CAK_A1 at -5 C, mixed field",
+    "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, production M1 at -15 C, mixed field"
+   ],
+   "summary": "12 failed | 94 passed (106)"
+  },
+  {
+   "mutant": "m16 exchange total not accumulated on [20] pixels",
+   "file": "solver-cpu/src/lk-solver.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 4294967295,
+   "failedFiles": [],
+   "failedTests": 0,
+   "firstFailed": [],
+   "summary": ""
+  },
+  {
+   "mutant": "m17 runner flag not refused",
+   "file": "runner/src/main.ts",
+   "applied": true,
+   "killed": true,
+   "exit": 1,
+   "failedFiles": [
+    "runner/test/grow-lk-balance-policy.test.ts (1 failed)"
+   ],
+   "failedTests": 1,
+   "firstFailed": [
+    "grow-lk and balance-hv-facet-v7 (ADR 0064) > refuses the policy by name, as a recognised policy without a runner protocol, and writes nothing"
+   ],
+   "summary": "1 failed | 105 passed (106)"
+  }
+ ]
+}

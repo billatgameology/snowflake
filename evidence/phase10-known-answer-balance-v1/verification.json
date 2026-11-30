@@ -1,0 +1,35 @@
+{
+ "schema": "phase10-known-answer-verification-v2",
+ "scope": "exact full repository checks of the WP1b package (decision 0064): Rule 7 lint, both typechecks and every Vitest suite. They are not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "the protocol's check after the implementation, before any registered row (WP1b protocol item 2)",
+   "command": "npm.cmd test",
+   "head": "c47bf120a42f74fa12ced745ae2888ea035523b7",
+   "node": "v24.13.1",
+   "started": "2026-11-30T10:36:19-08:00",
+   "finished": "2026-11-30T10:55:18-08:00",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 267,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 267,
+   "testsFailed": 0,
+   "testsPassed": 3315,
+   "testsSkipped": 23,
+   "testsTotal": 3338,
+   "durationSeconds": 1125.23,
+   "wallSeconds": 1138.573,
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "log": "npm-test-c47bf12.log",
+   "logSha256": "715c2287d3f504722237f8e0211288bc9cbfe5dcf001b4b6f973c48e3768f9ae",
+   "logByteLength": 151193
+  }
+ ],
+ "limits": [
+  "The suite runs the policy and the harness on tiny lattices only; the 34 registered rows ran through the harness command line and are checked by the table and acceptance steps.",
+  "A receipt cannot cover itself: this file, and any file committed after the last run listed here, were checked by the focused metadata tests only."
+ ]
+}

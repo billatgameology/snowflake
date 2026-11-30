@@ -1,0 +1,38 @@
+{
+ "schema": "phase10-known-answer-resume-proof-v1",
+ "label": "numerics verification",
+ "claimBoundary": "Numerics verification of the vapor solve with test hooks. Not evidence about attachment kinetics, morphology or agreement with measurement, and no credit toward the static check the August package refused (decision 0063 item 4).",
+ "testMode": true,
+ "hooks": [
+  "testAlphaOverride",
+  "testExtraSeedSites"
+ ],
+ "id": "k1-ball12-a1",
+ "surfacePolicy": "balance-hv-facet-v7",
+ "command": "node verification/known-answer/main.ts lattice k1-ball12-a1 --out out/phase10-known-answer-balance-resume --chunk 250 --stage-seconds 2 --policy balance-hv-facet-v7",
+ "firstProcess": {
+  "exitCode": null,
+  "signal": "SIGTERM",
+  "killedAfterSavedFieldAtSweeps": 500
+ },
+ "restartedWithSameCommand": true,
+ "resumedAtSweeps": [
+  500
+ ],
+ "resumedFromSavedField": true,
+ "resumed": {
+  "totalSweeps": 6927,
+  "transportPerSweep": 0.5342666817566761,
+  "alphaHKSigmaSum": 1.0061550957863685,
+  "areaWeightedAlphaHKSigmaSum": 1.0360952415915479
+ },
+ "uninterrupted": {
+  "totalSweeps": 6927,
+  "transportPerSweep": 0.5342666817566761,
+  "alphaHKSigmaSum": 1.0061550957863685,
+  "areaWeightedAlphaHKSigmaSum": 1.0360952415915479,
+  "chunkSweeps": 2000
+ },
+ "bitIdentical": true,
+ "passed": true
+}

@@ -1,0 +1,137 @@
+{
+ "schema": "phase10-known-answer-lattice-v2",
+ "label": "numerics verification",
+ "claimBoundary": "Numerics verification of the vapor solve with test hooks. Not evidence about attachment kinetics, morphology or agreement with measurement, and no credit toward the static check the August package refused (decision 0063 item 4).",
+ "id": "k1-ball24-a0p01",
+ "case": {
+  "family": "K1",
+  "shape": {
+   "kind": "ball",
+   "radiusCells": 24
+  },
+  "alphaHKConstant": 0.01,
+  "pressurePa": 101325,
+  "perfectAbsorber": false,
+  "id": "k1-ball24-a0p01",
+  "domainHalfExtent": 60,
+  "marked": false,
+  "k4Of": null,
+  "description": "ball of radius 24 cells, constant alphaHK 0.01, 1 atm"
+ },
+ "testMode": true,
+ "hooks": [
+  "testAlphaOverride",
+  "testExtraSeedSites"
+ ],
+ "conditions": {
+  "surfacePolicy": "balance-hv-facet-v7",
+  "domain": "hexPrism",
+  "farField": "dirichlet",
+  "tempC": -15,
+  "sigmaInfinity": 0.01,
+  "dxUm": 0.35,
+  "relaxTol": 1e-9,
+  "divTol": 1e-7,
+  "rngSeed": 1,
+  "noiseEpsilon": 0
+ },
+ "solver": {
+  "surfacePolicy": "balance-hv-facet-v7",
+  "domain": "hexPrism",
+  "farField": "dirichlet",
+  "dims": {
+   "nx": 121,
+   "ny": 121,
+   "nz": 121
+  },
+  "center": [
+   60,
+   60,
+   60
+  ],
+  "hexRadius": 60,
+  "zHalfExtent": 60,
+  "activeCells": 1328701,
+  "shellCells": 64802,
+  "dxM": 3.5e-7,
+  "x0M": 1.4544635808573214e-7,
+  "vKinMS": 0.0002074238162479466,
+  "pressurePa": 101325,
+  "sigmaInfinity": 0.01
+ },
+ "relaxation": {
+  "converged": true,
+  "totalSweeps": 19588,
+  "calls": 10,
+  "chunkSweeps": 2000,
+  "lastReport": {
+   "sweeps": 1588,
+   "residual": 6.7914424084492e-12,
+   "converged": true,
+   "divergenceResidual": 9.993801908636244e-8,
+   "shellClampDiagnostic": 0.3024170514063445,
+   "surfaceExchangeDiagnostic": 0.30241708162862296,
+   "smootherDriftDiagnostic": -6.856164941337894e-13,
+   "minLocalSurfaceExchangeDiagnostic": 0.00003863624925819816
+  }
+ },
+ "totals": {
+  "transportPerSweep": 0.3024170812333507,
+  "reportedExchangePerSweep": 0.30241708162862296,
+  "exchangeRelativeDifference": 1.3070434290265737e-9,
+  "shellInjectionPerSweep": 0.3024170514063445,
+  "smootherDriftPerSweep": -6.856164941337894e-13,
+  "divergenceRecomputed": 9.993801908636244e-8,
+  "alphaHKSigmaSum": 0.5685137060516932,
+  "meanBoundarySigma": 0.007639259688950356,
+  "minBoundarySigma": 0.007492668992930036,
+  "maxBoundarySigma": 0.007783595670114184,
+  "cellOverKineticLength": 2.4063854510107117,
+  "transportCapacitanceCells": 9.72599106226216,
+  "growthCapacitanceCells": 9.725991074974434,
+  "growthOverTransport": 1.0000000013070416,
+  "transportVolumeRateM3PerS": 1.2905452775798917e-17,
+  "growthVolumeRateM3PerS": 1.290545279266688e-17,
+  "attachedSites": 66919,
+  "boundaryCells": 7442,
+  "overrideBypassedCells": 0,
+  "boundaryCensus": {
+   "1,1": 492,
+   "0,1": 1034,
+   "3,1": 1200,
+   "2,1": 1440,
+   "1,0": 1374,
+   "2,0": 1530,
+   "3,0": 372
+  },
+  "boundaryRadius": {
+   "mean": 24.444194791185197,
+   "min": 24.020824298928627,
+   "max": 25
+  },
+  "balance": {
+   "alphaHKSigmaSumByClass": {
+    "0,1": 0.07914116008789998,
+    "1,0": 0.10495805960667559,
+    "1,1": 0.03797796566757499,
+    "2,0": 0.11608967932788287,
+    "2,1": 0.11076778882679683,
+    "3,0": 0.028015066330068467,
+    "3,1": 0.09156398620478574
+   },
+   "areaWeightedAlphaHKSigmaSum": 0.5864728419439826,
+   "facetAreaMismatchCells": 0,
+   "maxIdentityResidualOverCandidate": 8.52804339048743e-12,
+   "minRebuiltLocalExchange": 0.000038636249213173414,
+   "negativeRebuiltExchangeCells": 0
+  }
+ },
+ "run": {
+  "command": "node verification/known-answer/main.ts lattice k1-ball24-a0p01 --out out/phase10-known-answer-balance --policy balance-hv-facet-v7",
+  "node": "v24.13.1",
+  "startedAt": "2026-11-30T19:46:07.855Z",
+  "finishedAt": "2026-11-30T19:53:33.160Z",
+  "wallSeconds": 445.304,
+  "resumedAtSweeps": []
+ }
+}

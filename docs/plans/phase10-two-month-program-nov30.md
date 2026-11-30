@@ -127,14 +127,14 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F15 | At `alphaHK` 0.01 the radius-12 ball's transport total is 20% to 45% high and its growth total 5% to 20% low | 70% | WP1 | **Hit**: +28.3% and -11.8% |
 | F16 | In every K4 pair the transport error changes by under 1 percentage point | 75% | WP1, G2 | **Miss**: 6 of 12 pairs; with each row's cavity term removed the largest change is 0.19 points |
 | F17 | The published prism fit is within 2% of this program's own Monte Carlo capacitance at the three marked aspect ratios | 80% | WP1 | **Hit**: +0.23% to +0.37% at the three marked prisms |
-| F18 | Under the balance policy of proposed decision 0064, on the 23 rows its design probe did not run, growth over transport is 1 to within 1e-6 as the harness reads them | 97% | WP1b | open; 0064 accepted 2026-11-30 |
-| F19 | Under that policy the four unprobed marks read: oblate 32:8, plate (25, 13) and column (7, 61) within 5%, prolate 8:32 between 5% and 10%. With the two probe-known marks (ball +5.004%, block +8.16%) `gateG2.worstBand` reads `recorded` | 90% | WP1b, G2 | open |
-| F20 | On each of the ten unprobed perfect-absorber rows the single total is the row's present transport error less 0.00 to 0.15 percentage points | 85% | WP1b | open |
-| F21 | Ball of radius 24 at `alphaHK` 1 reads +2.5% to +3.4% | 70% | WP1b | open |
-| F22 | At `alphaHK` 0.1 the ball of radius 12 reads +1% to +5% and the ball of radius 24 reads -1% to +3.5% | 60% | WP1b | open |
-| F23 | Ball of radius 24 at `alphaHK` 0.01 reads -9% to -2% | 60% | WP1b | open |
-| F24 | K4: at least nine of the twelve pairs change by under one point and the block (7, 15) pair does not, so `gateG2.verdict` reads `domain-change-above-one-point`, neither a pass nor a stop | 65% | WP1b | open |
-| F25 | In unit tests on a pit and on grooves one and two layers thick no boundary pixel has negative exchange and none removes vapor without credit | 97% | WP1b unit tests | open |
+| F18 | Under the balance policy of proposed decision 0064, on the 23 rows its design probe did not run, growth over transport is 1 to within 1e-6 as the harness reads them | 97% | WP1b | **Hit**: largest deviation 1.3e-9 over the 23 rows ([results](../../evidence/phase10-known-answer-balance-v1/README.md)) |
+| F19 | Under that policy the four unprobed marks read: oblate 32:8, plate (25, 13) and column (7, 61) within 5%, prolate 8:32 between 5% and 10%. With the two probe-known marks (ball +5.004%, block +8.16%) `gateG2.worstBand` reads `recorded` | 90% | WP1b, G2 | **Hit**: +4.26%, +4.29%, +4.87%; prolate +5.92%; worst band `recorded` |
+| F20 | On each of the ten unprobed perfect-absorber rows the single total is the row's present transport error less 0.00 to 0.15 percentage points | 85% | WP1b | **Hit**: 0.010 to 0.048 points |
+| F21 | Ball of radius 24 at `alphaHK` 1 reads +2.5% to +3.4% | 70% | WP1b | **Hit**: +2.86% |
+| F22 | At `alphaHK` 0.1 the ball of radius 12 reads +1% to +5% and the ball of radius 24 reads -1% to +3.5% | 60% | WP1b | **Hit**: +1.73% and +0.21% |
+| F23 | Ball of radius 24 at `alphaHK` 0.01 reads -9% to -2% | 60% | WP1b | **Hit**: -5.59% |
+| F24 | K4: at least nine of the twelve pairs change by under one point and the block (7, 15) pair does not, so `gateG2.verdict` reads `domain-change-above-one-point`, neither a pass nor a stop | 65% | WP1b | **Hit**: 10 of 12 pairs; block pair -1.32 points; verdict as forecast |
+| F25 | In unit tests on a pit and on grooves one and two layers thick no boundary pixel has negative exchange and none removes vapor without credit | 97% | WP1b unit tests | **Hit**: the identity tests on all four bodies and the per-body fill checks pass at `c47bf12` and `2105e7c` |
 | F26 | K5, if it runs under that policy at `alphaHK` 0.1 on a ball that stays compact, meets its registered check, time to size within 10% | 65% | K5 under WP3 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
@@ -471,12 +471,23 @@ that opens it.
       refuses a table that mixes policies, the commands, and the record's acceptance criteria
       copied verbatim. Check: protocol commit precedes the first implementation commit. Done
       2026-11-30: "WP1b protocol" below, in the same commit as the acceptance texts.
-- [ ] Implement the policy in `solver-cpu/src/lk-solver.ts` and its recognition in a new core
+- [x] Implement the policy in `solver-cpu/src/lk-solver.ts` and its recognition in a new core
       module beside `core/src/libbrecht.ts`, which is pinned and is not edited (protocol
       item 0; this step first named that file). Check: the record's identity, planar, symmetry,
       ledger and checkpoint tests; every existing test and pin unmodified; exact `npm.cmd test`.
-- [ ] Run the 34 rows and assemble the table. Check: the record's tests (a) to (c); G2 and K4
+      Done 2026-11-30 at `c47bf12`: exact `npm.cmd test` on the clean tree passed 267 files and
+      3315 tests, 23 skipped, exit 0, in 1125 s; `core/src/libbrecht.ts` still hashes to
+      `d18d3086…`; the committed v6 table reassembles byte for byte and the eight quickest v6
+      rows re-run bit-identical. A non-author review found no blocker; its fixes are `2105e7c`
+      (tests, the acceptance step and this plan only), after which 28 of 28 mutants of the
+      acceptance step and 19 of 19 of the law and harness fail the tests
+      ([review record](../../evidence/phase10-known-answer-balance-v1/review.md)).
+- [x] Run the 34 rows and assemble the table. Check: the record's tests (a) to (c); G2 and K4
       read by their registered rules and reported beside them; F18–F25 marked.
+      Done 2026-11-30 at `2105e7c`: all 34 rows converged, none refused or missing; (a) 34 of
+      34 rows, (b) at most 5.59%, (c) both trends fall; G2 worst band `recorded`, verdict
+      `domain-change-above-one-point`; F18 to F25 hit, F26 open
+      ([results](../../evidence/phase10-known-answer-balance-v1/README.md)).
 - [ ] One results page and one non-author review; the maker reads G2 again.
 
 Lessons and traps for whoever implements it (Rule 2):
@@ -1261,6 +1272,19 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   The same pass named three live checks the map had not listed: the workpack's text rule for
   `solver-cpu/src`, the suite-shape pins, and that manifest-listed evidence must be staged.
   None fails.
+- **2026-11-30, WP1b rows run; the session's model changed.** After part 1 of the non-author
+  review the maker switched the session from Claude Fable 5.2 to Claude Opus 5.5 because of a
+  usage limit. The rows, the results page and what follows are Opus 5.5's, so part 2 of the
+  review uses a third model. All 34 rows, the restart proof, the table and the acceptance step
+  ran at `2105e7c` with the protocol's commands. The three criteria are met and F18 to F25 hit
+  ([results](../../evidence/phase10-known-answer-balance-v1/README.md)).
+  *Where the protocol met the run.* The longest row, `k1-ball24-a0p01-k4`, took 60.6 minutes,
+  just over Decision item 8's hour. The protocol reads that rule as met for static rows by the
+  restart proof; that reading is reported to the maker, not assumed. The protocol's cost note
+  said the probe needed about 5% more sweeps; the oracle needed 1.9% more over all rows and at
+  most 6.6% on one. In the mutation check, the mutant that leaves `[20]` pixels out of the
+  exchange total stops every maintained-shell relaxation from converging, so its full run only
+  waited out test timeouts. It was stopped by hand and run again with `--bail 1`.
 
 ## Open questions
 
@@ -1283,6 +1307,12 @@ For the maker:
   growth bias?
 - After the WP1b results page: which policy do K5, V5 and WP8 run under, and does a matched
   re-run of one warm-lead case under both policies get a roster?
+- G2 under the balance policy (reported 2026-11-30): the six marks read +4.3% to +8.2%, so the
+  worst band is `recorded`, and two K4 pairs change by more than one point, so the verdict is
+  `domain-change-above-one-point`. That is not a pass, and WP8 opens only when G2 passes. Does
+  the maker accept that reading as G2's result, or amend the condition?
+- The longest WP1b row ran 60.6 minutes. Does the maker accept the protocol's reading that the
+  recorded restart proof meets Decision item 8's one-hour rule for static rows?
 
 For the next session:
 

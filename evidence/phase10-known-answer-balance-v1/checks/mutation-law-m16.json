@@ -1,0 +1,14 @@
+{
+ "mutant": "m16 exchange total not accumulated on [20] pixels",
+ "command": "npx.cmd vitest run solver-cpu/test/lk-balance-policy.test.ts --bail 1",
+ "exit": 1,
+ "killed": true,
+ "firstFailingTests": [
+  "balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8) > canonical 19-site seed, constant coefficient, uniform field"
+ ],
+ "assertion": "AssertionError: expected 0.07163031416436658 to be 0.09363386124141702 // Object.is equality",
+ "where": "❯ solver-cpu/test/lk-balance-policy.test.ts:312:24",
+ "seconds": 1.395,
+ "restoredByteIdentical": true,
+ "fileSha256": "56cb6645dff475796928d2793a121d103d673f3cb09907287a560da46bc482c1"
+}

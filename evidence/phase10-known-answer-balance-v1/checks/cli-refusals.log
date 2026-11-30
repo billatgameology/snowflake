@@ -1,0 +1,48 @@
+# Refusals of the known-answer harness command line, run by hand
+# commit 2105e7c63def9e3e2652adfae5d4d9d32b92b934; tracked tree clean; node v24.13.1
+
+## fixture: a balance row finishes in its own directory
+node verification/known-answer/main.ts lattice k3-block-3-7 --out out/phase10-known-answer-balance-checks/cli-refusals-2/balance --policy balance-hv-facet-v7
+exit 0 (as expected); message as expected: k3-block-3-7: converged in 1177 sweeps; transport 5.978900101643589 cells, growth 5.978900103314731 cells (balance-hv-facet-v7)
+
+(fixture: out/phase10-known-answer-balance-checks/cli-refusals-2/v6 holds the committed v6 row k3-block-3-7.lattice.json, copied)
+
+## a policy the harness does not admit
+node verification/known-answer/main.ts lattice k1p-ball6 --out out/phase10-known-answer-balance-checks/cli-refusals-2/unknown --policy aggregate-hv-g1h1-v5
+exit 1 (as expected); message as expected: --policy must be one of aggregate-hv-g1h1-v6, balance-hv-facet-v7; got aggregate-hv-g1h1-v5
+
+## a balance row sent to a directory that holds a v6 row
+node verification/known-answer/main.ts lattice k1p-ball6 --out out/phase10-known-answer-balance-checks/cli-refusals-2/v6 --policy balance-hv-facet-v7
+exit 1 (as expected); message as expected: C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-two-month-kickoff-2a4432\out\phase10-known-answer-balance-checks\cli-refusals-2\v6 holds k3-block-3-7.lattice.json of surface policy aggregate-hv-g1h1-v6; rows of balance-hv-facet-v7 go to their own directory
+
+## a v6 row sent to a directory that holds a balance row
+node verification/known-answer/main.ts lattice k1p-ball6 --out out/phase10-known-answer-balance-checks/cli-refusals-2/balance
+exit 1 (as expected); message as expected: C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-two-month-kickoff-2a4432\out\phase10-known-answer-balance-checks\cli-refusals-2\balance holds k3-block-3-7.lattice.json of surface policy balance-hv-facet-v7; rows of aggregate-hv-g1h1-v6 go to their own directory
+
+## a v6 table over a directory with a balance row
+node verification/known-answer/main.ts table --in out/phase10-known-answer-balance-checks/cli-refusals-2/balance --references evidence/phase10-known-answer-v1/rows --out out/phase10-known-answer-balance-checks/cli-refusals-2/wrong-v6-table.json
+exit 1 (as expected); message as expected: refusing a table for aggregate-hv-g1h1-v6: 1 lattice row(s) are of another surface policy: k3-block-3-7 (balance-hv-facet-v7)
+
+## a balance table over the committed v6 rows
+node verification/known-answer/main.ts table --in evidence/phase10-known-answer-v1/rows --policy balance-hv-facet-v7 --out out/phase10-known-answer-balance-checks/cli-refusals-2/wrong-balance-table.json
+exit 1 (as expected); message as expected: refusing a table for balance-hv-facet-v7: 34 lattice row(s) are of another surface policy: k1-ball12-a0p01-k4 (aggregate-hv-g1h1-v6), k1-ball12-a0p01 (aggregate-hv-g1h1-v6), k1-ball12-a0p1-k4 (aggregate-hv-g1h1-v6), k1-ball12-a0p1 (aggregate-hv-g1h1-v6), k1-ball12-a1-k4 (aggregate-hv-g1h1-v6), k1-ball12-a1 (aggregate-hv-g1h1-v6), k1-ball24-a0p01-k4 (aggregate-hv-g1h1-v6), k1-ball24-a0p01 (aggregate-hv-g1h1-v6), k1-ball24-a0p1-k4 (aggregate-hv-g1h1-v6), k1-ball24-a0p1 (aggregate-hv-g1h1-v6), k1-ball24-a1-k4 (aggregate-hv-g1h1-v6), k1-ball24-a1 (aggregate-hv-g1h1-v6), k1-ball6-a0p01-k4 (aggregate-hv-g1h1-v6), k1-ball6-a0p01 (aggregate-hv-g1h1-v6), k1-ball6-a0p1-k4 (aggregate-hv-g1h1-v6), k1-ball6-a0p1 (aggregate-hv-g1h1-v6), k1-ball6-a1-k4 (aggregate-hv-g1h1-v6), k1-ball6-a1 (aggregate-hv-g1h1-v6), k1p-ball12 (aggregate-hv-g1h1-v6), k1p-ball24 (aggregate-hv-g1h1-v6), k1p-ball6 (aggregate-hv-g1h1-v6), k2-oblate-16-4 (aggregate-hv-g1h1-v6), k2-oblate-32-8 (aggregate-hv-g1h1-v6), k2-prolate-4-16 (aggregate-hv-g1h1-v6), k2-prolate-8-32 (aggregate-hv-g1h1-v6), k3-block-3-7 (aggregate-hv-g1h1-v6), k3-block-7-15-k4 (aggregate-hv-g1h1-v6), k3-block-7-15 (aggregate-hv-g1h1-v6), k3-column-3-29 (aggregate-hv-g1h1-v6), k3-column-7-61-k4 (aggregate-hv-g1h1-v6), k3-column-7-61 (aggregate-hv-g1h1-v6), k3-plate-13-7 (aggregate-hv-g1h1-v6), k3-plate-25-13-k4 (aggregate-hv-g1h1-v6), k3-plate-25-13 (aggregate-hv-g1h1-v6)
+
+## an incomplete balance table is written and exits 3
+node verification/known-answer/main.ts table --in out/phase10-known-answer-balance-checks/cli-refusals-2/balance --references evidence/phase10-known-answer-v1/rows --policy balance-hv-facet-v7 --out out/phase10-known-answer-balance-checks/cli-refusals-2/incomplete-table.json
+exit 3 (as expected); message as expected: table (balance-hv-facet-v7): 1 of 34 rows scored, 0 refused, 33 missing; G2 complete false
+
+## the acceptance step on that incomplete table reads nothing and exits 4
+node verification/known-answer/main.ts acceptance --table out/phase10-known-answer-balance-checks/cli-refusals-2/incomplete-table.json --control evidence/phase10-known-answer-v1/table.json --out out/phase10-known-answer-balance-checks/cli-refusals-2/incomplete-acceptance.json
+exit 4 (as expected); message as expected: acceptance (balance-hv-facet-v7 against aggregate-hv-g1h1-v6): preconditions NOT MET: the table holds 1 of 34 rows; the table has 33 missing rows; the table's gate reading is incomplete; the table's rows are not the registered roster in order
+
+## a control that is not the committed v6 table
+node verification/known-answer/main.ts acceptance --table out/phase10-known-answer-balance-checks/cli-refusals-2/incomplete-table.json --control out/phase10-known-answer-balance-checks/cli-refusals-2/incomplete-table.json --out out/phase10-known-answer-balance-checks/cli-refusals-2/wrong-control-acceptance.json
+exit 1 (as expected); message as expected: --control is not the committed v6 table: sha256 231053ade904da1aa33af148fa4929900591c0ecddf3d66d9618c1dd3ce52d29, expected 6149ed8ace58c1bca55b7776f90bc854a912c2aae628bf365e65bdfd7e0b7e4c
+
+(fixture: a balance row of k1-ball12-a1 was started with --chunk 250 --stage-seconds 2 and killed after its first saved field: exit null, signal SIGTERM, stage present true, finished row present false)
+
+## a v6 run offered a field saved under the balance policy
+node verification/known-answer/main.ts lattice k1-ball12-a1 --out out/phase10-known-answer-balance-checks/cli-refusals-2/stage --chunk 250 --stage-seconds 2
+exit 1 (as expected); message as expected: stage file C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-two-month-kickoff-2a4432\out\phase10-known-answer-balance-checks\cli-refusals-2\stage\k1-ball12-a1.stage.json was saved under surface policy balance-hv-facet-v7; this run is aggregate-hv-g1h1-v6. A row does not resume from a field of another policy.
+
+# every refusal behaved as expected

@@ -1,0 +1,278 @@
+{
+ "target": "verification/known-answer/acceptance.ts",
+ "targetSha256": "f211f53842b114333ad095d35b35f8de7f91f20a052303116c3ef3e1c13abc3d",
+ "restoredByteIdentical": true,
+ "testFile": "solver-cpu/test/known-answer-balance.test.ts",
+ "baselineExit": 0,
+ "mutants": 28,
+ "applied": 28,
+ "killed": 28,
+ "survived": [],
+ "notApplied": [],
+ "results": [
+  {
+   "mutant": "none (baseline)",
+   "applied": true,
+   "exit": 0,
+   "killed": null,
+   "failingTests": []
+  },
+  {
+   "mutant": "F19 without the worst-band clause",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "gives every registered clause of F19, F22 and F24 a control that fails it alone"
+   ]
+  },
+  {
+   "mutant": "F19 reading only the column for \"within 5%\"",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "gives every registered clause of F19, F22 and F24 a control that fails it alone"
+   ]
+  },
+  {
+   "mutant": "F19 prolate lower bound removed",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "marks each forecast by its registered range, hit and miss"
+   ]
+  },
+  {
+   "mutant": "F22 radius-12 lower bound 0 instead of +1%",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "gives every registered clause of F19, F22 and F24 a control that fails it alone"
+   ]
+  },
+  {
+   "mutant": "F22 radius-12 upper bound 6% instead of +5%",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "marks each forecast by its registered range, hit and miss",
+    "gives every registered clause of F19, F22 and F24 a control that fails it alone"
+   ]
+  },
+  {
+   "mutant": "F22 radius-24 upper bound +5% instead of +3.5%",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "gives every registered clause of F19, F22 and F24 a control that fails it alone"
+   ]
+  },
+  {
+   "mutant": "F22 radius-24 lower bound -2% instead of -1%",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "marks each forecast by its registered range, hit and miss",
+    "gives every registered clause of F19, F22 and F24 a control that fails it alone"
+   ]
+  },
+  {
+   "mutant": "F21 upper bound 4% instead of 3.4%",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "marks each forecast by its registered range, hit and miss"
+   ]
+  },
+  {
+   "mutant": "F23 lower bound -12% instead of -9%",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "marks each forecast by its registered range, hit and miss"
+   ]
+  },
+  {
+   "mutant": "F20 upper bound 0.30 points instead of 0.15",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "marks each forecast by its registered range, hit and miss"
+   ]
+  },
+  {
+   "mutant": "F20 lower bound removed (a shift the wrong way allowed)",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "marks each forecast by its registered range, hit and miss"
+   ]
+  },
+  {
+   "mutant": "F24 needs five pairs instead of nine",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "gives every registered clause of F19, F22 and F24 a control that fails it alone"
+   ]
+  },
+  {
+   "mutant": "F24 needs eleven pairs instead of nine",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "gives every registered clause of F19, F22 and F24 a control that fails it alone"
+   ]
+  },
+  {
+   "mutant": "F24 without the verdict clause",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "gives every registered clause of F19, F22 and F24 a control that fails it alone"
+   ]
+  },
+  {
+   "mutant": "F24 without the block-pair clause",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "gives every registered clause of F19, F22 and F24 a control that fails it alone"
+   ]
+  },
+  {
+   "mutant": "F18 limit 1e-3 instead of the registered limit",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "treats an unbalanced row and a changed reference as errors of the code, not as results"
+   ]
+  },
+  {
+   "mutant": "criterion (a) allowance 5 points instead of 0.5",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "reads the three criteria and the forecast marks on a table that meets them all",
+    "(a) fails when one row is beyond its v6 transport error plus half a point"
+   ]
+  },
+  {
+   "mutant": "criterion (a) on the signed error",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "(a) fails when one row is beyond its v6 transport error plus half a point"
+   ]
+  },
+  {
+   "mutant": "criterion (b) bound 20% instead of 10%",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "(b) fails when one of the twelve ball rows is beyond 10%, though (a) still allows it"
+   ]
+  },
+  {
+   "mutant": "criterion (b) without the radius-12 slow row",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "registers the roster split the forecasts rest on",
+    "(b) fails when one of the twelve ball rows is beyond 10%, though (a) still allows it"
+   ]
+  },
+  {
+   "mutant": "criterion (c) allows an equal magnitude",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "(c) fails when the error does not fall with radius, in either reading"
+   ]
+  },
+  {
+   "mutant": "criterion (c) reads only the alphaHK 1 balls",
+   "applied": true,
+   "exit": 3221225477,
+   "killed": true,
+   "failingTests": [
+    "(c) fails when the error does not fall with radius, in either reading"
+   ]
+  },
+  {
+   "mutant": "criterion (c) on signed errors",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "(c) fails when the error does not fall with radius, in either reading"
+   ]
+  },
+  {
+   "mutant": "criteria read although the preconditions failed",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "leaves the whole report unread when a precondition fails, and names a refused row"
+   ]
+  },
+  {
+   "mutant": "forecasts scored although the preconditions failed",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "does not read the criteria from an incomplete or mislabelled table",
+    "leaves the whole report unread when a precondition fails, and names a refused row"
+   ]
+  },
+  {
+   "mutant": "references not compared",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "treats an unbalanced row and a changed reference as errors of the code, not as results"
+   ]
+  },
+  {
+   "mutant": "growth = transport not required for allPassed",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "treats an unbalanced row and a changed reference as errors of the code, not as results"
+   ]
+  },
+  {
+   "mutant": "table refusals not copied into the report",
+   "applied": true,
+   "exit": 1,
+   "killed": true,
+   "failingTests": [
+    "leaves the whole report unread when a precondition fails, and names a refused row"
+   ]
+  }
+ ]
+}
