@@ -1,19 +1,22 @@
 # Gate G2 review record (cases K1 to K4)
 
-One non-author review, 2026-11-30, as the plan's operating rule 6 and AGENTS Rule 10 require.
+Two non-author passes, 2026-11-30, as the plan's operating rule 6 and AGENTS Rule 10 require.
 
 - **Author:** Claude Fable 5.2, the session that registered the protocol and wrote the harness,
   the table step and the results page.
-- **Reviewer:** Claude Opus 5.5. Three agents, one lens each, then nineteen more, one per finding,
-  each told to try to refute it. They shared no context with the author or with each other. They
-  could read the repository and the row files finished at that time, wrote only to a scratch
-  directory, and ran no registered row.
-- **When:** while the rows were still computing. The reviewers saw the harness at commit
-  `90f15e6`, the registered protocol and the first finished rows. They did not see the final
-  table or the results page.
-- **Verdict:** no blocker. Seven major and twelve minor findings. After the challenge twelve
-  stood as filed, seven stood in part and none was refuted. One changed numbers, in three rows
-  that are in no mark. None changed a gate or forecast mark.
+- **Reviewer:** Claude Opus 5.5, a different model of the same vendor. No agent shared context
+  with the author or with another agent. All could read the repository and the row files that
+  existed at the time, wrote only to a scratch directory, and ran no registered row.
+- **Pass 1, while the rows were computing.** Three agents, one lens each, then nineteen more,
+  one per finding, each told to try to refute it. They saw the harness at commit `90f15e6`, the
+  registered protocol and the first finished rows; not the final table or the page.
+- **Pass 2, after the first page was committed (`f0feee4`).** Two agents: a claims audit of the
+  page, and a recomputation of the whole table from the row files without the table code.
+- **Verdict:** no blocker in either pass. Pass 1: seven major and twelve minor findings; after
+  the challenge twelve stood as filed, seven stood in part, none was refuted. Pass 2: five major
+  and sixteen minor. One finding changed numbers, in three rows that are in no mark. None changed
+  a gate or forecast mark. Every major finding of pass 2 was about an explanation that said more
+  than the rows support.
 
 ## What the reviewers re-executed themselves
 
@@ -46,11 +49,23 @@ One non-author review, 2026-11-30, as the plan's operating rule 6 and AGENTS Rul
    (1.6374, reproducing the row), one executed interface update on a radius-3 ball (placed fill
    against the growth total, equal to about 1e-15), the Fourier symbol of the smoother, and the
    correlation between cavity and free-space estimates that share a seed (0.51).
+5. **The table, recomputed from the 68 row files (pass 2).** Its own script, written before
+   reading the table code, rebuilt every capacitance, error, K4 change, gate band and forecast
+   mark, with the kinetic length recomputed from first principles. Everything agrees with
+   `table.json` to 1e-9 and every mark is the same. It also rebuilt the nine finite-kinetics
+   references from the closed form (agreement 2e-16).
+6. **The page, line by line (pass 2).** Every number and range on the first page was traced to
+   the table and found correct, and the gate reading and all seven forecast outcomes follow from
+   the rules as registered. A diff of the plan from the registration commit to the page's commit
+   showed no rule text changed: only outcomes, notes and a decision-log entry were added. Row
+   start times were checked against commit times.
 
 The reviewers' scripts constructed the solver with the test hooks. Their numbers are scratch
 checks, labelled numerics verification like everything here, and are not artifacts.
 
 ## What changed because of the review
+
+After pass 1:
 
 - **A number changed.** The three perfect-absorber balls (K1p) were scored against the sphere
   formula; the registered protocol scores every perfect absorber against the walk in the same
@@ -69,28 +84,101 @@ checks, labelled numerics verification like everything here, and are not artifac
 - **The restart proof proves a restart.** It used to pass even if the restarted process had
   recomputed from the beginning. It now requires exactly one recorded resume at the saved
   field's sweep count, and it was run again.
-- **Operations.** Finished files are written under a temporary name first; one process per row,
-  with a lock a killed run does not leave behind; the recorded command is the arguments as given.
-- **Tests.** The whole roster as a literal table, spheroid counts with a float recount, twelve
-  more executed refusals, the gate verdict, and forecast marks with negative errors.
-- **Wording.** The protocol gave only the flat-facet values of the two totals' ratio. The plan
-  and the results page now say those are limits for infinite flat facets, that finite and curved
-  shapes fall well outside them, and that the growth error is a fixed bias and not a resolution
-  error. "What moves the interface" became "the volume rate the interface update credits".
-- **Recorded, not changed.** Every row's walk uses the same random numbers, so rows are not
-  independent draws; the results page says so.
+- **Operations and tests.** Finished files are written under a temporary name first; one process
+  per row, with a lock a killed run does not leave behind; the recorded command is the arguments
+  as given. The tests gained the whole roster as a literal table, spheroid counts with a float
+  recount, twelve more executed refusals, the gate verdict, and forecast marks with negative
+  errors.
+
+After pass 2, all in the page, its notes, this record and the plan; no number or mark moved:
+
+- **Explanations scoped to what the rows show.** The first page called the transport error "a
+  half-cell offset" and the growth error "a fixed bias, not a resolution error". The offset
+  accounts for most of the transport error only at fast kinetics, and the growth error holds
+  steady with size only there; at `alphaHK` 0.01 it grows with radius. The mechanism is now
+  labelled as coming from the stencil and not isolated by the rows. The reading for later 3D
+  results now gives its numbers for constant `alphaHK` 1 and perfect absorbers only, and says
+  that production kinetics were not tested.
+- **K4.** "Not an error that depends on the domain" became "consistent with": rescaled to free
+  space, nine pairs agree within 0.04 points, but the three `alphaHK` 0.01 pairs differ by 0.10,
+  0.12 and 0.19 points, all of one sign and largest for the largest ball. The first version of
+  this record called that "a few hundredths of a point" and offered it as evidence that the
+  tolerances are tight enough. Both were wrong and are withdrawn.
+- **All six marked rows are now recomputed.** Three of them had been computed once only.
+- **Smaller corrections.** F17's range is quoted for the three marked prisms; "what moves the
+  interface" is gone from the page; the history of the free-space column, the commits the rows
+  ran at, the concurrency and the timing of the restart proof are stated as they were.
+
+## Every finding, with what was done
+
+Pass 1 (severity; outcome of the challenge; action):
+
+1. Major, in part. The protocol gave only the flat-facet values of the two totals' ratio. Scoped
+   in the plan and on the page.
+2. Major, in part. The growth error does not converge with resolution. Stated; scoped again
+   after pass 2.
+3. Minor, in part. "What moves the interface" is accurate only as bookkeeping. Reworded.
+4. Minor, stood. The vertical pass acts on the in-plane-smoothed field. Comment corrected.
+5. Major, in part. The table checked tolerances against the row's own copy. Registered values
+   enforced.
+6. Major, stood. Precondition verdicts were inherited from producer fields. Recomputed.
+7. Major, stood. K1p scored on the wrong registered route. Fixed; references regenerated.
+8. Major, stood. The restart proof did not require a restart. Fixed and re-run.
+9. Major, in part. No independent test pinned the growth conversion. Test added.
+10. Minor, stood. The roster test did not pin extents, coefficients or pressures. Pinned.
+11. Minor, in part. Spheroid membership untested beyond symmetry. Counts pinned.
+12. Minor, stood. Cavity half height, reference route, hooks and schema unchecked. Checked.
+13. Minor, stood. The final row write was not atomic. Fixed.
+14. Minor, stood. No guard against two processes on one row. Lock added.
+15. Minor, stood. The recorded command omitted flags; wall time omits work lost at a kill.
+    Command fixed; the wall-time limit is stated in the notes.
+16. Minor, stood. No single gate verdict; worst band reported over partial marks. Fixed.
+17. Minor, stood. Forecast tests did not exercise negative errors. Added.
+18. Minor, stood. The restart proof did not record its hooks. Added.
+19. Minor, in part. A shared seed makes estimates within and across rows correlated. Stated on
+    the page; not changed.
+
+Pass 2 (severity; action):
+
+20. Major. "A half-cell offset" explains only part of the transport error. Scoped; shares quoted.
+21. Major. "A fixed bias, not a resolution error" fails below `alphaHK` 1. Scoped.
+22. Major. The mechanism was stated as fact. Labelled as from the stencil, not isolated.
+23. Major. The reading quoted the `alphaHK` 1 bias as general and called a basal facet exact.
+    Reworded; constant-coefficient limit stated.
+24. Major. This record misstated the K4 free-space agreement. Corrected above.
+25. Minor. The K4 explanation read as established. Now "consistent with".
+26. Minor. F17's quoted range used nine rows where the rule names three. Corrected.
+27. Minor. The page still said "what moves the interface". Removed.
+28. Minor. The free-space column's history was misdescribed. Stated.
+29. Minor. "Comments only" overlooked the command-line file. Stated.
+30. Minor. Three marked rows had never been reproduced. Recomputed; bit-identical.
+31. Minor. The concurrency statement covered only the launcher. Stated.
+32. Minor. F13 to F17 were attributed to stencil arithmetic alone. Reworded.
+33. Minor. The far-field consequence gave no size. Added, marked as inference.
+34. Minor. A limits sentence mixed a length with a percentage. Fixed.
+35. Minor. This record did not list its findings, and the explanations were unreviewed. This
+    list; the page says which parts no reviewer has seen.
+36. Minor. The divergence check sits at its tolerance by construction. The notes say so.
+37. Minor. The table ties a finite-kinetics reference to the producer's volume rate, not to the
+    closed form. Not changed; the auditor rebuilt all nine and they agree.
+38. Minor. F17's bound is strict where the convention is inclusive. Not changed; it cannot
+    affect the mark.
+39. Minor. The verdict string would drop "recorded" if K4 failed without a stop. Not changed;
+    this table's verdict is a stop.
+40. Minor. The free-space column is a transform of the registered error, and its growth half
+    assumes a ratio that does not depend on the domain. Labelled on the page.
 
 ## What the review did not check
 
-- The final table, the K4 pairs and marks beyond the rows then finished, the results page and
-  its section on later 3D results. All of these were made after the review.
-- The fixes listed above. The author applied them and re-ran the focused tests and the full
-  check; no second review looked at them.
-- The transcription of the published prism formula against the journal article; the reviewer's
+- The second version of the page and of its notes, this record, and the fixes made after each
+  pass. The author applied them and re-ran the focused tests; pass 1's code fixes were also
+  covered by the full check. No reviewer looked at them.
+- Whether the convergence tolerances are tight enough for the largest domains. No direct test
+  was made. The divergence identity holds at its tolerance without a margin.
+- The cause of the transport error at slow kinetics beyond the half-cell offset, and the cause of
+  the 0.10 to 0.19 point residuals in the three `alphaHK` 0.01 pairs of K4.
+- The transcription of the published prism formula against the journal article. The reviewer's
   own walk agrees with the fit to 0.23%, which checks the formula's value, not its source.
-- Whether the convergence tolerances are tight enough for the largest domains. The author's
-  evidence is indirect: with the cavity removed, the errors of each K4 pair agree to a few
-  hundredths of a point.
 - The solver itself beyond the routines the harness reads, and the behaviour of the kill used
   in the restart proof on other hosts.
 - The reviewers were a different model from the author but the same vendor's family. A different

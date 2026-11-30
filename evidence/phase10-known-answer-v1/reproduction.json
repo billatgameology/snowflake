@@ -1,9 +1,9 @@
 {
- "schema": "phase10-known-answer-reproduction-v1",
+ "schema": "phase10-known-answer-reproduction-v2",
  "label": "numerics verification",
- "commit": "570526ea7afac2eda012b41eb3e8a0083657ff11",
+ "selection": "every registered row with a domain extent of at most 48 cells, plus the three marked rows in larger domains, so that all six marked rows are covered",
+ "harnessAndSolverUnchangedBetweenCommits": true,
  "treeCleanOfTrackedChanges": true,
- "selection": "every registered row with a domain extent of at most 48 cells",
  "compared": [
   "relaxation.totalSweeps",
   "totals.transportPerSweep",
@@ -15,101 +15,140 @@
   {
    "id": "k1-ball6-a1",
    "bitIdentical": true,
-   "totalSweeps": 2760
+   "totalSweeps": 2760,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k1-ball6-a1-k4",
    "bitIdentical": true,
-   "totalSweeps": 7514
+   "totalSweeps": 7514,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k1-ball6-a0p1",
    "bitIdentical": true,
-   "totalSweeps": 3224
+   "totalSweeps": 3224,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k1-ball6-a0p1-k4",
    "bitIdentical": true,
-   "totalSweeps": 8327
+   "totalSweeps": 8327,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k1-ball6-a0p01",
    "bitIdentical": true,
-   "totalSweeps": 3948
+   "totalSweeps": 3948,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k1-ball6-a0p01-k4",
    "bitIdentical": true,
-   "totalSweeps": 9698
+   "totalSweeps": 9698,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k1p-ball6",
    "bitIdentical": true,
-   "totalSweeps": 2682
+   "totalSweeps": 2682,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k1-ball12-a1",
    "bitIdentical": true,
-   "totalSweeps": 6857
+   "totalSweeps": 6857,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k1-ball12-a0p1",
    "bitIdentical": true,
-   "totalSweeps": 7782
+   "totalSweeps": 7782,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k1-ball12-a0p01",
    "bitIdentical": true,
-   "totalSweeps": 10075
+   "totalSweeps": 10075,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k1p-ball12",
    "bitIdentical": true,
-   "totalSweeps": 6727
+   "totalSweeps": 6727,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k2-oblate-16-4",
    "bitIdentical": true,
-   "totalSweeps": 3619
+   "totalSweeps": 3619,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k2-prolate-4-16",
    "bitIdentical": true,
-   "totalSweeps": 4218
+   "totalSweeps": 4218,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k3-plate-25-13",
    "bitIdentical": true,
-   "totalSweeps": 8912
+   "totalSweeps": 8912,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k3-block-7-15",
    "bitIdentical": true,
-   "totalSweeps": 2059
+   "totalSweeps": 2059,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k3-block-7-15-k4",
    "bitIdentical": true,
-   "totalSweeps": 6320
+   "totalSweeps": 6320,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k3-plate-13-7",
    "bitIdentical": true,
-   "totalSweeps": 3127
+   "totalSweeps": 3127,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k3-block-3-7",
    "bitIdentical": true,
-   "totalSweeps": 1176
+   "totalSweeps": 1176,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
   },
   {
    "id": "k3-column-3-29",
    "bitIdentical": true,
-   "totalSweeps": 3593
+   "totalSweeps": 3593,
+   "computedAtCommit": "570526ea7afac2eda012b41eb3e8a0083657ff11"
+  },
+  {
+   "id": "k2-oblate-32-8",
+   "bitIdentical": true,
+   "totalSweeps": 14667,
+   "computedAtCommit": "f0feee4ed9c08126328aa1640e784837917981b9"
+  },
+  {
+   "id": "k2-prolate-8-32",
+   "bitIdentical": true,
+   "totalSweeps": 17311,
+   "computedAtCommit": "f0feee4ed9c08126328aa1640e784837917981b9"
+  },
+  {
+   "id": "k3-column-7-61",
+   "bitIdentical": true,
+   "totalSweeps": 15585,
+   "computedAtCommit": "f0feee4ed9c08126328aa1640e784837917981b9"
   }
  ],
- "recomputed": 19,
- "bitIdentical": 19,
+ "recomputed": 22,
+ "bitIdentical": 22,
+ "markedRowsRecomputed": 6,
+ "markedRows": 6,
  "notRecomputed": [
   "k1-ball12-a1-k4",
   "k1-ball12-a0p1-k4",
@@ -121,10 +160,7 @@
   "k1-ball24-a0p01",
   "k1-ball24-a0p01-k4",
   "k1p-ball24",
-  "k2-oblate-32-8",
-  "k2-prolate-8-32",
   "k3-plate-25-13-k4",
-  "k3-column-7-61",
   "k3-column-7-61-k4"
  ],
  "failed": []

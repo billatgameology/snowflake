@@ -4,7 +4,7 @@
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
  "fileCount": 1557,
- "totalBytes": 332321262,
+ "totalBytes": 332331234,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -5927,28 +5927,28 @@
    "sha256": "965758a4583f8cdd618ceaa481561a840b8804c2b93b652de909c0cc3217d593"
   },
   "phase10-known-answer-v1/README.md": {
-   "bytes": 8345,
-   "sha256": "f3d63fd5edf6aa11ca41e9746da85443e715a20de4de30c0289a71398caed451"
+   "bytes": 9256,
+   "sha256": "a9c4183d74de1810add4e5e5e11b21fee271bf304200ee5bf5f12b9adb5ee463"
   },
   "phase10-known-answer-v1/notes.md": {
-   "bytes": 4609,
-   "sha256": "43c94947056a8c247f927f147f6a68d82c73a5eba60fe92297d830cbd11c3f0e"
+   "bytes": 5609,
+   "sha256": "a9339aea724ab9a21252b4735fad47e952c60486439a5b7a93cb8e295487459c"
   },
   "phase10-known-answer-v1/npm-test-570526e.log": {
    "bytes": 149893,
    "sha256": "b42ad5d9e87a48c257e7205cf36035d722f8282d06a5900681db99ba315a3ff2"
   },
   "phase10-known-answer-v1/reproduction.json": {
-   "bytes": 2427,
-   "sha256": "d22e59806428603c21d506d3ab1fc82949b4909f67db8d0a97b0b0a344aa0d27"
+   "bytes": 4224,
+   "sha256": "8afaa3c4afe8bb721abaf8bbf1c949445397e11443f70c0d213dd522af004884"
   },
   "phase10-known-answer-v1/resume-proof.json": {
    "bytes": 1124,
    "sha256": "be6dde73c8fec7000be7a58dd130fb782d38c231bcc8baf7496f2dd97b0753da"
   },
   "phase10-known-answer-v1/review.md": {
-   "bytes": 7248,
-   "sha256": "b52c381ce24d670f6cd9a0814f8ddc5219ac6cf3d4d93d8b0ad2163c3ab20093"
+   "bytes": 13512,
+   "sha256": "747229d850b40b839d3d0b2e0b1f7247a40219beeebca13a659f51efe78bbd9c"
   },
   "phase10-known-answer-v1/roster.log": {
    "bytes": 4568,

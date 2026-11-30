@@ -126,7 +126,7 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F14 | For that ball the growth total is 0.65 to 0.90 of the transport total | 70% | WP1, G2 | **Miss**: 0.639 |
 | F15 | At `alphaHK` 0.01 the radius-12 ball's transport total is 20% to 45% high and its growth total 5% to 20% low | 70% | WP1 | **Hit**: +28.3% and -11.8% |
 | F16 | In every K4 pair the transport error changes by under 1 percentage point | 75% | WP1, G2 | **Miss**: 6 of 12 pairs; with each row's cavity term removed the largest change is 0.19 points |
-| F17 | The published prism fit is within 2% of this program's own Monte Carlo capacitance at the three marked aspect ratios | 80% | WP1 | **Hit**: +0.22% to +0.37% over all nine prism rows |
+| F17 | The published prism fit is within 2% of this program's own Monte Carlo capacitance at the three marked aspect ratios | 80% | WP1 | **Hit**: +0.23% to +0.37% at the three marked prisms |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -276,7 +276,8 @@ largest ratio of cell size to kinetic length that converges.
       against `sphericalAnalytic`. Check: flux within 5% at 12 cells where diffusion limits growth,
       and error shrinking with radius. The 0.01 case has no pass mark; its bias is recorded.
       Run 2026-11-30. Transport total at `alphaHK` 1: +14.0%, +7.0%, +4.0% for radius 6, 12, 24
-      (+10.4%, +4.9%, +2.4% with the cavity removed), so it shrinks with radius. Growth total:
+      (+10.4%, +4.9%, +2.4% with the cavity removed), so it shrinks with radius. Growth total at the
+      same coefficient:
       -30.4%, -31.6%, -32.6%, which does not shrink.
 - [x] K2: oblate and prolate 4:1 lattice spheroids as perfect absorbers against closed-form
       capacitance. Check: flux within 5% at 8 cells on the short axis. Read as a semi-axis
@@ -297,8 +298,8 @@ largest ratio of cell size to kinetic length that converges.
 - [x] K4: K1 and K3 repeated in a domain 1.5 times larger. Check: change under 1%. Judged on the
       change of the same-condition error (protocol below). Run 2026-11-30: not met as
       registered. Both totals change by under one point in 6 of 12 pairs. With each row's own
-      cavity term removed, the transport error changes by at most 0.19 points: a fixed offset
-      reads larger in a smaller cavity.
+      cavity term removed, the transport error changes by at most 0.19 points, which is consistent
+      with a fixed offset reading larger in a smaller cavity.
 - [ ] K5, after WP3's event-stepping step passes its convergence check: a ball growing from 6 to
       18 cells at constant `alphaHK`. Check: time to size within 10% of the radius history
       integrated from the sphere reference's growth velocity, with shape drift reported.
@@ -410,8 +411,9 @@ changed. Three readings are sharpened and one deviation was fixed:
 - The values 1 and 4/3 in item 1 are exact for infinite flat facets only. A finite or curved
   lattice body exposes more bonds per boundary cell; over the 34 rows the growth total is 0.60 to
   0.79 of the transport total.
-- The growth total's error is therefore a fixed bias of the boundary law and fill rule, not a
-  resolution error: it does not shrink with radius.
+- At `alphaHK` 1 and for perfect absorbers the growth total's error does not shrink with radius.
+  At slower kinetics it is smaller and grows with radius, and the ratio of the two totals depends
+  on size and on `alphaHK`, so it is not one geometric factor (scoped after the second pass).
 - "What moves the interface" means the volume rate the interface update credits, before clipping
   and hole filling. The vapor the field removes is the transport total.
 - Deviation fixed: the K1p balls had been scored against the sphere formula, not the walk that
@@ -827,11 +829,14 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   ([results page](../../evidence/phase10-known-answer-v1/README.md)). What the plan had wrong or
   lacked: it had one "flux" where the oracle has two totals, and the growth total is -31.6% to -18.2%
   at the marks; F5's 1 to 5% holds for the transport total at 3 of six marks; K4's one-point rule
-  on the same-condition error is not met in 6 of 12 pairs, because a fixed offset reads larger
-  in a smaller cavity; and the rows cost 4.7 core-hours against the 150 first estimated. By the
+  on the same-condition error is not met in 6 of 12 pairs, which is consistent with a fixed offset
+  reading larger in a smaller cavity; and the rows cost 4.7 core-hours against the 150 first estimated. By the
   registered rule G2 reads stop for repair, eleven days before its date. The maker decides. A
   change to the fill rule or the boundary law is a change to a numerical contract and needs its
   own decision record and protocol first; WP8 stays closed meanwhile, and K5 waits for WP3.
+  A second review pass then found the first results page explaining more than its rows support:
+  the half-cell offset accounts for most of the transport error, and the growth error holds
+  steady with size, at fast kinetics only. The page was rewritten the same day; no number moved.
 
 ## Open questions
 
