@@ -1,13 +1,14 @@
 # Plan — Phase 10 two-month program: measure the instrument, then reach measurements
 
 - **Phase:** Phase 10 — Continuing exploration toward multiple promising leads (decision 0062), with the scope added by decision 0063
-- **Status:** not started
-- **Started:** 2026-11-30
-- **Last touched:** 2026-11-30 by Claude (cloud planning session; nothing implemented, committed or run)
+- **Status:** in progress
+- **Started:** 2026-11-29 (session 1 began the evening before the dated schedule, which still counts from Monday 2026-11-30)
+- **Last touched:** 2026-11-29 by Claude Fable 5.2 (local session 1)
 
 Decision [0063](../decisions/0063-adopt-phase10-instrument-and-measurement-program.md) carries the
-charter amendment this plan depends on. While 0063 is only proposed, start nothing except WP0, WP2
-and the reading and design note of WP4. Those three use existing seams and need no charter change.
+charter amendment this plan depends on. The maker accepted it on 2026-11-29 and the charter is at
+v1.32, so every work package is open. The plan as the cloud planning session wrote it, before any
+of the changes listed under [Plan changes](#plan-changes), is commit `536f757`.
 
 ## Goal
 
@@ -27,14 +28,17 @@ needed support or substrate, initial geometry and related maps
 its static 3D check for lack of an independent spatial reference
 ([refusal](../../evidence/phase10-numerical-verification-v1/c0v-static-reference-refusal.json)).
 The exploration since then has studied openings a few cells wide on 0.35 µm cells, above the
-kinetic length of about 0.14 µm. All 420 recorded losses of an original opening ended when the
-geometric hole-fill rule attached the central cell, and at the interim fine-grid observation the
-coarse binary split between survival and loss did not carry across, although halving the timestep
-preserved the endpoint class in all 72 pairs ([review, November 26](phase10-review-nov26.md)).
+kinetic length of about 0.14 µm. All 420 losses of original signed-plane openings in the 393
+reconstructed histories ended when the geometric hole-fill rule attached the central cell in that
+same layer. At the interim observation of the four fine rows, which use a 5 s preparation, the
+coarse width-3 against width-4 split between survival and loss did not carry across, although
+halving the timestep preserved the endpoint class in all 72 pairs
+([review, November 26](phase10-review-nov26.md)).
 Each is a property of the instrument, so December changes the instrument and January asks the
 science questions. Once this lands, every later 3D result carries a stated numerical error, the
-project has its first model-against-measurement numbers since Phase 6, and the warm history lead is
-stated as a quantity a laboratory could test.
+project has its first scores of the published attachment kinetics against measured growth
+histories (Phase 9 scored bulk-transfer rules on six of them and ran no solver), and the warm
+history lead is stated as a quantity a laboratory could test.
 
 ## Done when
 
@@ -53,17 +57,20 @@ silently.
 | G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% in the diffusion-limited cases. Above 10% in any diffusion-limited case, stop 3D science for a repair of at most one week. |
 | G3 | 2026-12-18 | Wall-time ratio and field agreement of the accelerated oracle on three archived N64 rows | Field difference at most 1e-6 of the far-field value. A ratio of 10 or more opens WP8. Under 3, stop optimizing. |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. |
-| G5 | 2027-01-15 | Each WP5 comparison | Fair and run with its score and grid error, or dropped by name. Unfinished comparisons are cut, not extended. |
+| G5 | 2027-01-15 | Each WP5 comparison | Fair and run with its score and grid error, or dropped by name. Unfinished comparisons are cut, not extended. 5d, which may run to Jan 22, is admitted or dropped by name at G5 and its score goes to G6. |
 | G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. |
 
 ## Approach
 
-**Three reference tiers.** The exact one-dimensional sphere
-([`spherical-reference.ts`](../../solver-cpu/src/spherical-reference.ts)) checks a new axisymmetric
+**Three reference tiers.** The one-dimensional sphere
+([`spherical-reference.ts`](../../solver-cpu/src/spherical-reference.ts)), which is exact for a
+steady sphere with a constant attachment coefficient, checks a new axisymmetric
 solver, the axisymmetric solver reaches measurement geometries and cells below the kinetic length,
 and the 3D oracle keeps six-fold structure. Each tier is checked against the one below it on a case
 both can run. The axisymmetric solver is a reference tier. It is not a product solver and it never
-replaces the oracle.
+replaces the oracle. For nucleation-limited kinetics that file gives a self-consistent fixed point
+which it labels a physical reference and not an accuracy check, and it holds no time-dependent
+solution, so a radius history (V1, K5) is its growth velocity integrated in time.
 
 **Why an axisymmetric solver.** A mirror plane is a substrate, a long shaft is a needle and a ball
 is a frozen droplet. Those geometries cover 26 of the 51 Phase 8B records: 16 levitation
@@ -95,8 +102,9 @@ model that replicates the formulas in `runner/src/phase9-dbt-model.ts`, adds the
 `1 / (rhoSat * u * r * alphaHK)` with the Hertz-Knudsen molecular speed
 `u = sqrt(kB * T / (2 * pi * m))`, and uses only the five mass ratios per history transcribed in
 [`research/pokrifka-2020.md`](../../research/pokrifka-2020.md) at 97 kPa. In the notation of
-`core/src/libbrecht.ts` the product `rhoSat * u` equals `rhoIce * vKin`, because `vKin` already
-contains the vapor-to-ice density ratio. WP2 supersedes these forecasts with the registered
+`core/src/libbrecht.ts` the product `rhoSat * u` equals `C_ICE * M_MOL * vKin`, because `vKin`
+already contains the vapor-to-ice density ratio; that ice density is core's 930 kg/m3, not the
+910 kg/m3 Phase 9 uses for the particle. WP2 supersedes these forecasts with the registered
 scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 
 | # | Forecast | Confidence | Tested by |
@@ -121,14 +129,47 @@ is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and
 continuum fits nearly as well as the constant, so these histories alone do not separate slow
 surface kinetics from a constant bias in the stated conditions.
 
+**Marking rules for F1–F4, fixed 2026-11-29 before any kinetic arm was scored.** The forecasts did
+not say which facet "the M1 sphere" means or how a range over several histories is judged. These
+rules were committed when the scorer had only reproduced the continuum value 87.45272:
+
+- F1 is a hit when both the all-basal and the all-prism M1 six-history scores lie in 20 to 50. If
+  exactly one does, the outcome is recorded as split, with both numbers.
+- F2 uses the predicted over observed mass ratio at 300 s, for both facets. It is a hit when every
+  value lies in 0.8 to 1.3 for the two 4% histories (724b, 724c) and in 1.5 to 2.3 for the six
+  histories at 17% and 28.6% (725c, 725e, 805a, 805b, 805h, 805l). Otherwise it is a miss and the
+  count inside is reported.
+- F3 is a hit when all sixteen leave-one-history-out constants lie in 0.008 to 0.0095 and the
+  held-out constant has a lower MSE than both M1 facets on at least 14 histories.
+- F4 is a hit when those sixteen-history leave-one-out constants, scored on the six registered
+  histories, give an equal-history MSE below 0.6578183. The six-only leave-one-out variant, which
+  matches how the registered rescale was trained, is reported beside it and does not decide F4.
+- The constant is searched on log10 from 1e-5 to 1 with the Phase 9 rescale search's scan,
+  refinement and tie rule. The kinetic flux uses core's own saturation density
+  (`C_ICE * M_MOL * vKin`). Results are reported with and without history 731b; the marks use all
+  sixteen.
+
 ### Budget and limits
 
 HIL only. The ceiling is 1,500 core-hours for the whole plan, with WP8 capped at 600. No run goes
 past 72 hours without a gate decision behind it. Axisymmetric runs are kept to a few hours each and
 are split into independently terminal stages instead of gaining resume machinery. 3D runs in WP8
-reuse the verified [pause/resume contract](../../evidence/discovery-resume-2026-10-07/verification.json).
+reuse the [pause/resume contract](../../evidence/discovery-resume-2026-10-07/verification.json)
+verified for the existing stepping on one N64 representative; a run in a new stepping or
+relaxation mode first repeats a representative pause/resume.
 Estimates, not measurements: WP1 150, WP2 under 1, WP3 100, WP4 100, WP5 250, WP6 20 core-hours.
 The speed-up measured in WP3 is non-transferable beyond its three rows (Rule 11).
+
+**Standing permission (maker, 2026-11-29).** Asked whether runs inside these limits may start
+without a request each time, the maker answered “you may modify the plan, start whenever you need
+and or ready, do not ask. be autonomaous”, and “you don't have to wait for existing run to finish,
+you may use any resource available.” Runs inside the limits above therefore start without a
+further request, and work does not wait for the long run to end. That run's processes, checkout,
+`out/` trees and checkpoints stay untouched (decision 0063 item 2). Integration into main, any
+push and anything sent outside the project stay with the maker (item 8). The maker also said the
+executing agent “may add or change as needed if you discover important reasons to pivot”; such
+changes are recorded under [Plan changes](#plan-changes), and a change at charter level still
+needs its own decision record (Rule 5).
 
 ### Operating rules
 
@@ -136,7 +177,9 @@ The speed-up measured in WP3 is non-transferable beyond its three rows (Rule 11)
 2. The forecast is written before the run and kept.
 3. One results page per package, in that package's `evidence/` folder and pinned in
    `evidence/MANIFEST.json`. A low-risk run gets no separate registration, launcher and review
-   documents (Rules 14, 14A, 14B; decision 0049).
+   documents; its roster, matched controls, observables, endpoints, checks and actual execution
+   and resume commands are registered in this plan before it starts, as the Phase 10 charter
+   clause requires (Rules 14, 14A, 14B; decision 0049).
 4. Accept by tolerance against a reference. Byte identity is required only where the charter
    already requires it.
 5. All outputs are development evidence. Phase 7 stays on hold. No validation label is claimed.
@@ -145,14 +188,15 @@ The speed-up measured in WP3 is non-transferable beyond its three rows (Rule 11)
 
 ### Lessons to reread before the risky actions
 
-| Action | Known failure | Reread | Existing check |
+| Action | Known failure | Reread | Check (existing unless marked to be built) |
 |---|---|---|---|
-| WP1 constant-kinetics and custom-seed cases | Test-only hooks reached an evidence path and scored AGREE | [phase6-lessons D3](../phase6-lessons.md) and decision 0063 item 4 | The R26 suite in `solver-cpu/test/lk-solver.test.ts` stays unchanged; the runner keeps no route to `testMode` |
-| WP3 stepping change | Endpoint classes held in all 72 timestep pairs, but the first attachment group at the 4.375 s preparation changed at the largest timestep, and facet occupancy has been timestep-sensitive | [November 26 terminal readout](hil-front-forecast-nov26.md#terminal-scientific-readout), [review](phase10-review-nov26.md) and [Next step](../PROGRESS.md#next-step) | The old stepping must converge toward event stepping as its fill-CFL is halved |
-| WP3 boundary repair | Rough-site zero-crossing failure at subnormal operands, reproduced October 15 and November 22; "Do not relax convergence or retry unchanged" | [failure diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json) | Regression test from the three retained checkpoints |
-| WP5 comparisons | Phase 9 found the operator could not represent the measured geometry | [Phase 9 guide](../phase9-model-development-guide.md) | One-page fairness check before each comparison; drop by name on failure |
-| WP2 and WP4 source use | Freezing a comparison before checking later source output | Rule 12 | Literature and source-currency check recorded with each note |
-| Any run over an hour | Multi-day non-resumable campaigns | AGENTS.md, Execution and common traps | 72-hour limit; staged or resumable runs only |
+| WP1 constant-kinetics and custom-seed cases | Test-only hooks were reachable from the evidence path: an executed mutation that set `testAlphaOverride` in the runner scored plate/AGREE with every hash unmoved | [phase6-lessons D3](../phase6-lessons.md) and decision 0063 item 4 | The R26 suite in `solver-cpu/test/lk-solver.test.ts` stays unchanged; `runner/test/suite-integrity.test.ts` asserts that `runner/src/main.ts` names none of the three hook identifiers. It does not scan the rest of `runner/src`, so the harness's place outside `runner/` is kept by review |
+| WP3 stepping change | Endpoint classes held in all 72 timestep pairs, but the tenth post-switch attachment group (the first after nine shared ones) at the 4.375 s preparation changed at the largest timestep, and facet occupancy has been timestep-sensitive | [November 26 terminal readout](hil-front-forecast-nov26.md#terminal-scientific-readout), [review](phase10-review-nov26.md) and [Next step](../PROGRESS.md#next-step) | To be built: the old stepping must converge toward event stepping as its fill-CFL is halved |
+| WP3 boundary repair | Aggregate boundary-solve nonconvergence at subnormal operands (`sigma_b 1e-323` against iterate 0): one unchanged retry on October 15 reproduced an earlier cooling-row failure without a diagnosis; on November 22 three later double-pressure failures were replayed and diagnosed as a rough-site zero-crossing iteration failure, a diagnosis that did not replay the October case. "Do not relax convergence or retry unchanged" | [failure diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json), [October 15 retry](../../evidence/hil-reboot-recovery-2026-10-15/retry-outcome.json) and [Next step](../PROGRESS.md#next-step), which holds the quoted sentence | None yet. The nearest test, "accepts a one-ULP positive-subnormal aggregate boundary update" in `solver-cpu/test/lk-solver.test.ts`, does not cover this case by the diagnosis's own statement. WP3 adds a replay of the three retained checkpoints |
+| WP3 accelerated relaxation and event stepping | D6h symmetry lost through evaluated arithmetic, residual-only convergence, unmetered smoother drift | AGENTS.md numerical warnings (convergence, drift, D6h); decisions 0013, 0014 and 0023; [attachment kinetics §4.4](../attachment-kinetics.md) | Existing LK and monopole suites, run again in each new mode at the largest admissible step |
+| WP2 and WP5 comparisons | Phase 9 found the operator could not represent the measured geometry | [Phase 9 guide](../phase9-model-development-guide.md) | To be built: a recorded fairness check before each comparison, the levitation one included (charter §3.2 as amended); drop by name on failure |
+| WP2 and WP4 source use | Freezing a comparison before checking later source output | Rule 12 | To be built: literature and source-currency check started before the comparison is scored and recorded with each note |
+| Any run over an hour | Multi-day non-resumable campaigns | AGENTS.md, Execution and common traps | Plan rule: 72-hour limit; staged or resumable runs only |
 
 ## Steps
 
@@ -165,24 +209,46 @@ Dates are targets that assume work starts Monday 2026-11-30.
       `C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake`, owned by the
       [central-filling plan](hil-central-filling-nov11.md). The maker reports one run still going
       on 2026-11-29. Check: no process, worktree or `out/` path of that producer is modified by
-      this plan's sessions.
-- [ ] When it ends, record the fine-grid endpoints in that owning plan as the grid verdict on the
-      warm lead and run the decision 0061 preservation steps. Check: endpoint table committed; NAS
+      this plan's sessions. Session 1, 2026-11-29 21:20 Pacific, from the process list and
+      directory metadata only (no file in that checkout was opened): row `cf11-hil-c-h1-w6-s5`
+      is still running as one single-threaded worker, its newest boundary file is extent 49 of
+      57, written November 26; the other three fine rows have exit records dated November 28
+      and 29, unread.
+- [ ] When it ends, record the four fine-row endpoints in that owning plan as its registered
+      representation check of the 5 s width contrast on 0.175 µm cells, and run the decision 0061
+      preservation steps. That check is not continuum convergence or domain independence, and no
+      fine row uses the 4.4375 s or 4.50 s preparation. Check: endpoint table committed; NAS
       restore verified.
-- [ ] Do not launch the 4.46875 s pair. Check: the reason is recorded under Tried and rejected
-      below and `PROGRESS.md` Next step no longer proposes it.
+- [x] Do not launch the 4.46875 s pair. Check: the reason is recorded under Tried and rejected
+      below and `PROGRESS.md` Next step no longer proposes it. Done 2026-11-29.
 
 ### WP1 — Known-answer tests for the 3D oracle (Nov 30 to Dec 18; needs 0063)
 
-Static cases need no solver change; each is one converged field solve. A perfect absorber means
-`alphaHK` 1 with pressure raised until the kinetic length is far below one cell. That is the
-regime of the November 22 rough-site failure, which needs a boundary cell whose opposing vapor has
-decayed to the smallest float64 values. A convex static shape should not produce one. If a static
-solve does throw there, record it, keep the convergence tolerances, and run the case at the
+Static cases need no solver change. A first converged solve holds the shell at exactly
+`sigmaInfinity`, because the monopole correction uses the volume rate of the last completed
+interface update (`solver-cpu/src/lk-solver.ts`, decision 0024), so a single solve is a fixed-σ
+problem on the finite domain. Each case states which far field its number carries: that fixed-σ
+shell, compared with a finite-shell closed form where one exists, or the monopole-matched shell
+after at least one interface update. A perfect absorber means
+`alphaHK` 1 with pressure raised until the kinetic length is far below one cell. That overlaps
+the conditions of the three rough-site failures diagnosed on November 22: double pressure, cells
+about 4.9 kinetic lengths wide, and a rough boundary cell whose opposing vapor was exactly
+`2 * Number.MIN_VALUE`. Those failures also depended on the production coefficient dropping from
+1 to 0 at exactly zero supersaturation, which a constant test override does not have, so that
+throw is not expected in these cases; the diagnosis establishes no safe-parameter guarantee. If a
+static solve does throw, record it, keep the convergence tolerances, and run the case at the
 largest ratio of cell size to kinetic length that converges.
 
-- [ ] Build the verification harness outside `runner/`, constructing `LKSolver` directly with
-      `testMode: true`. Check: the R26 tests pass unmodified.
+- [ ] Name the harness path in this plan before any harness code is written; it is outside both
+      `runner/` and `solver-cpu/src/`. Then build the harness, constructing `LKSolver` directly
+      with `testMode: true`. Check: the R26 hook-refusal tests and the runner-route test pass
+      unmodified, and every harness artifact is labelled numerics verification and records the
+      hook. Those tests cannot fail because of the harness, so the label and the gate review
+      are what guard the new path.
+- [ ] Each K case names its far-field condition and shell radius. A finite-shell result is
+      compared only with a reference under the same condition (for the sphere,
+      `sphericalAnalytic` with the same shell radius), or the difference is reported as a named
+      far-field correction. Check: every row of the error table carries its far field.
 - [ ] K1: lattice balls of radius 6, 12 and 24 cells with constant `alphaHK` 1, 0.1 and 0.01,
       against `sphericalAnalytic`. Check: flux within 5% at 12 cells where diffusion limits growth,
       and error shrinking with radius. The 0.01 case has no pass mark; its bias is recorded.
@@ -199,9 +265,19 @@ largest ratio of cell size to kinetic length that converges.
 
 ### WP2 — Levitation histories on an exact kinetic sphere (Nov 30 to Dec 11)
 
-- [ ] Restore the sixteen histories (`harrison-2016.zip`, record `CUR-P0-HARRISON-POKRIFKA`) from
+- [x] Restore the sixteen histories (`harrison-2016.zip`, record `CUR-P0-HARRISON-POKRIFKA`) from
       the NAS collection and verify hashes against the Phase 8B record. Check: restore verification
-      passes; source rows stay NAS-only.
+      passes; source rows stay NAS-only. Done 2026-11-29 by the route recorded under
+      [Plan changes](#plan-changes):
+      `npm.cmd run assets:restore -- --collection research-private-freeze@2026-08-11 --to out/restores/research-private-freeze-2026-08-11`
+      restored 3,778 files / 2,024,519,833 bytes, tree SHA-256
+      `82a5527798cf3dd03f7f24a02d0ca3e5054edf62c69825ec333ad0bdf08e00ca`, and
+      `npm.cmd run assets:verify-restored -- --collection research-private-freeze@2026-08-11 --from out/restores/research-private-freeze-2026-08-11`
+      passed. The scorer regenerates the Phase 8B rows in memory with the registered producer and
+      refuses to score unless all sixteen match
+      [the Phase 8B record](../../evidence/phase8b-native-histories-v1/records.jsonl) and the six
+      match the Phase 9 launch manifest. Row bodies are never written to disk. The restored tree
+      is declared scratch: it is an exact copy of an immutable NAS collection and may be deleted.
 - [ ] Add a kinetic-sphere comparator in a new file beside `runner/src/phase9-dbt-model.ts`,
       importing its exported transport helpers and leaving every frozen Phase 9 file and protocol
       untouched. The surface takes up mass at `4 * pi * r^2 * rhoIce * alphaHK(s) * vKin * s`,
@@ -213,8 +289,13 @@ largest ratio of cell size to kinetic length that converges.
       the vapor density. Planning-session checkpoint: for a 10.3 µm particle at -35.7 C and 97 kPa
       the number `rhoIce * vKin * r * G` is about 84. Check: with the kinetic resistance set to
       zero it reproduces 87.45272 to seven digits.
+- [ ] Record the fairness check for the levitation comparison in the results page before G1 is
+      reported: what the experiment did, what the kinetic sphere represents and what it cannot.
+      The amended charter §3.2 applies "each admitted by a recorded fairness check" to this
+      comparison too. Check: section present in the results page.
 - [ ] Run all-basal and all-prism surfaces as the bracket, for M1, CAK and the no-dip set, with the
-      Phase 9 transport constants. Check: G1 score table for the six registered histories by Dec 4.
+      Phase 9 transport constants. The three sets are reported as separate named arms and never
+      pooled (charter §3.3, results from Nakaya-informed inputs). Check: G1 score table for the six registered histories by Dec 4.
 - [ ] Score once on the other ten histories, which Phase 9 left outside its 205–240 K domain.
       Check: table committed; all sixteen labelled development evidence.
 - [ ] Add the descriptive baseline: one constant `alphaHK` fitted leave-one-history-out. Check:
@@ -225,18 +306,31 @@ largest ratio of cell size to kinetic length that converges.
 - [ ] Two-page note with scores, figure and limits (Snomax-frozen droplets, electric field,
       unobserved shape and crystal structure). Check: committed by Dec 11.
 
-### WP3 — Faster oracle with exact stepping (Dec 7 to Dec 18; needs 0063)
+### WP3 — Faster oracle with exact stepping (Dec 7 to Dec 18; needs 0063 and a further record)
 
+- [ ] Before any stepping code: a further decision record for the event-limited mode. Decision
+      0063 names the mode but does not quote charter §2.4 or the Phase 2b fill-CFL clause, and
+      the solver spec says adopting such a step "requires a later amending ADR, a committed new
+      protocol before its first run, and a full two-temperature rerun"
+      ([attachment kinetics §4.4](../attachment-kinetics.md)). The record quotes those clauses,
+      amends the spec, commits the protocol, follows the spec's rules for tied cells and an
+      unattached `f = 1` cell, and says how the rerun requirement is met for an opt-in mode. The
+      same record, or another, decides whether the rough-site repair is an explicit opt-in or a
+      new named surface-policy version; the default path does not change. Check: record accepted
+      by the maker before the first stepping commit.
 - [ ] Confirm by test that the relaxation does not read the per-cell fill array, so the field is
       unchanged between attachments. Check: test committed. If false, stop and record it.
 - [ ] Opt-in accelerated relaxation (Anderson or Chebyshev) wrapped around the existing sweep, with
       a final plain sweep applying the current convergence tests. Try conjugate gradients only if
       the gain is under five times. Check: default-path golden tests unchanged.
-- [ ] Opt-in event stepping: advance exactly to the next attachment; apply completion at the event;
+- [ ] Opt-in event stepping: advance exactly to the next attachment or to the next scheduled
+      environment event, whichever comes first; apply completion at the event; leave the decision
+      0011 event transform and trigger ordering unchanged;
       end a step early when a time-varying far-field value has moved by 1%. Check: on a short case
       the existing stepping converges toward it as fill-CFL is halved three times.
-- [ ] Repair the rough-site zero-crossing failure. Check: regression test from the three retained
-      November 22 checkpoints passes; convergence tolerances are not relaxed.
+- [ ] Register, then repair, the rough-site zero-crossing failure. Check: a replay of the three
+      retained failure checkpoints bound in the November 22 diagnosis passes, with the other checks
+      that diagnosis lists under `futureChecks`; convergence tolerances are not relaxed.
 - [ ] Acceptance on three archived N64 rows with the old stepping: field within 1e-6 of the
       far-field value at matched states, same attachment order apart from ties, wall-time ratio
       recorded. Check: G3 table committed by Dec 18.
@@ -253,9 +347,12 @@ largest ratio of cell size to kinetic length that converges.
       around the crystal and a stretched grid to at least 20 crystal radii, warm-started sparse
       solve, event stepping, no geometric hole-fill rule. Check: mass conserved to rounding.
 - [ ] Transport first, kinetics second (charter guardrail "Never physics ahead of the machinery").
-      V1 sphere, static and growing, constant and nucleation-limited kinetics: 2% at 16 cells per
+      V1 sphere, static and growing, constant kinetics: 2% at 16 cells per
       radius. V2 thin disk and 4:1 spheroids as perfect absorbers: 2%. V3 infinite cylinder in a
-      shell and parallel plates: 1%. Check: V1–V3 table by Dec 18.
+      shell and parallel plates: 1%. Only then V1b, the same sphere with nucleation-limited
+      kinetics from core against the kinetic-sphere solution of WP2: 2%. Each V case names its
+      far-field condition and shell radius and is compared only with a reference under the same
+      condition. Check: V1–V3 and V1b table by Dec 18.
 - [ ] V4 faceted column at -5 C with M1 at cells of 0.4, 0.2, 0.1 and 0.05 µm. Check: length,
       radius and hollow depth at a fixed time; converged if the two finest differ by under 5%.
 - [ ] V5 compact prism at the oracle's cell size against the 3D oracle. Check: mass growth within
@@ -278,8 +375,10 @@ experiment did. A comparison that fails is dropped by name, not approximated.
       compared at matched mass; deciding pair repeated on a grid twice as fine. Check: the survival
       range in percent supersaturation with its grid error.
 - [ ] 5c Supported plates at -15 C (Jan 4 to Jan 15): two crystals, recorded supersaturation
-      schedule, arms M1, no-dip, and one edge-width-dependent arm fitted on one crystal and tested
-      on the other. The fairness check settles vapor source geometry and the substrate's thermal
+      schedule, arms M1 and no-dip. A third arm, edge-width-dependent, fitted on one crystal and
+      tested on the other, is a new scientific intervention that decision 0063 does not name: it
+      runs only under its own decision record, as a labelled fitted rule with no physical
+      identification, or it is dropped by name. The fairness check settles vapor source geometry and the substrate's thermal
       role first. Check: scores per arm, or the named drop.
 - [ ] 5d Needles at -5 C (Jan 8 to Jan 22), only if WP6 passes. Check: scores, or the named drop.
 
@@ -299,6 +398,9 @@ experiment did. A comparison that fails is dropped by name, not approximated.
 
 ### WP8 — Optional: questions only 3D can answer (Jan 4 to Jan 22; opens after G2 and G3 pass)
 
+- [ ] Before any WP8 run longer than one stage: repeat the uninterrupted against resumed
+      equality witness in the event-stepping mode, or split the run into independently terminal
+      stages. Decision 0060's witness covered the existing stepping only.
 - [ ] The deciding warm pair, the 4.4375 s and 4.50 s preparations, with event stepping on a
       coarse and a fine grid.
 - [ ] The cold core-and-tip lead on a fine grid.
@@ -321,38 +423,108 @@ experiment did. A comparison that fails is dropped by name, not approximated.
   The [terminal readout](hil-front-forecast-nov26.md#terminal-scientific-readout) predicted the
   next attachment group in nine of nine cases but later survival in six of nine. In two matched
   pairs the whole vapor field and the gains at all 176 growing sites agreed exactly while stored
-  partial fills and the winning group differed. Every original loss involved six neighbors
-  completing a ring one update before geometric hole filling sealed its center. The openings are a
+  partial fills and the winning group differed. In those thirteen prospective rows every one of
+  the 42 original losses involved six neighbors completing a ring one update before geometric
+  hole filling sealed its center; in the earlier 393-history census that held for 414 of 420, with
+  an axial neighbor arriving last on the other six. The openings are a
   few cells wide on 0.35 µm cells, above the kinetic length of about 0.14 µm. At the interim
-  fine-grid observation the coarse binary split between survival and loss did not carry across,
-  and the fine endpoints are still outstanding ([review, November 26](phase10-review-nov26.md)).
+  observation of the four fine rows the coarse width-3 against width-4 binary split between
+  survival and loss did not carry across, although the narrower-width advantage did, and the fine
+  endpoints are still outstanding ([review, November 26](phase10-review-nov26.md)). No fine row
+  tests the timing boundary: all four use a 5 s preparation and vary width and seed thickness.
   The timestep is not the objection. Halving it preserved the endpoint class in all 72 pairs, and
   in the terminal readout every preparation run at more than one timestep ended in the same class.
-  What the timestep did change there is the path: at the 4.375 s preparation the first attachment
-  group was a 12-site axial group at the largest timestep and a 24-site lateral group at both
-  finer ones. My judgment, not a measured result: near the boundary a stored partial fill of under
-  a fifth of a cell and the hole-fill rule decide the outcome on a grid that the fine rows may not
-  reproduce, so a finer bisection would mostly locate a property of this lattice. The 4.46875 s
-  pair is therefore not launched. Revisit this entry if the fine endpoints recorded in WP0
-  reproduce the coarse binary split. WP5b asks the physical question on a grid that resolves the
-  kinetic length and has no hole-fill rule.
+  What the timestep did change there is the path: at the 4.375 s preparation the tenth post-switch
+  attachment group, the first after nine shared ones, was a 12-site axial group at the largest
+  timestep and a 24-site lateral group at both finer ones. The proposed 4.46875 s rows were
+  written as a prospective test of the later ring competition; 4.46875 s is the midpoint of the
+  4.4375 s to 4.50 s bracket, so they would also bisect the timing boundary again. My judgment,
+  not a measured result: near the boundary a difference in stored partial fill of under a fifth of
+  a cell (0.175 or 0.1875 cell between the 4.25 s and 4.50 s preparations) and the hole-fill rule
+  decide the outcome on a lattice whose coarse width split the fine rows did not reproduce at
+  their interim observations, so a finer bisection would mostly locate a property of this
+  lattice. The 4.46875 s pair is therefore not launched. Revisit this entry if the fine endpoints
+  recorded in WP0 reproduce the coarse width-3 against width-4 binary split. WP5b asks the
+  physical question on a grid that resolves the kinetic length and has no hole-fill rule.
 - **GPU port now, and a new 3D continuum solver (considered at planning, not started).** Reasons in
   decision 0063, Alternatives considered.
 
 Append as work proceeds.
 
+## Plan changes
+
+Recorded as they are made. The maker authorized changes by the executing agent on 2026-11-29 (see
+Budget and limits). Commit `536f757` holds the plan before any of them.
+
+- **2026-11-29, WP2 restore route.** The plan named the levitation archive's record. The rows
+  Phase 9 scored are the Phase 8B normalized histories, and their NAS collection
+  `phase8b-derived@2026-08-15` is catalogued `provisional`, which `assets:restore` refuses
+  (`collection-not-active`). The governed route is the active collection
+  `research-private-freeze@2026-08-11`, which holds `harrison-2016.zip`, followed by the registered
+  Phase 8B producer run in memory. Nothing was copied around the tool.
+- **2026-11-29, score grid.** The grid is integer seconds 0 to min(499, last whole second
+  observed), not always 0 to 499. Histories 805a, 805b, 805h and 805l have 450, 464, 324 and 312
+  samples ([launch manifest](../../evidence/phase9-dbt-six-history-development-v3/launch-manifest.json)).
+- **2026-11-29, transport outside 205–240 K.** `phase9DbtContinuumTransferKgM1S1` refuses the ten
+  other histories, which were measured at 240.15 to 242.25 K. The comparator rebuilds the same
+  expression from that module's exported primitives, and a test asserts bitwise equality with the
+  Phase 9 function inside its domain.
+- **2026-11-29, kinetic flux convention.** `vKin` is multiplied by core's own ice density
+  (`C_ICE * M_MOL`, 930 kg/m3), so the product is the saturation vapor density times the molecular
+  speed. Phase 9's 910 kg/m3 belongs to the particle's mass and radius only. The plan called the
+  two densities a convention choice; multiplying `vKin` by 910 is a 2.2% error in the flux, and it
+  is reported only as a sensitivity.
+- **2026-11-29, forecast marking rules** added under the forecast table before any kinetic arm was
+  scored.
+- **2026-11-29, fact-check corrections.** Read-only checkers (same model as this session, no
+  shared context, nothing executed) compared the factual statements in this plan and in decision
+  0063 with the artifacts they cite. Five of six had reported when this was committed. They found
+  no statement that was simply wrong and about twenty that were imprecise; each one used here was
+  re-verified against its source and corrected in place. The ones that change what a later step
+  should do:
+  - The four fine rows test the width contrast at a 5 s preparation on 0.175 µm cells, not the
+    4.4375 s to 4.50 s timing boundary, so their endpoints are a representation check and not a
+    "grid verdict" on that boundary (WP0, Tried and rejected).
+  - The sphere reference is exact only for a steady sphere with a constant coefficient; it has no
+    time-dependent solution and labels its nucleation-limited case a physical reference
+    (Approach; bears on V1 and K5).
+  - A single static 3D solve carries a fixed-σ shell on the finite domain; the monopole-matched
+    shell exists only after an interface update (WP1).
+  - The November 22 failure needs the production coefficient's drop to zero at exactly zero
+    supersaturation, which a constant test override lacks (WP1).
+  - No regression test from the three retained failure checkpoints exists yet, and the diagnosis
+    asks for a registered repair with further checks (lessons table, WP3).
+  - The pause/resume witness covers the existing stepping on one N64 representative; a new
+    stepping mode needs its own (Budget and limits, WP8).
+  - The suite-integrity check for test-only hooks reads `runner/src/main.ts` only (lessons table).
+  - Counts now carry their unit and denominator: 420 losses of signed-plane openings in 393
+    histories; six-neighbor ring completion in 42 of 42 prospective losses and 414 of 420 earlier
+    ones; a partial-fill difference of 0.175 or 0.1875 cell between the 4.25 s and 4.50 s
+    preparations; the group that changed with timestep was the tenth after the switch.
+  - Phase 9 did score models against measurements (bulk-transfer rules on six levitation
+    histories and a planar-facet diagnostic); what is new here is a score of the published
+    attachment kinetics, and later a solver-level score (Goal).
+- **2026-11-29, authority audit.** One checker asked which charter clauses the decision touches
+  without quoting them (lesson E3). The decision record now lists what it does not authorize.
+  The plan carries the consequences as steps: a further decision record before WP3's event
+  stepping and before the rough-site repair; the WP5c fitted arm only under its own record; a
+  resume witness in the new mode before WP8; a named far field for every K and V case; constant
+  kinetics before nucleation-limited kinetics in the axisymmetric solver; a recorded fairness
+  check for the levitation comparison; and run registration inside this plan. G5 now says what
+  happens to 5d, whose window ran a week past the gate.
+
 ## Open questions
 
 For the maker:
 
-- Accept decision 0063 as written, or name the changes.
-- Standing permission for runs that fit this plan: HIL only, under 72 hours each, inside the 1,500
-  core-hour ceiling.
+- Answered 2026-11-29: decision 0063 is accepted (its Status line carries the maker's words).
+- Answered 2026-11-29: standing permission is granted (Budget and limits carries the words).
 - Whether either outside draft in WP7 is sent, and by whom.
 
 For the next session:
 
-- Has the remaining long run finished? WP0 depends on it.
+- Has the remaining long run finished? WP0 depends on it. Not as of 2026-11-29 21:20 Pacific; see
+  the first WP0 step.
 - Do Libbrecht's cellular-automaton papers report grid convergence for a facet-and-step rule? The
   planning session could not read them.
 - What was the vapor source geometry in the supported-crystal experiments (WP5c fairness)?
