@@ -6,9 +6,12 @@
 // harness's own command line. Three things are held here:
 //   - the harness reads the new policy's growth total with the facet area A_b, which it writes
 //     out for itself, and a reading without it fails;
-//   - a row, a table and a saved field of one policy are never taken for the other's;
+//   - a row and a table of one policy are never taken for the other's. (The same refusal for a
+//     saved field, for an output directory and for a control table that is not the committed one
+//     lives in the command line, main.ts, which no test imports; the results folder keeps the log
+//     of each of those refusals run by hand.)
 //   - the acceptance step computes the three criteria and the forecast marks as registered, and
-//     each has a control that fails it.
+//     every registered clause has a control that fails it.
 
 import { describe, expect, it } from "vitest";
 import {
@@ -572,7 +575,9 @@ describe("known-answer table under balance-hv-facet-v7", () => {
         alphaHKConstant: registered.alphaHKConstant,
         domainHalfExtentCells: registered.domainHalfExtent,
         transportError,
-        growthError: (1 + transportError) * growthOverTransport - 1,
+        // Under the balance policy the two totals are one number, so the two errors are too;
+        // (1 + e) * 1 - 1 would differ from e in the last place and move a mark off a band edge.
+        growthError: policy === BALANCE ? transportError : (1 + transportError) * growthOverTransport - 1,
         growthOverTransport,
       };
     });
@@ -778,20 +783,119 @@ describe("known-answer table under balance-hv-facet-v7", () => {
     ] as const) {
       expect(outcomeOf(assessAcceptance(withErrors(changes), control, null), id), id).toBe("hit");
     }
-    // F19 also needs the worst band to read recorded: with every mark inside 5% it reads pass.
+    // With the block mark inside 5% the prolate mark alone keeps the worst band at recorded.
     const allPass = assessAcceptance(
       withErrors({ "k2-prolate-8-32": 0.0585, "k3-block-7-15": 0.049, "k3-block-7-15-k4": 0.037 }),
       control,
       null,
     );
-    expect(allPass.gateG2.worstBand).toBe("recorded"); // the prolate mark alone keeps it there
+    expect(allPass.gateG2.worstBand).toBe("recorded");
     expect(outcomeOf(allPass, "F19")).toBe("hit");
-    const stop = assessAcceptance(withErrors({ "k3-block-7-15": 0.0865 - 0.0001, "k1-ball12-a1": 0.0755 - 0.0006 }), control, null);
-    expect(stop.gateG2.worstBand).toBe("recorded");
     // F24's verdict part: when every pair is under a point the verdict is the worst band.
     const tight = assessAcceptance(withErrors({ "k3-block-7-15-k4": 0.0815 - 0.005 }), control, null);
     expect(tight.gateG2.verdict).toBe("recorded");
     expect(outcomeOf(tight, "F24")).toBe("miss");
+  });
+
+  it("gives every registered clause of F19, F22 and F24 a control that fails it alone", () => {
+    const outcome = (id: string, changes: Record<string, number>) => {
+      const report = assessAcceptance(withErrors(changes), control, null);
+      expect(report.preconditions.met, `${id} ${JSON.stringify(changes)}`).toBe(true);
+      return { mark: outcomeOf(report, id), report };
+    };
+
+    // F19, "oblate 32:8, plate (25, 13) and column (7, 61) within 5%": each of the three alone,
+    // on either side of zero, and the bound is inclusive.
+    for (const id of ["k2-oblate-32-8", "k3-plate-25-13", "k3-column-7-61"]) {
+      expect(outcome("F19", { [id]: 0.0501 }).mark, id).toBe("miss");
+      expect(outcome("F19", { [id]: -0.0501 }).mark, id).toBe("miss");
+      expect(outcome("F19", { [id]: 0.05 }).mark, id).toBe("hit");
+    }
+    // F19, "prolate 8:32 between 5% and 10%": above 5% strictly, up to 10% inclusive.
+    expect(outcome("F19", { "k2-prolate-8-32": 0.1 }).mark).toBe("hit");
+    expect(outcome("F19", { "k2-prolate-8-32": 0.1001 }).mark).toBe("miss");
+    expect(outcome("F19", { "k2-prolate-8-32": -0.07 }).mark).toBe("hit"); // a magnitude, like the bands
+    // F19, "so the worst band reads recorded": the four unprobed marks in range, a probed mark in
+    // the stop band. The block (7, 15) mark at +12% leaves the four clauses above untouched.
+    const stopped = outcome("F19", { "k3-block-7-15": 0.12, "k3-block-7-15-k4": 0.1067 });
+    expect(stopped.report.gateG2.worstBand).toBe("stop-for-repair");
+    expect(stopped.mark).toBe("miss");
+
+    // F22, radius 12 at alphaHK 0.1, "+1% to +5%": both ends inclusive, each end with its miss.
+    expect(outcome("F22", { "k1-ball12-a0p1": 0.01 }).mark).toBe("hit");
+    expect(outcome("F22", { "k1-ball12-a0p1": 0.0099 }).mark).toBe("miss");
+    expect(outcome("F22", { "k1-ball12-a0p1": 0.05 }).mark).toBe("hit");
+    expect(outcome("F22", { "k1-ball12-a0p1": 0.0501 }).mark).toBe("miss");
+    // F22, radius 24, "-1% to +3.5%".
+    expect(outcome("F22", { "k1-ball24-a0p1": -0.01 }).mark).toBe("hit");
+    expect(outcome("F22", { "k1-ball24-a0p1": -0.0101 }).mark).toBe("miss");
+    expect(outcome("F22", { "k1-ball24-a0p1": 0.035 }).mark).toBe("hit");
+    expect(outcome("F22", { "k1-ball24-a0p1": 0.0351 }).mark).toBe("miss");
+
+    // F24, "at least nine of the twelve pairs change by under one point". The synthetic table has
+    // eleven such pairs; moving two more out leaves nine (hit), a third leaves eight (miss).
+    const twoOut = { "k1-ball6-a1-k4": 0.0994 - 0.012, "k1-ball6-a0p1-k4": 0.0657 - 0.012 };
+    const nine = outcome("F24", twoOut);
+    expect(nine.report.k4.filter((pair) => Math.abs(pair.transportErrorChange) < 0.01).length).toBe(9);
+    expect(nine.mark).toBe("hit");
+    const eight = outcome("F24", { ...twoOut, "k1-ball6-a0p01-k4": 0.0372 - 0.012 });
+    expect(eight.report.k4.filter((pair) => Math.abs(pair.transportErrorChange) < 0.01).length).toBe(8);
+    expect(eight.report.gateG2.verdict).toBe("domain-change-above-one-point");
+    expect(eight.mark).toBe("miss");
+    // F24, "and the block (7, 15) pair does not": the block pair under a point while another pair
+    // is not, so the count and the verdict still read as forecast.
+    const blockIn = outcome("F24", { "k3-block-7-15-k4": 0.0815 - 0.005, "k1-ball6-a1-k4": 0.0994 - 0.012 });
+    expect(blockIn.report.k4.filter((pair) => Math.abs(pair.transportErrorChange) < 0.01).length).toBe(11);
+    expect(blockIn.report.gateG2.verdict).toBe("domain-change-above-one-point");
+    expect(blockIn.mark).toBe("miss");
+    // F24, "so the verdict reads domain-change-above-one-point": a mark in the stop band makes the
+    // verdict a stop while the pair clauses hold.
+    const stopVerdict = outcome("F24", { "k1-ball12-a1": 0.105, "k1-ball12-a1-k4": 0.1 });
+    expect(stopVerdict.report.k4.filter((pair) => Math.abs(pair.transportErrorChange) < 0.01).length).toBe(11);
+    expect(stopVerdict.report.gateG2.verdict).toBe("stop-for-repair");
+    expect(stopVerdict.mark).toBe("miss");
+  });
+
+  it("leaves the whole report unread when a precondition fails, and names a refused row", () => {
+    // A row the table step refused: the criteria are not read, no forecast is scored, and the
+    // report carries the table's own reason. F18 in particular reads not-scored here; the
+    // protocol then marks it by hand from the refused row's stored totals.
+    const refusedRow = { id: "k2-oblate-16-4", problem: "growth and transport differ under the balance policy" };
+    const refused: KnownAnswerTable = {
+      ...passing,
+      rows: passing.rows.filter((entry) => entry.id !== refusedRow.id),
+      problems: [refusedRow],
+    };
+    const report = assessAcceptance(refused, control, null);
+    expect(report.preconditions.met).toBe(false);
+    expect(report.tableProblems).toEqual({ refused: [refusedRow], missing: [] });
+    for (const criterion of [report.criteria.a, report.criteria.b, report.criteria.c]) {
+      expect(criterion.passed).toBe(false);
+      expect(criterion.detail).toMatch(/^not read, preconditions not met; as computed: /);
+    }
+    expect(report.codeIsTheRule.growthEqualsTransport.passed).toBe(false);
+    expect(report.codeIsTheRule.referencesReused.passed).toBe(false);
+    expect(report.criteria.allPassed).toBe(false);
+    for (const mark of report.forecasts) expect(mark.outcome, mark.id).toBe("not-scored");
+    // The clean table reports nothing refused and reads its criteria without the prefix.
+    const clean = assessAcceptance(passing, control, null);
+    expect(clean.tableProblems).toEqual({ refused: [], missing: [] });
+    expect(clean.criteria.b.detail).not.toMatch(/not read/);
+
+    // A probe file that lacks a probe-known row is read before anything is scored: the same
+    // state, not a report whose forecasts are marked while its preconditions are not met.
+    const probe = probeSingleTotalsFromSummary({
+      registeredRowsLookedAt: PROBE_KNOWN_ROWS.map((id) => ({
+        id,
+        probe: { "balance-facet": { transportError: balanceError(id) } },
+      })),
+    });
+    probe.delete("k3-block-7-15");
+    const gap = assessAcceptance(passing, control, probe);
+    expect(gap.preconditions.met).toBe(false);
+    expect(gap.criteria.a.passed || gap.criteria.b.passed || gap.criteria.c.passed).toBe(false);
+    expect(gap.criteria.allPassed).toBe(false);
+    for (const mark of gap.forecasts) expect(mark.outcome, mark.id).toBe("not-scored");
   });
 
   it("reports the oracle beside the probe for the eleven probe-known rows", () => {

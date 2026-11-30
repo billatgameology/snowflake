@@ -104,8 +104,21 @@ export interface AcceptanceReport {
   readonly claimBoundary: string;
   readonly surfacePolicy: typeof KNOWN_ANSWER_BALANCE_POLICY;
   readonly controlPolicy: "aggregate-hv-g1h1-v6";
-  /** Preconditions of the reading. Any failure makes the three criteria unreadable. */
+  /**
+   * Preconditions of the reading. Any failure makes the three criteria unreadable: each then
+   * reads not met, with "not read" in its detail, and no forecast is scored.
+   */
   readonly preconditions: { readonly met: boolean; readonly problems: readonly string[] };
+  /**
+   * The table step's own refusals and gaps, copied here so this file names the row and the reason.
+   * A refused row is an implementation error and makes the preconditions fail. It also leaves
+   * F18 unscored here although F18 may in fact have missed: the protocol then marks F18 by hand
+   * from the refused row's stored totals, and that mark stays even if a fixed re-run reads hit.
+   */
+  readonly tableProblems: {
+    readonly refused: KnownAnswerTable["problems"];
+    readonly missing: KnownAnswerTable["missing"];
+  };
   readonly rows: readonly AcceptanceRow[];
   /** Checks that the code is the rule. A failure is an implementation error, not a result. */
   readonly codeIsTheRule: {
@@ -166,6 +179,33 @@ export function assessAcceptance(
   const controlById = new Map(control.rows.map((row) => [row.id, row]));
   const tableById = new Map(table.rows.map((row) => [row.id, row]));
   const probeKnown = new Set(PROBE_KNOWN_ROWS);
+
+  // The probe-known rows: implementation against probe, not a forecast and not a criterion. Read
+  // first, so that a probe file lacking a row leaves the whole report unread and not half of it.
+  let probe: ProbeComparison[] | null = null;
+  if (probeSingleTotals !== null) {
+    probe = [];
+    for (const id of PROBE_KNOWN_ROWS) {
+      const oracle = tableById.get(id);
+      const probed = probeSingleTotals.get(id);
+      if (oracle === undefined || probed === undefined) {
+        problems.push(`probe comparison lacks row ${id}`);
+        continue;
+      }
+      probe.push({
+        id,
+        oracleSingleTotalError: oracle.transportError,
+        probeSingleTotalError: probed,
+        difference: oracle.transportError - probed,
+      });
+    }
+  }
+  // Every precondition is known from here on.
+  const preconditionsMet = problems.length === 0;
+  const read = (result: CriterionResult): CriterionResult =>
+    preconditionsMet
+      ? result
+      : { ...result, passed: false, detail: `not read, preconditions not met; as computed: ${result.detail}` };
 
   const rows: AcceptanceRow[] = [];
   const referenceProblems: string[] = [];
@@ -269,7 +309,7 @@ export function assessAcceptance(
   // Forecast marks (decision 0064, Marking; WP1b protocol item 8). Bounds inclusive.
   const forecasts: AcceptanceForecast[] = [];
   const unprobed = rows.filter((row) => !row.probeKnown);
-  const scored = rows.length === expectedRows && problems.length === 0;
+  const scored = rows.length === expectedRows && preconditionsMet;
   const mark = (id: string, statement: string, hit: boolean, detail: string): void => {
     forecasts.push({ id, statement, outcome: scored ? (hit ? "hit" : "miss") : "not-scored", detail });
   };
@@ -342,27 +382,6 @@ export function assessAcceptance(
       `gateG2.verdict ${String(table.gateG2.verdict)}`,
   );
 
-  // The probe-known rows: implementation against probe, not a forecast.
-  let probe: ProbeComparison[] | null = null;
-  if (probeSingleTotals !== null) {
-    probe = [];
-    for (const id of PROBE_KNOWN_ROWS) {
-      const oracle = tableById.get(id);
-      const probed = probeSingleTotals.get(id);
-      if (oracle === undefined || probed === undefined) {
-        problems.push(`probe comparison lacks row ${id}`);
-        continue;
-      }
-      probe.push({
-        id,
-        oracleSingleTotalError: oracle.transportError,
-        probeSingleTotalError: probed,
-        difference: oracle.transportError - probed,
-      });
-    }
-  }
-
-  const preconditionsMet = problems.length === 0;
   return {
     schema: "phase10-known-answer-acceptance-v1",
     label: KNOWN_ANSWER_LABEL,
@@ -373,16 +392,17 @@ export function assessAcceptance(
     surfacePolicy: KNOWN_ANSWER_BALANCE_POLICY,
     controlPolicy: "aggregate-hv-g1h1-v6",
     preconditions: { met: preconditionsMet, problems },
+    tableProblems: { refused: table.problems, missing: table.missing },
     rows,
     codeIsTheRule: {
-      growthEqualsTransport,
+      growthEqualsTransport: read(growthEqualsTransport),
       largestGrowthOverTransportDeviation: largestDeviation,
-      referencesReused,
+      referencesReused: read(referencesReused),
     },
     criteria: {
-      a,
-      b,
-      c,
+      a: read(a),
+      b: read(b),
+      c: read(c),
       allPassed: preconditionsMet && growthEqualsTransport.passed && referencesReused.passed && a.passed && b.passed && c.passed,
     },
     gateG2: table.gateG2,

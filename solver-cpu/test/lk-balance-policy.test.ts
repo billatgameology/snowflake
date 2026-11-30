@@ -263,6 +263,9 @@ function expectIdentity(
       expect(state.sigmaBoundary === candidate[cell], label).toBe(true);
     }
     // None removes vapor without credit: a positive exchange comes with a positive fill rate.
+    // This line only says the rate built from the stored pair is positive. That the solver
+    // PLACES that fill, cell by cell on every body, is checked where an interface update is
+    // executed: the "noise on" case of each body below.
     if (local > 0) {
       expect(area * state.alphaHKBoundary * solver.vKinMS * state.sigmaBoundary, label).toBeGreaterThan(0);
     }
@@ -329,9 +332,11 @@ describe("balance-hv-facet-v7 — the per-pixel balance identity (§4.4 test 8)"
             before,
             report,
             (_cell, facet, sigmaBoundary) => alphaHK(facet, tempC, sigmaBoundary, paramSet),
-            // The solve accepts its fixed point at 1e-9 of the candidate; the barrier makes the
-            // coefficient more sensitive than the value, so the two agree to this, not to rounding.
-            1e-6,
+            // The registered tolerance: the solve's own residual tolerance, 1e-9 relative. The
+            // stored pair is in fact governed by the 1e-13 iteration tolerance and agrees to a few
+            // parts in 1e14 on these cases (measured by the non-author review); a solve loosened
+            // to an iteration tolerance of about 1e-8 already fails this check.
+            1e-9,
           );
           expect(census.zeroCoefficient).toBeGreaterThan(0); // the six inhibited [10] tips at least
           if (field !== "mixed") expect(census.minimum).toBeGreaterThanOrEqual(0);

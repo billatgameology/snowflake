@@ -739,6 +739,15 @@ equals it to 1e-6, or the row is refused as an implementation error.
 - F24: at least nine of the twelve K4 pairs change by under one point, the `k3-block-7-15` pair
   does not, and `gateG2.verdict` equals `domain-change-above-one-point`.
 - F25 is marked from the unit tests of item 2. F26 stays open until K5.
+- *Added 2026-11-30 after the non-author code review, before any registered row.* A row that
+  would miss F18 is one the table step refuses (item 4), and the acceptance step then scores no
+  forecast at all. If that happens F18 is marked by hand from the refused row's own lattice
+  file (`totals.growthCapacitanceCells` over `totals.transportCapacitanceCells`), the
+  acceptance file names the row and the reason, and a miss on a protocol run stays a miss even
+  if a corrected re-run later reads hit. One refusal of the balance table was in the code and
+  not in item 4's list, and is registered here: a row whose reported exchange differs from its
+  summed kinetic sink by more than 1e-9 of the larger of the two is refused (Decision item 7,
+  "to rounding inside the solver").
 
 The eleven rows the probe ran are `k1-ball6-a1`, `k1-ball6-a0p1`, `k1-ball6-a0p01`,
 `k1-ball12-a1`, `k1-ball12-a0p01`, `k1p-ball6`, `k1p-ball12`, `k3-plate-13-7`, `k3-block-3-7`,
