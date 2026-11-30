@@ -7,7 +7,6 @@ import { kineticLength, vKin, type Dims } from "@vcc/core";
 import type { RelaxationReport } from "@vcc/solver-cpu";
 import { KNOWN_ANSWER_CASES, type KnownAnswerCase } from "./cases.ts";
 import type { ReferenceRow } from "./reference.ts";
-import { freeSpaceFromCavity } from "./references.ts";
 import { shapeOffsets } from "./shapes.ts";
 import {
   KNOWN_ANSWER_CLAIM_BOUNDARY,
@@ -168,7 +167,7 @@ export interface TableRow {
   readonly transportError: number;
   readonly growthError: number;
   readonly growthOverTransport: number;
-  /** The same errors after the cavity is removed from both sides with the leading-order form. */
+  /** Diagnostic, not a registered mark: the same errors with each row's own cavity term removed. */
   readonly freeSpaceTransportError: number;
   readonly freeSpaceGrowthError: number;
   readonly attachedSites: number;
@@ -344,9 +343,18 @@ export function joinRow(lattice: LatticeRow, reference: ReferenceRow): TableRow 
   }
   const referenceCapacitance = reference.reference.capacitanceCells;
   const cavityRadius = reference.cavityRadius.value;
-  // The cavity acts on the vapor field, so it is removed from the transport total. The growth
-  // total is not a field quantity; in free space it follows from the measured ratio of the two.
-  const freeSpaceTransportRatio = freeSpaceFromCavity(recomputed.transport, cavityRadius) / freeReference;
+  // Diagnostic beside the registered same-condition errors, added after the first preview of the
+  // table: the same comparison with the cavity removed. In a cavity 1/C = 1/C_free - (cavity
+  // term). For a ball with finite kinetics the term is 1/R_eff, exact to sixth order. For a
+  // perfect absorber it is that body's own term, read off the two walk values, which holds for
+  // the lattice body to first order in its difference from the reference body. The cavity acts
+  // on the vapor field, so it is removed from the transport total; the growth total is not a
+  // field quantity and follows in free space by the measured ratio of the two.
+  const cavityTerm =
+    registered.perfectAbsorber && absorber !== null
+      ? 1 / absorber.freeSpaceByWalk.value - 1 / absorber.inCavityByWalk.value
+      : 1 / cavityRadius;
+  const freeSpaceTransportRatio = 1 / (1 / recomputed.transport + cavityTerm) / freeReference;
   return {
     id,
     family: registered.family,
@@ -412,7 +420,10 @@ export interface K4Pair {
   /** Change of the same-condition error from the base to the larger domain, as a fraction. */
   readonly transportErrorChange: number;
   readonly growthErrorChange: number;
+  /** The registered K4 reading: both same-condition changes under one percentage point. */
   readonly withinOnePoint: boolean;
+  /** Diagnostic, not the registered reading: change of the free-space transport error. */
+  readonly freeSpaceTransportErrorChange: number;
 }
 
 export interface KnownAnswerTable {
@@ -590,6 +601,7 @@ export function assembleTable(
       transportErrorChange,
       growthErrorChange,
       withinOnePoint: Math.abs(transportErrorChange) < 0.01 && Math.abs(growthErrorChange) < 0.01,
+      freeSpaceTransportErrorChange: row.freeSpaceTransportError - base.freeSpaceTransportError,
     });
   }
 

@@ -650,6 +650,7 @@ describe("known-answer table", () => {
       transportErrorChange: change,
       growthErrorChange: 0,
       withinOnePoint: Math.abs(change) < 0.01,
+      freeSpaceTransportErrorChange: 0,
     });
     const inside = [...marked.map((id) => synthetic(id, 0.04, -0.2)), synthetic("k1-ball12-a0p01", 0.3, -0.1)];
     const twelve = Array.from({ length: 12 }, () => pair(0.005));
