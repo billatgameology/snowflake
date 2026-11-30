@@ -104,11 +104,16 @@ opt-ins have their own identity, limits and active plan and do not silently amen
   solved `sigma_b` and `alphaHK` for the boundary condition and once-per-boundary-pixel kinetic
   demand; noise multiplies the coefficient identically on both sides. Detailed geometry/P4 closure
   belongs in [spec §4.4](docs/attachment-kinetics.md#44-the-surface-operator-specification-decision-0005-d2--phase-2b-opening-deliverable).
+  `balance-hv-facet-v7` ([decision 0064](docs/decisions/0064-add-boundary-pixel-balance-surface-policy.md))
+  is a separate named policy: same classification, boundary value from the pixel's own balance,
+  fill with `H_b = 1/A_b`. Never mix its law with v4/v5/v6 or compare across policies silently.
 - **Keep ledger meanings honest.** Placed fill plus recorded unapplied saturation excess equals
   computed geometry-adjusted kinetic demand. Excess is not deposited ice or physical uptake;
   signed relaxation exchange and shell-clamp totals are numerical diagnostics. Fill-CFL bounds the
   per-cell kinetic increment; hole-fill events are outside it and reported separately. Never hide
   loss with clipping or replace this contract with vapor-loss/ice-gain equality.
+  Under `balance-hv-facet-v7` per-pixel exchange equals kinetic demand by construction: a
+  field-solve property, still no vapor-loss/ice-gain claim.
 - **Ordinary final snapshots stay strict.** LK checkpoints carry far field, convergence controls
   and recognized coupled policy; every codec/construction/round-trip boundary rejects invalid,
   missing, mismatched or shifted state. V1 means implicit `legacy-v3`; ordinary new final snapshots

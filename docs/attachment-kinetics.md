@@ -221,6 +221,13 @@ cited `G_b = H_b = 1` on `[01]` and `[20]` and a labeled P4 unit extension elsew
 Decision 0006's per-contact expression remains the executed `legacy-v3` formula. §4.4
 components 3–4 are governing; this section is the pedagogical intro.)*
 
+*(Qualified by decision 0064, 2026-11-30. The source states those unit factors for a grid whose
+spacing is its prism-terrace spacing. This lattice's `Δx` is the nearest-neighbour distance, so
+its prism rows are `(sqrt(3)/2)·Δx` apart and the unit factors give a flat prism facet 0.866 of
+`alphaHK·v_kin·sigma_b`. Aggregate v4, v5, and v6 keep them as executed. The opt-in policy
+`balance-hv-facet-v7` uses `H_b = 1/A_b` with `A_b = 2/sqrt(3)` on `[20]` and 1 elsewhere, and a
+boundary value taken from the pixel's own balance; §4.4 component 3 is governing.)*
+
 **Where `f` lives — SETTLED 2026-07-15 by §4.4 below** (the surface-operator specification that
 this paragraph used to demand; charter v1.3 explicitly delegated the decision to that spec, so
 no ADR is required). The answer: a **separate dimensionless field**, not `b` — §4.4 component 4
@@ -236,7 +243,10 @@ disconnect the two sides. The continuous equations are one coupled system; in th
 operator the claims are deliberately separated (decisions 0006 and 0009): **exact bookkeeping** is
 `placed fill + saturationClippedFill = computed geometry-adjusted per-boundary-pixel Hertz–Knudsen kinetic demand`, where
 the clipping term is unapplied numerical excess, while numerical surface exchange versus that
-demand form is a measured discretization diagnostic, never asserted equal.
+demand form is a measured discretization diagnostic, never asserted equal *(under `legacy-v3` and
+aggregate v4/v5/v6; under `balance-hv-facet-v7` each boundary pixel's per-sweep exchange equals its
+kinetic demand by construction, which is a property of the field solve and still not a
+vapor-loss = ice-gain claim — decision 0064)*.
 Decision 0005 D2 required the spec to define, as one coupled whole:
 
 1. the `d` → dimensionless-σ normalization, and where `sigma_surf` is sampled (before or after
@@ -294,7 +304,8 @@ The formulation, per rule:
   the suite. Under aggregate v5/v6, the identity is
   `abs(shellInjection + smootherDrift - surfaceExchange) / max(abs(surfaceExchange), 1e-300)`;
   the drift is independently metered before boundary replacement and clamp, and is zero in exact
-  arithmetic (decision 0013). Legacy-v3 and aggregate-v4 retain their executed two-term identity.
+  arithmetic (decision 0013). Legacy-v3 and aggregate-v4 retain their executed two-term identity;
+  `balance-hv-facet-v7` uses the v5/v6 form and its drift bound (decision 0064).
   The reflecting mode is diagnostic-only: it has no far-field injection and therefore
   makes no divergence-identity claim; there convergence is residual-only. The iteration count is
   an *output*, not a target.
@@ -347,6 +358,17 @@ mass claim. This replaces G–G steps (i)–(iv) **as one coupled whole** under
 bit-identical, behind the same interface. Reflecting LK is a residual-only diagnostic and omits
 the divergence identity from step (1).
 
+**A fifth policy, chosen explicitly (decision 0064, 2026-11-30).** Under `balance-hv-facet-v7`
+steps (1) and (3) use the boundary-pixel balance scheme of component 3: the boundary value is the
+pixel's own smoother candidate less its kinetic sink over the facet area `A_b`,
+`sigma_b = sigma_cand/(1 + (3/14)·A_b·alphaHK·Δx/X_0)`, and fill advances by
+`A_b·alphaHK·v_kin·sigma_b·Δt/Δx`. Steps (2), (4) and (5), the smoother, both convergence
+criteria, the shell targets and the order smoother, boundary update, clamp are those of
+`aggregate-hv-g1h1-v6`. The aggregate policies are unchanged, the runner's default and every
+registered protocol stay where they are, and a result under one policy is never compared with a
+result under another silently. Its first use is its unit tests and the closed-form known-answer
+rows of the program plan's WP1b; it carries no validation label.
+
 Phase 6 registers `aggregate-hv-g1h1-v6` with the monopole-matched shell. Fixed-σ remains a
 supported, nameable maintained-shell condition and retains the evidence that used it; results from
 the two shell conditions are never pooled silently.
@@ -380,7 +402,9 @@ Consequences, each deliberate:
   legacy-v3 inward ghost called `sigma_face` is not reused or
   silently renamed. Read after relaxation, before the interface update. There is no "before
   or after step (ii)" ambiguity because no G–G freezing step exists under this rule
-  (component 5).
+  (component 5). Under `balance-hv-facet-v7` (decision 0064) `sigma_surf` is the boundary value
+  `sigma_b` solved from the pixel's own smoother candidate, with no opposing-pixel mean; the
+  same cached `(alphaHK,sigma_b)` pair again defines the boundary condition and `v_n`.
 - **Reflecting far field is diagnostic-only under this rule.** A quasi-static solve with
   reflecting outer walls and an absorbing crystal has only the fully-depleted steady state
   (`sigma → 0` everywhere): no physical growth claim can be made from it. It remains available
@@ -430,6 +454,24 @@ temperature-independent `alphaHK = 1` to all 12 straight prism-facet cells from 
 the maximum at `[30]` was 0.645. This diagnostic supports rough-path domination, while the
 gate result itself establishes only identical final attached morphology for the pinned v3 run.
 
+**The grid those unit factors assume (decision 0064, 2026-11-30).** The monograph defines its
+`Δx` as the spacing between prism-facet terraces and usually sets the basal terrace spacing equal
+to it (printed pp. 204–205, text and the Figure 5.27 caption). It gives that definition as the
+reason `G_b = 1` holds on both primary facets (printed p. 208) and says `H_b = 1` describes
+facet growth accurately partly because of it (printed p. 209). This lattice has unit
+nearest-neighbour distance and unit layer height, the convention of the same author's 2008
+paper, whose prism class carries `(sqrt(3)/2)·alphaHKPrism` so that the facet grows at
+`alphaHKPrism·v_kin·sigma` ([record, section 4a](../research/0807.2616v1.md)). Prism rows here are
+`(sqrt(3)/2)·Δx` apart. Used with this `Δx`, the unit factors solve a flat `[20]` facet's surface
+condition over `2/sqrt(3)` of the right length and credit each filled row as a full cell of
+advance: the facet moves at 0.866 of `alphaHK·v_kin·sigma_b` and its field removes 4/3 of what
+is credited. On a flat `[01]` facet they are exact. Two caveats stand: the monograph's own
+diffusion stencil is isotropic only when layer spacing equals nearest-neighbour distance, so its
+grid is not uniquely defined by its text; and the print edition and the 2013 journal paper were
+not read. Aggregate v4/v5/v6 keep the unit factors as executed and every result under them
+stays what it is. The opt-in `balance-hv-facet-v7` policy takes its values from this lattice's
+geometry (component 3).
+
 **Aggregate surface policy adopted 2026-07-16 by decision 0009.** Aggregate v4, v5, and v6 validate raw
 integer `n_T in [0,6]`, `n_Z in [0,2]`, rejects non-boundary `[00]`, and applies this exhaustive
 nearest-neighbor closure:
@@ -446,7 +488,8 @@ nearest-neighbor closure:
 The hole-fill predicate `n_T >= 4 && n_Z >= 1` remains a separate geometric attachment mode.
 It does not alter the kinetic class or enter the fill-CFL. This policy is source-constrained,
 not source-faithful: raw counts do not implement the source's nonlocal signed-terrace
-classification.
+classification. `balance-hv-facet-v7` uses this table and this predicate unchanged (decision
+0064); it differs in the boundary value and the fill geometry only (component 3).
 
 Checkpoint provenance covers the coupled policy, not only this table. Version-1 LK headers
 must omit the field and decode as implicit `legacy-v3`; version 2 requires a recognized
@@ -458,7 +501,10 @@ proposed and its WP3-dependent production runner remains unauthorized. Decision 
 a distinct discovery-only resume format without widening that v3 contract or making final
 snapshots resumable. Its production eligibility requires the active discovery plan's executed
 continuation and interruption checks. The v4 surface-policy pre-registration was committed
-before each historical two-temperature morphology probe.
+before each historical two-temperature morphology probe. A version-2 final snapshot may name
+`balance-hv-facet-v7`; the v3 resume format and the discovery resume format are bound to
+`aggregate-hv-g1h1-v6` and refuse it, as do the experimental options of decisions 0055 to 0059,
+and timeline events are refused under it until separately decided (decision 0064).
 
 Discovery resume preserves field bits, historical boundary and attachment ordering, monopole
 volume-rate lag, physical time, kinetic and geometric ledgers, counters, controls and observable
@@ -536,6 +582,78 @@ zero. It does not claim that one transient v4 sweep on a nonuniform field is bit
 to GG's reflecting pass. The permanent `GGThreshold` control remains bit-identical; the v4
 limit is tested directly against the aggregate equation and a uniform zero-sink fixed point.
 
+**Boundary-pixel balance scheme (`balance-hv-facet-v7`, decision 0064; opt-in, first used for
+numerics verification).** The aggregate scheme above sets a boundary pixel from its
+neighbours' values and credits growth once, so the vapor its field removes and the kinetic demand
+it credits are two numbers: on the 34 known-answer rows of
+[`evidence/phase10-known-answer-v1`](../evidence/phase10-known-answer-v1/README.md) growth is
+0.597 to 0.788 of transport under v6. This scheme keeps the classification table, the kinetics,
+the noise coupling, the fill field, clipping, hole filling, both convergence criteria with the
+v5/v6 identity and drift bound, the far-field conditions and the sweep order, and replaces the
+boundary value and the fill geometry. One relaxation sweep applies the certified Phase 2a
+reflecting smoother to every active vapor cell, boundary pixels included, which gives each
+boundary pixel a candidate value `sigma_cand`; then each boundary pixel takes, from its own
+candidate and from no other cell, the residual-verified solution of
+
+```text
+sigma_b = sigma_cand / (1 + (3/14) · A_b · alphaHK(class, sigma_b) · Δx/X_0)
+```
+
+with the damped fixed point, tolerances and failure behaviour of the aggregate solve; then the
+maintained shell is clamped. A candidate at or below zero gets `alphaHK = 0` and is kept as it
+is, never clamped. `A_b` is the facet area the pixel stands for, in units of the basal face:
+
+| Configuration | `A_b` | Provenance |
+|---|---|---|
+| `[01]` | `1` | derived from this lattice: one basal face per pixel of a flat basal facet |
+| `[20]` | `2/sqrt(3)` | derived from this lattice: `Δx` of row length times `Δx` of height per pixel of a flat prism facet |
+| every other valid `[HV]`, `[02]` included | `1` | P4 choice, of the kind the unit extension is under v4/v5/v6 |
+
+`A_b` is read from the raw counts `(n_T, n_Z)`, not from the kinetic class: `[02]` is basal
+kinetics with `A_b = 1`. A `[20]` pixel whose two attached neighbours are not adjacent (a slot or
+a concave corner) cannot be told from a facet by its counts and takes the prism value; that is
+part of the P4 choice. The update reads one cell, so it has no neighbourhood reduction and needs
+no operand order to be D6h-equivariant.
+
+*Where `3/14` comes from.* The cell is a hexagonal prism with across-flats and height `Δx`:
+volume `(sqrt(3)/2)·Δx³`, basal face `(sqrt(3)/2)·Δx²`, prism face `Δx²/sqrt(3)`, all eight bonds
+of length `Δx`. Diffusion over a pseudo-time `τ` moves a share `D·τ·a/(Δx·V)` of the difference
+across a face of area `a` of a cell of volume `V`: `D·τ/Δx²` across a basal face and two thirds
+of that across a prism face. The smoother's weights `3/14` (vertical bond) and `1/7` (in-plane
+bond) are those two numbers for `D·τ/Δx² = 3/14`, which is also what makes it isotropic on this
+lattice. The surface condition `X_0·(∂σ/∂n) = alphaHK·sigma_surf` removes
+`alphaHK·(D/X_0)·sigma_b` per unit of facet area, so a pixel standing for a facet area of
+`A_b·(sqrt(3)/2)·Δx²` loses `(3/14)·A_b·alphaHK·(Δx/X_0)·sigma_b` of its value in one sweep. The
+sink is taken at the new value, which is the division above. At a converged relaxation the same
+exchange recurs every sweep, so it is a steady rate and `τ` cancels; no per-sweep total is ever
+summed over sweeps.
+
+*What follows by construction.* For every boundary pixel in every sweep
+
+```text
+sigma_cand − sigma_b = (3/14) · (Δx/X_0) · A_b · alphaHK · sigma_b
+```
+
+so the vapor a pixel gives up is its kinetic demand in the same units, no pixel with a positive
+candidate adds vapor, and a pixel with zero coefficient keeps its candidate. Summed over the
+boundary, the last sweep's `surfaceExchangeDiagnostic` equals `(3/14)·(Δx/X_0)·Σ A_b·alphaHK·sigma_b`
+to rounding, and `minLocalSurfaceExchangeDiagnostic` is not negative when every boundary
+candidate is positive. This is algebra on one update. It is not the equality decision 0006
+rejected, where the sink was spread over two passes of a split stencil and could only be
+measured against the demand. Steady planar profiles follow from the stencil: on a flat `[01]`
+facet `sigma_b = sigma_next/(1 + alphaHK·Δx/X_0)`, which is Eq. 5.34 with `G_b = 1`, and on a
+flat `[20]` facet `sigma_b = sigma_next/(1 + alphaHK·(sqrt(3)/2)·Δx/X_0)`, which is Eq. 5.34
+with the row spacing; `sigma_next` is the next layer or row out.
+
+*What is still not claimed.* The convergence identity keeps its v5/v6 form, and what it then
+states is narrow: at an accepted relaxation the far shell supplies the summed kinetic demand to
+within the divergence tolerance. No vapor-loss = ice-gain claim is made. Clipping still leaves
+demand unapplied, hole filling still adds ice the field never supplied, and relaxation sweeps
+still have no duration (component 4). The scheme is a numerical closure checked against
+closed-form transport; it is not a new attachment law and not validation. Resume formats, the
+experimental options of decisions 0055 to 0059 and timeline events are refused under it, and
+results are never compared across surface policies silently.
+
 **Executed legacy-v3 discrete scheme (history, not forward use).** During v3 relaxation, a
 boundary cell's stencil term pointing at an attached face was replaced not by the cell's own
 value (G–G reflecting) but by a partial reflection:
@@ -611,7 +729,9 @@ independently metered
 signed float64 reflecting-smoother drift must equal that sweep's **signed net numerical
 surface-boundary exchange** to a stated relative tolerance. Under exact arithmetic the drift is
 zero, recovering the executed legacy-v3/aggregate-v4 two-term identity. Local replacement deltas
-may have either sign and are not uptake.
+may have either sign and are not uptake. `balance-hv-facet-v7` uses the v5/v6 three-term form;
+there a local delta is the pixel's kinetic sink for that sweep, is not negative for a positive
+candidate, and is still never deposited (decision 0064).
 The drift must separately satisfy decision 0014's absolute float64 bound
 `1024 * activeCellCount * max(Number.EPSILON * maxAbsSweepInput, Number.MIN_VALUE)` for a
 nonzero field; an exact zero field has a zero bound. The minimum-subnormal floor prevents the
@@ -625,7 +745,10 @@ term outside the
 applicable bound is a smoother failure, not convergence.
 Comparing
 that numerical exchange with reconstructed kinetic demand is a separate discretization diagnostic; it
-is not the divergence identity. A maintained Dirichlet-shell solve that fails the identity is not
+is not the divergence identity. Under `legacy-v3` and aggregate v4/v5/v6 that comparison is a
+measured ratio; under `balance-hv-facet-v7` it is the per-pixel identity of the balance scheme
+above, still a statement about the field solve and separate from the divergence identity.
+A maintained Dirichlet-shell solve that fails the identity is not
 converged,
 whatever its residual norm says. Reflecting diagnostic mode has no shell source and makes no
 identity claim.
@@ -661,7 +784,13 @@ Forward update rule, per growth step, simultaneous across the boundary (start-of
 aggregate v4/v5/v6 (source-explicit on `[01]`/`[20]`, P4 elsewhere). The executed
 legacy-v3 rule was
 `min([(2/3)·n_T+n_Z]·alphaHK·v_kin·sigma_face·Δt/Δx, 1−f)` and is retained only for decoding
-and reproducing its named policy. The active rule is truncated at saturation so the ledger
+and reproducing its named policy. Under `balance-hv-facet-v7` (decision 0064) the rule is
+`Δf = min(A_b·alphaHK·v_kin·sigma_b·Δt/Δx, 1 − f)`, that is `H_b = 1/A_b` with component 3's
+`A_b`: a flat basal facet fills a cell in `Δx/v_n` and advances `Δx`, a flat prism facet fills
+a row in `(sqrt(3)/2)·Δx/v_n` and advances `(sqrt(3)/2)·Δx`, so both move at
+`v_n = alphaHK·v_kin·sigma_b`. The fill-CFL keeps its form on that increment and the monopole
+shell keeps its input, the sum of the fill rates times the site volume.
+The active rule is truncated at saturation so the ledger
 never overdraws; the truncated excess is **recorded** in `saturationClippedFill`
 (round-3 blocker 2), so the kinetic-demand bookkeeping identity below stays exact. The kinetic rate is clamped at 0
 from below (no sublimation — gg-machinery §2's permanence rule
@@ -789,7 +918,11 @@ habit claim:
    with `alphaHK ≡ 1` and `Δx/X_0 → large`, boundary values relax far below the far field.
    A negative control must fail the legacy `[20]=4/3` fill rule. The v3 arbitrary-field
    one-pass bit-identity test remains only a `legacy-v3` regression; Phase 2a byte identity is
-   still mandatory.
+   still mandatory. *(Qualified by decision 0064: "the same normal law" means the same unit
+   factors. On this lattice those give the surface law on a flat `[01]` facet and 0.866 of it on
+   a flat `[20]` facet, whose rows are `(sqrt(3)/2)·Δx` apart; the tests of this item pin the
+   aggregate policies as executed and are not edited. The planar law under
+   `balance-hv-facet-v7` is test 9.)*
 3. **Divergence identity** on converged maintained Dirichlet-shell solves (fixed-σ and
    monopole-matched): under legacy-v3/v4, far-shell injection equals signed net numerical boundary
    exchange; under v5/v6, far-shell injection plus independently metered smoother drift equals that
@@ -822,7 +955,41 @@ habit claim:
    a promised ratio of 1.
    The v4 dev-grid exchange/demand diagnostic is pinned at 0.3858030057 in
    `solver-cpu/test/lk-solver.test.ts`; it is deliberately not an identity. The legacy-v3
-   sink band 0.98922–1.01290 remains pinned only under `legacy-v3`.
+   sink band 0.98922–1.01290 remains pinned only under `legacy-v3`. In the units of that pin a
+   balanced pixel reads `3/14` = 0.2143, so the pinned value means growth is credited at 0.555 of
+   what the field removes on that grid (decision 0064, Context 4).
+
+Tests for `balance-hv-facet-v7`, committed to by decision 0064 item 7 before any run under the
+policy. Tests 8 to 10 check that the code is the rule; only the known-answer rows of test 11
+could reject the rule.
+
+8. **Balance identity.** On arbitrary fields and on the canonical seed, a pit, a one-layer
+   groove and a two-layer groove, with production kinetics, with a constant coefficient and with
+   noise on: rebuild every boundary pixel's candidate outside the solver from the pre-sweep
+   field with an independent copy of the smoother, and require
+   `sigma_cand − sigma_b = (3/14)·(Δx/X_0)·A_b·alphaHK·sigma_b` at every boundary pixel to
+   rounding, with `A_b` recomputed from the raw counts. No pixel with a positive candidate has
+   negative exchange, none removes vapor without credit, and a pixel with zero coefficient keeps
+   its candidate. The summed exchange equals the reported `surfaceExchangeDiagnostic`.
+9. **Planar law.** The two steady profiles of component 3 are fixed points of one sweep in a
+   facet interior, and the fill rates give `alphaHK·v_kin·sigma_b` as the normal speed of both
+   flat facets. Negative controls must fail a `[20]` area of `4/3` and of 1 under this policy.
+10. **Symmetry, ledger, checkpoints, refusals.** Field, fills and attached set stay exactly
+    D6h-invariant at the largest admissible fill step. Placed fill plus recorded clipping
+    equals the demand `Σ A_b·alphaHK·v_kin·sigma_b·Δt/Δx` recomputed outside the solver across
+    saturating steps. A version-2 final snapshot round-trips the policy name. The v3 resume
+    export, the discovery resume export, each experimental option of decisions 0055 to 0059
+    and a timeline event are each refused under the policy, by name.
+11. **Known-answer rows (numerics verification).** The 34 registered rows of the program plan's
+    WP1 protocol are re-run under the policy through the named harness with shapes, domains,
+    conditions and references unchanged, and read by the three criteria of decision 0064 item
+    7, as registered in the plan's WP1b protocol. Growth equal to transport on those rows is
+    a consequence of test 8 and is not a result; the rows are judged against the independent
+    references.
+
+Every existing test and pin of `legacy-v3` and aggregate v4/v5/v6 passes unmodified beside
+these; tests that enumerate the recognised policies gain the new name and no assertion about
+the earlier policies is edited.
 
 ## 5. What this rule does *not* model
 

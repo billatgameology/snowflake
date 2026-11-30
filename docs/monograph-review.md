@@ -38,6 +38,14 @@ Recorded so later sessions do not relitigate:
   classification of Figure 5.26, zero attachment at isolated `[10]` tips, and unit attachment at
   kink-dominated sites — and it correctly identified the source's internal `[10]`/`[01]`
   typographical errors.
+  *Qualified 2026-11-30 by [decision 0064](decisions/0064-add-boundary-pixel-balance-surface-policy.md).*
+  The source sets those geometry factors to 1 on a grid whose `Δx` is its prism-terrace spacing
+  and attributes the unit values to that choice (printed pp. 204–205, 208–209). This project's
+  `Δx` is the nearest-neighbour distance, so its prism rows are `(sqrt(3)/2)·Δx` apart. Used with
+  this `Δx`, the unit factors are exact on a flat `[01]` facet; on a flat `[20]` facet they give
+  0.866 of `alphaHK·v_kin·sigma_b` and a field that removes 4/3 of the growth it credits. So v4
+  to v6 implement the prescription's form, not its geometry on this lattice. They are unchanged;
+  the opt-in policy `balance-hv-facet-v7` uses this lattice's row spacing.
 - **Lattice spacing is consistent with the source's heuristic, not thereby converged.** The source
   recommends a grid of a few times the kinetic length `X_0` and reports no gain below `X_0` for its
   scheme (printed pp. 191, 199–200); under the project's P2 exact-one-atmosphere closure, the

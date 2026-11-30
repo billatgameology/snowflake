@@ -127,7 +127,7 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F15 | At `alphaHK` 0.01 the radius-12 ball's transport total is 20% to 45% high and its growth total 5% to 20% low | 70% | WP1 | **Hit**: +28.3% and -11.8% |
 | F16 | In every K4 pair the transport error changes by under 1 percentage point | 75% | WP1, G2 | **Miss**: 6 of 12 pairs; with each row's cavity term removed the largest change is 0.19 points |
 | F17 | The published prism fit is within 2% of this program's own Monte Carlo capacitance at the three marked aspect ratios | 80% | WP1 | **Hit**: +0.23% to +0.37% at the three marked prisms |
-| F18 | Under the balance policy of proposed decision 0064, on the 23 rows its design probe did not run, growth over transport is 1 to within 1e-6 as the harness reads them | 97% | WP1b | open; needs 0064 accepted |
+| F18 | Under the balance policy of proposed decision 0064, on the 23 rows its design probe did not run, growth over transport is 1 to within 1e-6 as the harness reads them | 97% | WP1b | open; 0064 accepted 2026-11-30 |
 | F19 | Under that policy the four unprobed marks read: oblate 32:8, plate (25, 13) and column (7, 61) within 5%, prolate 8:32 between 5% and 10%. With the two probe-known marks (ball +5.004%, block +8.16%) `gateG2.worstBand` reads `recorded` | 90% | WP1b, G2 | open |
 | F20 | On each of the ten unprobed perfect-absorber rows the single total is the row's present transport error less 0.00 to 0.15 percentage points | 85% | WP1b | open |
 | F21 | Ball of radius 24 at `alphaHK` 1 reads +2.5% to +3.4% | 70% | WP1b | open |
@@ -447,33 +447,36 @@ changed. Three readings are sharpened and one deviation was fixed:
   item 3 registers. They are in no mark. The review record is
   [`review.md`](../../evidence/phase10-known-answer-v1/review.md).
 
-#### WP1b — A balanced surface policy (proposed in decision 0064; nothing starts before acceptance)
+#### WP1b — A balanced surface policy (decision 0064, accepted 2026-11-30)
 
-[Proposed decision 0064](../decisions/0064-add-boundary-pixel-balance-surface-policy.md) answers
+[Decision 0064](../decisions/0064-add-boundary-pixel-balance-surface-policy.md) answers
 the G2 stop with a fifth named surface policy in which each boundary pixel keeps the smoother's
 value less a kinetic sink over its facet area, so the field gives up what the crystal is
 credited with, and the flat prism facet uses this lattice's row spacing. The record holds the
-rule, the acceptance criteria, the forecasts and the exact charter text. It is a proposal: no
-solver code, protocol or run exists. If the maker accepts it, these steps follow in order, and
-the estimate is one week, the repair the G2 rule allows. If the maker rejects it, this block
-closes unchecked and the G2 bias is carried on every 3D result. Acceptance does not make G2
-pass either: by F19 and F24 a smaller recorded error, +5.0% and +8.2% at the two probed marks, is
+rule, the acceptance criteria, the forecasts and the exact charter text. The maker accepted it
+as written on 2026-11-30 ("Accept as written"), so these steps follow in order, and the
+estimate is one week, the repair the G2 rule allows. Acceptance does not make G2
+pass: by F19 and F24 a smaller recorded error, +5.0% and +8.2% at the two probed marks, is
 then carried on every 3D result, and WP8 stays closed unless the maker amends the condition
 that opens it.
 
-- [ ] Acceptance session: charter to v1.33 in the record's exact wording, with one sentence of
+- [x] Acceptance session: charter to v1.33 in the record's exact wording, with one sentence of
       §2.4 and the last clause of §2.5 scoped; spec §4.4 gains the policy's rule, the derivation
       of the `3/14` factor and its tests; the texts the record lists are qualified. Check:
-      the record's quote and link checks pass again.
-- [ ] Commit the protocol here before any solver code: the roster (the 34 registered rows under
+      the record's quote and link checks pass again. Done 2026-11-30: the four accepted texts
+      are in the charter and the three they replace are gone; quotations and links checked by
+      script.
+- [x] Commit the protocol here before any solver code: the roster (the 34 registered rows under
       the new policy, references reused), the harness change that lets a row name its policy and
       refuses a table that mixes policies, the commands, and the record's acceptance criteria
-      copied verbatim. Check: protocol commit precedes the first implementation commit.
-- [ ] Implement the policy in `solver-cpu/src/lk-solver.ts` and its recognition in
-      `core/src/libbrecht.ts`. Check: the record's identity, planar, symmetry, ledger and
-      checkpoint tests; every existing test and pin unmodified; exact `npm.cmd test`.
-- [ ] Run the 34 rows and assemble the table. Check: the record's tests (a) to (d), which
-      include G2 and K4 read by their registered rules; F18–F25 marked.
+      copied verbatim. Check: protocol commit precedes the first implementation commit. Done
+      2026-11-30: "WP1b protocol" below, in the same commit as the acceptance texts.
+- [ ] Implement the policy in `solver-cpu/src/lk-solver.ts` and its recognition in a new core
+      module beside `core/src/libbrecht.ts`, which is pinned and is not edited (protocol
+      item 0; this step first named that file). Check: the record's identity, planar, symmetry,
+      ledger and checkpoint tests; every existing test and pin unmodified; exact `npm.cmd test`.
+- [ ] Run the 34 rows and assemble the table. Check: the record's tests (a) to (c); G2 and K4
+      read by their registered rules and reported beside them; F18–F25 marked.
 - [ ] One results page and one non-author review; the maker reads G2 again.
 
 Lessons and traps for whoever implements it (Rule 2):
@@ -481,11 +484,275 @@ Lessons and traps for whoever implements it (Rule 2):
 | Risk | Known failure | Reread | Check |
 |---|---|---|---|
 | Restoring something already rejected | `legacy-v3`'s per-contact fill and face ghost; decision 0006's rejected "forced equality" | Decisions 0006 and 0009; `AGENTS.md`, "Use one coupled boundary/fill law" and "Keep ledger meanings honest" | The record's Decision item 4 says how the policy differs; negative controls fail a `[20]` factor of `4/3` and of 1 |
-| An existing check that reads the solver source | `runner/test/phase10-c0v-moving-static-reference.test.ts` parses the live `lk-solver.ts` and spec §4.4 and expects an exact list of five errors; it needs a private `sweepAggregate` and five named fields in `boundaryState` | That test and `runner/src/phase10-c0v-static-refusal-check.ts` | The test passes unmodified |
-| A new policy missed at one branch site | A recognised string gets the aggregate path with v4 semantics unless the two predicates in `core/src/libbrecht.ts` are extended | `core/src/libbrecht.ts` lines 318–354 | Tests that enumerate policies gain the new name; two tests keep rejecting the name `aggregate-hv-g1h1-v7` |
-| Recorded source bytes | `core/src/libbrecht.ts` is hashed in many provenance records and in the retired radial packet's closure | The record's Consequences | If any existing check fails on the edit, stop and return to the maker |
+| An existing check that reads the solver source | `runner/test/phase10-c0v-moving-static-reference.test.ts` parses the live `lk-solver.ts` and spec §4.4 and expects an exact list of five errors, one per field of `boundaryState`. They exist because no `return` in that method is an object literal naming the fields. A new literal return naming one of them, a renamed or public `sweepAggregate`, a reshaped `relaxField`, or a structured operand line in §4.4 changes the list (corrected 2026-11-30: the first wording had this the wrong way round) | That test and `runner/src/phase10-c0v-static-refusal-check.ts` | The test passes unmodified |
+| A new policy missed at one branch site | A recognised string with nothing else changed runs `aggregate-hv-g1h1-v4`'s arithmetic under the new name: gather-order opposing mean, unit fill, two-term identity, timeline events accepted | WP1b protocol, item 1 | One sweep under the new policy and one under v4 give different fields; tests that list policies gain the new name; two tests keep rejecting the name `aggregate-hv-g1h1-v7` |
+| Recorded source bytes | `core/src/libbrecht.ts` is an entry artifact of the frozen Phase 9 M-F/M-K2 protocol, and `runner/test/phase9-mf-mk2-model.test.ts` rehashes the live file, so one added byte fails an existing test (found 2026-11-30, before any code; the first wording named only provenance records and the retired radial packet). `docs/libbrecht-parameters.md` is pinned the same way | WP1b protocol, item 0 | The file is not edited: `sha256sum core/src/libbrecht.ts` still prints `d18d3086…`; exact `npm.cmd test` |
+| A live audit of core's exports | `runner/test/phase10-c0v-s6-radial.test.ts` audits every module the core index exports and refuses `process`, `module`, `constructor`, `Reflect`, `require`, any `node:` import and the test-hook names | `runner/src/phase10-c0v-s6-import-audit.ts` | The new core module uses none of them; the test passes unmodified |
 | Symmetry lost in evaluated arithmetic | Gather-order reductions under v4 and v5 | Decisions 0023 and 0024 | The policy's boundary update reads one cell; the existing largest-step symmetry test is repeated under it |
 | Reporting a property the rule guarantees as a result | Growth equal to transport is true by construction | Rule 9 | Acceptance is against the independent references, not against that equality |
+
+#### WP1b protocol (registered 2026-11-30, after acceptance and before any solver code or run under the policy)
+
+[Decision 0064](../decisions/0064-add-boundary-pixel-balance-surface-policy.md) was accepted as
+written on 2026-11-30 ("Accept as written"). The policy's name is now final:
+`balance-hv-facet-v7`. Its rule is the record's Decision items 2 and 3, written out in
+[spec §4.4, component 3](../attachment-kinetics.md#component-3--vapor-flux-and-ice-gain-coupled-the-robin-condition).
+This protocol fixes what is built, which rows run, with which commands, and how the result is
+read. It is committed before the first line of solver code. Everything under it is numerics
+verification with test hooks and development evidence; none of it is validation.
+
+A read-only map by six reader agents and one completeness critic came first (workflow
+`wf_3247368a-405`; nothing was run). One of its findings changes where the policy is registered,
+so it is fixed here before any code exists.
+
+**0. The file the plan named cannot be edited, and is not.** The record and WP1b's third step
+expected the name to be added in `core/src/libbrecht.ts`. That file's live bytes are an entry
+artifact of the frozen Phase 9 M-F/M-K2 protocol (`research/phase9-mf-mk2-protocol-v1.json`:
+23328 bytes, sha256 `d18d3086…`), and `runner/test/phase9-mf-mk2-model.test.ts` rehashes the live
+file against it, so one added byte fails an existing test. The record's rule for that case is to
+stop and return to the maker, and this program may not edit a Phase 9 protocol. The edit is
+therefore not made. The policy is registered in a new module beside that file, which wraps the
+executed guard, predicates and classifier and adds the fifth name; `core/src/libbrecht.ts` and
+every Phase 9 pin stay byte-identical, and no existing test or pin is changed. This is a change
+of where the name lives, not of the decision: the rule, its tests, its refusals and its criteria
+are the record's. It is reported to the maker with the results.
+
+**1. What is implemented, and where.**
+
+- `core/src/surface-policy.ts` (new): the policy union widened by the new name; the runtime
+  guard; the drift predicate, true for the new policy because it keeps the v5/v6 identity; the
+  opposing-order predicate, false for it because it reads no opposing cell; a classifier that
+  gives the new policy `aggregate-hv-g1h1-v6`'s table by delegating to the executed classifier;
+  one predicate that names the balance law; and one function that returns `A_b` from the raw
+  counts `(n_T, n_Z)`. For the four executed policies each function returns what
+  `core/src/libbrecht.ts` returns.
+- `core/src/index.ts`: the package exports those names from the new module. `core/src/checkpoint.ts`:
+  the version-2 final snapshot takes its policy guard and type from the new module, two import
+  lines, so a snapshot may name the new policy. Both files are in the closure of the retired
+  August radial packet, which the record does not reopen; eight of that closure's 23 files
+  already differ from the live tree, `core/src/index.ts` among them.
+- `solver-cpu/src/lk-solver.ts`: inside the aggregate sweep, after the unchanged smoother, a
+  boundary pixel under the policy is solved from its own candidate by a new function that
+  mirrors the aggregate solve (finite check, zero coefficient at or below zero, the same damped
+  fixed point, tolerances and failure); the fill rate carries `A_b`; a new read-only accessor
+  returns a boundary pixel's candidate, boundary value, coefficient and area after an accepted
+  relaxation, and the existing `boundaryState` refuses the policy by name; timeline events are
+  refused under the policy before any mutation; the ledger's one-sentence claim names the
+  policy's geometry. The stored coefficient stays the bare `alphaHK`.
+- `runner/src/main.ts`: the command line refuses `--surface-policy balance-hv-facet-v7` by
+  name. The record does not list this refusal; it is added because Decision item 8 and the
+  charter allow a growth run only from a registered roster with a matched v6 control, and the
+  flag would otherwise be an open route. A registered growth roster lifts it.
+- Not touched: `core/src/libbrecht.ts`; the smoother; the opposing-pixel solve and the fill of
+  v4, v5 and v6; `legacy-v3`; the runner's default; `gate2b`; the Phase 6 registration; the GPU
+  solver; the two resume formats; the four experimental options. Each keeps its statements and
+  its operand order, so every executed path stays bit-identical.
+
+**2. Unit tests, written with the implementation** (spec §4.4, tests 8 to 10; forecast F25), in
+new files so that every existing test file but one stays byte-identical:
+`core/test/surface-policy.test.ts`, `solver-cpu/test/lk-balance-policy.test.ts`,
+`solver-cpu/test/known-answer-balance.test.ts`, and one case each for the runner and the GPU
+refusals. `core/test/libbrecht.test.ts` gains the new name in the test that lists the recognised
+policies; no existing assertion is edited.
+
+- *Identity.* With its own copy of the smoother the test rebuilds every boundary pixel's
+  candidate from the field before one sweep and requires
+  `sigma_cand − sigma_b = (3/14)·(Δx/X_0)·A_b·alphaHK·sigma_b` for the solved pair
+  `(alphaHK, sigma_b)` the fill will use, with `A_b` recomputed from the raw counts, to an
+  absolute tolerance of a few units in the last place of the candidate. The stored coefficient
+  is separately checked against the kinetics recomputed outside the solver at the stored
+  boundary value, class and noise bit, to the solve's own residual tolerance, and exactly for a
+  constant. Bodies: the canonical 19-site seed, a pit, a one-layer groove and a two-layer
+  groove. Kinetics: production parameters, a constant coefficient, and noise on. Fields: the
+  uniform start and arbitrary positive fields, in the reflecting diagnostic mode where one sweep
+  is accepted. No pixel with a positive candidate has negative exchange, none removes vapor
+  without credit, and a pixel with zero coefficient or a candidate at or below zero keeps its
+  candidate.
+- *Not an alias.* From the same options and a nonuniform field, one sweep under the new policy
+  and one under `aggregate-hv-g1h1-v4` give different fields; a name added to the guard alone
+  would run v4's arithmetic.
+- *Planar law.* The two steady profiles are fixed points of one sweep in a facet interior, and
+  the fill rates give `alphaHK·v_kin·sigma_b` as the normal speed of both flat facets. Negative
+  controls: with the `[20]` area set to `4/3` and to 1 the same checks fail.
+- *Symmetry, ledger, checkpoints, refusals.* Exact D6h invariance of field, fills and attached
+  set at the largest registered fill step, `cflFill` 0.2, on the monopole-matched shell; placed
+  fill plus clipping equal to the demand recomputed outside the solver across saturating steps;
+  a version-2 snapshot round trip of the policy name; one named refusal each for the v3 resume
+  export, the discovery resume export, the four experimental options, a timeline event (with
+  the mutation epoch, the cycle phase and the field unchanged after it), the runner flag and the
+  GPU conversion.
+- *Harness.* Companions of the existing harness tests under the new policy: chunked and
+  restarted relaxation reproduce one uninterrupted solve bit for bit; the growth total is the
+  fill the solver then places, cell by cell, with `A_b`; growth is within 1% of the strength of
+  the field's far `1/ρ` term, the one check of the balance that does not pass through a copy of
+  the stencil; a row of one policy is refused by a table of the other; and a control that
+  weights `[20]` by 1 fails the growth-equals-transport check on a prism.
+- *Nothing else moves.* Exact `npm.cmd test`. The committed 34 v6 rows still join, and the v6
+  table the harness assembles from them is byte for byte the committed `table.json`. After the
+  solver edit the eight quickest v6 rows (`k3-block-3-7`, `k3-block-7-15`, `k1p-ball6`,
+  `k1-ball6-a1`, `k1-ball6-a0p1`, `k1-ball6-a0p01`, `k3-plate-13-7`, `k3-column-3-29`) are run
+  again under v6 and their sweep counts, both raw sums, the residual and the exchange diagnostic
+  compared bit for bit with the committed rows. If an existing test or pin fails, the work
+  stops and returns to the maker.
+
+**3. Roster.** The 34 rows of the WP1 protocol, item 4, with one condition changed:
+`surfacePolicy` is `balance-hv-facet-v7`. Shapes, coefficients, pressures, domains, K4 domains,
+hooks, marks, the tolerances (`relaxTol` 1e-9, `divTol` 1e-7) and the fixed-σ shell are the
+registered ones, and the roster's ids and fields do not change. The 34 reference rows are reused
+as committed, from `evidence/phase10-known-answer-v1/rows/`: a reference is computed from the
+shape, the cavity, the coefficient and the conditions, never from the surface policy, and none
+is recomputed. The acceptance step checks that every row's reference value equals the committed
+table's bit for bit.
+
+**4. Harness changes** (`verification/known-answer/`, the one named harness of decision 0063
+item 4; no new route to the test hooks).
+
+- A lattice row names its policy. The harness admits exactly two: `aggregate-hv-g1h1-v6`, whose
+  rows and table keep their committed form and schema, and `balance-hv-facet-v7`, whose rows
+  and table get a second schema that records the policy. `lattice`, `table`, `run-roster.ts`
+  and `resume-proof.ts` take `--policy`; without it they mean v6, so every command recorded for
+  WP1 still means what it meant. No exported type or function gains a required member.
+- A saved stage records its policy, and a row refuses to resume from a stage of another policy.
+  Rows of the two policies go to different output directories, the new one empty at the start,
+  and a finished file is never overwritten.
+- Under the balance policy the row stores the sum of `alphaHK·sigma_b` for each `(n_T, n_Z)`
+  class, and the growth total is those sums weighted by `A_b`, which the row step and the table
+  step each write out for themselves from the registered rule; the row step also compares its
+  `A_b` with the solver's accessor and counts any difference, and a row with one is refused.
+- The table step takes `--policy` and refuses, by name and with a nonzero exit, a directory
+  that holds a lattice row of any other policy. A table of the balance policy records the
+  policy; refuses a row whose growth over transport is not within 1e-6 of 1, whose smallest
+  local exchange of the last sweep is negative, or whose stored and solver areas differ; and does
+  not re-mark WP1's forecasts F5 to F17, which are statements about v6.
+- A new `acceptance` step reads the finished balance table and the committed v6 table and
+  computes the three criteria of item 6 and the marks of F18 to F24. It requires all 34 rows,
+  none refused and none missing. It reads what the row and table steps wrote and launches
+  nothing, so no step supplies both sides of its own comparison. For the eleven rows the design
+  probe already ran it also reports the oracle's total beside the probe's.
+
+**5. Commands.** From the repository root, with the runtime in `.nvmrc`.
+
+```text
+npx.cmd vitest run core/test/surface-policy.test.ts core/test/libbrecht.test.ts solver-cpu/test/lk-balance-policy.test.ts solver-cpu/test/known-answer-balance.test.ts solver-cpu/test/known-answer.test.ts
+npm.cmd test
+node verification/known-answer/main.ts table --in evidence/phase10-known-answer-v1/rows --out out/phase10-known-answer-balance-checks/v6-table.json
+node verification/known-answer/main.ts lattice <each of the eight quickest rows> --out out/phase10-known-answer-balance-checks/v6-rows
+node verification/known-answer/main.ts lattice k1-ball12-a1 --out out/phase10-known-answer-balance --policy balance-hv-facet-v7
+node verification/known-answer/resume-proof.ts k1-ball12-a1 --out out/phase10-known-answer-balance-resume --compare out/phase10-known-answer-balance --policy balance-hv-facet-v7
+node verification/known-answer/run-roster.ts --out out/phase10-known-answer-balance --policy balance-hv-facet-v7 --concurrency 8
+node verification/known-answer/main.ts table --in out/phase10-known-answer-balance --references evidence/phase10-known-answer-v1/rows --policy balance-hv-facet-v7 --out out/phase10-known-answer-balance/table.json
+node verification/known-answer/main.ts acceptance --table out/phase10-known-answer-balance/table.json --control evidence/phase10-known-answer-v1/table.json --probe evidence/phase10-closure-design-probe-v1/summary.json --out out/phase10-known-answer-balance/acceptance.json
+```
+
+The first radius-12 row gives the cost under the new policy. The kill-and-restart proof on that
+row is recorded before the roster starts: the saved stage changes, and the largest v6 row took
+59 minutes. A static row is one relaxation with no interface update and restarts from its saved
+field, which is the harness's own staging and not one of the solver's resume formats; Decision
+item 8's one-hour rule for growth runs is read as met for static rows by that recorded proof, as
+WP1's protocol read it. Rows are separate single-threaded processes, at most eight at once. The
+v6 rows cost 4.7 core-hours at eight at a time on a loaded host, a figure that does not transfer
+to the new policy; in the design probe the new rule needed about 5% more sweeps. The actual
+concurrency and commands go on the results page. Row output goes to the ignored
+`out/phase10-known-answer-balance/`. The 34 lattice rows, the table, the acceptance file, the
+restart proof, one results page and one review record go to
+`evidence/phase10-known-answer-balance-v1/`, pinned in `evidence/MANIFEST.json`.
+
+**6. Criteria, fixed before any run** (decision 0064, Decision item 7, copied verbatim):
+
+> 7. **Acceptance, fixed here before any run.** Two kinds of check, kept apart because only the
+>    second can reject the rule.
+>    *Checks that the code is the rule.* The first three hold by construction; a failure is an
+>    implementation error and is fixed. The fourth is different: if an existing test or pin
+>    fails, the work stops and returns to the maker.
+>    - *Identity.* On arbitrary fields and on the canonical seed, a pit, a one-layer groove and a
+>      two-layer groove, with production kinetics, with a constant coefficient and with noise on:
+>      the equation of item 4 holds at every boundary pixel to rounding, no pixel with a positive
+>      candidate has negative exchange, and a pixel with zero coefficient keeps its candidate. On
+>      the 34 rows growth equals transport, to rounding inside the solver and to 1e-6 as the
+>      harness rebuilds the exchange from the stored field.
+>    - *Planar law.* The two steady profiles of item 3 are fixed points of a sweep in a facet
+>      interior, and the fill rates give the stated normal speeds. Negative controls fail a `[20]`
+>      factor of `4/3` and of 1 under this policy.
+>    - *Symmetry, ledger, checkpoints.* Field, fills and attached set stay exactly D6h-invariant at
+>      the largest admissible fill step. Placed fill plus clipping equals demand recomputed outside
+>      the solver across saturating steps. A version-2 snapshot round-trips the policy name, and
+>      each refusal of item 5 is tested.
+>    - *Nothing else moves.* Every existing test and pin passes unmodified under exact `npm test`.
+>      Tests that enumerate the recognised policies gain the new name; no assertion about v3 to v6
+>      is edited.
+>
+>    *Tests that could reject the rule.* The 34 registered rows are re-run under the policy
+>    through the named harness with shapes, domains, conditions and references unchanged.
+>    - (a) *No regression of the field.* On every row the absolute error of the single total is at
+>      most the absolute transport error of the same row under v6 plus 0.5 percentage points. This
+>      is a guard, not an accuracy test. Sixteen rows are perfect absorbers, five of the six marks
+>      among them; on the six of those the probe ran the policy differs from v6's transport by
+>      under 0.1 point, and F20 forecasts at most 0.15 for the other ten. At `alphaHK` 0.01 the
+>      allowance is 19 to 47.5 points.
+>    - (b) *An absolute bound where the policy differs from v6.* On the twelve finite-kinetics
+>      ball rows of radius 12 and 24 (three coefficients, both domains) the absolute error is at
+>      most 10%, G2's own stop threshold. Under v6 the worse total of each of those rows is 18%
+>      to 33% from its reference. The probe ran two of the twelve, at +5.004% and −3.04%. Radius
+>      6 is below the marked resolution and is reported without a bound; the probe reads +9.94%
+>      there at `alphaHK` 1.
+>    - (c) *The registered trend.* In the base domain, at `alphaHK` 1, the error magnitude falls
+>      from radius 6 to 12 to 24, as K1's check reads. The same is read for the perfect-absorber
+>      balls, where it is a guard like (a).
+>
+>    Also reported, and not a rejection criterion: G2 and K4 read by their registered rules.
+>    If (a), (b) or (c) fails, the policy is not adopted as specified: the result is reported, no
+>    factor is tuned in response, and another closure needs another record. A face-placed variant
+>    in particular may not be proposed on the strength of static rows, which compare with the
+>    attached body alone, the geometry at which the face sits, and so favour it.
+>    *Accepted untested by this record.* Production kinetics. Growth in time: K5 under WP3 is its
+>    first test. Concave bodies and openings beyond the identity. Finite kinetics on prisms, for
+>    which no reference exists. The prism area itself: none of (a) to (c) tells `2/sqrt(3)`
+>    from 1, and the fallback rule passes all three on the eleven probed rows, so that value
+>    rests on item 3's derivation and on the probe's flat-facet runs. Convergence with resolution
+>    on rounded surfaces at slow kinetics, which is not expected (see Consequences).
+
+**7. How the criteria are computed.** The single total of a row is its transport error. Growth
+equals it to 1e-6, or the row is refused as an implementation error.
+
+- (a): on each of the 34 rows the absolute single-total error is at most the absolute
+  `transportError` of the same row in the committed v6 table plus 0.005.
+- (b): on the twelve rows `k1-ball12-a1`, `k1-ball12-a0p1`, `k1-ball12-a0p01`, `k1-ball24-a1`,
+  `k1-ball24-a0p1`, `k1-ball24-a0p01` and their six `-k4` rows the absolute single-total error
+  is at most 0.10.
+- (c): the error magnitude falls strictly from `k1-ball6-a1` to `k1-ball12-a1` to
+  `k1-ball24-a1`, and from `k1p-ball6` to `k1p-ball12` to `k1p-ball24`. Both readings must hold.
+- G2 and K4 are read from the table's `gateG2` block by the registered rules and reported. They
+  are not criteria.
+
+**8. Forecast marks** (the record's Marking paragraph; bounds inclusive, unrounded fractions).
+
+- F18: all 23 unprobed rows have growth over transport within 1e-6 of 1.
+- F19: `k2-oblate-32-8`, `k3-plate-25-13` and `k3-column-7-61` are at most 5% in magnitude,
+  `k2-prolate-8-32` is above 5% and at most 10%, and `gateG2.worstBand` equals `recorded`.
+- F20: on each of the ten unprobed perfect absorbers (`k1p-ball24`, the four K2 rows,
+  `k3-plate-25-13`, `k3-column-7-61` and the three K3 `-k4` rows) the v6 transport error minus
+  the new error lies in 0 to 0.0015.
+- F21: `k1-ball24-a1` reads +2.5% to +3.4%.
+- F22: `k1-ball12-a0p1` reads +1% to +5% and `k1-ball24-a0p1` reads −1% to +3.5%.
+- F23: `k1-ball24-a0p01` reads −9% to −2%.
+- F24: at least nine of the twelve K4 pairs change by under one point, the `k3-block-7-15` pair
+  does not, and `gateG2.verdict` equals `domain-change-above-one-point`.
+- F25 is marked from the unit tests of item 2. F26 stays open until K5.
+
+The eleven rows the probe ran are `k1-ball6-a1`, `k1-ball6-a0p1`, `k1-ball6-a0p01`,
+`k1-ball12-a1`, `k1-ball12-a0p01`, `k1p-ball6`, `k1p-ball12`, `k3-plate-13-7`, `k3-block-3-7`,
+`k3-block-7-15` and `k3-column-3-29`. The other 23 are the unprobed rows. For the eleven, the
+oracle's value against the probe's is a check of the implementation and not a forecast.
+
+**9. Stops.**
+
+- An existing test or pin fails on an edit: stop and return to the maker.
+- A row does not converge: it is recorded as such, the tolerances stay, and the table is
+  incomplete until the maker reads it.
+- (a), (b) or (c) fails: the policy is not adopted as specified. The result is reported, no
+  factor is tuned in response, and another closure needs another record.
+- Nothing here starts a growth run, a campaign, a timeline run or a GPU port, and no default
+  changes. Which policy K5, V5 and WP8 run under stays with the maker.
 
 ### WP2 — Levitation histories on an exact kinetic sphere (Nov 30 to Dec 11)
 
@@ -942,6 +1209,35 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   acceptance criteria that could not fail. Both were repaired before the commit, and a bounded
   follow-up found no blocker
   ([review record](../../evidence/phase10-closure-design-probe-v1/review.md)).
+- **2026-11-30, decision 0064 accepted; WP1b protocol registered.** Asked to accept as written,
+  add the face-placed variant as a second arm, accept with the fallback area, or reject, the
+  maker answered "Accept as written". The charter is at v1.33 in the record's exact wording.
+  The specification holds the rule, the derivation of the `3/14` factor and tests 8 to 11, and
+  the specification, the monograph review, education chapter 21 and two working-rule warnings
+  now say that the source's unit factors assume the source's grid. Nothing in the rule, the
+  criteria or the forecasts changed at acceptance. The protocol fixes four things the record
+  left to it: the name is final; the harness keeps the committed v6 row and table forms and
+  gives the new policy its own; criterion (c) needs both of its trends; and the eleven rows
+  the probe ran are listed by id, so the 23 forecast rows are fixed before any run. WP1b's
+  fourth step said "tests (a) to (d)", which predates the record's follow-up; it now says (a)
+  to (c), with G2 and K4 reported beside them.
+  *What the plan and the record had wrong.* Both expected the name to be added in
+  `core/src/libbrecht.ts` and named only provenance records and the retired radial packet as
+  holders of that file's bytes. A read-only map before any code (workflow `wf_3247368a-405`)
+  found that the frozen Phase 9 M-F/M-K2 protocol lists the file as an entry artifact and that
+  an existing test rehashes the live file against it, which the author then confirmed by
+  reading the test and hashing the file. One added byte would fail that test, the record's
+  rule for that is to stop, and this program may not edit a Phase 9 protocol. The repository's
+  pin wins over the plan: the file is not edited, the fifth name is registered in a new core
+  module that wraps the executed guard, predicates and classifier, and no existing test or
+  pin changes (protocol item 0). The decision is unchanged. Three additions the record did not
+  list are registered with it: the runner's command line refuses the policy until a growth
+  roster exists; a row's saved stage names its policy; and one test shows the new policy is
+  not `aggregate-hv-g1h1-v4` under another name. The same map found the traps table's row
+  about the source-reading test worded the wrong way round, now corrected, and three education
+  passages outside the record's list that describe the aggregate policies as the only ones
+  (two glossary entries and one sentence of chapter 22); they are left for the commit that
+  lands the code, when what they should say is settled.
 
 ## Open questions
 
@@ -957,9 +1253,13 @@ For the maker:
   [decision 0064](../decisions/0064-add-boundary-pixel-balance-surface-policy.md).
 - Decision 0064 (proposed 2026-11-30): accept it as written, accept it with the fallback rule of
   one basal-face area on every pixel, or reject it and carry the bias? The record's Forecasts
-  say what acceptance is expected to buy, and its Consequences what it does not fix.
-- If decision 0064 is rejected, where should the finding about the source's grid convention be
-  recorded, and should completed evidence carry a note about the growth bias?
+  say what acceptance is expected to buy, and its Consequences what it does not fix. Answered
+  2026-11-30 with "Accept as written".
+- The finding about the source's grid convention is now in the specification (§4.4,
+  component 2). Still open: should completed evidence under v4 to v6 carry a note about the
+  growth bias?
+- After the WP1b results page: which policy do K5, V5 and WP8 run under, and does a matched
+  re-run of one warm-lead case under both policies get a roster?
 
 For the next session:
 

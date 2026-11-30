@@ -242,7 +242,7 @@
             <dt>&sigma;<sub>b</sub></dt><dd>the supersaturation the surface actually sees, solved so that the rate the surface demands and the rate the vapour can deliver agree</dd>
             <dt>&Delta;t</dt><dd>the length of this growth step, in seconds &mdash; and it is not a setting; see the next section</dd>
             <dt>&Delta;x</dt><dd>the lattice spacing (0.35&nbsp;&micro;m in this phase's runs)</dd>
-            <dt>H<sub>b</sub></dt><dd>a shape correction for the patch of surface one boundary cell stands for. For both kinds of flat face it is 1, cited straight from the monograph, so in these runs it changes nothing (docs/attachment-kinetics.md, lines 539&ndash;540). The two cases still need names, because which cell counts as which is exactly what goes wrong in the source audit at the end of this chapter; the repository writes them <code>[01]</code> and <code>[20]</code>, and the figure just below draws what those labels are counting</dd>
+            <dt>H<sub>b</sub></dt><dd>a shape correction for the patch of surface one boundary cell stands for. For both kinds of flat face it is 1, cited straight from the monograph, so in these runs it changes nothing (docs/attachment-kinetics.md, lines 539&ndash;540). A later reading of the source found a catch. The monograph gives that 1 for a grid measured in the spacing of its prism-face terraces; this lattice is measured in the distance between neighbouring cells, so its prism rows sit closer together, and with H<sub>b</sub>&nbsp;=&nbsp;1 a flat prism face advances at 0.866 of the speed the formula names. A separately named rule, accepted on 30 November 2026, uses this lattice's own spacing (docs/decisions/0064-add-boundary-pixel-balance-surface-policy.md); the runs in this chapter all came before it. The two cases still need names, because which cell counts as which is exactly what goes wrong in the source audit at the end of this chapter; the repository writes them <code>[01]</code> and <code>[20]</code>, and the figure just below draws what those labels are counting</dd>
           </dl>
         </div>
         <p class="equation__cite">docs/attachment-kinetics.md &sect;4.2; forward policy in project charter.md, line 267</p>
@@ -288,7 +288,7 @@
         reason: the cell sits in the first empty layer over the plate, so nothing in its own sheet
         is ice yet, and its single ice neighbour is the plate surface directly beneath. Basal and
         prism &mdash; the two flat faces Part One kept returning to &mdash; are those two labels,
-        and H<sub>b</sub> is 1 for both of them, which is why it drops out of the arithmetic above.
+        and H<sub>b</sub> is 1 for both of them, which is why it drops out of the arithmetic above (for the prism face that 1 belongs to the monograph's grid more than to this one; the definition above says what it costs).
       </p>
 
       <p>

@@ -1,8 +1,8 @@
 # 0064 — Add a boundary-pixel balance surface policy: each surface pixel's vapor sink equals its kinetic demand
 
 - **Date:** 2026-11-30
-- **Status:** proposed. Drafted because the maker answered “Draft the record” to session 1's question about gate G2 (“G2 reads stop for repair. Draft a decision record for a vapor-conserving closure?”). It authorizes nothing until the maker accepts it: no solver code, no protocol and no run under the new policy exists, and none may start.
-- **Charter impact:** none while this record is proposed; the charter stays at v1.32. On acceptance the document marker and current-revision record move to v1.33, one paragraph is added after the Phase 2b seam paragraph, and one sentence of §2.4 and the last clause of §2.5 are scoped to the policies they describe, each with one added sentence for the new policy, all in the exact wording under “Exact charter changes”. No clause is deleted. `legacy-v3` and aggregate v4, v5 and v6, the runner default, the Phase 6 registration, checkpoint meanings, archived evidence, the GPU path, the Phase 10 completion criterion and the Phase 7 hold are unchanged.
+- **Status:** accepted by explicit maker direction on 2026-11-30: “Accept as written”. That was the maker's answer to the question “Accept decision 0064 as written?”, asked with four options listed: accept as written, add the face-placed variant as a second arm, accept with the fallback of one basal-face area on every pixel, or reject. The record had been drafted earlier the same day because the maker answered “Draft the record” to session 1's question about gate G2 (“G2 reads stop for repair. Draft a decision record for a vapor-conserving closure?”), and was committed as proposed at `f30c521`. Acceptance authorizes the order of work in Decision item 6 and nothing beyond Decision item 8. The text below is the record as accepted; what the accepting session did is in “Acceptance record” at the end.
+- **Charter impact:** applied in the accepting session, charter v1.33: the document marker and current-revision record moved, one paragraph added after the Phase 2b seam paragraph, and one sentence of §2.4 and the last clause of §2.5 scoped to the policies they describe, each with one added sentence for the new policy, all in the exact wording under “Exact charter changes”. No clause is deleted. `legacy-v3` and aggregate v4, v5 and v6, the runner default, the Phase 6 registration, checkpoint meanings, archived evidence, the GPU path, the Phase 10 completion criterion and the Phase 7 hold are unchanged.
 
 ## Context
 
@@ -664,3 +664,45 @@ each, is [`review.md`](../../evidence/phase10-closure-design-probe-v1/review.md)
   alternative's lag is given at the scale of the marks, the prism area is listed as untested
   by the rejecting tests, and the proposed charter limit now matches Decision item 8.
 - *Not reviewed.* The edits made after the follow-up. No third pass was run.
+
+## Acceptance record (2026-11-30)
+
+The maker accepted this record as written. At acceptance only the Status and Charter-impact
+lines were rewritten and this section was added; Context, Decision, Forecasts, the charter
+wording, Consequences, Alternatives and the limits read as they did at `f30c521`.
+
+- **Name.** `balance-hv-facet-v7` is final as of the protocol commit.
+- **Charter.** v1.33, applied by script from this record's own quoted text, with `November 2026`
+  in the marker and `2026-11-30` in place of the bracketed date. One placement was left open by
+  the record: the Phase 2b block is a run of one-line paragraphs with no blank lines between
+  them, so the new paragraph is the line directly after the seam paragraph. A check confirms
+  that the four accepted texts are in the charter and that the three texts they replace are
+  gone and were present at `f30c521`.
+- **Specification.** `docs/attachment-kinetics.md` gained the scheme and the derivation of
+  `3/14` (§4.4, component 3), the fill rule (component 4), tests 8 to 11 (component 6) and one
+  paragraph in §4.4's summary; §4.2, components 1 and 2 and tests 2 and 7 are qualified. No
+  existing sentence about `legacy-v3` or aggregate v4, v5 or v6 was removed.
+- **Other texts qualified in the same session.** `docs/monograph-review.md` section 1, the
+  definition of the fill-geometry factor in `docs/education/chapters/21-the-seam.html`, and the
+  two numerical warnings of `AGENTS.md`, each with a short addition and no deletion.
+- **Protocol.** “WP1b protocol” in the program plan, committed with these texts and before any
+  solver code. It copies Decision item 7 verbatim and says how each criterion and each forecast
+  mark is computed.
+- **One expectation of this record did not survive the repository.** Consequences says that
+  adding the name edits `core/src/libbrecht.ts`, and names provenance records and the retired
+  radial packet as holders of that file's bytes. A read-only map made before any code found a
+  third holder: the frozen Phase 9 M-F/M-K2 protocol lists the file as an entry artifact, and
+  `runner/test/phase9-mf-mk2-model.test.ts` rehashes the live file against it. One added byte
+  would fail that test, and this program may not edit a Phase 9 protocol. So the file is not
+  edited. The name, guard and predicates are registered in a new core module that wraps the
+  executed ones, and no existing test or pin changes. Nothing in the Decision depends on which
+  file holds the name; Decision item 7's stop rule is kept by not making the edit it guards.
+  The protocol's item 0 holds the detail.
+- **Three additions the record did not list, registered in the protocol.** The runner's command
+  line refuses the policy until a growth roster exists (Decision item 8 and the charter allow a
+  growth run only from one); a known-answer row's saved stage names its policy; and one unit
+  test shows that the new policy does not run `aggregate-hv-g1h1-v4`'s arithmetic under another
+  name. Each can be removed without touching the rule.
+- **Still open, as the record says.** Where finding 2 leaves completed evidence: no executed
+  result is relabelled, and whether completed evidence should carry a note about the growth
+  bias stays a question for the maker.
