@@ -1,0 +1,58 @@
+{
+ "schema": "phase10-known-answer-reference-v1",
+ "label": "numerics verification",
+ "id": "k3-block-3-7",
+ "options": {
+  "walkers": 4000000,
+  "seed": 20261130,
+  "epsilonCells": 0.001
+ },
+ "siteCount": 259,
+ "body": {
+  "kind": "hexPrism",
+  "circumradius": 3.5118845842842465,
+  "halfLength": 3.5
+ },
+ "bodyCircumscribedRadiusCells": 4.958158260214506,
+ "cavity": {
+  "kind": "hexPrism",
+  "circumradius": 16,
+  "halfHeight": 16
+ },
+ "cavityInscribedRadiusCells": 13.856406460551018,
+ "cavityRadius": {
+  "value": 15.97374677925942,
+  "standardError": 0.0008062926211802502,
+  "walkers": 4000000
+ },
+ "kineticLengthCells": 0.004155610231020918,
+ "reference": {
+  "capacitanceCells": 5.252655669089552,
+  "standardErrorCells": 0.002058634423723112,
+  "kind": "walk-in-cavity",
+  "note": "capacitance of the volume-equivalent body inside the same hexagonal-prism cavity, by walk on spheres"
+ },
+ "sphere": null,
+ "absorber": {
+  "inCavityByWalk": {
+   "value": 5.252655669089552,
+   "standardError": 0.002058634423723112,
+   "walkers": 8000000
+  },
+  "launchRadiiCells": [
+   5.057321425418796,
+   13.579278331339998
+  ],
+  "freeSpaceByWalk": {
+   "value": 3.9569867020678906,
+   "standardError": 0.0010455987959384024,
+   "walkers": 8000000
+  },
+  "publishedFreeSpaceCells": 3.9670280798890856,
+  "publishedKind": "empirical-fit",
+  "publishedSource": "Westbrook, Hogan and Illingworth, arXiv physics/0610038v3 Eq. 3",
+  "farFieldCorrection": 1.3274382919569971,
+  "publishedInCavityLeadingOrderCells": 5.277736873912368,
+  "neglectedKineticFraction": 0.0013663562272312414
+ }
+}

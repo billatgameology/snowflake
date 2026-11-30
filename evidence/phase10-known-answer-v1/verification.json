@@ -1,0 +1,28 @@
+{
+ "schema": "phase10-known-answer-verification-v1",
+ "scope": "exact full repository check at the committed harness checkpoint; it covers Rule 7 lint, both typechecks and every Vitest suite, including solver-cpu/test/known-answer.test.ts and the unmodified R26 and runner-route tests. It is not a scientific gate result.",
+ "fullCheck": {
+  "command": "npm.cmd test",
+  "head": "570526ea7afac2eda012b41eb3e8a0083657ff11",
+  "node": "v24.13.1",
+  "started": "2026-11-30T01:48:00-08:00",
+  "finished": "2026-11-30T02:07:20-08:00",
+  "exitCode": 0,
+  "testFilesPassed": 261,
+  "testFilesTotal": 261,
+  "testsPassed": 3211,
+  "testsSkipped": 23,
+  "testsTotal": 3234,
+  "durationSeconds": 1145.56,
+  "treeCleanBefore": true,
+  "treeCleanAfter": true,
+  "log": "npm-test-570526e.log",
+  "logSha256": "b42ad5d9e87a48c257e7205cf36035d722f8282d06a5900681db99ba315a3ff2",
+  "logByteLength": 149893
+ },
+ "limits": [
+  "The suite runs the harness on tiny lattices and small walks only; the registered rows ran through the harness command line and are checked by the table step.",
+  "Four lattice rows and the regeneration of the references were running on the same host during this check.",
+  "Files committed after this run (the rows, the table, the results page, this receipt, the plan and the progress index) were checked by the focused metadata tests only."
+ ]
+}

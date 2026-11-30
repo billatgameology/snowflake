@@ -1,0 +1,58 @@
+{
+ "schema": "phase10-known-answer-reference-v1",
+ "label": "numerics verification",
+ "id": "k2-prolate-8-32",
+ "options": {
+  "walkers": 4000000,
+  "seed": 20261130,
+  "epsilonCells": 0.001
+ },
+ "siteCount": 9905,
+ "body": {
+  "kind": "spheroid",
+  "equatorial": 7.999794611826381,
+  "polar": 31.999178447305525
+ },
+ "bodyCircumscribedRadiusCells": 31.999178447305525,
+ "cavity": {
+  "kind": "hexPrism",
+  "circumradius": 60,
+  "halfHeight": 60
+ },
+ "cavityInscribedRadiusCells": 51.96152422706631,
+ "cavityRadius": {
+  "value": 59.90310111240781,
+  "standardError": 0.003023663826740778,
+  "walkers": 4000000
+ },
+ "kineticLengthCells": 0.004155610231020918,
+ "reference": {
+  "capacitanceCells": 19.87777175279084,
+  "standardErrorCells": 0.02324468818759882,
+  "kind": "walk-in-cavity",
+  "note": "capacitance of the volume-equivalent body inside the same hexagonal-prism cavity, by walk on spheres"
+ },
+ "sphere": null,
+ "absorber": {
+  "inCavityByWalk": {
+   "value": 19.87777175279084,
+   "standardError": 0.02324468818759882,
+   "walkers": 8000000
+  },
+  "launchRadiiCells": [
+   32.63916201625164,
+   50.922293742524985
+  ],
+  "freeSpaceByWalk": {
+   "value": 14.999117620140094,
+   "standardError": 0.008188020217016706,
+   "walkers": 8000000
+  },
+  "publishedFreeSpaceCells": 15.015273192347397,
+  "publishedKind": "exact",
+  "publishedSource": "spheroid closed form (McDonald 1963, quoted in research/westbrook-2008.md Table 1)",
+  "farFieldCorrection": 1.3252627425295953,
+  "publishedInCavityLeadingOrderCells": 20.037980672030745,
+  "neglectedKineticFraction": 0.000519464615363691
+ }
+}

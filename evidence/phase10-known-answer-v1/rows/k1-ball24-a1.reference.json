@@ -1,0 +1,43 @@
+{
+ "schema": "phase10-known-answer-reference-v1",
+ "label": "numerics verification",
+ "id": "k1-ball24-a1",
+ "options": {
+  "walkers": 4000000,
+  "seed": 20261130,
+  "epsilonCells": 0.001
+ },
+ "siteCount": 66919,
+ "body": {
+  "kind": "sphere",
+  "radius": 24.006590714401984
+ },
+ "bodyCircumscribedRadiusCells": 24.006590714401984,
+ "cavity": {
+  "kind": "hexPrism",
+  "circumradius": 60,
+  "halfHeight": 60
+ },
+ "cavityInscribedRadiusCells": 51.96152422706631,
+ "cavityRadius": {
+  "value": 59.90310111240781,
+  "standardError": 0.003023663826740778,
+  "walkers": 4000000
+ },
+ "kineticLengthCells": 0.41556102310209186,
+ "reference": {
+  "capacitanceCells": 38.936769127723785,
+  "standardErrorCells": 0.001277481785586157,
+  "kind": "sphere-analytic-with-cavity-radius",
+  "note": "sphericalAnalytic with farRadiusM set to the cavity radius; exact for a centred sphere up to sixth order in sphere radius over cavity size"
+ },
+ "sphere": {
+  "growthVelocityMS": 5.823611065460843e-8,
+  "sigmaSurface": 0.0002807590358138777,
+  "finiteShellBias": 0.6499958834294599,
+  "volumeRateM3PerS": 5.166534001555511e-17,
+  "seriesFormCapacitanceCells": 38.936769127723785,
+  "freeSpaceCapacitanceCells": 23.598100770284976
+ },
+ "absorber": null
+}

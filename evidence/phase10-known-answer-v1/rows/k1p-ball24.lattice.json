@@ -1,0 +1,121 @@
+{
+ "schema": "phase10-known-answer-lattice-v1",
+ "label": "numerics verification",
+ "claimBoundary": "Numerics verification of the vapor solve with test hooks. Not evidence about attachment kinetics, morphology or agreement with measurement, and no credit toward the static check the August package refused (decision 0063 item 4).",
+ "id": "k1p-ball24",
+ "case": {
+  "family": "K1p",
+  "id": "k1p-ball24",
+  "shape": {
+   "kind": "ball",
+   "radiusCells": 24
+  },
+  "alphaHKConstant": 1,
+  "pressurePa": 10132500,
+  "domainHalfExtent": 60,
+  "marked": false,
+  "k4Of": null,
+  "perfectAbsorber": true,
+  "description": "ball of radius 24 cells as a perfect absorber (100 atm)"
+ },
+ "testMode": true,
+ "hooks": [
+  "testAlphaOverride",
+  "testExtraSeedSites"
+ ],
+ "conditions": {
+  "surfacePolicy": "aggregate-hv-g1h1-v6",
+  "domain": "hexPrism",
+  "farField": "dirichlet",
+  "tempC": -15,
+  "sigmaInfinity": 0.01,
+  "dxUm": 0.35,
+  "relaxTol": 1e-9,
+  "divTol": 1e-7,
+  "rngSeed": 1,
+  "noiseEpsilon": 0
+ },
+ "solver": {
+  "surfacePolicy": "aggregate-hv-g1h1-v6",
+  "domain": "hexPrism",
+  "farField": "dirichlet",
+  "dims": {
+   "nx": 121,
+   "ny": 121,
+   "nz": 121
+  },
+  "center": [
+   60,
+   60,
+   60
+  ],
+  "hexRadius": 60,
+  "zHalfExtent": 60,
+  "activeCells": 1328701,
+  "shellCells": 64802,
+  "dxM": 3.5e-7,
+  "x0M": 1.4544635808573214e-9,
+  "vKinMS": 0.0002074238162479466,
+  "pressurePa": 10132500,
+  "sigmaInfinity": 0.01
+ },
+ "relaxation": {
+  "converged": true,
+  "totalSweeps": 11942,
+  "calls": 6,
+  "chunkSweeps": 2000,
+  "lastReport": {
+   "sweeps": 1942,
+   "residual": 2.827052827947263e-11,
+   "converged": true,
+   "divergenceResidual": 9.991161039609504e-8,
+   "shellClampDiagnostic": 1.2890263624553941,
+   "surfaceExchangeDiagnostic": 1.28902649124356,
+   "smootherDriftDiagnostic": -5.467672213425867e-13,
+   "minLocalSurfaceExchangeDiagnostic": 0.000052973892036611755
+  }
+ },
+ "totals": {
+  "transportPerSweep": 1.2890264911973242,
+  "reportedExchangePerSweep": 1.28902649124356,
+  "exchangeRelativeDifference": 3.5868854758542896e-11,
+  "shellInjectionPerSweep": 1.2890263624553941,
+  "smootherDriftPerSweep": -5.467672213425867e-13,
+  "divergenceRecomputed": 9.991161039609504e-8,
+  "alphaHKSigmaSum": 0.015707774331499825,
+  "meanBoundarySigma": 0.000002110692600309033,
+  "minBoundarySigma": 6.299547295663872e-7,
+  "maxBoundarySigma": 0.0000041724460500780025,
+  "cellOverKineticLength": 240.63854510107114,
+  "transportCapacitanceCells": 41.45619050773953,
+  "growthCapacitanceCells": 26.04957331860084,
+  "growthOverTransport": 0.6283638945005716,
+  "transportVolumeRateM3PerS": 5.500836937204813e-19,
+  "growthVolumeRateM3PerS": 3.4565273208746126e-19,
+  "attachedSites": 66919,
+  "boundaryCells": 7442,
+  "overrideBypassedCells": 0,
+  "boundaryCensus": {
+   "1,1": 492,
+   "0,1": 1034,
+   "3,1": 1200,
+   "2,1": 1440,
+   "1,0": 1374,
+   "2,0": 1530,
+   "3,0": 372
+  },
+  "boundaryRadius": {
+   "mean": 24.444194791185197,
+   "min": 24.020824298928627,
+   "max": 25
+  }
+ },
+ "run": {
+  "command": "node verification/known-answer/main.ts lattice k1p-ball24 --out out/phase10-known-answer/run-2026-11-30 --chunk 2000",
+  "node": "v24.13.1",
+  "startedAt": "2026-11-30T09:28:35.654Z",
+  "finishedAt": "2026-11-30T09:32:35.560Z",
+  "wallSeconds": 239.905,
+  "resumedAtSweeps": []
+ }
+}

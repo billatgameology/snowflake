@@ -1,0 +1,64 @@
+{
+ "schema": "phase10-known-answer-reference-v1",
+ "label": "numerics verification",
+ "id": "k1p-ball24",
+ "options": {
+  "walkers": 4000000,
+  "seed": 20261130,
+  "epsilonCells": 0.001
+ },
+ "siteCount": 66919,
+ "body": {
+  "kind": "sphere",
+  "radius": 24.006590714401984
+ },
+ "bodyCircumscribedRadiusCells": 24.006590714401984,
+ "cavity": {
+  "kind": "hexPrism",
+  "circumradius": 60,
+  "halfHeight": 60
+ },
+ "cavityInscribedRadiusCells": 51.96152422706631,
+ "cavityRadius": {
+  "value": 59.90310111240781,
+  "standardError": 0.003023663826740778,
+  "walkers": 4000000
+ },
+ "kineticLengthCells": 0.004155610231020918,
+ "reference": {
+  "capacitanceCells": 40.0568369714077,
+  "standardErrorCells": 0.008689816558963991,
+  "kind": "walk-in-cavity",
+  "note": "capacitance of the volume-equivalent body inside the same hexagonal-prism cavity, by walk on spheres"
+ },
+ "sphere": {
+  "growthVelocityMS": 5.990106954093316e-10,
+  "sigmaSurface": 0.0000028878588112239573,
+  "finiteShellBias": 0.668579137187749,
+  "volumeRateM3PerS": 5.314244186880328e-19,
+  "seriesFormCapacitanceCells": 40.04996365660408,
+  "freeSpaceCapacitanceCells": 24.002435823394602
+ },
+ "absorber": {
+  "inCavityByWalk": {
+   "value": 40.0568369714077,
+   "standardError": 0.008689816558963991,
+   "walkers": 8000000
+  },
+  "launchRadiiCells": [
+   24.486722528690024,
+   50.922293742524985
+  ],
+  "freeSpaceByWalk": {
+   "value": 24.00674909518088,
+   "standardError": 0.0017983892793167647,
+   "walkers": 8000000
+  },
+  "publishedFreeSpaceCells": 24.006590714401984,
+  "publishedKind": "exact",
+  "publishedSource": "sphere, C = r",
+  "farFieldCorrection": 1.6685656526251078,
+  "publishedInCavityLeadingOrderCells": 40.06153286167065,
+  "neglectedKineticFraction": 0.00017310288997128998
+ }
+}
