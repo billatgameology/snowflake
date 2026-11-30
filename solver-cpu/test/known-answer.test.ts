@@ -341,6 +341,30 @@ describe("known-answer static solve", () => {
     expect(() => restoreField(second.solver, saved)).toThrow(/before convergence/);
   });
 
+  it("reads as its growth total the fill the solver then places, cell by cell", () => {
+    // Executed, not read from the code: one interface update on a throwaway solver. Every
+    // boundary cell that the update does not attach must hold alphaHK * vKin * sigma_b * dt / dx.
+    const { built } = solve(ball, 100_000);
+    const solver = built.solver;
+    const before = [...solver.boundaryCells()].map((cell) => ({ cell, state: solver.boundaryState(cell) }));
+    const report = solver.advanceSurface();
+    const deltaTime = report.deltaTimeSeconds as number;
+    expect(deltaTime).toBeGreaterThan(0);
+    let checked = 0;
+    let placed = 0;
+    let demanded = 0;
+    for (const { cell, state } of before) {
+      if (solver.a[cell] === 1) continue; // attached by the geometric hole-fill rule, not by kinetics
+      const expected = (state.alphaHKBoundary * solver.vKinMS * state.sigmaBoundary * deltaTime) / solver.dxM;
+      expect(solver.f[cell] / expected).toBeCloseTo(1, 10);
+      placed += solver.f[cell];
+      demanded += expected;
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(before.length / 2);
+    expect(placed / demanded).toBeCloseTo(1, 10);
+  });
+
   it("refuses to read totals before convergence", () => {
     const built = buildCase(ball, 8);
     const report = built.solver.relaxField();

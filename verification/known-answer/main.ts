@@ -27,6 +27,8 @@ import { assembleLatticeRow, assembleTable, type LatticeRow } from "./table.ts";
 
 interface Stage {
   readonly id: string;
+  /** Name of the saved field this record describes. Written first, so the pair is never torn. */
+  readonly fieldFile: string;
   readonly sweeps: number;
   readonly wallSecondsBefore: number;
   readonly startedAt: string;
@@ -75,7 +77,7 @@ function runLattice(args: readonly string[]): void {
   mkdirSync(directory, { recursive: true });
   const finalPath = join(directory, `${id}.lattice.json`);
   const stagePath = join(directory, `${id}.stage.json`);
-  const fieldPath = join(directory, `${id}.stage.f64`);
+  const fieldPrefix = `${id}.stage-`;
   if (existsSync(finalPath)) throw new Error(`refusing to overwrite ${finalPath}`);
 
   const built = buildCase(row, chunkSweeps);
@@ -83,19 +85,18 @@ function runLattice(args: readonly string[]): void {
   let wallSecondsBefore = 0;
   let startedAt = new Date().toISOString();
   let resumedAtSweeps: number[] = [];
-  if (existsSync(stagePath) !== existsSync(fieldPath)) {
-    throw new Error(`incomplete stage for ${id}: remove both stage files or restore the missing one`);
-  }
+  let currentFieldFile: string | null = null;
   if (existsSync(stagePath)) {
     const stage = JSON.parse(readFileSync(stagePath, "utf8")) as Stage;
     if (stage.id !== id) throw new Error("stage file belongs to another row");
-    const bytes = readFileSync(fieldPath);
+    const bytes = readFileSync(join(directory, stage.fieldFile));
     const field = new Float64Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
     restoreField(built.solver, field);
     sweepsDone = stage.sweeps;
     wallSecondsBefore = stage.wallSecondsBefore;
     startedAt = stage.startedAt;
     resumedAtSweeps = [...stage.resumedAtSweeps, stage.sweeps];
+    currentFieldFile = stage.fieldFile;
     process.stdout.write(`${id}: resumed from a saved field at ${stage.sweeps} sweeps\n`);
   }
 
@@ -108,12 +109,26 @@ function runLattice(args: readonly string[]): void {
         `${String(report.divergenceResidual)} elapsed ${elapsed().toFixed(1)} s\n`,
     );
     if (!report.converged && Date.now() - lastStage >= stageSeconds * 1000) {
+      // Field first under a new name, then the record that names it, then the old field goes:
+      // a process killed at any point leaves a record that points at a complete field.
       const field = fieldSnapshot(built.solver);
-      const temporary = `${fieldPath}.tmp`;
+      const fieldFile = `${fieldPrefix}${totalSweeps}.f64`;
+      const temporary = join(directory, `${fieldFile}.tmp`);
       writeFileSync(temporary, Buffer.from(field.buffer, field.byteOffset, field.byteLength));
-      renameSync(temporary, fieldPath);
-      const stage: Stage = { id, sweeps: totalSweeps, wallSecondsBefore: elapsed(), startedAt, resumedAtSweeps };
+      renameSync(temporary, join(directory, fieldFile));
+      const stage: Stage = {
+        id,
+        fieldFile,
+        sweeps: totalSweeps,
+        wallSecondsBefore: elapsed(),
+        startedAt,
+        resumedAtSweeps,
+      };
       writeJsonAtomic(stagePath, stage);
+      if (currentFieldFile !== null && currentFieldFile !== fieldFile) {
+        rmSync(join(directory, currentFieldFile), { force: true });
+      }
+      currentFieldFile = fieldFile;
       lastStage = Date.now();
     }
     return true;
@@ -130,7 +145,9 @@ function runLattice(args: readonly string[]): void {
   });
   writeNew(finalPath, `${JSON.stringify(latticeRow, null, 1)}\n`);
   rmSync(stagePath, { force: true });
-  rmSync(fieldPath, { force: true });
+  for (const name of readdirSync(directory)) {
+    if (name.startsWith(fieldPrefix)) rmSync(join(directory, name), { force: true });
+  }
   process.stdout.write(
     totals === null
       ? `${id}: NOT CONVERGED after ${outcome.totalSweeps} sweeps\n`
