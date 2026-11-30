@@ -17,7 +17,18 @@ import {
   ONE_ATMOSPHERE_PA,
   PERFECT_ABSORBER_PRESSURE_PA,
 } from "../../verification/known-answer/cases.ts";
-import { computeReference } from "../../verification/known-answer/reference.ts";
+import { computeReference, type ReferenceRow } from "../../verification/known-answer/reference.ts";
+import {
+  assembleLatticeRow,
+  assembleTable,
+  gateBandG2,
+  joinRow,
+  markForecasts,
+  worseBand,
+  type K4Pair,
+  type LatticeRow,
+  type TableRow,
+} from "../../verification/known-answer/table.ts";
 import {
   capacitanceInCavity,
   freeSpaceFromCavity,
@@ -365,6 +376,57 @@ describe("known-answer static solve", () => {
     expect(placed / demanded).toBeCloseTo(1, 10);
   });
 
+  it("finds the same transport total in the far field as in the surface exchange", () => {
+    // Independent of the per-sweep bookkeeping and of its conversion factor. Between the body and
+    // the wall the field is sigma_inf - C*sigma_inf*(1/rho) + (terms that average to zero over
+    // directions), so a straight-line fit of sigma against 1/rho over the vapor sites of a
+    // spherical annulus measures C directly from the converged field.
+    const midBall: StaticCase = {
+      id: "test-ball5",
+      shape: { kind: "ball", radiusCells: 5 },
+      alphaHKConstant: 1,
+      pressurePa: PERFECT_ABSORBER_PRESSURE_PA,
+      domainHalfExtent: 20,
+    };
+    const { built, totals } = solve(midBall, 100_000);
+    const { nx, ny, nz } = built.dims;
+    const [ic, jc, kc] = built.center;
+    const sigma = built.solver.sigma;
+    const inner = 9;
+    const outer = 0.95 * (Math.sqrt(3) / 2) * midBall.domainHalfExtent; // inside the inscribed sphere
+    let n = 0;
+    let sumX = 0;
+    let sumY = 0;
+    let sumXX = 0;
+    let sumXY = 0;
+    for (let k = 0; k < nz; k++) {
+      for (let j = 0; j < ny; j++) {
+        for (let i = 0; i < nx; i++) {
+          const di = i - ic;
+          const dj = j - jc;
+          const dk = k - kc;
+          const rho = Math.sqrt(di * di + di * dj + dj * dj + dk * dk);
+          if (rho < inner || rho > outer) continue;
+          const x = 1 / rho;
+          const y = sigma[k * nx * ny + j * nx + i];
+          n++;
+          sumX += x;
+          sumY += y;
+          sumXX += x * x;
+          sumXY += x * y;
+        }
+      }
+    }
+    expect(n).toBeGreaterThan(5000);
+    const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+    const fromFarField = -slope / KNOWN_ANSWER_CONDITIONS.sigmaInfinity;
+    // A wrong factor of sqrt(3)/2, 4/3 or 14/3 in the conversion would miss by 15% or more.
+    expect(Math.abs(totals.transportCapacitanceCells / fromFarField - 1)).toBeLessThan(0.01);
+    // The growth total is NOT that far-field strength: this is the finding, pinned as a fact of
+    // the current operator and not as a tolerance to be met.
+    expect(totals.growthCapacitanceCells / fromFarField).toBeLessThan(0.9);
+  });
+
   it("refuses to read totals before convergence", () => {
     const built = buildCase(ball, 8);
     const report = built.solver.relaxField();
@@ -390,6 +452,137 @@ describe("known-answer static solve", () => {
     // On this small prism the growth total already differs from the transport total.
     expect(totals.growthOverTransport).toBeGreaterThan(0.5);
     expect(totals.growthOverTransport).toBeLessThan(1.5);
+  });
+});
+
+describe("known-answer table", () => {
+  // One real registered row, the smallest: lattice side and reference side made separately.
+  const row = knownAnswerCase("k3-block-3-7");
+  const built = buildCase(row, 100_000);
+  const outcome = relaxInChunks(built, 400_000);
+  const totals = readStaticTotals(built, row.alphaHKConstant, outcome.lastReport);
+  const lattice: LatticeRow = assembleLatticeRow(row, built, outcome, totals, {
+    command: "test",
+    node: "test",
+    startedAt: "test",
+    finishedAt: "test",
+    wallSeconds: 0,
+    resumedAtSweeps: [],
+  });
+  const reference: ReferenceRow = computeReference(row, { walkers: 40_000, seed: 5, epsilonCells: 1e-3 });
+  const mutate = <T>(value: T, change: (copy: T) => void): T => {
+    const copy = structuredClone(value);
+    change(copy);
+    return copy;
+  };
+  type Writable<T> = { -readonly [K in keyof T]: Writable<T[K]> };
+
+  it("joins a real row and recomputes its capacitances and errors from the raw sums", () => {
+    expect(outcome.converged).toBe(true);
+    const joined = joinRow(lattice, reference);
+    if ("problem" in joined) throw new Error(joined.problem);
+    expect(joined.hooks).toEqual(["testAlphaOverride"]);
+    expect(joined.referenceKind).toBe("walk-in-cavity");
+    expect(joined.transportError).toBe(joined.transportCapacitanceCells / joined.referenceCapacitanceCells - 1);
+    expect(joined.growthError).toBe(joined.growthCapacitanceCells / joined.referenceCapacitanceCells - 1);
+    expect(joined.growthOverTransport).toBeCloseTo((1 + joined.growthError) / (1 + joined.transportError), 12);
+    expect(joined.referenceChecks).not.toBeNull();
+    // A three-cell-radius prism is coarse; the point is that the join is finite and ordered.
+    expect(Math.abs(joined.transportError)).toBeLessThan(0.5);
+    expect(joined.growthCapacitanceCells).toBeLessThan(joined.transportCapacitanceCells);
+  });
+
+  it("refuses a row whose artifact fails any registered precondition", () => {
+    const refusals: ReadonlyArray<readonly [string, LatticeRow, ReferenceRow, RegExp]> = [
+      ["unconverged", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).relaxation.converged = false; }), reference, /did not converge/],
+      ["bypassed override", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).totals!.overrideBypassedCells = 1; }), reference, /bypassed/],
+      ["exchange mismatch", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).totals!.exchangeRelativeDifference = 1e-3; }), reference, /disagrees/],
+      ["divergence", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).totals!.divergenceRecomputed = 1e-3; }), reference, /divergence/],
+      ["label", mutate(lattice, (copy) => { (copy as { label: string }).label = "evidence"; }), reference, /label/],
+      ["hooks unrecorded", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).hooks = []; }), reference, /hooks/],
+      ["edited case", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).case.alphaHKConstant = 0.5; }), reference, /roster/],
+      ["edited domain", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).solver.hexRadius = 99; }), reference, /extent/],
+      ["edited capacitance", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).totals!.transportCapacitanceCells *= 1.01; }), reference, /stored sums/],
+      ["other reference", lattice, mutate(reference, (copy) => { (copy as Writable<ReferenceRow>).id = "k3-block-7-15"; }), /another id/],
+      ["site count", lattice, mutate(reference, (copy) => { (copy as Writable<ReferenceRow>).siteCount += 1; }), /site count/],
+    ];
+    for (const [name, badLattice, badReference, pattern] of refusals) {
+      const joined = joinRow(badLattice, badReference);
+      expect("problem" in joined, name).toBe(true);
+      if ("problem" in joined) expect(joined.problem, name).toMatch(pattern);
+    }
+  });
+
+  it("marks the gate by the registered bands and takes the worse of two totals", () => {
+    expect(gateBandG2(0.05)).toBe("pass");
+    expect(gateBandG2(0.0501)).toBe("recorded");
+    expect(gateBandG2(0.1)).toBe("recorded");
+    expect(gateBandG2(0.1001)).toBe("stop-for-repair");
+    expect(worseBand("pass", "recorded")).toBe("recorded");
+    expect(worseBand("stop-for-repair", "pass")).toBe("stop-for-repair");
+    expect(() => gateBandG2(Number.NaN)).toThrow();
+  });
+
+  it("reports an incomplete gate and unscored forecasts when rows are missing", () => {
+    const table = assembleTable(new Map([[row.id, lattice]]), new Map([[row.id, reference]]));
+    expect(table.rows.length).toBe(1);
+    expect(table.missing.length).toBe(33);
+    expect(table.gateG2.complete).toBe(false);
+    expect(table.gateG2.worstBand).toBeNull();
+    expect(table.gateG2.k4AllWithinOnePoint).toBeNull();
+    expect(table.forecasts.every((mark) => mark.outcome === "not-scored")).toBe(true);
+    expect(table.label).toBe("numerics verification");
+  });
+
+  it("marks each forecast by its registered range, hit and miss", () => {
+    const joined = joinRow(lattice, reference);
+    if ("problem" in joined) throw new Error(joined.problem);
+    const synthetic = (id: string, transportError: number, growthError: number, published = 1): TableRow => ({
+      ...joined,
+      id,
+      transportError,
+      growthError,
+      growthOverTransport: (1 + growthError) / (1 + transportError),
+      referenceChecks: { ...joined.referenceChecks!, publishedOverWalkFreeSpace: published },
+    });
+    const marked = ["k1-ball12-a1", "k2-oblate-32-8", "k2-prolate-8-32", "k3-plate-25-13", "k3-block-7-15", "k3-column-7-61"];
+    const outcome = (rows: TableRow[], pairs: K4Pair[], id: string) =>
+      markForecasts(rows, pairs).find((mark) => mark.id === id)?.outcome;
+    const pair = (change: number): K4Pair => ({
+      base: "b",
+      larger: "l",
+      transportErrorChange: change,
+      growthErrorChange: 0,
+      withinOnePoint: Math.abs(change) < 0.01,
+    });
+    const inside = [...marked.map((id) => synthetic(id, 0.04, -0.2)), synthetic("k1-ball12-a0p01", 0.3, -0.1)];
+    const twelve = Array.from({ length: 12 }, () => pair(0.005));
+    expect(outcome(inside, twelve, "F5")).toBe("hit");
+    expect(outcome(inside, twelve, "F6")).toBe("hit");
+    expect(outcome(inside, twelve, "F13")).toBe("hit");
+    expect(outcome(inside, twelve, "F14")).toBe("hit"); // 0.8 / 1.04 = 0.769
+    expect(outcome(inside, twelve, "F15")).toBe("hit");
+    expect(outcome(inside, twelve, "F16")).toBe("hit");
+    expect(outcome(inside, twelve, "F17")).toBe("hit");
+    // One row outside 1% to 5% misses F5; a transport error under 3% misses F13.
+    const low = [synthetic("k1-ball12-a1", 0.02, -0.5), ...inside.slice(1)];
+    expect(outcome(low, twelve, "F5")).toBe("hit");
+    expect(outcome(low, twelve, "F13")).toBe("miss");
+    expect(outcome(low, twelve, "F14")).toBe("miss"); // 0.5 / 1.02 = 0.49
+    const high = [synthetic("k1-ball12-a1", 0.07, -0.3), ...inside.slice(1)];
+    expect(outcome(high, twelve, "F5")).toBe("miss");
+    expect(outcome(high, twelve, "F13")).toBe("hit");
+    // F15 needs both parts; F6 reads the transport total alone.
+    const halfF15 = [...inside.slice(0, 6), synthetic("k1-ball12-a0p01", 0.3, -0.3)];
+    expect(outcome(halfF15, twelve, "F15")).toBe("miss");
+    expect(outcome(halfF15, twelve, "F6")).toBe("hit");
+    const offF6 = [...inside.slice(0, 6), synthetic("k1-ball12-a0p01", 0.5, -0.1)];
+    expect(outcome(offF6, twelve, "F6")).toBe("miss");
+    // F16 needs all twelve pairs, each under one point; F17 needs every prism within 2%.
+    expect(outcome(inside, [...twelve.slice(1), pair(0.012)], "F16")).toBe("miss");
+    expect(outcome(inside, twelve.slice(1), "F16")).toBe("not-scored");
+    const badPrism = inside.map((entry) => (entry.id === "k3-column-7-61" ? synthetic(entry.id, 0.04, -0.2, 1.03) : entry));
+    expect(outcome(badPrism, twelve, "F17")).toBe("miss");
   });
 });
 

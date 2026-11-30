@@ -235,6 +235,9 @@ export function joinRow(lattice: LatticeRow, reference: ReferenceRow): TableRow 
       ? reference.sphere.freeSpaceCapacitanceCells
       : (reference.absorber as NonNullable<ReferenceRow["absorber"]>).freeSpaceByWalk.value;
   const absorber = reference.absorber;
+  // The cavity acts on the vapor field, so it is removed from the transport total. The growth
+  // total is not a field quantity; in free space it follows from the measured ratio of the two.
+  const freeSpaceTransportRatio = freeSpaceFromCavity(recomputed.transport, cavityRadius) / freeReference;
   return {
     id,
     family: registered.family,
@@ -256,8 +259,8 @@ export function joinRow(lattice: LatticeRow, reference: ReferenceRow): TableRow 
     transportError: recomputed.transport / referenceCapacitance - 1,
     growthError: recomputed.growth / referenceCapacitance - 1,
     growthOverTransport: recomputed.growth / recomputed.transport,
-    freeSpaceTransportError: freeSpaceFromCavity(recomputed.transport, cavityRadius) / freeReference - 1,
-    freeSpaceGrowthError: freeSpaceFromCavity(recomputed.growth, cavityRadius) / freeReference - 1,
+    freeSpaceTransportError: freeSpaceTransportRatio - 1,
+    freeSpaceGrowthError: freeSpaceTransportRatio * (recomputed.growth / recomputed.transport) - 1,
     attachedSites: totals.attachedSites,
     boundaryCells: totals.boundaryCells,
     boundaryRadiusMeanCells: totals.boundaryRadius.mean,
