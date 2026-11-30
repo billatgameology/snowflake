@@ -24,7 +24,7 @@ as a result.
 
 | Criterion | Registered test | Reading |
 |---|---|---|
-| (a) no regression of the field | each row within its v6 transport error plus 0.5 points | 34 of 34 rows; every row is in fact closer to its reference than its v6 transport total was |
+| (a) no regression of the field | each row within its v6 transport error plus 0.5 points | 34 of 34 rows; every row is in fact closer to its reference than its v6 transport total was. The record calls (a) a guard, not an accuracy test |
 | (b) absolute bound | the twelve finite-kinetics balls of radius 12 and 24 within 10% | largest 5.59% (`k1-ball24-a0p01`, -5.592%) |
 | (c) registered trend | magnitude falls from radius 6 to 12 to 24, at `alphaHK` 1 and as a perfect absorber | +9.94%, +5.00%, +2.86% and +11.34%, +5.94%, +3.48% |
 
@@ -40,7 +40,7 @@ closed unless the maker changes the condition that opens it; the maker reads G2 
 
 | Marked row (sizes in cells) | v6 transport | v6 growth | Balance policy, one total | Band | In free space |
 |---|---|---|---|---|---|
-| ball, radius 12, `alphaHK` 1 at 1 atm | +7.0% | -31.6% | +5.0% | recorded | +3.5% |
+| ball, radius 12, `alphaHK` 1 at 1 atm | +7.0% | -31.6% | +5.004% | recorded, by 0.004 points | +3.5% |
 | oblate spheroid 32:8, perfect absorber | +4.3% | -27.8% | +4.3% | pass | +2.5% |
 | prolate spheroid 8:32, perfect absorber | +5.9% | -30.2% | +5.9% | recorded | +4.4% |
 | hexagonal plate (25, 13), perfect absorber | +4.3% | -18.2% | +4.3% | pass | +2.4% |
@@ -55,10 +55,11 @@ with its own cavity term, as on the WP1 page: a transform, not a second measurem
 
 1. **The growth deficit is gone, and on perfect absorbers the field barely moves.** On the 16
    perfect-absorber rows the single total is the v6 transport error less 0.010 to 0.071 points.
-   The WP1 page's reading of that error therefore carries over unchanged. At fast kinetics it is
-   mostly a half-cell offset of the first vapor layer. For the three balls it reads +11.3%, +5.9%
-   and +3.5% in the cavity; rescaled to free space it halves as the radius doubles: +8.3%,
-   +4.1%, +2.1%.
+   WP1 accounted for 88% to 91% of the perfect-absorber balls' free-space error, and 77% to 78%
+   at `alphaHK` 1, as a half-cell offset of the first vapor layer. This package does not test
+   that again, and for the spheroids and prisms it is an inference. For the three balls the error
+   reads +11.3%, +5.9% and +3.5% in the cavity; rescaled to free space it halves as the radius
+   doubles: +8.3%, +4.1%, +2.1%.
 2. **At finite kinetics the field itself changes, and its error drops.** On the 18
    finite-kinetics rows the new total is 0.94 to 43.30 points closer to the reference than v6's
    transport total. These rows show the effect; they do not isolate its cause.
@@ -94,10 +95,10 @@ with its own cavity term, as on the WP1 page: a transform, not a second measurem
 | F19 | Oblate 32:8, plate (25, 13) and column (7, 61) within 5%; prolate 8:32 between 5% and 10%; worst band recorded | **Hit**: +4.26%, +4.29%, +4.87%; +5.92%; recorded |
 | F20 | Each of the ten unprobed perfect absorbers is its v6 transport error less 0.00 to 0.15 points | **Hit**: 0.010 to 0.048 points |
 | F21 | Ball radius 24, `alphaHK` 1: +2.5% to +3.4% | **Hit**: +2.86% |
-| F22 | `alphaHK` 0.1: radius 12 at +1% to +5%, radius 24 at -1% to +3.5% | **Hit**: +1.73% and +0.21% |
+| F22 | `alphaHK` 0.1: radius 12 at +1% to +5%, radius 24 at -1% to +3.5% | **Hit**: +1.72% and +0.21% |
 | F23 | Ball radius 24, `alphaHK` 0.01: -9% to -2% | **Hit**: -5.59% |
 | F24 | K4: at least nine pairs under one point, the block (7, 15) pair not, verdict `domain-change-above-one-point` | **Hit**: 10 of 12; block -1.32 points |
-| F25 | In unit tests on a pit and on grooves one and two layers thick, no boundary pixel has negative exchange and none removes vapor without credit | **Hit**: the identity tests on all four bodies and the per-body fill checks pass at `c47bf12` and `2105e7c` |
+| F25 | In unit tests on a pit and on grooves one and two layers thick, no boundary pixel has negative exchange and none removes vapor without credit | **Hit**: the identity tests on all four bodies and the per-body fill checks pass in the exact full suites at `c47bf12` and `c3f2512` |
 | F26 | (growth in time, K5) | Open until K5 |
 
 The marks of F18 to F24 come from [`acceptance.json`](acceptance.json). These forecasts were
@@ -115,9 +116,14 @@ This section is this record's reading, not a measurement.
 - G2's verdict by its registered rule is `domain-change-above-one-point`. That is not a pass, so
   WP8 stays closed unless its opening condition is amended.
 - The record leaves these untested: production kinetics; growth in time (K5 under WP3 is the
-  first test); concave bodies and openings beyond the unit tests; finite kinetics on prisms,
+  first test); concave bodies and openings beyond the identity; finite kinetics on prisms,
   which have no reference here; and the prism area itself. None of (a) to (c) tells `2/sqrt(3)`
-  from 1, so that value rests on the record's derivation and the probe's flat-facet runs.
+  from 1, so that value rests on the record's derivation and the probe's flat-facet runs. The
+  record also did not expect convergence with resolution on rounded surfaces at slow kinetics;
+  the `alphaHK` 0.01 balls are now a measured instance of that.
+- Agreement on static rows says how close the field comes to the reference body. It is not
+  evidence that the policy's placement of the surface is the more physical one: the record warns
+  that static rows compare with the attached body alone.
 - Every earlier result under `aggregate-hv-g1h1-v4` to `v6` keeps its own meaning, and nothing is
   compared across policies without saying so.
 
@@ -126,9 +132,10 @@ This section is this record's reading, not a measurement.
 - Static solves of convex bodies only. The interface never moves, constant coefficients stand in
   for kinetics, and every row uses one domain shape, -15 C and 0.35 µm cells.
 - The references are WP1's, reused bit for bit, so WP1's limits on them hold. Their statistical
-  error is up to 0.12% and they share random numbers. The reference body is a convention: moving
-  it would move every error by the same relative amount, but would not change the agreement of
-  the two totals.
+  error is up to 0.12% and they share random numbers. The reference body is a convention.
+  Another convention would move each row's reference by a fraction of a cell, and its error by
+  the corresponding relative amount, which differs from row to row; this record did not test
+  that. It would not change the agreement of the two totals.
 - The longest row, `k1-ball24-a0p01-k4`, took 60.6 minutes, over the one hour the record names
   for runs without a resume decision. The protocol reads that rule as met for static rows by the
   recorded restart proof. Each row saves its field every five minutes, and the proof shows a

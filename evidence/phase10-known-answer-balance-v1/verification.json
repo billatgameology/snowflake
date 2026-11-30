@@ -26,10 +26,36 @@
    "log": "npm-test-c47bf12.log",
    "logSha256": "715c2287d3f504722237f8e0211288bc9cbfe5dcf001b4b6f973c48e3768f9ae",
    "logByteLength": 151193
+  },
+  {
+   "purpose": "the check after the review fixes (2105e7c) and on the published rows, table, acceptance file and pins (c3f2512)",
+   "command": "npm.cmd test",
+   "head": "c3f25129770545738cedcb8de9453c8af5c60fd3",
+   "node": "v24.13.1",
+   "started": "2026-11-30T12:43:36-08:00",
+   "finished": "2026-11-30T13:05:01-08:00",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 267,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 267,
+   "testsFailed": 0,
+   "testsPassed": 3319,
+   "testsSkipped": 23,
+   "testsTotal": 3342,
+   "durationSeconds": 1270.19,
+   "wallSeconds": 1285.22,
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "log": "npm-test-c3f2512.log",
+   "logSha256": "5fa86b8e6076170d6cce0032153056087373c1f1b071897d18d0fde31f6a77ba",
+   "logByteLength": 156257
   }
  ],
  "limits": [
   "The suite runs the policy and the harness on tiny lattices only; the 34 registered rows ran through the harness command line and are checked by the table and acceptance steps.",
-  "A receipt cannot cover itself: this file, and any file committed after the last run listed here, were checked by the focused metadata tests only."
+  "A receipt cannot cover itself: this file, and any file committed after the last run listed here, were checked by the focused metadata tests only.",
+  "About four minutes into the run at c3f2512, while its fourth and fifth test files ran (solver-cpu/test/monopole-far-field.test.ts, runner/test/gate4a.test.ts), the results page, the notes and the program plan were edited for about two minutes and then restored to their committed bytes. Neither of those test files reads them; evidence-integrity and progress-index, which do, ran later on the committed bytes and passed."
  ]
 }

@@ -131,10 +131,10 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F19 | Under that policy the four unprobed marks read: oblate 32:8, plate (25, 13) and column (7, 61) within 5%, prolate 8:32 between 5% and 10%. With the two probe-known marks (ball +5.004%, block +8.16%) `gateG2.worstBand` reads `recorded` | 90% | WP1b, G2 | **Hit**: +4.26%, +4.29%, +4.87%; prolate +5.92%; worst band `recorded` |
 | F20 | On each of the ten unprobed perfect-absorber rows the single total is the row's present transport error less 0.00 to 0.15 percentage points | 85% | WP1b | **Hit**: 0.010 to 0.048 points |
 | F21 | Ball of radius 24 at `alphaHK` 1 reads +2.5% to +3.4% | 70% | WP1b | **Hit**: +2.86% |
-| F22 | At `alphaHK` 0.1 the ball of radius 12 reads +1% to +5% and the ball of radius 24 reads -1% to +3.5% | 60% | WP1b | **Hit**: +1.73% and +0.21% |
+| F22 | At `alphaHK` 0.1 the ball of radius 12 reads +1% to +5% and the ball of radius 24 reads -1% to +3.5% | 60% | WP1b | **Hit**: +1.72% and +0.21% |
 | F23 | Ball of radius 24 at `alphaHK` 0.01 reads -9% to -2% | 60% | WP1b | **Hit**: -5.59% |
 | F24 | K4: at least nine of the twelve pairs change by under one point and the block (7, 15) pair does not, so `gateG2.verdict` reads `domain-change-above-one-point`, neither a pass nor a stop | 65% | WP1b | **Hit**: 10 of 12 pairs; block pair -1.32 points; verdict as forecast |
-| F25 | In unit tests on a pit and on grooves one and two layers thick no boundary pixel has negative exchange and none removes vapor without credit | 97% | WP1b unit tests | **Hit**: the identity tests on all four bodies and the per-body fill checks pass at `c47bf12` and `2105e7c` |
+| F25 | In unit tests on a pit and on grooves one and two layers thick no boundary pixel has negative exchange and none removes vapor without credit | 97% | WP1b unit tests | **Hit**: the identity tests on all four bodies and the per-body fill checks pass in the exact full suites at `c47bf12` and `c3f2512` |
 | F26 | K5, if it runs under that policy at `alphaHK` 0.1 on a ball that stays compact, meets its registered check, time to size within 10% | 65% | K5 under WP3 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
@@ -489,6 +489,11 @@ that opens it.
       `domain-change-above-one-point`; F18 to F25 hit, F26 open
       ([results](../../evidence/phase10-known-answer-balance-v1/README.md)).
 - [ ] One results page and one non-author review; the maker reads G2 again.
+      Page and review done 2026-11-30: the [results page](../../evidence/phase10-known-answer-balance-v1/README.md),
+      and the [review record](../../evidence/phase10-known-answer-balance-v1/review.md) in two parts
+      (the implementation before the rows; the page after them, on a third model), no blocker in
+      either. Exact `npm.cmd test` at `c3f2512` passed 267 files and 3319 tests, 23 skipped, exit 0.
+      Waiting on the maker: G2's reading, and the decisions under Open questions.
 
 Lessons and traps for whoever implements it (Rule 2):
 

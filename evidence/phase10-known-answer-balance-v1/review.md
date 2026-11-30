@@ -93,4 +93,50 @@ and verified byte for byte):
 
 ## Part 2 — the results page, after the rows
 
-Added in the commit after the one that first published the results page.
+**Who.** The results page was written on Claude Opus 5.5. The author launched workflow
+`wf_33f15edb-4ce` on commit `c3f2512`. It ran one reader on Claude Sonnet 5.5, a model that
+wrote no part of this package, with a fresh context, the authority texts named and the
+instruction to recompute the verdict from the row files rather than from the table. A second
+reader on Claude Sonnet 5.5, also with a fresh context, tried to refute each finding above note
+level. Both were read-only, ran no repository test or command, and wrote only in a scratch
+folder. An exact `npm.cmd test` ran on the same commit at the same time.
+
+**What the readers executed themselves** (scratch scripts, not retained in the repository):
+
+- Every single-total, transport and growth error of the 34 rows, from the lattice and reference
+  row files. All 136 compared fields of [`table.json`](table.json) agree to 4.4e-16. The v6
+  errors agree with the committed v6 table to 1e-12.
+- Criteria (a) to (c), the marks of F18 to F24, the G2 bands at the six marks on both totals
+  and the twelve K4 pairs, on the error and in free space. Every reading agrees with
+  [`acceptance.json`](acceptance.json).
+- The free-space transform, rebuilt from the reference fields with the table step's formula.
+- The aggregates the page and notes quote: sweep totals and ratios, summed wall time, longest
+  row, residual, divergence identity, smallest local exchange, identity residual, reference
+  standard error.
+- 170 numbers on the page and in the notes, each against the artifacts.
+
+**Findings and what was done.**
+
+| # | Finding | Level after the second reader | Disposition |
+|---|---|---|---|
+| 1 | F22's radius-12 value read +1.73%, a second rounding of +1.725%; the value is +1.7246% | should-fix | Fixed: +1.72%, on the page and in the plan |
+| 2 | The page's list of what the record leaves untested omitted slow-kinetics convergence on rounded surfaces, and said "beyond the unit tests" where the record says "beyond the identity" | should-fix | Fixed: the item is added, noting the `alphaHK` 0.01 balls as a measured instance; the record's wording restored |
+| 3 | The limits said another reference-body convention would move every error by the same relative amount; WP1 said the corresponding amount, which differs by row | should-fix | Fixed: WP1's wording, and that this record did not test it |
+| 4 | The half-cell-offset reading was carried over as settled, and read as covering spheroids and prisms although WP1 accounted for it on balls only | note | Fixed: attributed to WP1's accounting on balls, not re-tested here, an inference elsewhere |
+| 5 | The marked ball read +5.0% yet was banded recorded; its margin over the pass line is 0.004 points | note | Fixed: the cell shows +5.004% and the margin |
+| 6 | "Closer to its reference" could be read as evidence of a more physical policy | note | Fixed: (a) is called a guard, and a bullet says static-row agreement is not evidence of the more physical surface placement |
+| 7 | The notes stated as fact that the 3.3e-10 identity residual is the last sweep's change, and pointed to a final suite receipt that did not exist yet | note | Fixed: marked as an inference; the receipt now holds the run on `c3f2512` |
+
+No finding was a blocker: none changes a criterion, a forecast mark, a gate band or verdict,
+or a stated conclusion. The figures recomputed from the rows match the published ones.
+
+**Limits of part 2.**
+
+- The readers did not recompute the probe comparison from the probe's summary, did not re-run
+  the v6 bit-identity check or the restart proof, and did not review the implementation, which
+  part 1 covered.
+- Whether the row files were produced by the commands and commit they name was read from their
+  run blocks and the roster log, not re-run.
+- The second reader confirmed the findings it was given and recomputed one row itself; it did
+  not repeat the full recomputation.
+- The fixes made after part 2 were not reviewed again.

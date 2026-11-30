@@ -40,7 +40,9 @@ on the results page applies here.
   relaxation stops on, so it holds without a margin.
 - The rebuilt exchange matched the solver's reported exchange to 1.8e-9 or better on every row.
   The per-pixel balance, rebuilt from the stored field one sweep after the solver's last, holds
-  to 3.3e-10 of the candidate. That is the last sweep's change, not rounding.
+  to 3.3e-10 of the candidate. That is far above rounding, and is taken to be the last sweep's
+  change because the rebuild comes one sweep late (an inference; the unit tests check the
+  balance at the sweep itself to a few units in the last place).
 - The smallest local exchange of the last sweep is 3.3e-5, and positive. No cell has negative
   rebuilt exchange, no cell's area differs from the registered rule, and no row was refused or
   is missing.

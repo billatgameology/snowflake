@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1647,
- "totalBytes": 333317530,
+ "fileCount": 1648,
+ "totalBytes": 333479860,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -6391,8 +6391,8 @@
    "sha256": "1bc955db697d6b073a0def89d200df6c8263c57c2a338494c3d4307c1fc7cd5a"
   },
   "phase10-known-answer-balance-v1/README.md": {
-   "bytes": 10255,
-   "sha256": "65ac73599e0c83c686f1167d76d36747d6d1cb83da2e5a568a4b345e1c976913"
+   "bytes": 10999,
+   "sha256": "1dc6293b335adfcb7a2b90da3f4debd4743b0cd15d8a432716794061f737c4ac"
   },
   "phase10-known-answer-balance-v1/acceptance.json": {
    "bytes": 24144,
@@ -6431,8 +6431,8 @@
    "sha256": "8b17c0034907a3cb42e38c0cfdde7fd9878d539be1190e567f9ae6ac3b0af016"
   },
   "phase10-known-answer-balance-v1/notes.md": {
-   "bytes": 6855,
-   "sha256": "9ae8efb8f444caab1bde43916683a9b82b588db78753c352af23d4d847acb5ba"
+   "bytes": 7027,
+   "sha256": "0ebab2a1dbdbd433dbf54cd47bc0991f789e76eae969fa755506756b418202a6"
   },
   "phase10-known-answer-balance-v1/npm-test-c47bf12.log": {
    "bytes": 151193,
@@ -6443,8 +6443,8 @@
    "sha256": "b1006de2e8925eb29a8f2056dcf4427e85fe4daee068e2037799ead7a7296a20"
   },
   "phase10-known-answer-balance-v1/review.md": {
-   "bytes": 8635,
-   "sha256": "8f8f3812621f94e85c924330fa315390ec1b27344e235e98beaf1e901545c43b"
+   "bytes": 12536,
+   "sha256": "cc364991e836b31ca594ce3be117d92193afef086b30e39e87595dffbb83376e"
   },
   "phase10-known-answer-balance-v1/roster.log": {
    "bytes": 2654,
@@ -6591,8 +6591,12 @@
    "sha256": "a8c4bfc340568c0a9827f483ee73bc691dc54b7e251ccbf4eae018fb685671bd"
   },
   "phase10-known-answer-balance-v1/verification.json": {
-   "bytes": 1408,
-   "sha256": "b292178f566635c2a421ad5d635b07e4bdcbac8aeb3c6d3bfc7e93649c0ab5e0"
+   "bytes": 2664,
+   "sha256": "b38adb4419f087bbcb8b64db5b9da0f0413305d8bdabca2d0fbcb24b9b941e66"
+  },
+  "phase10-known-answer-balance-v1/npm-test-c3f2512.log": {
+   "bytes": 156257,
+   "sha256": "5fa86b8e6076170d6cce0032153056087373c1f1b071897d18d0fde31f6a77ba"
   }
  }
 }
