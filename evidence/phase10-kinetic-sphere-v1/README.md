@@ -2,7 +2,8 @@
 
 Phase 10 two-month program, work package WP2, gate G1. Development evidence only: no validation,
 held-out or physical-identification credit. Every number is copied from [`table.json`](table.json);
-the non-author review is in [`review.md`](review.md).
+the non-author review is in [`review.md`](review.md), and the fairness check, the numerical
+checks and the reproduction commands are in [`notes.md`](notes.md).
 
 ## Result
 
@@ -12,7 +13,8 @@ conduction alone score **87.45**. The plan's rule for gate G1 was: from 20 to 50
 becomes a named lead, under 5 the forecast is wrong, at 87 or above check the comparator. Both
 scores are in 20 to 50 at the stated central conditions. That reading is not robust: moving the six
 histories by one stated supersaturation or starting-radius range puts M1 prism at 17.0 to 17.5 or
-M1 basal at 63 to 72.
+M1 basal at 63 to 72. The reconciliation below also limits how much of the improvement can be
+read as surface kinetics.
 
 **Terms.** The score is Phase 9's, unchanged: per history, the mean squared difference between
 predicted and observed mass ratio (mass over starting mass) on whole seconds up to 499 s, then the
@@ -82,6 +84,41 @@ the continuum overpredicts it 5.2 times at 300 s against 1.8 to 2.8 for the othe
    stated maximum, is worth about 0.11 in these units on the six, so the smaller gaps are not
    resolved.
 
+## Reconciliation with the measuring group's own fits
+
+The 2020 reanalysis of these histories fits one constant coefficient per history to the **shape**
+of the scaled growth curve, the rate over its own time mean as a function of mass ratio. A constant
+factor on the rate cancels, so the stated supersaturation does not enter (accepted manuscript,
+Section 3b, lines 212 to 271). The scorer here fits the **absolute** rate at the stated
+supersaturation. The two methods give different answers.
+
+- They agree at the one value the paper prints: 0.008 ± 0.002 for the particle at -35.7 C that
+  starts at 10.3 µm. That is history 805a, where the constant here is 0.0094.
+- Elsewhere the paper's coefficients are larger. Read from the vector markers of its Figure 8
+  (reading error 1% to 2%; a separate pixel reading agrees within about 2%) they run from 0.026
+  to 0.17 for the histories between 7.5% and 17% and are 0.19 and 1.0 for the two at 4%, against
+  0.0041 to 0.0102 here. The paper states its range as 0.008 to unity, falling as supersaturation
+  rises (lines 357 to 358 and 417 to 421).
+- The table here shows the same signal. Fitted to each history alone, the plain multiplier matches
+  the shape better than the constant coefficient in all twelve histories at 17% and below, and the
+  constant matches better in three of the four at 28.6%.
+- So at 17% and below the shape of each history is closer to diffusion-limited growth than to
+  growth limited by a coefficient near 0.008, while the rate is about 40% to 50% of the continuum
+  rate. In a sphere model one number, the coefficient scaled by the particle's size, sets both
+  the rate and the shape, so the two readings conflict. Either the rate scale is biased in those
+  histories (the stated supersaturation, or the sphere and density assumptions), or the particles
+  are not spheres, in which case the paper notes that its shape method can read moderate kinetic
+  limitation as diffusion-limited growth. This comparison cannot tell which, so M1's match at 4%
+  is not evidence for M1. Only at 28.6% and -35.7 C do both methods point to a small coefficient,
+  0.008 to 0.04, where M1 gives 0.046 to 0.083 at the surface. This item is this record's
+  reading, not the paper's.
+- The stated conditions are not one consistent public set. For the three runs of July 16 the
+  2016 archive gives 16.15% supersaturation, the 2020 table 10.0% and the 2020 figures 10.7%; the
+  4% runs are plotted at 3.3%. The scorer used the 2020 table. Supersaturation was not measured
+  in these runs: the paper takes it from chamber theory with about 10% relative uncertainty, and
+  does not say the table's values were recomputed from the 2016 ones. Locators are in
+  [`research/phase10-wp2-source-currency.md`](../../research/phase10-wp2-source-currency.md).
+
 ## Forecasts, marked by the rules fixed before scoring (commit `35df3eb`)
 
 | # | Forecast | Outcome |
@@ -91,47 +128,15 @@ the continuum overpredicts it 5.2 times at 300 s against 1.8 to 2.8 for the othe
 | F3 | Held-out constants all in 0.008 to 0.0095, and the constant beats both M1 facets on at least 14 histories | **Miss**: 15 of 16 constants inside (0.00768 when 716d is held out); the constant wins on 15 of 16 (M1 prism wins on 724c) |
 | F4 | That constant scores below 0.6578183 on the six | **Hit**: 0.395429 (0.4418557 when fitted within the six only) |
 
-## Fairness check
-
-Charter §3.2 admits a comparison by a recorded fairness check. **What the experiment did:** single
-droplets frozen with Snomax were held in a button-electrode levitation diffusion chamber at -30.9
-to -35.7 C, at 4% to 28.6% ambient ice supersaturation inferred from the chamber calibration,
-starting at 5.8 to 12 µm radius. The pressures, 96.7 to 98.0 kPa, are per-run values with no stated
-uncertainty. The mass ratio is the normalized levitation voltage. Later work on the same chamber
-reports that such frozen droplets are likely polycrystalline
-([`research/harrison-2016.md`](../../research/harrison-2016.md), CUR-03). **What the sphere
-represents:** an equal-volume ice sphere growing by steady diffusion and heat conduction in still
-air, with one attachment coefficient over its whole surface. **What it cannot represent:** shape,
-facets with different kinetics, grain boundaries, changing density, the electric field. Effects it
-neglects (surface warming, gas-kinetic corrections, curvature, ventilation, radiation) are each
-about 1% of the rate or less by the review's estimates. **Admitted as** a scalar mass-history
-comparison. It predicts no facet or habit, it says nothing about single-crystal facets, and it
-cannot assign a misfit to the kinetics, to the stated conditions or to the particle's structure.
-
-## Checks and sensitivity
-
-- With the kinetic resistance set to zero the scorer reproduces the registered 87.45272 and all six
-  per-history values to seven digits, and the registered held-out multiplier score 0.6578183 with
-  its six multipliers. A test shows the continuum check fails when a registered value moves in its
-  last digit; the multiplier check uses the same comparison.
-- The rows are regenerated in memory from `harrison-2016.zip` by the registered Phase 8B producer
-  and must match the sixteen hashes in
-  [`phase8b-native-histories-v1`](../phase8b-native-histories-v1/records.jsonl). No row body is
-  written to disk or published. The table publishes residual summaries and two observed points per
-  history, the mass ratio at 300 s and at the end.
-- [`first-run-table.json`](first-run-table.json) is the first scoring run, written 57 seconds
-  after commit `35df3eb`. `table.json` is the fourth run. Its scores, forecast marks and gate
-  values equal the first run's; the later runs added only labelled blocks.
-- Flux convention: Phase 9's saturation pressure and molar mass move the M1 six-history scores to
-  43.53 and 29.46; multiplying `vKin` by Phase 9's 910 kg/m3 moves them to 43.43 and 29.36.
-- One stated range at a time, all six histories shifted together: the unfitted kinetic arms stay
-  between 15.30 and 76.96. Pressure has no stated range and was not varied.
-
 ## Limits
 
-- The measuring group's own fits to these cases, with a non-spherical model, give `alphaHK` from
-  0.008 to 1 ([`research/pokrifka-2020.md`](../../research/pokrifka-2020.md), INT-01). The sphere
-  constant here is not yet reconciled with them, and the literature check is still open (plan WP2).
+- The all-basal and all-prism spheres are this project's bracket for a fully faceted particle. M1
+  as published gives every non-faceted surface a coefficient of one, which for a rough frozen
+  droplet is the continuum arm. The M1 paper's own observations are photographs from -0.5 to
+  -24 C; it prints model curves without data points, attaches its exponential law to 0 to -30 C,
+  and calls its functional forms "completely ad hoc".
+- No published comparison of these histories with this barrier law was found in the literature
+  check of 2026-11-29.
 - Kinetics are used at 30.9 to 35.7 C below freezing, inside M1's registered 1 to 50 C domain.
   `core/src/libbrecht.ts` calls rows colder than the audited anchors the source model's
   prescription. The CAK barriers are interpolated between digitized anchors at 30 C and 50 C that
@@ -139,14 +144,3 @@ cannot assign a misfit to the kinetics, to the stated conditions or to the parti
   result is an independent validation.
 - The source's 5% estimated maximum relative error on the mass ratio is not propagated.
 - The fitted arms are descriptive. The constant and the free barrier identify no mechanism.
-
-## Reproduce
-
-```
-npm.cmd run assets:restore -- --collection research-private-freeze@2026-08-11 --to out/restores/research-private-freeze-2026-08-11
-node runner/src/phase10-kinetic-sphere-main.ts score --content-root out/restores/research-private-freeze-2026-08-11 --out <empty directory>
-```
-
-Code: `runner/src/phase10-kinetic-sphere.ts` and `runner/src/phase10-kinetic-sphere-main.ts`, with
-tests beside them in `runner/test/`; `table.json` records their hashes. Plan:
-[two-month program](../../docs/plans/phase10-two-month-program-nov30.md).

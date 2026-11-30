@@ -259,7 +259,12 @@ largest ratio of cell size to kinetic length that converges.
       prism capacitance, which is a published formula and may not be a closed form: the table says
       which (Westbrook, Hogan and Illingworth 2008, "The capacitance of pristine ice
       crystals and aggregate snowflakes"). Read the paper and transcribe its formula with locators
-      before coding. Check: flux within 5%.
+      before coding. Check: flux within 5%. Transcribed 2026-11-29 in
+      [`research/westbrook-2008.md`](../../research/westbrook-2008.md) from the third arXiv
+      version: the prism result is an empirical fit to Monte Carlo values, good to about 1 to 2%,
+      and its length `a` is half the corner-to-corner width of the hexagon. The check against the
+      journal article is still owed before the formula is frozen. The same record holds the exact
+      sphere, disc and spheroid forms for K1 and K2.
 - [ ] K4: K1 and K3 repeated in a domain 1.5 times larger. Check: change under 1%.
 - [ ] K5, after WP3's event-stepping step passes its convergence check: a ball growing from 6 to
       18 cells at constant `alphaHK`. Check: time to size within 10% of the radius history
@@ -299,7 +304,8 @@ largest ratio of cell size to kinetic length that converges.
 - [x] Record the fairness check for the levitation comparison in the results page before G1 is
       reported: what the experiment did, what the kinetic sphere represents and what it cannot.
       The amended charter §3.2 applies "each admitted by a recorded fairness check" to this
-      comparison too. Check: section present in the results page.
+      comparison too. Check: section present in the results page. It sits in `notes.md` beside the
+      page, which was split on 2026-11-29 to keep the page near two pages.
 - [x] Run all-basal and all-prism surfaces as the bracket, for M1, CAK and the no-dip set, with the
       Phase 9 transport constants. The three sets are reported as separate named arms and never
       pooled (charter §3.3, results from Nakaya-informed inputs). Check: G1 score table for the six registered histories by Dec 4.
@@ -307,12 +313,19 @@ largest ratio of cell size to kinetic length that converges.
       Check: table committed; all sixteen labelled development evidence.
 - [x] Add the descriptive baseline: one constant `alphaHK` fitted leave-one-history-out. Check:
       fold table committed beside the registered rescale score.
-- [ ] Reconcile with the measurement paper, which reports fitted `alphaHK` from 0.008 to 1 across
+- [x] Reconcile with the measurement paper, which reports fitted `alphaHK` from 0.008 to 1 across
       its heterogeneous cases, and search for an existing published comparison of these histories
-      with nucleation-limited kinetics. Check: both recorded in the note with locators.
+      with nucleation-limited kinetics. Check: both recorded in the note with locators. Done
+      2026-11-29: the results page has the reconciliation and
+      [`research/phase10-wp2-source-currency.md`](../../research/phase10-wp2-source-currency.md)
+      has the literature and source-currency check. The paper fits the shape of each growth curve,
+      so its coefficients do not depend on the stated supersaturation; the scorer fits the absolute
+      rate. The two agree only at 28.6%. No published comparison with the barrier law was found;
+      the measuring group compared the histories with a nucleation-limited law of another form.
 - [ ] Two-page note with scores, figure and limits (Snomax-frozen droplets, electric field,
       unobserved shape and crystal structure). Check: committed by Dec 11. The [results page](../../evidence/phase10-kinetic-sphere-v1/README.md)
-      of 2026-11-29 has the scores, the fairness check and the limits; the figure is still to add.
+      of 2026-11-29 has the scores, the reconciliation and the limits, with the fairness check in its
+      notes file; the figure is still to add.
 
 Verification of the WP2 code, 2026-11-29: exact `npm.cmd test` at clean `eda4a5c` on Node
 v24.13.1 exited 0 with 260 test files and 3176 tests passed, 23 skipped, in
@@ -357,10 +370,14 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       Growth from Water Vapor Using Cellular Automata", 2013, and "Incorporating Surface Diffusion
       into a Cellular Automata Model of Ice Growth from Water Vapor", arXiv 1509.08543) and write a
       one-page design note inside this plan: grid, surface classes, the rule for stepped surfaces,
-      far field, stepping. Check: note added here before any solver code.
+      far field, stepping. Check: note added here before any solver code. Status 2026-11-29: the
+      note is below, written from the 2015 paper and the 2008 arXiv precursor of the method. The
+      2013 journal paper (DOI 10.1155/2013/174806) was refused to automated download and is still
+      to be read; this box closes when it has been read and the note revised if needed. The shelf
+      file `1211.5555v1.pdf` is a different paper, not this one.
 - [ ] New package `solver-axi/`: float64, radius-and-height finite volumes with exact ring volumes
       and face areas, kinetics imported unchanged from `core/src/libbrecht.ts`, uniform fine cells
-      around the crystal and a stretched grid to at least 20 crystal radii, warm-started sparse
+      around the crystal and a stretched grid to at least 200 crystal radii ending in a monopole condition (design note), warm-started sparse
       solve, event stepping, no geometric hole-fill rule. Check: mass conserved to rounding.
 - [ ] Transport first, kinetics second (charter guardrail "Never physics ahead of the machinery").
       V1 sphere, static and growing, constant kinetics: 2% at 16 cells per
@@ -379,6 +396,81 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
 - [ ] If V4 does not converge with cells below the kinetic length, record it as a finding about
       facet-and-step lattice rules. January then holds WP2's note, WP8 and one question: which rule
       for stepped surfaces converges, tried first in two dimensions.
+
+#### WP4 design note (2026-11-29, session 1)
+
+Sources: the 2008 arXiv precursor of the cellular-automaton method
+([record](../../research/0807.2616v1.md)) and the 2015 surface-diffusion paper
+([record](../../research/1509.08543v1.md)). The 2013 journal paper between them is unread. Items
+marked *design* are this plan's choices, not the papers'.
+
+**What the reading settled.** Neither paper tests grid convergence. Each gives one cell size,
+about 0.15 µm, the kinetic length in air. The 2008 method gives every one-neighbour cell the slow
+facet coefficient, kink cells a constant (0.7, or the facet value over `sqrt(2)`) and deeper
+concave cells one. Its constant-coefficient sphere grows a few percent fast and its (12) surface
+about 8% faster than the facets, which the author calls an intrinsic anisotropy of the grid. The
+2015 paper says such purely local rules are wrong for stepped surfaces: by its tilt argument every
+terrace below a resolved step should take a coefficient near one, and the slow facet law survives
+only on the top terrace. It gives a step a reach counted in cells (10^4 in its worked example,
+where the rule is saturated near one) and fits its far-field value (2.5% at a 72 µm boundary for
+an experiment at 11%). These two papers supply a rule and no evidence that it converges.
+
+**Grid** (*design*). Radius and height. Ring-shaped finite volumes with exact volumes and face
+areas, a mirror plane at z = 0 and a no-flux axis. Uniform cells of one size in r and z around the
+crystal, then a geometrically stretched grid.
+
+**Far field** (*design*). The stretched grid runs to at least 200 crystal radii and ends in a
+monopole condition on `u = sigma - sigma_inf`: `du/dn = -(u/rho) * (rho_hat . n)`, with `rho` the
+distance from the crystal centre and `n` the outward normal. This is the monopole assumption of
+decision 0024 in differential form, so it needs no feedback from the total flux. A fixed value at
+20 radii over-supplies a sphere by 5.3%, the exact finite-shell factor `1/(1 - 1/20)`, more than
+twice the 2% mark of the V cases. The far-field value is the experiment's and is never fitted.
+Every V case still names its far field and is compared only with a reference under the same one.
+
+**Surface classes.** A boundary cell is an empty cell with a filled face neighbour. One filled
+neighbour in z only is basal-facing, one in r only is prism-facing, and filled neighbours in both
+directions make a kink cell.
+
+**Rule for stepped surfaces.** It has two parts.
+
+1. *Kinetics*, the 2015 rule in its saturated limit. The published facet law applies only on a
+   top terrace: a run of same-facing cells that ends on both sides at an outside edge, the axis or
+   the mirror plane. Every other boundary cell takes a coefficient of one: kink cells, deeper
+   concave cells, and terraces with a step rising from them. No mass moves along the surface, as
+   in that paper's base rule. The rule is stated by topology and not by a reach in cells, so its
+   statement does not change with the grid.
+2. *Geometry* (*design*). A staircase exposes more face area than the surface it stands for, by
+   the factor `|n_r| + |n_z|` for unit normal `n`. Off a facet the kinetic flux through each
+   exposed face is divided by that factor, with `n` from a local fit to the interface; on a facet
+   the factor is one. The sources' `1/sqrt(2)` on kink cells is this correction at 45 degrees
+   only. This plan's arithmetic: with it a (12) staircase still collects
+   `(1 + sqrt(2))/sqrt(5) = 1.08` times the true surface, which matches the 8% the 2008 paper
+   reports; the factor here removes it. V1 with a kinetics-limited sphere tests that.
+
+**Stepping.** As in the 2015 paper: after each converged field solve the solver advances exactly
+to the earliest cell completion, then reclassifies and re-solves from the previous field. Cells
+that complete within rounding of that time are completed together (*design*). No cell is filled
+past one, so there is no excess to move and no geometric hole-fill rule. If the finest V4 grid
+cannot finish in a few hours, several completions may share one solve, and the error of doing so
+is measured against exact stepping on the next coarser grid.
+
+**Why this may converge, and how it can fail** (*design reasoning, untested*). A facet advances
+one cell each time its fastest top-terrace cell fills and the rest of the layer follows at
+coefficient one. Both times scale with the cell height, so the facet velocity is the facet law at
+the point of highest surface supersaturation and does not depend on the cell size. A hollow starts
+where the supply at coefficient one cannot keep the layer up with that velocity. Five things can
+break this: the corner cell samples a field that still changes with the grid; the top-terrace test
+flips on single-cell noise; relief under one cell is invisible, so a slightly tilted surface is
+treated as a perfect facet (the 2015 paper states this limit); the area factor is wrong near
+corners; and the rule gives the floor of a hollow a coefficient of one however wide it is, as the
+source's does, where a physical reach (the surface diffusion length) would restore the facet law
+on a wide floor. V4 therefore reports length, radius and hollow depth on four grids, and hollow
+depth both with the reach unlimited and with a stated physical reach. If the two finest grids
+differ by more than 5%, the first suspect is the top-terrace test, and the fallback is the January
+narrowing in the list above.
+
+**Not covered.** Facet-width dependence of the barrier, surface diffusion as mass transport,
+curvature, and heat (WP6).
 
 ### WP5 — Resolved science on the axisymmetric solver (Dec 28 to Jan 22)
 
@@ -549,6 +641,36 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   date against the WP5 window, already fixed above. Its remaining items are applied here: gate
   rules G1 to G3 now read every outcome; K5 follows WP3 and reports with G4; 5d starts after WP6
   ends; WP3 records sweep counts and the mode; the WP8 cap is for the three items together.
+- **2026-11-29, source reading.** Six papers were read from local copies; four new records are
+  under `research/`. What changed:
+  - *The G1 lead is narrower than the gate reading suggests.* The measuring group's own fits use
+    curve shape and agree with the absolute-rate fits here only at 28.6% and -35.7 C. At 17% and
+    below the growth curves have a near-diffusion shape while the rate is about half the
+    continuum's, so on a sphere those histories do not test attachment kinetics, and M1's match
+    at 4% is not evidence for M1. WP5a should treat the 28.6% histories as the test of the
+    kinetics and the others as a test of the rate scale.
+  - *The stated conditions are not one consistent public set.* Two separate readings of the 2020
+    manuscript found no statement that the 2016 conditions were recomputed: five of seven run
+    families keep the 2016 archive value to rounding, and the table keeps 28.6% where the paper's
+    flat-plate value is 32.6%. The project's source records `research/pokrifka-2020.md` and
+    `research/harrison-2016.md` describe the table as corrected conditions on a revised
+    calibration. Those records are bound into Phase 8B and Phase 9 evidence, so they are not
+    edited here. The finding is in `research/phase10-wp2-source-currency.md`. A governed
+    correction of the records is owed before any later comparison leans on the stated
+    supersaturations; the 2016 paper's full text, which no reader could open, is the missing
+    source.
+  - *M1 at these temperatures is a prescription.* The M1 paper shows no barrier measurement, its
+    own observations stop at -24 C, and it gives every non-faceted surface a coefficient of one.
+  - *WP4:* the far field moves from 20 to 200 radii with a monopole condition, and the design note
+    under WP4 replaces the open question about the surface rule.
+  - *A wrong identification.* Session 1 took the shelf file `1211.5555v1.pdf` for the 2013
+    cellular-automaton paper. It is a different paper. The 2013 paper is still to be obtained.
+- **2026-11-29, downloads.** Under the maker's standing permission of that day ("you should have
+  all permission to download anything"), three papers were fetched from arXiv into the ignored
+  `research/` folder of this worktree, with their hashes in the tracked records:
+  `1509.08543v1`, `physics/0610038v3` and `0807.2616v1`. They are not on the NAS yet. They can
+  be fetched again from the recorded URLs, and NAS publication under the governed procedure
+  comes before this worktree is closed.
 
 ## Open questions
 
@@ -562,8 +684,8 @@ For the next session:
 
 - Has the remaining long run finished? WP0 depends on it. Not as of 2026-11-29 21:20 Pacific; see
   the first WP0 step.
-- Do Libbrecht's cellular-automaton papers report grid convergence for a facet-and-step rule? The
-  planning session could not read them.
+- Answered 2026-11-29 for the 2008 and 2015 papers: neither reports grid convergence for a
+  facet-and-step rule (WP4 design note). The 2013 paper is still unread.
 - What was the vapor source geometry in the supported-crystal experiments (WP5c fairness)?
-- Why does the measurement paper report fitted `alphaHK` up to 1 for heterogeneous cases when a
-  constant near 0.009 fits these sixteen histories?
+- Answered 2026-11-29: the measurement paper fits the shape of each growth curve and this
+  program fits the absolute rate; see the reconciliation on the WP2 results page.

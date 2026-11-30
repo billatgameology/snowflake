@@ -61,5 +61,12 @@ One non-author review, 2026-11-29, as the plan's operating rule 6 and AGENTS Rul
   the all-arm sensitivity block, the provenance block, the exported marking functions and their
   tests. The author checked that the final table reproduces every score, mark and gate value of
   the reviewed one.
+- Also made after the review, later on 2026-11-29 once the source papers had been read, and
+  likewise unreviewed by a non-author: the page's section "Reconciliation with the measuring
+  group's own fits", its two limits about M1 and the literature check, and the move of the
+  fairness check, numerical checks and commands into `notes.md`. No score, mark or table value
+  changed. The readings behind that section are in
+  [`research/phase10-wp2-source-currency.md`](../../research/phase10-wp2-source-currency.md),
+  which states their own provenance and limits.
 - The reviewers were the same model family as the author. The project's rule prefers a different
   model for gate reviews; a different vendor's model was not used.
