@@ -179,7 +179,8 @@ What it costs and risks:
 
 - About three weeks of instrument work before any new science, and December produces no new
   morphology result.
-- A second solver codebase to maintain and keep consistent with `core/`.
+- A third solver codebase, beside `solver-cpu` and `solver-gpu`, to maintain and keep consistent
+  with `core/`.
 - Axisymmetry gives up six-fold structure. Corners, branches and hexagonal faces stay with the 3D
   oracle, and axisymmetric results transfer to it only through the matched cross-check.
 - A surface rule built from facets and steps may not converge as cells shrink, because on a grid one
@@ -206,8 +207,8 @@ further fine-grid rows on the existing stepping.
   width-3 against width-4 binary split did not carry across, although the narrower-width advantage
   did. Near the timing boundary the deciding difference is a difference in stored partial fill of
   under a fifth of a cell (0.175 or 0.1875 cell between the 4.25 s and 4.50 s preparations)
-  followed by the hole-fill rule. A finer bisection would mostly locate a property of this
-  lattice. The remaining fine endpoints qualify the width contrast on one finer grid, and the plan
+  followed by the hole-fill rule. In the planning session's judgment, which is not a measured
+  result, a finer bisection would mostly locate a property of this lattice. The remaining fine endpoints qualify the width contrast on one finer grid, and the plan
   flags the choice for review if they reproduce the coarse width split.
 - **Fix and speed up the 3D oracle only:** cheap and included as WP3, but it cannot resolve the
   kinetic length at laboratory sizes and cannot represent a substrate, a needle or heat flow.
@@ -256,6 +257,12 @@ item or a word of the charter text.
   files. The item is unchanged.
 - Decision item 2 says one long run remains. Tracked records of November 26 show four fine rows
   running. On 2026-11-29 the process list showed one, and the other three rows had exit records.
+- Consequences said a second solver codebase; `solver-cpu` and `solver-gpu` already exist, so the
+  axisymmetric solver is the third. The Alternatives sentence about what a finer bisection would
+  locate is now labelled as judgment, as the plan labels it.
+- The sixth checker reported after the acceptance commit (251 statements in all: 147 confirmed,
+  103 imprecise or unsupported, one wrong, a gate date in the plan). Its two items for this
+  record are the two above.
 
 ## Authority this record does not supply
 

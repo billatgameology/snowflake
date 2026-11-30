@@ -16,8 +16,9 @@ From 2026-11-30 to 2027-01-31 Phase 10 exploration runs as one bounded program t
 numbers an outside scientist can check:
 
 1. the error of the 3D oracle's vapor transport against closed-form answers;
-2. the error of the published attachment kinetics, with nothing fitted, against measured growth
-   histories in the Phase 8B corpus;
+2. the error of the published attachment kinetics, unadjusted, against measured growth
+   histories in the Phase 8B corpus (a fitted arm, where one appears, is a labelled descriptive
+   baseline and is reported separately);
 3. the range of supersaturation over which a hollow survives a step down, on a grid that resolves
    the kinetic length, against a control grown at the lower value throughout.
 
@@ -34,8 +35,8 @@ same layer. At the interim observation of the four fine rows, which use a 5 s pr
 coarse width-3 against width-4 split between survival and loss did not carry across, although
 halving the timestep preserved the endpoint class in all 72 pairs
 ([review, November 26](phase10-review-nov26.md)).
-Each is a property of the instrument, so December changes the instrument and January asks the
-science questions. Once this lands, every later 3D result carries a stated numerical error, the
+Each is a property of the instrument, so December changes the instrument and runs the WP2 sphere
+comparison, and January asks the resolved-geometry science questions. Once this lands, every later 3D result carries a stated numerical error, the
 project has its first scores of the published attachment kinetics against measured growth
 histories (Phase 9 scored bulk-transfer rules on six of them and ran no solver), and the warm
 history lead is stated as a quantity a laboratory could test.
@@ -53,9 +54,9 @@ silently.
 
 | Gate | Date | Measured quantity | Rule |
 |---|---|---|---|
-| G1 | 2026-12-04 | Equal-history MSE of the M1 kinetic sphere on the six registered levitation histories | No threshold; this measures the model. From 20 to 50 the cold regime becomes a named lead. Under 5 the forecast below is wrong and the Phase 9 reading of this family is revised. At 87 or above, check the comparator before concluding anything. |
-| G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% in the diffusion-limited cases. Above 10% in any diffusion-limited case, stop 3D science for a repair of at most one week. |
-| G3 | 2026-12-18 | Wall-time ratio and field agreement of the accelerated oracle on three archived N64 rows | Field difference at most 1e-6 of the far-field value. A ratio of 10 or more opens WP8. Under 3, stop optimizing. |
+| G1 | 2026-12-04 | Equal-history MSE of the M1 kinetic sphere on the six registered levitation histories | No threshold; this measures the model. Both facet scores are read. From 20 to 50 the cold regime becomes a named lead. Under 5 the forecast below is wrong and the Phase 9 reading of this family is revised. At 87 or above, check the comparator before concluding anything. **Reported 2026-11-29: 43.61 and 29.55; the cold regime is a named lead** ([results page](../../evidence/phase10-kinetic-sphere-v1/README.md)). |
+| G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% at the marked resolutions of the diffusion-limited cases (K1 at 12 cells, K2 at 8 cells on the short axis, K3) and under 1% domain change in K4. Above 10% at a marked resolution, stop 3D science for a repair of at most one week. From 5% to 10%, no stop: the error is recorded and every later 3D result carries it. |
+| G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows | Field difference at most 1e-6 of the far-field value. A ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. |
 | G5 | 2027-01-15 | Each WP5 comparison | Fair and run with its score and grid error, or dropped by name. Unfinished comparisons are cut, not extended. 5d, which may run to Jan 22, is admitted or dropped by name at G5 and its score goes to G6. |
 | G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. |
@@ -78,7 +79,7 @@ histories, six supported-plate series at -15 C and four needle series at -5 C. I
 cell of 0.05 to 0.1 µm at crystal sizes of 100 µm is affordable; the same resolution in 3D is not.
 The source's own quantitative comparison used a two-dimensional cylindrical model with adjusted
 parameters ([extracts, section 8](../../research/libbrecht-papers-extracts.md)); this program runs
-that geometry with the published kinetics and adjusts nothing.
+that geometry with the published kinetics unadjusted in its primary arms.
 
 **Fixing the oracle is not an alternative to the new solver.** WP3 is cheap and makes 3D usable for
 the questions only 3D can answer. WP4 is what reaches measurements.
@@ -107,20 +108,20 @@ already contains the vapor-to-ice density ratio; that ice density is core's 930 
 910 kg/m3 Phase 9 uses for the particle. WP2 supersedes these forecasts with the registered
 scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 
-| # | Forecast | Confidence | Tested by |
-|---|---|---|---|
-| F1 | The M1 kinetic sphere scores 20 to 50 on the six registered histories, against 87.45272 for the continuum | 75% | WP2, G1 |
-| F2 | M1 prediction over measurement of the mass ratio at 300 s is 0.8 to 1.3 at 4% supersaturation and 1.5 to 2.3 at 17% and 28.6% | 80% | WP2 |
-| F3 | One constant `alphaHK`, fitted leave-one-history-out, lands between 0.008 and 0.0095 and beats M1 on at least 14 of the 16 histories | 80% | WP2 |
-| F4 | That constant also scores below 0.6578183, the registered leave-one-history-out rescale score (an equal-history MSE), on the six histories | 55% | WP2 |
-| F5 | The oracle's flux error is 1 to 5% for diffusion-limited shapes 12 cells in radius | 70% | WP1, G2 |
-| F6 | A kinetics-limited lattice ball (`alphaHK` 0.01) shows a flux bias of 10 to 40% | 65% | WP1 |
-| F7 | Accelerated relaxation needs 10 to 30 times fewer sweeps at N64 | 65% | WP3, G3 |
-| F8 | The axisymmetric solver passes V1–V3 at the stated marks | 85% | WP4 |
-| F9 | Hollow depth converges only at cells of 0.1 µm or smaller | 60% | WP4, G4 |
-| F10 | Faceted levitation runs land within 15% of the sphere bracket | 75% | WP5a |
-| F11 | A hollow deeper than its width survives a twofold step down in supersaturation | 60% | WP5b |
-| F12 | Neither M1 nor the no-dip set reproduces the onset of fast edge growth in the -15 C plates | 55% | WP5c |
+| # | Forecast | Confidence | Tested by | Outcome |
+|---|---|---|---|---|
+| F1 | The M1 kinetic sphere scores 20 to 50 on the six registered histories, against 87.45272 for the continuum | 75% | WP2, G1 | **Hit**, 2026-11-29: 43.61 (all basal) and 29.55 (all prism) |
+| F2 | M1 prediction over measurement of the mass ratio at 300 s is 0.8 to 1.3 at 4% supersaturation and 1.5 to 2.3 at 17% and 28.6% | 80% | WP2 | **Hit**: 16 of 16 values inside |
+| F3 | One constant `alphaHK`, fitted leave-one-history-out, lands between 0.008 and 0.0095 and beats M1 on at least 14 of the 16 histories | 80% | WP2 | **Miss**: fold constants 0.00768 to 0.00868, 15 of 16 inside; the constant beats both M1 facets on 15 of 16 |
+| F4 | That constant also scores below 0.6578183, the registered leave-one-history-out rescale score (an equal-history MSE), on the six histories | 55% | WP2 | **Hit**: 0.395429 |
+| F5 | The oracle's flux error is 1 to 5% for diffusion-limited shapes 12 cells in radius | 70% | WP1, G2 | open |
+| F6 | A kinetics-limited lattice ball (`alphaHK` 0.01) shows a flux bias of 10 to 40% | 65% | WP1 | open |
+| F7 | Accelerated relaxation needs 10 to 30 times fewer sweeps at N64 | 65% | WP3, G3 | open |
+| F8 | The axisymmetric solver passes V1–V3 at the stated marks | 85% | WP4 | open |
+| F9 | Hollow depth converges only at cells of 0.1 µm or smaller | 60% | WP4, G4 | open |
+| F10 | Faceted levitation runs land within 15% of the sphere bracket | 75% | WP5a | open |
+| F11 | A hollow deeper than its width survives a twofold step down in supersaturation | 60% | WP5b | open |
+| F12 | Neither M1 nor the no-dip set reproduces the onset of fast edge growth in the -15 C plates | 55% | WP5c | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -131,7 +132,7 @@ surface kinetics from a constant bias in the stated conditions.
 
 **Marking rules for F1–F4, fixed 2026-11-29 before any kinetic arm was scored.** The forecasts did
 not say which facet "the M1 sphere" means or how a range over several histories is judged. These
-rules were committed when the scorer had only reproduced the continuum value 87.45272:
+rules are commit `35df3eb`, made when the scorer had only reproduced the continuum value 87.45272:
 
 - F1 is a hit when both the all-basal and the all-prism M1 six-history scores lie in 20 to 50. If
   exactly one does, the outcome is recorded as split, with both numbers.
@@ -255,13 +256,16 @@ largest ratio of cell size to kinetic length that converges.
 - [ ] K2: oblate and prolate 4:1 lattice spheroids as perfect absorbers against closed-form
       capacitance. Check: flux within 5% at 8 cells on the short axis.
 - [ ] K3: hexagonal prisms of aspect ratio 0.25, 1 and 4 as perfect absorbers against the published
-      prism capacitance (Westbrook, Hogan and Illingworth 2008, "The capacitance of pristine ice
+      prism capacitance, which is a published formula and may not be a closed form: the table says
+      which (Westbrook, Hogan and Illingworth 2008, "The capacitance of pristine ice
       crystals and aggregate snowflakes"). Read the paper and transcribe its formula with locators
       before coding. Check: flux within 5%.
 - [ ] K4: K1 and K3 repeated in a domain 1.5 times larger. Check: change under 1%.
-- [ ] K5, after WP3: a ball growing from 6 to 18 cells at constant `alphaHK`. Check: time to size
-      within 10% of the exact radius history, with shape drift reported.
-- [ ] Commit the error table and one results page (K1–K4 by Dec 11, K5 by Dec 18).
+- [ ] K5, after WP3's event-stepping step passes its convergence check: a ball growing from 6 to
+      18 cells at constant `alphaHK`. Check: time to size within 10% of the radius history
+      integrated from the sphere reference's growth velocity, with shape drift reported.
+- [ ] Commit the error table and one results page (K1–K4 by Dec 11; K5 with the G4 table on
+      Dec 24). Check: page committed and pinned in `evidence/MANIFEST.json`.
 
 ### WP2 — Levitation histories on an exact kinetic sphere (Nov 30 to Dec 11)
 
@@ -278,7 +282,7 @@ largest ratio of cell size to kinetic length that converges.
       [the Phase 8B record](../../evidence/phase8b-native-histories-v1/records.jsonl) and the six
       match the Phase 9 launch manifest. Row bodies are never written to disk. The restored tree
       is declared scratch: it is an exact copy of an immutable NAS collection and may be deleted.
-- [ ] Add a kinetic-sphere comparator in a new file beside `runner/src/phase9-dbt-model.ts`,
+- [x] Add a kinetic-sphere comparator in a new file beside `runner/src/phase9-dbt-model.ts`,
       importing its exported transport helpers and leaving every frozen Phase 9 file and protocol
       untouched. The surface takes up mass at `4 * pi * r^2 * rhoIce * alphaHK(s) * vKin * s`,
       with `alphaHK` and `vKin` called unchanged from `core/src/libbrecht.ts`. Matching that to the
@@ -286,25 +290,29 @@ largest ratio of cell size to kinetic length that converges.
       `s * (1 + rhoIce * vKin * r * G * alphaHK(s)) = sigma` with `G = Rv + Rh`, and
       `dm/dt = 4 * pi * r * (sigma - s) / G`; same RK4 one-second grid as Phase 9. `vKin` already
       contains the vapor-to-ice density ratio, so it is multiplied by the ice density and never by
-      the vapor density. Planning-session checkpoint: for a 10.3 µm particle at -35.7 C and 97 kPa
+      the vapor density. Here `rhoIce` means core's `C_ICE * M_MOL`, 930 kg/m3, not Phase 9's 910
+      (Plan changes, kinetic flux convention). Planning-session checkpoint: for a 10.3 µm particle at -35.7 C and 97 kPa
       the number `rhoIce * vKin * r * G` is about 84. Check: with the kinetic resistance set to
-      zero it reproduces 87.45272 to seven digits.
-- [ ] Record the fairness check for the levitation comparison in the results page before G1 is
+      zero it reproduces 87.45272 to seven digits. Done 2026-11-29: reproduced, with all six
+      per-history values and the registered held-out multiplier score 0.6578183; the kinetic
+      number for that particle is 85.50612 under core's own saturation density.
+- [x] Record the fairness check for the levitation comparison in the results page before G1 is
       reported: what the experiment did, what the kinetic sphere represents and what it cannot.
       The amended charter §3.2 applies "each admitted by a recorded fairness check" to this
       comparison too. Check: section present in the results page.
-- [ ] Run all-basal and all-prism surfaces as the bracket, for M1, CAK and the no-dip set, with the
+- [x] Run all-basal and all-prism surfaces as the bracket, for M1, CAK and the no-dip set, with the
       Phase 9 transport constants. The three sets are reported as separate named arms and never
       pooled (charter §3.3, results from Nakaya-informed inputs). Check: G1 score table for the six registered histories by Dec 4.
-- [ ] Score once on the other ten histories, which Phase 9 left outside its 205–240 K domain.
+- [x] Score once on the other ten histories, which Phase 9 left outside its 205–240 K domain.
       Check: table committed; all sixteen labelled development evidence.
-- [ ] Add the descriptive baseline: one constant `alphaHK` fitted leave-one-history-out. Check:
+- [x] Add the descriptive baseline: one constant `alphaHK` fitted leave-one-history-out. Check:
       fold table committed beside the registered rescale score.
 - [ ] Reconcile with the measurement paper, which reports fitted `alphaHK` from 0.008 to 1 across
       its heterogeneous cases, and search for an existing published comparison of these histories
       with nucleation-limited kinetics. Check: both recorded in the note with locators.
 - [ ] Two-page note with scores, figure and limits (Snomax-frozen droplets, electric field,
-      unobserved shape and crystal structure). Check: committed by Dec 11.
+      unobserved shape and crystal structure). Check: committed by Dec 11. The [results page](../../evidence/phase10-kinetic-sphere-v1/README.md)
+      of 2026-11-29 has the scores, the fairness check and the limits; the figure is still to add.
 
 ### WP3 — Faster oracle with exact stepping (Dec 7 to Dec 18; needs 0063 and a further record)
 
@@ -331,9 +339,11 @@ largest ratio of cell size to kinetic length that converges.
 - [ ] Register, then repair, the rough-site zero-crossing failure. Check: a replay of the three
       retained failure checkpoints bound in the November 22 diagnosis passes, with the other checks
       that diagnosis lists under `futureChecks`; convergence tolerances are not relaxed.
+- [ ] Record the stepping and relaxation mode in every output. Check: a test fails when the
+      field is missing, and a comparison across different modes is refused unless it is named.
 - [ ] Acceptance on three archived N64 rows with the old stepping: field within 1e-6 of the
-      far-field value at matched states, same attachment order apart from ties, wall-time ratio
-      recorded. Check: G3 table committed by Dec 18.
+      far-field value at matched states, same attachment order apart from ties, sweep counts and
+      wall-time ratio recorded. Check: G3 table committed by Dec 18.
 
 ### WP4 — Axisymmetric reference solver (Nov 30 to Dec 24; code needs 0063)
 
@@ -356,7 +366,8 @@ largest ratio of cell size to kinetic length that converges.
 - [ ] V4 faceted column at -5 C with M1 at cells of 0.4, 0.2, 0.1 and 0.05 µm. Check: length,
       radius and hollow depth at a fixed time; converged if the two finest differ by under 5%.
 - [ ] V5 compact prism at the oracle's cell size against the 3D oracle. Check: mass growth within
-      10%.
+      10%. The V1 and V5 comparisons live in a verification harness or test that may import
+      `solver-cpu`; `solver-axi` source imports only `core`.
 - [ ] Options in trimming order if the build overruns: needle shaft and source plate go first, then
       heat. Mirror plane, ball seed and time-varying conditions are protected.
 - [ ] If V4 does not converge with cells below the kinetic length, record it as a finding about
@@ -380,7 +391,7 @@ experiment did. A comparison that fails is dropped by name, not approximated.
       runs only under its own decision record, as a labelled fitted rule with no physical
       identification, or it is dropped by name. The fairness check settles vapor source geometry and the substrate's thermal
       role first. Check: scores per arm, or the named drop.
-- [ ] 5d Needles at -5 C (Jan 8 to Jan 22), only if WP6 passes. Check: scores, or the named drop.
+- [ ] 5d Needles at -5 C (Jan 11 to Jan 22), only if WP6 passes. Check: scores, or the named drop.
 
 ### WP6 — Latent heat in the axisymmetric solver (Dec 28 to Jan 10)
 
@@ -390,13 +401,15 @@ experiment did. A comparison that fails is dropped by name, not approximated.
 
 ### WP7 — Write-ups, outside drafts and portfolio review (Jan 15 to Jan 31)
 
-- [ ] Results page per package, written as each package closes.
+- [ ] Results page per package, written as each package closes. Check: each page committed and
+      pinned in `evidence/MANIFEST.json`.
 - [ ] Portfolio review in the form the Phase 10 criterion requires, for the maker on Jan 29.
+      Check: review committed by 2027-01-29.
 - [ ] Two drafts for the maker to send or not: the Eq. 3.35 misprint note for the monograph's
       author, and the levitation comparison with shape questions for the group that measured it.
       Check: drafts exist; nothing is sent by an agent.
 
-### WP8 — Optional: questions only 3D can answer (Jan 4 to Jan 22; opens after G2 and G3 pass)
+### WP8 — Optional: questions only 3D can answer (Jan 4 to Jan 22; opens when G2 passes and the G3 ratio is 10 or more)
 
 - [ ] Before any WP8 run longer than one stage: repeat the uninterrupted against resumed
       equality witness in the event-stepping mode, or split the run into independently terminal
@@ -405,7 +418,9 @@ experiment did. A comparison that fails is dropped by name, not approximated.
       coarse and a fine grid.
 - [ ] The cold core-and-tip lead on a fine grid.
 - [ ] One matched case, hexagonal against cylindrical: effect of six-fold shape on mass growth and
-      hollow onset. Check: each within the 600 core-hour cap and the 72-hour limit.
+      hollow onset. Check: the three together within the 600 core-hour cap and each run within the
+      72-hour limit; roster, matched control, observable and endpoint registered in this plan
+      before launch.
 
 ## Out of scope
 
@@ -434,6 +449,8 @@ experiment did. A comparison that fails is dropped by name, not approximated.
   tests the timing boundary: all four use a 5 s preparation and vary width and seed thickness.
   The timestep is not the objection. Halving it preserved the endpoint class in all 72 pairs, and
   in the terminal readout every preparation run at more than one timestep ended in the same class.
+  (The nine-of-nine figure is the forecast issued before continuation; the six-of-nine figure is
+  the separate historical association between the group type and later survival.)
   What the timestep did change there is the path: at the 4.375 s preparation the tenth post-switch
   attachment group, the first after nine shared ones, was a 12-site axial group at the largest
   timestep and a 24-site lateral group at both finer ones. The proposed 4.46875 s rows were
@@ -471,9 +488,9 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   Phase 9 function inside its domain.
 - **2026-11-29, kinetic flux convention.** `vKin` is multiplied by core's own ice density
   (`C_ICE * M_MOL`, 930 kg/m3), so the product is the saturation vapor density times the molecular
-  speed. Phase 9's 910 kg/m3 belongs to the particle's mass and radius only. The plan called the
-  two densities a convention choice; multiplying `vKin` by 910 is a 2.2% error in the flux, and it
-  is reported only as a sensitivity.
+  speed. Phase 9's 910 kg/m3 belongs to the particle's mass and radius only. The plan did not
+  say which ice density multiplies `vKin`, and the kickoff brief called it a convention choice;
+  multiplying `vKin` by 910 is a 2.2% error in the flux, and it is reported only as a sensitivity.
 - **2026-11-29, forecast marking rules** added under the forecast table before any kinetic arm was
   scored.
 - **2026-11-29, fact-check corrections.** Read-only checkers (same model as this session, no
@@ -512,6 +529,20 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   kinetics before nucleation-limited kinetics in the axisymmetric solver; a recorded fairness
   check for the levitation comparison; and run registration inside this plan. G5 now says what
   happens to 5d, whose window ran a week past the gate.
+- **2026-11-29, G1 review.** The non-author review (Claude Opus 5.5, three agents, no shared
+  context; [record](../../evidence/phase10-kinetic-sphere-v1/review.md)) found no blocker and
+  reproduced the table independently. Changes it caused here: the marking rules inherit the
+  Phase 9 search's structure and tie rule only, since the constant is scanned on 500 log10
+  intervals against Phase 9's 256; the G1 rule, written for one score, is read on two as "20 to
+  50" and "under 5" needing both facet scores and "87 or above" triggered by either; forecast F2
+  selects its eight histories by name; and the G1 band is recorded as not robust to the stated
+  measurement ranges. The planning checkpoint "about 84" used Phase 9's saturation density; with
+  core's the number is 85.5.
+- **2026-11-29, last checker.** The sixth checker reported after the acceptance commit: 251
+  statements checked in all, 147 confirmed, 103 imprecise or unsupported and one wrong, the G5
+  date against the WP5 window, already fixed above. Its remaining items are applied here: gate
+  rules G1 to G3 now read every outcome; K5 follows WP3 and reports with G4; 5d starts after WP6
+  ends; WP3 records sweep counts and the mode; the WP8 cap is for the three items together.
 
 ## Open questions
 

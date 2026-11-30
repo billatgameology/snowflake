@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1473,
- "totalBytes": 331513721,
+ "fileCount": 1477,
+ "totalBytes": 331766098,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -5897,6 +5897,22 @@
   "hil-front-forecast-2026-11-26/terminal-checks.json": {
    "bytes": 2332,
    "sha256": "12493521577acae7b791c69839d03adc653f050c97aa3e4390c38e1e6d15339b"
+  },
+  "phase10-kinetic-sphere-v1/README.md": {
+   "bytes": 11095,
+   "sha256": "6b1c293c99b9dbe579a38f15e8a6d96af53f578d6c503abca433a615bfb97d6c"
+  },
+  "phase10-kinetic-sphere-v1/table.json": {
+   "bytes": 125794,
+   "sha256": "57057612fe165c9aae8e70fc80f053f2d95e98afb181ffe66273bc79869b1e9a"
+  },
+  "phase10-kinetic-sphere-v1/first-run-table.json": {
+   "bytes": 110839,
+   "sha256": "793f684f718a80eb8096dccfe08176b742ebeb44f5692c431207f8f0fe8851db"
+  },
+  "phase10-kinetic-sphere-v1/review.md": {
+   "bytes": 4649,
+   "sha256": "920e853dbe504f426cd54da8acc7a40fde6c01c0ea4c8fbb58aa2c963df1d2c3"
   }
  }
 }
