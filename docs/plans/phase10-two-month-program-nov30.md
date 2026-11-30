@@ -55,7 +55,7 @@ silently.
 | Gate | Date | Measured quantity | Rule |
 |---|---|---|---|
 | G1 | 2026-12-04 | Equal-history MSE of the M1 kinetic sphere on the six registered levitation histories | No threshold; this measures the model. Both facet scores are read. From 20 to 50 the cold regime becomes a named lead. Under 5 the forecast below is wrong and the Phase 9 reading of this family is revised. At 87 or above, check the comparator before concluding anything. **Reported 2026-11-29: 43.61 and 29.55; the cold regime is a named lead** ([results page](../../evidence/phase10-kinetic-sphere-v1/README.md)). |
-| G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% at the marked resolutions of the diffusion-limited cases (K1 at 12 cells, K2 at 8 cells on the short axis, K3) and under 1% domain change in K4. Above 10% at a marked resolution, stop 3D science for a repair of at most one week. From 5% to 10%, no stop: the error is recorded and every later 3D result carries it. |
+| G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% at the marked resolutions of the diffusion-limited cases (K1 at 12 cells, K2 at 8 cells on the short axis, K3) and under 1% domain change in K4. Above 10% at a marked resolution, stop 3D science for a repair of at most one week. From 5% to 10%, no stop: the error is recorded and every later 3D result carries it. Read on both totals of the [WP1 protocol](#wp1-protocol-registered-2026-11-30-before-any-harness-code-or-solve); the verdict at each mark is the worse of the two. |
 | G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows | Field difference at most 1e-6 of the far-field value. A ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. |
 | G5 | 2027-01-15 | Each WP5 comparison | Fair and run with its score and grid error, or dropped by name. Unfinished comparisons are cut, not extended. 5d, which may run to Jan 22, is admitted or dropped by name at G5 and its score goes to G6. |
@@ -122,6 +122,11 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F10 | Faceted levitation runs land within 15% of the sphere bracket | 75% | WP5a | open |
 | F11 | A hollow deeper than its width survives a twofold step down in supersaturation | 60% | WP5b | open |
 | F12 | Neither M1 nor the no-dip set reproduces the onset of fast edge growth in the -15 C plates | 55% | WP5c | open |
+| F13 | The transport total of the radius-12 ball at `alphaHK` 1 is 3% to 8% above its reference | 70% | WP1, G2 | open |
+| F14 | For that ball the growth total is 0.65 to 0.90 of the transport total | 70% | WP1, G2 | open |
+| F15 | At `alphaHK` 0.01 the radius-12 ball's transport total is 20% to 45% high and its growth total 5% to 20% low | 70% | WP1 | open |
+| F16 | In every K4 pair the transport error changes by under 1 percentage point | 75% | WP1, G2 | open |
+| F17 | The published prism fit is within 2% of this program's own Monte Carlo capacitance at the three marked aspect ratios | 80% | WP1 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -149,6 +154,20 @@ rules are commit `35df3eb`, made when the scorer had only reproduced the continu
   refinement and tie rule. The kinetic flux uses core's own saturation density
   (`C_ICE * M_MOL * vKin`). Results are reported with and without history 731b; the marks use all
   sixteen.
+
+**Marking rules for F5, F6 and F13–F17, fixed 2026-11-30 before any harness code or solve.** F5
+and F6 were written before the two totals of the WP1 protocol were known. Both are read on the
+transport total, and the growth total is recorded beside them. F13–F17 are session 1's, from the
+stencil arithmetic of the oracle map and the author, not from any solve.
+
+- F5 is a hit when the absolute error at each of the six marked diffusion-limited rows is from 1%
+  to 5%; otherwise a miss, with the count inside.
+- F6 is a hit when the radius-12 ball at `alphaHK` 0.01 is 10% to 40% from its reference in either
+  direction.
+- F13–F15 use the K1 rows in the base domain; bounds are inclusive. F15 is a hit only when both
+  parts hold.
+- F16 uses the transport total of all twelve K4 pairs.
+- F17 compares free-space values at the realized aspect ratios of the three marked prisms.
 
 ### Budget and limits
 
@@ -245,7 +264,8 @@ largest ratio of cell size to kinetic length that converges.
       with `testMode: true`. Check: the R26 hook-refusal tests and the runner-route test pass
       unmodified, and every harness artifact is labelled numerics verification and records the
       hook. Those tests cannot fail because of the harness, so the label and the gate review
-      are what guard the new path.
+      are what guard the new path. Path named 2026-11-30: `verification/known-answer/`, with
+      its tests in `solver-cpu/test/known-answer.test.ts` (protocol below).
 - [ ] Each K case names its far-field condition and shell radius. A finite-shell result is
       compared only with a reference under the same condition (for the sphere,
       `sphericalAnalytic` with the same shell radius), or the difference is reported as a named
@@ -254,7 +274,8 @@ largest ratio of cell size to kinetic length that converges.
       against `sphericalAnalytic`. Check: flux within 5% at 12 cells where diffusion limits growth,
       and error shrinking with radius. The 0.01 case has no pass mark; its bias is recorded.
 - [ ] K2: oblate and prolate 4:1 lattice spheroids as perfect absorbers against closed-form
-      capacitance. Check: flux within 5% at 8 cells on the short axis.
+      capacitance. Check: flux within 5% at 8 cells on the short axis. Read as a semi-axis
+      (protocol below).
 - [ ] K3: hexagonal prisms of aspect ratio 0.25, 1 and 4 as perfect absorbers against the published
       prism capacitance, which is a published formula and may not be a closed form: the table says
       which (Westbrook, Hogan and Illingworth 2008, "The capacitance of pristine ice
@@ -265,12 +286,110 @@ largest ratio of cell size to kinetic length that converges.
       and its length `a` is half the corner-to-corner width of the hexagon. The check against the
       journal article is still owed before the formula is frozen. The same record holds the exact
       sphere, disc and spheroid forms for K1 and K2.
-- [ ] K4: K1 and K3 repeated in a domain 1.5 times larger. Check: change under 1%.
+- [ ] K4: K1 and K3 repeated in a domain 1.5 times larger. Check: change under 1%. Judged on the
+      change of the same-condition error (protocol below).
 - [ ] K5, after WP3's event-stepping step passes its convergence check: a ball growing from 6 to
       18 cells at constant `alphaHK`. Check: time to size within 10% of the radius history
       integrated from the sphere reference's growth velocity, with shape drift reported.
 - [ ] Commit the error table and one results page (K1–K4 by Dec 11; K5 with the G4 table on
       Dec 24). Check: page committed and pinned in `evidence/MANIFEST.json`.
+
+#### WP1 protocol (registered 2026-11-30, before any harness code or solve)
+
+A read-only map of the oracle by six reader agents came first (workflow `wf_95a1e858-245`; nothing
+was run). Four of its findings change how WP1 is read, so they are fixed here before any number
+exists.
+
+**1. The oracle keeps two totals, and the code never asserts them equal.**
+
+- *Transport total.* The vapor that enters through the shell in one relaxation sweep, which at
+  convergence equals the vapor removed at the crystal surface (`surfaceExchangeDiagnostic`). One
+  sweep is `(3/14) dx^2 / D` of diffusion time and a site holds `(sqrt(3)/2) dx^3`, so the volume
+  rate is `(7/sqrt(3)) * x0M * vKinMS * dxM` times the per-sweep total. This conversion is the
+  harness's own, derived separately by two readers and the author; no project file states it.
+- *Growth total.* The kinetic demand `alphaHK * vKinMS * sigma_b / dxM` summed over boundary
+  cells, times the site volume. It is the solver's own `dV/dt` and it is what moves the interface.
+
+On a flat basal facet the two agree. On a flat prism facet the transport total is 4/3 of the
+growth total, because the boundary law and the fill rule use the cell spacing where the row
+spacing is `sqrt(3)/2` of it (derived from the stencil; no solver output yet). **G2 is read on
+both.** The transport total says whether the vapor field is right; the growth total is what every
+later 3D result moves by. The verdict at each marked resolution is the worse of the two.
+
+**2. What continuum body a lattice shape stands for.** The reference body has the volume of the
+attached sites: a sphere of that volume for a ball, the nominal spheroid scaled to that volume, and
+for a prism of hex radius `r` and `t` layers the hexagon of circumradius `sqrt(r^2 + r + 1/3)`
+cells with length `t` cells. The oracle imposes its boundary value on the first vapor layer, about
+half a cell outside that body. That offset is part of the measured error and is not tuned away.
+The nominal and boundary-layer sizes are recorded beside the reference size.
+
+**3. The shell is a hexagonal prism, so each reference solves the same cavity.** A first converged
+solve holds the shell at exactly the far-field value (confirmed in the code). The references are
+independent of the oracle:
+
+- *Cavity radius.* `R_eff = 1 / E[1/rho_exit]` for random walks from the centre of the empty
+  hexagonal prism to its wall (walk on spheres). For a centred sphere the flux in the cavity is
+  the concentric-shell formula with that radius, up to terms of sixth order in body size over
+  cavity size (this record's derivation). K1 uses `sphericalAnalytic` with `farRadiusM = R_eff`.
+- *Perfect absorbers* (K2, K3 and the K1p rows). The capacitance of the body inside the cavity,
+  from the same walk: the hit probability averaged over a sphere of radius `s` between body and
+  wall is `A + C/s`, so two radii give `C`. The cavity is sized so that its inscribed sphere is at
+  least 1.5 times the body's circumscribed sphere.
+- *Published forms* stay beside them: the exact spheroid forms and the prism fit of
+  [`research/westbrook-2008.md`](../../research/westbrook-2008.md), each with its far-field
+  correction named as the ratio of the Monte Carlo cavity value to the Monte Carlo free-space
+  value. The walk is validated against exact answers before use: a sphere in a sphere, spheroids
+  in free space and the unit cube's 0.6607.
+
+Each row carries its far field, cavity dimensions and `R_eff`. K4 is judged on the change of the
+same-condition error between the two domains, in percentage points, because the raw fixed-shell
+flux cannot agree to 1% between domains: the finite-shell factor alone moves it by roughly 10%.
+
+**4. Roster.** Surface policy `aggregate-hv-g1h1-v6`, domain `hexPrism` with odd dimensions and
+the body on the centre site, far field `dirichlet`, -15 C, supersaturation 0.01, 0.35 µm cells,
+`relaxTol` 1e-9, `divTol` 1e-7, no noise. `M` is the hex radius and half height of the domain in
+cells; the K4 domain is 1.5 times larger.
+
+| Case | Shape (cells) | Coefficient and pressure | `M` | K4 `M` | Hooks |
+|---|---|---|---|---|---|
+| K1 | balls of radius 6, 12, 24 | constant `alphaHK` 1, 0.1, 0.01 at 1 atm | 24, 40, 60 | 36, 60, 90 | coefficient, seed sites |
+| K1p | the same three balls | `alphaHK` 1 at 100 atm (perfect absorber) | 24, 40, 60 | none | coefficient, seed sites |
+| K2 | oblate 32:8 and prolate 8:32 (marked); 16:4 and 4:16 (coarser) | `alphaHK` 1 at 100 atm | 60; 30 | none | coefficient, seed sites |
+| K3 | prisms `(r, t)`: plate (25, 13), block (7, 15), column (7, 61) (marked); (13, 7), (3, 7), (3, 29) (coarser) | `alphaHK` 1 at 100 atm | 48, 24, 58; 28, 16, 28 | 72, 36, 87 | coefficient only |
+
+"8 cells on the short axis" is read as a semi-axis. At 100 atm the cell is about 240 kinetic
+lengths, so the surface value is under half a percent of the neighbouring value. Marked
+resolutions for G2: the radius-12 ball at `alphaHK` 1, the two marked spheroids and the three
+marked prisms.
+
+**5. Checks built into the harness.** Each is recomputed from the solver's public state, not taken
+from its report.
+
+- The override is the coefficient at every boundary cell; a cell that bypassed it fails the row.
+- The surface exchange is rebuilt with an independent copy of the smoother stencil and must match
+  the reported diagnostic.
+- Both convergence criteria are met at the tolerances above. A row that does not converge is
+  recorded as such and the tolerances stay.
+- Relaxation runs in chunks. A unit test shows that chunked calls, and a field saved and put back
+  into a fresh solver, reproduce one uninterrupted solve. A hooked solver refuses every resume
+  export, so this harness-owned staging is the only restart path; one real kill and restart of a
+  radius-12 row is recorded before any row longer than an hour starts.
+- Lattice rows, reference values and the final table are three separate commands, so no step
+  supplies both sides of its own comparison. The table step recomputes every error and mark.
+
+**6. Execution.** `node verification/known-answer/main.ts lattice <row> --out <dir>` for a lattice
+row, `... reference <row> --out <dir>` for its reference and `... table --in <dir> --out <file>`
+for the table. A lattice row restarted with the same command resumes from its last saved field.
+Rows run as separate single-threaded processes, at most eight at once, after the first radius-12
+row has given a measured cost; the actual concurrency and commands go in the results page.
+`main.ts` is the only file with file I/O and no test imports it, so the oracle package keeps no
+Node import in its source or tests. Run output goes to the ignored `out/phase10-known-answer/`;
+only the table and the results page go to `evidence/phase10-known-answer-v1/`. Estimate, not a
+measurement: 34 lattice rows, under 15 core-hours in all.
+
+Every artifact carries the label "numerics verification" and the hooks it used. None is evidence
+about attachment kinetics, morphology or agreement with measurement, and none counts toward the
+static check the August package refused (decision 0063 item 4).
 
 ### WP2 — Levitation histories on an exact kinetic sphere (Nov 30 to Dec 11)
 
@@ -671,6 +790,12 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   `1509.08543v1`, `physics/0610038v3` and `0807.2616v1`. They are not on the NAS yet. They can
   be fetched again from the recorded URLs, and NAS publication under the governed procedure
   comes before this worktree is closed.
+- **2026-11-30, WP1 protocol.** Registered under WP1 before any harness code: the harness path;
+  two totals in place of one "total vapor flux", with G2 read on both and decided by the worse;
+  the reference body and cavity; the roster; K2's short axis read as a semi-axis; K3's sizes; K4
+  judged on the change of the same-condition error. Reason: on a hexagonal-prism shell with two
+  unequal totals, the plan's single flux, its sphere reference "with the same shell radius" and
+  its 1% domain rule had no defined meaning. The 150 core-hour estimate for WP1 becomes about 15.
 
 ## Open questions
 
