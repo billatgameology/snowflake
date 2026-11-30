@@ -21,7 +21,9 @@ import { computeReference, type ReferenceRow } from "../../verification/known-an
 import {
   assembleLatticeRow,
   assembleTable,
+  expectedHooks,
   gateBandG2,
+  gateVerdictG2,
   joinRow,
   markForecasts,
   worseBand,
@@ -92,6 +94,30 @@ describe("known-answer shapes", () => {
   it("counts the balls the oracle map counted independently", () => {
     expect(shapeOffsets({ kind: "ball", radiusCells: 6 }).length).toBe(1027);
     expect(shapeOffsets({ kind: "ball", radiusCells: 12 }).length).toBe(8377);
+  });
+
+  it("counts the spheroids the reviewer counted with float Cartesian distances", () => {
+    // Symmetry alone cannot tell an oblate set from a prolate one; these counts can.
+    const count = (equatorialCells: number, polarCells: number): number =>
+      shapeOffsets({ kind: "spheroid", equatorialCells, polarCells }).length;
+    expect(count(8, 2)).toBe(581);
+    expect(count(2, 8)).toBe(155);
+    expect(count(32, 8)).toBe(39413);
+    expect(count(8, 32)).toBe(9905);
+    expect(count(16, 4)).toBe(4875);
+    expect(count(4, 16)).toBe(1245);
+    // Independent recount for one of them, with the Cartesian embedding written out here.
+    let brute = 0;
+    for (let dk = -3; dk <= 3; dk++) {
+      for (let dj = -12; dj <= 12; dj++) {
+        for (let di = -12; di <= 12; di++) {
+          const x = di + dj / 2;
+          const y = (dj * Math.sqrt(3)) / 2;
+          if ((x * x + y * y) / 64 + (dk * dk) / 4 <= 1 + 1e-12) brute++;
+        }
+      }
+    }
+    expect(brute).toBe(581);
   });
 
   it("gives each continuum body the volume of its sites", () => {
@@ -376,6 +402,25 @@ describe("known-answer static solve", () => {
     expect(placed / demanded).toBeCloseTo(1, 10);
   });
 
+  it("pins the growth total's conversion to that executed fill, with the constants written out", () => {
+    // A slip of sqrt(3)/2, 4/3 or 3/4 in the growth conversion would move the marked ball across
+    // a gate band, so the factor is tied here to what the solver deposits: fill placed per second
+    // times the site volume (sqrt(3)/2) dx^3, over every boundary cell.
+    const { built, totals } = solve(ball, 100_000);
+    const solver = built.solver;
+    const before = [...solver.boundaryCells()].map((cell) => solver.boundaryState(cell));
+    const report = solver.advanceSurface();
+    expect(report.deltaTimeSeconds as number).toBeGreaterThan(0);
+    const siteVolumeM3 = (Math.sqrt(3) / 2) * solver.dxM * solver.dxM * solver.dxM;
+    let fillPerSecond = 0;
+    for (const state of before) fillPerSecond += (state.alphaHKBoundary * solver.vKinMS * state.sigmaBoundary) / solver.dxM;
+    const volumeRate = fillPerSecond * siteVolumeM3;
+    expect(totals.growthVolumeRateM3PerS / volumeRate).toBeCloseTo(1, 12);
+    const capacitanceCells =
+      volumeRate / (4 * Math.PI * solver.x0M * solver.vKinMS * KNOWN_ANSWER_CONDITIONS.sigmaInfinity * solver.dxM);
+    expect(totals.growthCapacitanceCells / capacitanceCells).toBeCloseTo(1, 12);
+  });
+
   it("finds the same transport total in the far field as in the surface exchange", () => {
     // Independent of the per-sweep bookkeeping and of its conversion factor. Between the body and
     // the wall the field is sigma_inf - C*sigma_inf*(1/rho) + (terms that average to zero over
@@ -482,6 +527,8 @@ describe("known-answer table", () => {
     const joined = joinRow(lattice, reference);
     if ("problem" in joined) throw new Error(joined.problem);
     expect(joined.hooks).toEqual(["testAlphaOverride"]);
+    expect(joined.hooks).toEqual(expectedHooks(row));
+    expect(expectedHooks(knownAnswerCase("k1-ball6-a1"))).toEqual(["testAlphaOverride", "testExtraSeedSites"]);
     expect(joined.referenceKind).toBe("walk-in-cavity");
     expect(joined.transportError).toBe(joined.transportCapacitanceCells / joined.referenceCapacitanceCells - 1);
     expect(joined.growthError).toBe(joined.growthCapacitanceCells / joined.referenceCapacitanceCells - 1);
@@ -505,6 +552,31 @@ describe("known-answer table", () => {
       ["edited capacitance", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).totals!.transportCapacitanceCells *= 1.01; }), reference, /stored sums/],
       ["other reference", lattice, mutate(reference, (copy) => { (copy as Writable<ReferenceRow>).id = "k3-block-7-15"; }), /another id/],
       ["site count", lattice, mutate(reference, (copy) => { (copy as Writable<ReferenceRow>).siteCount += 1; }), /site count/],
+      // Loosened tolerances recorded in the row itself must not pass: the registered ones apply.
+      ["loosened tolerance", mutate(lattice, (copy) => {
+        (copy as Writable<LatticeRow>).conditions.relaxTol = 1e-3 as never;
+        (copy as Writable<LatticeRow>).relaxation.lastReport.residual = 1e-4;
+      }), reference, /registered/],
+      ["other pressure", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).solver.pressurePa = 101325; }), reference, /registered/],
+      ["other policy", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).solver.surfacePolicy = "aggregate-hv-g1h1-v5"; }), reference, /registered/],
+      ["residual above the registered tolerance", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).relaxation.lastReport.residual = 1e-8; }), reference, /residual/],
+      ["extra hook", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).hooks = ["testAlphaOverride", "testExtraSeedSites"]; }), reference, /hooks/],
+      ["schema", mutate(lattice, (copy) => { (copy as { schema: string }).schema = "other"; }), reference, /schema/],
+      // The stored difference fields are left small; the table recomputes them from the terms.
+      ["exchange term edited", mutate(lattice, (copy) => {
+        const totalsCopy = (copy as Writable<LatticeRow>).totals!;
+        totalsCopy.reportedExchangePerSweep *= 1.05;
+        (copy as Writable<LatticeRow>).relaxation.lastReport.surfaceExchangeDiagnostic = totalsCopy.reportedExchangePerSweep;
+      }), reference, /disagrees/],
+      ["injection term edited", mutate(lattice, (copy) => {
+        const totalsCopy = (copy as Writable<LatticeRow>).totals!;
+        totalsCopy.shellInjectionPerSweep *= 0.9;
+        (copy as Writable<LatticeRow>).relaxation.lastReport.shellClampDiagnostic = totalsCopy.shellInjectionPerSweep;
+      }), reference, /divergence/],
+      ["report differs from stored terms", mutate(lattice, (copy) => { (copy as Writable<LatticeRow>).relaxation.lastReport.surfaceExchangeDiagnostic! *= 1.05; }), reference, /relaxation report/],
+      ["cavity half height", lattice, mutate(reference, (copy) => { (copy as { cavity: { halfHeight: number } }).cavity.halfHeight += 1; }), /cavity/],
+      ["reference route", lattice, mutate(reference, (copy) => { (copy as Writable<ReferenceRow>).reference.kind = "sphere-analytic-with-cavity-radius"; }), /registered route/],
+      ["reference value edited", lattice, mutate(reference, (copy) => { (copy as Writable<ReferenceRow>).reference.capacitanceCells *= 1.01; }), /walk estimate/],
     ];
     for (const [name, badLattice, badReference, pattern] of refusals) {
       const joined = joinRow(badLattice, badReference);
@@ -521,6 +593,30 @@ describe("known-answer table", () => {
     expect(worseBand("pass", "recorded")).toBe("recorded");
     expect(worseBand("stop-for-repair", "pass")).toBe("stop-for-repair");
     expect(() => gateBandG2(Number.NaN)).toThrow();
+    // One verdict: null while incomplete; a domain change at or above one point is not a pass.
+    expect(gateVerdictG2(false, "pass", true)).toBeNull();
+    expect(gateVerdictG2(true, null, true)).toBeNull();
+    expect(gateVerdictG2(true, "pass", null)).toBeNull();
+    expect(gateVerdictG2(true, "pass", true)).toBe("pass");
+    expect(gateVerdictG2(true, "recorded", true)).toBe("recorded");
+    expect(gateVerdictG2(true, "pass", false)).toBe("domain-change-above-one-point");
+    expect(gateVerdictG2(true, "recorded", false)).toBe("domain-change-above-one-point");
+    expect(gateVerdictG2(true, "stop-for-repair", false)).toBe("stop-for-repair");
+  });
+
+  it("scores perfect-absorber balls against the walk and kinetic balls against the sphere reference", () => {
+    const options = { walkers: 20_000, seed: 5, epsilonCells: 1e-3 };
+    const absorberBall = computeReference(knownAnswerCase("k1p-ball6"), options);
+    expect(absorberBall.reference.kind).toBe("walk-in-cavity");
+    expect(absorberBall.reference.capacitanceCells).toBe(absorberBall.absorber!.inCavityByWalk.value);
+    // The sphere formula stays beside it as a cross-check, within the walk's error.
+    expect(absorberBall.sphere).not.toBeNull();
+    expect(
+      Math.abs(absorberBall.sphere!.seriesFormCapacitanceCells - absorberBall.reference.capacitanceCells),
+    ).toBeLessThan(5 * absorberBall.reference.standardErrorCells + 0.01);
+    const kineticBall = computeReference(knownAnswerCase("k1-ball6-a0p1"), options);
+    expect(kineticBall.reference.kind).toBe("sphere-analytic-with-cavity-radius");
+    expect(kineticBall.absorber).toBeNull();
   });
 
   it("reports an incomplete gate and unscored forecasts when rows are missing", () => {
@@ -578,6 +674,14 @@ describe("known-answer table", () => {
     expect(outcome(halfF15, twelve, "F6")).toBe("hit");
     const offF6 = [...inside.slice(0, 6), synthetic("k1-ball12-a0p01", 0.5, -0.1)];
     expect(outcome(offF6, twelve, "F6")).toBe("miss");
+    // F5 and F6 read the size of the error in either direction.
+    const negative = [...marked.map((id) => synthetic(id, -0.03, -0.2)), synthetic("k1-ball12-a0p01", -0.2, -0.1)];
+    expect(outcome(negative, twelve, "F5")).toBe("hit");
+    expect(outcome(negative, twelve, "F6")).toBe("hit");
+    expect(outcome(negative, twelve, "F13")).toBe("miss"); // F13 is signed: 3% to 8% above
+    const tooNegative = [...marked.map((id) => synthetic(id, -0.07, -0.2)), synthetic("k1-ball12-a0p01", -0.45, -0.1)];
+    expect(outcome(tooNegative, twelve, "F5")).toBe("miss");
+    expect(outcome(tooNegative, twelve, "F6")).toBe("miss");
     // F16 needs all twelve pairs, each under one point; F17 needs every prism within 2%.
     expect(outcome(inside, [...twelve.slice(1), pair(0.012)], "F16")).toBe("miss");
     expect(outcome(inside, twelve.slice(1), "F16")).toBe("not-scored");
@@ -608,6 +712,65 @@ describe("known-answer roster", () => {
       expect(row.pressurePa).toBe(base.pressurePa);
     }
     expect(() => knownAnswerCase("k9-nothing")).toThrow(/unknown/);
+  });
+
+  it("matches the plan's roster table entry by entry", () => {
+    // id, family, shape, constant alphaHK, pressure in atmospheres, domain extent, marked, K4 base.
+    const ball = (radiusCells: number) => ({ kind: "ball", radiusCells });
+    const spheroid = (equatorialCells: number, polarCells: number) => ({ kind: "spheroid", equatorialCells, polarCells });
+    const prism = (hexRadiusCells: number, layers: number) => ({ kind: "hexPrism", hexRadiusCells, layers });
+    const expected: ReadonlyArray<readonly [string, string, object, number, number, number, boolean, string | null]> = [
+      ["k1-ball6-a1", "K1", ball(6), 1, 1, 24, false, null],
+      ["k1-ball6-a1-k4", "K1", ball(6), 1, 1, 36, false, "k1-ball6-a1"],
+      ["k1-ball6-a0p1", "K1", ball(6), 0.1, 1, 24, false, null],
+      ["k1-ball6-a0p1-k4", "K1", ball(6), 0.1, 1, 36, false, "k1-ball6-a0p1"],
+      ["k1-ball6-a0p01", "K1", ball(6), 0.01, 1, 24, false, null],
+      ["k1-ball6-a0p01-k4", "K1", ball(6), 0.01, 1, 36, false, "k1-ball6-a0p01"],
+      ["k1p-ball6", "K1p", ball(6), 1, 100, 24, false, null],
+      ["k1-ball12-a1", "K1", ball(12), 1, 1, 40, true, null],
+      ["k1-ball12-a1-k4", "K1", ball(12), 1, 1, 60, false, "k1-ball12-a1"],
+      ["k1-ball12-a0p1", "K1", ball(12), 0.1, 1, 40, false, null],
+      ["k1-ball12-a0p1-k4", "K1", ball(12), 0.1, 1, 60, false, "k1-ball12-a0p1"],
+      ["k1-ball12-a0p01", "K1", ball(12), 0.01, 1, 40, false, null],
+      ["k1-ball12-a0p01-k4", "K1", ball(12), 0.01, 1, 60, false, "k1-ball12-a0p01"],
+      ["k1p-ball12", "K1p", ball(12), 1, 100, 40, false, null],
+      ["k1-ball24-a1", "K1", ball(24), 1, 1, 60, false, null],
+      ["k1-ball24-a1-k4", "K1", ball(24), 1, 1, 90, false, "k1-ball24-a1"],
+      ["k1-ball24-a0p1", "K1", ball(24), 0.1, 1, 60, false, null],
+      ["k1-ball24-a0p1-k4", "K1", ball(24), 0.1, 1, 90, false, "k1-ball24-a0p1"],
+      ["k1-ball24-a0p01", "K1", ball(24), 0.01, 1, 60, false, null],
+      ["k1-ball24-a0p01-k4", "K1", ball(24), 0.01, 1, 90, false, "k1-ball24-a0p01"],
+      ["k1p-ball24", "K1p", ball(24), 1, 100, 60, false, null],
+      ["k2-oblate-32-8", "K2", spheroid(32, 8), 1, 100, 60, true, null],
+      ["k2-prolate-8-32", "K2", spheroid(8, 32), 1, 100, 60, true, null],
+      ["k2-oblate-16-4", "K2", spheroid(16, 4), 1, 100, 30, false, null],
+      ["k2-prolate-4-16", "K2", spheroid(4, 16), 1, 100, 30, false, null],
+      ["k3-plate-25-13", "K3", prism(25, 13), 1, 100, 48, true, null],
+      ["k3-plate-25-13-k4", "K3", prism(25, 13), 1, 100, 72, false, "k3-plate-25-13"],
+      ["k3-block-7-15", "K3", prism(7, 15), 1, 100, 24, true, null],
+      ["k3-block-7-15-k4", "K3", prism(7, 15), 1, 100, 36, false, "k3-block-7-15"],
+      ["k3-column-7-61", "K3", prism(7, 61), 1, 100, 58, true, null],
+      ["k3-column-7-61-k4", "K3", prism(7, 61), 1, 100, 87, false, "k3-column-7-61"],
+      ["k3-plate-13-7", "K3", prism(13, 7), 1, 100, 28, false, null],
+      ["k3-block-3-7", "K3", prism(3, 7), 1, 100, 16, false, null],
+      ["k3-column-3-29", "K3", prism(3, 29), 1, 100, 28, false, null],
+    ];
+    expect(
+      KNOWN_ANSWER_CASES.map((row) => [
+        row.id,
+        row.family,
+        row.shape,
+        row.alphaHKConstant,
+        row.pressurePa / ONE_ATMOSPHERE_PA,
+        row.domainHalfExtent,
+        row.marked,
+        row.k4Of,
+      ]),
+    ).toEqual(expected);
+    // A perfect absorber is exactly a row at 100 atm with a coefficient of one.
+    for (const row of KNOWN_ANSWER_CASES) {
+      expect(row.perfectAbsorber).toBe(row.pressurePa === PERFECT_ABSORBER_PRESSURE_PA);
+    }
   });
 
   it("gives every perfect absorber a cavity whose inscribed sphere is 1.5 circumscribed radii", () => {

@@ -9,14 +9,18 @@
 //
 // Two totals are read from the converged state (plan, WP1 protocol item 1):
 //
-//  transport  the vapor the converged field delivers to the body. One smoother sweep moves
-//             (1/7) of the difference along each in-plane bond and (3/14) along each vertical
-//             bond, which is a diffusion step of (3/14) dx^2, and a site holds (sqrt(3)/2) dx^3.
-//             The sum over boundary cells of (smoothed value - imposed value) is therefore
-//             (sqrt(3)/7) / dx times the closed-surface integral of grad(sigma): a property of
-//             the converged field, with no physical time in it.
+//  transport  the vapor the converged field delivers to the body. One smoother sweep is an
+//             in-plane pass, (1/7) of the difference along each in-plane bond, followed by a
+//             vertical pass on that result, (3/14) along each vertical bond. Composed, the two
+//             are an isotropic diffusion step of (3/14) dx^2 at second order (the cross term is
+//             fourth order), and a site holds (sqrt(3)/2) dx^3. The sum over boundary cells of
+//             (smoothed value - imposed value) is therefore (sqrt(3)/7) / dx times the
+//             closed-surface integral of grad(sigma): a property of the converged field, with
+//             no physical time in it. It equals the strength of the field's 1/rho term.
 //  growth     the kinetic demand alphaHK * vKin * sigma_b / dx summed over boundary cells, times
-//             the site volume: the solver's own dV/dt, the quantity that moves the interface.
+//             the site volume: the volume rate the interface update credits, before clipping
+//             and hole filling. It is NOT the vapor the field removes; the two are equal only on
+//             an infinite flat basal facet (and differ by 4/3 on an infinite flat prism facet).
 //
 // Both are reported as a capacitance in cells, C = (volume rate) / (4 pi x0 vKin sigmaInfinity dx),
 // so that a perfect-absorber sphere of radius R cells in free space would read R.

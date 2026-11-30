@@ -3,17 +3,16 @@
 // row, recomputes every capacitance from the raw sums, every error, and every gate and forecast
 // mark, by the rules the plan fixed in fd64ff3 before any of this code existed. Pure module.
 
-import type { Dims } from "@vcc/core";
+import { kineticLength, vKin, type Dims } from "@vcc/core";
 import type { RelaxationReport } from "@vcc/solver-cpu";
 import { KNOWN_ANSWER_CASES, type KnownAnswerCase } from "./cases.ts";
 import type { ReferenceRow } from "./reference.ts";
 import { freeSpaceFromCavity } from "./references.ts";
-import { SITE_VOLUME_CELLS } from "./shapes.ts";
+import { shapeOffsets } from "./shapes.ts";
 import {
   KNOWN_ANSWER_CLAIM_BOUNDARY,
   KNOWN_ANSWER_CONDITIONS,
   KNOWN_ANSWER_LABEL,
-  TRANSPORT_FACTOR,
   type BuiltCase,
   type KnownAnswerHook,
   type RelaxationOutcome,
@@ -125,6 +124,23 @@ export function gateBandG2(absoluteError: number): GateBand {
   return "stop-for-repair";
 }
 
+export type GateVerdictG2 = GateBand | "domain-change-above-one-point";
+
+/**
+ * G2's reading by the registered rule, or null while the table is incomplete: the worst band of
+ * the six marks, except that marks without a stop but with a K4 pair at or above one percentage
+ * point read "domain-change-above-one-point", which is not a pass.
+ */
+export function gateVerdictG2(
+  complete: boolean,
+  worstBand: GateBand | null,
+  k4AllWithinOnePoint: boolean | null,
+): GateVerdictG2 | null {
+  if (!complete || worstBand === null || k4AllWithinOnePoint === null) return null;
+  if (worstBand === "stop-for-repair" || k4AllWithinOnePoint) return worstBand;
+  return "domain-change-above-one-point";
+}
+
 const BAND_ORDER: readonly GateBand[] = ["pass", "recorded", "stop-for-repair"];
 export function worseBand(left: GateBand, right: GateBand): GateBand {
   return BAND_ORDER.indexOf(left) >= BAND_ORDER.indexOf(right) ? left : right;
@@ -172,6 +188,8 @@ export interface TableRow {
     readonly farFieldCorrection: number;
     readonly publishedKind: string;
     readonly neglectedKineticFraction: number;
+    /** Balls only: the concentric-shell formula with the cavity radius over the walk value. */
+    readonly sphereFormulaOverWalkInCavity: number | null;
   };
 }
 
@@ -180,61 +198,152 @@ export interface RowProblem {
   readonly problem: string;
 }
 
-function recomputedCapacitances(lattice: LatticeRow): { transport: number; growth: number } {
-  const totals = lattice.totals as StaticReadout;
-  const sigmaInfinity = lattice.solver.sigmaInfinity;
-  const ratio = lattice.solver.dxM / lattice.solver.x0M;
-  return {
-    transport: totals.transportPerSweep / (TRANSPORT_FACTOR * 4 * Math.PI * sigmaInfinity),
-    growth: (SITE_VOLUME_CELLS * ratio * totals.alphaHKSigmaSum) / (4 * Math.PI * sigmaInfinity),
-  };
-}
-
 function sameWithin(left: number, right: number, relative: number): boolean {
   return Math.abs(left - right) <= relative * Math.max(Math.abs(left), Math.abs(right));
 }
 
-/** Join one lattice row with its reference row, or say why the pair cannot be scored. */
+/** Hooks a row of this shape must have used: the seed-site hook is needed for every shape but a prism. */
+export function expectedHooks(row: KnownAnswerCase): readonly KnownAnswerHook[] {
+  return row.shape.kind === "hexPrism" ? ["testAlphaOverride"] : ["testAlphaOverride", "testExtraSeedSites"];
+}
+
+/**
+ * Join one lattice row with its reference row, or say why the pair cannot be scored.
+ *
+ * Nothing is taken on the producer's word where the row stores what is needed to recompute it:
+ * the conditions are compared with the registered ones (not with the row's own copy), the
+ * physical constants come from core, the site count from the roster's shape, the exchange
+ * agreement and the divergence identity from the stored per-sweep terms, and both capacitances
+ * from the stored sums with constants written out here. Two things cannot be recomputed from a
+ * row and stay the producer's: the residual of the last sweep and the count of boundary cells
+ * where the coefficient override was bypassed.
+ */
 export function joinRow(lattice: LatticeRow, reference: ReferenceRow): TableRow | RowProblem {
   const id = lattice.id;
   const fail = (problem: string): RowProblem => ({ id, problem });
   if (reference.id !== id) return fail("reference row belongs to another id");
+  if (
+    lattice.schema !== "phase10-known-answer-lattice-v1" ||
+    reference.schema !== "phase10-known-answer-reference-v1"
+  ) {
+    return fail("schema is missing or unknown");
+  }
   const registered = KNOWN_ANSWER_CASES.find((row) => row.id === id);
   if (registered === undefined) return fail("row is not in the registered roster");
   if (JSON.stringify(lattice.case) !== JSON.stringify(registered)) return fail("lattice row's case differs from the roster");
   if (lattice.label !== KNOWN_ANSWER_LABEL || reference.label !== KNOWN_ANSWER_LABEL) return fail("label is missing");
-  if (lattice.testMode !== true || lattice.hooks.length === 0) return fail("hooks are not recorded");
-  if (!lattice.relaxation.converged || lattice.totals === null) return fail("lattice solve did not converge");
-  const totals = lattice.totals;
-  if (totals.overrideBypassedCells !== 0) return fail("the constant coefficient was bypassed at a boundary cell");
-  if (!(totals.exchangeRelativeDifference < EXCHANGE_AGREEMENT_LIMIT)) {
-    return fail("rebuilt exchange disagrees with the solver's diagnostic");
+  if (lattice.testMode !== true || JSON.stringify(lattice.hooks) !== JSON.stringify(expectedHooks(registered))) {
+    return fail("hooks are not the ones this row's shape needs");
   }
-  if (!(totals.divergenceRecomputed < lattice.conditions.divTol)) return fail("divergence identity not met");
-  const residual = lattice.relaxation.lastReport.residual;
-  if (residual === null || !(residual < lattice.conditions.relaxTol)) return fail("residual criterion not met");
-  if (lattice.solver.hexRadius !== registered.domainHalfExtent || lattice.solver.zHalfExtent !== registered.domainHalfExtent) {
+
+  // Registered conditions, not the row's own copy of them.
+  const conditions = KNOWN_ANSWER_CONDITIONS;
+  if (JSON.stringify(lattice.conditions) !== JSON.stringify(conditions)) {
+    return fail("recorded conditions differ from the registered ones");
+  }
+  const dxM = conditions.dxUm * 1e-6;
+  const x0M = kineticLength(conditions.tempC, registered.pressurePa);
+  const solver = lattice.solver;
+  if (
+    solver.surfacePolicy !== conditions.surfacePolicy ||
+    solver.sigmaInfinity !== conditions.sigmaInfinity ||
+    solver.pressurePa !== registered.pressurePa ||
+    !sameWithin(solver.dxM, dxM, 1e-12) ||
+    !sameWithin(solver.x0M, x0M, 1e-12) ||
+    !sameWithin(solver.vKinMS, vKin(conditions.tempC), 1e-12)
+  ) {
+    return fail("recorded solver conditions differ from the registered ones");
+  }
+  if (solver.hexRadius !== registered.domainHalfExtent || solver.zHalfExtent !== registered.domainHalfExtent) {
     return fail("domain extent differs from the roster");
   }
-  if (lattice.solver.farField !== "dirichlet" || lattice.solver.domain !== "hexPrism") return fail("far field or domain differs");
-  if (reference.siteCount !== totals.attachedSites) return fail("reference and lattice disagree on the site count");
-  if (reference.cavity.kind !== "hexPrism" || reference.cavity.circumradius !== registered.domainHalfExtent) {
+  if (solver.farField !== conditions.farField || solver.domain !== conditions.domain) return fail("far field or domain differs");
+
+  if (!lattice.relaxation.converged || lattice.totals === null) return fail("lattice solve did not converge");
+  const totals = lattice.totals;
+  const report = lattice.relaxation.lastReport;
+  if (totals.overrideBypassedCells !== 0) return fail("the constant coefficient was bypassed at a boundary cell");
+  if (
+    report.surfaceExchangeDiagnostic !== totals.reportedExchangePerSweep ||
+    report.shellClampDiagnostic !== totals.shellInjectionPerSweep ||
+    report.smootherDriftDiagnostic !== totals.smootherDriftPerSweep
+  ) {
+    return fail("stored per-sweep terms differ from the relaxation report");
+  }
+  // Recomputed from the stored terms with the solver's own formulas; the stored copies of the
+  // two differences must pass as well.
+  const exchange = totals.reportedExchangePerSweep;
+  const exchangeDifference = Math.abs(totals.transportPerSweep - exchange) / Math.abs(exchange);
+  const divergence =
+    Math.abs(totals.shellInjectionPerSweep + totals.smootherDriftPerSweep - exchange) /
+    Math.max(Math.abs(exchange), 1e-300);
+  if (!(exchangeDifference < EXCHANGE_AGREEMENT_LIMIT) || !(totals.exchangeRelativeDifference < EXCHANGE_AGREEMENT_LIMIT)) {
+    return fail("rebuilt exchange disagrees with the solver's diagnostic");
+  }
+  if (
+    !(divergence < conditions.divTol) ||
+    !(totals.divergenceRecomputed < conditions.divTol) ||
+    report.divergenceResidual === null ||
+    !(report.divergenceResidual < conditions.divTol)
+  ) {
+    return fail("divergence identity not met");
+  }
+  const residual = report.residual;
+  if (residual === null || !(residual < conditions.relaxTol)) return fail("residual criterion not met");
+
+  const siteCount = shapeOffsets(registered.shape).length;
+  if (totals.attachedSites !== siteCount || reference.siteCount !== siteCount) {
+    return fail("site count differs from the roster's shape");
+  }
+  const cavity = reference.cavity;
+  if (
+    cavity.kind !== "hexPrism" ||
+    cavity.circumradius !== registered.domainHalfExtent ||
+    cavity.halfHeight !== registered.domainHalfExtent
+  ) {
     return fail("reference cavity differs from the lattice domain");
   }
-  const recomputed = recomputedCapacitances(lattice);
+
+  // Both capacitances from the stored sums. The constants are written out here, not imported
+  // from the producer: one sweep diffuses (3/14) dx^2 and a site holds (sqrt(3)/2) dx^3.
+  const siteVolumeCells = Math.sqrt(3) / 2;
+  const transportFactor = 3 / 14 / siteVolumeCells;
+  const ratio = dxM / x0M;
+  const fourPiSigma = 4 * Math.PI * conditions.sigmaInfinity;
+  const recomputed = {
+    transport: totals.transportPerSweep / (transportFactor * fourPiSigma),
+    growth: (siteVolumeCells * ratio * totals.alphaHKSigmaSum) / fourPiSigma,
+  };
   if (
     !sameWithin(recomputed.transport, totals.transportCapacitanceCells, 1e-12) ||
     !sameWithin(recomputed.growth, totals.growthCapacitanceCells, 1e-12)
   ) {
     return fail("stored capacitances do not follow from the stored sums");
   }
+
+  // The registered reference route (protocol item 3), tied to the raw field it comes from.
+  const absorber = reference.absorber;
+  const sphere = reference.sphere;
+  const expectedKind = registered.perfectAbsorber ? "walk-in-cavity" : "sphere-analytic-with-cavity-radius";
+  if (reference.reference.kind !== expectedKind) return fail("reference is not on the registered route for this row");
+  let freeReference: number;
+  if (registered.perfectAbsorber) {
+    if (absorber === null) return fail("perfect-absorber row lacks its walk reference");
+    if (reference.reference.capacitanceCells !== absorber.inCavityByWalk.value) {
+      return fail("reference value differs from its walk estimate");
+    }
+    freeReference = absorber.freeSpaceByWalk.value;
+  } else {
+    if (sphere === null) return fail("finite-kinetics row lacks its sphere reference");
+    const fromVolumeRate =
+      sphere.volumeRateM3PerS / (4 * Math.PI * x0M * vKin(conditions.tempC) * conditions.sigmaInfinity * dxM);
+    if (!sameWithin(reference.reference.capacitanceCells, fromVolumeRate, 1e-12)) {
+      return fail("reference value differs from its sphere volume rate");
+    }
+    freeReference = sphere.freeSpaceCapacitanceCells;
+  }
   const referenceCapacitance = reference.reference.capacitanceCells;
   const cavityRadius = reference.cavityRadius.value;
-  const freeReference =
-    reference.sphere !== null
-      ? reference.sphere.freeSpaceCapacitanceCells
-      : (reference.absorber as NonNullable<ReferenceRow["absorber"]>).freeSpaceByWalk.value;
-  const absorber = reference.absorber;
   // The cavity acts on the vapor field, so it is removed from the transport total. The growth
   // total is not a field quantity; in free space it follows from the measured ratio of the two.
   const freeSpaceTransportRatio = freeSpaceFromCavity(recomputed.transport, cavityRadius) / freeReference;
@@ -249,7 +358,7 @@ export function joinRow(lattice: LatticeRow, reference: ReferenceRow): TableRow 
     domainHalfExtentCells: registered.domainHalfExtent,
     cavityRadiusCells: cavityRadius,
     cavityRadiusStandardErrorCells: reference.cavityRadius.standardError,
-    cellOverKineticLength: lattice.solver.dxM / lattice.solver.x0M,
+    cellOverKineticLength: ratio,
     alphaHKConstant: registered.alphaHKConstant,
     referenceKind: reference.reference.kind,
     referenceCapacitanceCells: referenceCapacitance,
@@ -267,9 +376,9 @@ export function joinRow(lattice: LatticeRow, reference: ReferenceRow): TableRow 
     referenceBody: reference.body,
     sweeps: lattice.relaxation.totalSweeps,
     residual,
-    divergence: totals.divergenceRecomputed,
+    divergence,
     wallSeconds: lattice.run.wallSeconds,
-    exchangeRelativeDifference: totals.exchangeRelativeDifference,
+    exchangeRelativeDifference: exchangeDifference,
     referenceChecks:
       absorber === null
         ? null
@@ -282,6 +391,8 @@ export function joinRow(lattice: LatticeRow, reference: ReferenceRow): TableRow 
             farFieldCorrection: absorber.farFieldCorrection,
             publishedKind: absorber.publishedKind,
             neglectedKineticFraction: absorber.neglectedKineticFraction,
+            sphereFormulaOverWalkInCavity:
+              sphere === null ? null : sphere.seriesFormCapacitanceCells / absorber.inCavityByWalk.value,
           },
   };
 }
@@ -324,7 +435,14 @@ export interface KnownAnswerTable {
       readonly band: GateBand;
     }>;
     readonly k4AllWithinOnePoint: boolean | null;
+    /** Worst band over the six marks; null unless all six are present. */
     readonly worstBand: GateBand | null;
+    /**
+     * The gate reading by the registered rule, null unless the table is complete: the worst band
+     * of the marks, except that a clean set of marks with a K4 pair at or above one point is
+     * "domain-change-above-one-point" and not a pass.
+     */
+    readonly verdict: GateVerdictG2 | null;
     readonly complete: boolean;
   };
   readonly forecasts: readonly ForecastMark[];
@@ -494,6 +612,8 @@ export function assembleTable(
   });
   const expectedPairs = KNOWN_ANSWER_CASES.filter((row) => row.k4Of !== null).length;
   const complete = marks.length === markedIds.length && k4.length === expectedPairs && problems.length === 0;
+  const worstBand = marks.length === markedIds.length ? marks.map((mark) => mark.band).reduce(worseBand) : null;
+  const k4AllWithinOnePoint = k4.length === expectedPairs ? k4.every((pair) => pair.withinOnePoint) : null;
   return {
     schema: "phase10-known-answer-table-v1",
     label: KNOWN_ANSWER_LABEL,
@@ -509,8 +629,9 @@ export function assembleTable(
         "marked resolution, stop 3D science for a repair of at most one week; from 5% to 10% the error is recorded. " +
         "Read on both totals; the verdict at each mark is the worse of the two.",
       marks,
-      k4AllWithinOnePoint: k4.length === expectedPairs ? k4.every((pair) => pair.withinOnePoint) : null,
-      worstBand: marks.length === 0 ? null : marks.map((mark) => mark.band).reduce(worseBand),
+      k4AllWithinOnePoint,
+      worstBand,
+      verdict: gateVerdictG2(complete, worstBand, k4AllWithinOnePoint),
       complete,
     },
     forecasts: markForecasts(rows, k4),

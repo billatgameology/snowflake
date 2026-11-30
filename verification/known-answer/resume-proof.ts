@@ -57,19 +57,35 @@ first.on("exit", (code, signal) => {
     a.totalSweeps === b.totalSweeps &&
     a.transportPerSweep === b.transportPerSweep &&
     a.alphaHKSigmaSum === b.alphaHKSigmaSum;
+  // A restart that ignored the saved field and recomputed from the start would also be
+  // bit-identical. The proof therefore also requires that the finished row records exactly one
+  // resume, at the sweep count of the field that was on disk when the first process was killed.
+  const resumedAt = resumed.run.resumedAtSweeps as number[];
+  const resumedFromSavedField =
+    Array.isArray(resumedAt) &&
+    resumedAt.length === 1 &&
+    resumedAt[0] === stage.sweeps &&
+    stage.sweeps > 0 &&
+    stage.sweeps < a.totalSweeps;
+  const passed = identical && resumedFromSavedField;
   const proof = {
     schema: "phase10-known-answer-resume-proof-v1",
     label: "numerics verification",
+    claimBoundary: resumed.claimBoundary,
+    testMode: resumed.testMode,
+    hooks: resumed.hooks,
     id,
     command,
     firstProcess: { exitCode: code, signal, killedAfterSavedFieldAtSweeps: stage.sweeps },
     restartedWithSameCommand: true,
-    resumedAtSweeps: resumed.run.resumedAtSweeps,
+    resumedAtSweeps: resumedAt,
+    resumedFromSavedField,
     resumed: a,
     uninterrupted: { ...b, chunkSweeps: whole.relaxation.chunkSweeps },
     bitIdentical: identical,
+    passed,
   };
   writeFileSync(proofPath, `${JSON.stringify(proof, null, 1)}\n`, { flag: "wx" });
   process.stdout.write(`${JSON.stringify(proof)}\n`);
-  if (!identical) process.exitCode = 1;
+  if (!passed) process.exitCode = 1;
 });

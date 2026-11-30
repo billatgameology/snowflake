@@ -55,8 +55,36 @@ function positiveInteger(text: string, name: string): number {
   return value;
 }
 
+/** Write a finished file once: complete under a temporary name first, so a kill never leaves half a result. */
 function writeNew(path: string, text: string): void {
-  writeFileSync(path, text, { flag: "wx" });
+  if (existsSync(path)) throw new Error(`refusing to overwrite ${path}`);
+  const temporary = `${path}.tmp-${process.pid}`;
+  writeFileSync(temporary, text, { flag: "wx" });
+  renameSync(temporary, path);
+}
+
+/**
+ * One process per row. The lock holds the owner's process id; a lock whose process is gone (a
+ * killed run) is cleared, so the same command restarts the row. If an unrelated process has
+ * taken that id, delete the named lock file by hand.
+ */
+function acquireLock(path: string): () => void {
+  if (existsSync(path)) {
+    const holder = Number(readFileSync(path, "utf8").trim());
+    let alive = false;
+    if (Number.isSafeInteger(holder) && holder > 0) {
+      try {
+        process.kill(holder, 0);
+        alive = true;
+      } catch {
+        alive = false;
+      }
+    }
+    if (alive) throw new Error(`this row is already running in process ${holder} (lock ${path})`);
+    rmSync(path, { force: true });
+  }
+  writeFileSync(path, `${process.pid}\n`, { flag: "wx" });
+  return () => rmSync(path, { force: true });
 }
 
 function writeJsonAtomic(path: string, value: unknown): void {
@@ -66,6 +94,17 @@ function writeJsonAtomic(path: string, value: unknown): void {
 }
 
 function runLattice(args: readonly string[]): void {
+  const directoryForLock = resolve(requiredOption(args, "--out"));
+  mkdirSync(directoryForLock, { recursive: true });
+  const release = acquireLock(join(directoryForLock, `${String(args[0])}.lattice.lock`));
+  try {
+    runLatticeLocked(args);
+  } finally {
+    release();
+  }
+}
+
+function runLatticeLocked(args: readonly string[]): void {
   const id = args[0];
   if (id === undefined) throw new Error("lattice needs a row id");
   const row = knownAnswerCase(id);
@@ -136,7 +175,8 @@ function runLattice(args: readonly string[]): void {
 
   const totals = outcome.converged ? readStaticTotals(built, row.alphaHKConstant, outcome.lastReport) : null;
   const latticeRow = assembleLatticeRow(row, built, outcome, totals, {
-    command: `node verification/known-answer/main.ts lattice ${id} --out ${outputDirectory} --chunk ${chunkSweeps}`,
+    // The arguments exactly as given; defaults in force: --chunk 2000, --stage-seconds 300.
+    command: `node verification/known-answer/main.ts lattice ${args.join(" ")}`,
     node: process.version,
     startedAt,
     finishedAt: new Date().toISOString(),
@@ -158,6 +198,17 @@ function runLattice(args: readonly string[]): void {
 }
 
 function runReference(args: readonly string[]): void {
+  const directoryForLock = resolve(requiredOption(args, "--out"));
+  mkdirSync(directoryForLock, { recursive: true });
+  const release = acquireLock(join(directoryForLock, `${String(args[0])}.reference.lock`));
+  try {
+    runReferenceLocked(args);
+  } finally {
+    release();
+  }
+}
+
+function runReferenceLocked(args: readonly string[]): void {
   const id = args[0];
   if (id === undefined) throw new Error("reference needs a row id");
   const row = knownAnswerCase(id);

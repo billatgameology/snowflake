@@ -30,6 +30,11 @@ export interface ReferenceOptions {
   readonly epsilonCells: number;
 }
 
+// Every row uses the same seed, so the walks are common random numbers across rows: the cavity
+// radius of two domain sizes is one draw rescaled, and the in-cavity and free-space inner
+// launches of a row share their walkers until one nears a wall. That reduces the noise of
+// differences (the K4 change, the far-field correction) and means deviations of different rows
+// from an outside value are not independent confirmations. It introduces no bias.
 export const DEFAULT_REFERENCE_OPTIONS: ReferenceOptions = {
   walkers: 4_000_000,
   seed: 20261130,
@@ -159,11 +164,20 @@ export function computeReference(
     };
   }
 
+  // The registered routes (plan, WP1 protocol item 3): perfect absorbers, the K1p balls included,
+  // are scored against the walk in the same cavity; only the finite-kinetics balls of K1 are
+  // scored against the project's sphere reference with the cavity radius as its shell radius.
+  // For a K1p ball the sphere value is still computed above and kept as a cross-check.
   let reference: ReferenceRow["reference"];
-  if (sphere !== null) {
-    // Sphere rows, with finite kinetics or as a perfect absorber: the project's own sphere
-    // reference with the cavity radius as its shell radius. The capacitance in cells is the
-    // volume rate over 4 pi x0 vKin sigmaInfinity dx.
+  if (absorber !== null) {
+    reference = {
+      capacitanceCells: absorber.inCavityByWalk.value,
+      standardErrorCells: absorber.inCavityByWalk.standardError,
+      kind: "walk-in-cavity",
+      note: "capacitance of the volume-equivalent body inside the same hexagonal-prism cavity, by walk on spheres",
+    };
+  } else if (sphere !== null) {
+    // The capacitance in cells is the volume rate over 4 pi x0 vKin sigmaInfinity dx.
     const capacitanceCells =
       sphere.volumeRateM3PerS / (4 * Math.PI * x0M * vKin(tempC) * sigmaInfinity * dxM);
     // d(1/C_cavity) = d(1/R_eff): the reference inherits the cavity radius's statistical error.
@@ -177,13 +191,6 @@ export function computeReference(
       note:
         "sphericalAnalytic with farRadiusM set to the cavity radius; exact for a centred sphere up to " +
         "sixth order in sphere radius over cavity size",
-    };
-  } else if (absorber !== null) {
-    reference = {
-      capacitanceCells: absorber.inCavityByWalk.value,
-      standardErrorCells: absorber.inCavityByWalk.standardError,
-      kind: "walk-in-cavity",
-      note: "capacitance of the volume-equivalent body inside the same hexagonal-prism cavity, by walk on spheres",
     };
   } else {
     throw new Error(`row ${row.id} has no reference route`);
