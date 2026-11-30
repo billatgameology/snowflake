@@ -1,0 +1,221 @@
+// Numerics verification only (decision 0063 item 4): command line of the known-answer harness.
+// The only file of the harness with file I/O; no test imports it, so the oracle package keeps no
+// Node import in its source or tests.
+//
+//   node verification/known-answer/main.ts list
+//   node verification/known-answer/main.ts lattice <row> --out <dir> [--chunk <sweeps>] [--stage-seconds <s>]
+//   node verification/known-answer/main.ts reference <row> --out <dir> [--walkers <n>]
+//   node verification/known-answer/main.ts table --in <dir> --out <file>
+//
+// A lattice row restarted with the same command resumes from its last saved field: the field is
+// the whole state of the relaxation, and a hooked solver refuses every resume export, so this
+// harness-owned staging is the only restart path. Finished files are never overwritten.
+
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { isCliEntry } from "../../scripts/cli-entry.ts";
+import { KNOWN_ANSWER_CASES, knownAnswerCase } from "./cases.ts";
+import { computeReference, DEFAULT_REFERENCE_OPTIONS, type ReferenceRow } from "./reference.ts";
+import {
+  buildCase,
+  fieldSnapshot,
+  readStaticTotals,
+  relaxInChunks,
+  restoreField,
+} from "./static-solve.ts";
+import { assembleLatticeRow, assembleTable, type LatticeRow } from "./table.ts";
+
+interface Stage {
+  readonly id: string;
+  readonly sweeps: number;
+  readonly wallSecondsBefore: number;
+  readonly startedAt: string;
+  readonly resumedAtSweeps: readonly number[];
+}
+
+function option(args: readonly string[], name: string): string | undefined {
+  const position = args.indexOf(name);
+  if (position === -1) return undefined;
+  const value = args[position + 1];
+  if (value === undefined || value.startsWith("--")) throw new Error(`${name} needs a value`);
+  return value;
+}
+
+function requiredOption(args: readonly string[], name: string): string {
+  const value = option(args, name);
+  if (value === undefined) throw new Error(`${name} is required`);
+  return value;
+}
+
+function positiveInteger(text: string, name: string): number {
+  const value = Number(text);
+  if (!Number.isSafeInteger(value) || value <= 0) throw new Error(`${name} must be a positive integer`);
+  return value;
+}
+
+function writeNew(path: string, text: string): void {
+  writeFileSync(path, text, { flag: "wx" });
+}
+
+function writeJsonAtomic(path: string, value: unknown): void {
+  const temporary = `${path}.tmp`;
+  writeFileSync(temporary, `${JSON.stringify(value, null, 1)}\n`);
+  renameSync(temporary, path);
+}
+
+function runLattice(args: readonly string[]): void {
+  const id = args[0];
+  if (id === undefined) throw new Error("lattice needs a row id");
+  const row = knownAnswerCase(id);
+  const outputDirectory = requiredOption(args, "--out");
+  const directory = resolve(outputDirectory);
+  const chunkSweeps = positiveInteger(option(args, "--chunk") ?? "2000", "--chunk");
+  const stageSeconds = positiveInteger(option(args, "--stage-seconds") ?? "300", "--stage-seconds");
+  const maxSweeps = positiveInteger(option(args, "--max-sweeps") ?? "2000000", "--max-sweeps");
+  mkdirSync(directory, { recursive: true });
+  const finalPath = join(directory, `${id}.lattice.json`);
+  const stagePath = join(directory, `${id}.stage.json`);
+  const fieldPath = join(directory, `${id}.stage.f64`);
+  if (existsSync(finalPath)) throw new Error(`refusing to overwrite ${finalPath}`);
+
+  const built = buildCase(row, chunkSweeps);
+  let sweepsDone = 0;
+  let wallSecondsBefore = 0;
+  let startedAt = new Date().toISOString();
+  let resumedAtSweeps: number[] = [];
+  if (existsSync(stagePath) !== existsSync(fieldPath)) {
+    throw new Error(`incomplete stage for ${id}: remove both stage files or restore the missing one`);
+  }
+  if (existsSync(stagePath)) {
+    const stage = JSON.parse(readFileSync(stagePath, "utf8")) as Stage;
+    if (stage.id !== id) throw new Error("stage file belongs to another row");
+    const bytes = readFileSync(fieldPath);
+    const field = new Float64Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+    restoreField(built.solver, field);
+    sweepsDone = stage.sweeps;
+    wallSecondsBefore = stage.wallSecondsBefore;
+    startedAt = stage.startedAt;
+    resumedAtSweeps = [...stage.resumedAtSweeps, stage.sweeps];
+    process.stdout.write(`${id}: resumed from a saved field at ${stage.sweeps} sweeps\n`);
+  }
+
+  const began = Date.now();
+  let lastStage = began;
+  const elapsed = (): number => wallSecondsBefore + (Date.now() - began) / 1000;
+  const outcome = relaxInChunks(built, maxSweeps, sweepsDone, (totalSweeps, report) => {
+    process.stdout.write(
+      `${id}: sweeps ${totalSweeps} residual ${String(report.residual)} divergence ` +
+        `${String(report.divergenceResidual)} elapsed ${elapsed().toFixed(1)} s\n`,
+    );
+    if (!report.converged && Date.now() - lastStage >= stageSeconds * 1000) {
+      const field = fieldSnapshot(built.solver);
+      const temporary = `${fieldPath}.tmp`;
+      writeFileSync(temporary, Buffer.from(field.buffer, field.byteOffset, field.byteLength));
+      renameSync(temporary, fieldPath);
+      const stage: Stage = { id, sweeps: totalSweeps, wallSecondsBefore: elapsed(), startedAt, resumedAtSweeps };
+      writeJsonAtomic(stagePath, stage);
+      lastStage = Date.now();
+    }
+    return true;
+  });
+
+  const totals = outcome.converged ? readStaticTotals(built, row.alphaHKConstant, outcome.lastReport) : null;
+  const latticeRow = assembleLatticeRow(row, built, outcome, totals, {
+    command: `node verification/known-answer/main.ts lattice ${id} --out ${outputDirectory} --chunk ${chunkSweeps}`,
+    node: process.version,
+    startedAt,
+    finishedAt: new Date().toISOString(),
+    wallSeconds: elapsed(),
+    resumedAtSweeps,
+  });
+  writeNew(finalPath, `${JSON.stringify(latticeRow, null, 1)}\n`);
+  rmSync(stagePath, { force: true });
+  rmSync(fieldPath, { force: true });
+  process.stdout.write(
+    totals === null
+      ? `${id}: NOT CONVERGED after ${outcome.totalSweeps} sweeps\n`
+      : `${id}: converged in ${outcome.totalSweeps} sweeps; transport ${totals.transportCapacitanceCells} cells, ` +
+          `growth ${totals.growthCapacitanceCells} cells\n`,
+  );
+  if (totals === null) process.exitCode = 2;
+}
+
+function runReference(args: readonly string[]): void {
+  const id = args[0];
+  if (id === undefined) throw new Error("reference needs a row id");
+  const row = knownAnswerCase(id);
+  const directory = resolve(requiredOption(args, "--out"));
+  const walkersText = option(args, "--walkers");
+  const options =
+    walkersText === undefined
+      ? DEFAULT_REFERENCE_OPTIONS
+      : { ...DEFAULT_REFERENCE_OPTIONS, walkers: positiveInteger(walkersText, "--walkers") };
+  mkdirSync(directory, { recursive: true });
+  const finalPath = join(directory, `${id}.reference.json`);
+  if (existsSync(finalPath)) throw new Error(`refusing to overwrite ${finalPath}`);
+  const began = Date.now();
+  const reference = computeReference(row, options);
+  writeNew(finalPath, `${JSON.stringify(reference, null, 1)}\n`);
+  process.stdout.write(
+    `${id}: reference ${reference.reference.capacitanceCells} cells (${reference.reference.kind}), ` +
+      `cavity radius ${reference.cavityRadius.value} cells, ${((Date.now() - began) / 1000).toFixed(1)} s\n`,
+  );
+}
+
+function runTable(args: readonly string[]): void {
+  const directory = resolve(requiredOption(args, "--in"));
+  const outputPath = resolve(requiredOption(args, "--out"));
+  if (existsSync(outputPath)) throw new Error(`refusing to overwrite ${outputPath}`);
+  const latticeRows = new Map<string, LatticeRow>();
+  const referenceRows = new Map<string, ReferenceRow>();
+  for (const name of readdirSync(directory).sort()) {
+    if (name.endsWith(".lattice.json")) {
+      const row = JSON.parse(readFileSync(join(directory, name), "utf8")) as LatticeRow;
+      if (`${row.id}.lattice.json` !== name) throw new Error(`${name} holds another row's id`);
+      latticeRows.set(row.id, row);
+    } else if (name.endsWith(".reference.json")) {
+      const row = JSON.parse(readFileSync(join(directory, name), "utf8")) as ReferenceRow;
+      if (`${row.id}.reference.json` !== name) throw new Error(`${name} holds another row's id`);
+      referenceRows.set(row.id, row);
+    }
+  }
+  const table = assembleTable(latticeRows, referenceRows);
+  writeNew(outputPath, `${JSON.stringify(table, null, 1)}\n`);
+  process.stdout.write(
+    `table: ${table.rows.length} of ${table.registeredRows} rows scored, ${table.problems.length} refused, ` +
+      `${table.missing.length} missing; G2 complete ${String(table.gateG2.complete)}\n`,
+  );
+}
+
+export function knownAnswerCli(argv: readonly string[]): void {
+  const [command, ...rest] = argv;
+  switch (command) {
+    case "list":
+      for (const row of KNOWN_ANSWER_CASES) {
+        process.stdout.write(
+          `${row.id}\t${row.family}\textent ${row.domainHalfExtent}\t${row.marked ? "marked" : ""}\t${row.description}\n`,
+        );
+      }
+      return;
+    case "lattice":
+      runLattice(rest);
+      return;
+    case "reference":
+      runReference(rest);
+      return;
+    case "table":
+      runTable(rest);
+      return;
+    default:
+      throw new Error("usage: main.ts list | lattice <row> --out <dir> | reference <row> --out <dir> | table --in <dir> --out <file>");
+  }
+}
+
+if (isCliEntry(import.meta.url)) {
+  try {
+    knownAnswerCli(process.argv.slice(2));
+  } catch (error) {
+    process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+    process.exitCode = 1;
+  }
+}
