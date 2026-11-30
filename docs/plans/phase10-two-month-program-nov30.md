@@ -127,6 +127,15 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F15 | At `alphaHK` 0.01 the radius-12 ball's transport total is 20% to 45% high and its growth total 5% to 20% low | 70% | WP1 | **Hit**: +28.3% and -11.8% |
 | F16 | In every K4 pair the transport error changes by under 1 percentage point | 75% | WP1, G2 | **Miss**: 6 of 12 pairs; with each row's cavity term removed the largest change is 0.19 points |
 | F17 | The published prism fit is within 2% of this program's own Monte Carlo capacitance at the three marked aspect ratios | 80% | WP1 | **Hit**: +0.23% to +0.37% at the three marked prisms |
+| F18 | Under the balance policy of proposed decision 0064, on the 23 rows its design probe did not run, growth over transport is 1 to within 1e-6 as the harness reads them | 97% | WP1b | open; needs 0064 accepted |
+| F19 | Under that policy the four unprobed marks read: oblate 32:8, plate (25, 13) and column (7, 61) within 5%, prolate 8:32 between 5% and 10%. With the two probe-known marks (ball +5.004%, block +8.16%) `gateG2.worstBand` reads `recorded` | 90% | WP1b, G2 | open |
+| F20 | On each of the ten unprobed perfect-absorber rows the single total is the row's present transport error less 0.00 to 0.15 percentage points | 85% | WP1b | open |
+| F21 | Ball of radius 24 at `alphaHK` 1 reads +2.5% to +3.4% | 70% | WP1b | open |
+| F22 | At `alphaHK` 0.1 the ball of radius 12 reads +1% to +5% and the ball of radius 24 reads -1% to +3.5% | 60% | WP1b | open |
+| F23 | Ball of radius 24 at `alphaHK` 0.01 reads -9% to -2% | 60% | WP1b | open |
+| F24 | K4: at least nine of the twelve pairs change by under one point and the block (7, 15) pair does not, so `gateG2.verdict` reads `domain-change-above-one-point`, neither a pass nor a stop | 65% | WP1b | open |
+| F25 | In unit tests on a pit and on grooves one and two layers thick no boundary pixel has negative exchange and none removes vapor without credit | 97% | WP1b unit tests | open |
+| F26 | K5, if it runs under that policy at `alphaHK` 0.1 on a ball that stays compact, meets its registered check, time to size within 10% | 65% | K5 under WP3 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -168,6 +177,24 @@ stencil arithmetic of the oracle map and the author, not from any solve.
   parts hold.
 - F16 uses the transport total of all twelve K4 pairs.
 - F17 compares free-space values at the realized aspect ratios of the three marked prisms.
+
+**Marking rules for F18–F26, fixed 2026-11-30 with proposed decision 0064, before any oracle run
+under its policy.** They are session 1's, from the stencil and from a
+[design probe](../../evidence/phase10-closure-design-probe-v1/README.md) that is not the oracle.
+The probe ran eleven of the 34 rows under candidate rules, the marked ball and the marked block
+among them, and the proposed rule and its acceptance tests were chosen afterwards. For those
+eleven a re-run on the oracle confirms that the implementation reproduces the probe; it is not a
+forecast. F18–F23 are for the 23 rows the probe did not run. F18 and F20 use unrounded fractions:
+F20 counts a row as inside when its present transport error minus its new error lies in 0 to
+0.0015 inclusive. F19 is marked on the four unprobed marks and on the field
+`gateG2.worstBand`; the marked ball sits 0.004 points above the 5% line in the probe, so its
+band could differ on the oracle. F21–F23 use the base-domain rows and inclusive bounds. F24 is
+marked on all twelve pairs with the single total and on the field `gateG2.verdict`; every
+larger-domain row is unprobed and six base rows are probe-known. F26 is marked on K5's
+registered check as WP3 registers it. It closes as not tested if K5 does not run under that
+policy at `alphaHK` 0.1, or if the ball does not stay compact, meaning a mean boundary area
+of at most 1.2 times a compact ball's; the probe value behind it covers radius 6 to about 9.2
+in a cavity. If decision 0064 is rejected, F18–F26 close as not tested.
 
 ### Budget and limits
 
@@ -419,6 +446,46 @@ changed. Three readings are sharpened and one deviation was fixed:
 - Deviation fixed: the K1p balls had been scored against the sphere formula, not the walk that
   item 3 registers. They are in no mark. The review record is
   [`review.md`](../../evidence/phase10-known-answer-v1/review.md).
+
+#### WP1b — A balanced surface policy (proposed in decision 0064; nothing starts before acceptance)
+
+[Proposed decision 0064](../decisions/0064-add-boundary-pixel-balance-surface-policy.md) answers
+the G2 stop with a fifth named surface policy in which each boundary pixel keeps the smoother's
+value less a kinetic sink over its facet area, so the field gives up what the crystal is
+credited with, and the flat prism facet uses this lattice's row spacing. The record holds the
+rule, the acceptance criteria, the forecasts and the exact charter text. It is a proposal: no
+solver code, protocol or run exists. If the maker accepts it, these steps follow in order, and
+the estimate is one week, the repair the G2 rule allows. If the maker rejects it, this block
+closes unchecked and the G2 bias is carried on every 3D result. Acceptance does not make G2
+pass either: by F19 and F24 a smaller recorded error, +5.0% and +8.2% at the two probed marks, is
+then carried on every 3D result, and WP8 stays closed unless the maker amends the condition
+that opens it.
+
+- [ ] Acceptance session: charter to v1.33 in the record's exact wording, with one sentence of
+      §2.4 and the last clause of §2.5 scoped; spec §4.4 gains the policy's rule, the derivation
+      of the `3/14` factor and its tests; the texts the record lists are qualified. Check:
+      the record's quote and link checks pass again.
+- [ ] Commit the protocol here before any solver code: the roster (the 34 registered rows under
+      the new policy, references reused), the harness change that lets a row name its policy and
+      refuses a table that mixes policies, the commands, and the record's acceptance criteria
+      copied verbatim. Check: protocol commit precedes the first implementation commit.
+- [ ] Implement the policy in `solver-cpu/src/lk-solver.ts` and its recognition in
+      `core/src/libbrecht.ts`. Check: the record's identity, planar, symmetry, ledger and
+      checkpoint tests; every existing test and pin unmodified; exact `npm.cmd test`.
+- [ ] Run the 34 rows and assemble the table. Check: the record's tests (a) to (d), which
+      include G2 and K4 read by their registered rules; F18–F25 marked.
+- [ ] One results page and one non-author review; the maker reads G2 again.
+
+Lessons and traps for whoever implements it (Rule 2):
+
+| Risk | Known failure | Reread | Check |
+|---|---|---|---|
+| Restoring something already rejected | `legacy-v3`'s per-contact fill and face ghost; decision 0006's rejected "forced equality" | Decisions 0006 and 0009; `AGENTS.md`, "Use one coupled boundary/fill law" and "Keep ledger meanings honest" | The record's Decision item 4 says how the policy differs; negative controls fail a `[20]` factor of `4/3` and of 1 |
+| An existing check that reads the solver source | `runner/test/phase10-c0v-moving-static-reference.test.ts` parses the live `lk-solver.ts` and spec §4.4 and expects an exact list of five errors; it needs a private `sweepAggregate` and five named fields in `boundaryState` | That test and `runner/src/phase10-c0v-static-refusal-check.ts` | The test passes unmodified |
+| A new policy missed at one branch site | A recognised string gets the aggregate path with v4 semantics unless the two predicates in `core/src/libbrecht.ts` are extended | `core/src/libbrecht.ts` lines 318–354 | Tests that enumerate policies gain the new name; two tests keep rejecting the name `aggregate-hv-g1h1-v7` |
+| Recorded source bytes | `core/src/libbrecht.ts` is hashed in many provenance records and in the retired radial packet's closure | The record's Consequences | If any existing check fails on the edit, stop and return to the maker |
+| Symmetry lost in evaluated arithmetic | Gather-order reductions under v4 and v5 | Decisions 0023 and 0024 | The policy's boundary update reads one cell; the existing largest-step symmetry test is repeated under it |
+| Reporting a property the rule guarantees as a result | Growth equal to transport is true by construction | Rule 9 | Acceptance is against the independent references, not against that equality |
 
 ### WP2 — Levitation histories on an exact kinetic sphere (Nov 30 to Dec 11)
 
@@ -837,6 +904,44 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   A second review pass then found the first results page explaining more than its rows support:
   the half-cell offset accounts for most of the transport error, and the growth error holds
   steady with size, at fast kinetics only. The page was rewritten the same day; no number moved.
+- **2026-11-30, decision record 0064 drafted.** Asked whether to draft a record for a
+  vapor-conserving closure, the maker answered "Draft the record".
+  [Decision 0064](../decisions/0064-add-boundary-pixel-balance-surface-policy.md) is proposed and
+  authorizes nothing; WP1b above holds the steps that would follow acceptance, and F18–F26 are
+  its forecasts. What the plan and the K1–K4 page did not have:
+  - *The source's unit factors assume the source's grid.* The monograph defines its grid spacing
+    as the prism-terrace spacing and says its unit `G_b` and `H_b` on the primary facets follow
+    from that choice; the 2008 paper, in this project's convention, gives the prism class
+    `sqrt(3)/2`. The plan and the page had derived the flat-prism `4/3` from the stencil alone.
+    Read on rendered pages for printed pp. 204, 205 and 208 and for the 2008 paper, and from
+    extracted text for p. 209 (the record, Context 2).
+  - *Two more ways the current rule fails to balance*, read from the code and seen only in a
+    [design probe](../../evidence/phase10-closure-design-probe-v1/README.md), not on the oracle:
+    a boundary pixel with no usable opposing cell is set to zero and credited nothing, and the
+    boundary value can add vapor. The page had said the comparison inside an opening was unknown.
+  - *What the proposal does not fix.* G2 still does not pass (forecast F19: worst band
+    recorded; F24: the harness verdict reads a failed domain check), so WP8 stays closed and a
+    4% to 8% offset is carried. A rounded surface at slow kinetics stays inexact and does not
+    converge. Production kinetics, growth in time and openings stay untested by its protocol.
+  - *Where the kinetic condition sits.* The proposal keeps it at the centre of the first vapor
+    row. On a moving flat facet with a constant coefficient the probe finds that exact and a
+    face-placed condition slow, by 0.8% to 2.6% over its twelve rows and by an estimated 4% at
+    the marked ball's scale. The static rows compare with the attached body alone and so favour
+    the face, by about the same amount. Which reference governs, a body at rest or a growing
+    one, is the modelling choice the record puts to the maker.
+  - *The warm lead.* It was measured under v6 in openings a few cells wide, where the record
+    finds v6 least trustworthy. Whether it survives the new policy is open; a matched re-run
+    under both policies would need its own roster here before any further claim rests on it.
+  - *A caution for K5.* In the probe a lattice ball at `alphaHK` 1 roughened under the v6 arm and
+    under the proposed rule, so K5 at that coefficient would not test a sphere. K5's coefficient
+    and stop size should be chosen with that in mind when WP3 registers it.
+  The record of the 2008 paper gained its hexagonal-grid equations (section 4a). The probe ran
+  eleven registered rows under candidate rules before any protocol; the record and F18–F26 say so
+  and forecast the other 23. One non-author review on a different model found no wrong number
+  and two blockers in the first draft: its case for the placement of the kinetic condition, and
+  acceptance criteria that could not fail. Both were repaired before the commit, and a bounded
+  follow-up found no blocker
+  ([review record](../../evidence/phase10-closure-design-probe-v1/review.md)).
 
 ## Open questions
 
@@ -847,7 +952,14 @@ For the maker:
 - Whether either outside draft in WP7 is sent, and by whom.
 - G2 (reported 2026-11-30): accept the oracle's growth bias and carry it on every 3D result, or
   open a decision record for a surface closure that credits the crystal with the vapor its field
-  removes? The results page has the numbers and the mechanism.
+  removes? The results page has the numbers and the mechanism. Answered 2026-11-30 with "Draft
+  the record"; the draft is
+  [decision 0064](../decisions/0064-add-boundary-pixel-balance-surface-policy.md).
+- Decision 0064 (proposed 2026-11-30): accept it as written, accept it with the fallback rule of
+  one basal-face area on every pixel, or reject it and carry the bias? The record's Forecasts
+  say what acceptance is expected to buy, and its Consequences what it does not fix.
+- If decision 0064 is rejected, where should the finding about the source's grid convention be
+  recorded, and should completed evidence carry a note about the growth bias?
 
 For the next session:
 

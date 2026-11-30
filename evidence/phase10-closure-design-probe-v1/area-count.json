@@ -1,0 +1,75 @@
+{
+ "label": "design probe, not the oracle; a geometric count with no solve",
+ "rows": [
+  {
+   "radiusCells": 6,
+   "attachedSites": 1027,
+   "boundaryCells": 512,
+   "radiusEquivalent": 5.965829289575954,
+   "areaOverSphereUnit": 0.9914003882709795,
+   "areaOverSphereFacet": 1.0309411362076368,
+   "areaOverSphereContact": 1.3571130979454573,
+   "basalCells": 86,
+   "prismClassCells": 132,
+   "prismAdjacentPairs": 132,
+   "prismPairs120": 0,
+   "prismPairs180": 0
+  },
+  {
+   "radiusCells": 12,
+   "attachedSites": 8377,
+   "boundaryCells": 1934,
+   "radiusEquivalent": 12.009092203819133,
+   "areaOverSphereUnit": 0.9241806661965782,
+   "areaOverSphereFacet": 0.9547856796923513,
+   "areaOverSphereContact": 1.3598573733489832,
+   "basalCells": 290,
+   "prismClassCells": 414,
+   "prismAdjacentPairs": 414,
+   "prismPairs120": 0,
+   "prismPairs180": 0
+  },
+  {
+   "radiusCells": 24,
+   "attachedSites": 66919,
+   "boundaryCells": 7442,
+   "radiusEquivalent": 24.006590714401984,
+   "areaOverSphereUnit": 0.8899169049974823,
+   "areaOverSphereFacet": 0.9182205942212279,
+   "areaOverSphereContact": 1.3626873618988327,
+   "basalCells": 1034,
+   "prismClassCells": 1530,
+   "prismAdjacentPairs": 1530,
+   "prismPairs120": 0,
+   "prismPairs180": 0
+  },
+  {
+   "radiusCells": 48,
+   "attachedSites": 535003,
+   "boundaryCells": 29366,
+   "radiusEquivalent": 48.002745775944234,
+   "areaOverSphereUnit": 0.8782808273700511,
+   "areaOverSphereFacet": 0.9058472831130903,
+   "areaOverSphereContact": 1.365620183703918,
+   "basalCells": 4010,
+   "prismClassCells": 5958,
+   "prismAdjacentPairs": 5958,
+   "prismPairs120": 0,
+   "prismPairs180": 0
+  },
+  {
+   "radiusCells": 96,
+   "attachedSites": 4279027,
+   "boundaryCells": 116420,
+   "radiusEquivalent": 95.99803638276904,
+   "areaOverSphereUnit": 0.8706100238583812,
+   "areaOverSphereFacet": 0.8980558184477127,
+   "areaOverSphereContact": 1.3651574026264834,
+   "basalCells": 15602,
+   "prismClassCells": 23724,
+   "prismAdjacentPairs": 23724,
+   "prismPairs120": 0,
+   "prismPairs180": 0
+  }
+ ]
+}

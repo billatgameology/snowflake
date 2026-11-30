@@ -1,0 +1,324 @@
+[
+ {
+  "label": "design probe, not the oracle",
+  "id": "k3-block-3-7",
+  "registeredRow": true,
+  "alphaHKConstant": 1,
+  "pressurePa": 10132500,
+  "domainHalfExtent": 16,
+  "closure": "aggregate-v6",
+  "sweeps": 1176,
+  "converged": true,
+  "cellOverKineticLength": 240.63854510107114,
+  "attachedSites": 259,
+  "boundaryCells": 242,
+  "areaSumBasalUnits": 242,
+  "transportCapacitanceCells": 5.982606739444627,
+  "growthCapacitanceCells": 3.770128124446067,
+  "groups": {
+   "all": {
+    "cells": 242,
+    "transport": 5.982606739444617,
+    "growth": 3.7701281244460736,
+    "negativeExchangeCells": 0
+   },
+   "class [01] basal": {
+    "cells": 74,
+    "transport": 1.9199978736606045,
+    "growth": 1.2297150091388402,
+    "negativeExchangeCells": 0
+   },
+   "outer surface": {
+    "cells": 242,
+    "transport": 5.982606739444617,
+    "growth": 3.7701281244460736,
+    "negativeExchangeCells": 0
+   },
+   "other classes": {
+    "cells": 42,
+    "transport": 1.4710970207174423,
+    "growth": 0.8174170583085418,
+    "negativeExchangeCells": 0
+   },
+   "class [20] prism": {
+    "cells": 126,
+    "transport": 2.591511845066578,
+    "growth": 1.7229960569986889,
+    "negativeExchangeCells": 0
+   }
+  },
+  "growthOverTransport": 0.6301815059293121,
+  "referenceCells": 5.252655669089552,
+  "transportError": 0.13896800329986192,
+  "growthError": -0.28224342847519124,
+  "controlVersusOracle": {
+   "transport": 2.80526935014791e-10,
+   "growth": 2.220446049250313e-16
+  }
+ },
+ {
+  "label": "design probe, not the oracle",
+  "id": "k3-block-3-7",
+  "registeredRow": true,
+  "alphaHKConstant": 1,
+  "pressurePa": 10132500,
+  "domainHalfExtent": 16,
+  "closure": "aggregate-facet",
+  "sweeps": 1176,
+  "converged": true,
+  "cellOverKineticLength": 240.63854510107114,
+  "attachedSites": 259,
+  "boundaryCells": 242,
+  "areaSumBasalUnits": 261.492267835785,
+  "transportCapacitanceCells": 5.982243728271515,
+  "growthCapacitanceCells": 4.343990736809442,
+  "groups": {
+   "all": {
+    "cells": 242,
+    "transport": 5.982243728271524,
+    "growth": 4.343990736809445,
+    "negativeExchangeCells": 0
+   },
+   "class [01] basal": {
+    "cells": 74,
+    "transport": 1.9202192309911705,
+    "growth": 1.2297842023379415,
+    "negativeExchangeCells": 0
+   },
+   "outer surface": {
+    "cells": 242,
+    "transport": 5.982243728271524,
+    "growth": 4.343990736809445,
+    "negativeExchangeCells": 0
+   },
+   "other classes": {
+    "cells": 42,
+    "transport": 1.4718573125353895,
+    "growth": 0.8175264400957126,
+    "negativeExchangeCells": 0
+   },
+   "class [20] prism": {
+    "cells": 126,
+    "transport": 2.590167184744954,
+    "growth": 2.2966800943757937,
+    "negativeExchangeCells": 0
+   }
+  },
+  "growthOverTransport": 0.7261474012301028,
+  "referenceCells": 5.252655669089552,
+  "transportError": 0.13889889327324267,
+  "growthError": -0.17299152838579457
+ },
+ {
+  "label": "design probe, not the oracle",
+  "id": "k3-block-3-7",
+  "registeredRow": true,
+  "alphaHKConstant": 1,
+  "pressurePa": 10132500,
+  "domainHalfExtent": 16,
+  "closure": "balance-unit",
+  "sweeps": 1177,
+  "converged": true,
+  "cellOverKineticLength": 240.63854510107114,
+  "attachedSites": 259,
+  "boundaryCells": 242,
+  "areaSumBasalUnits": 242,
+  "transportCapacitanceCells": 5.978405696472601,
+  "growthCapacitanceCells": 5.978405696472605,
+  "groups": {
+   "all": {
+    "cells": 242,
+    "transport": 5.978405696472605,
+    "growth": 5.9784056964726044,
+    "negativeExchangeCells": 0
+   },
+   "class [01] basal": {
+    "cells": 74,
+    "transport": 1.918011293962811,
+    "growth": 1.918011293962811,
+    "negativeExchangeCells": 0
+   },
+   "outer surface": {
+    "cells": 242,
+    "transport": 5.978405696472605,
+    "growth": 5.9784056964726044,
+    "negativeExchangeCells": 0
+   },
+   "other classes": {
+    "cells": 42,
+    "transport": 1.466566165115534,
+    "growth": 1.4665661651155335,
+    "negativeExchangeCells": 0
+   },
+   "class [20] prism": {
+    "cells": 126,
+    "transport": 2.5938282373942605,
+    "growth": 2.5938282373942605,
+    "negativeExchangeCells": 0
+   }
+  },
+  "growthOverTransport": 1.0000000000000007,
+  "referenceCells": 5.252655669089552,
+  "transportError": 0.13816820920775186,
+  "growthError": 0.13816820920775275
+ },
+ {
+  "label": "design probe, not the oracle",
+  "id": "k3-block-3-7",
+  "registeredRow": true,
+  "alphaHKConstant": 1,
+  "pressurePa": 10132500,
+  "domainHalfExtent": 16,
+  "closure": "balance-facet",
+  "sweeps": 1177,
+  "converged": true,
+  "cellOverKineticLength": 240.63854510107114,
+  "attachedSites": 259,
+  "boundaryCells": 242,
+  "areaSumBasalUnits": 261.492267835785,
+  "transportCapacitanceCells": 5.978900103314732,
+  "growthCapacitanceCells": 5.978900103314717,
+  "groups": {
+   "all": {
+    "cells": 242,
+    "transport": 5.978900103314745,
+    "growth": 5.978900103314745,
+    "negativeExchangeCells": 0
+   },
+   "class [01] basal": {
+    "cells": 74,
+    "transport": 1.917686511471466,
+    "growth": 1.917686511471466,
+    "negativeExchangeCells": 0
+   },
+   "outer surface": {
+    "cells": 242,
+    "transport": 5.978900103314745,
+    "growth": 5.978900103314745,
+    "negativeExchangeCells": 0
+   },
+   "other classes": {
+    "cells": 42,
+    "transport": 1.4655926944516766,
+    "growth": 1.4655926944516766,
+    "negativeExchangeCells": 0
+   },
+   "class [20] prism": {
+    "cells": 126,
+    "transport": 2.595620897391585,
+    "growth": 2.5956208973915853,
+    "negativeExchangeCells": 0
+   }
+  },
+  "growthOverTransport": 0.9999999999999974,
+  "referenceCells": 5.252655669089552,
+  "transportError": 0.13826233432717316,
+  "growthError": 0.13826233432717028
+ },
+ {
+  "label": "design probe, not the oracle",
+  "id": "k3-block-3-7",
+  "registeredRow": true,
+  "alphaHKConstant": 1,
+  "pressurePa": 10132500,
+  "domainHalfExtent": 16,
+  "closure": "balance-contact",
+  "sweeps": 1177,
+  "converged": true,
+  "cellOverKineticLength": 240.63854510107114,
+  "attachedSites": 259,
+  "boundaryCells": 242,
+  "areaSumBasalUnits": 243.7409791417492,
+  "transportCapacitanceCells": 5.97651544024764,
+  "growthCapacitanceCells": 5.97651544024764,
+  "groups": {
+   "all": {
+    "cells": 242,
+    "transport": 5.9765154402476375,
+    "growth": 5.9765154402476375,
+    "negativeExchangeCells": 0
+   },
+   "class [01] basal": {
+    "cells": 74,
+    "transport": 1.9186656029062177,
+    "growth": 1.9186656029062186,
+    "negativeExchangeCells": 0
+   },
+   "outer surface": {
+    "cells": 242,
+    "transport": 5.9765154402476375,
+    "growth": 5.9765154402476375,
+    "negativeExchangeCells": 0
+   },
+   "other classes": {
+    "cells": 42,
+    "transport": 1.4534486346843698,
+    "growth": 1.4534486346843698,
+    "negativeExchangeCells": 0
+   },
+   "class [20] prism": {
+    "cells": 126,
+    "transport": 2.6044012026570518,
+    "growth": 2.6044012026570518,
+    "negativeExchangeCells": 0
+   }
+  },
+  "growthOverTransport": 1,
+  "referenceCells": 5.252655669089552,
+  "transportError": 0.13780834243862694,
+  "growthError": 0.13780834243862694
+ },
+ {
+  "label": "design probe, not the oracle",
+  "id": "k3-block-3-7",
+  "registeredRow": true,
+  "alphaHKConstant": 1,
+  "pressurePa": 10132500,
+  "domainHalfExtent": 16,
+  "closure": "balance-facet-face",
+  "sweeps": 1264,
+  "converged": true,
+  "cellOverKineticLength": 240.63854510107114,
+  "attachedSites": 259,
+  "boundaryCells": 242,
+  "areaSumBasalUnits": 261.492267835785,
+  "transportCapacitanceCells": 5.117298675196823,
+  "growthCapacitanceCells": 5.117298675196818,
+  "groups": {
+   "all": {
+    "cells": 242,
+    "transport": 5.1172986751968095,
+    "growth": 5.117298675196809,
+    "negativeExchangeCells": 0
+   },
+   "class [01] basal": {
+    "cells": 74,
+    "transport": 1.5417267504092214,
+    "growth": 1.54172675040922,
+    "negativeExchangeCells": 0
+   },
+   "outer surface": {
+    "cells": 242,
+    "transport": 5.1172986751968095,
+    "growth": 5.117298675196809,
+    "negativeExchangeCells": 0
+   },
+   "other classes": {
+    "cells": 42,
+    "transport": 0.9433734703107233,
+    "growth": 0.9433734703107233,
+    "negativeExchangeCells": 0
+   },
+   "class [20] prism": {
+    "cells": 126,
+    "transport": 2.6321984544768666,
+    "growth": 2.6321984544768675,
+    "negativeExchangeCells": 0
+   }
+  },
+  "growthOverTransport": 0.9999999999999991,
+  "referenceCells": 5.252655669089552,
+  "transportError": -0.0257692493892695,
+  "growthError": -0.025769249389270277
+ }
+]

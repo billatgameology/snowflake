@@ -1,0 +1,3274 @@
+{
+ "label": "design probe, not the oracle",
+ "claimBoundary": "A standalone copy of the oracle's stencil with candidate surface closures, run before any decision or solver change. Its control arm repeats registered oracle rows; nothing here is a result of the oracle under a new closure, and nothing here is evidence about attachment kinetics, morphology or measurement.",
+ "controlVersusOracle": {
+  "registeredRowsCompared": 11,
+  "worstRelativeTransportDifference": 1.6311714201577843e-9,
+  "worstRelativeGrowthDifference": 1.1102230246251565e-15
+ },
+ "unconvergedSolves": 0,
+ "registeredRowsLookedAt": [
+  {
+   "id": "k1-ball12-a0p01",
+   "marked": false,
+   "alphaHKConstant": 0.01,
+   "perfectAbsorber": false,
+   "oracleTransportError": 0.2831027231618217,
+   "oracleGrowthError": -0.11766396037166182,
+   "oracleGrowthOverTransport": 0.6876581459153058,
+   "transportErrorMinusBalanceFacet": 0.31353926946135846,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 290,
+     "growthOverTransport": 0.9161559742199205
+    },
+    "other classes": {
+     "cells": 1230,
+     "growthOverTransport": 0.6413591039544826
+    },
+    "class [20] prism": {
+     "cells": 414,
+     "growthOverTransport": 0.7148840759763933
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.2831027247141551,
+     "growthError": -0.11766396037166094,
+     "growthOverTransport": 0.6876581450833584,
+     "sweeps": 10075
+    },
+    "aggregate-facet": {
+     "transportError": 0.2507541629304808,
+     "growthError": -0.08217627523894244,
+     "growthOverTransport": 0.7338162462003109,
+     "sweeps": 10098
+    },
+    "balance-unit": {
+     "transportError": -0.05666997244189331,
+     "growthError": -0.0566699724418972,
+     "growthOverTransport": 0.9999999999999959,
+     "sweeps": 10608
+    },
+    "balance-facet": {
+     "transportError": -0.030436546299536738,
+     "growthError": -0.030436546299530076,
+     "growthOverTransport": 1.0000000000000069,
+     "sweeps": 10587
+    },
+    "balance-contact": {
+     "transportError": 0.28906407751727614,
+     "growthError": 0.28906407751727303,
+     "growthOverTransport": 0.9999999999999974,
+     "sweeps": 10317
+    },
+    "balance-facet-face": {
+     "transportError": -0.03988544056619081,
+     "growthError": -0.03988544056618348,
+     "growthOverTransport": 1.0000000000000075,
+     "sweeps": 10595
+    }
+   }
+  },
+  {
+   "id": "k1-ball12-a1",
+   "marked": true,
+   "alphaHKConstant": 1,
+   "perfectAbsorber": false,
+   "oracleTransportError": 0.07009777712576093,
+   "oracleGrowthError": -0.31635965990509096,
+   "oracleGrowthOverTransport": 0.6388578265540735,
+   "transportErrorMinusBalanceFacet": 0.020057157180588536,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 290,
+     "growthOverTransport": 0.6907599145559303
+    },
+    "other classes": {
+     "cells": 1230,
+     "growthOverTransport": 0.6065878497335152
+    },
+    "class [20] prism": {
+     "cells": 414,
+     "growthOverTransport": 0.6964523283605509
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.07009777724771404,
+     "growthError": -0.3163596599050903,
+     "growthOverTransport": 0.6388578264812671,
+     "sweeps": 6857
+    },
+    "aggregate-facet": {
+     "transportError": 0.06885305562752908,
+     "growthError": -0.26751546465919607,
+     "growthOverTransport": 0.6852995661885052,
+     "sweeps": 6860
+    },
+    "balance-unit": {
+     "transportError": 0.04840890150322941,
+     "growthError": 0.04840890150323962,
+     "growthOverTransport": 1.0000000000000098,
+     "sweeps": 6932
+    },
+    "balance-facet": {
+     "transportError": 0.05004061994517239,
+     "growthError": 0.05004061994517328,
+     "growthOverTransport": 1.0000000000000009,
+     "sweeps": 6927
+    },
+    "balance-contact": {
+     "transportError": 0.05532623916964807,
+     "growthError": 0.055326239169651625,
+     "growthOverTransport": 1.0000000000000036,
+     "sweeps": 6904
+    },
+    "balance-facet-face": {
+     "transportError": -0.011315095515637474,
+     "growthError": -0.011315095515633589,
+     "growthOverTransport": 1.000000000000004,
+     "sweeps": 7137
+    }
+   }
+  },
+  {
+   "id": "k1-ball6-a0p01",
+   "marked": false,
+   "alphaHKConstant": 0.01,
+   "perfectAbsorber": false,
+   "oracleTransportError": 0.4701835276297912,
+   "oracleGrowthError": -0.04516613873995656,
+   "oracleGrowthOverTransport": 0.6494657594208071,
+   "transportErrorMinusBalanceFacet": 0.4330225327146495,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 86,
+     "growthOverTransport": 0.759906508555607
+    },
+    "other classes": {
+     "cells": 294,
+     "growthOverTransport": 0.6211131594788256
+    },
+    "class [20] prism": {
+     "cells": 132,
+     "growthOverTransport": 0.6536296450374088
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.4701835300279129,
+     "growthError": -0.04516613873995701,
+     "growthOverTransport": 0.6494657583614166,
+     "sweeps": 3948
+    },
+    "aggregate-facet": {
+     "transportError": 0.42433484743195105,
+     "growthError": -0.0021088043689022617,
+     "growthOverTransport": 0.7006015456479752,
+     "sweeps": 3955
+    },
+    "balance-unit": {
+     "transportError": 0.0011109954081054418,
+     "growthError": 0.0011109954081069962,
+     "growthOverTransport": 1.0000000000000016,
+     "sweeps": 4156
+    },
+    "balance-facet": {
+     "transportError": 0.03716099491514169,
+     "growthError": 0.03716099491514124,
+     "growthOverTransport": 0.9999999999999996,
+     "sweeps": 4150
+    },
+    "balance-contact": {
+     "transportError": 0.3199897776037077,
+     "growthError": 0.3199897776037053,
+     "growthOverTransport": 0.9999999999999982,
+     "sweeps": 4104
+    },
+    "balance-facet-face": {
+     "transportError": 0.026373247148946177,
+     "growthError": 0.026373247148953505,
+     "growthOverTransport": 1.000000000000007,
+     "sweeps": 4152
+    }
+   }
+  },
+  {
+   "id": "k1-ball6-a0p1",
+   "marked": false,
+   "alphaHKConstant": 0.1,
+   "perfectAbsorber": false,
+   "oracleTransportError": 0.2786784522903476,
+   "oracleGrowthError": -0.18316925461910594,
+   "oracleGrowthOverTransport": 0.6388085635742125,
+   "transportErrorMinusBalanceFacet": 0.21302119844562029,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 86,
+     "growthOverTransport": 0.711886522645668
+    },
+    "other classes": {
+     "cells": 294,
+     "growthOverTransport": 0.6103458480941292
+    },
+    "class [20] prism": {
+     "cells": 132,
+     "growthOverTransport": 0.6605507662717562
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.27867845343704745,
+     "growthError": -0.18316925461910605,
+     "growthOverTransport": 0.6388085630013384,
+     "sweeps": 3224
+    },
+    "aggregate-facet": {
+     "transportError": 0.26053424489058674,
+     "growthError": -0.13022765853485052,
+     "growthOverTransport": 0.6900029451723819,
+     "sweeps": 3236
+    },
+    "balance-unit": {
+     "transportError": 0.04587937300617595,
+     "growthError": 0.045879373006176616,
+     "growthOverTransport": 1.0000000000000007,
+     "sweeps": 3442
+    },
+    "balance-facet": {
+     "transportError": 0.06565725384472731,
+     "growthError": 0.06565725384472731,
+     "growthOverTransport": 1,
+     "sweeps": 3427
+    },
+    "balance-contact": {
+     "transportError": 0.18456249041555606,
+     "growthError": 0.18456249041556272,
+     "growthOverTransport": 1.0000000000000056,
+     "sweeps": 3331
+    },
+    "balance-facet-face": {
+     "transportError": 0.007487658564003352,
+     "growthError": 0.007487658563999355,
+     "growthOverTransport": 0.9999999999999959,
+     "sweeps": 3473
+    }
+   }
+  },
+  {
+   "id": "k1-ball6-a1",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "perfectAbsorber": false,
+   "oracleTransportError": 0.1399889047233891,
+   "oracleGrowthError": -0.3037946629219892,
+   "oracleGrowthOverTransport": 0.6107123799129786,
+   "transportErrorMinusBalanceFacet": 0.04060327865193791,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 86,
+     "growthOverTransport": 0.6109355470358038
+    },
+    "other classes": {
+     "cells": 294,
+     "growthOverTransport": 0.5829145024426349
+    },
+    "class [20] prism": {
+     "cells": 132,
+     "growthOverTransport": 0.6803285902197678
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.13998890500055094,
+     "growthError": -0.30379466292198865,
+     "growthOverTransport": 0.6107123797644985,
+     "sweeps": 2760
+    },
+    "aggregate-facet": {
+     "transportError": 0.13760780261436412,
+     "growthError": -0.247399183575002,
+     "growthOverTransport": 0.6615643938934207,
+     "sweeps": 2762
+    },
+    "balance-unit": {
+     "transportError": 0.09613750292372347,
+     "growthError": 0.09613750292372525,
+     "growthOverTransport": 1.0000000000000018,
+     "sweeps": 2811
+    },
+    "balance-facet": {
+     "transportError": 0.09938562607145118,
+     "growthError": 0.0993856260714514,
+     "growthOverTransport": 1.0000000000000002,
+     "sweeps": 2808
+    },
+    "balance-contact": {
+     "transportError": 0.10325341407980693,
+     "growthError": 0.10325341407980893,
+     "growthOverTransport": 1.0000000000000018,
+     "sweeps": 2801
+    },
+    "balance-facet-face": {
+     "transportError": -0.007457404468127038,
+     "growthError": -0.0074574044681294804,
+     "growthOverTransport": 0.9999999999999976,
+     "sweeps": 2930
+    }
+   }
+  },
+  {
+   "id": "k1p-ball12",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "perfectAbsorber": true,
+   "oracleTransportError": 0.05961639656076656,
+   "oracleGrowthError": -0.3415081996557562,
+   "oracleGrowthOverTransport": 0.621443573807968,
+   "transportErrorMinusBalanceFacet": 0.0002653247818067417,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 290,
+     "growthOverTransport": 0.6399862974688838
+    },
+    "other classes": {
+     "cells": 1230,
+     "growthOverTransport": 0.5929531409603487
+    },
+    "class [20] prism": {
+     "cells": 414,
+     "growthOverTransport": 0.6912371685815143
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.059616396617792056,
+     "growthError": -0.3415081996557562,
+     "growthOverTransport": 0.6214435737745237,
+     "sweeps": 6727
+    },
+    "aggregate-facet": {
+     "transportError": 0.05960364977213395,
+     "growthError": -0.29247052632209825,
+     "growthOverTransport": 0.6677303101306369,
+     "sweeps": 6727
+    },
+    "balance-unit": {
+     "transportError": 0.059334829958124446,
+     "growthError": 0.05933482995813133,
+     "growthOverTransport": 1.0000000000000064,
+     "sweeps": 6728
+    },
+    "balance-facet": {
+     "transportError": 0.05935107177895982,
+     "growthError": 0.05935107177895538,
+     "growthOverTransport": 0.9999999999999957,
+     "sweeps": 6728
+    },
+    "balance-contact": {
+     "transportError": 0.05923827162079687,
+     "growthError": 0.05923827162079309,
+     "growthOverTransport": 0.9999999999999964,
+     "sweeps": 6728
+    },
+    "balance-facet-face": {
+     "transportError": -0.008827167680747872,
+     "growthError": -0.008827167680745762,
+     "growthOverTransport": 1.000000000000002,
+     "sweeps": 6962
+    }
+   }
+  },
+  {
+   "id": "k1p-ball6",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "perfectAbsorber": true,
+   "oracleTransportError": 0.11395884275308865,
+   "oracleGrowthError": -0.3352983818276589,
+   "oracleGrowthOverTransport": 0.5967021335631819,
+   "transportErrorMinusBalanceFacet": 0.0005438152537664553,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 86,
+     "growthOverTransport": 0.5721709949903693
+    },
+    "other classes": {
+     "cells": 294,
+     "growthOverTransport": 0.5694866918226649
+    },
+    "class [20] prism": {
+     "cells": 132,
+     "growthOverTransport": 0.6907542997186776
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.11395884288823366,
+     "growthError": -0.3352983818276589,
+     "growthOverTransport": 0.5967021334907903,
+     "sweeps": 2682
+    },
+    "aggregate-facet": {
+     "transportError": 0.11393473229691753,
+     "growthError": -0.2789935914494952,
+     "growthOverTransport": 0.647260910038957,
+     "sweeps": 2682
+    },
+    "balance-unit": {
+     "transportError": 0.11338434609913417,
+     "growthError": 0.11338434609913373,
+     "growthOverTransport": 0.9999999999999996,
+     "sweeps": 2683
+    },
+    "balance-facet": {
+     "transportError": 0.1134150274993222,
+     "growthError": 0.11341502749932131,
+     "growthOverTransport": 0.9999999999999992,
+     "sweeps": 2683
+    },
+    "balance-contact": {
+     "transportError": 0.11313842588598488,
+     "growthError": 0.11313842588598622,
+     "growthOverTransport": 1.000000000000001,
+     "sweeps": 2683
+    },
+    "balance-facet-face": {
+     "transportError": -0.010174417655344548,
+     "growthError": -0.010174417655347434,
+     "growthOverTransport": 0.9999999999999971,
+     "sweeps": 2828
+    }
+   }
+  },
+  {
+   "id": "k3-block-3-7",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "perfectAbsorber": true,
+   "oracleTransportError": 0.1389680029803506,
+   "oracleGrowthError": -0.28224342847519135,
+   "oracleGrowthOverTransport": 0.630181506106095,
+   "transportErrorMinusBalanceFacet": 0.0007056686531774492,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 74,
+     "growthOverTransport": 0.6404772765681799
+    },
+    "other classes": {
+     "cells": 42,
+     "growthOverTransport": 0.5556513586778213
+    },
+    "class [20] prism": {
+     "cells": 126,
+     "growthOverTransport": 0.6648613473554945
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.13896800329986192,
+     "growthError": -0.28224342847519124,
+     "growthOverTransport": 0.6301815059293121,
+     "sweeps": 1176
+    },
+    "aggregate-facet": {
+     "transportError": 0.13889889327324267,
+     "growthError": -0.17299152838579457,
+     "growthOverTransport": 0.7261474012301028,
+     "sweeps": 1176
+    },
+    "balance-unit": {
+     "transportError": 0.13816820920775186,
+     "growthError": 0.13816820920775275,
+     "growthOverTransport": 1.0000000000000007,
+     "sweeps": 1177
+    },
+    "balance-facet": {
+     "transportError": 0.13826233432717316,
+     "growthError": 0.13826233432717028,
+     "growthOverTransport": 0.9999999999999974,
+     "sweeps": 1177
+    },
+    "balance-contact": {
+     "transportError": 0.13780834243862694,
+     "growthError": 0.13780834243862694,
+     "growthOverTransport": 1,
+     "sweeps": 1177
+    },
+    "balance-facet-face": {
+     "transportError": -0.0257692493892695,
+     "growthError": -0.025769249389270277,
+     "growthOverTransport": 0.9999999999999991,
+     "sweeps": 1264
+    }
+   }
+  },
+  {
+   "id": "k3-block-7-15",
+   "marked": true,
+   "alphaHKConstant": 1,
+   "perfectAbsorber": true,
+   "oracleTransportError": 0.08191913457130284,
+   "oracleGrowthError": -0.2405870293185487,
+   "oracleGrowthOverTransport": 0.7019128753854228,
+   "transportErrorMinusBalanceFacet": 0.0003075594297756723,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 338,
+     "growthOverTransport": 0.7583953909617283
+    },
+    "other classes": {
+     "cells": 90,
+     "growthOverTransport": 0.5857746968556587
+    },
+    "class [20] prism": {
+     "cells": 630,
+     "growthOverTransport": 0.7009085177431216
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.08191913478919277,
+     "growthError": -0.2405870293185487,
+     "growthOverTransport": 0.7019128752440631,
+     "sweeps": 2059
+    },
+    "aggregate-facet": {
+     "transportError": 0.0818689511890931,
+     "growthError": -0.10500961723324198,
+     "growthOverTransport": 0.8272632113002827,
+     "sweeps": 2059
+    },
+    "balance-unit": {
+     "transportError": 0.08154670519533158,
+     "growthError": 0.08154670519533558,
+     "growthOverTransport": 1.0000000000000036,
+     "sweeps": 2060
+    },
+    "balance-facet": {
+     "transportError": 0.08161157514152717,
+     "growthError": 0.08161157514152384,
+     "growthOverTransport": 0.999999999999997,
+     "sweeps": 2060
+    },
+    "balance-contact": {
+     "transportError": 0.08143802052603966,
+     "growthError": 0.08143802052604099,
+     "growthOverTransport": 1.000000000000001,
+     "sweeps": 2060
+    },
+    "balance-facet-face": {
+     "transportError": -0.010442588092103078,
+     "growthError": -0.01044258809209797,
+     "growthOverTransport": 1.000000000000005,
+     "sweeps": 2177
+    }
+   }
+  },
+  {
+   "id": "k3-column-3-29",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "perfectAbsorber": true,
+   "oracleTransportError": 0.09744463643198698,
+   "oracleGrowthError": -0.266720332953181,
+   "oracleGrowthOverTransport": 0.6681700768349086,
+   "transportErrorMinusBalanceFacet": 0.00037723557774982375,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 74,
+     "growthOverTransport": 0.6484280731751361
+    },
+    "other classes": {
+     "cells": 174,
+     "growthOverTransport": 0.5924680586997246
+    },
+    "class [20] prism": {
+     "cells": 522,
+     "growthOverTransport": 0.7183493139226869
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.09744463654397784,
+     "growthError": -0.26672033295318087,
+     "growthOverTransport": 0.6681700767667239,
+     "sweeps": 3593
+    },
+    "aggregate-facet": {
+     "transportError": 0.09739430657450754,
+     "growthError": -0.12598681969534276,
+     "growthOverTransport": 0.7964440630577632,
+     "sweeps": 3593
+    },
+    "balance-unit": {
+     "transportError": 0.09700393673426455,
+     "growthError": 0.09700393673426033,
+     "growthOverTransport": 0.9999999999999961,
+     "sweeps": 3594
+    },
+    "balance-facet": {
+     "transportError": 0.09706740085423715,
+     "growthError": 0.09706740085423582,
+     "growthOverTransport": 0.9999999999999989,
+     "sweeps": 3594
+    },
+    "balance-contact": {
+     "transportError": 0.09672987961637824,
+     "growthError": 0.09672987961638069,
+     "growthOverTransport": 1.0000000000000022,
+     "sweeps": 3594
+    },
+    "balance-facet-face": {
+     "transportError": -0.00546560866073087,
+     "growthError": -0.005465608660733978,
+     "growthOverTransport": 0.9999999999999969,
+     "sweeps": 3762
+    }
+   }
+  },
+  {
+   "id": "k3-plate-13-7",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "perfectAbsorber": true,
+   "oracleTransportError": 0.07079674903427557,
+   "oracleGrowthError": -0.20826286436602826,
+   "oracleGrowthOverTransport": 0.7393906792750532,
+   "transportErrorMinusBalanceFacet": 0.00026892894781682664,
+   "controlClassGrowthOverTransport": {
+    "class [01] basal": {
+     "cells": 1094,
+     "growthOverTransport": 0.8168518247489573
+    },
+    "other classes": {
+     "cells": 42,
+     "growthOverTransport": 0.5640464079492097
+    },
+    "class [20] prism": {
+     "cells": 546,
+     "growthOverTransport": 0.6690722059618155
+    }
+   },
+   "probe": {
+    "aggregate-v6": {
+     "transportError": 0.07079674917559475,
+     "growthError": -0.2082628643660286,
+     "growthOverTransport": 0.7393906791774713,
+     "sweeps": 3127
+    },
+    "aggregate-facet": {
+     "transportError": 0.07075435924779372,
+     "growthError": -0.10950041601625471,
+     "growthOverTransport": 0.831656276990852,
+     "sweeps": 3127
+    },
+    "balance-unit": {
+     "transportError": 0.07047076990693002,
+     "growthError": 0.0704707699069369,
+     "growthOverTransport": 1.0000000000000064,
+     "sweeps": 3127
+    },
+    "balance-facet": {
+     "transportError": 0.07052782008645875,
+     "growthError": 0.07052782008644876,
+     "growthOverTransport": 0.9999999999999907,
+     "sweeps": 3127
+    },
+    "balance-contact": {
+     "transportError": 0.07043824226427664,
+     "growthError": 0.07043824226427708,
+     "growthOverTransport": 1.0000000000000004,
+     "sweeps": 3127
+    },
+    "balance-facet-face": {
+     "transportError": -0.013392587503768372,
+     "growthError": -0.013392587503777365,
+     "growthOverTransport": 0.9999999999999909,
+     "sweeps": 3238
+    }
+   }
+  }
+ ],
+ "registeredRowsNotLookedAt": [
+  {
+   "id": "k1-ball6-a1-k4",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.12548642551413125,
+   "oracleGrowthError": -0.31296463280848097
+  },
+  {
+   "id": "k1-ball6-a0p1-k4",
+   "marked": false,
+   "alphaHKConstant": 0.1,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.25994062032581944,
+   "oracleGrowthError": -0.1956783926975887
+  },
+  {
+   "id": "k1-ball6-a0p01-k4",
+   "marked": false,
+   "alphaHKConstant": 0.01,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.4638992529265211,
+   "oracleGrowthError": -0.0500314059168433
+  },
+  {
+   "id": "k1-ball12-a1-k4",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.06111303184845407,
+   "oracleGrowthError": -0.32246784372971804
+  },
+  {
+   "id": "k1-ball12-a0p1",
+   "marked": false,
+   "alphaHKConstant": 0.1,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.13848573375104856,
+   "oracleGrowthError": -0.2326674861746869
+  },
+  {
+   "id": "k1-ball12-a0p1-k4",
+   "marked": false,
+   "alphaHKConstant": 0.1,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.12508439806767369,
+   "oracleGrowthError": -0.2423950841253001
+  },
+  {
+   "id": "k1-ball12-a0p01-k4",
+   "marked": false,
+   "alphaHKConstant": 0.01,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.275852858634986,
+   "oracleGrowthError": -0.12375755364175423
+  },
+  {
+   "id": "k1-ball24-a1",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.04011211001499748,
+   "oracleGrowthError": -0.3261500257437042
+  },
+  {
+   "id": "k1-ball24-a1-k4",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.03250200569677064,
+   "oracleGrowthError": -0.3319863592581387
+  },
+  {
+   "id": "k1-ball24-a0p1",
+   "marked": false,
+   "alphaHKConstant": 0.1,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.07855403635449809,
+   "oracleGrowthError": -0.25861396546080817
+  },
+  {
+   "id": "k1-ball24-a0p1-k4",
+   "marked": false,
+   "alphaHKConstant": 0.1,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.06638752420687721,
+   "oracleGrowthError": -0.26845382567613185
+  },
+  {
+   "id": "k1-ball24-a0p01",
+   "marked": false,
+   "alphaHKConstant": 0.01,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.19468664284580073,
+   "oracleGrowthError": -0.16000665749041165
+  },
+  {
+   "id": "k1-ball24-a0p01-k4",
+   "marked": false,
+   "alphaHKConstant": 0.01,
+   "referenceKind": "sphere-analytic-with-cavity-radius",
+   "oracleTransportError": 0.1843769522931804,
+   "oracleGrowthError": -0.1695916421587429
+  },
+  {
+   "id": "k1p-ball24",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "referenceKind": "walk-in-cavity",
+   "oracleTransportError": 0.03493419955576327,
+   "oracleGrowthError": -0.3496847158153089
+  },
+  {
+   "id": "k2-oblate-32-8",
+   "marked": true,
+   "alphaHKConstant": 1,
+   "referenceKind": "walk-in-cavity",
+   "oracleTransportError": 0.04275010270834767,
+   "oracleGrowthError": -0.2782856603746977
+  },
+  {
+   "id": "k2-prolate-8-32",
+   "marked": true,
+   "alphaHKConstant": 1,
+   "referenceKind": "walk-in-cavity",
+   "oracleTransportError": 0.059434276452975165,
+   "oracleGrowthError": -0.3017999045723109
+  },
+  {
+   "id": "k2-oblate-16-4",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "referenceKind": "walk-in-cavity",
+   "oracleTransportError": 0.08648351554653666,
+   "oracleGrowthError": -0.2799592517080579
+  },
+  {
+   "id": "k2-prolate-4-16",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "referenceKind": "walk-in-cavity",
+   "oracleTransportError": 0.11614238045598713,
+   "oracleGrowthError": -0.2936206312330293
+  },
+  {
+   "id": "k3-plate-25-13",
+   "marked": true,
+   "alphaHKConstant": 1,
+   "referenceKind": "walk-in-cavity",
+   "oracleTransportError": 0.04304320124165928,
+   "oracleGrowthError": -0.18230521150566747
+  },
+  {
+   "id": "k3-plate-25-13-k4",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "referenceKind": "walk-in-cavity",
+   "oracleTransportError": 0.03332383877099088,
+   "oracleGrowthError": -0.1858366424930824
+  },
+  {
+   "id": "k3-block-7-15-k4",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "referenceKind": "walk-in-cavity",
+   "oracleTransportError": 0.06865912115204487,
+   "oracleGrowthError": -0.2497622594287675
+  },
+  {
+   "id": "k3-column-7-61",
+   "marked": true,
+   "alphaHKConstant": 1,
+   "referenceKind": "walk-in-cavity",
+   "oracleTransportError": 0.048888830329505195,
+   "oracleGrowthError": -0.2523099760560493
+  },
+  {
+   "id": "k3-column-7-61-k4",
+   "marked": false,
+   "alphaHKConstant": 1,
+   "referenceKind": "walk-in-cavity",
+   "oracleTransportError": 0.04345041552615303,
+   "oracleGrowthError": -0.25631088997890183
+  }
+ ],
+ "concaveBodies": [
+  {
+   "id": "x-groove-a0p01",
+   "alphaHKConstant": 0.01,
+   "pressurePa": 101325,
+   "probe": {
+    "aggregate-v6": {
+     "transportCapacitanceCells": 2.5367848220158096,
+     "growthCapacitanceCells": 1.3764533789778262,
+     "growthOverTransport": 0.5425976090017965,
+     "opening": {
+      "cells": 132,
+      "transport": 2.4807213493187037,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 0.056063472697102226,
+      "growth": 1.3764533789778186,
+      "negativeExchangeCells": 108
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": -0.39707131338085844,
+      "growth": 0.7862497637844481,
+      "negativeExchangeCells": 84
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 2.4807213493187037,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 108
+    },
+    "aggregate-facet": {
+     "transportCapacitanceCells": 2.414919128089521,
+     "growthCapacitanceCells": 1.514772357528357,
+     "growthOverTransport": 0.6272559357822952,
+     "opening": {
+      "cells": 132,
+      "transport": 2.515437788727743,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": -0.10051866063822039,
+      "growth": 1.5147723575283718,
+      "negativeExchangeCells": 108
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": -0.6082778019525004,
+      "growth": 0.9216200014325856,
+      "negativeExchangeCells": 84
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 2.515437788727743,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 108
+    },
+    "balance-unit": {
+     "transportCapacitanceCells": 1.6452852871457413,
+     "growthCapacitanceCells": 1.6452852871457302,
+     "growthOverTransport": 0.9999999999999932,
+     "opening": {
+      "cells": 132,
+      "transport": 0.1711521267018053,
+      "growth": 0.17115212670180463,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 1.474133160443933,
+      "growth": 1.4741331604439263,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 0.8560828600705915,
+      "growth": 0.8560828600705891,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.1414783862159264,
+      "growth": 0.14147838621592587,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-facet": {
+     "transportCapacitanceCells": 1.7603155087410878,
+     "growthCapacitanceCells": 1.7603155087410838,
+     "growthOverTransport": 0.9999999999999978,
+     "opening": {
+      "cells": 132,
+      "transport": 0.16912995005593776,
+      "growth": 0.16912995005593742,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 1.5911855586851495,
+      "growth": 1.591185558685148,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 0.9765849381325865,
+      "growth": 0.9765849381325885,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.13980795590277137,
+      "growth": 0.1398079559027708,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-contact": {
+     "transportCapacitanceCells": 1.8462437523401314,
+     "growthCapacitanceCells": 1.8462437523401345,
+     "growthOverTransport": 1.0000000000000018,
+     "opening": {
+      "cells": 132,
+      "transport": 0.31830351617757396,
+      "growth": 0.3183035161775731,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 1.5279402361625596,
+      "growth": 1.527940236162568,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 0.9664075226441012,
+      "growth": 0.9664075226441042,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.24683590277581255,
+      "growth": 0.2468359027758115,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-facet-face": {
+     "transportCapacitanceCells": 1.74358148053046,
+     "growthCapacitanceCells": 1.74358148053049,
+     "growthOverTransport": 1.000000000000017,
+     "opening": {
+      "cells": 132,
+      "transport": 0.16756976409282673,
+      "growth": 0.1675697640928269,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 1.5760117164376446,
+      "growth": 1.5760117164376546,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 0.967886260591274,
+      "growth": 0.9678862605912896,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.13850202849053497,
+      "growth": 0.13850202849053497,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    }
+   }
+  },
+  {
+   "id": "x-groove-a1",
+   "alphaHKConstant": 1,
+   "pressurePa": 101325,
+   "probe": {
+    "aggregate-v6": {
+     "transportCapacitanceCells": 13.252196803905012,
+     "growthCapacitanceCells": 9.104923800407096,
+     "growthOverTransport": 0.6870501498833882,
+     "opening": {
+      "cells": 132,
+      "transport": 0.34234604523816164,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 12.909850758666895,
+      "growth": 9.104923800407105,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 7.17526040001651,
+      "growth": 4.9015305862381595,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.34234604523816164,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "aggregate-facet": {
+     "transportCapacitanceCells": 13.193941097841108,
+     "growthCapacitanceCells": 10.66717649535154,
+     "growthOverTransport": 0.808490534878694,
+     "opening": {
+      "cells": 132,
+      "transport": 0.3593605971601257,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 12.834580500681104,
+      "growth": 10.667176495351594,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 6.98867737830164,
+      "growth": 6.438892407604738,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.3593605971601257,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-unit": {
+     "transportCapacitanceCells": 12.894396316654637,
+     "growthCapacitanceCells": 12.894396316654507,
+     "growthOverTransport": 0.9999999999999899,
+     "opening": {
+      "cells": 132,
+      "transport": 0.2966331083493114,
+      "growth": 0.29663310834931145,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 12.597763208305263,
+      "growth": 12.597763208305265,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 7.101445469011653,
+      "growth": 7.101445469011663,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.2925365099985728,
+      "growth": 0.2925365099985729,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-facet": {
+     "transportCapacitanceCells": 12.970698088405976,
+     "growthCapacitanceCells": 12.970698088405998,
+     "growthOverTransport": 1.0000000000000016,
+     "opening": {
+      "cells": 132,
+      "transport": 0.28171091978206714,
+      "growth": 0.28171091978206714,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 12.688987168623846,
+      "growth": 12.688987168623846,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 7.2771093375395575,
+      "growth": 7.277109337539555,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.27783024126732414,
+      "growth": 0.2778302412673242,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-contact": {
+     "transportCapacitanceCells": 12.895622880220238,
+     "growthCapacitanceCells": 12.895622880220175,
+     "growthOverTransport": 0.9999999999999952,
+     "opening": {
+      "cells": 132,
+      "transport": 0.32710547930982714,
+      "growth": 0.3271054793098273,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 12.5685174009104,
+      "growth": 12.5685174009104,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 7.511075645586168,
+      "growth": 7.511075645586168,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.32575906458821213,
+      "growth": 0.3257590645882122,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-facet-face": {
+     "transportCapacitanceCells": 12.002033050566602,
+     "growthCapacitanceCells": 12.002033050566611,
+     "growthOverTransport": 1.0000000000000007,
+     "opening": {
+      "cells": 132,
+      "transport": 0.33078597406321486,
+      "growth": 0.33078597406321497,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 11.671247076503414,
+      "growth": 11.671247076503414,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 6.933474530321909,
+      "growth": 6.933474530321915,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.31746903003218674,
+      "growth": 0.3174690300321868,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    }
+   }
+  },
+  {
+   "id": "x-groove-pa",
+   "alphaHKConstant": 1,
+   "pressurePa": 10132500,
+   "probe": {
+    "aggregate-v6": {
+     "transportCapacitanceCells": 14.06373112484477,
+     "growthCapacitanceCells": 9.613516418514749,
+     "growthOverTransport": 0.6835679901140643,
+     "opening": {
+      "cells": 132,
+      "transport": 0.19963640617280565,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 13.864094718672,
+      "growth": 9.613516418514719,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 7.3958648983999895,
+      "growth": 5.078571322670877,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.19963640617280565,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "aggregate-facet": {
+     "transportCapacitanceCells": 14.063073750706703,
+     "growthCapacitanceCells": 11.3055236531269,
+     "growthOverTransport": 0.8039155488720074,
+     "opening": {
+      "cells": 132,
+      "transport": 0.19982886317919762,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 13.863244887527587,
+      "growth": 11.305523653126901,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 7.393451787039829,
+      "growth": 6.770224661676098,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.19982886317919762,
+      "growth": 0,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-unit": {
+     "transportCapacitanceCells": 14.05870177172945,
+     "growthCapacitanceCells": 14.058701771729467,
+     "growthOverTransport": 1.0000000000000013,
+     "opening": {
+      "cells": 132,
+      "transport": 0.19949310669385883,
+      "growth": 0.19949310669385883,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 13.859208665035673,
+      "growth": 13.859208665035666,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 7.399173398944514,
+      "growth": 7.399173398944512,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.19949308670256316,
+      "growth": 0.19949308670256316,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-facet": {
+     "transportCapacitanceCells": 14.059564511134605,
+     "growthCapacitanceCells": 14.059564511134642,
+     "growthOverTransport": 1.0000000000000027,
+     "opening": {
+      "cells": 132,
+      "transport": 0.19924536587936487,
+      "growth": 0.19924536587936487,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 13.860319145255247,
+      "growth": 13.860319145255252,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 7.402321523278418,
+      "growth": 7.402321523278418,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.19924534591567078,
+      "growth": 0.19924534591567078,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-contact": {
+     "transportCapacitanceCells": 14.05731426854336,
+     "growthCapacitanceCells": 14.057314268543323,
+     "growthOverTransport": 0.9999999999999973,
+     "opening": {
+      "cells": 132,
+      "transport": 0.20005305906001905,
+      "growth": 0.20005305906001905,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 13.857261209483328,
+      "growth": 13.857261209483328,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 7.415129028774414,
+      "growth": 7.415129028774418,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.20005305651361296,
+      "growth": 0.20005305651361296,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    },
+    "balance-facet-face": {
+     "transportCapacitanceCells": 12.850939606489638,
+     "growthCapacitanceCells": 12.850939606489636,
+     "growthOverTransport": 0.9999999999999999,
+     "opening": {
+      "cells": 132,
+      "transport": 0.27949691212711436,
+      "growth": 0.27949691212711436,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1010,
+      "transport": 12.57144269436251,
+      "growth": 12.57144269436251,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 588,
+      "transport": 7.376751890744538,
+      "growth": 7.376751890744538,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": {
+      "cells": 108,
+      "transport": 0.2743119799070403,
+      "growth": 0.2743119799070403,
+      "negativeExchangeCells": 0
+     },
+     "negativeExchangeCells": 0
+    }
+   }
+  },
+  {
+   "id": "x-groove2-a1",
+   "alphaHKConstant": 1,
+   "pressurePa": 101325,
+   "probe": {
+    "aggregate-v6": {
+     "transportCapacitanceCells": 13.214767480985328,
+     "growthCapacitanceCells": 8.939275177476677,
+     "growthOverTransport": 0.6764610266763574,
+     "opening": {
+      "cells": 264,
+      "transport": 0.6827981176491499,
+      "growth": 0.14685837396404156,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 962,
+      "transport": 12.531969363336227,
+      "growth": 8.792416803512664,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 546,
+      "transport": 6.865698553668689,
+      "growth": 4.644185609854316,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "aggregate-facet": {
+     "transportCapacitanceCells": 13.157705384568578,
+     "growthCapacitanceCells": 10.419846578904293,
+     "growthOverTransport": 0.7919197363337183,
+     "opening": {
+      "cells": 264,
+      "transport": 0.7066248146404508,
+      "growth": 0.15198423805323205,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 962,
+      "transport": 12.451080569928191,
+      "growth": 10.267862340851018,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 546,
+      "transport": 6.678990825709651,
+      "growth": 6.095883591045432,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-unit": {
+     "transportCapacitanceCells": 12.850387516069564,
+     "growthCapacitanceCells": 12.850387516069596,
+     "growthOverTransport": 1.0000000000000024,
+     "opening": {
+      "cells": 264,
+      "transport": 0.6493212155134063,
+      "growth": 0.6493212155134065,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 962,
+      "transport": 12.201066300556134,
+      "growth": 12.201066300556137,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 546,
+      "transport": 6.772056288341386,
+      "growth": 6.772056288341389,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-facet": {
+     "transportCapacitanceCells": 12.925176792051774,
+     "growthCapacitanceCells": 12.925176792051728,
+     "growthOverTransport": 0.9999999999999964,
+     "opening": {
+      "cells": 264,
+      "transport": 0.6256079863731608,
+      "growth": 0.6256079863731613,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 962,
+      "transport": 12.299568805678664,
+      "growth": 12.29956880567867,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 546,
+      "transport": 6.95119071997073,
+      "growth": 6.95119071997073,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-contact": {
+     "transportCapacitanceCells": 12.848342107643244,
+     "growthCapacitanceCells": 12.84834210764323,
+     "growthOverTransport": 0.9999999999999989,
+     "opening": {
+      "cells": 264,
+      "transport": 0.6425089083931209,
+      "growth": 0.6425089083931209,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 962,
+      "transport": 12.205833199250149,
+      "growth": 12.205833199250149,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 546,
+      "transport": 7.192775546599883,
+      "growth": 7.192775546599883,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-facet-face": {
+     "transportCapacitanceCells": 11.960527602730258,
+     "growthCapacitanceCells": 11.960527602730252,
+     "growthOverTransport": 0.9999999999999996,
+     "opening": {
+      "cells": 264,
+      "transport": 0.6966721481081716,
+      "growth": 0.6966721481081718,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 962,
+      "transport": 11.26385545462209,
+      "growth": 11.26385545462209,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 546,
+      "transport": 6.5811874500451255,
+      "growth": 6.58118745004513,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    }
+   }
+  },
+  {
+   "id": "x-pit-a0p01",
+   "alphaHKConstant": 0.01,
+   "pressurePa": 101325,
+   "probe": {
+    "aggregate-v6": {
+     "transportCapacitanceCells": 2.104263610516597,
+     "growthCapacitanceCells": 1.5164093381366546,
+     "growthOverTransport": 0.7206365830583251,
+     "opening": {
+      "cells": 67,
+      "transport": 0.1655748730257215,
+      "growth": 0.05586189775982315,
+      "negativeExchangeCells": 7
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 1.9386887374908766,
+      "growth": 1.460547440376834,
+      "negativeExchangeCells": 18
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 1.4195440709670988,
+      "growth": 0.9040654368783605,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 25
+    },
+    "aggregate-facet": {
+     "transportCapacitanceCells": 1.9625933385382055,
+     "growthCapacitanceCells": 1.6786210625270594,
+     "growthOverTransport": 0.8553076327963812,
+     "opening": {
+      "cells": 67,
+      "transport": 0.15817460686658263,
+      "growth": 0.0611447758146373,
+      "negativeExchangeCells": 7
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 1.8044187316716243,
+      "growth": 1.6174762867124273,
+      "negativeExchangeCells": 18
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 1.2077729342210615,
+      "growth": 1.0615140319046465,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 25
+    },
+    "balance-unit": {
+     "transportCapacitanceCells": 1.598823784146001,
+     "growthCapacitanceCells": 1.598823784145991,
+     "growthOverTransport": 0.9999999999999938,
+     "opening": {
+      "cells": 67,
+      "transport": 0.07614609747011111,
+      "growth": 0.07614609747011067,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 1.5226776866758847,
+      "growth": 1.522677686675876,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 0.9525092140842288,
+      "growth": 0.9525092140842241,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-facet": {
+     "transportCapacitanceCells": 1.7268117669130927,
+     "growthCapacitanceCells": 1.7268117669130896,
+     "growthOverTransport": 0.9999999999999982,
+     "opening": {
+      "cells": 67,
+      "transport": 0.07918730071042931,
+      "growth": 0.07918730071042916,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 1.6476244662026578,
+      "growth": 1.6476244662026598,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 1.0852079062729965,
+      "growth": 1.0852079062729985,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-contact": {
+     "transportCapacitanceCells": 1.69952006453744,
+     "growthCapacitanceCells": 1.699520064537444,
+     "growthOverTransport": 1.0000000000000024,
+     "opening": {
+      "cells": 67,
+      "transport": 0.1043282159800394,
+      "growth": 0.10432821598003944,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 1.5951918485574128,
+      "growth": 1.5951918485574048,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 1.086010877825676,
+      "growth": 1.0860108778256763,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-facet-face": {
+     "transportCapacitanceCells": 1.710508684771112,
+     "growthCapacitanceCells": 1.7105086847711426,
+     "growthOverTransport": 1.000000000000018,
+     "opening": {
+      "cells": 67,
+      "transport": 0.07860246624144154,
+      "growth": 0.07860246624144203,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 1.6319062185296846,
+      "growth": 1.631906218529702,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 1.0755368829255794,
+      "growth": 1.0755368829255934,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    }
+   }
+  },
+  {
+   "id": "x-pit-a1",
+   "alphaHKConstant": 1,
+   "pressurePa": 101325,
+   "probe": {
+    "aggregate-v6": {
+     "transportCapacitanceCells": 13.272526791790554,
+     "growthCapacitanceCells": 9.306422269164134,
+     "growthOverTransport": 0.7011793922254825,
+     "opening": {
+      "cells": 67,
+      "transport": 0.07662417195629938,
+      "growth": 0.02687384119175633,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 13.195902619834284,
+      "growth": 9.279548427972415,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.5268970659858345,
+      "growth": 5.157323730825769,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "aggregate-facet": {
+     "transportCapacitanceCells": 13.21406391608496,
+     "growthCapacitanceCells": 10.954066658895574,
+     "growthOverTransport": 0.8289703098500696,
+     "opening": {
+      "cells": 67,
+      "transport": 0.07629006261853792,
+      "growth": 0.03174089564653437,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 13.137773853466388,
+      "growth": 10.922325763248942,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.3507033546379965,
+      "growth": 6.778971771086042,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-unit": {
+     "transportCapacitanceCells": 12.920599662782111,
+     "growthCapacitanceCells": 12.920599662782237,
+     "growthOverTransport": 1.0000000000000098,
+     "opening": {
+      "cells": 67,
+      "transport": 0.07478892167791946,
+      "growth": 0.07478892167791948,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 12.845810741104254,
+      "growth": 12.845810741104275,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.419438695109085,
+      "growth": 7.419438695109086,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-facet": {
+     "transportCapacitanceCells": 12.997471974864823,
+     "growthCapacitanceCells": 12.99747197486477,
+     "growthOverTransport": 0.9999999999999959,
+     "opening": {
+      "cells": 67,
+      "transport": 0.0753334471245987,
+      "growth": 0.07533344712459872,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 12.922138527740177,
+      "growth": 12.922138527740179,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.586056275014649,
+      "growth": 7.5860562750146485,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-contact": {
+     "transportCapacitanceCells": 12.917612522743411,
+     "growthCapacitanceCells": 12.91761252274344,
+     "growthOverTransport": 1.0000000000000022,
+     "opening": {
+      "cells": 67,
+      "transport": 0.07792336234317374,
+      "growth": 0.07792336234317374,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 12.839689160400324,
+      "growth": 12.839689160400326,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.865170200132219,
+      "growth": 7.865170200132219,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-facet-face": {
+     "transportCapacitanceCells": 12.028938203292318,
+     "growthCapacitanceCells": 12.02893820329237,
+     "growthOverTransport": 1.0000000000000042,
+     "opening": {
+      "cells": 67,
+      "transport": 0.09745661450994816,
+      "growth": 0.09745661450994814,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 11.931481588782413,
+      "growth": 11.931481588782413,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.306899304275606,
+      "growth": 7.306899304275612,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    }
+   }
+  },
+  {
+   "id": "x-pit-pa",
+   "alphaHKConstant": 1,
+   "pressurePa": 10132500,
+   "probe": {
+    "aggregate-v6": {
+     "transportCapacitanceCells": 14.084244579244675,
+     "growthCapacitanceCells": 9.79929237695176,
+     "growthOverTransport": 0.6957627242140157,
+     "opening": {
+      "cells": 67,
+      "transport": 0.0482037513761415,
+      "growth": 0.019374563639310366,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 14.03604082786854,
+      "growth": 9.779917813312478,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.592619811805426,
+      "growth": 5.31252919846227,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "aggregate-facet": {
+     "transportCapacitanceCells": 14.083590187703175,
+     "growthCapacitanceCells": 11.56928985773474,
+     "growthOverTransport": 0.8214730550620715,
+     "opening": {
+      "cells": 67,
+      "transport": 0.04820001418384397,
+      "growth": 0.023136925678716454,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 14.03539017351936,
+      "growth": 11.54615293205609,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.5903292992613745,
+      "growth": 7.0821606952075715,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-unit": {
+     "transportCapacitanceCells": 14.079345758286745,
+     "growthCapacitanceCells": 14.07934575828666,
+     "growthOverTransport": 0.9999999999999939,
+     "opening": {
+      "cells": 67,
+      "transport": 0.04825063297863886,
+      "growth": 0.04825063297863886,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 14.031095125308088,
+      "growth": 14.031095125308088,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.596078866334653,
+      "growth": 7.596078866334653,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-facet": {
+     "transportCapacitanceCells": 14.08019216110213,
+     "growthCapacitanceCells": 14.080192161102097,
+     "growthOverTransport": 0.9999999999999978,
+     "opening": {
+      "cells": 67,
+      "transport": 0.0482602820247061,
+      "growth": 0.04826028202470611,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 14.031931879077442,
+      "growth": 14.031931879077442,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.599034843627235,
+      "growth": 7.599034843627235,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-contact": {
+     "transportCapacitanceCells": 14.07793235788484,
+     "growthCapacitanceCells": 14.07793235788496,
+     "growthOverTransport": 1.0000000000000084,
+     "opening": {
+      "cells": 67,
+      "transport": 0.048286370965045095,
+      "growth": 0.04828637096504511,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 14.029645986919897,
+      "growth": 14.029645986919903,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.612770813233282,
+      "growth": 7.612770813233282,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    },
+    "balance-facet-face": {
+     "transportCapacitanceCells": 12.878571252413039,
+     "growthCapacitanceCells": 12.87857125241308,
+     "growthOverTransport": 1.000000000000003,
+     "opening": {
+      "cells": 67,
+      "transport": 0.08039338075344377,
+      "growth": 0.08039338075344377,
+      "negativeExchangeCells": 0
+     },
+     "outer": {
+      "cells": 1039,
+      "transport": 12.798177871659606,
+      "growth": 12.798177871659606,
+      "negativeExchangeCells": 0
+     },
+     "prismClass": {
+      "cells": 654,
+      "transport": 7.692499431577792,
+      "growth": 7.692499431577793,
+      "negativeExchangeCells": 0
+     },
+     "noUsableOpposingCell": null,
+     "negativeExchangeCells": 0
+    }
+   }
+  }
+ ],
+ "growingBalls": [
+  {
+   "label": "design probe, not the oracle",
+   "closure": "aggregate-v6",
+   "alphaHKConstant": 0.1,
+   "startRadius": 6,
+   "stopSites": 3500,
+   "fillStep": 0.2,
+   "steps": 25,
+   "allConverged": true,
+   "finalAttached": 3573,
+   "droppedExcessSites": 168.97535558965922,
+   "meanGrowthVersusLawAtVolume": -0.2697329773909671,
+   "meanTransportVersusLawAtVolume": 0.1485239242953349,
+   "meanGrowthVersusLawAtAttached": -0.20092673041515294,
+   "meanBoundaryAreaOverSphere": 0.9805811438892906,
+   "finalBoundaryAreaOverSphere": 1.1478095441175493,
+   "meanFill": 0.44358520676221225,
+   "sitesGrown": 2546,
+   "meanGrowthOverLawAtAttached": 0.799073269584847,
+   "meanLawAtAttachedOverLawAtVolume": 0.9135115165792129,
+   "firstStepGrowthVersusLawAtAttached": -0.18316925461910616,
+   "timeToSizeOverReference": 1.3693621224018706
+  },
+  {
+   "label": "design probe, not the oracle",
+   "closure": "aggregate-v6",
+   "alphaHKConstant": 1,
+   "startRadius": 6,
+   "stopSites": 3500,
+   "fillStep": 0.2,
+   "steps": 49,
+   "allConverged": true,
+   "finalAttached": 3607,
+   "droppedExcessSites": 73.03721046454893,
+   "meanGrowthVersusLawAtVolume": -0.36498965648799087,
+   "meanTransportVersusLawAtVolume": 0.13829769684703086,
+   "meanGrowthVersusLawAtAttached": -0.2699049778577613,
+   "meanBoundaryAreaOverSphere": 1.6597218931942848,
+   "finalBoundaryAreaOverSphere": 2.342717718404348,
+   "meanFill": 0.47209327687229746,
+   "sitesGrown": 2580,
+   "meanGrowthOverLawAtAttached": 0.7300950221422386,
+   "meanLawAtAttachedOverLawAtVolume": 0.8705030385719721,
+   "firstStepGrowthVersusLawAtAttached": -0.30379466292198887,
+   "timeToSizeOverReference": 1.5747774980630505
+  },
+  {
+   "label": "design probe, not the oracle",
+   "closure": "balance-facet",
+   "alphaHKConstant": 0.1,
+   "startRadius": 6,
+   "stopSites": 3500,
+   "fillStep": 0.2,
+   "steps": 24,
+   "allConverged": true,
+   "finalAttached": 3793,
+   "droppedExcessSites": 200.28593756425425,
+   "meanGrowthVersusLawAtVolume": -0.04869080112369509,
+   "meanTransportVersusLawAtVolume": -0.048690801123695546,
+   "meanGrowthVersusLawAtAttached": 0.0367805596100967,
+   "meanBoundaryAreaOverSphere": 0.9432046007320748,
+   "finalBoundaryAreaOverSphere": 0.8913780999543339,
+   "meanFill": 0.44804687922198,
+   "sitesGrown": 2766,
+   "meanGrowthOverLawAtAttached": 1.0367805596100967,
+   "meanLawAtAttachedOverLawAtVolume": 0.9177288089640138,
+   "firstStepGrowthVersusLawAtAttached": 0.06565725384472709,
+   "timeToSizeOverReference": 1.0511829394493495
+  },
+  {
+   "label": "design probe, not the oracle",
+   "closure": "balance-facet",
+   "alphaHKConstant": 1,
+   "startRadius": 6,
+   "stopSites": 3500,
+   "fillStep": 0.2,
+   "steps": 61,
+   "allConverged": true,
+   "finalAttached": 3559,
+   "droppedExcessSites": 52.44068369789585,
+   "meanGrowthVersusLawAtVolume": 0.07891364294476229,
+   "meanTransportVersusLawAtVolume": 0.07891364294476254,
+   "meanGrowthVersusLawAtAttached": 0.2353333802723341,
+   "meanBoundaryAreaOverSphere": 1.5101417857311548,
+   "finalBoundaryAreaOverSphere": 2.0434516776587603,
+   "meanFill": 0.502503738641005,
+   "sitesGrown": 2532,
+   "meanGrowthOverLawAtAttached": 1.2353333802723347,
+   "meanLawAtAttachedOverLawAtVolume": 0.8752650561573402,
+   "firstStepGrowthVersusLawAtAttached": 0.09938562607145096,
+   "timeToSizeOverReference": 0.9268582398037185
+  },
+  {
+   "label": "design probe, not the oracle",
+   "closure": "balance-facet-face",
+   "alphaHKConstant": 0.1,
+   "startRadius": 6,
+   "stopSites": 3500,
+   "fillStep": 0.2,
+   "steps": 24,
+   "allConverged": true,
+   "finalAttached": 3735,
+   "droppedExcessSites": 196.69002879212962,
+   "meanGrowthVersusLawAtVolume": -0.0958809880093224,
+   "meanTransportVersusLawAtVolume": -0.0958809880093213,
+   "meanGrowthVersusLawAtAttached": -0.014282463324706219,
+   "meanBoundaryAreaOverSphere": 0.9502169599009657,
+   "finalBoundaryAreaOverSphere": 0.9036705753690387,
+   "meanFill": 0.44878084146361347,
+   "sitesGrown": 2708,
+   "meanGrowthOverLawAtAttached": 0.9857175366752937,
+   "meanLawAtAttachedOverLawAtVolume": 0.917244007120629,
+   "firstStepGrowthVersusLawAtAttached": 0.007487658563999133,
+   "timeToSizeOverReference": 1.1060490784263157
+  },
+  {
+   "label": "design probe, not the oracle",
+   "closure": "balance-facet-face",
+   "alphaHKConstant": 1,
+   "startRadius": 6,
+   "stopSites": 3500,
+   "fillStep": 0.2,
+   "steps": 37,
+   "allConverged": true,
+   "finalAttached": 3543,
+   "droppedExcessSites": 102.35243613736353,
+   "meanGrowthVersusLawAtVolume": -0.06573830181480542,
+   "meanTransportVersusLawAtVolume": -0.06573830181480592,
+   "meanGrowthVersusLawAtAttached": 0.02546016141196538,
+   "meanBoundaryAreaOverSphere": 1.0916736177136834,
+   "finalBoundaryAreaOverSphere": 1.1443167790468234,
+   "meanFill": 0.47069012882555283,
+   "sitesGrown": 2516,
+   "meanGrowthOverLawAtAttached": 1.0254601614119654,
+   "meanLawAtAttachedOverLawAtVolume": 0.9110603406690053,
+   "firstStepGrowthVersusLawAtAttached": -0.0074574044681298135,
+   "timeToSizeOverReference": 1.0703639054694227
+  },
+  {
+   "label": "design probe, not the oracle",
+   "closure": "balance-unit",
+   "alphaHKConstant": 0.1,
+   "startRadius": 6,
+   "stopSites": 3500,
+   "fillStep": 0.2,
+   "steps": 25,
+   "allConverged": true,
+   "finalAttached": 3827,
+   "droppedExcessSites": 173.2711170607957,
+   "meanGrowthVersusLawAtVolume": -0.06654093382949534,
+   "meanTransportVersusLawAtVolume": -0.06654093382949584,
+   "meanGrowthVersusLawAtAttached": 0.017858428774185815,
+   "meanBoundaryAreaOverSphere": 0.9433210243283666,
+   "finalBoundaryAreaOverSphere": 1.127617712492213,
+   "meanFill": 0.44125605866998696,
+   "sitesGrown": 2800,
+   "meanGrowthOverLawAtAttached": 1.0178584287741856,
+   "meanLawAtAttachedOverLawAtVolume": 0.9171687517939728,
+   "firstStepGrowthVersusLawAtAttached": 0.045879373006176394,
+   "timeToSizeOverReference": 1.0712842547048989
+  },
+  {
+   "label": "design probe, not the oracle",
+   "closure": "balance-unit",
+   "alphaHKConstant": 1,
+   "startRadius": 6,
+   "stopSites": 3500,
+   "fillStep": 0.2,
+   "steps": 63,
+   "allConverged": true,
+   "finalAttached": 3529,
+   "droppedExcessSites": 60.09511517688212,
+   "meanGrowthVersusLawAtVolume": 0.0780521813158452,
+   "meanTransportVersusLawAtVolume": 0.07805218131584529,
+   "meanGrowthVersusLawAtAttached": 0.2349770754484269,
+   "meanBoundaryAreaOverSphere": 1.5166387411200526,
+   "finalBoundaryAreaOverSphere": 2.1154524918044544,
+   "meanFill": 0.5035063535396996,
+   "sitesGrown": 2502,
+   "meanGrowthOverLawAtAttached": 1.2349770754484266,
+   "meanLawAtAttachedOverLawAtVolume": 0.8748521651165087,
+   "firstStepGrowthVersusLawAtAttached": 0.0961375029237248,
+   "timeToSizeOverReference": 0.9275988837380983
+  }
+ ],
+ "flatFacets": {
+  "label": "design probe, not the oracle",
+  "cellOverKineticLength": 2.4063854510107117,
+  "rowsToFarPlane": 20,
+  "rows": [
+   {
+    "facet": "basal",
+    "closure": "aggregate-v6 (G_b = H_b = 1)",
+    "alphaHKConstant": 1,
+    "sweeps": 5668,
+    "boundaryOverNextRow": 0.2935663078596373,
+    "impliedRobinGeometry": 1,
+    "creditOverTransport": 0.999999999999991,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.000000000000601,
+    "speedOverContinuum": 1.000000000000601,
+    "speedOverContinuumAtAttachedFace": 1.0244911222104929
+   },
+   {
+    "facet": "basal",
+    "closure": "aggregate, prism G_b = H_b = sqrt(3)/2",
+    "alphaHKConstant": 1,
+    "sweeps": 5668,
+    "boundaryOverNextRow": 0.2935663078596373,
+    "impliedRobinGeometry": 1,
+    "creditOverTransport": 0.999999999999991,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.000000000000601,
+    "speedOverContinuum": 1.000000000000601,
+    "speedOverContinuumAtAttachedFace": 1.0244911222104929
+   },
+   {
+    "facet": "basal",
+    "closure": "balance, area 1 everywhere",
+    "alphaHKConstant": 1,
+    "sweeps": 5676,
+    "boundaryOverNextRow": 0.2935663078596392,
+    "impliedRobinGeometry": 0.9999999999999908,
+    "creditOverTransport": 1.0000000000000002,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.000000000000602,
+    "speedOverContinuum": 1.000000000000602,
+    "speedOverContinuumAtAttachedFace": 1.024491122210494
+   },
+   {
+    "facet": "basal",
+    "closure": "balance, prism area 2/sqrt(3)",
+    "alphaHKConstant": 1,
+    "sweeps": 5676,
+    "boundaryOverNextRow": 0.2935663078596392,
+    "impliedRobinGeometry": 0.9999999999999908,
+    "creditOverTransport": 1.0000000000000002,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.000000000000602,
+    "speedOverContinuum": 1.000000000000602,
+    "speedOverContinuumAtAttachedFace": 1.024491122210494
+   },
+   {
+    "facet": "basal",
+    "closure": "aggregate-v6 (G_b = H_b = 1)",
+    "alphaHKConstant": 0.1,
+    "sweeps": 7518,
+    "boundaryOverNextRow": 0.8060365397711652,
+    "impliedRobinGeometry": 0.9999999999999996,
+    "creditOverTransport": 0.9999999999999443,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.0000000000007037,
+    "speedOverContinuum": 1.0000000000007037,
+    "speedOverContinuumAtAttachedFace": 1.020699125181911
+   },
+   {
+    "facet": "basal",
+    "closure": "aggregate, prism G_b = H_b = sqrt(3)/2",
+    "alphaHKConstant": 0.1,
+    "sweeps": 7518,
+    "boundaryOverNextRow": 0.8060365397711652,
+    "impliedRobinGeometry": 0.9999999999999996,
+    "creditOverTransport": 0.9999999999999443,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.0000000000007037,
+    "speedOverContinuum": 1.0000000000007037,
+    "speedOverContinuumAtAttachedFace": 1.020699125181911
+   },
+   {
+    "facet": "basal",
+    "closure": "balance, area 1 everywhere",
+    "alphaHKConstant": 0.1,
+    "sweeps": 7688,
+    "boundaryOverNextRow": 0.806036539771174,
+    "impliedRobinGeometry": 0.9999999999999433,
+    "creditOverTransport": 1.0000000000000016,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.0000000000007414,
+    "speedOverContinuum": 1.0000000000007414,
+    "speedOverContinuumAtAttachedFace": 1.0206991251819497
+   },
+   {
+    "facet": "basal",
+    "closure": "balance, prism area 2/sqrt(3)",
+    "alphaHKConstant": 0.1,
+    "sweeps": 7688,
+    "boundaryOverNextRow": 0.806036539771174,
+    "impliedRobinGeometry": 0.9999999999999433,
+    "creditOverTransport": 1.0000000000000016,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.0000000000007414,
+    "speedOverContinuum": 1.0000000000007414,
+    "speedOverContinuumAtAttachedFace": 1.0206991251819497
+   },
+   {
+    "facet": "basal",
+    "closure": "aggregate-v6 (G_b = H_b = 1)",
+    "alphaHKConstant": 0.01,
+    "sweeps": 14364,
+    "boundaryOverNextRow": 0.9765016073908607,
+    "impliedRobinGeometry": 0.9999999999999977,
+    "creditOverTransport": 0.9999999999997111,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.0000000000007274,
+    "speedOverContinuum": 1.0000000000007274,
+    "speedOverContinuumAtAttachedFace": 1.0081226715350724
+   },
+   {
+    "facet": "basal",
+    "closure": "aggregate, prism G_b = H_b = sqrt(3)/2",
+    "alphaHKConstant": 0.01,
+    "sweeps": 14364,
+    "boundaryOverNextRow": 0.9765016073908607,
+    "impliedRobinGeometry": 0.9999999999999977,
+    "creditOverTransport": 0.9999999999997111,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.0000000000007274,
+    "speedOverContinuum": 1.0000000000007274,
+    "speedOverContinuumAtAttachedFace": 1.0081226715350724
+   },
+   {
+    "facet": "basal",
+    "closure": "balance, area 1 everywhere",
+    "alphaHKConstant": 0.01,
+    "sweeps": 15612,
+    "boundaryOverNextRow": 0.9765016073908666,
+    "impliedRobinGeometry": 0.9999999999997393,
+    "creditOverTransport": 0.9999999999999963,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.0000000000007636,
+    "speedOverContinuum": 1.0000000000007634,
+    "speedOverContinuumAtAttachedFace": 1.0081226715351088
+   },
+   {
+    "facet": "basal",
+    "closure": "balance, prism area 2/sqrt(3)",
+    "alphaHKConstant": 0.01,
+    "sweeps": 15612,
+    "boundaryOverNextRow": 0.9765016073908666,
+    "impliedRobinGeometry": 0.9999999999997393,
+    "creditOverTransport": 0.9999999999999963,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.0000000000007636,
+    "speedOverContinuum": 1.0000000000007634,
+    "speedOverContinuumAtAttachedFace": 1.0081226715351088
+   },
+   {
+    "facet": "prism",
+    "closure": "aggregate-v6 (G_b = H_b = 1)",
+    "alphaHKConstant": 1,
+    "sweeps": 4293,
+    "boundaryOverNextRow": 0.2935663078596373,
+    "impliedRobinGeometry": 1,
+    "creditOverTransport": 0.7499999999999947,
+    "speedOverHertzKnudsenAtBoundaryValue": 0.8660254037844386,
+    "boundaryValueOverContinuum": 0.8687524716430095,
+    "speedOverContinuum": 0.7523617100433664,
+    "speedOverContinuumAtAttachedFace": 0.7707300517007825
+   },
+   {
+    "facet": "prism",
+    "closure": "aggregate, prism G_b = H_b = sqrt(3)/2",
+    "alphaHKConstant": 1,
+    "sweeps": 4328,
+    "boundaryOverNextRow": 0.324255168737742,
+    "impliedRobinGeometry": 0.8660254037844385,
+    "creditOverTransport": 0.9999999999999934,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.000000000000413,
+    "speedOverContinuum": 1.000000000000413,
+    "speedOverContinuumAtAttachedFace": 1.024414243059599
+   },
+   {
+    "facet": "prism",
+    "closure": "balance, area 1 everywhere",
+    "alphaHKConstant": 1,
+    "sweeps": 4363,
+    "boundaryOverNextRow": 0.35653304706097316,
+    "impliedRobinGeometry": 0.7499999999999936,
+    "creditOverTransport": 1.0000000000000002,
+    "speedOverHertzKnudsenAtBoundaryValue": 0.8660254037844386,
+    "boundaryValueOverContinuum": 1.1505302383882605,
+    "speedOverContinuum": 0.9963884142663997,
+    "speedOverContinuumAtAttachedFace": 1.0207144831936465
+   },
+   {
+    "facet": "prism",
+    "closure": "balance, prism area 2/sqrt(3)",
+    "alphaHKConstant": 1,
+    "sweeps": 4333,
+    "boundaryOverNextRow": 0.32425516873774357,
+    "impliedRobinGeometry": 0.8660254037844325,
+    "creditOverTransport": 0.9999999999999998,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.0000000000004203,
+    "speedOverContinuum": 1.0000000000004203,
+    "speedOverContinuumAtAttachedFace": 1.0244142430596066
+   },
+   {
+    "facet": "prism",
+    "closure": "balance, prism area 4/3",
+    "alphaHKConstant": 1,
+    "sweeps": 4299,
+    "boundaryOverNextRow": 0.2935663078596388,
+    "impliedRobinGeometry": 0.9999999999999928,
+    "creditOverTransport": 0.9999999999999998,
+    "speedOverHertzKnudsenAtBoundaryValue": 1.1547005383792515,
+    "boundaryValueOverContinuum": 0.8687524716430121,
+    "speedOverContinuum": 1.0031489467244914,
+    "speedOverContinuumAtAttachedFace": 1.0276400689343794
+   },
+   {
+    "facet": "prism",
+    "closure": "aggregate-v6 (G_b = H_b = 1)",
+    "alphaHKConstant": 0.1,
+    "sweeps": 5710,
+    "boundaryOverNextRow": 0.8060365397711652,
+    "impliedRobinGeometry": 0.9999999999999996,
+    "creditOverTransport": 0.7499999999999746,
+    "speedOverHertzKnudsenAtBoundaryValue": 0.8660254037844386,
+    "boundaryValueOverContinuum": 0.8890737224738003,
+    "speedOverContinuum": 0.7699604294995069,
+    "speedOverContinuumAtAttachedFace": 0.7854847733854089
+   },
+   {
+    "facet": "prism",
+    "closure": "aggregate, prism G_b = H_b = sqrt(3)/2",
+    "alphaHKConstant": 0.1,
+    "sweeps": 5911,
+    "boundaryOverNextRow": 0.8275411704939427,
+    "impliedRobinGeometry": 0.8660254037844386,
+    "creditOverTransport": 0.999999999999954,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.000000000000522,
+    "speedOverContinuum": 1.0000000000005222,
+    "speedOverContinuumAtAttachedFace": 1.0201625217238806
+   },
+   {
+    "facet": "prism",
+    "closure": "balance, area 1 everywhere",
+    "alphaHKConstant": 0.1,
+    "sweeps": 6330,
+    "boundaryOverNextRow": 0.8471138217917733,
+    "impliedRobinGeometry": 0.7499999999999577,
+    "creditOverTransport": 0.9999999999999986,
+    "speedOverHertzKnudsenAtBoundaryValue": 0.8660254037844386,
+    "boundaryValueOverContinuum": 1.1211398670006074,
+    "speedOverContinuum": 0.970935606018033,
+    "speedOverContinuumAtAttachedFace": 0.9905121162663434
+   },
+   {
+    "facet": "prism",
+    "closure": "balance, prism area 2/sqrt(3)",
+    "alphaHKConstant": 0.1,
+    "sweeps": 6077,
+    "boundaryOverNextRow": 0.8275411704939495,
+    "impliedRobinGeometry": 0.8660254037843981,
+    "creditOverTransport": 1.0000000000000007,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.000000000000533,
+    "speedOverContinuum": 1.000000000000533,
+    "speedOverContinuumAtAttachedFace": 1.0201625217238914
+   },
+   {
+    "facet": "prism",
+    "closure": "balance, prism area 4/3",
+    "alphaHKConstant": 0.1,
+    "sweeps": 5836,
+    "boundaryOverNextRow": 0.8060365397711716,
+    "impliedRobinGeometry": 0.999999999999958,
+    "creditOverTransport": 1.000000000000001,
+    "speedOverHertzKnudsenAtBoundaryValue": 1.1547005383792512,
+    "boundaryValueOverContinuum": 0.8890737224738348,
+    "speedOverContinuum": 1.0266139059993822,
+    "speedOverContinuumAtAttachedFace": 1.0473130311805856
+   },
+   {
+    "facet": "prism",
+    "closure": "aggregate-v6 (G_b = H_b = 1)",
+    "alphaHKConstant": 0.01,
+    "sweeps": 10900,
+    "boundaryOverNextRow": 0.9765016073908607,
+    "impliedRobinGeometry": 0.9999999999999977,
+    "creditOverTransport": 0.7499999999998632,
+    "speedOverHertzKnudsenAtBoundaryValue": 0.8660254037844386,
+    "boundaryValueOverContinuum": 0.9564707344403173,
+    "speedOverContinuum": 0.8283279540016742,
+    "speedOverContinuumAtAttachedFace": 0.8344199576524318
+   },
+   {
+    "facet": "prism",
+    "closure": "aggregate, prism G_b = H_b = sqrt(3)/2",
+    "alphaHKConstant": 0.01,
+    "sweeps": 11216,
+    "boundaryOverNextRow": 0.9795855264586655,
+    "impliedRobinGeometry": 0.8660254037844377,
+    "creditOverTransport": 0.9999999999998239,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.000000000000504,
+    "speedOverContinuum": 1.000000000000504,
+    "speedOverContinuumAtAttachedFace": 1.0073545793326757
+   },
+   {
+    "facet": "prism",
+    "closure": "balance, area 1 everywhere",
+    "alphaHKConstant": 0.01,
+    "sweeps": 12526,
+    "boundaryOverNextRow": 0.9822720610256064,
+    "impliedRobinGeometry": 0.7499999999998415,
+    "creditOverTransport": 1.0000000000000078,
+    "speedOverHertzKnudsenAtBoundaryValue": 0.8660254037844385,
+    "boundaryValueOverContinuum": 1.041030197996901,
+    "speedOverContinuum": 0.9015585975720601,
+    "speedOverContinuumAtAttachedFace": 0.9081891818005019
+   },
+   {
+    "facet": "prism",
+    "closure": "balance, prism area 2/sqrt(3)",
+    "alphaHKConstant": 0.01,
+    "sweeps": 12192,
+    "boundaryOverNextRow": 0.9795855264586695,
+    "impliedRobinGeometry": 0.8660254037842624,
+    "creditOverTransport": 1.0000000000000042,
+    "speedOverHertzKnudsenAtBoundaryValue": 1,
+    "boundaryValueOverContinuum": 1.0000000000005604,
+    "speedOverContinuum": 1.0000000000005602,
+    "speedOverContinuumAtAttachedFace": 1.0073545793327323
+   },
+   {
+    "facet": "prism",
+    "closure": "balance, prism area 4/3",
+    "alphaHKConstant": 0.01,
+    "sweeps": 11847,
+    "boundaryOverNextRow": 0.9765016073908649,
+    "impliedRobinGeometry": 0.9999999999998131,
+    "creditOverTransport": 1.000000000000016,
+    "speedOverHertzKnudsenAtBoundaryValue": 1.1547005383792512,
+    "boundaryValueOverContinuum": 0.9564707344403461,
+    "speedOverContinuum": 1.1044372720022655,
+    "speedOverContinuumAtAttachedFace": 1.1125599435366094
+   }
+  ]
+ },
+ "movingFlatFacets": {
+  "label": "design probe, not the oracle",
+  "cellOverKineticLength": 2.4063854510107117,
+  "rowsGrown": 12,
+  "farRow": 25,
+  "rows": [
+   {
+    "facet": "basal",
+    "closure": "aggregate-v6",
+    "alphaHKConstant": 1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.9999999999994389,
+    "firstRowRatio": 0.9999999999991531,
+    "lastRowRatio": 0.9999999999997354,
+    "perRowRatios": [
+     0.9999999999991531,
+     0.999999999999235,
+     0.9999999999992678,
+     0.9999999999993453,
+     0.9999999999993986,
+     0.9999999999994535,
+     0.9999999999995157,
+     0.999999999999568,
+     0.9999999999996316,
+     0.999999999999664,
+     0.9999999999997048,
+     0.9999999999997354
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "balance-unit",
+    "alphaHKConstant": 1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.9999999999994313,
+    "firstRowRatio": 0.99999999999913,
+    "lastRowRatio": 0.9999999999997267,
+    "perRowRatios": [
+     0.99999999999913,
+     0.9999999999992275,
+     0.9999999999992678,
+     0.9999999999993411,
+     0.9999999999993977,
+     0.9999999999994428,
+     0.9999999999995066,
+     0.9999999999995638,
+     0.9999999999996224,
+     0.9999999999996629,
+     0.9999999999996967,
+     0.9999999999997267
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "balance-facet",
+    "alphaHKConstant": 1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.9999999999994313,
+    "firstRowRatio": 0.99999999999913,
+    "lastRowRatio": 0.9999999999997267,
+    "perRowRatios": [
+     0.99999999999913,
+     0.9999999999992275,
+     0.9999999999992678,
+     0.9999999999993411,
+     0.9999999999993977,
+     0.9999999999994428,
+     0.9999999999995066,
+     0.9999999999995638,
+     0.9999999999996224,
+     0.9999999999996629,
+     0.9999999999996967,
+     0.9999999999997267
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "balance-facet-face",
+    "alphaHKConstant": 1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.0264332630355364,
+    "firstRowRatio": 1.0204787430239564,
+    "lastRowRatio": 1.037270152111799,
+    "perRowRatios": [
+     1.0204787430239564,
+     1.0213533213868646,
+     1.0223059328948816,
+     1.0233475088252548,
+     1.0244911222092419,
+     1.025752539388056,
+     1.0271509512722692,
+     1.0287099565341895,
+     1.0304589041635093,
+     1.0324347585692712,
+     1.0346847409680453,
+     1.037270152111799
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "aggregate-v6",
+    "alphaHKConstant": 0.1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.9999999999993461,
+    "firstRowRatio": 0.9999999999989796,
+    "lastRowRatio": 0.9999999999997047,
+    "perRowRatios": [
+     0.9999999999989796,
+     0.9999999999990701,
+     0.9999999999991696,
+     0.9999999999992307,
+     0.9999999999992968,
+     0.9999999999993658,
+     0.9999999999994266,
+     0.9999999999994922,
+     0.9999999999995632,
+     0.9999999999996049,
+     0.9999999999996624,
+     0.9999999999997047
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "balance-unit",
+    "alphaHKConstant": 0.1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.9999999999993003,
+    "firstRowRatio": 0.9999999999989867,
+    "lastRowRatio": 0.9999999999996549,
+    "perRowRatios": [
+     0.9999999999989867,
+     0.9999999999990151,
+     0.9999999999990709,
+     0.9999999999992085,
+     0.999999999999259,
+     0.9999999999993194,
+     0.9999999999993889,
+     0.999999999999428,
+     0.9999999999995123,
+     0.9999999999995538,
+     0.9999999999996079,
+     0.9999999999996549
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "balance-facet",
+    "alphaHKConstant": 0.1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.9999999999993003,
+    "firstRowRatio": 0.9999999999989867,
+    "lastRowRatio": 0.9999999999996549,
+    "perRowRatios": [
+     0.9999999999989867,
+     0.9999999999990151,
+     0.9999999999990709,
+     0.9999999999992085,
+     0.999999999999259,
+     0.9999999999993194,
+     0.9999999999993889,
+     0.999999999999428,
+     0.9999999999995123,
+     0.9999999999995538,
+     0.9999999999996079,
+     0.9999999999996549
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "balance-facet-face",
+    "alphaHKConstant": 0.1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.0220695887193052,
+    "firstRowRatio": 1.017758450122984,
+    "lastRowRatio": 1.0291449848335767,
+    "perRowRatios": [
+     1.017758450122984,
+     1.0184124015523568,
+     1.019116357659375,
+     1.01987628188647,
+     1.020699125180433,
+     1.021593039224408,
+     1.022567647416268,
+     1.0236343926990386,
+     1.0248069889355365,
+     1.0261020136639343,
+     1.027539696745542,
+     1.0291449848335767
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "aggregate-v6",
+    "alphaHKConstant": 0.01,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.999999999999365,
+    "firstRowRatio": 0.9999999999989768,
+    "lastRowRatio": 0.9999999999997071,
+    "perRowRatios": [
+     0.9999999999989768,
+     0.999999999999043,
+     0.9999999999991385,
+     0.9999999999992285,
+     0.9999999999992725,
+     0.9999999999993827,
+     0.9999999999993947,
+     0.9999999999995195,
+     0.9999999999995705,
+     0.9999999999996291,
+     0.9999999999996765,
+     0.9999999999997071
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "balance-unit",
+    "alphaHKConstant": 0.01,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.9999999999992967,
+    "firstRowRatio": 0.9999999999989001,
+    "lastRowRatio": 0.9999999999996597,
+    "perRowRatios": [
+     0.9999999999989001,
+     0.999999999998942,
+     0.9999999999990742,
+     0.9999999999991578,
+     0.9999999999992364,
+     0.9999999999992732,
+     0.9999999999993846,
+     0.9999999999994044,
+     0.9999999999995159,
+     0.9999999999995598,
+     0.9999999999996184,
+     0.9999999999996597
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "balance-facet",
+    "alphaHKConstant": 0.01,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.9999999999992967,
+    "firstRowRatio": 0.9999999999989001,
+    "lastRowRatio": 0.9999999999996597,
+    "perRowRatios": [
+     0.9999999999989001,
+     0.999999999998942,
+     0.9999999999990742,
+     0.9999999999991578,
+     0.9999999999992364,
+     0.9999999999992732,
+     0.9999999999993846,
+     0.9999999999994044,
+     0.9999999999995159,
+     0.9999999999995598,
+     0.9999999999996184,
+     0.9999999999996597
+    ]
+   },
+   {
+    "facet": "basal",
+    "closure": "balance-facet-face",
+    "alphaHKConstant": 0.01,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.008325548624108,
+    "firstRowRatio": 1.0076270550307986,
+    "lastRowRatio": 1.0091648775995559,
+    "perRowRatios": [
+     1.0076270550307986,
+     1.00774520118223,
+     1.0078670651875479,
+     1.007992825343706,
+     1.008122671533565,
+     1.0082568061827437,
+     1.0083954453123618,
+     1.0085388197001024,
+     1.0086871761620833,
+     1.0088407789708156,
+     1.0089999114262536,
+     1.0091648775995559
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "aggregate-v6",
+    "alphaHKConstant": 1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.3288171389506274,
+    "firstRowRatio": 1.3298318130838058,
+    "lastRowRatio": 1.3269744573337088,
+    "perRowRatios": [
+     1.3298318130838058,
+     1.329682684343028,
+     1.3295202878311687,
+     1.3293427704947398,
+     1.3291479173526244,
+     1.3289330585989343,
+     1.3286949465427635,
+     1.3284295903081638,
+     1.32813203035104,
+     1.3277960255788657,
+     1.3274136108222947,
+     1.3269744573337088
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "balance-unit",
+    "alphaHKConstant": 1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.0039111390629765,
+    "firstRowRatio": 1.0030324054866515,
+    "lastRowRatio": 1.0055069481547625,
+    "perRowRatios": [
+     1.0030324054866515,
+     1.003161554764691,
+     1.003302194269506,
+     1.0034559287926188,
+     1.0036246765637664,
+     1.0038107497027615,
+     1.004016960792472,
+     1.0042467660327523,
+     1.0045044605148548,
+     1.0047954491834172,
+     1.00512663007746,
+     1.0055069481547625
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "balance-facet",
+    "alphaHKConstant": 1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.999999999999595,
+    "firstRowRatio": 0.9999999999993974,
+    "lastRowRatio": 0.9999999999998005,
+    "perRowRatios": [
+     0.9999999999993974,
+     0.9999999999994287,
+     0.9999999999994833,
+     0.999999999999524,
+     0.9999999999995792,
+     0.9999999999995978,
+     0.9999999999996645,
+     0.9999999999996966,
+     0.9999999999997229,
+     0.9999999999997464,
+     0.999999999999785,
+     0.9999999999998005
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "balance-facet-face",
+    "alphaHKConstant": 1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.026343729720197,
+    "firstRowRatio": 1.0204249629741904,
+    "lastRowRatio": 1.0370924049050496,
+    "perRowRatios": [
+     1.0204249629741904,
+     1.0212948562762363,
+     1.0222421427423198,
+     1.0232776315496492,
+     1.0244142430587342,
+     1.0256675507019077,
+     1.0270564988121538,
+     1.0286043668475071,
+     1.0303400846718629,
+     1.03230005763929,
+     1.0345307479367136,
+     1.0370924049050496
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "aggregate-v6",
+    "alphaHKConstant": 0.1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.2965426647666733,
+    "firstRowRatio": 1.3035690300250478,
+    "lastRowRatio": 1.2851737941639825,
+    "perRowRatios": [
+     1.3035690300250478,
+     1.3024983132968209,
+     1.3013476878190453,
+     1.3001078613310508,
+     1.298768042729188,
+     1.297315627163096,
+     1.2957357982585513,
+     1.2940110208516615,
+     1.2921203873858773,
+     1.2900387662328467,
+     1.28773567817845,
+     1.2851737941639825
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "balance-unit",
+    "alphaHKConstant": 0.1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.0318616535998946,
+    "firstRowRatio": 1.025776642789372,
+    "lastRowRatio": 1.0417073843547175,
+    "perRowRatios": [
+     1.025776642789372,
+     1.0267039106763731,
+     1.0277003815704848,
+     1.0287741028054374,
+     1.0299344197512383,
+     1.0311922485284688,
+     1.032560420493476,
+     1.0340541215438572,
+     1.035691458154604,
+     1.037494194954185,
+     1.0394887277165654,
+     1.0417073843547175
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "balance-facet",
+    "alphaHKConstant": 0.1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.9999999999995036,
+    "firstRowRatio": 0.9999999999992576,
+    "lastRowRatio": 0.999999999999753,
+    "perRowRatios": [
+     0.9999999999992576,
+     0.9999999999993302,
+     0.99999999999938,
+     0.9999999999994263,
+     0.9999999999994665,
+     0.9999999999995077,
+     0.9999999999995501,
+     0.9999999999996007,
+     0.99999999999965,
+     0.9999999999996765,
+     0.9999999999997181,
+     0.999999999999753
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "balance-facet-face",
+    "alphaHKConstant": 0.1,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.0214606225265201,
+    "firstRowRatio": 1.0173620242014307,
+    "lastRowRatio": 1.028092278054671,
+    "perRowRatios": [
+     1.0173620242014307,
+     1.017986591474554,
+     1.0186577708799287,
+     1.0193809827512206,
+     1.0201625217227972,
+     1.0210097404180052,
+     1.0219312814799948,
+     1.0229373734679168,
+     1.0240402121150698,
+     1.025254457127534,
+     1.0265978875491888,
+     1.028092278054671
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "aggregate-v6",
+    "alphaHKConstant": 0.01,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.2044066973339287,
+    "firstRowRatio": 1.214257332035795,
+    "lastRowRatio": 1.192779277493897,
+    "perRowRatios": [
+     1.214257332035795,
+     1.21257984740259,
+     1.2108544242641905,
+     1.2090789778803357,
+     1.2072513008512793,
+     1.2053690539627837,
+     1.2034297561971634,
+     1.201430773823311,
+     1.1993693084630352,
+     1.1972423840204913,
+     1.1950468323467807,
+     1.192779277493897
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "balance-unit",
+    "alphaHKConstant": 0.01,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.1116537419989423,
+    "firstRowRatio": 1.1031228421031043,
+    "lastRowRatio": 1.1217233829614208,
+    "perRowRatios": [
+     1.1031228421031043,
+     1.104575586410112,
+     1.106069846680288,
+     1.1076074283518929,
+     1.109190243089076,
+     1.1108203167108814,
+     1.112499797841515,
+     1.1142309673590878,
+     1.1160162487301626,
+     1.117858219329421,
+     1.1197596228542712,
+     1.1217233829614208
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "balance-facet",
+    "alphaHKConstant": 0.01,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 0.9999999999995087,
+    "firstRowRatio": 0.9999999999992063,
+    "lastRowRatio": 0.9999999999997522,
+    "perRowRatios": [
+     0.9999999999992063,
+     0.9999999999993012,
+     0.9999999999993704,
+     0.9999999999993882,
+     0.9999999999994394,
+     0.9999999999995199,
+     0.9999999999995617,
+     0.9999999999996126,
+     0.9999999999996536,
+     0.9999999999996934,
+     0.9999999999997125,
+     0.9999999999997522
+    ]
+   },
+   {
+    "facet": "prism",
+    "closure": "balance-facet-face",
+    "alphaHKConstant": 0.01,
+    "rowsGrown": 12,
+    "farRow": 25,
+    "latticeTimeOverReference": 1.007520509891518,
+    "firstRowRatio": 1.0069459056199672,
+    "lastRowRatio": 1.0081987570611723,
+    "perRowRatios": [
+     1.0069459056199672,
+     1.0070437561509797,
+     1.0071444030163899,
+     1.0072479678228374,
+     1.0073545793316225,
+     1.0074643739930738,
+     1.0075774965291724,
+     1.0076941005699873,
+     1.0078143493495977,
+     1.007938416468755,
+     1.0080664867310682,
+     1.0081987570611723
+    ]
+   }
+  ]
+ },
+ "areaCount": {
+  "label": "design probe, not the oracle; a geometric count with no solve",
+  "rows": [
+   {
+    "radiusCells": 6,
+    "attachedSites": 1027,
+    "boundaryCells": 512,
+    "radiusEquivalent": 5.965829289575954,
+    "areaOverSphereUnit": 0.9914003882709795,
+    "areaOverSphereFacet": 1.0309411362076368,
+    "areaOverSphereContact": 1.3571130979454573,
+    "basalCells": 86,
+    "prismClassCells": 132,
+    "prismAdjacentPairs": 132,
+    "prismPairs120": 0,
+    "prismPairs180": 0
+   },
+   {
+    "radiusCells": 12,
+    "attachedSites": 8377,
+    "boundaryCells": 1934,
+    "radiusEquivalent": 12.009092203819133,
+    "areaOverSphereUnit": 0.9241806661965782,
+    "areaOverSphereFacet": 0.9547856796923513,
+    "areaOverSphereContact": 1.3598573733489832,
+    "basalCells": 290,
+    "prismClassCells": 414,
+    "prismAdjacentPairs": 414,
+    "prismPairs120": 0,
+    "prismPairs180": 0
+   },
+   {
+    "radiusCells": 24,
+    "attachedSites": 66919,
+    "boundaryCells": 7442,
+    "radiusEquivalent": 24.006590714401984,
+    "areaOverSphereUnit": 0.8899169049974823,
+    "areaOverSphereFacet": 0.9182205942212279,
+    "areaOverSphereContact": 1.3626873618988327,
+    "basalCells": 1034,
+    "prismClassCells": 1530,
+    "prismAdjacentPairs": 1530,
+    "prismPairs120": 0,
+    "prismPairs180": 0
+   },
+   {
+    "radiusCells": 48,
+    "attachedSites": 535003,
+    "boundaryCells": 29366,
+    "radiusEquivalent": 48.002745775944234,
+    "areaOverSphereUnit": 0.8782808273700511,
+    "areaOverSphereFacet": 0.9058472831130903,
+    "areaOverSphereContact": 1.365620183703918,
+    "basalCells": 4010,
+    "prismClassCells": 5958,
+    "prismAdjacentPairs": 5958,
+    "prismPairs120": 0,
+    "prismPairs180": 0
+   },
+   {
+    "radiusCells": 96,
+    "attachedSites": 4279027,
+    "boundaryCells": 116420,
+    "radiusEquivalent": 95.99803638276904,
+    "areaOverSphereUnit": 0.8706100238583812,
+    "areaOverSphereFacet": 0.8980558184477127,
+    "areaOverSphereContact": 1.3651574026264834,
+    "basalCells": 15602,
+    "prismClassCells": 23724,
+    "prismAdjacentPairs": 23724,
+    "prismPairs120": 0,
+    "prismPairs180": 0
+   }
+  ]
+ }
+}

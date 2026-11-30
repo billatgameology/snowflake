@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1557,
- "totalBytes": 332331234,
+ "fileCount": 1596,
+ "totalBytes": 332866204,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -6233,6 +6233,162 @@
   "phase10-known-answer-v1/verification.json": {
    "bytes": 1357,
    "sha256": "a1c8d07d2b3597372741deb4cf81e2aa86263624add3f1c4add5a820ad7c6ca4"
+  },
+  "phase10-closure-design-probe-v1/README.md": {
+   "bytes": 13203,
+   "sha256": "363c35b2b235e4782cb4c59e3b31a4f215f8c29375f1c30e2357f3f641eb0eb3"
+  },
+  "phase10-closure-design-probe-v1/area-count.json": {
+   "bytes": 2052,
+   "sha256": "a804541d8102cf168a8a8defd9ad704b5d39b7b747657622102fcf19c63b1fb3"
+  },
+  "phase10-closure-design-probe-v1/growth/aggregate-v6-a0p1.json": {
+   "bytes": 13169,
+   "sha256": "53511baa29021addfc269ecdb0f2251cf7c6bcd88543c376c66d5e23453061af"
+  },
+  "phase10-closure-design-probe-v1/growth/aggregate-v6-a1.json": {
+   "bytes": 25387,
+   "sha256": "7b0461530b92b172d45326564d4b42527fb5c840f217b59189dc333ba34d0391"
+  },
+  "phase10-closure-design-probe-v1/growth/balance-facet-a0p1.json": {
+   "bytes": 12651,
+   "sha256": "857de7b76ea5f69c50d659d1cc15d7eabadf4c88a875be76512dd12d3cb1fd06"
+  },
+  "phase10-closure-design-probe-v1/growth/balance-facet-a1.json": {
+   "bytes": 31504,
+   "sha256": "81b6002966e9f83d92fb4e9240420ba043c973212ef519e036b8c91cd0f54268"
+  },
+  "phase10-closure-design-probe-v1/growth/balance-facet-face-a0p1.json": {
+   "bytes": 12652,
+   "sha256": "5f4c9629a0a7743c6fc18723ca24392fe67ec9b237fa387891af0f55225af029"
+  },
+  "phase10-closure-design-probe-v1/growth/balance-facet-face-a1.json": {
+   "bytes": 19312,
+   "sha256": "54c905be49a852bad850b1a7bef200dd03dda99bde9a273d106611bac717689c"
+  },
+  "phase10-closure-design-probe-v1/growth/balance-unit-a0p1.json": {
+   "bytes": 13153,
+   "sha256": "e4cb24f523fdf0d3fa6689e33b70fc820ec94f68980ba0838d369f202eaef47e"
+  },
+  "phase10-closure-design-probe-v1/growth/balance-unit-a1.json": {
+   "bytes": 32513,
+   "sha256": "f991da85065126946b598a11b08eb8f5936e20d533c91cdeb5e5b1fbdf59ea73"
+  },
+  "phase10-closure-design-probe-v1/moving-facet.json": {
+   "bytes": 13697,
+   "sha256": "00a8d0665ac57bd9072bad9b8641cb1745b30fdbb8a54311611b0687aa54ce79"
+  },
+  "phase10-closure-design-probe-v1/planar.json": {
+   "bytes": 12741,
+   "sha256": "3ff396bf925646f144d0255916b2d43f6d5e9c9071d12f9a01b5c4f46d01961a"
+  },
+  "phase10-closure-design-probe-v1/probe-area-count.ts": {
+   "bytes": 4516,
+   "sha256": "5b4c982fbf9616a8243a48a39b69d66a78ef0fa1fd11ffd26beeb315c8f17dea"
+  },
+  "phase10-closure-design-probe-v1/probe-growth.ts": {
+   "bytes": 11937,
+   "sha256": "6a03274825c648a2b4c63773a85e3d2de53f18b430d332babc1c5bf9fdf10a78"
+  },
+  "phase10-closure-design-probe-v1/probe-moving-facet.ts": {
+   "bytes": 9273,
+   "sha256": "33cf5de101fd9766f683f5ef7cec42c63b6af0c71137cba07b8de5e6b919af82"
+  },
+  "phase10-closure-design-probe-v1/probe-planar.ts": {
+   "bytes": 9417,
+   "sha256": "6ec03171f39a9dac5fdf1fa2cdf173efb9f2559c1b4fde2519a10f20debc846f"
+  },
+  "phase10-closure-design-probe-v1/probe-static.ts": {
+   "bytes": 15796,
+   "sha256": "0cf8a8b80b567f6039e666c360735cbd69ed89e262fd162b991271acf86c7366"
+  },
+  "phase10-closure-design-probe-v1/review.md": {
+   "bytes": 16784,
+   "sha256": "541594c9f347ade0ef7b7f834644dcab77b3acd874f57f92d538b2e4db00084c"
+  },
+  "phase10-closure-design-probe-v1/run.mjs": {
+   "bytes": 3855,
+   "sha256": "3f45a6089b12419c0f0e0c56c561659b9f23f8dae1f6486104fe015c530e70d3"
+  },
+  "phase10-closure-design-probe-v1/static/k1-ball12-a0p01.probe.json": {
+   "bytes": 8522,
+   "sha256": "642844a576c82974896a9ab2f26209a955d7fcdecf34c951e30d50cd1f6af058"
+  },
+  "phase10-closure-design-probe-v1/static/k1-ball12-a1.probe.json": {
+   "bytes": 8460,
+   "sha256": "8c452b2d7b6dbdd6751d0bfe8512bdb0303f0443f0bf82ed6267a8cd88d40b20"
+  },
+  "phase10-closure-design-probe-v1/static/k1-ball6-a0p01.probe.json": {
+   "bytes": 8505,
+   "sha256": "1cab52646b5e0c3e56770594da87d710c01087d1d29a6c67d457e02598dbd74f"
+  },
+  "phase10-closure-design-probe-v1/static/k1-ball6-a0p1.probe.json": {
+   "bytes": 8417,
+   "sha256": "cb29f73b70de4dd71ddcf59f053cbda81694e2d96f83b1bed85f9a32dffad1e3"
+  },
+  "phase10-closure-design-probe-v1/static/k1-ball6-a1.probe.json": {
+   "bytes": 8393,
+   "sha256": "ee3d820be43fa1cb60fbf26b1289ab14325b38b1d49160eb9713dfd0beafc821"
+  },
+  "phase10-closure-design-probe-v1/static/k1p-ball12.probe.json": {
+   "bytes": 8454,
+   "sha256": "3265c5ab9b714dfb84423d8d7194b759595c6c4c154c193741c189cc18b41255"
+  },
+  "phase10-closure-design-probe-v1/static/k1p-ball6.probe.json": {
+   "bytes": 8365,
+   "sha256": "246bbc20c2a1b9b5ed9c6032e50d2a014dd80e9f8f24ce8defa1dd0a83ccf720"
+  },
+  "phase10-closure-design-probe-v1/static/k3-block-3-7.probe.json": {
+   "bytes": 8397,
+   "sha256": "147847cbdd463d4fa4fa2ab8a5cc590c5d066db9655ad4a91288daed38e794e7"
+  },
+  "phase10-closure-design-probe-v1/static/k3-block-7-15.probe.json": {
+   "bytes": 8452,
+   "sha256": "6e026bb75a68bf2525f4ae7f556eb1506c7b0c1206b38f7520c2a4d614d672f4"
+  },
+  "phase10-closure-design-probe-v1/static/k3-column-3-29.probe.json": {
+   "bytes": 8459,
+   "sha256": "03aefa8764abbe121de180011b24b9a62fa44c21ea09e3a7f4d5b1218af9877f"
+  },
+  "phase10-closure-design-probe-v1/static/k3-plate-13-7.probe.json": {
+   "bytes": 8449,
+   "sha256": "8205e907980da23762908d9eb748e45fe4eb3e575837ca9d132a74695a71a02d"
+  },
+  "phase10-closure-design-probe-v1/static/x-groove-a0p01.probe.json": {
+   "bytes": 9521,
+   "sha256": "491bacc2e4117c95f894ff6b3160c3ca319b1a39db592a92b6f16549975ce3d7"
+  },
+  "phase10-closure-design-probe-v1/static/x-groove-a1.probe.json": {
+   "bytes": 9438,
+   "sha256": "ac2da3909a6ab43986056904900b8c703ad45cae5497ab1ef71dfa4ec1b5a7d1"
+  },
+  "phase10-closure-design-probe-v1/static/x-groove-pa.probe.json": {
+   "bytes": 9455,
+   "sha256": "732f4f702ec91c6bef70016f16b5000aca1f014a8ff7f62f909eb66f44354015"
+  },
+  "phase10-closure-design-probe-v1/static/x-groove2-a1.probe.json": {
+   "bytes": 8548,
+   "sha256": "edfac154d48cab053f001854b614103d4f483be997ea895a61f0e55fe8784957"
+  },
+  "phase10-closure-design-probe-v1/static/x-pit-a0p01.probe.json": {
+   "bytes": 8611,
+   "sha256": "83db0f75be0acfaed35620eb258a5786b127d40bed60b7f746f67b58dff8a4a5"
+  },
+  "phase10-closure-design-probe-v1/static/x-pit-a1.probe.json": {
+   "bytes": 8545,
+   "sha256": "d9f9170bbf05b2a5c745eac7e9048256e015092a970428cb5ea56dd112ba9ad7"
+  },
+  "phase10-closure-design-probe-v1/static/x-pit-pa.probe.json": {
+   "bytes": 8546,
+   "sha256": "7200dfcf013b39c000f6848bbbca70523ed54d2f620cec5bb510ce9028c44350"
+  },
+  "phase10-closure-design-probe-v1/summarize.mjs": {
+   "bytes": 11235,
+   "sha256": "69cc0e6819fd92e6a896f9846517bff7e900e4ea7dd9445855c6c0a3bd7d63fe"
+  },
+  "phase10-closure-design-probe-v1/summary.json": {
+   "bytes": 94586,
+   "sha256": "1bc955db697d6b073a0def89d200df6c8263c57c2a338494c3d4307c1fc7cd5a"
   }
  }
 }
