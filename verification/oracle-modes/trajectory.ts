@@ -84,8 +84,11 @@ export interface SolverConditions {
   readonly dxM: number;
   readonly pressurePa: number;
   readonly paramSet: string;
-  /** The constructor value; read only by the default stepping (`cflFill` above says which). */
-  readonly cflFillField: number;
+  /**
+   * The solver's cflFill field in the default stepping; "not-applicable" in the event mode, which
+   * never reads the field (its unread constructor default is not written as a number; item 1).
+   */
+  readonly cflFillField: number | "not-applicable";
   readonly relaxTol: number;
   readonly divTol: number;
   readonly relaxMaxSweeps: number;
@@ -225,7 +228,7 @@ export function solverConditions(solver: LKSolver): SolverConditions {
     dxM: solver.dxM,
     pressurePa: solver.pressurePa,
     paramSet: solver.paramSet,
-    cflFillField: solver.cflFill,
+    cflFillField: solver.steppingMode === "event" ? "not-applicable" : solver.cflFill,
     relaxTol: solver.relaxTol,
     divTol: solver.divTol,
     relaxMaxSweeps: solver.relaxMaxSweeps,

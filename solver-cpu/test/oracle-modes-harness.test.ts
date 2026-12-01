@@ -5,6 +5,8 @@
 // run inside a criterion; each mutation's acting check refusing a run that shows no effect;
 // mutations.ts applying the registered replacements to a copy and refusing a search text found
 // zero or two times; and one short real trajectory per mode at 16 cubed through trajectory.ts.
+// The last section assembles the whole table from a constructed bundle of every registered run and
+// pins the fixes of the item 10 step 2 author check (D1 to D4, N2 to N7) on constructed records.
 // Rule 14A, as the protocol records it: compare.ts alone computes every verdict and mark from
 // records, so an error there would flip a claim-bearing verdict silently; constructed records cost
 // seconds. No case reads out/, and main.ts, the harness's only file with I/O, is not imported.
@@ -16,12 +18,14 @@ import { LKSolver, type LKUpdateKind, type RelaxationReport, type SurfaceReport 
 import {
   ACCELERATED_MODES,
   binary64Hex,
+  commandLine,
   COMPLETION_MODES,
   controlProblems,
   DEFAULT_MODES,
   EVENT_MODES,
   ex18ExpectedThrow,
   ex18Row,
+  EX18_ROWS,
   expectedModes,
   FW26_CUTOFF_HEX,
   FW26_ROWS,
@@ -29,24 +33,38 @@ import {
   FW26_COMMON,
   fw26Row,
   fw26SolverOptions,
+  POLICY_NAMES,
   REGISTERED_RUNS,
   rosterSet,
   runSpec,
+  TEST_I_CASES,
+  TEST_I_DEFAULT_ARMS,
+  testIIRunId,
   testIOptions,
+  testIRunId,
+  type Ex18Row,
   type ExpectedControls,
+  type Fw26Row,
+  type Fw26RowTag,
   type ModeTuple,
+  type PolicyTag,
   type PublicControls,
+  type TestICaseTag,
   type TestIDefaultArm,
 } from "../../verification/oracle-modes/cases.ts";
 import {
   actingCheck,
   assembleOracleModesTable,
+  assertConstructionPassed,
   compareKnownAnswerRerun,
+  constructionCheck,
   convergenceProblems,
+  defaultStopSeconds,
   evaluateTestICase,
   evaluateTestIIIRow,
   evaluateTestIIRow,
   evaluateTestIVRow,
+  eventGroupTime,
   executionFailure,
   fieldAgreement,
   g3Ratios,
@@ -64,6 +82,9 @@ import {
   reproduction,
   validateRecord,
   type FieldLoader,
+  type ForecastMark,
+  type OracleModesTable,
+  type TableBundle,
   type TestIIRowResult,
 } from "../../verification/oracle-modes/compare.ts";
 import {
@@ -72,12 +93,15 @@ import {
   holeFillMapping,
   switchAndBatches,
   type ArchivedCycle,
+  type F31Mapping,
+  type InputsReceipt,
 } from "../../verification/oracle-modes/inputs.ts";
-import { applyMutation, MUTATIONS, MUTATION_NAMES, occurrences } from "../../verification/oracle-modes/mutations.ts";
+import { applyMutation, MUTATIONS, MUTATION_NAMES, occurrences, staleMutantProblems } from "../../verification/oracle-modes/mutations.ts";
 import { parseRosterArguments, rosterPlan } from "../../verification/oracle-modes/run-roster.ts";
 import {
   GroupTracker,
   runTrajectory,
+  solverConditions,
   stopRuleMet,
   TRAJECTORY_SCHEMA,
   type FieldReference,
@@ -1355,5 +1379,558 @@ describe("trajectory.ts: one short real trajectory per mode at 16 cubed", () => 
     const entry = other.updates[0];
     const placed = entry.ledgers.fillIncrement + entry.ledgers.saturationClippedIncrement;
     expect(Math.abs(placed - entry.checks!.demandRecomputed) / placed).toBeGreaterThan(1e-8);
+  });
+
+  it("writes an event record's fill-CFL field as not applicable, and a default record's as its number (N2)", () => {
+    // The event mode never reads the field; its unread constructor default (0.1) must not be recorded.
+    expect(solverConditions(new LKSolver({ ...seed16, steppingMode: "event" })).cflFillField).toBe("not-applicable");
+    expect(solverConditions(new LKSolver({ ...seed16, cflFill: 0.05 })).cflFillField).toBe(0.05);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// The table assembled from a constructed bundle of every registered run, the inputs receipt, the
+// three archives, the construction check and the 34-row rerun (author check D4), and the author
+// check's fixes on constructed records: (ii)'s readings on complete windows only (D1), the (iii)
+// construction gate and its coverage (D2, D3), stale mutants (N3), one N across (i) (N4), an event
+// run ended by a named stop (N5) and quoted commands (N7).
+
+/** Cells 1001 to 1010 attach one per cycle at cycles 1 to 10 of every constructed fw26 history. */
+const EARLY_CELLS = 10;
+const CLAUSE_FIELD = new Float64Array(4).fill(0.0019);
+
+function caseConditions(policy: PolicyTag, tag: TestICaseTag): SolverConditions {
+  const testCase = TEST_I_CASES.find((candidate) => candidate.tag === tag)!;
+  return { ...CONDITIONS, surfacePolicy: POLICY_NAMES[policy], farField: testCase.farField, tempC: testCase.tempC };
+}
+
+/** EVENT_UPDATES with a field on the first update, where the monopole clause reads the event run. */
+function caseEventUpdates(field: FieldReference, change: Partial<UpdateRecord> = {}): UpdateRecord[] {
+  return EVENT_UPDATES.map((entry, position) => (position === 0 ? { ...entry, field, ...change } : entry));
+}
+
+/** One case's default run: defaultRun's, but m15 at 0.0125 holds the start set ten updates (R-i4). */
+function caseDefault(policy: PolicyTag, tag: TestICaseTag, arm: TestIDefaultArm, store: ReturnType<typeof fieldStore>): TrajectoryRecord {
+  const id = testIRunId(policy, tag, arm);
+  const conditions = caseConditions(policy, tag);
+  if (tag !== "m15" || arm !== "c0p0125") return { ...defaultRun(arm), id, conditions };
+  const updates: UpdateRecord[] = [];
+  for (let tick = 1; tick <= 9; tick++) updates.push(update(tick, 0.1 * tick, []));
+  updates.push(update(10, 1.01, [101, 102, 103], { field: store.put(`${id}-10`, CLAUSE_FIELD) }));
+  updates.push(update(11, 2.01, [201]), update(12, 3.01, [301]), update(13, 4.6, []));
+  return record(id, DEFAULT_MODES, updates, { conditions, stopRule: { kind: "default-time", untilSeconds: 4.5 } });
+}
+
+/** The 38 (i) records: each case's event run, its four defaults and its mutated event runs. */
+function testIRecords(store: ReturnType<typeof fieldStore>): Map<string, TrajectoryRecord> {
+  const records = new Map<string, TrajectoryRecord>();
+  const add = (entry: TrajectoryRecord): void => {
+    records.set(entry.id, entry);
+  };
+  for (const policy of ["v6", "v7"] as const) {
+    for (const { tag } of TEST_I_CASES) {
+      const conditions = caseConditions(policy, tag);
+      const field = store.put(`${policy}-${tag}-event-1`, CLAUSE_FIELD);
+      add(record(testIRunId(policy, tag, "event"), EVENT_MODES, caseEventUpdates(field), { conditions }));
+      for (const { arm } of TEST_I_DEFAULT_ARMS) add(caseDefault(policy, tag, arm, store));
+      add(
+        record(testIRunId(policy, tag, "step1p1"), EVENT_MODES, caseEventUpdates(field, { maxCompletionClipping: 1e-3 }), {
+          conditions,
+          mutation: MUTATION_STAMP("step-x1p1"),
+        }),
+      );
+      if (tag === "m15") {
+        add(
+          record(testIRunId(policy, tag, "farfield-off"), EVENT_MODES, caseEventUpdates(field, { shellTargetDifference: 3e-9 }), {
+            conditions,
+            mutation: MUTATION_STAMP("far-field-off"),
+          }),
+        );
+      }
+    }
+  }
+  return records;
+}
+
+const historyCache = new Map<Fw26RowTag, UpdateRecord[]>();
+
+/** A constructed fw26 history through U2 + 1 = S + 3: cells 1001 to 1010 first, 501 at S + 2, 502 at S + 3. */
+function rowHistory(row: Fw26Row): UpdateRecord[] {
+  const cached = historyCache.get(row.tag);
+  if (cached !== undefined) return cached;
+  const updates: UpdateRecord[] = [];
+  for (let tick = 1; tick <= row.pauseTick + 3; tick++) {
+    const attached = tick <= EARLY_CELLS ? [1000 + tick] : tick === row.pauseTick + 2 ? [501] : tick === row.pauseTick + 3 ? [502] : [];
+    updates.push(update(tick, 0.5 * tick, attached, { step: 0.5, relaxation: report({ sweeps: 20 }) }));
+  }
+  historyCache.set(row.tag, updates);
+  return updates;
+}
+
+/**
+ * One (ii) arm over the window S + 1 to S + 3: the plain arm is the history (20 sweeps, 1 ms per
+ * relaxation); the accelerated arms take 1 sweep and 0.2 ms with one extrapolation, and their fields
+ * differ from plain by `offset`; the stop-1e-6 arm's first report fails the unmutated criterion.
+ */
+function iiArm(row: Fw26Row, arm: "plain" | "accelerated" | "stop-1e-6", store: ReturnType<typeof fieldStore>, offset = 3e-9): TrajectoryRecord {
+  const id = testIIRunId(row.tag, arm);
+  const updates = rowHistory(row)
+    .filter((entry) => entry.tick > row.pauseTick)
+    .map((entry, position): UpdateRecord => {
+      const field = new Float64Array(4).fill(0.003);
+      if (arm !== "plain") field[1] += offset;
+      const kept = { ...entry, field: store.put(`${id}-${entry.tick}`, field) };
+      if (arm === "plain") return kept;
+      return {
+        ...kept,
+        relaxation: report({ sweeps: 1, ...(arm === "stop-1e-6" && position === 0 ? { divergenceResidual: 1e-3 } : {}) }),
+        relaxationWallMilliseconds: 0.2,
+        lastRelaxation: { ...entry.lastRelaxation, extrapolations: 1, extrapolationMilliseconds: 0.1 },
+      };
+    });
+  return record(id, arm === "plain" ? DEFAULT_MODES : ACCELERATED_MODES, updates, {
+    conditions: IIC,
+    start: { tick: row.pauseTick, simTimeSeconds: 0.5 * row.pauseTick, attachedCount: 2, attached: [1, 2] },
+    stopRule: { kind: "through-tick", tick: row.pauseTick + 3 },
+    mutation: arm === "stop-1e-6" ? MUTATION_STAMP("stop-1e-6") : null,
+  });
+}
+
+/** A (iii) run: ten post-switch groups, cells 1001 to 1010 at 1 to 10 s, then the update past them. */
+function iiiRun(id: string): TrajectoryRecord {
+  const updates = Array.from({ length: EARLY_CELLS }, (_, position) =>
+    update(position + 1, position + 1, [1001 + position], { updateKind: "step" }),
+  );
+  updates.push(update(EARLY_CELLS + 1, EARLY_CELLS + 1, [], { updateKind: "step" }));
+  return record(id, EVENT_MODES, updates, {
+    conditions: { ...IIC, experimentalBasalWidthHistory: { mode: "early-only", cutoffSeconds: 0.25 } },
+    start: { tick: 0, simTimeSeconds: 0, attachedCount: 2, attached: [1, 2] },
+    stopRule: { kind: "post-switch-groups", cutoffSeconds: 0.25, groups: 10, union: null, maximumExtraGroups: 10 },
+  });
+}
+
+/** F31's mapping of the constructed c00625 history: its ten batches stand. */
+function earlyMapping(): F31Mapping {
+  const batches = Array.from({ length: EARLY_CELLS }, (_, position) => ({
+    cycle: position + 1,
+    simTimeSeconds: 0.5 * (position + 1),
+    deltaTimeSeconds: 0.5,
+    postSwitchIndex: position + 1,
+    originalCells: [1001 + position],
+    cells: [1001 + position],
+  }));
+  return { switchCycle: 0, tenthCycle: EARLY_CELLS, moves: [], batches, union: batches.map((batch) => batch.cells[0]) };
+}
+
+/** One (iv) row's two replays, as ivRuns builds s16's. */
+function ivPair(row: Ex18Row): TrajectoryRecord[] {
+  const checks = {
+    fieldOrbitBreaks: 0,
+    symmetryError: 0,
+    attachedBatchD6h: true,
+    demandRecomputed: 0.25,
+    failingCellPair: { alphaHKBoundary: 1, sigmaBoundary: 0, sigmaOpp: 1e-323 },
+  };
+  const ledgers = { ...update(1, 1).ledgers, fillIncrement: 0.2, saturationClippedIncrement: 0.05 };
+  const start = { tick: row.tick, simTimeSeconds: 31.6, attachedCount: 9, attached: [] };
+  return [
+    record(`iv-${row.tag}-off`, DEFAULT_MODES, [], { start, stop: { reason: "error", detail: "test", error: ex18ExpectedThrow(row) } }),
+    record(
+      `iv-${row.tag}-on`,
+      COMPLETION_MODES,
+      [update(row.tick + 1, 31.7, [], { checks, ledgers }), update(row.tick + 2, 31.8, [], { checks, ledgers })],
+      { start, stopRule: { kind: "cycles", count: 2 } },
+    ),
+  ];
+}
+
+/** The construction check's record: the c00625 history's first two cycles, through its second nonempty update. */
+function constructionRecord(change: Partial<TrajectoryRecord> = {}): TrajectoryRecord {
+  return record("construction-c00625", DEFAULT_MODES, rowHistory(fw26Row("c00625")).slice(0, 2), {
+    start: { tick: 0, simTimeSeconds: 0, attachedCount: 2, attached: [1, 2] },
+    stopRule: { kind: "through-tick", tick: 2 },
+    ...change,
+  });
+}
+
+const KNOWN_ANSWER_COMMITTED = { schema: "s", id: "k1", totals: { a: 1 }, relaxation: { calls: 4, totalSweeps: 9 }, run: { wallSeconds: 2, resumedAtSweeps: [] } };
+const KNOWN_ANSWER_RERUN = {
+  ...KNOWN_ANSWER_COMMITTED,
+  run: { wallSeconds: 3, resumedAtSweeps: [], boundaryZeroCrossing: "complete", zeroCrossingCompletions: 0 },
+};
+
+interface ConstructedBundle extends TableBundle {
+  readonly records: Map<string, TrajectoryRecord>;
+  readonly store: ReturnType<typeof fieldStore>;
+}
+
+/** Every registered run passing its test, with the inputs, archives, construction check and rerun. */
+function tableBundle(): ConstructedBundle {
+  const store = fieldStore();
+  const records = testIRecords(store);
+  for (const row of FW26_ROWS) {
+    for (const arm of ["plain", "accelerated", "stop-1e-6"] as const) records.set(testIIRunId(row.tag, arm), iiArm(row, arm, store));
+  }
+  for (const id of ["iii-4p375", ...FW26_ROWS.map((row) => `iii-${row.tag}`)]) records.set(id, iiiRun(id));
+  for (const row of EX18_ROWS) for (const entry of ivPair(row)) records.set(entry.id, entry);
+  const inputs = {
+    fw26: {
+      rows: FW26_ROWS.map((row) => ({ tag: row.tag, id: row.id, pauseTick: row.pauseTick, u2: row.pauseTick + 2, tenthPostSwitchCycle: EARLY_CELLS })),
+      c00625BatchCheck: { ninePostSwitchBatchSizes: [1, 1, 1, 1, 1, 1, 1, 1, 1], firstNineMatch: true, tenthMatchesLateral24: true, passed: true },
+      f31Mapping: earlyMapping(),
+    },
+    passed: true,
+    problems: [],
+  } as unknown as InputsReceipt;
+  return {
+    records,
+    store,
+    inputs,
+    archives: { c025: rowHistory(fw26Row("c025")).map(archiveLine), c0125: rowHistory(fw26Row("c0125")).map(archiveLine), c00625: rowHistory(fw26Row("c00625")).map(archiveLine) },
+    construction: constructionRecord(),
+    knownAnswer: {
+      rerunRows: new Map([["k1", KNOWN_ANSWER_RERUN]]),
+      committedRows: new Map([["k1", KNOWN_ANSWER_COMMITTED]]),
+      rerunTable: { schema: "t", rows: [{ id: "k1", wallSeconds: 3, error: 0.01 }], gateG2: { verdict: "pass" } },
+      committedTable: { schema: "t", rows: [{ id: "k1", wallSeconds: 2, error: 0.01 }], gateG2: { verdict: "pass" } },
+    },
+    fieldLoader: store.loader,
+  };
+}
+
+/** The table of the constructed bundle after `change` edits its records, with any other part replaced. */
+function assembleWith(
+  change: (records: Map<string, TrajectoryRecord>, bundle: ConstructedBundle) => void = () => undefined,
+  replace: Partial<TableBundle> = {},
+): OracleModesTable {
+  const bundle = tableBundle();
+  change(bundle.records, bundle);
+  return assembleOracleModesTable({ ...bundle, ...replace });
+}
+
+function markOf(table: OracleModesTable, id: string): ForecastMark {
+  const found = table.forecasts.find((entry) => entry.id === id);
+  if (found === undefined) throw new Error(`the table has no mark ${id}`);
+  return found;
+}
+
+describe("compare.ts: the table assembled from a constructed bundle (author check D4)", () => {
+  it("assembles every registered run into a table whose tests pass and whose marks all hit", () => {
+    const bundle = tableBundle();
+    expect(REGISTERED_RUNS.every((run) => bundle.records.has(run.id))).toBe(true);
+    expect(bundle.records.size).toBe(REGISTERED_RUNS.length);
+    const table = assembleOracleModesTable(bundle);
+    expect(table.testI.cases.map((entry) => entry.problems)).toEqual([[], [], [], [], [], []]);
+    expect(table.testII.rows.map((row) => row.problems)).toEqual([[], [], []]);
+    expect(table.testII.g3).toMatchObject({ sweepRatio: 20, reading: expect.stringMatching(/^from 3 to under 10/) });
+    expect(table.testIII.rows.map((row) => row.problems)).toEqual([[], [], []]);
+    expect(table.testIII.c00625Passed).toBe(true);
+    expect([table.testI.passed, table.testII.passed, table.testIV.passed, table.construction.passed]).toEqual([true, true, true, true]);
+    expect(table.forecasts.map((entry) => `${entry.id} ${entry.outcome}`)).toEqual([
+      "F7 hit",
+      "F30 hit",
+      "F31 hit",
+      "F32 hit",
+      "F33 hit",
+      "F37 hit",
+      "F38 hit",
+    ]);
+    expect(table.records).toHaveLength(REGISTERED_RUNS.length);
+  });
+
+  it("labels each mutation insensitive where its cases still pass, and detected where one fails", () => {
+    const all = assembleWith();
+    expect(all.mutations.map((outcome) => outcome.perCase.length)).toEqual([6, 2, 3]);
+    for (const outcome of all.mutations) {
+      expect(outcome.perCase.every((entry) => entry.label === "insensitive")).toBe(true);
+      expect([outcome.testFailsAsWhole, outcome.meetsRecord]).toEqual([false, false]);
+    }
+    const detected = assembleWith((records, bundle) => {
+      const run = records.get("i-v6-d5-step1p1")!;
+      // Group times 10% late: D(0.1)/D(0.0125) falls below 4 in this case only.
+      records.set(run.id, { ...run, updates: run.updates.map((entry) => ({ ...entry, simTimeSeconds: entry.simTimeSeconds * 1.1 })) });
+      records.set("ii-c025-stop-1e-6", iiArm(fw26Row("c025"), "stop-1e-6", bundle.store, 4e-9));
+    });
+    const step = detected.mutations.find((outcome) => outcome.name === "step-x1p1")!;
+    expect(step.perCase.map((entry) => entry.label)).toEqual(["detected", "insensitive", "insensitive", "insensitive", "insensitive", "insensitive"]);
+    expect(step.perCase[0].detail).toMatch(/D\(0\.1\)\/D\(0\.0125\) is .* not at least 4/);
+    expect([step.testFailsAsWhole, step.meetsRecord]).toEqual([true, true]);
+    const stop = detected.mutations.find((outcome) => outcome.name === "stop-1e-6")!;
+    expect(stop.perCase.map((entry) => entry.label)).toEqual(["detected", "insensitive", "insensitive"]);
+    expect(stop.perCase[0].detail).toBe("R-ii2 false, R-ii3 true");
+    expect([stop.testFailsAsWhole, stop.meetsRecord]).toEqual([true, true]);
+    // The unmutated tests still pass: each detection is its mutation's.
+    expect([detected.testI.passed, detected.testII.passed]).toEqual([true, true]);
+  });
+
+  it("leaves meetsRecord null after a failed execution: a throw, or a mutation that shows no acting", () => {
+    const table = assembleWith((records) => {
+      const thrown = records.get("i-v7-d15-step1p1")!;
+      records.set(thrown.id, { ...thrown, stop: { reason: "error", detail: "test", error: "boom" } });
+      const idle = records.get("ii-c0125-stop-1e-6")!;
+      records.set(idle.id, { ...idle, updates: idle.updates.map((entry) => ({ ...entry, relaxation: report({ sweeps: 1 }) })) });
+    });
+    const step = table.mutations.find((outcome) => outcome.name === "step-x1p1")!;
+    expect(step.perCase.find((entry) => entry.where === "v7 d15")).toMatchObject({
+      label: "failed-execution",
+      detail: "i-v7-d15-step1p1 stopped by error: boom",
+    });
+    expect([step.testFailsAsWhole, step.meetsRecord]).toEqual([null, null]);
+    const stop = table.mutations.find((outcome) => outcome.name === "stop-1e-6")!;
+    expect(stop.perCase.map((entry) => entry.label)).toEqual(["insensitive", "failed-execution", "insensitive"]);
+    expect(stop.perCase[1].detail).toBe("no acting: 0 accepted relaxations fail the unmutated dual criterion");
+    expect([stop.testFailsAsWhole, stop.meetsRecord]).toEqual([null, null]);
+    expect(table.mutations.find((outcome) => outcome.name === "far-field-off")!.meetsRecord).toBe(false);
+  });
+
+  it("marks F30 and F32 hit on passing records, and miss on one failing case or one row's fields", () => {
+    const whole = assembleWith();
+    expect(markOf(whole, "F30")).toMatchObject({ outcome: "hit", detail: "6 of 6 cases pass" });
+    expect(markOf(whole, "F32").outcome).toBe("hit");
+    const caseFails = assembleWith((records) => {
+      const fine = records.get("i-v7-d5-c0p0125")!;
+      records.set(fine.id, { ...defaultRun("c0p0125", 0.03), id: fine.id, conditions: fine.conditions });
+    });
+    expect(markOf(caseFails, "F30")).toMatchObject({ outcome: "miss", detail: "5 of 6 cases pass" });
+    expect(markOf(caseFails, "F32").outcome).toBe("hit");
+    const fieldsDiffer = assembleWith((records, bundle) => {
+      records.set("ii-c00625-accelerated", iiArm(fw26Row("c00625"), "accelerated", bundle.store, 4e-9));
+    });
+    expect(fieldsDiffer.testII.rows[2].fields.failingTicks).toEqual([869, 870, 871]);
+    expect(markOf(fieldsDiffer, "F32").outcome).toBe("miss");
+    // The windows are complete, so G3 is computed and F7 and F37 still read it.
+    expect([markOf(fieldsDiffer, "F7").outcome, markOf(fieldsDiffer, "F37").outcome, markOf(fieldsDiffer, "F30").outcome]).toEqual([
+      "hit",
+      "hit",
+      "hit",
+    ]);
+  });
+
+  it("takes T_N from an event record that reached its N groups by its stop rule, and refuses any other", () => {
+    expect(eventGroupTime(eventRun())).toBe(3);
+    expect(defaultStopSeconds(eventRun())).toBe(4.5);
+    expect(() => eventGroupTime(eventRun({ stopRule: { kind: "groups", groups: 5 } }))).toThrow(
+      /^i-v6-d5-event did not reach its 5th group \(i-v6-d5-event stopped by stop-rule\)/,
+    );
+    expect(() => defaultStopSeconds(eventRun({ stop: { reason: "domain-contact", detail: "test", error: null } }))).toThrow(
+      /^i-v6-d5-event did not reach its 3th group \(i-v6-d5-event stopped by domain-contact\)/,
+    );
+    expect(() => eventGroupTime(defaultRun("c0p1"))).toThrow(/^i-v6-d5-c0p1 has no group stop rule/);
+  });
+});
+
+describe("compare.ts: the author check's fixes D1 to D3, N3, N4, N5 and N7 on constructed records", () => {
+  it("D1: reads G3, F7, F37 and F32 only on complete windows: an accelerated relaxation that threw", () => {
+    const table = assembleWith((records) => {
+      const accelerated = records.get("ii-c025-accelerated")!;
+      records.set(accelerated.id, {
+        ...accelerated,
+        updates: accelerated.updates.slice(0, 1),
+        stop: { reason: "error", detail: "relaxation at tick 219 threw", error: "drift bound exceeded" },
+      });
+    });
+    // Over the partial windows the totals would read 180/7 sweeps and 9/1.4 ms, inside F7's and
+    // F37's bands, and the one compared update agrees: none of that may mark.
+    expect([markOf(table, "F7").outcome, markOf(table, "F37").outcome, markOf(table, "F32").outcome]).toEqual(["miss", "miss", "miss"]);
+    expect(table.testII.g3.computed).toBe(false);
+    expect(table.testII.g3).toEqual({
+      computed: false,
+      reason:
+        "not computed: a (ii) window is incomplete (ii-c025-accelerated stopped by error: drift bound exceeded; " +
+        "ii-c025-accelerated does not cover cycles 219 to 221)",
+    });
+    expect(markOf(table, "F7").detail).toMatch(/^not computed: a \(ii\) window is incomplete .*: a miss by F7's rule$/);
+    expect(table.testII.rows[0].fields.shortfalls).toEqual(["ii-c025-accelerated has no update at tick 220", "ii-c025-accelerated has no update at tick 221"]);
+    expect(table.testII.passed).toBe(false);
+  });
+
+  it("D1: aligns R-ii2 by tick and reads a final record without an update as a shortfall, not an error", () => {
+    const { plain, accelerated, loader } = arms();
+    const noUpdate = (entry: UpdateRecord): UpdateRecord => ({
+      ...entry,
+      relaxation: report({ converged: false, residual: 2e-9 }),
+      surface: null,
+      updateKind: null,
+      fillStepSeconds: null,
+      attached: [],
+      field: null,
+    });
+    const unconverged: TrajectoryRecord = {
+      ...accelerated,
+      updates: [accelerated.updates[0], noUpdate(accelerated.updates[0])],
+      stop: { reason: "unconverged", detail: "relaxation at tick 219 did not converge", error: null },
+    };
+    const fields = fieldAgreement(plain, unconverged, loader);
+    expect(fields.comparedUpdates).toBe(1);
+    expect(fields.passed).toBe(false);
+    expect(fields.shortfalls).toEqual([
+      "ii-c025-accelerated: the relaxation after tick 219 has no update (ii-c025-accelerated stopped by unconverged)",
+      "ii-c025-accelerated has no update at tick 220",
+      "ii-c025-accelerated has no update at tick 221",
+    ]);
+    const row = evaluateTestIIRow({ row: ROW, u2: U2, plain, accelerated: unconverged, archive: archiveOf(plain.updates), fieldLoader: loader });
+    expect(row.passed).toBe(false);
+    expect(row.windowProblems).toEqual([
+      "ii-c025-accelerated stopped by unconverged",
+      "ii-c025-accelerated does not cover cycles 219 to 221",
+    ]);
+    // An update that threw leaves the same unadvanced record; the table assembles, G3 not computed.
+    const table = assembleWith((records) => {
+      const arm = records.get("ii-c0125-accelerated")!;
+      records.set(arm.id, {
+        ...arm,
+        updates: [arm.updates[0], { ...noUpdate(arm.updates[0]), relaxation: arm.updates[0].relaxation }],
+        stop: { reason: "error", detail: "update after the relaxation of tick 435 threw", error: "boom" },
+      });
+    });
+    expect(table.testII.g3.computed).toBe(false);
+    expect(table.testII.rows[1].fields.shortfalls[0]).toBe(
+      "ii-c0125-accelerated: the relaxation after tick 435 has no update (ii-c0125-accelerated stopped by error: boom)",
+    );
+    expect(markOf(table, "F32").outcome).toBe("miss");
+  });
+
+  it("D2: reports (iii), c00625Passed, F31 and F38 as not evaluated when the construction check fails", () => {
+    const history = rowHistory(fw26Row("c00625"));
+    const differing = constructionRecord({
+      updates: [history[0], { ...history[1], simTimeSeconds: history[1].simTimeSeconds * (1 + Number.EPSILON) }],
+    });
+    const table = assembleWith(() => undefined, { construction: differing });
+    expect(table.testIII.c00625Passed).toBe("not-evaluated");
+    expect([markOf(table, "F31").outcome, markOf(table, "F38").outcome]).toEqual(["not-evaluated", "not-evaluated"]);
+    expect(table.testIII).toMatchObject({ evaluated: false, rows: [], reported: [], f31: null });
+    expect(table.testIII.reason).toBe(
+      "the construction check did not reproduce the c00625 archive, so (iii) did not start " +
+        "(construction-c00625 differs from the archive at 1 of 2 cycles)",
+    );
+    expect(table.construction).toMatchObject({ passed: false, through: 2, differingCycles: 1 });
+    // Everything else is read as before.
+    expect([table.testI.passed, table.testII.passed, table.testIV.passed]).toEqual([true, true, true]);
+  });
+
+  it("D2: (iii) does not start without a construction check that passed, recomputed from its record", () => {
+    const archive = rowHistory(fw26Row("c00625")).map(archiveLine);
+    const where = "out/phase10-oracle-modes/check/construction.json";
+    expect(() => assertConstructionPassed(null, archive, where)).toThrow(
+      "(iii) does not start: there is no construction check at out/phase10-oracle-modes/check/construction.json (run check-construction first)",
+    );
+    const history = rowHistory(fw26Row("c00625"));
+    const differing = constructionRecord({ updates: [history[0], { ...history[1], attached: [] }] });
+    expect(() => assertConstructionPassed(JSON.parse(JSON.stringify(differing)), archive, where)).toThrow(
+      /^\(iii\) does not start: the construction check at .* did not pass \(construction-c00625 differs from the archive at 1 of 2 cycles\)$/,
+    );
+    const stopped = constructionRecord({ updates: history.slice(0, 1), stop: { reason: "error", detail: "test", error: "drift" } });
+    expect(() => assertConstructionPassed(JSON.parse(JSON.stringify(stopped)), archive, where)).toThrow(/did not pass \(construction-c00625 stopped by error: drift; /);
+    expect(() => assertConstructionPassed({ ...constructionRecord(), relaxationMode: "accelerated" }, archive, where)).toThrow(
+      /mixes modes outside the named comparisons: the \(iii\) construction check takes default build/,
+    );
+    const passed = assertConstructionPassed(JSON.parse(JSON.stringify(constructionRecord())), archive, where);
+    expect(passed).toMatchObject({ run: "construction-c00625", through: 2, cycles: 2, differingCycles: 0, problems: [], passed: true });
+  });
+
+  it("D3: a construction record that matches the archive on a prefix and then stopped does not pass", () => {
+    const history = rowHistory(fw26Row("c00625"));
+    const archive = history.map(archiveLine);
+    const truncated = constructionRecord({ updates: history.slice(0, 1), stop: { reason: "error", detail: "test", error: "drift" } });
+    const table = assembleWith(() => undefined, { construction: truncated });
+    expect(table.construction.passed).toBe(false);
+    expect(table.testIII.c00625Passed).toBe("not-evaluated");
+    // Its one cycle equals the archive bit for bit, which alone passed before.
+    expect(reproduction(truncated, archive).passed).toBe(true);
+    expect(constructionCheck(truncated, archive).problems).toEqual([
+      "construction-c00625 stopped by error: drift",
+      "construction-c00625 does not cover cycles 1 to 2 (it records 1 updates)",
+    ]);
+    // Stopped by its stop rule at the wrong tick: the coverage alone fails it.
+    const short = constructionRecord({ updates: history.slice(0, 1), stopRule: { kind: "through-tick", tick: 1 } });
+    expect(constructionCheck(short, archive)).toMatchObject({
+      passed: false,
+      problems: ["construction-c00625 does not cover cycles 1 to 2 (it records 1 updates)"],
+    });
+    expect(constructionCheck(constructionRecord(), archive).passed).toBe(true);
+  });
+
+  it("N3: refuses a mutant whose copied sources were not the tracked ones when it was made", () => {
+    const tracked = new Map([
+      ["lk-solver.ts", "a1"],
+      ["operator.ts", "b2"],
+    ]);
+    const stamp = [
+      { path: "solver-cpu/src/lk-solver.ts", sha256Before: "a1", sha256After: "c3" },
+      { path: "solver-cpu/src/operator.ts", sha256Before: "b2", sha256After: "b2" },
+    ];
+    expect(staleMutantProblems(stamp, tracked)).toEqual([]);
+    expect(staleMutantProblems([{ ...stamp[0], sha256Before: "a0" }, stamp[1]], tracked)).toEqual([
+      "solver-cpu/src/lk-solver.ts has changed since the mutant was made (SHA-256 now a1, then a0)",
+    ]);
+    expect(staleMutantProblems(stamp, new Map([["lk-solver.ts", "a1"]]))).toEqual(["solver-cpu/src/operator.ts is no longer a tracked solver source"]);
+    expect(staleMutantProblems([stamp[1]], tracked)).toEqual(["it has no copy of solver-cpu/src/lk-solver.ts"]);
+  });
+
+  it("N4: refuses a table whose (i) event runs ran different N, and reports the one N", () => {
+    expect(() =>
+      assembleWith((records) => {
+        const event = records.get("i-v7-d15-event")!;
+        records.set(event.id, { ...event, stopRule: { kind: "groups", groups: 2 } });
+      }),
+    ).toThrow(/^refusing to assemble the table: the \(i\) event runs do not share one N \(.*i-v7-d15-event N 2, /);
+    expect(() =>
+      assembleWith((records) => {
+        const run = records.get("i-v6-m15-farfield-off")!;
+        records.set(run.id, { ...run, stopRule: { kind: "groups", groups: 4 } });
+      }),
+    ).toThrow(/do not share one N \(.*i-v6-m15-farfield-off N 4/);
+    expect(assembleWith().testI.n).toBe(3);
+  });
+
+  it("N5: admits the absent defaults of a case whose event run ended by a named stop, and no other absence", () => {
+    const stopped = (records: Map<string, TrajectoryRecord>): void => {
+      const event = records.get("i-v6-d15-event")!;
+      records.set(event.id, { ...event, updates: event.updates.slice(0, 4), stop: { reason: "domain-contact", detail: "test", error: null } });
+      for (const { arm } of TEST_I_DEFAULT_ARMS) records.delete(testIRunId("v6", "d15", arm));
+    };
+    const table = assembleWith(stopped);
+    const result = table.testI.cases.find((entry) => entry.policy === "v6" && entry.caseTag === "d15")!;
+    expect(result).toMatchObject({ passed: false, absentDefaults: ["c0p1", "c0p05", "c0p025", "c0p0125"], groupTimes: [1, 2], n: 3 });
+    expect(result.problems[0]).toBe("not met (event run stopped: domain-contact)");
+    expect(table.testI.cases.filter((entry) => entry.passed)).toHaveLength(5);
+    expect(markOf(table, "F30")).toMatchObject({ outcome: "miss", detail: "5 of 6 cases pass" });
+    const step = table.mutations.find((outcome) => outcome.name === "step-x1p1")!;
+    expect(step.perCase.find((entry) => entry.where === "v6 d15")?.label).toBe("not-evaluated");
+    expect(step.testFailsAsWhole).toBe(true);
+    // Every other absence still refuses: a default whose event run stopped by its rule, a mutated
+    // run of the stopped case, a (ii) arm.
+    expect(() => assembleWith((records) => void records.delete("i-v6-d5-c0p05"))).toThrow(/: missing run i-v6-d5-c0p05$/);
+    expect(() =>
+      assembleWith((records) => {
+        stopped(records);
+        records.delete("i-v6-d15-step1p1");
+      }),
+    ).toThrow(/: missing run i-v6-d15-step1p1$/);
+    expect(() =>
+      assembleWith((records) => {
+        stopped(records);
+        records.delete("ii-c025-plain");
+      }),
+    ).toThrow(/: missing run ii-c025-plain$/);
+  });
+
+  it("N7: records a command with its spaced arguments quoted, as item 10 writes the inputs command", () => {
+    const args = [
+      "inputs",
+      "--fw26",
+      "out/restores/hil-front-forecast-2026-11-26",
+      "--ex18",
+      "out/restores/hil-exploration-2026-11-18",
+      "--tar",
+      "C:/Program Files/Git/usr/bin/tar.exe",
+      "--out",
+      "out/phase10-oracle-modes/inputs",
+    ];
+    expect(commandLine("verification/oracle-modes/main.ts", args)).toBe(
+      "node verification/oracle-modes/main.ts inputs --fw26 out/restores/hil-front-forecast-2026-11-26 " +
+        '--ex18 out/restores/hil-exploration-2026-11-18 --tar "C:/Program Files/Git/usr/bin/tar.exe" --out out/phase10-oracle-modes/inputs',
+    );
+    expect(commandLine("x.ts", ["", 'a"b', "plain"])).toBe('node x.ts "" "a\\"b" plain');
   });
 });

@@ -33,6 +33,7 @@ import {
   type Fw26RowTag,
   type ModeTuple,
   type PolicyTag,
+  type RunSpec,
   type TestICaseTag,
   type TestIDefaultArm,
 } from "./cases.ts";
@@ -52,7 +53,12 @@ export const LEDGER_RELATIVE_TOLERANCE = 1e-8;
 /** Loads a stored accepted field; the command line checks its SHA-256 against the reference. */
 export type FieldLoader = (runId: string, reference: FieldReference) => Float64Array;
 
-export type ForecastOutcome = "hit" | "miss" | "not-marked";
+/**
+ * "not-marked": the maker reads it first (F31 while the c00625 batch check fails). "not-evaluated":
+ * its test did not start, so it is neither hit nor miss (F31 and F38 when the (iii) construction
+ * check did not pass).
+ */
+export type ForecastOutcome = "hit" | "miss" | "not-marked" | "not-evaluated";
 export interface ForecastMark {
   readonly id: string;
   readonly statement: string;
@@ -308,6 +314,11 @@ export interface TestICaseResult {
   readonly halvingRatios: readonly (number | null)[];
   readonly order: OrderResult | null;
   readonly monopole: MonopoleClauseResult | null;
+  /**
+   * Default arms with no record, admitted only when the case's unmutated event run ended by a named
+   * stop, so that they could not start (no T_N); the case is then not met (N5). Empty otherwise.
+   */
+  readonly absentDefaults: readonly TestIDefaultArm[];
   readonly problems: readonly string[];
   readonly passed: boolean;
 }
@@ -526,8 +537,80 @@ export function evaluateTestICase(input: TestICaseInput): TestICaseResult {
     halvingRatios,
     order,
     monopole,
+    absentDefaults: [],
     problems,
     passed: problems.length === 0,
+  };
+}
+
+function perArm<T>(value: () => T): Record<TestIDefaultArm, T> {
+  return Object.fromEntries(TEST_I_DEFAULT_ARMS.map(({ arm }) => [arm, value()])) as unknown as Record<TestIDefaultArm, T>;
+}
+
+/**
+ * The stop by which an unmutated (i) event run ended when it was not its stop rule (contact, a
+ * stall, an unconverged relaxation, a throw), or null. Such a run has no T_N, so its case's four
+ * default runs cannot start (item 6) and the table admits their absence (N5).
+ */
+export function namedEventStop(event: unknown): string | null {
+  const stop = (event as { stop?: { reason?: unknown } } | null | undefined)?.stop?.reason;
+  return typeof stop === "string" && stop !== "stop-rule" ? stop : null;
+}
+
+/**
+ * Test (i) for a case whose unmutated event run ended by a named stop and whose default runs are
+ * therefore absent (N5): not met, with nothing compared. In a mutation's substitution the event run
+ * is the mutated one, and the defaults are still those the unmutated run could not start.
+ */
+export function stoppedEventCase(input: {
+  readonly policy: PolicyTag;
+  readonly caseTag: TestICaseTag;
+  /** The unmutated event run, whose named stop left the defaults unstarted. */
+  readonly unmutatedEvent: TrajectoryRecord;
+  readonly absentDefaults: readonly TestIDefaultArm[];
+  /** In a substitution: the mutated event run and its mutation (R-M). */
+  readonly substituted?: { readonly event: TrajectoryRecord; readonly name: MutationName };
+}): TestICaseResult {
+  const { unmutatedEvent } = input;
+  const comparison = `(i) ${input.policy} ${input.caseTag}`;
+  const stop = namedEventStop(unmutatedEvent);
+  if (stop === null) throw new Error(`${comparison}: ${unmutatedEvent.id} did not end by a named stop`);
+  if (input.absentDefaults.length === 0) throw new Error(`${comparison}: no default run is absent`);
+  assertUnmutated(unmutatedEvent, comparison);
+  const event = input.substituted?.event ?? unmutatedEvent;
+  if (input.substituted !== undefined) assertMutation(event, input.substituted.name);
+  refuseUnnamedMix(comparison, [
+    { role: "event run", record: unmutatedEvent, modes: EVENT_MODES },
+    { role: "substituted event run", record: event, modes: EVENT_MODES },
+  ]);
+  const testCase = TEST_I_CASES.find((candidate) => candidate.tag === input.caseTag)!;
+  for (const record of [unmutatedEvent, event]) {
+    const conditions = record.conditions;
+    if (conditions.surfacePolicy !== POLICY_NAMES[input.policy] || conditions.farField !== testCase.farField || conditions.tempC !== testCase.tempC) {
+      throw new Error(`${comparison} refuses ${record.id}: it ran another case or policy`);
+    }
+  }
+  const n = event.stopRule.kind === "groups" ? event.stopRule.groups : 0;
+  const groups = groupsOf(event).slice(0, n);
+  return {
+    policy: input.policy,
+    caseTag: input.caseTag,
+    eventRun: input.substituted === undefined ? event.id : `${event.id} (${input.substituted.name})`,
+    n,
+    groupTimes: groups.map((group) => group.time),
+    cells: groups.reduce((sum, group) => sum + group.cells.length, 0),
+    differences: perArm<number | null>(() => null),
+    unattached: perArm<number[]>(() => []),
+    fourfoldRatio: null,
+    halvingRatios: [null, null, null],
+    order: null,
+    monopole: null,
+    absentDefaults: [...input.absentDefaults],
+    problems: [
+      `not met (event run stopped: ${stop})`,
+      `${stopText(unmutatedEvent)}; its default runs ${input.absentDefaults.join(", ")} could not start (no T_N)`,
+    ],
+    passed: false,
   };
 }
 
@@ -643,44 +726,77 @@ export interface FieldAgreementResult {
   readonly skippedUpdates: number;
   readonly maxDifference: number;
   readonly failingTicks: readonly number[];
+  /**
+   * Window shortfalls (D1): a tick one arm updated and the other did not, and a final record with
+   * no update (an unconverged relaxation, or an update that threw), which did not advance its tick.
+   * Nothing is compared there, so the rule is not shown at that update and the result fails.
+   */
+  readonly shortfalls: readonly string[];
   readonly passed: boolean;
 }
 
-/** R-ii2: at every update whose start-of-step attached sets agree, fields within 1e-6 of sigmaInfinity. */
+/**
+ * R-ii2: at every update whose start-of-step attached sets agree, fields within 1e-6 of sigmaInfinity.
+ * The arms are aligned by tick, each update's start-of-step set being its arm's start set and every
+ * cell its earlier updates attached; a tick only one arm reached is a shortfall, never an error.
+ */
 export function fieldAgreement(
   plain: TrajectoryRecord,
   accelerated: TrajectoryRecord,
   fieldLoader: FieldLoader,
 ): FieldAgreementResult {
   const tolerance = fieldToleranceFor(plain.conditions.sigmaInfinity);
+  const shortfalls: string[] = [];
+  const byTick = (record: TrajectoryRecord): Map<number, UpdateRecord> => {
+    const updates = new Map<number, UpdateRecord>();
+    for (const update of record.updates) {
+      if (update.surface === null) {
+        shortfalls.push(`${record.id}: the relaxation after tick ${update.tick} has no update (${stopText(record)})`);
+      } else if (updates.has(update.tick)) {
+        shortfalls.push(`${record.id}: tick ${update.tick} is recorded twice`);
+      } else {
+        updates.set(update.tick, update);
+      }
+    }
+    return updates;
+  };
+  const plainUpdates = byTick(plain);
+  const acceleratedUpdates = byTick(accelerated);
+  const ticks = [...new Set([...plainUpdates.keys(), ...acceleratedUpdates.keys()])].sort((left, right) => left - right);
   const plainSet = new Set(plain.start.attached);
   const acceleratedSet = new Set(accelerated.start.attached);
   let compared = 0;
   let skipped = 0;
   let largest = 0;
   const failing: number[] = [];
-  const count = Math.min(plain.updates.length, accelerated.updates.length);
-  for (let at = 0; at < count; at++) {
-    const left = plain.updates[at];
-    const right = accelerated.updates[at];
-    const same = plainSet.size === acceleratedSet.size && [...plainSet].every((cell) => acceleratedSet.has(cell));
-    if (left.tick !== right.tick) throw new Error(`R-ii2 cannot align ${plain.id} and ${accelerated.id} at update ${at}`);
-    if (same) {
+  for (const tick of ticks) {
+    const left = plainUpdates.get(tick);
+    const right = acceleratedUpdates.get(tick);
+    if (left === undefined || right === undefined) {
+      shortfalls.push(`${(left === undefined ? plain : accelerated).id} has no update at tick ${tick}`);
+    } else if (plainSet.size === acceleratedSet.size && [...plainSet].every((cell) => acceleratedSet.has(cell))) {
       if (left.field === null || right.field === null) {
-        failing.push(left.tick);
+        failing.push(tick);
       } else {
         const difference = maxAbsoluteDifference(fieldLoader(plain.id, left.field), fieldLoader(accelerated.id, right.field));
         if (!(difference <= largest)) largest = difference;
-        if (!(difference <= tolerance)) failing.push(left.tick);
+        if (!(difference <= tolerance)) failing.push(tick);
       }
       compared++;
     } else {
       skipped++;
     }
-    for (const cell of left.attached) plainSet.add(cell);
-    for (const cell of right.attached) acceleratedSet.add(cell);
+    for (const cell of left?.attached ?? []) plainSet.add(cell);
+    for (const cell of right?.attached ?? []) acceleratedSet.add(cell);
   }
-  return { comparedUpdates: compared, skippedUpdates: skipped, maxDifference: largest, failingTicks: failing, passed: failing.length === 0 && compared > 0 };
+  return {
+    comparedUpdates: compared,
+    skippedUpdates: skipped,
+    maxDifference: largest,
+    failingTicks: failing,
+    shortfalls,
+    passed: failing.length === 0 && shortfalls.length === 0 && compared > 0,
+  };
 }
 
 export interface OrderAgreementResult {
@@ -763,6 +879,11 @@ export interface TestIIRowResult {
   readonly plainRun: string;
   readonly acceleratedRun: string;
   readonly window: { readonly from: number; readonly through: number };
+  /**
+   * Both arms' shortfalls against that window (start tick, stop rule, every cycle once): empty when
+   * each arm covered it. G3's ratios, F7, F32 and F37 read only complete windows (D1).
+   */
+  readonly windowProblems: readonly string[];
   readonly reproduction: ReproductionResult | null;
   readonly fields: FieldAgreementResult;
   readonly order: OrderAgreementResult;
@@ -808,13 +929,16 @@ export function evaluateTestIIRow(input: {
   assertUnmutated(plain, comparison);
   if (input.substitute === undefined) assertUnmutated(accelerated, comparison);
   else assertMutation(accelerated, input.substitute);
-  const problems = [...windowProblems(plain, row, u2), ...windowProblems(accelerated, row, u2)];
+  const shortfalls = [...windowProblems(plain, row, u2), ...windowProblems(accelerated, row, u2)];
+  const problems = [...shortfalls];
   const reproduced = input.substitute === undefined ? reproduction(plain, input.archive) : null;
   if (reproduced !== null && !reproduced.passed) {
     problems.push(`${plain.id} does not reproduce the archive bit for bit (R-ii1): WP3 stops for the maker`);
   }
   const fields = fieldAgreement(plain, accelerated, input.fieldLoader);
-  if (!fields.passed) problems.push(`fields differ beyond 1e-6 of sigmaInfinity at ${fields.failingTicks.length} ticks`);
+  if (fields.failingTicks.length > 0) problems.push(`fields differ beyond 1e-6 of sigmaInfinity at ${fields.failingTicks.length} ticks`);
+  if (fields.shortfalls.length > 0) problems.push(`R-ii2 is not shown at ${fields.shortfalls.length} updates the arms do not share`);
+  if (fields.comparedUpdates === 0) problems.push("R-ii2 compared no update");
   const order = orderAgreement(plain, accelerated, u2);
   if (!order.passed) problems.push(`order: ${order.missing.length} missing, ${order.unexcusedPairs} unexcused opposite pairs`);
   const convergence =
@@ -827,6 +951,7 @@ export function evaluateTestIIRow(input: {
     plainRun: plain.id,
     acceleratedRun: accelerated.id,
     window: { from: row.pauseTick + 1, through: u2 + 1 },
+    windowProblems: shortfalls,
     reproduction: reproduced,
     fields,
     order,
@@ -839,6 +964,7 @@ export function evaluateTestIIRow(input: {
 }
 
 export interface G3Result {
+  readonly computed: true;
   readonly plain: RelaxationTotals;
   readonly accelerated: RelaxationTotals;
   /** G3's ratio: total plain over total accelerated relaxation wall time. */
@@ -849,6 +975,14 @@ export interface G3Result {
   readonly loadCheckRatio: number;
   readonly reading: string;
 }
+
+/** G3 when a (ii) window is incomplete: R-ii4's totals are over every relaxation of the three windows (D1). */
+export interface G3NotComputed {
+  readonly computed: false;
+  readonly reason: string;
+}
+
+export type G3Outcome = G3Result | G3NotComputed;
 
 /** G3's reading of its ratio (plan G3 row; R-ii4). */
 export function g3Reading(wallRatio: number): string {
@@ -880,27 +1014,76 @@ export function g3Ratios(rows: readonly TestIIRowResult[]): G3Result {
   const perExtrapolation = accelerated.extrapolations > 0 ? accelerated.extrapolationMilliseconds / accelerated.extrapolations : 0;
   const loadCheckRatio =
     (plain.sweeps * perSweep) / (accelerated.sweeps * perSweep + accelerated.extrapolations * perExtrapolation);
-  return { plain, accelerated, wallRatio, sweepRatio, loadCheckRatio, reading: g3Reading(wallRatio) };
+  return { computed: true, plain, accelerated, wallRatio, sweepRatio, loadCheckRatio, reading: g3Reading(wallRatio) };
 }
 
-/** F7, marked on G3's ratio in sweeps (plan marking rules): 10 to 30, bounds inclusive. */
-export function markF7(sweepRatio: number): ForecastMark {
+/**
+ * F7, marked on G3's ratio in sweeps (plan marking rules): 10 to 30, bounds inclusive; anything
+ * else, a ratio not computed included, is a miss. `notComputed` says why there is none.
+ */
+export function markF7(sweepRatio: number | null, notComputed = "G3's sweep ratio was not computed"): ForecastMark {
   return {
     id: "F7",
     statement: "Accelerated relaxation needs 10 to 30 times fewer sweeps at N64",
-    outcome: sweepRatio >= 10 && sweepRatio <= 30 ? "hit" : "miss",
-    detail: `plain over accelerated sweeps ${sweepRatio}`,
+    outcome: sweepRatio !== null && sweepRatio >= 10 && sweepRatio <= 30 ? "hit" : "miss",
+    detail: sweepRatio === null ? `${notComputed}: a miss by F7's rule` : `plain over accelerated sweeps ${sweepRatio}`,
   };
 }
 
-/** F37, marked on R-ii4's G3 ratio: 3 to 10, bounds inclusive. */
-export function markF37(wallRatio: number): ForecastMark {
+/** F37, marked on R-ii4's G3 ratio: 3 to 10, bounds inclusive; anything else, no ratio included, is a miss. */
+export function markF37(wallRatio: number | null, notComputed = "G3's wall ratio was not computed"): ForecastMark {
   return {
     id: "F37",
     statement: "G3's wall ratio, total plain over total accelerated relaxation wall time on (ii)'s three rows, lies in 3 to 10",
-    outcome: wallRatio >= 3 && wallRatio <= 10 ? "hit" : "miss",
-    detail: `plain over accelerated relaxation wall time ${wallRatio}`,
+    outcome: wallRatio !== null && wallRatio >= 3 && wallRatio <= 10 ? "hit" : "miss",
+    detail: wallRatio === null ? `${notComputed}: a miss by F37's rule` : `plain over accelerated relaxation wall time ${wallRatio}`,
   };
+}
+
+/**
+ * F32 on (ii)'s field rule, R-ii2: fields agree at every update of every row's window. A window an
+ * arm did not complete leaves updates where the rule is not shown, so it is a miss (D1).
+ */
+export function markF32(rows: readonly TestIIRowResult[]): ForecastMark {
+  const incomplete = rows.filter((row) => row.windowProblems.length > 0).map((row) => row.row);
+  const hit = rows.length > 0 && incomplete.length === 0 && rows.every((row) => row.fields.passed);
+  const largest = rows.length === 0 ? null : Math.max(...rows.map((row) => row.fields.maxDifference));
+  return {
+    id: "F32",
+    statement: "In G3 accelerated and plain fields agree within 1e-6 of sigmaInfinity at every matched tick",
+    outcome: hit ? "hit" : "miss",
+    detail:
+      incomplete.length > 0
+        ? `the windows of ${incomplete.join(", ")} are incomplete, so R-ii2 is not shown at every update; largest difference compared ${String(largest)}`
+        : `largest field difference ${String(largest)}`,
+  };
+}
+
+export interface TestIIReadings {
+  readonly g3: G3Outcome;
+  readonly f7: ForecastMark;
+  readonly f32: ForecastMark;
+  readonly f37: ForecastMark;
+}
+
+/**
+ * G3's ratios and reading, F7, F32 and F37 from (ii)'s three rows (D1): computed only when both
+ * arms of every row covered their window; otherwise G3 is not computed, F7 and F37 miss by their
+ * rules and F32 misses by R-ii2, which is not shown at the updates an arm did not reach.
+ */
+export function testIIReadings(rows: readonly TestIIRowResult[]): TestIIReadings {
+  const registered = FW26_ROWS.map((row) => row.tag);
+  const tags = rows.map((row) => row.row);
+  if (tags.length !== registered.length || registered.some((tag) => !tags.includes(tag))) {
+    throw new Error(`G3 reads (ii)'s three rows ${registered.join(", ")}, not ${tags.join(", ")}`);
+  }
+  const shortfalls = rows.flatMap((row) => row.windowProblems);
+  if (shortfalls.length > 0) {
+    const reason = `not computed: a (ii) window is incomplete (${shortfalls.join("; ")})`;
+    return { g3: { computed: false, reason }, f7: markF7(null, reason), f32: markF32(rows), f37: markF37(null, reason) };
+  }
+  const g3 = g3Ratios(rows);
+  return { g3, f7: markF7(g3.sweepRatio), f32: markF32(rows), f37: markF37(g3.wallRatio) };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -981,11 +1164,24 @@ export function evaluateTestIIIRow(input: {
   };
 }
 
+const F31_STATEMENT =
+  "In (iii) the exact-4.375 s event-stepping run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth";
+const F38_STATEMENT = "In (iii) the c00625 row matches its matched run's order, apart from ties";
+
+/** F31 and F38 when (iii) did not start: its construction check did not pass (D2). Neither hit nor miss. */
+export function notEvaluatedIIIMarks(reason: string): { readonly f31: ForecastMark; readonly f38: ForecastMark } {
+  const detail = `not evaluated: ${reason}`;
+  return {
+    f31: { id: "F31", statement: F31_STATEMENT, outcome: "not-evaluated", detail },
+    f38: { id: "F38", statement: F38_STATEMENT, outcome: "not-evaluated", detail },
+  };
+}
+
 /** F38, marked on R-iii2's c00625 pass rule. */
 export function markF38(c00625: TestIIIRowResult): ForecastMark {
   return {
     id: "F38",
-    statement: "In (iii) the c00625 row matches its matched run's order, apart from ties",
+    statement: F38_STATEMENT,
     outcome: c00625.passed ? "hit" : "miss",
     detail: c00625.passed ? "no missing cell and no unexcused order violation" : c00625.problems.join("; "),
   };
@@ -1071,8 +1267,7 @@ export function markF31(run: TrajectoryRecord, mapping: F31Mapping, check: Batch
   return {
     mark: {
       id: "F31",
-      statement:
-        "In (iii) the exact-4.375 s event-stepping run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth",
+      statement: F31_STATEMENT,
       outcome: hit ? "hit" : "miss",
       detail:
         completing === null
@@ -1326,7 +1521,12 @@ export function executionFailure(name: MutationName, record: TrajectoryRecord): 
   return acting.acting ? null : `no acting: ${acting.detail}`;
 }
 
-export type SubstitutionLabel = "detected" | "insensitive" | "failed-execution";
+/**
+ * "not-evaluated": the case's default runs could not start, its unmutated event run having ended by
+ * a named stop (N5), so the substitution has no "same other runs" to be read against; the case is
+ * not met with or without the mutation.
+ */
+export type SubstitutionLabel = "detected" | "insensitive" | "failed-execution" | "not-evaluated";
 
 export interface MutationOutcome {
   readonly name: MutationName;
@@ -1343,11 +1543,68 @@ export interface MutationOutcome {
 }
 
 // ---------------------------------------------------------------------------------------------
-// The table: every registered run read, every criterion and mark recomputed.
+// The (iii) construction check (item 6 (iii)): before any (iii) run, the harness's default build of
+// the c00625 row reproduces its archive bit for bit through the second nonempty update.
 
 export interface ConstructionReceipt {
   readonly record: TrajectoryRecord;
 }
+
+export interface ConstructionResult extends ReproductionResult {
+  readonly run: string;
+  /** The archived row's second nonempty update, which the check runs through. */
+  readonly through: number;
+  readonly problems: readonly string[];
+}
+
+/** The cycle the construction check runs through: the archive's second nonempty update. */
+export function constructionThrough(archive: readonly ArchivedCycle[]): number {
+  const nonempty = archive.filter((cycle) => cycle.attached.length > 0);
+  if (nonempty.length < 2) throw new Error("the archive has fewer than two nonempty updates");
+  return nonempty[1].cycle;
+}
+
+/**
+ * The construction check recomputed from its record and the archive (Rule 9). It passes only when
+ * the record starts at tick 0, stopped by its stop rule, covers cycles 1 to `through` each exactly
+ * once, and every one of them equals its archived line bit for bit: a matching prefix of a run
+ * that stopped early is not a pass (D3).
+ */
+export function constructionCheck(record: TrajectoryRecord, archive: readonly ArchivedCycle[]): ConstructionResult {
+  refuseUnnamedMix("the (iii) construction check", [{ role: "default build", record, modes: DEFAULT_MODES }]);
+  assertUnmutated(record, "the (iii) construction check");
+  const through = constructionThrough(archive);
+  const problems: string[] = [];
+  if (record.start.tick !== 0) problems.push(`${record.id} starts at tick ${record.start.tick}, not 0`);
+  if (record.stop.reason !== "stop-rule") problems.push(stopText(record));
+  const ticks = record.updates.map((update) => update.tick);
+  if (ticks.length !== through || ticks.some((tick, at) => tick !== at + 1)) {
+    problems.push(`${record.id} does not cover cycles 1 to ${through} (it records ${ticks.length} updates)`);
+  }
+  const reproduced = reproduction(record, archive);
+  if (!reproduced.passed) problems.push(`${record.id} differs from the archive at ${reproduced.differingCycles} of ${reproduced.cycles} cycles`);
+  return { run: record.id, through, ...reproduced, problems, passed: problems.length === 0 };
+}
+
+/**
+ * "(iii) does not start" unless the construction check reproduces the archive bit for bit (item 6
+ * (iii); D2): main.ts refuses every (iii) run and cost, and so the iii roster, unless the check's
+ * receipt holds a record that passes `constructionCheck`, recomputed here, never read from the
+ * receipt's own verdict. `receiptRecord` is the receipt's record, or null when there is no receipt.
+ */
+export function assertConstructionPassed(receiptRecord: unknown, archive: readonly ArchivedCycle[], where: string): ConstructionResult {
+  if (receiptRecord === null || receiptRecord === undefined) {
+    throw new Error(`(iii) does not start: there is no construction check at ${where} (run check-construction first)`);
+  }
+  const result = constructionCheck(validateRecord(receiptRecord, `the construction check at ${where}`), archive);
+  if (!result.passed) {
+    throw new Error(`(iii) does not start: the construction check at ${where} did not pass (${result.problems.join("; ")})`);
+  }
+  return result;
+}
+
+// ---------------------------------------------------------------------------------------------
+// The table: every registered run read, every criterion and mark recomputed.
 
 export interface TableBundle {
   readonly records: ReadonlyMap<string, TrajectoryRecord>;
@@ -1363,10 +1620,25 @@ export interface TableBundle {
   readonly fieldLoader: FieldLoader;
 }
 
-/** Everything the table needs that is not yet there; the table refuses to assemble while any is (B1, B2). */
+/**
+ * Whether a registered run's absence is admitted (N5): only an unmutated (i) default run whose
+ * case's event run is present and ended by a named stop, which leaves it no T_N to start from.
+ */
+function absenceAdmitted(run: RunSpec, records: ReadonlyMap<string, unknown>): boolean {
+  if (run.test !== "i" || run.mutation !== null || run.cflFill === null) return false;
+  return records.has(run.eventRunId) && namedEventStop(records.get(run.eventRunId)) !== null;
+}
+
+/**
+ * Everything the table needs that is not yet there; the table refuses to assemble while any is (B1,
+ * B2). The one admitted absence is N5's: the four default runs of a case whose event run ended by a
+ * named stop, which could not start; every other missing run is missing.
+ */
 export function missingForTable(bundle: TableBundle): string[] {
   const missing: string[] = [];
-  for (const run of REGISTERED_RUNS) if (!bundle.records.has(run.id)) missing.push(`run ${run.id}`);
+  for (const run of REGISTERED_RUNS) {
+    if (!bundle.records.has(run.id) && !absenceAdmitted(run, bundle.records)) missing.push(`run ${run.id}`);
+  }
   if (bundle.inputs === null) missing.push("the inputs receipt");
   for (const row of FW26_ROWS) if (bundle.archives[row.tag] === undefined) missing.push(`the ${row.tag} archived events`);
   if (bundle.construction === null) missing.push("the (iii) construction check");
@@ -1379,14 +1651,21 @@ export interface OracleModesTable {
   readonly label: typeof ORACLE_MODES_LABEL;
   readonly claimBoundary: string;
   readonly inputs: { readonly passed: boolean; readonly problems: readonly string[] };
-  readonly construction: ReproductionResult & { readonly run: string };
-  readonly testI: { readonly cases: readonly TestICaseResult[]; readonly passed: boolean };
-  readonly testII: { readonly rows: readonly TestIIRowResult[]; readonly passed: boolean; readonly g3: G3Result };
+  readonly construction: ConstructionResult;
+  /** `n`: the one N every (i) event run, and every mutated run that takes it, ran to (N4). */
+  readonly testI: { readonly n: number; readonly cases: readonly TestICaseResult[]; readonly passed: boolean };
+  readonly testII: { readonly rows: readonly TestIIRowResult[]; readonly passed: boolean; readonly g3: G3Outcome };
   readonly testIII: {
+    /**
+     * False when the construction check did not pass: (iii) did not start, so no (iii) row, F31 or
+     * F38 is read from its runs and c00625Passed reads "not-evaluated" (D2).
+     */
+    readonly evaluated: boolean;
+    readonly reason: string | null;
     readonly rows: readonly TestIIIRowResult[];
     readonly reported: readonly TestIIIRowResult[];
-    readonly c00625Passed: boolean;
-    readonly f31: F31Result;
+    readonly c00625Passed: boolean | "not-evaluated";
+    readonly f31: F31Result | null;
   };
   readonly testIV: {
     readonly rows: readonly TestIVRowResult[];
@@ -1416,16 +1695,29 @@ function requireRecord(records: ReadonlyMap<string, TrajectoryRecord>, id: strin
   return record;
 }
 
+/** F30, marked by (i)'s pass rule: test (i) passes for both policies in all three cases. */
+export function markF30(cases: readonly TestICaseResult[]): ForecastMark {
+  const passed = cases.filter((result) => result.passed).length;
+  return {
+    id: "F30",
+    statement: "Test (i) passes for both policies in all three cases",
+    outcome: cases.length === 2 * TEST_I_CASES.length && passed === cases.length ? "hit" : "miss",
+    detail: `${passed} of ${cases.length} cases pass`,
+  };
+}
+
 /**
- * Assemble the table from records only. Refused while anything registered is missing, when a record
- * lacks a mode field or a count, when a run's modes or mutation are not its registered ones, and when
- * a comparison mixes modes outside the named ones.
+ * Assemble the table from records only. Refused while anything registered is missing (N5's absent
+ * defaults apart), when a record lacks a mode field or a count, when a run's modes or mutation are
+ * not its registered ones, when the (i) event runs do not share one N, and when a comparison mixes
+ * modes outside the named ones.
  */
 export function assembleOracleModesTable(bundle: TableBundle): OracleModesTable {
   const missing = missingForTable(bundle);
   if (missing.length > 0) throw new Error(`refusing to assemble the table: missing ${missing.join(", ")}`);
   const records = new Map<string, TrajectoryRecord>();
   for (const run of REGISTERED_RUNS) {
+    if (!bundle.records.has(run.id) && absenceAdmitted(run, bundle.records)) continue;
     const record = validateRecord(bundle.records.get(run.id), `record ${run.id}`);
     if (record.id !== run.id) throw new Error(`record ${run.id} holds run ${record.id}`);
     if (!sameModes(modesOf(record), expectedModes(run))) {
@@ -1440,10 +1732,26 @@ export function assembleOracleModesTable(bundle: TableBundle): OracleModesTable 
   const archives = bundle.archives as Record<Fw26RowTag, readonly ArchivedCycle[]>;
   const loader = bundle.fieldLoader;
 
-  // The (iii) construction check: the harness's default build reproduces the archived c00625 prefix.
+  // N4 (D16): one N across the six (i) event runs and the mutated runs that take it from them.
+  const testINs = REGISTERED_RUNS.filter((run) => run.test === "i" && run.cflFill === null).map((run) => {
+    const rule = requireRecord(records, run.id).stopRule;
+    return { id: run.id, n: rule.kind === "groups" ? rule.groups : null };
+  });
+  const testIN = testINs[0].n;
+  if (testIN === null || testINs.some((entry) => entry.n !== testIN)) {
+    throw new Error(
+      "refusing to assemble the table: the (i) event runs do not share one N " +
+        `(${testINs.map((entry) => `${entry.id} ${entry.n === null ? "no group stop rule" : `N ${entry.n}`}`).join(", ")})`,
+    );
+  }
+
+  // The (iii) construction check, recomputed (D3): the default build reproduces the c00625 archive.
   const construction = validateRecord(bundle.construction, "the construction check");
-  refuseUnnamedMix("the (iii) construction check", [{ role: "default build", record: construction, modes: DEFAULT_MODES }]);
-  const constructionResult = { run: construction.id, ...reproduction(construction, archives.c00625) };
+  const constructionResult = constructionCheck(construction, archives.c00625);
+
+  /** Default arms of a case with no record: admitted only after a named stop of its event run (N5). */
+  const absentDefaults = (policy: PolicyTag, caseTag: TestICaseTag): TestIDefaultArm[] =>
+    TEST_I_DEFAULT_ARMS.map(({ arm }) => arm).filter((arm) => !records.has(testIRunId(policy, caseTag, arm)));
 
   // Test (i).
   const testICases: TestICaseResult[] = [];
@@ -1451,6 +1759,11 @@ export function assembleOracleModesTable(bundle: TableBundle): OracleModesTable 
   for (const policy of ["v6", "v7"] as const) {
     for (const testCase of TEST_I_CASES) {
       const event = requireRecord(records, testIRunId(policy, testCase.tag, "event"));
+      const absent = absentDefaults(policy, testCase.tag);
+      if (absent.length > 0) {
+        testICases.push(stoppedEventCase({ policy, caseTag: testCase.tag, unmutatedEvent: event, absentDefaults: absent }));
+        continue;
+      }
       let seconds = Number.NaN;
       try {
         seconds = defaultStopSeconds(event);
@@ -1481,22 +1794,39 @@ export function assembleOracleModesTable(bundle: TableBundle): OracleModesTable 
       fieldLoader: loader,
     });
   });
-  const g3 = g3Ratios(testIIRows);
+  // G3, F7, F32 and F37 read complete windows only (D1).
+  const readings = testIIReadings(testIIRows);
 
-  // Test (iii).
-  const tenth = (tag: Fw26RowTag): number => {
-    const derived = rowInputs.get(tag);
-    if (derived === undefined) throw new Error(`the inputs receipt lacks row ${tag}`);
-    return derived.tenthPostSwitchCycle;
-  };
-  const testIIIRows = FW26_ROWS.map((row) =>
-    evaluateTestIIIRow({ run: requireRecord(records, `iii-${row.tag}`), row, archive: archives[row.tag], tenthCycle: tenth(row.tag) }),
-  );
-  const reported = FW26_ROWS.map((row) =>
-    evaluateTestIIIRow({ run: requireRecord(records, "iii-4p375"), row, archive: archives[row.tag], tenthCycle: tenth(row.tag) }),
-  );
-  const c00625 = testIIIRows.find((result) => result.row === "c00625")!;
-  const f31 = markF31(requireRecord(records, "iii-4p375"), inputs.fw26.f31Mapping, inputs.fw26.c00625BatchCheck);
+  // Test (iii), read only when the construction check passed: otherwise (iii) did not start (D2).
+  let testIII: OracleModesTable["testIII"];
+  let f31Mark: ForecastMark;
+  let f38Mark: ForecastMark;
+  if (constructionResult.passed) {
+    const tenth = (tag: Fw26RowTag): number => {
+      const derived = rowInputs.get(tag);
+      if (derived === undefined) throw new Error(`the inputs receipt lacks row ${tag}`);
+      return derived.tenthPostSwitchCycle;
+    };
+    const testIIIRows = FW26_ROWS.map((row) =>
+      evaluateTestIIIRow({ run: requireRecord(records, `iii-${row.tag}`), row, archive: archives[row.tag], tenthCycle: tenth(row.tag) }),
+    );
+    const reported = FW26_ROWS.map((row) =>
+      evaluateTestIIIRow({ run: requireRecord(records, "iii-4p375"), row, archive: archives[row.tag], tenthCycle: tenth(row.tag) }),
+    );
+    const c00625 = testIIIRows.find((result) => result.row === "c00625")!;
+    const f31 = markF31(requireRecord(records, "iii-4p375"), inputs.fw26.f31Mapping, inputs.fw26.c00625BatchCheck);
+    testIII = { evaluated: true, reason: null, rows: testIIIRows, reported, c00625Passed: c00625.passed, f31 };
+    f31Mark = f31.mark;
+    f38Mark = markF38(c00625);
+  } else {
+    const reason =
+      "the construction check did not reproduce the c00625 archive, so (iii) did not start " +
+      `(${constructionResult.problems.join("; ")})`;
+    const marks = notEvaluatedIIIMarks(reason);
+    testIII = { evaluated: false, reason, rows: [], reported: [], c00625Passed: "not-evaluated", f31: null };
+    f31Mark = marks.f31;
+    f38Mark = marks.f38;
+  }
 
   // Test (iv).
   const testIVRows = EX18_ROWS.map((row) =>
@@ -1517,6 +1847,11 @@ export function assembleOracleModesTable(bundle: TableBundle): OracleModesTable 
     event: TrajectoryRecord,
     substitute: MutationName,
   ): TestICaseResult => {
+    const absent = absentDefaults(policy, caseTag);
+    if (absent.length > 0) {
+      const unmutatedEvent = requireRecord(records, testIRunId(policy, caseTag, "event"));
+      return stoppedEventCase({ policy, caseTag, unmutatedEvent, absentDefaults: absent, substituted: { event, name: substitute } });
+    }
     const defaults = Object.fromEntries(
       TEST_I_DEFAULT_ARMS.map(({ arm }) => [arm, requireRecord(records, testIRunId(policy, caseTag, arm))]),
     ) as Record<TestIDefaultArm, TrajectoryRecord>;
@@ -1546,7 +1881,7 @@ export function assembleOracleModesTable(bundle: TableBundle): OracleModesTable 
         perCase.push({
           where: `${policy} ${testCase.tag}`,
           run: run.id,
-          label: result.passed ? "insensitive" : "detected",
+          label: result.absentDefaults.length > 0 ? "not-evaluated" : result.passed ? "insensitive" : "detected",
           detail: result.passed ? "the case still passes" : result.problems.join("; "),
         });
       }
@@ -1593,23 +1928,13 @@ export function assembleOracleModesTable(bundle: TableBundle): OracleModesTable 
   const testIIPassed = testIIRows.every((row) => row.passed);
   const testIVPassed = testIVRows.every((row) => row.passed) && knownAnswer.passed;
   const forecasts: ForecastMark[] = [
-    markF7(g3.sweepRatio),
-    {
-      id: "F30",
-      statement: "Test (i) passes for both policies in all three cases",
-      outcome: testIPassed ? "hit" : "miss",
-      detail: `${testICases.filter((result) => result.passed).length} of ${testICases.length} cases pass`,
-    },
-    f31.mark,
-    {
-      id: "F32",
-      statement: "In G3 accelerated and plain fields agree within 1e-6 of sigmaInfinity at every matched tick",
-      outcome: testIIRows.every((row) => row.fields.passed) ? "hit" : "miss",
-      detail: `largest field difference ${Math.max(...testIIRows.map((row) => row.fields.maxDifference))}`,
-    },
+    readings.f7,
+    markF30(testICases),
+    f31Mark,
+    readings.f32,
     markF33(testIVRows),
-    markF37(g3.wallRatio),
-    markF38(c00625),
+    readings.f37,
+    f38Mark,
   ];
   return {
     schema: TABLE_SCHEMA,
@@ -1617,9 +1942,9 @@ export function assembleOracleModesTable(bundle: TableBundle): OracleModesTable 
     claimBoundary: ORACLE_MODES_CLAIM_BOUNDARY,
     inputs: { passed: inputs.passed, problems: inputs.problems },
     construction: constructionResult,
-    testI: { cases: testICases, passed: testIPassed },
-    testII: { rows: testIIRows, passed: testIIPassed, g3 },
-    testIII: { rows: testIIIRows, reported, c00625Passed: c00625.passed, f31 },
+    testI: { n: testIN, cases: testICases, passed: testIPassed },
+    testII: { rows: testIIRows, passed: testIIPassed, g3: readings.g3 },
+    testIII,
     testIV: { rows: testIVRows, knownAnswer, passed: testIVPassed },
     mutations,
     forecasts,

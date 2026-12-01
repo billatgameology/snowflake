@@ -1,10 +1,11 @@
 // Decision 0065 item 3, the opt-in event stepping, as the WP3 protocol registers it (docs/plans/
 // phase10-two-month-program-nov30.md, "WP3 protocol", items 3 and 5, file lk-event-stepping.test.ts,
-// cases 1 to 11). Each update after an accepted relaxation is exactly one of (a) a zero-time
-// topology update, (b) a monopole far-field update, or (c) a step to the next cell completion or
-// an earlier decision 0059 cutoff with (d) its completions; or a stall. Production CAK_A1 unless a
-// case names a hook; cases 8 and 9 use M1, which the width options require. Expected values are
-// rebuilt outside the solver: the step and completions from the public cached pairs, the demand
+// cases 1 to 11, and three item 3 branches the item 10 step 2 author check found no case reached).
+// Each update after an accepted relaxation is exactly one of (a) a zero-time topology update, (b) a
+// monopole far-field update, or (c) a step to the next cell completion or an earlier decision 0059
+// cutoff with (d) its completions; or a stall. Production CAK_A1 unless a case names a hook; cases
+// 8 and 9 and the cutoff-landing branch use M1, which the width options require. Expected values
+// are rebuilt outside the solver: the step and completions from the public cached pairs, the demand
 // from the public field, raw counts and core's kinetics. Numerics verification only, no physical
 // claim.
 
@@ -87,6 +88,7 @@ interface EventInternals {
   readonly volumeRateM3PerS: number;
   readonly boundaryAlphaHK: Float64Array;
   readonly boundarySigma: Float64Array;
+  farFieldPreviousUsedRate: number;
   farFieldPreviousRateDifference: number;
 }
 
@@ -247,8 +249,12 @@ function shellTargetDifference(solver: LKSolver, usedRate: number, stagedRate: n
   return largest;
 }
 
-/** Everything an update may change, for the cases that require it unchanged. */
+/**
+ * Everything an update may change, for the cases that require it unchanged. The mode record leaves
+ * out its extrapolation wall time, which no case compares (item 5), as the suites file does.
+ */
 function snapshot(solver: LKSolver) {
+  const { lastRelaxationExtrapolationMilliseconds: _extrapolationMilliseconds, ...record } = solver.modeRecord();
   return {
     a: solver.a.slice(),
     f: solver.f.slice(),
@@ -263,7 +269,7 @@ function snapshot(solver: LKSolver) {
     holeFillCountTotal: solver.holeFillCountTotal,
     volumeRateM3PerS: internals(solver).volumeRateM3PerS,
     lastMaxFillVelocityMS: solver.lastMaxFillVelocityMS,
-    record: solver.modeRecord(),
+    record,
   };
 }
 
@@ -1017,5 +1023,106 @@ describe("event stepping — case 11: order and counts", () => {
     expect(counts.topology + counts["far-field"] + counts.step + counts.stalled).toBe(updates);
     expect(solver.modeRecord().zeroTimeTopologyUpdates).toBe(counts.topology);
     expect(solver.modeRecord().farFieldUpdates).toBe(counts["far-field"]);
+  });
+});
+
+// Three branches of item 3 that the cases above do not reach, added after the item 10 step 2
+// author check (its scratch probe, 21 of 21 checks): (c) with no positive rate and a cutoff ahead,
+// (b)'s sequence reset at an attachment, and (b)'s staged-rate fallback for a negative or
+// non-finite secant. Beyond item 5's list, which a file may extend.
+
+describe("event stepping — (c) with no positive rate lands on a cutoff ahead, then stalls", () => {
+  it("fills for the time to the cutoff, lands on it exactly as a step with nothing placed, and the next update stalls", () => {
+    const cutoffSeconds = 1e-3;
+    // Case 2's construction (a zeroed field, one loose sweep, every rate zero) under the width options.
+    const solver = new LKSolver({
+      ...widthDirichlet,
+      relaxTol: 1e9,
+      divTol: 1e308,
+      relaxMaxSweeps: 1,
+      experimentalBasalWidthHistory: { mode: "early-only", cutoffSeconds },
+    });
+    solver.sigma.fill(0);
+    expect(solver.relaxField().converged).toBe(true);
+    const { cells, rates } = cachedRates(solver);
+    expect(cells.length).toBeGreaterThan(0);
+    for (const [position, rate] of rates.entries()) expect(rate, `cell ${cells[position]}`).toBe(0);
+    const fill = solver.f.slice();
+    const report = solver.advanceSurface();
+    expect(report).toEqual({ ...zeroTimeReport(0, 0), deltaTimeSeconds: cutoffSeconds });
+    expect(solver.modeRecord()).toMatchObject({ lastUpdateKind: "step", lastUpdateFillStepSeconds: cutoffSeconds });
+    expect(solver.simTimeSeconds).toBe(cutoffSeconds);
+    expect(firstDifference(solver.f, fill)).toBe(-1);
+    expect(solver.fillLedger).toBe(0);
+    expect(solver.basalWidthHistoryActive()).toBe(false);
+    // No positive rate and no cutoff ahead: a stall, with only tick advancing.
+    solver.sigma.fill(0);
+    expect(solver.relaxField().converged).toBe(true);
+    expect(solver.advanceSurface()).toEqual({ ...zeroTimeReport(0, 0), stalled: true });
+    expect(solver.modeRecord().lastUpdateKind).toBe("stalled");
+    expect(solver.simTimeSeconds).toBe(cutoffSeconds);
+    expect(solver.tick).toBe(2);
+  });
+});
+
+describe("event stepping — (b)'s sequence and its secant fallbacks", () => {
+  it("an attachment resets the sequence: the next far-field update publishes the staged rate, not a stale secant", () => {
+    const solver = new LKSolver({ ...seedMonopole, surfacePolicy: V6 });
+    expect(solver.relaxField().converged).toBe(true);
+    solver.advanceSurface();
+    expect(solver.modeRecord().lastUpdateKind).toBe("far-field");
+    // That update's pair: the first relaxation used rate 0, and its staged rate is now published.
+    const firstPairDifference = internals(solver).volumeRateM3PerS - 0;
+    expect(solver.relaxField().converged).toBe(true);
+    const cell = solver.boundaryCells().find((index) => solver.facetClassOf(index) === "basal");
+    expect(cell).not.toBeUndefined();
+    solver.f[cell as number] = 1;
+    solver.advanceSurface();
+    expect(solver.modeRecord().lastUpdateKind).toBe("topology");
+    expect(solver.relaxField().converged).toBe(true);
+    const staged = stagedVolumeRate(solver, cachedRates(solver).rates);
+    const used = internals(solver).volumeRateM3PerS;
+    const rateDifference = staged - used;
+    const staleSecant = used - (rateDifference * (used - 0)) / (rateDifference - firstPairDifference);
+    expect(Number.isFinite(staleSecant) && staleSecant >= 0 && staleSecant !== staged).toBe(true);
+    solver.advanceSurface();
+    expect(solver.modeRecord()).toMatchObject({ lastUpdateKind: "far-field", farFieldUpdates: 2, zeroTimeTopologyUpdates: 1 });
+    expect(internals(solver).volumeRateM3PerS).toBe(staged);
+  });
+
+  it("a negative or a non-finite secant falls back to the staged rate, where the unforced secant is published", () => {
+    const second = (force: (solver: LKSolver, rateDifference: number) => void) => {
+      const solver = new LKSolver({ ...seedMonopole, surfacePolicy: V6 });
+      expect(solver.relaxField().converged).toBe(true);
+      solver.advanceSurface();
+      expect(solver.modeRecord().lastUpdateKind).toBe("far-field");
+      expect(solver.relaxField().converged).toBe(true);
+      const staged = stagedVolumeRate(solver, cachedRates(solver).rates);
+      const used = internals(solver).volumeRateM3PerS;
+      force(solver, staged - used);
+      const previousUsed = internals(solver).farFieldPreviousUsedRate;
+      const previousDifference = internals(solver).farFieldPreviousRateDifference;
+      const secant = used - ((staged - used) * (used - previousUsed)) / (staged - used - previousDifference);
+      solver.advanceSurface();
+      expect(solver.modeRecord()).toMatchObject({ lastUpdateKind: "far-field", farFieldUpdates: 2 });
+      return { secant, staged, published: internals(solver).volumeRateM3PerS };
+    };
+    // The control: the pair the first update left gives a finite, non-negative secant, published.
+    const control = second(() => undefined);
+    expect(Number.isFinite(control.secant) && control.secant >= 0).toBe(true);
+    expect(control.secant).not.toBe(control.staged);
+    expect(control.published).toBe(control.secant);
+    // A stored difference just short of this one makes the secant hugely negative.
+    const negative = second((solver, rateDifference) => {
+      internals(solver).farFieldPreviousRateDifference = rateDifference - Math.abs(rateDifference) * 1e-9 * Math.sign(rateDifference);
+    });
+    expect(negative.secant).toBeLessThan(0);
+    expect(negative.published).toBe(negative.staged);
+    // An infinite stored rate makes it non-finite.
+    const infinite = second((solver) => {
+      internals(solver).farFieldPreviousUsedRate = Infinity;
+    });
+    expect(Number.isFinite(infinite.secant)).toBe(false);
+    expect(infinite.published).toBe(infinite.staged);
   });
 });

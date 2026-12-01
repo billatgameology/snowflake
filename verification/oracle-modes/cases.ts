@@ -559,6 +559,18 @@ export function testIIIOptions(run: TestIIIRunSpec): LKSolverOptions {
   return fw26SolverOptions("c00625", { cutoffSeconds: run.cutoffSeconds, event: true });
 }
 
+/**
+ * A command as records carry it (item 9, "the exact commands"): `node <script>` and its arguments,
+ * an argument that holds whitespace or a double quote, or is empty, written in double quotes with
+ * its quotes escaped, so that a path such as "C:/Program Files/Git/usr/bin/tar.exe" reads as one
+ * argument, as item 10 writes it (D8).
+ */
+export function commandLine(script: string, args: readonly string[]): string {
+  const quoted = (argument: string): string =>
+    argument === "" || /[\s"]/.test(argument) ? `"${argument.replace(/"/g, '\\"')}"` : argument;
+  return ["node", script, ...args].map(quoted).join(" ");
+}
+
 /** Big-endian hex of a binary64, as the rosters record registered values. */
 export function binary64Hex(value: number): string {
   const view = new DataView(new ArrayBuffer(8));

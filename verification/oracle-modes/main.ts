@@ -6,17 +6,20 @@
 //
 //   node verification/oracle-modes/main.ts inputs --fw26 <dir> --ex18 <dir> --tar <path> --out <dir>
 //   node verification/oracle-modes/main.ts mutant <name> --out <dir>
-//   node verification/oracle-modes/main.ts cost <run> --groups <k> --out <dir>
+//   node verification/oracle-modes/main.ts cost <run> --groups <k> --out <dir> [--inputs <dir>] [--check <dir>]
 //   node verification/oracle-modes/main.ts check-construction --inputs <dir> --out <dir>
 //   node verification/oracle-modes/main.ts run <run> --out <runs> [--inputs <dir>] [--n <N>]
-//       [--mutation <name> [--mutants <dir>]] [--wall-cap-hours <h>]
+//       [--mutation <name> [--mutants <dir>]] [--wall-cap-hours <h>] [--check <dir>]
 //   node verification/oracle-modes/main.ts table --runs <dir> --inputs <dir> --k-table <dir> --out <file> [--check <dir>]
 //
 // Finished files are never overwritten. An interrupted run restarts from its start: its partial
 // field directory is cleared by the next `run` of the same id. Mutant copies default to
 // out/phase10-oracle-modes/mutants and the construction receipt to the `check` directory beside
-// --runs, the layout item 10's commands use. run-roster.ts schedules `run`; its process spawning
-// and logs live here too.
+// --runs (beside --out for cost), the layout item 10's commands use; cost's inputs default to the
+// `inputs` directory there. A (iii) run or cost refuses to start unless that receipt's record,
+// recomputed against the c00625 archive, passes the construction check (item 6 (iii)). A mutant
+// whose solver sources have changed since it was made is refused. run-roster.ts schedules `run`;
+// its process spawning, logs and roster summary live here too.
 
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -37,6 +40,7 @@ import { LKSolver } from "@vcc/solver-cpu";
 import { isCliEntry } from "../../scripts/cli-entry.ts";
 import {
   checkMutationFlag,
+  commandLine,
   controlProblems,
   DISCOVERY_FIXED,
   ex18ExpectedControls,
@@ -58,8 +62,10 @@ import {
 } from "./cases.ts";
 import {
   assembleOracleModesTable,
+  assertConstructionPassed,
+  constructionCheck,
+  constructionThrough,
   defaultStopSeconds,
-  reproduction,
   validateRecord,
   type FieldLoader,
 } from "./compare.ts";
@@ -88,7 +94,7 @@ import {
   type ArchivedCycle,
   type InputsReceipt,
 } from "./inputs.ts";
-import { applyMutation, isMutationName, MUTATIONS, type MutationName } from "./mutations.ts";
+import { applyMutation, isMutationName, MUTATIONS, staleMutantProblems, type MutationName } from "./mutations.ts";
 import type { RosterPlan } from "./run-roster.ts";
 import {
   runTrajectory,
@@ -283,7 +289,7 @@ function runInputs(args: readonly string[]): void {
     ex18: { memberIndexSha256: sha256(ex18IndexBytes), members: ex18Extracted, checkpoints },
     problems,
     passed: problems.length === 0,
-    command: `node verification/oracle-modes/main.ts inputs ${args.join(" ")}`,
+    command: commandLine("verification/oracle-modes/main.ts", ["inputs", ...args]),
   };
   writeNew(join(out, "inputs.json"), `${JSON.stringify(receipt, null, 1)}\n`);
   for (const entry of rows) {
@@ -355,12 +361,31 @@ function runMutant(args: readonly string[]): void {
 
 type SolverClass = typeof LKSolver;
 
-/** The solver class a run uses: the tracked one, or a mutant copy whose bytes match its stamp. */
+/** Each tracked solver-cpu/src .ts file's current SHA-256, by file name. */
+function trackedSolverDigests(): Map<string, string> {
+  const digests = new Map<string, string>();
+  for (const file of readdirSync(SOLVER_SOURCES).sort()) {
+    if (file.endsWith(".ts")) digests.set(file, sha256(readFileSync(join(SOLVER_SOURCES, file))));
+  }
+  return digests;
+}
+
+/**
+ * The solver class a run uses: the tracked one, or a mutant copy whose bytes match its stamp and
+ * whose sources before mutation are the tracked ones now (D9); a stale mutant is refused by name.
+ */
 async function solverClassFor(mutation: MutationName | null, mutantsDirectory: string): Promise<{ solverClass: SolverClass; stamp: MutationStamp | null }> {
   if (mutation === null) return { solverClass: LKSolver, stamp: null };
   const directory = resolve(mutantsDirectory, mutation);
   const recorded = readJson(join(directory, "mutation.json")) as MutationStamp & { schema: string };
   if (recorded.name !== mutation) throw new Error(`${directory} holds mutant ${recorded.name}`);
+  const stale = staleMutantProblems(recorded.files, trackedSolverDigests());
+  if (stale.length > 0) {
+    throw new Error(
+      `mutant ${mutation} in ${directory} is stale: ${stale.join("; ")}. Remove it and make it again with ` +
+        `main.ts mutant ${mutation} (R-M)`,
+    );
+  }
   for (const file of recorded.files) {
     const path = join(directory, "solver-cpu", "src", file.path.replace(/^solver-cpu\/src\//, ""));
     if (sha256(readFileSync(path)) !== file.sha256After) throw new Error(`mutant file ${path} changed since it was written`);
@@ -389,6 +414,26 @@ function finishedRecord(runs: string, id: string): TrajectoryRecord {
   const path = join(runs, `${id}.json`);
   if (!existsSync(path)) throw new Error(`run ${id} must finish first (${path})`);
   return validateRecord(readJson(path), `record ${id}`);
+}
+
+/**
+ * "(iii) does not start" unless the construction check reproduced the archive bit for bit (item 6
+ * (iii); D2): `<check>/construction.json` must exist and hold a record that, recomputed against the
+ * c00625 archive the inputs receipt pins, passes the check, stop rule and coverage included (D3).
+ * Throws by name otherwise. Every (iii) run and cost calls it, and the iii roster before it launches.
+ */
+export function requireConstruction(checkDirectory: string, inputsDirectory: string): void {
+  const inputsPath = join(resolve(inputsDirectory), "inputs.json");
+  if (!existsSync(inputsPath)) throw new Error(`(iii) does not start: there is no inputs receipt at ${inputsPath}`);
+  const receipt = readInputs(resolve(inputsDirectory));
+  const path = join(resolve(checkDirectory), "construction.json");
+  const value = existsSync(path) ? (readJson(path) as { record?: unknown }) : null;
+  assertConstructionPassed(value === null ? null : (value.record ?? null), archivedCycles(resolve(inputsDirectory), receipt, "c00625"), path);
+}
+
+/** requireConstruction with the receipt in the `check` directory beside a runs directory (the iii roster). */
+export function requireConstructionBeside(runs: string, inputsDirectory: string): void {
+  requireConstruction(join(dirname(resolve(runs)), "check"), inputsDirectory);
 }
 
 function buildRun(
@@ -465,6 +510,7 @@ async function runRun(args: readonly string[]): Promise<void> {
   const spec = runSpec(id);
   const mutation = checkMutationFlag(spec, option(args, "--mutation"));
   const runs = resolve(requiredOption(args, "--out"));
+  if (spec.test === "iii") requireConstruction(option(args, "--check") ?? join(dirname(runs), "check"), requiredOption(args, "--inputs"));
   mkdirSync(runs, { recursive: true });
   const recordPath = join(runs, `${id}.json`);
   if (existsSync(recordPath)) throw new Error(`refusing to overwrite ${recordPath}`);
@@ -510,7 +556,7 @@ async function runRun(args: readonly string[]): Promise<void> {
     const finished: TrajectoryRecord = {
       ...record,
       run: {
-        command: `node verification/oracle-modes/main.ts run ${args.join(" ")}`,
+        command: commandLine("verification/oracle-modes/main.ts", ["run", ...args]),
         node: process.version,
         v8: process.versions.v8,
         startedAt,
@@ -535,6 +581,9 @@ async function runCost(args: readonly string[]): Promise<void> {
   if (spec.mutation !== null || (spec.test !== "i" && spec.test !== "iii")) throw new Error("cost takes an unmutated (i) or (iii) run");
   const groups = positiveInteger(requiredOption(args, "--groups"), "--groups");
   const out = resolve(requiredOption(args, "--out"));
+  if (spec.test === "iii") {
+    requireConstruction(option(args, "--check") ?? join(dirname(out), "check"), option(args, "--inputs") ?? join(dirname(out), "inputs"));
+  }
   mkdirSync(out, { recursive: true });
   const path = join(out, `${id}.cost.json`);
   if (existsSync(path)) throw new Error(`refusing to overwrite ${path}`);
@@ -553,7 +602,10 @@ async function runCost(args: readonly string[]): Promise<void> {
     ...(isDefault ? { projectedWallSecondsTo1p5TN: (wallSeconds * 1.5 * n) / groups } : {}),
     n,
   };
-  writeNew(path, `${JSON.stringify({ projection, record: { ...record, run: { command: `node verification/oracle-modes/main.ts cost ${args.join(" ")}`, node: process.version } } })}\n`);
+  writeNew(
+    path,
+    `${JSON.stringify({ projection, record: { ...record, run: { command: commandLine("verification/oracle-modes/main.ts", ["cost", ...args]), node: process.version } } })}\n`,
+  );
   process.stdout.write(`${id}: ${groups} groups in ${wallSeconds.toFixed(1)} s; projection ${JSON.stringify(projection)}\n`);
 }
 
@@ -570,9 +622,7 @@ function runCheckConstruction(args: readonly string[]): void {
     throw new Error("the archived spec.json differs from the harness's restated options: (iii) does not start");
   }
   const cycles = archivedCycles(inputsDirectory, receipt, "c00625");
-  const nonempty = cycles.filter((cycle) => cycle.attached.length > 0);
-  if (nonempty.length < 2) throw new Error("the archive has fewer than two nonempty updates");
-  const through = nonempty[1].cycle;
+  const through = constructionThrough(cycles);
   const solver = new LKSolver(fw26SolverOptions("c00625"));
   const began = Date.now();
   const record = runTrajectory(solver, {
@@ -582,18 +632,21 @@ function runCheckConstruction(args: readonly string[]): void {
     stopRule: { kind: "through-tick", tick: through },
     fields: "none",
   });
-  const result = reproduction(record, cycles);
+  // Recomputed by the same rule the (iii) runs and the table apply: stop rule, cycles 1 to
+  // `through` each once, every cycle bit for bit (D3). A matching prefix is not a pass.
+  const result = constructionCheck(record, cycles);
   const finished = {
     ...record,
     run: {
-      command: `node verification/oracle-modes/main.ts check-construction ${args.join(" ")}`,
+      command: commandLine("verification/oracle-modes/main.ts", ["check-construction", ...args]),
       node: process.version,
       wallSeconds: (Date.now() - began) / 1000,
     },
   };
   writeNew(path, `${JSON.stringify({ record: finished, result })}\n`);
   process.stdout.write(
-    `construction check through cycle ${through}: ${result.passed ? "reproduces the archive bit for bit" : `FAILED at ${result.differingCycles} cycles`}\n`,
+    `construction check through cycle ${through}: ` +
+      `${result.passed ? "reproduces the archive bit for bit" : `FAILED: ${result.problems.join("; ")}; (iii) does not start`}\n`,
   );
   if (!result.passed) process.exitCode = 1;
 }
@@ -638,9 +691,12 @@ function runTable(args: readonly string[]): void {
   const fieldLoader: FieldLoader = (_runId, reference) => readField(join(runs, reference.file), reference.sha256);
   const table = assembleOracleModesTable({ records, inputs, archives, construction, knownAnswer, fieldLoader });
   writeNew(out, `${JSON.stringify(table, null, 1)}\n`);
+  const g3 = table.testII.g3;
+  const c00625 = table.testIII.c00625Passed;
   process.stdout.write(
-    `table: (i) ${table.testI.passed ? "passed" : "not met"}; (ii) ${table.testII.passed ? "passed" : "not met"}, ` +
-      `G3 ${table.testII.g3.wallRatio} (${table.testII.g3.reading}); (iii) c00625 ${table.testIII.c00625Passed ? "matched" : "not matched"}; ` +
+    `table: (i) at N ${table.testI.n} ${table.testI.passed ? "passed" : "not met"}; (ii) ${table.testII.passed ? "passed" : "not met"}, ` +
+      `G3 ${g3.computed ? `${g3.wallRatio} (${g3.reading})` : g3.reason}; ` +
+      `(iii) c00625 ${c00625 === "not-evaluated" ? `not evaluated (${table.testIII.reason})` : c00625 ? "matched" : "not matched"}; ` +
       `(iv) ${table.testIV.passed ? "passed" : "not met"}\n` +
       table.forecasts.map((mark) => `  ${mark.id}: ${mark.outcome} (${mark.detail})\n`).join(""),
   );
@@ -654,12 +710,27 @@ export function recordExists(out: string, id: string): boolean {
   return existsSync(join(resolve(out), `${id}.json`));
 }
 
+/** One process a roster started, as its summary records it. */
+interface RosterRunEntry {
+  readonly id: string;
+  readonly startedAt: string;
+  /** Roster processes running once this one had started, itself included. */
+  readonly runningAtStart: number;
+  finishedAt: string | null;
+  exit: number | null;
+  signal: string | null;
+}
+
 /**
  * Launch a roster plan: at most `concurrency` single-threaded `run` processes, a task starting
  * once every run it depends on has its record. Each task's output, errors and exit code go to
- * their own files under <out>/logs. Finished runs are not in the plan.
+ * their own files under <out>/logs. Finished runs are not in the plan. When the roster ends, a
+ * summary beside those logs, <out>/logs/roster-<set>-<start time>.json, records its command, the
+ * ids it started with their start and end times, exits and processes running at each start, and its
+ * peak concurrency, so the results page can cite actual concurrency (item 9; D11). `rosterArgs` are
+ * the roster command's arguments.
  */
-export function launchRoster(plan: RosterPlan): void {
+export function launchRoster(plan: RosterPlan, rosterArgs: readonly string[]): void {
   const logs = join(resolve(plan.out), "logs");
   mkdirSync(logs, { recursive: true });
   const finished = (id: string): boolean => recordExists(plan.out, id);
@@ -668,11 +739,37 @@ export function launchRoster(plan: RosterPlan): void {
   const skipped: string[] = [];
   let running = 0;
   let peak = 0;
-  const began = Date.now();
+  const began = new Date();
+  const summaryPath = join(logs, `roster-${plan.set}-${began.toISOString().replace(/[:.]/g, "-")}.json`);
+  const started: RosterRunEntry[] = [];
   const finish = (): void => {
+    const ended = new Date();
+    const wallSeconds = (ended.getTime() - began.getTime()) / 1000;
+    writeNew(
+      summaryPath,
+      `${JSON.stringify(
+        {
+          schema: "phase10-oracle-modes-roster-v1",
+          label: ORACLE_MODES_LABEL,
+          set: plan.set,
+          command: commandLine("verification/oracle-modes/run-roster.ts", rosterArgs),
+          node: process.version,
+          concurrencyLimit: plan.concurrency,
+          peakConcurrency: peak,
+          startedAt: began.toISOString(),
+          finishedAt: ended.toISOString(),
+          wallSeconds,
+          runs: started,
+          failed: failures,
+          skipped,
+        },
+        null,
+        1,
+      )}\n`,
+    );
     process.stdout.write(
       `roster (${plan.set}): ${plan.tasks.length} tasks, peak concurrency ${peak}, ${failures.length} failed, ` +
-        `${skipped.length} skipped, ${((Date.now() - began) / 1000).toFixed(0)} s wall\n`,
+        `${skipped.length} skipped, ${wallSeconds.toFixed(0)} s wall; summary ${summaryPath}\n`,
     );
     if (failures.length > 0) process.stdout.write(`failed: ${failures.join(", ")}\n`);
     if (skipped.length > 0) process.stdout.write(`skipped (a run they depend on has no record): ${skipped.join(", ")}\n`);
@@ -688,17 +785,22 @@ export function launchRoster(plan: RosterPlan): void {
       pending.splice(at, 1);
       const out = openSync(join(logs, `${task.id}.log`), "a");
       const err = openSync(join(logs, `${task.id}.err`), "a");
-      const started = Date.now();
+      const startedAt = new Date();
       const child = spawn(process.execPath, task.args, { stdio: ["ignore", out, err] });
       running++;
       if (running > peak) peak = running;
-      child.on("exit", (code) => {
+      const entry: RosterRunEntry = { id: task.id, startedAt: startedAt.toISOString(), runningAtStart: running, finishedAt: null, exit: null, signal: null };
+      started.push(entry);
+      child.on("exit", (code, signal) => {
         closeSync(out);
         closeSync(err);
         writeFileSync(join(logs, `${task.id}.exit`), `${String(code)}\n`);
         if (code !== 0) failures.push(task.id);
         running--;
-        process.stdout.write(`${task.id}: exit ${String(code)} after ${((Date.now() - started) / 1000).toFixed(0)} s (${running} running)\n`);
+        entry.finishedAt = new Date().toISOString();
+        entry.exit = code;
+        entry.signal = signal;
+        process.stdout.write(`${task.id}: exit ${String(code)} after ${((Date.now() - startedAt.getTime()) / 1000).toFixed(0)} s (${running} running)\n`);
         launch();
       });
     }
@@ -735,8 +837,8 @@ export async function oracleModesCli(argv: readonly string[]): Promise<void> {
     default:
       throw new Error(
         "usage: main.ts inputs --fw26 <dir> --ex18 <dir> --tar <path> --out <dir> | mutant <name> --out <dir> | " +
-          "cost <run> --groups <k> --out <dir> | check-construction --inputs <dir> --out <dir> | " +
-          "run <run> --out <runs> [--inputs <dir>] [--n <N>] [--mutation <name>] [--wall-cap-hours <h>] | " +
+          "cost <run> --groups <k> --out <dir> [--inputs <dir>] [--check <dir>] | check-construction --inputs <dir> --out <dir> | " +
+          "run <run> --out <runs> [--inputs <dir>] [--n <N>] [--mutation <name>] [--wall-cap-hours <h>] [--check <dir>] | " +
           "table --runs <dir> --inputs <dir> --k-table <dir> --out <file> [--check <dir>]",
       );
   }

@@ -3,8 +3,9 @@
 // `.ts` file under runner/src names steppingMode, relaxationMode or boundaryZeroCrossing, and
 // restore's construction-time argument is one of the last two, so a runner that passed it would
 // name it here too. No version-2 final snapshot or resume export is written from a new-mode state:
-// no file of the WP3 harness (verification/oracle-modes/, scanned once it exists) or of the
-// known-answer harness names encodeLKCheckpoint, resumeStateV3 or exportDiscoveryResumeState.
+// no file of the WP3 harness (verification/oracle-modes/, which must hold files, so that a moved
+// or renamed harness fails rather than being scanned blind) or of the known-answer harness names
+// encodeLKCheckpoint, resumeStateV3 or exportDiscoveryResumeState.
 //
 // Rule 14A, as the protocol records it: the plausible failure is an accidental flag or helper that
 // routes a mode into the runner, or an ordinary snapshot written from a new-mode state; it would mix
@@ -53,6 +54,7 @@ describe("decision 0065 item 4: the runner has no route to the oracle modes", ()
     const knownAnswer = filesUnder("verification/known-answer", () => true);
     const oracleModes = filesUnder("verification/oracle-modes", () => true);
     expect(knownAnswer.length).toBeGreaterThan(0);
+    expect(oracleModes.length).toBeGreaterThan(0);
     expect(namesFound([...knownAnswer, ...oracleModes], SNAPSHOT_NAMES)).toEqual([]);
   });
 

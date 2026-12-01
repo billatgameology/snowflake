@@ -7,9 +7,11 @@
 //
 // A case's event run goes before its defaults, which need its T_N, and a mutated (i) run waits for
 // its unmutated event run, whose N it takes. Finished records are never overwritten: a run with a
-// record is left out of the plan, and an interrupted one restarts from its start. This module only
-// plans; the processes, their logs and exit files are started by main.ts, the harness's one file
-// with I/O, which it loads only when run as a command.
+// record is left out of the plan, and an interrupted one restarts from its start. The iii set does
+// not start unless the construction check in the `check` directory beside --out passed (item 6
+// (iii)): every `main.ts run` of it refuses otherwise, and the roster refuses before launching any.
+// This module only plans; the processes, their logs, exit files and the roster summary are written
+// by main.ts, the harness's one file with I/O, which it loads only when run as a command.
 
 import { isRosterSet, rosterSet, type RosterSet, type RunSpec } from "./cases.ts";
 
@@ -93,12 +95,14 @@ export function rosterPlan(args: RosterArguments, finished: (id: string) => bool
 }
 
 if (import.meta.main) {
-  const { launchRoster, recordExists } = await import("./main.ts");
+  const { launchRoster, recordExists, requireConstructionBeside } = await import("./main.ts");
   try {
-    const args = parseRosterArguments(process.argv.slice(2));
+    const argv = process.argv.slice(2);
+    const args = parseRosterArguments(argv);
+    if (args.set === "iii") requireConstructionBeside(args.out, args.inputs as string);
     const plan = rosterPlan(args, (id) => recordExists(args.out, id));
     process.stdout.write(`roster (${plan.set}): ${plan.tasks.length} runs to start, concurrency ${plan.concurrency}\n`);
-    launchRoster(plan);
+    launchRoster(plan, argv);
   } catch (error) {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
     process.exitCode = 1;

@@ -93,6 +93,30 @@ export const MUTATIONS: Readonly<Record<MutationName, MutationDefinition>> = Obj
   },
 });
 
+/**
+ * Why a mutant copy is stale, by name (empty when it is not): every copied file's recorded SHA-256
+ * before the mutation must equal the SHA-256 of the tracked solver-cpu/src file now, lk-solver.ts
+ * included, or a mutant made before a later solver fix would pair the old mutated solver with runs
+ * of the new unmutated one (D9). `tracked` maps each tracked file name in solver-cpu/src to its
+ * current SHA-256; `files` is the mutant's stamp as `main.ts mutant` recorded it.
+ */
+export function staleMutantProblems(
+  files: readonly { readonly path: string; readonly sha256Before: string }[],
+  tracked: ReadonlyMap<string, string>,
+): string[] {
+  const problems: string[] = [];
+  if (!files.some((file) => file.path === "solver-cpu/src/lk-solver.ts")) problems.push("it has no copy of solver-cpu/src/lk-solver.ts");
+  for (const file of files) {
+    const name = file.path.replace(/^solver-cpu\/src\//, "");
+    const current = tracked.get(name);
+    if (current === undefined) problems.push(`${file.path} is no longer a tracked solver source`);
+    else if (current !== file.sha256Before) {
+      problems.push(`${file.path} has changed since the mutant was made (SHA-256 now ${current}, then ${file.sha256Before})`);
+    }
+  }
+  return problems;
+}
+
 /** Non-overlapping occurrences of `search` in `text`. */
 export function occurrences(text: string, search: string): number {
   if (search.length === 0) throw new Error("a search text must not be empty");
