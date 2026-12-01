@@ -117,7 +117,7 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F5 | The oracle's flux error is 1 to 5% for diffusion-limited shapes 12 cells in radius | 70% | WP1, G2 | **Miss**, 2026-11-30: transport total inside for 3 of 6 marked rows (+4.3% to +8.2%); growth total, recorded beside it, -31.6% to -18.2% |
 | F6 | A kinetics-limited lattice ball (`alphaHK` 0.01) shows a flux bias of 10 to 40% | 65% | WP1 | **Hit**: transport total +28.3%; growth total, recorded beside it, -11.8% |
 | F7 | Accelerated relaxation needs 10 to 30 times fewer sweeps at N64 | 65% | WP3, G3 | open |
-| F8 | The axisymmetric solver passes V1–V3 at the stated marks | 85% | WP4 | open |
+| F8 | The axisymmetric solver passes V1–V3 at the stated marks | 85% | WP4 | **Miss**, 2026-12-01 V1–V3 table (G4 reads it on 2026-12-24): V1 growing at 16 cells reads +2.50% and +3.27% against 2%; V2 and V3 met ([results](../../evidence/phase10-axisymmetric-v1/README.md)) |
 | F9 | Hollow depth converges only at cells of 0.1 µm or smaller | 60% | WP4, G4 | open |
 | F10 | Faceted levitation runs land within 15% of the sphere bracket | 75% | WP5a | open |
 | F11 | A hollow deeper than its width survives a twofold step down in supersaturation | 60% | WP5b | open |
@@ -136,9 +136,9 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F24 | K4: at least nine of the twelve pairs change by under one point and the block (7, 15) pair does not, so `gateG2.verdict` reads `domain-change-above-one-point`, neither a pass nor a stop | 65% | WP1b | **Hit**: 10 of 12 pairs; block pair -1.32 points; verdict as forecast |
 | F25 | In unit tests on a pit and on grooves one and two layers thick no boundary pixel has negative exchange and none removes vapor without credit | 97% | WP1b unit tests | **Hit**: the identity tests on all four bodies and the per-body fill checks pass in the exact full suites at `c47bf12` and `c3f2512` |
 | F26 | K5, if it runs under that policy at `alphaHK` 0.1 on a ball that stays compact, meets its registered check, time to size within 10% | 65% | K5 under WP3 | open |
-| F27 | The two held-out kinetic spheres, `v1h-20-a0p01` and `v1h-40-a0p01`, are each within 0.5% of their reference | 70% | WP4 | open |
-| F28 | In `v1g-16-a0p1` and `v1g-16-a0p01` the event-averaged uptake over the completed-volume sphere's is 0.99 to 1.01 | 70% | WP4 | open |
-| F29 | The 46 V1–V3 rows take under one core-hour together and none over ten minutes | 90% | WP4 | open |
+| F27 | The two held-out kinetic spheres, `v1h-20-a0p01` and `v1h-40-a0p01`, are each within 0.5% of their reference | 70% | WP4 | **Hit**, 2026-12-01: +0.1489% and +0.0895%. Under item 3 as first registered both rows end in the named failure, so it misses by the convergence clause added that day; without the clause both are inside (Plan changes) |
+| F28 | In `v1g-16-a0p1` and `v1g-16-a0p01` the event-averaged uptake over the completed-volume sphere's is 0.99 to 1.01 | 70% | WP4 | **Hit**: 1.000039 and 1.002396. Under item 3 as first registered both rows stop at their first solve and it misses |
+| F29 | The 46 V1–V3 rows take under one core-hour together and none over ten minutes | 90% | WP4 | **Hit**: 148.3 s in all, longest 62.3 s |
 | F30 | Under proposed decision 0065, its test (i) passes for both policies in all three cases | 75% | WP3 | open |
 | F31 | In that record's test (iii) the exact-4.375 s event-stepping run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth | 70% | WP3 | open |
 | F32 | In G3 accelerated and plain fields agree within 1e-6 of `sigmaInfinity` at every matched tick | 85% | WP3, G3 | open |
@@ -941,7 +941,15 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       registered below before any solver code; Plan changes lists where it reads or changes this
       step, V1b's reference among them. Status 2026-12-01: the solver and harness are built; item
       3's residual test, which float64 cannot meet on 11 rows, was amended before any evidence
-      run (Plan changes).
+      run (Plan changes). The V1–V3 table is committed
+      ([results](../../evidence/phase10-axisymmetric-v1/README.md)): V1 is unmet because the
+      growing sphere at 16 cells reads +2.50% and +3.27% against 2%, so G4's V1–V3 reading is
+      unmet and F8 misses; V2 and V3 are met, and every check passes on all 46 rows. By item 6's
+      32-cell reading (+1.22% and +1.58%, compact) V1b may proceed at 32 cells per radius, under
+      its own registration; exact `npm.cmd test` at `b473de1` passed (274 files, 3,375 tests, 23
+      skipped), the receipt for the module-replacement controls. One non-author review on Claude
+      Sonnet 5.5 found no blocker; its corrections are applied on the results page and here. V1b
+      and the table's row for it remain to do.
 - [ ] V4 faceted column at -5 C with M1 at cells of 0.4, 0.2, 0.1 and 0.05 µm. Check: length,
       radius and hollow depth at a fixed time; converged if the two finest differ by under 5%.
 - [ ] V5 compact prism at the oracle's cell size against the 3D oracle. Check: mass growth within
@@ -1058,7 +1066,7 @@ The author's scratch design probe, reader 3's boundary-element scripts and two s
 - *Outer faces.* Monopole, `du/dn = -(u/rho)(rho_hat . n)`: `G = D A / (delta_b + rho_f^2/R_out)` on the side (`Z_out` on top), `rho_f` from the body centre to the face midpoint, `delta_b` half a cell. Dirichlet `G = D A / delta_b` (a source plane is a Dirichlet top); no-flux `G = 0`.
 - *Matrix.* Each face's conductance enters its two rows with opposite signs, and every vapor region touches a positive crystal or outer conductance: a symmetric, irreducibly diagonally dominant M-matrix, so positive definite. The unknown is `u = sigma - sigma_inf` (probe balance 4e-11; `sigma` gave 1.2e-8), right side `-G_c sigma_inf` at crystal faces.
 
-**3. Solver.** Conjugate gradients (weights `stepLength`, `directionWeight`) with IC(0) in natural order, from `u = 0` (static) or the previous field (growth). Converged when, recomputed with the harness's own copy of item 2, `||D^-1 (b - A u)||_2 <= 1e-12 ||D^-1 b||_2`, with `D` the diagonal of `A`, and `|inflow - uptake| <= 1e-9 uptake`. Each solve also reports `||b - A u||_1` over its uptake, both in the matrix's units, which bounds the uptake's relative error from the exact discrete solution: `A` is a nonsingular M-matrix and `b = -sigma_inf g`, with `g` the crystal conductances, so the exact solution lies in `[-sigma_inf, 0]` and the uptake's error is `(u_exact / sigma_inf)^T (b - A u)`. At 20,000 iterations the solve ends in a named failure; tolerances never change. *Amended 2026-12-01, before any evidence run (Plan changes):* the first test was registered as `||b - A u||_2 <= 1e-12 ||b||_2`, which the nearest doubles of the exact solution fail on 11 of the 46 rows.
+**3. Solver.** Conjugate gradients (weights `stepLength`, `directionWeight`) with IC(0) in natural order, from `u = 0` (static) or the previous field (growth). Converged when, recomputed with the harness's own copy of item 2, `||D^-1 (b - A u)||_2 <= 1e-12 ||D^-1 b||_2`, with `D` the diagonal of `A`, and `|inflow - uptake| <= 1e-9 uptake`. Each solve also reports `||b - A u||_1` over its uptake, both in the matrix's units, which bounds the uptake's relative error from the exact discrete solution, up to the rounding of the residual's float64 evaluation: `A` is a nonsingular M-matrix and `b = -sigma_inf g`, with `g` the crystal conductances, so the exact solution lies in `[-sigma_inf, 0]` and the uptake's error is `(u_exact / sigma_inf)^T (b - A u)`. At 20,000 iterations the solve ends in a named failure; tolerances never change. *Amended 2026-12-01, before any evidence run (Plan changes):* the first test was registered as `||b - A u||_2 <= 1e-12 ||b||_2`, which the nearest doubles of the exact solution fail on 11 of the 46 rows.
 
 *Growth*, as in the design note: a boundary cell's fill `f` rises at `U_P / (C_ICE V_P)`; a step ends exactly at the earliest completion; cells with `f >= 1 - 1e-12` complete together, each booking its unsupplied `(1 - f) V` as a rounding credit; faces, factors and operator are rebuilt and the field re-solved warm. No fill passes one; holes are not filled.
 
@@ -1612,7 +1620,9 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     would hit while under the old one both rows end in the named failure. F27 and F28 are marked
     on the evidence rows under the amended item 3, counting a row only when every solve it reports
     converged (marking rules); the results page also states both marks under item 3 as first
-    registered, where both miss. The rerun also reads V1 growing +2.50% and +3.27% at 16 cells,
+    registered, where F28 misses and F27 misses by that convergence clause, its values being
+    inside 0.5% under either test (corrected after the review). The rerun also reads V1 growing
+    +2.50% and +3.27% at 16 cells,
     so V1 and G4's V1–V3 reading stay unmet and F8 misses either way; the 32-cell rows read
     +1.22% and +1.58%.
   - *Two corrections.* Item 5's first-order Richardson figure is +0.85%, not +0.86%: the reruns'
@@ -1655,7 +1665,9 @@ For the maker:
 - WP4 (registered 2026-11-30): if V1 growing misses its 2% mark at 16 cells, as the probe
   expects, the protocol reads the 32-cell growing rows before letting kinetics run in the
   axisymmetric solver (Plan changes). Keep that reading, or hold all kinetics there for the maker
-  after such a miss?
+  after such a miss? Applied 2026-12-01: V1 growing missed at 16 cells and both 32-cell rows met
+  the mark on compact spheres, so by this reading V1b may proceed at 32 cells per radius, under
+  its own registration; the maker can still hold it.
 - [Decision 0065](../decisions/0065-add-event-stepping-accelerated-relaxation-and-rough-site-completion.md)
   (proposed 2026-11-30): accept it as written, accept it without item 8 (the rough-site
   completion, which no planned run needs), or reject it? No WP3 stepping code starts before the

@@ -1,0 +1,45 @@
+{
+ "schema": "phase10-axisymmetric-verification-v1",
+ "scope": "exact full repository check of the WP4 V1-V3 package (solver-axi, the verification/axisymmetric harness and the evidence run): Rule 7 lint, both typechecks and every Vitest suite. It is the receipt the table names for the four module-replacement controls in solver-axi/test/negative-controls.test.ts. It is not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "on the code of e0af620 and the committed evidence rows, walks, table and results page (b473de1), before the review corrections",
+   "command": "npm.cmd test",
+   "head": "b473de1acdc7bba43a36b800d6098b7a8c0f0681",
+   "node": "v24.13.1",
+   "started": "2026-12-01T09:06:35Z",
+   "finished": "2026-12-01T09:25:17Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 274,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 274,
+   "testsFailed": 0,
+   "testsPassed": 3375,
+   "testsSkipped": 23,
+   "testsTotal": 3398,
+   "durationSeconds": 1107.32,
+   "wallSeconds": 1122,
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "solverAxiFiles": {
+    "solver-axi/test/grid.test.ts": 5,
+    "solver-axi/test/operator.test.ts": 9,
+    "solver-axi/test/steady.test.ts": 8,
+    "solver-axi/test/growth.test.ts": 6,
+    "solver-axi/test/harness.test.ts": 20,
+    "solver-axi/test/negative-controls.test.ts": 7,
+    "solver-axi/test/import-boundary.test.ts": 1
+   },
+   "log": "npm-test-b473de1.log",
+   "logSha256": "1938d8d4a0496a214ad04f1b2efc24bb0bd2f2ed1772474a99c8db530c1bc814",
+   "logByteLength": 149772
+  }
+ ],
+ "limits": [
+  "The suite runs the solver and the harness on small cases; the 46 registered rows, the eleven walks and the table ran through the harness command line and are checked by the table and the review.",
+  "A receipt cannot cover itself: this file, the review record and the corrections committed after b473de1 (results page, program plan, progress) were checked by the focused metadata tests only. They change no code.",
+  "Twice during the run a tracked file was edited and then restored to its committed bytes: the program plan for about 40 seconds right after the start, while lint and the typechecks ran, and the results page for about a minute from about 09:17:50Z. evidence-integrity and progress-index, the tests that read those files, had not reported when each was restored. They ran later on the committed bytes and passed."
+ ]
+}

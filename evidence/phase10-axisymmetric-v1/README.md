@@ -6,9 +6,10 @@ item 3, run under the
 [registered V1–V3 protocol](../../docs/plans/phase10-two-month-program-nov30.md#wp4-v1v3-protocol-registered-2026-11-30-before-any-solver-code)
 with its item 3 amended before any evidence run (below). **Numerics verification and development
 evidence**: no validation claim and no test hook. Every number here is read from
-[`table.json`](table.json), which the `table` command recomputes from the row files in
-[`rows/`](rows) and the walk records in [`references/`](references); the solver's reports are not
-trusted for references, errors, marks or forecasts. The design probe and its reviews are in
+[`table.json`](table.json) or from a log, row file or record named beside it. The `table` command
+recomputes the table from the row files in [`rows/`](rows) and the walk records in
+[`references/`](references); the solver's reports are not trusted for references, errors, marks or
+forecasts. The design probe and its reviews are in
 [`probe/`](probe), the measurements behind the amendment in [`item3-amendment/`](item3-amendment),
 and the non-author review in [`review.md`](review.md).
 
@@ -53,12 +54,12 @@ reading (plan, Open questions).
    extrapolate to +0.816% at their observed order of 1.19, or +0.854% at first order. For the
    spheroids the transport error falls from −0.61% and −0.67% at a short semi-axis of 8 cells to
    −0.16% and −0.18% at 32.
-3. **Growth lags by about a third of a cell.** Error times cells per radius stays near 0.40 at
-   `alphaHK` 0.1 (0.4061, 0.3996 and 0.3911 at 8, 16 and 32 cells) and near 0.52 at 0.01 (0.5352,
-   0.5231 and 0.5063). That is a first-order lag, measured for constant kinetics on a compact
-   sphere and not transferable beyond it (Rule 11). The mean partial layer at the end is 0.30 and
-   0.32 cell at 16 cells, as in the probe. The probe's two lag closures did not meet 2% (plan,
-   Tried and rejected), so none is applied.
+3. **The growing sphere arrives late by a first-order amount.** The time-to-size error times the
+   cells per radius stays near 0.40 at `alphaHK` 0.1 (0.4061, 0.3996 and 0.3911 at 8, 16 and 32
+   cells) and near 0.52 at 0.01 (0.5352, 0.5231 and 0.5063). That holds for constant kinetics on a
+   compact sphere and does not transfer beyond it (Rule 11). Separately, the mean partial layer at
+   the end is 0.30 and 0.32 cell at 16 cells, as in the probe. The probe's two lag closures did not
+   meet 2% (plan, Tried and rejected), so none is applied.
 4. **The growth ledgers close to rounding, and growth tracks the static solution.** Completed
    plus partial volume, less credits, equals the start volume plus the supplied vapor to within
    5.9e-15 of the start volume on all seven growing rows. The uptake at each event, over that of
@@ -85,23 +86,32 @@ times the crystal conductances
 ([plan, Plan changes](../../docs/plans/phase10-two-month-program-nov30.md#plan-changes)). On these
 rows:
 
-- Every solve converged. The largest scaled residual is 9.97e-13. The largest balance is
-  9.998e-10 (`v1s-32-pa` from `-sigma_inf`): from that start the balance is often the test that
-  binds, after the scaled residual has passed. A static solve
+- Every solve converged. The largest scaled residual that check 3 recomputes is 9.97e-13
+  (`v2d-0p01-200`). The largest that any solve reports is 9.999e-13, on a growth event of
+  `v1g-16-a0p1`. The largest balance is 9.998e-10 (`v1s-32-pa` from `-sigma_inf`): from that start
+  the balance is often the test that binds, after the scaled residual has passed. A static solve
   took at most 1,779 iterations, with 1,458 restarts (`v2p-32` from `-sigma_inf`). A growth event
   took at most 214.
 - The uptake error bound is at most 1.07e-8 on the starts from zero, which give every reported
   total; at most 4.48e-8 on the starts from `-sigma_inf`, which enter only check 5; and at most
-  1.73e-9 on any growth event. All are at least five orders of magnitude below the 2% and 1%
-  marks.
+  1.73e-9 on any growth event. Each figure is the float64-evaluated residual, so the bound holds
+  up to the rounding of that evaluation. On the stored operators that rounding term reaches 1.4e-8
+  of the uptake (`v2p-32`, column `ev` in
+  [`dual-bound-probe-summary.txt`](item3-amendment/dual-bound-probe-summary.txt)). With it, every
+  bound stays more than five orders of magnitude below the 2% and 1% marks.
 - The evidence rows are bit-identical, in fields and totals, to the scratch rerun that justified
   the amendment.
 
 The test was chosen after the development runs had computed every row. Those runs included the
 held-out spheres (F27) and the 16-cell growing rows (F28). The amendment is therefore in-sample
 for these rows. It changes when a solve stops, not what it converges to. Under item 3 as first
-registered, those runs ended the held-out spheres and the first solve of both 16-cell growing rows
-in the named failure, so F27 and F28 would miss and the 32-cell reading would fail.
+registered, the development runs (`out/phase10-axisymmetric-dev/rows-recheck`) ended these in the
+named failure: five static V1 rows (the marked `v1s-16-a0p01`, `v1s-32-a0p1`, `v1s-32-a0p01` and
+the two held-out spheres), `v2p-32`, and the first solve of the four 16- and 32-cell growing rows
+at `alphaHK` 0.1 and 0.01. V1's static marks and V2 would then be unmet, F28 would miss and the
+32-cell reading would fail. F27 would miss only through the convergence clause that the amendment
+added to its marking rule. Without that clause both held-out spheres are within 0.5% under either
+test, at the same +0.1489% and +0.0895%.
 
 ## Checks and controls (protocol item 8)
 
@@ -135,7 +145,12 @@ check; that file passed in the suite runs named below.
 | F29 | The 46 rows take under one core-hour together, none over ten minutes | 90% | **hit**: 148.3 s, longest 62.3 s (`v1g-32-a0p01`) |
 
 F27 and F28 count a row only when every solve it reports converged (the marking rule added with
-the amendment). Under item 3 as first registered both miss (see above).
+the amendment). Under item 3 as first registered F28 misses, and F27 misses only by that clause
+(see above). The table's F27 reading string still says item 7 gives forecasts no convergence
+clause. It was written before the marking rule carried one, and the outcome is the same. F28's
+average is unweighted over events. Weighted by step length it reads 0.99936 and 1.00144, also
+inside, as the review recomputed. Individual events fall outside 0.99 to 1.01 on 7 of 244 and 10 of
+242 events.
 
 ## What this means for later work
 
@@ -145,9 +160,10 @@ This section is this page's reading, not a measurement.
   radius, static and growing, for spheres, spheroids, discs, a cylinder in a shell and parallel
   plates. Growth at 16 cells carries a lag of 2.5% to 3.3% in the time to reach 1.5 times the
   radius. That figure is for constant kinetics on a compact sphere.
-- By the registered 32-cell reading V1b may proceed, with its marks read at 32 cells per radius,
-  once the exact suite confirms the module-replacement controls. V4 and V5 measure their own grid
-  error. The maker may overrule this reading, or the item 3 amendment (plan, Open questions).
+- By the registered 32-cell reading V1b may proceed, with its marks read at 32 cells per radius;
+  the exact suite confirmed the module-replacement controls (Verification). V4 and V5 measure
+  their own grid error. The maker may overrule this reading, or the item 3 amendment (plan, Open
+  questions).
 - Nothing here bears on attachment kinetics, morphology or agreement with measurement.
 
 ## Commands and costs
@@ -185,6 +201,26 @@ run against the scratch rerun.
 - The amended convergence test is in-sample for these rows (above). The area-factor window was
   chosen on the V1 static rows (plan, Tried and rejected), so those rows are in-sample for it; the
   held-out spheres tested it out of sample.
-- The exact `npm.cmd test` receipt and the review are recorded below; the focused suite runs at
-  `e0af620` passed 56 of 56 `solver-axi` tests and 91 of 91 in the integrity, S6, Phase 9 and
-  walk set.
+- Before the evidence run, the focused suite runs at `e0af620` passed 56 of 56 `solver-axi` tests.
+  They also passed 91 of 91 in the protocol's five runner checks (suite integrity, evidence
+  integrity, the two S6 import audits and the Phase 9 rehash) together with the walk tests in
+  `solver-cpu/test/known-answer.test.ts`. The exact suite run is recorded below.
+
+## Verification
+
+Exact `npm.cmd test` at `b473de1`, the commit holding this package's code and evidence before the
+review corrections, passed: Rule 7 lint, both typechecks, and 274 test files with 3,375 tests, 23
+skipped, in 1,107 s ([receipt](verification.json), [log](npm-test-b473de1.log)). The seven
+`solver-axi` files passed. They include `negative-controls.test.ts` (7 tests), the receipt the
+table names for the four module-replacement controls, and the import-boundary test, which is check
+9. The review corrections, the review record and this section came after that run and change no
+code; the focused metadata checks cover them.
+
+## Review
+
+One non-author review on Claude Sonnet 5.5 found no blocker ([`review.md`](review.md)). It
+re-executed the table byte for byte. With its own script it recomputed the references, totals and
+errors of 19 rows, all within 5e-15 relative or better. It also confirmed the verdicts and forecast
+marks. Its three should-fix findings, two misstated figures and an incomplete account of the first
+convergence test, are corrected on this page and in the plan. It did not rerun the walks or checks
+4 and 6.
