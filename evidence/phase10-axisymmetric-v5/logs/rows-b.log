@@ -1,0 +1,3 @@
+v5a-0p04375-c7-prism: reached; start top-up f0 0.7579684669927682; 2252 solves, 2251 completions; ratio 1.0154291294952873; ledger 2.24e-14; 811.48 s (growth 811.21 s), peak 222 MiB; tree clean at 2ea9558d310b
+v5a-0p04375-a7-prism: reached; start top-up f0 0.6946149438609386; 1478 solves, 1477 completions; ratio 0.9295950492459243; ledger 0.00e+0; 344.99 s (growth 344.80 s), peak 225 MiB; tree clean at 2ea9558d310b
+v5a-0p04375-a6-prism: reached; start top-up f0 0.5348632724827498; 1628 solves, 1627 completions; ratio 1.1447100136749624; ledger 6.95e-16; 343.80 s (growth 343.59 s), peak 225 MiB; tree clean at 2ea9558d310b

@@ -1,0 +1,46 @@
+{
+ "schema": "phase10-axisymmetric-verification-v1",
+ "scope": "exact full repository check of the WP4 V5 package (the start-fill seam, the oracle driver and the cross-check harness and table): Rule 7 lint, both typechecks and every Vitest suite. It is the receipt the V5 table names for control (c) in solver-axi/test/negative-controls.test.ts. It is not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "at the commit V5's check 11, 42 rows and table ran at (2ea9558; V5's code is 8a27652, and 2ea9558 adds only a WP3 receipt), on the same clean tree, after the table (WP4 V5 protocol item 9)",
+   "command": "npm.cmd test",
+   "checkout": "the task worktree on a clean tree (V5 item 9)",
+   "head": "2ea9558d310bad9d99b57906e63060f97a067e14",
+   "tree": "2431deccdf7e2d45bf71102ed2a10acc00b07f95",
+   "node": "v24.13.1",
+   "started": "2026-12-01T22:32:43Z",
+   "finished": "2026-12-01T22:55:25Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 284,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 284,
+   "testsFailed": 0,
+   "testsPassed": 3736,
+   "testsSkipped": 23,
+   "testsTotal": 3759,
+   "durationSeconds": 1348.5,
+   "wallSeconds": 1362,
+   "lintRule7": "clean (4357 files scanned)",
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "log": "npm-test-2ea9558.log",
+   "logSha256": "7890d88cfc8b2ae9921eef4bbbfcdf55614c6316da6096dbba89ce69160cca1e",
+   "logByteLength": 163339,
+   "solverAxiFiles": {
+    "solver-axi/test/crosscheck.test.ts": 32,
+    "solver-axi/test/harness.test.ts": 63,
+    "solver-axi/test/negative-controls.test.ts": 17,
+    "solver-axi/test/growth.test.ts": 14,
+    "solver-axi/test/terrace.test.ts": 22,
+    "solver-axi/test/newton.test.ts": 12,
+    "solver-axi/test/operator.test.ts": 9,
+    "solver-axi/test/steady.test.ts": 8,
+    "solver-axi/test/grid.test.ts": 5,
+    "solver-axi/test/import-boundary.test.ts": 1
+   }
+  }
+ ]
+}

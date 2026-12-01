@@ -1,0 +1,3 @@
+v5a-0p04375-c7-basal: reached; start top-up f0 0.7579684669927682; 2264 solves, 2263 completions; ratio 1.0241889795860486; ledger 1.33e-14; 807.55 s (growth 807.27 s), peak 219 MiB; tree clean at 2ea9558d310b
+v5a-0p04375-a7-basal: reached; start top-up f0 0.6946149438609386; 1697 solves, 1696 completions; ratio 1.1380586872638219; ledger -4.88e-15; 381.90 s (growth 381.70 s), peak 233 MiB; tree clean at 2ea9558d310b
+v5a-0p04375-a6-basal: reached; start top-up f0 0.5348632724827498; 1865 solves, 1864 completions; ratio 1.4058202384663583; ledger -1.39e-15; 375.02 s (growth 374.82 s), peak 243 MiB; tree clean at 2ea9558d310b

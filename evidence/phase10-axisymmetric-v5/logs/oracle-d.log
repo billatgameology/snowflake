@@ -1,0 +1,9 @@
+  v5o-a7 record 0: t 0 s, mass 19 sites, 1 layers, r 2, 3797 sweeps; 3.6 s
+  v5o-a7 record 25: t 1.0491422864963795 s, mass 130.60292299949748 sites, 3 layers, r 3, 3015 sweeps; 55.8 s
+  v5o-a7 record 50: t 2.084907144393998 s, mass 309.7648206807284 sites, 7 layers, r 4, 1816 sweeps; 129.6 s
+  v5o-a7 record 75: t 3.2312900284586346 s, mass 568.5698120806611 sites, 9 layers, r 4, 2193 sweeps; 201.9 s
+  v5o-a7 record 100: t 4.511129388269217 s, mass 920.0621659662627 sites, 11 layers, r 5, 1534 sweeps; 277.4 s
+  v5o-a7 record 125: t 5.871132994167093 s, mass 1355.9200731806466 sites, 13 layers, r 6, 2061 sweeps; 348.8 s
+  v5o-a7 record 150: t 7.251017472017819 s, mass 1878.1630343996753 sites, 15 layers, r 6, 1585 sweeps; 420.0 s
+  v5o-a7 record 156: t 7.586916194700555 s, mass 2010.228001125055 sites, 15 layers, r 6, 1349 sweeps; 436.8 s
+v5o-a7: stopped as registered (record 156 is the first whose geometric mass reaches 2000 sites); 157 records; t1 2.986444077552193 s, t2 7.586916194700555 s, m1 507.78093861356933, m2 2010.228001125055 sites, G 5.578712026548184e-17 m^3; 436.9 s, peak 111 MiB; tree clean at 2ea9558d310b

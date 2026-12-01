@@ -1,0 +1,13 @@
+  v5o-c7 record 0: t 0 s, mass 19 sites, 1 layers, r 2, 3825 sweeps; 3.6 s
+  v5o-c7 record 25: t 1.1473952856076688 s, mass 117.38350286457778 sites, 3 layers, r 3, 3000 sweeps; 70.2 s
+  v5o-c7 record 50: t 2.258412706324568 s, mass 266.3642645722468 sites, 5 layers, r 4, 2435 sweeps; 139.9 s
+  v5o-c7 record 75: t 3.45066421522622 s, mass 479.9457368957982 sites, 5 layers, r 5, 2396 sweeps; 205.4 s
+  v5o-c7 record 100: t 4.614249772066516 s, mass 733.9652636162402 sites, 7 layers, r 5, 2034 sweeps; 283.5 s
+  v5o-c7 record 125: t 5.859611262063434 s, mass 1040.9980936234383 sites, 7 layers, r 6, 1969 sweeps; 356.1 s
+  v5o-c7 record 150: t 7.157203576015499 s, mass 1405.9290846193558 sites, 9 layers, r 6, 1740 sweeps; 434.8 s
+  v5o-c7 record 175: t 8.623877102322005 s, mass 1861.3504701175307 sites, 9 layers, r 7, 1702 sweeps; 512.7 s
+  v5o-c7 record 200: t 10.340763246886956 s, mass 2451.8269086596947 sites, 11 layers, r 8, 1829 sweeps; 593.3 s
+  v5o-c7 record 225: t 11.783154102490187 s, mass 3016.9484020335167 sites, 13 layers, r 8, 1255 sweeps; 674.8 s
+  v5o-c7 record 250: t 13.688636866582794 s, mass 3802.4154216465877 sites, 13 layers, r 9, 1376 sweeps; 758.9 s
+  v5o-c7 record 258: t 14.148307646109096 s, mass 4004.0720927041934 sites, 15 layers, r 9, 1597 sweeps; 786.3 s
+v5o-c7: stopped as registered (record 258 is the first whose geometric mass reaches 4000 sites); 259 records; t1 5.714469007113987 s, t2 14.148307646109096 s, m1 1001.7631551330708, m2 4004.0720927041934 sites, G 1.1147825035142019e-16 m^3; 786.4 s, peak 114 MiB; tree clean at 2ea9558d310b

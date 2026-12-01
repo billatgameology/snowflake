@@ -1,0 +1,19 @@
+  v5o-c6 record 0: t 0 s, mass 19 sites, 1 layers, r 2, 3791 sweeps; 3.6 s
+  v5o-c6 record 25: t 1.8987376927810782 s, mass 128.40618433707127 sites, 3 layers, r 3, 2287 sweeps; 61.3 s
+  v5o-c6 record 50: t 3.4190293938790743 s, mass 292.0365980568194 sites, 5 layers, r 4, 2541 sweeps; 122.3 s
+  v5o-c6 record 75: t 5.077786035229831 s, mass 540.5188115159924 sites, 7 layers, r 5, 2557 sweeps; 192.2 s
+  v5o-c6 record 100: t 6.860583829729273 s, mass 889.6712976503402 sites, 7 layers, r 6, 1434 sweeps; 261.1 s
+  v5o-c6 record 125: t 8.778523024299789 s, mass 1337.57953508636 sites, 9 layers, r 7, 1909 sweeps; 331.9 s
+  v5o-c6 record 150: t 10.717899034760288 s, mass 1870.7090932834126 sites, 11 layers, r 7, 1866 sweeps; 397.9 s
+  v5o-c6 record 175: t 12.753706719185848 s, mass 2528.487897494126 sites, 11 layers, r 8, 1902 sweeps; 461.6 s
+  v5o-c6 record 200: t 14.862500818375905 s, mass 3252.6494901055553 sites, 13 layers, r 9, 1563 sweeps; 526.4 s
+  v5o-c6 record 223: t 16.842797506370793 s, mass 4014.215431194841 sites, 13 layers, r 9, 1576 sweeps; 584.4 s
+v5o-c6: stopped as registered (record 223 is the first whose geometric mass reaches 4000 sites); 224 records; t1 7.365037011564347 s, t2 16.842797506370793 s, m1 1000.755896542897, m2 4014.215431194841 sites, G 1.1189228137847008e-16 m^3; 584.5 s, peak 112 MiB; tree clean at 2ea9558d310b
+  v5o-a6 record 0: t 0 s, mass 19 sites, 1 layers, r 2, 3767 sweeps; 4.5 s
+  v5o-a6 record 25: t 1.7032919699570868 s, mass 139.30694929820413 sites, 3 layers, r 3, 2879 sweeps; 48.4 s
+  v5o-a6 record 50: t 3.1959625232640914 s, mass 331.2928535392115 sites, 7 layers, r 4, 2465 sweeps; 116.4 s
+  v5o-a6 record 75: t 4.8401608936877825 s, mass 631.7205470986032 sites, 9 layers, r 5, 2165 sweeps; 181.4 s
+  v5o-a6 record 100: t 6.6023799035806645 s, mass 1057.4513867358037 sites, 11 layers, r 6, 2288 sweeps; 241.7 s
+  v5o-a6 record 125: t 8.510007535877039 s, mass 1621.8827780911274 sites, 13 layers, r 7, 1900 sweeps; 296.5 s
+  v5o-a6 record 140: t 9.70180061500935 s, mass 2020.8111518550434 sites, 15 layers, r 7, 1752 sweeps; 329.5 s
+v5o-a6: stopped as registered (record 140 is the first whose geometric mass reaches 2000 sites); 141 records; t1 4.189273994944414 s, t2 9.70180061500935 s, m1 501.6905741618383, m2 2020.8111518550434 sites, G 5.640622187638057e-17 m^3; 329.6 s, peak 122 MiB; tree clean at 2ea9558d310b

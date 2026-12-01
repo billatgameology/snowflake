@@ -1,0 +1,10 @@
+start 2026-12-01T21:41:47Z head 2ea9558d310bad9d99b57906e63060f97a067e14 clean-lines 0 node v24.13.1 node-processes 4
+vitest exit 0 2026-12-01T21:42:28Z
+check 11 reruns exits 0 0 0 2026-12-01T21:48:13Z
+oracle rows launched 2026-12-01T21:48:13Z pids 1955 1956 1957 1958
+oracle b c d exits 0 0 0 2026-12-01T22:03:27Z
+solver-axi lines 9-11 launched 2026-12-01T22:03:27Z pids 2690 2691 2692
+oracle a exit 0 2026-12-01T22:09:17Z
+solver-axi line 12 launched 2026-12-01T22:09:17Z pid 2974
+rows exits a 0 b 0 c 0 d 0 2026-12-01T22:32:23Z
+table exit 0 2026-12-01T22:32:24Z head 2ea9558d310bad9d99b57906e63060f97a067e14 clean-lines 0 node v24.13.1 node-processes 4

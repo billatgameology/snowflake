@@ -1,0 +1,29 @@
+v5k-0p04375-c7: reached; start top-up f0 0.7579684669927682; 2997 solves, 2996 completions; ratio 1.5732670441346253; ledger 8.41e-15; 605.08 s (growth 604.70 s), peak 230 MiB; tree clean at 2ea9558d310b
+v5c-0p35-c7-basal: reached; start centre; 30 solves, 29 completions; ratio 0.9238212495519164; ledger -6.35e-16; 0.80 s (growth 0.71 s), peak 230 MiB; tree clean at 2ea9558d310b
+v5c-0p35-c7-prism: reached; start centre; 30 solves, 29 completions; ratio 0.9156912727188607; ledger 6.35e-16; 0.78 s (growth 0.70 s), peak 230 MiB; tree clean at 2ea9558d310b
+v5c-0p175-c7-basal: reached; start centre; 125 solves, 124 completions; ratio 0.9516535501944128; ledger -3.63e-15; 5.69 s (growth 5.61 s), peak 230 MiB; tree clean at 2ea9558d310b
+v5c-0p175-c7-prism: reached; start centre; 124 solves, 123 completions; ratio 0.9434854337994374; ledger -2.91e-15; 5.77 s (growth 5.69 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p35-c7-basal: reached; start top-up f0 0.4010032459792176; 31 solves, 30 completions; ratio 0.91205281377894; ledger 0.00e+0; 0.73 s (growth 0.65 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p35-c7-prism: reached; start top-up f0 0.4010032459792176; 31 solves, 30 completions; ratio 0.9042061151032739; ledger 0.00e+0; 0.80 s (growth 0.73 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p35-c6-basal: reached; start top-up f0 0.5498030544486976; 39 solves, 38 completions; ratio 1.0358783993585348; ledger 0.00e+0; 0.80 s (growth 0.72 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p35-c6-prism: reached; start top-up f0 0.5498030544486976; 39 solves, 38 completions; ratio 1.0266331449972608; ledger 9.15e-16; 0.89 s (growth 0.81 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p35-a7-basal: reached; start top-up f0 0.9186101621760813; 28 solves, 27 completions; ratio 0.9900119925609284; ledger 2.54e-15; 0.54 s (growth 0.46 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p35-a7-prism: reached; start top-up f0 0.9186101621760813; 26 solves, 25 completions; ratio 0.8059920857259433; ledger 0.00e+0; 0.46 s (growth 0.38 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p35-a6-basal: reached; start top-up f0 0.4918401749777383; 26 solves, 25 completions; ratio 1.2105982949238303; ledger -9.53e-16; 0.49 s (growth 0.42 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p35-a6-prism: reached; start top-up f0 0.4918401749777383; 25 solves, 24 completions; ratio 0.9798828429777594; ledger -9.53e-16; 0.49 s (growth 0.42 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p175-c7-basal: reached; start top-up f0 0.30282742190448486; 131 solves, 130 completions; ratio 0.9691664399198273; ledger -4.36e-15; 5.81 s (growth 5.73 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p175-c7-prism: reached; start top-up f0 0.30282742190448486; 131 solves, 130 completions; ratio 0.9608939240308023; ledger -3.63e-15; 5.78 s (growth 5.70 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p175-c6-basal: reached; start top-up f0 0.4442337247727257; 157 solves, 156 completions; ratio 1.1086714471651953; ledger -1.13e-14; 6.80 s (growth 6.72 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p175-c6-prism: reached; start top-up f0 0.4442337247727257; 155 solves, 154 completions; ratio 1.0990460853581998; ledger -1.21e-14; 6.29 s (growth 6.20 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p175-a7-basal: reached; start top-up f0 0.9935420591959762; 109 solves, 108 completions; ratio 1.0603742780949659; ledger -2.80e-15; 3.33 s (growth 3.25 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p175-a7-prism: reached; start top-up f0 0.9935420591959762; 94 solves, 93 completions; ratio 0.8666477022676046; ledger 0.00e+0; 2.91 s (growth 2.84 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p175-a6-basal: reached; start top-up f0 0.3445795907299583; 108 solves, 107 completions; ratio 1.3149699378947621; ledger -4.52e-15; 3.41 s (growth 3.33 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p175-a6-prism: reached; start top-up f0 0.3445795907299583; 93 solves, 92 completions; ratio 1.0695805085784522; ledger -4.52e-15; 3.16 s (growth 3.08 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p0875-c7-basal: reached; start top-up f0 0.6123736772585108; 555 solves, 554 completions; ratio 1.003783526087699; ledger 2.18e-15; 58.21 s (growth 58.11 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p0875-c7-prism: reached; start top-up f0 0.6123736772585108; 550 solves, 549 completions; ratio 0.9952176829178885; ledger -7.26e-16; 58.71 s (growth 58.61 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p0875-c6-basal: reached; start top-up f0 0.48032849355119905; 651 solves, 650 completions; ratio 1.1498993649523237; ledger -3.56e-15; 65.86 s (growth 65.75 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p0875-c6-prism: reached; start top-up f0 0.48032849355119905; 650 solves, 649 completions; ratio 1.1399685539417044; ledger -7.12e-15; 66.22 s (growth 66.11 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p0875-a7-basal: reached; start top-up f0 0.870038383022552; 426 solves, 425 completions; ratio 1.1079208453849396; ledger -3.83e-15; 31.79 s (growth 31.69 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p0875-a7-prism: reached; start top-up f0 0.870038383022552; 370 solves, 369 completions; ratio 0.905873264034811; ledger 0.00e+0; 28.86 s (growth 28.77 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p0875-a6-basal: reached; start top-up f0 0.2652722503586786; 455 solves, 454 completions; ratio 1.371049805388547; ledger -1.11e-14; 34.53 s (growth 34.43 s), peak 235 MiB; tree clean at 2ea9558d310b
+v5a-0p0875-a6-prism: reached; start top-up f0 0.2652722503586786; 389 solves, 388 completions; ratio 1.1169805742425611; ledger -5.56e-15; 30.43 s (growth 30.34 s), peak 235 MiB; tree clean at 2ea9558d310b

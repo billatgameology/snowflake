@@ -1,0 +1,23 @@
+  v5s-c7 record 0: t 0 s, mass 19 sites, 1 layers, r 2, 3825 sweeps; 3.7 s
+  v5s-c7 record 25: t 0.6620948847141861 s, mass 65.70462988166582 sites, 1 layers, r 3, 1310 sweeps; 37.4 s
+  v5s-c7 record 50: t 1.1111884339594957 s, mass 117.64176315830218 sites, 3 layers, r 3, 2964 sweeps; 84.6 s
+  v5s-c7 record 75: t 1.7145322951554491 s, mass 193.77562807117897 sites, 3 layers, r 4, 3047 sweeps; 134.5 s
+  v5s-c7 record 100: t 2.2040343892212864 s, mass 267.45076303380296 sites, 5 layers, r 4, 2622 sweeps; 190.1 s
+  v5s-c7 record 125: t 2.7403519998464776 s, mass 364.47987583083267 sites, 5 layers, r 4, 897 sweeps; 251.1 s
+  v5s-c7 record 150: t 3.4586114766210043 s, mass 500.85759469219585 sites, 5 layers, r 5, 2513 sweeps; 309.0 s
+  v5s-c7 record 175: t 4.001194500936204 s, mass 615.0240270534732 sites, 5 layers, r 5, 1199 sweeps; 356.7 s
+  v5s-c7 record 200: t 4.580083247202451 s, mass 751.3893803950995 sites, 7 layers, r 5, 1791 sweeps; 409.3 s
+  v5s-c7 record 225: t 5.340848583931525 s, mass 940.9294513330669 sites, 7 layers, r 6, 2219 sweeps; 471.9 s
+  v5s-c7 record 250: t 5.932369184814668 s, mass 1100.6352671036232 sites, 7 layers, r 6, 1644 sweeps; 532.6 s
+  v5s-c7 record 275: t 6.71130918824279 s, mass 1321.1092341951976 sites, 9 layers, r 6, 1962 sweeps; 595.5 s
+  v5s-c7 record 300: t 7.607854682483694 s, mass 1595.0133412201817 sites, 9 layers, r 7, 1591 sweeps; 666.7 s
+  v5s-c7 record 325: t 8.227392845791815 s, mass 1798.9495358455165 sites, 9 layers, r 7, 1150 sweeps; 734.2 s
+  v5s-c7 record 350: t 9.186114597896486 s, mass 2124.9896290217457 sites, 11 layers, r 7, 1789 sweeps; 803.1 s
+  v5s-c7 record 375: t 10.160742038874275 s, mass 2479.4656616391744 sites, 11 layers, r 8, 1108 sweeps; 867.1 s
+  v5s-c7 record 400: t 10.855780657797828 s, mass 2747.8752235896172 sites, 11 layers, r 8, 1524 sweeps; 929.1 s
+  v5s-c7 record 425: t 11.845434653162977 s, mass 3146.716209770833 sites, 13 layers, r 8, 1478 sweeps; 1005.9 s
+  v5s-c7 record 450: t 12.856700131996687 s, mass 3577.3918037403405 sites, 13 layers, r 9, 1509 sweeps; 1082.5 s
+  v5s-c7 record 475: t 13.54324908005461 s, mass 3888.7520988671404 sites, 13 layers, r 9, 1387 sweeps; 1163.2 s
+  v5s-c7 record 500: t 14.491291975791919 s, mass 4321.255778203449 sites, 15 layers, r 9, 1371 sweeps; 1247.8 s
+  v5s-c7 record 505: t 14.659586352702911 s, mass 4399.389548293858 sites, 15 layers, r 9, 1423 sweeps; 1264.3 s
+v5s-c7: stopped as registered (record 505 is the first that starts at or after 14.648307646109096 s); 506 records; t1 5.563449069363175 s, t2 13.807495351000648 s, m1 1001.4242854655907, m2 4005.374071162826 sites, G 1.1153917641932158e-16 m^3; 1264.4 s, peak 133 MiB; tree clean at 2ea9558d310b

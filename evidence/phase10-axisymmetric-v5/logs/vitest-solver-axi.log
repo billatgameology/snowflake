@@ -1,0 +1,52 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432[39m
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22m[2mFAILS checks 3 and 12, and check 2 sees it, with a classifier that makes every terrace a top terrace
+[22m[39mV4 control, every terrace a top terrace: boundary cells changed at the readout and final states [2,0]
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.5769156802662722); 3 FAILS (0.04701230278818764); 5 passes (5.020650561959883e-12); 7 FAILS (0.23116177341603517); 8 passes (7.356510496750263e-16); 12 FAILS (63); 13 passes (0.0000032)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22m[2mFAILS checks 3 and 12, and the down-step shape, with a classifier that reads a down-step as a step
+[22m[39mV4 control, a down-step read as a step: boundary cells changed at the readout and final states [13,5]
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.9937262070933661); 3 FAILS (0.100902029253695); 5 passes (5.020650561959883e-12); 7 FAILS (0.27807830859299365); 8 passes (9.808680662333685e-16); 12 FAILS (61); 13 FAILS (0.0000028)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22m[2mFAILS checks 3 and 7, and check 2 sees it, with an area factor not reset to one on top terraces
+[22m[39mV4 control, F not reset on top terraces: top-terrace cells with a window F other than one at the readout and final states [{"topTerraceCells":15,"windowNotOne":5,"largest":1.3416407864998736},{"topTerraceCells":18,"windowNotOne":6,"largest":1.3416407864998736}]
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.172704678755139); 3 FAILS (0.019008061011502562); 5 passes (3.772537837676282e-12); 7 FAILS (0.3416407864998736); 8 passes (4.9043403311668425e-16); 12 passes (0); 13 passes (0.0000032)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2mV5 control (c) (WP4 V5 protocol item 7)[2m > [22m[2mFAILS O1 on the N16 driver test with a geometric-mass reader that leaves out the partial fill, which passes O1 unmutated
+[22m[39mV5 control (c): unmutated O1 2.63485670374077e-16; mutated O1 0.6777298262738816 (12 records; largest |mass - (19 + fillLedger + holeFillDeficit)| / (19 + fillLedger + holeFillDeficit) 0.6777298262738816 at record 10)
+
+ [32m✓[39m solver-axi/test/negative-controls.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 9708[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V1b negative controls (WP4 V1b protocol item 8)[2m > [22mthe registered solver reads inside the mark at 32 cells and passes every check, check 3 recomputed by the harness [33m 537[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V1b negative controls (WP4 V1b protocol item 8)[2m > [22mFAILS with the area factor fixed at one under uniform-facet basal at 32 cells: beyond 2% (probe +5.602%) [33m 303[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V1b negative controls (WP4 V1b protocol item 8)[2m > [22mFAILS check 3 with a closure that reads alphaHK at the cell value, though its error is inside the mark [33m 707[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mthe registered solver passes every check on v4t-0p4 at 8 s, equal to the probe, its final state stepped [33m 1500[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mFAILS checks 3 and 12, and check 2 sees it, with a classifier that makes every terrace a top terrace [33m 1474[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mFAILS checks 3 and 12, and the down-step shape, with a classifier that reads a down-step as a step [33m 1352[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mFAILS checks 3 and 7, and check 2 sees it, with an area factor not reset to one on top terraces [33m 1467[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mrestores the registered V4 solver after the mutations [33m 1438[2mms[22m[39m
+   [33m[2m✓[22m[39m V5 control (c) (WP4 V5 protocol item 7)[2m > [22mFAILS O1 on the N16 driver test with a geometric-mass reader that leaves out the partial fill, which passes O1 unmutated [33m 557[2mms[22m[39m
+ [32m✓[39m solver-axi/test/crosscheck.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 7409[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi start fill (V5 item 1): absent and all-zero fills give the same bytes[2m > [22muniform-facet basal (V5's arm): every event, readout, state and ledger value equals the run without a start fill [33m 1697[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi start fill (V5 item 1): absent and all-zero fills give the same bytes[2m > [22mconstant at alphaHK 1 (control (b)'s arm): every event, readout, state and ledger value equals the run without a start fill [33m 968[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi start fill (V5 item 1): absent and all-zero fills give the same bytes[2m > [22mtop-terrace (V4's arm): every event, readout, state and ledger value equals the run without a start fill [33m 1970[2mms[22m[39m
+   [33m[2m✓[22m[39m V5 table over a synthetic roster (items 5 to 7) and R's refusals by name[2m > [22mrefuses a solver-axi row whose recorded oracle digest is not its oracle record's, v5s-c7 without a start at or after t2, an item 6 difference and a failed check 11 [33m 2097[2mms[22m[39m
+ [32m✓[39m solver-axi/test/growth.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2910[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi growth by event stepping (protocol item 3)[2m > [22mgrows the 8-cell sphere at alphaHK 0.1 to the probe's time to size within 0.1 points (item 7) [33m 526[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi growth to an end time with readouts (V4 item 3)[2m > [22mequals a radius-rule run event for event before the cut, bit for bit, on the constant and uniform-facet arms [33m 1930[2mms[22m[39m
+ [32m✓[39m solver-axi/test/terrace.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1824[2mms[22m[39m
+   [33m[2m✓[22m[39m the sibling Newton entry (V4 item 3: V1b item 3's tests and limits unchanged)[2m > [22mis reached from index.ts by the import audit (check 9) [33m 1281[2mms[22m[39m
+ [32m✓[39m solver-axi/test/newton.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1894[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi growth with the uniform-facet arm (V1b item 3, Growth)[2m > [22mgrows the 8-cell basal sphere to the probe's time to size, every event's Newton solve converged [33m 1176[2mms[22m[39m
+ [32m✓[39m solver-axi/test/import-boundary.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1310[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi import boundary (protocol item 8, check 9)[2m > [22mcloses over solver-axi/src and core/src only, with no package, builtin or test hook [33m 1310[2mms[22m[39m
+ [32m✓[39m solver-axi/test/harness.test.ts [2m([22m[2m63 tests[22m[2m)[22m[33m 1243[2mms[22m[39m
+ [32m✓[39m solver-axi/test/operator.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 158[2mms[22m[39m
+ [32m✓[39m solver-axi/test/steady.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m solver-axi/test/grid.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m183 passed[39m[22m[90m (183)[39m
+[2m   Start at [22m 13:41:48
+[2m   Duration [22m 40.06s[2m (transform 444ms, setup 0ms, collect 12.26s, tests 26.54s, environment 1ms, prepare 512ms)[22m
+

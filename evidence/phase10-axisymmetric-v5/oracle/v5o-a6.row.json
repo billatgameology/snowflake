@@ -1,0 +1,46 @@
+{
+ "schema": "phase10-axisymmetric-v5-oracle-row-v1",
+ "label": "numerics verification: WP4 axisymmetric reference solver, V5",
+ "claimBoundary": "Numerics verification and development evidence (decision 0063 item 3; WP4 V5 protocol, registered 2026-12-01): agreement in mass growth between two kinetic rules and two discretizations on one case (one seed, domain and condition, N48 at 0.35 um, default stepping at cflFill 0.1, solver-axi's uniform-facet arm against the oracle's v7 classification). No physical claim, no validation claim, no test hook; probe values are scratch values, not solver results.",
+ "id": "v5o-a6",
+ "case": {
+  "id": "v5o-a6",
+  "set": "v5",
+  "kind": "oracle",
+  "family": "v5o",
+  "role": "reported",
+  "interval": "a6",
+  "surfacePolicy": "aggregate-hv-g1h1-v6",
+  "tempC": -6,
+  "sigmaInfinity": 0.00906,
+  "dims": 48,
+  "dxUm": 0.35,
+  "cflFill": 0.1,
+  "thresholdsSites": [500,2000],
+  "stop": {"kind":"mass","thresholdSites":2000},
+  "checks": [
+   "O1",
+   "O2",
+   "O3",
+   "O4"
+  ],
+  "o3Deciding": false,
+  "heldOut": false,
+  "probe": {"file":"evidence/phase10-axisymmetric-v5/probe/runs-extract.json","run":"p2","updates":141,"source":"evidence/phase10-axisymmetric-v5/probe/runs-extract.json, runs.p2.records"},
+  "description": "oracle, case A under v6 (-6 C, sigma_inf 0.00906), N48 at 0.35 um, cflFill 0.1, to the first update reaching 2000 sites"
+ },
+ "kind": "oracle",
+ "options": {"surfacePolicy":"aggregate-hv-g1h1-v6","paramSet":"M1","dims":{"nx":48,"ny":48,"nz":48},"domain":"hexPrism","center":[24,24,24],"farField":"monopole-matched","dxUm":0.35,"pressurePa":101325,"tempC":-6,"sigmaInfinity":0.00906,"seedRadius":2,"seedThickness":1,"cflFill":0.1,"relaxTol":1e-9,"divTol":1e-7,"relaxMaxSweeps":200000,"noiseEpsilon":0,"rngSeed":1},
+ "derived": {"seedSites":19,"vKinMS":0.0004549616114734149,"x0M":1.4297540209548192e-7,"mIceLedger":307463.74700241134},
+ "modes": {"atConstruction":{"steppingMode":"fill-cfl","relaxationMode":"plain","boundaryZeroCrossing":"throw","cflFill":0.1,"zeroTimeTopologyUpdates":0,"farFieldUpdates":0,"zeroCrossingCompletions":0,"lastUpdateKind":null,"lastUpdateFillStepSeconds":null,"lastUpdateShellTargetDifference":null,"lastRelaxationExtrapolations":0,"lastRelaxationRestarts":0,"lastRelaxationExtrapolationMilliseconds":0,"lastRelaxationZeroCrossingCompletionsFinalSweep":0,"lastRelaxationZeroCrossingCompletionsAllSweeps":0},"atStop":{"steppingMode":"fill-cfl","relaxationMode":"plain","boundaryZeroCrossing":"throw","cflFill":0.1,"zeroTimeTopologyUpdates":0,"farFieldUpdates":0,"zeroCrossingCompletions":0,"lastUpdateKind":"fill-cfl","lastUpdateFillStepSeconds":0.08358485823560849,"lastUpdateShellTargetDifference":null,"lastRelaxationExtrapolations":0,"lastRelaxationRestarts":0,"lastRelaxationExtrapolationMilliseconds":0,"lastRelaxationZeroCrossingCompletionsFinalSweep":0,"lastRelaxationZeroCrossingCompletionsAllSweeps":0}},
+ "end": {"kind":"registered","reason":"record 140 is the first whose geometric mass reaches 2000 sites","relaxation":null,"error":null},
+ "records": 141,
+ "readings": {
+  "interval": {"t1Index":65,"t2Index":140,"t1":4.189273994944414,"t2":9.70180061500935,"endTimeS":5.5125266200649365,"m1Sites":501.6905741618383,"m2Sites":2020.8111518550434,"m1M3":1.8628192030966253e-17,"m2M3":7.503441390734683e-17,"geometricGrowthM3":5.640622187638057e-17,"demandM3":5.833692477040926e-17,"placedM3":5.637577366370145e-17,"geometricGrowthSites":1519.1205776932052,"demandSites":1571.1178644846989,"placedSites":1518.300552793537,"t1Shape":{"zLayers":7,"r":5,"nCentral":85}},
+  "compactness": {"least":0.6354889093022426,"largest":0.9992600812897369,"records":76,"compact":true},
+  "boxFillAtT1": 0.6483516483516484,
+  "classes": {"demandShare":[0.16994049738806866,0.18191387964222716,0,0.648145622969704],"meanPixels":[83.49190400855538,107.69154932674475,156.12055777806464,204.7401324995793],"pixelShare":[0.15124135447235945,0.1950777860298266,0.2828044814610438,0.3708763780367702]}
+ },
+ "events": {"file":"v5o-a6.events.json","bytes":142706,"sha256":"8af1b5a973ede7ebd0e8d1385a939c84a32d5b6c12ab9c6823345dd3f914a91a","count":141},
+ "run": {"command":"node verification/axisymmetric/main.ts rows --set v5 --only v5o-c6,v5o-a6 --out out/phase10-axisymmetric-v5/oracle/c","node":"v24.13.1","host":{"platform":"win32","arch":"x64","cpuModel":"Intel(R) Core(TM) Ultra 9 285K"},"startedAt":"2026-12-01T21:57:57.915Z","finishedAt":"2026-12-01T22:03:27.586Z","wallSeconds":329.59946919999993,"peakResidentKiB":125104,"commit":"2ea9558d310bad9d99b57906e63060f97a067e14","clean":true,"treeAtStart":{"commit":"2ea9558d310bad9d99b57906e63060f97a067e14","clean":true},"treeAtEnd":{"commit":"2ea9558d310bad9d99b57906e63060f97a067e14","clean":true},"solveSeconds":329.52713470000003}
+}

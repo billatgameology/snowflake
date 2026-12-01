@@ -1,0 +1,46 @@
+{
+ "schema": "phase10-axisymmetric-v5-oracle-row-v1",
+ "label": "numerics verification: WP4 axisymmetric reference solver, V5",
+ "claimBoundary": "Numerics verification and development evidence (decision 0063 item 3; WP4 V5 protocol, registered 2026-12-01): agreement in mass growth between two kinetic rules and two discretizations on one case (one seed, domain and condition, N48 at 0.35 um, default stepping at cflFill 0.1, solver-axi's uniform-facet arm against the oracle's v7 classification). No physical claim, no validation claim, no test hook; probe values are scratch values, not solver results.",
+ "id": "v5s-c7",
+ "case": {
+  "id": "v5s-c7",
+  "set": "v5",
+  "kind": "oracle",
+  "family": "v5s",
+  "role": "stepping",
+  "interval": "c7",
+  "surfacePolicy": "balance-hv-facet-v7",
+  "tempC": -8,
+  "sigmaInfinity": 0.01,
+  "dims": 48,
+  "dxUm": 0.35,
+  "cflFill": 0.05,
+  "thresholdsSites": [1000,4000],
+  "stop": {"kind":"time","atOrAfterS":14.648307646109096},
+  "checks": [
+   "O1",
+   "O2",
+   "O3",
+   "O4"
+  ],
+  "o3Deciding": false,
+  "heldOut": true,
+  "probe": null,
+  "description": "oracle, case C under v7 (-8 C, sigma_inf 0.01), N48 at 0.35 um, cflFill 0.05, to the first update starting at or after 14.648307646109096 s"
+ },
+ "kind": "oracle",
+ "options": {"surfacePolicy":"balance-hv-facet-v7","paramSet":"M1","dims":{"nx":48,"ny":48,"nz":48},"domain":"hexPrism","center":[24,24,24],"farField":"monopole-matched","dxUm":0.35,"pressurePa":101325,"tempC":-8,"sigmaInfinity":0.01,"seedRadius":2,"seedThickness":1,"cflFill":0.05,"relaxTol":1e-9,"divTol":1e-7,"relaxMaxSweeps":200000,"noiseEpsilon":0,"rngSeed":1},
+ "derived": {"seedSites":19,"vKinMS":0.0003838788216583994,"x0M":1.4351361368083907e-7,"mIceLedger":363030.18960942107},
+ "modes": {"atConstruction":{"steppingMode":"fill-cfl","relaxationMode":"plain","boundaryZeroCrossing":"throw","cflFill":0.05,"zeroTimeTopologyUpdates":0,"farFieldUpdates":0,"zeroCrossingCompletions":0,"lastUpdateKind":null,"lastUpdateFillStepSeconds":null,"lastUpdateShellTargetDifference":null,"lastRelaxationExtrapolations":0,"lastRelaxationRestarts":0,"lastRelaxationExtrapolationMilliseconds":0,"lastRelaxationZeroCrossingCompletionsFinalSweep":0,"lastRelaxationZeroCrossingCompletionsAllSweeps":0},"atStop":{"steppingMode":"fill-cfl","relaxationMode":"plain","boundaryZeroCrossing":"throw","cflFill":0.05,"zeroTimeTopologyUpdates":0,"farFieldUpdates":0,"zeroCrossingCompletions":0,"lastUpdateKind":"fill-cfl","lastUpdateFillStepSeconds":0.03326872777958456,"lastUpdateShellTargetDifference":null,"lastRelaxationExtrapolations":0,"lastRelaxationRestarts":0,"lastRelaxationExtrapolationMilliseconds":0,"lastRelaxationZeroCrossingCompletionsFinalSweep":0,"lastRelaxationZeroCrossingCompletionsAllSweeps":0}},
+ "end": {"kind":"registered","reason":"record 505 is the first that starts at or after 14.648307646109096 s","relaxation":null,"error":null},
+ "records": 506,
+ "readings": {
+  "interval": {"t1Index":234,"t2Index":480,"t1":5.563449069363175,"t2":13.807495351000648,"endTimeS":8.244046281637473,"m1Sites":1001.4242854655907,"m2Sites":4005.374071162826,"m1M3":3.71837241018374e-17,"m2M3":1.4872290052115898e-16,"geometricGrowthM3":1.1153917641932158e-16,"demandM3":1.1273455466191293e-16,"placedM3":1.1100298707167774e-16,"geometricGrowthSites":3003.9497856972353,"demandSites":3036.143462671861,"placedSites":2989.509246259391,"t1Shape":{"zLayers":7,"r":6,"nCentral":121}},
+  "compactness": {"least":0.537931295557488,"largest":0.76426525662788,"records":247,"compact":true},
+  "boxFillAtT1": 0.9257592800899888,
+  "classes": {"demandShare":[0.29736322944307714,0.4454567099880064,0,0.257180060568916],"meanPixels":[336.29547765842665,406.64030044323766,91.23675005454002,68.42426666917719],"pixelShare":[0.37258660742694877,0.4505226506171089,0.10108251057127995,0.07580823138466242]}
+ },
+ "events": {"file":"v5s-c7.events.json","bytes":503907,"sha256":"96d4dc9861e129bc4de624385011bae63b6fcd01932b45f449bc724ec8090f47","count":506},
+ "run": {"command":"node verification/axisymmetric/main.ts rows --set v5 --only v5s-c7 --out out/phase10-axisymmetric-v5/oracle/a","node":"v24.13.1","host":{"platform":"win32","arch":"x64","cpuModel":"Intel(R) Core(TM) Ultra 9 285K"},"startedAt":"2026-12-01T21:48:13.272Z","finishedAt":"2026-12-01T22:09:17.807Z","wallSeconds":1264.4107523,"peakResidentKiB":136332,"commit":"2ea9558d310bad9d99b57906e63060f97a067e14","clean":true,"treeAtStart":{"commit":"2ea9558d310bad9d99b57906e63060f97a067e14","clean":true},"treeAtEnd":{"commit":"2ea9558d310bad9d99b57906e63060f97a067e14","clean":true},"solveSeconds":1264.3329024999998}
+}
