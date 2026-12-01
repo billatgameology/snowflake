@@ -3336,7 +3336,20 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   - commit `f6842e5`, tree `5d6d2e02ea57f100a3be91e868ec365c73a97b9a`, with its own
     `npm.cmd ci`;
   - purpose: V4 item 10's check 11, the thirteen rows, the table and exact `npm.cmd test`;
-  - removed once V4's table, row records and receipt are committed.
+  - removed once V4's table, row records and receipt are committed. *Amended 2026-12-01, before
+    any WP3 evidence run:* it is kept for WP3's evidence runs (next entry).
+- **2026-12-01, WP3's evidence runs in the recorded detached worktree (the agent's).** V5's
+  build now edits this worktree, so WP3's item 10 step 3 runs in the detached worktree that ran
+  V4, still at `f6842e5`, after V4's exact suite there. WP3's code is identical at `8aa9d7a` and
+  `f6842e5`: `git diff 8aa9d7a f6842e5` over `solver-cpu`, `core`, `verification/oracle-modes`,
+  `verification/known-answer`, `scripts` and the package files is empty. The runs read an exact
+  copy of this worktree's `out/phase10-oracle-modes/inputs/`, refused unless its receipt's
+  sha256 is the recorded `f3be3860…`. Each stage logs the commit, the tree's cleanliness, that
+  diff and the host's node process count at its start and end. Order and commands are item 10's,
+  with the costing decisions item 9 names; (ii)'s six timing runs start with no other WP3
+  process running. The worktree is removed once WP3's table and records are committed. Rule 16
+  keeps one detached worktree, so V5's rows run in this worktree on a clean tree at V5's commit,
+  or wait for this one.
 
 ## Open questions
 

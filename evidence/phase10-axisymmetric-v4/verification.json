@@ -1,0 +1,45 @@
+{
+ "schema": "phase10-axisymmetric-verification-v1",
+ "scope": "exact full repository check of the WP4 V4 package (the top-terrace arm, the end-time growth and readouts, and the V4 harness and table): Rule 7 lint, both typechecks and every Vitest suite. It is the receipt the V4 table names for the three module-replacement controls in solver-axi/test/negative-controls.test.ts. It is not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "at V4's implementation commit f6842e5, after its thirteen rows and table ran there (WP4 V4 protocol item 10)",
+   "command": "npm.cmd test",
+   "checkout": "the recorded temporary detached worktree .claude/worktrees/phase10-detached-runs at f6842e5 with its own npm.cmd ci (V4 item 10; plan, Plan changes 2026-12-01)",
+   "head": "f6842e57076587306425d3ae6f37ef4ea2f3019d",
+   "tree": "5d6d2e02ea57f100a3be91e868ec365c73a97b9a",
+   "node": "v24.13.1",
+   "started": "2026-12-01T19:45:46Z",
+   "finished": "2026-12-01T20:09:36Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 283,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 283,
+   "testsFailed": 0,
+   "testsPassed": 3695,
+   "testsSkipped": 23,
+   "testsTotal": 3718,
+   "durationSeconds": 1416.09,
+   "wallSeconds": 1430,
+   "lintRule7": "clean (4302 files scanned)",
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "log": "npm-test-f6842e5.log",
+   "logSha256": "6f48acd3b1076936ad64a6b42a774d2a48e9f0acf588e453b3627e8772c9c077",
+   "logByteLength": 165413,
+   "solverAxiFiles": {
+    "solver-axi/test/grid.test.ts": 5,
+    "solver-axi/test/operator.test.ts": 9,
+    "solver-axi/test/steady.test.ts": 8,
+    "solver-axi/test/growth.test.ts": 14,
+    "solver-axi/test/harness.test.ts": 60,
+    "solver-axi/test/negative-controls.test.ts": 16,
+    "solver-axi/test/import-boundary.test.ts": 1,
+    "solver-axi/test/newton.test.ts": 12,
+    "solver-axi/test/terrace.test.ts": 22
+   }
+  }
+ ]
+}
