@@ -12,6 +12,7 @@
 // seconds. No case reads out/, and main.ts, the harness's only file with I/O, is not imported.
 // Numerics verification and development evidence, no physical claim.
 
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { domainCenter, idx, isD6hInvariantSet, type Dims } from "@vcc/core";
 import { LKSolver, type LKUpdateKind, type RelaxationReport, type SurfaceReport } from "@vcc/solver-cpu";
@@ -23,15 +24,19 @@ import {
   controlProblems,
   DEFAULT_MODES,
   EVENT_MODES,
+  ex18ExpectedControls,
   ex18ExpectedThrow,
   ex18Row,
   EX18_ROWS,
+  EX18_SIGMA_INFINITY_DECIMAL_PLACES,
   expectedModes,
   FW26_CUTOFF_HEX,
   FW26_ROWS,
   FW26_SIGMA_INFINITY_HEX,
   FW26_COMMON,
+  fw26ExpectedControls,
   fw26Row,
+  fw26RosterRow,
   fw26SolverOptions,
   POLICY_NAMES,
   REGISTERED_RUNS,
@@ -43,6 +48,7 @@ import {
   testIOptions,
   testIRunId,
   type Ex18Row,
+  type Ex18RowTag,
   type ExpectedControls,
   type Fw26Row,
   type Fw26RowTag,
@@ -1105,6 +1111,7 @@ describe("cases.ts and run-roster.ts: the registered runs, sets and flags", () =
       dimsN: 64,
       tempC: -4.5,
       sigmaInfinity: 0.003375,
+      sigmaInfinityDecimalPlaces: null,
       dxUm: 0.35,
       pressurePa: 101325,
       paramSet: "M1",
@@ -1176,6 +1183,121 @@ describe("cases.ts and run-roster.ts: the registered runs, sets and flags", () =
     expect(() => parseRosterArguments(["--set", "i", "--out", "runs", "--concurrency", "13"])).toThrow(/at most 12/);
     expect(() => parseRosterArguments(["--set", "v", "--out", "runs"])).toThrow(/--set must be one of/);
     expect(() => parseRosterArguments(["--set", "i", "--out", "runs", "--fast"])).toThrow(/unknown flag --fast/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// Test (iv)'s restored controls: sigmaInfinity at the ex18 roster's own 14 decimal places. These
+// cases read the committed ex18 roster (evidence/, never out/), whose sigmaInfinityMethod is the
+// rule's source; the restored controls are written out here, not built from the roster.
+
+interface Ex18Roster {
+  readonly rows: readonly Record<string, unknown>[];
+  readonly sigmaInfinityMethod: string;
+}
+
+function readEx18Roster(): Ex18Roster {
+  const path = new URL("../../evidence/hil-exploration-2026-11-18/registered-roster.json", import.meta.url);
+  return JSON.parse(readFileSync(path, "utf8")) as Ex18Roster;
+}
+
+function ex18RosterRow(roster: Ex18Roster, tag: Ex18RowTag): Record<string, unknown> {
+  const id = ex18Row(tag).rowId;
+  const row = roster.rows.find((candidate) => candidate.id === id);
+  if (row === undefined) throw new Error(`the ex18 roster lacks ${id}`);
+  return row;
+}
+
+/** A restored ex18 solver's controls: v6, monopole-matched, 202650 Pa, N64, M1, width 3 early-only, cflFill 0.0125. */
+function ex18Restored(tempC: number, sigmaInfinity: number, cutoffSeconds: number): PublicControls {
+  return {
+    surfacePolicy: "aggregate-hv-g1h1-v6",
+    farField: "monopole-matched",
+    domain: "hexPrism",
+    dims: { nx: 64, ny: 64, nz: 64 },
+    center: [32, 32, 32],
+    tempC,
+    sigmaInfinity,
+    dxM: 0.35 * 1e-6,
+    pressurePa: 202650,
+    paramSet: "M1",
+    cflFill: 0.0125,
+    relaxTol: 1e-9,
+    divTol: 1e-7,
+    relaxMaxSweeps: 200000,
+    rngSeed: 1,
+    noiseEpsilon: 0,
+    experimentalFacetDips: undefined,
+    experimentalHoleFilling: undefined,
+    experimentalBasalWidthCells: 3,
+    experimentalBasalWidthHistory: { mode: "early-only", cutoffSeconds },
+  };
+}
+
+/** A restored fw26 c025 solver's controls: the same but -4.5 C, 101325 Pa, cflFill 0.025, cutoff 4.375 s. */
+function fw26Restored(sigmaInfinity: number): PublicControls {
+  return { ...ex18Restored(-4.5, sigmaInfinity, 4.375), pressurePa: 101325, cflFill: 0.025 };
+}
+
+describe("cases.ts, test (iv): a restored sigmaInfinity at the ex18 roster's 14 decimal places", () => {
+  it("takes the decimal count from the committed roster's own sigmaInfinityMethod, and gives fw26 none", () => {
+    const roster = readEx18Roster();
+    expect(roster.sigmaInfinityMethod).toContain("compare at14decimal places");
+    expect(EX18_SIGMA_INFINITY_DECIMAL_PLACES).toBe(14);
+    for (const row of EX18_ROWS) {
+      expect(ex18ExpectedControls(ex18RosterRow(roster, row.tag)).sigmaInfinityDecimalPlaces).toBe(EX18_SIGMA_INFINITY_DECIMAL_PLACES);
+    }
+    for (const row of FW26_ROWS) expect(fw26ExpectedControls(fw26RosterRow(row.tag)).sigmaInfinityDecimalPlaces).toBe(null);
+  });
+
+  it("(a) accepts the discovery runner's binary64 products that the s12 and s6 checkpoints carry", () => {
+    // phase6SigmaWaterFromTable(-5) is 0.05; times 0.05 and 0.1 it lands one ulp above the roster's decimals.
+    expect([0.05 * 0.05, 0.05 * 0.1]).toEqual([0.0025000000000000005, 0.005000000000000001]);
+    expect(0.0025000000000000005).not.toBe(0.0025);
+    expect(0.005000000000000001).not.toBe(0.005);
+    const roster = readEx18Roster();
+    const s12 = ex18ExpectedControls(ex18RosterRow(roster, "s12"));
+    const s6 = ex18ExpectedControls(ex18RosterRow(roster, "s6"));
+    expect([s12.sigmaInfinity, s6.sigmaInfinity]).toEqual([0.0025, 0.005]);
+    expect(controlProblems(ex18Restored(-5, 0.0025000000000000005, 12), s12)).toEqual([]);
+    expect(controlProblems(ex18Restored(-5, 0.005000000000000001, 6), s6)).toEqual([]);
+    // s16's product, 0.045 * 0.05, equals its roster value bit for bit.
+    const s16 = ex18ExpectedControls(ex18RosterRow(roster, "s16"));
+    expect(controlProblems(ex18Restored(-4.5, 0.045 * 0.05, 16), s16)).toEqual([]);
+  });
+
+  it("(b) refuses an ex18 value that differs at the 13th or 14th decimal place, by name", () => {
+    const s12 = ex18ExpectedControls(ex18RosterRow(readEx18Roster(), "s12"));
+    for (const restored of [0.00250000000001, 0.0025000000001]) {
+      const problems = controlProblems(ex18Restored(-5, restored, 12), s12);
+      expect(problems).toHaveLength(1);
+      expect(problems[0]).toMatch(/^sigmaInfinity /);
+    }
+  });
+
+  it("(c) still compares every fw26 control and every other ex18 control bit for bit", () => {
+    const fw26 = fw26ExpectedControls(fw26RosterRow("c025"));
+    expect(controlProblems(fw26Restored(0.003375), fw26)).toEqual([]);
+    // One ulp above 0.003375 agrees with it at 14 decimal places, and is still refused.
+    expect((0.0033750000000000004).toFixed(14)).toBe((0.003375).toFixed(14));
+    expect(controlProblems(fw26Restored(0.0033750000000000004), fw26)).toEqual([
+      "sigmaInfinity 0.0033750000000000004 differs from the roster's 0.003375",
+    ]);
+    const s12 = ex18ExpectedControls(ex18RosterRow(readEx18Roster(), "s12"));
+    expect(controlProblems(ex18Restored(-5.000000000000001, 0.0025000000000000005, 12.000000000000002), s12)).toEqual([
+      "tempC -5.000000000000001 differs from the roster's -5",
+      "experimentalBasalWidthHistory.cutoffSeconds 12.000000000000002 differs from the roster's 12",
+    ]);
+  });
+
+  it("(d) names sigmaInfinity and both values in the problem", () => {
+    const s12 = ex18ExpectedControls(ex18RosterRow(readEx18Roster(), "s12"));
+    expect(controlProblems(ex18Restored(-5, 0.00250000000001, 12), s12)).toEqual([
+      "sigmaInfinity 0.00250000000001 differs from the roster's 0.0025 at 14 decimal places",
+    ]);
+    expect(controlProblems(ex18Restored(-5, 0.0025000000001, 12), s12)).toEqual([
+      "sigmaInfinity 0.0025000000001 differs from the roster's 0.0025 at 14 decimal places",
+    ]);
   });
 });
 

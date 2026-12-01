@@ -368,6 +368,17 @@ export const EX18_HARNESS_CONSTANTS = Object.freeze({
   surfacePolicy: DISCOVERY_FIXED.surfacePolicy,
   farField: DISCOVERY_FIXED.farField,
 });
+/**
+ * The decimal places at which a restored ex18 solver's sigmaInfinity is compared with the roster's,
+ * as the roster itself registers it: its `sigmaInfinityMethod`
+ * (evidence/hil-exploration-2026-11-18/registered-roster.json) computes each value "using integer
+ * decimal arithmetic", says the "Values do not call production helper", and ends "compare
+ * at14decimal places". The discovery runner stored the binary64 product
+ * `phase6SigmaWaterFromTable(tempC) * fraction` (runner/src/hil-exploration-nov18-roster.ts), which
+ * the checkpoints carry: 0.0025000000000000005 and 0.005000000000000001 where the roster records
+ * 0.0025 and 0.005. Every other ex18 control, and every fw26 control, is compared bit for bit.
+ */
+export const EX18_SIGMA_INFINITY_DECIMAL_PLACES = 14;
 
 export function ex18Row(tag: Ex18RowTag): Ex18Row {
   const row = EX18_ROWS.find((candidate) => candidate.tag === tag);
@@ -614,6 +625,12 @@ export interface ExpectedControls {
   readonly dimsN: number;
   readonly tempC: number;
   readonly sigmaInfinity: number;
+  /**
+   * How the roster registers the sigmaInfinity comparison: null, bit for bit (the fw26 roster
+   * records the binary64); a count, the two values' toFixed strings at that many decimal places
+   * must be equal (the ex18 roster, EX18_SIGMA_INFINITY_DECIMAL_PLACES).
+   */
+  readonly sigmaInfinityDecimalPlaces: number | null;
   readonly dxUm: number;
   readonly pressurePa: number;
   readonly paramSet: string;
@@ -647,6 +664,8 @@ export function fw26ExpectedControls(rosterRow: Record<string, unknown>): Expect
     dimsN: field(rosterRow, "dimsN", "number") as number,
     tempC: field(rosterRow, "tempC", "number") as number,
     sigmaInfinity: field(rosterRow, "sigmaInfinity", "number") as number,
+    // Bit for bit: the roster and item 6 register the binary64 (FW26_SIGMA_INFINITY_HEX).
+    sigmaInfinityDecimalPlaces: null,
     dxUm: field(rosterRow, "dxUm", "number") as number,
     pressurePa: (rosterRow.pressurePa as number | undefined) ?? DISCOVERY_FIXED.pressurePa,
     paramSet: field(rosterRow, "paramSet", "string") as string,
@@ -671,6 +690,7 @@ export function ex18ExpectedControls(rosterRow: Record<string, unknown>): Expect
     dimsN: field(rosterRow, "dimsN", "number") as number,
     tempC: field(rosterRow, "tempC", "number") as number,
     sigmaInfinity: field(rosterRow, "sigmaInfinity", "number") as number,
+    sigmaInfinityDecimalPlaces: EX18_SIGMA_INFINITY_DECIMAL_PLACES,
     dxUm: field(rosterRow, "dxUm", "number") as number,
     pressurePa: field(rosterRow, "pressurePa", "number") as number,
     paramSet: field(rosterRow, "paramSet", "string") as string,
@@ -689,7 +709,8 @@ export function ex18ExpectedControls(rosterRow: Record<string, unknown>): Expect
 /**
  * Every control of a restored solver that differs from the roster's, by name (empty when all agree).
  * The centre is the domain centre, as the discovery runner builds it; dxM is compared with the
- * expression the solver derives it by.
+ * expression the solver derives it by. Each control is compared bit for bit, except sigmaInfinity
+ * where the roster registers a decimal comparison (`sigmaInfinityDecimalPlaces`, the ex18 roster).
  */
 export function controlProblems(solver: PublicControls, expected: ExpectedControls): string[] {
   const problems: string[] = [];
@@ -706,7 +727,13 @@ export function controlProblems(solver: PublicControls, expected: ExpectedContro
   const center = domainCenter(dims);
   for (let axis = 0; axis < 3; axis++) check(`center[${axis}]`, solver.center[axis], center[axis]);
   check("tempC", solver.tempC, expected.tempC);
-  check("sigmaInfinity", solver.sigmaInfinity, expected.sigmaInfinity);
+  const places = expected.sigmaInfinityDecimalPlaces;
+  if (places === null) check("sigmaInfinity", solver.sigmaInfinity, expected.sigmaInfinity);
+  else if (solver.sigmaInfinity.toFixed(places) !== expected.sigmaInfinity.toFixed(places)) {
+    problems.push(
+      `sigmaInfinity ${String(solver.sigmaInfinity)} differs from the roster's ${String(expected.sigmaInfinity)} at ${places} decimal places`,
+    );
+  }
   check("dxM", solver.dxM, expected.dxUm * 1e-6);
   check("pressurePa", solver.pressurePa, expected.pressurePa);
   check("paramSet", solver.paramSet, expected.paramSet);
