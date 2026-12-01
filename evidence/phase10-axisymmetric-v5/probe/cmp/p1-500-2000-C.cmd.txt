@@ -1,0 +1,1 @@
+node compare.mts --run runs/p1-v7-m6-s906-n48 --mass1 500 --mass2 2000 --hs 0.35,0.175 --rules eqarea --fills topup --out cmp/p1-500-2000-C

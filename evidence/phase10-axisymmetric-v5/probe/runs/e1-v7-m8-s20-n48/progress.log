@@ -1,0 +1,11 @@
+2026-12-01T14:35:44.230Z start policy=balance-hv-facet-v7 T=-8 sigma=0.02 N=48 dx=0.35 hexRadius=23 zHalf=23
+2026-12-01T14:36:17.544Z tick=15 t=3.3027e-1 attached=55 layers=3 r=3 c/a_circ=0.427 sweeps=3296 wall=33s
+2026-12-01T14:36:50.194Z tick=29 t=6.1443e-1 attached=105 layers=3 r=4 c/a_circ=0.333 sweeps=2932 wall=66s
+2026-12-01T14:37:21.746Z tick=40 t=8.5186e-1 attached=165 layers=5 r=4 c/a_circ=0.554 sweeps=2195 wall=98s
+2026-12-01T14:37:52.175Z tick=50 t=1.0845e+0 attached=257 layers=5 r=4 c/a_circ=0.554 sweeps=2339 wall=128s
+2026-12-01T14:38:22.357Z tick=60 t=1.3366e+0 attached=317 layers=5 r=5 c/a_circ=0.454 sweeps=2299 wall=158s
+2026-12-01T14:38:54.691Z tick=70 t=1.6080e+0 attached=473 layers=7 r=5 c/a_circ=0.635 sweeps=2231 wall=190s
+2026-12-01T14:39:26.942Z tick=80 t=1.8948e+0 attached=559 layers=7 r=6 c/a_circ=0.538 sweeps=2419 wall=223s
+2026-12-01T14:39:57.189Z tick=90 t=2.1700e+0 attached=667 layers=7 r=6 c/a_circ=0.538 sweeps=1797 wall=253s
+2026-12-01T14:40:27.506Z tick=101 t=2.4967e+0 attached=901 layers=9 r=6 c/a_circ=0.692 sweeps=1808 wall=283s
+2026-12-01T14:40:58.655Z tick=111 t=2.8061e+0 attached=1071 layers=9 r=7 c/a_circ=0.600 sweeps=1907 wall=314s

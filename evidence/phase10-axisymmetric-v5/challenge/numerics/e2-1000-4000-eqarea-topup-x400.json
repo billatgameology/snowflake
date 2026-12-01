@@ -1,0 +1,213 @@
+{
+  "runDir": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v5-probe\\runs\\e2-v7-m8-s10-n48",
+  "spec": {
+    "surfacePolicy": "balance-hv-facet-v7",
+    "dims": {
+      "nx": 48,
+      "ny": 48,
+      "nz": 48
+    },
+    "tempC": -8,
+    "sigmaInfinity": 0.01,
+    "dxUm": 0.35,
+    "pressurePa": 101325,
+    "paramSet": "M1",
+    "cflFill": 0.1,
+    "relaxTol": 1e-9,
+    "divTol": 1e-7,
+    "relaxMaxSweeps": 200000,
+    "rngSeed": 1,
+    "noiseEpsilon": 0,
+    "domain": "hexPrism",
+    "farField": "monopole-matched",
+    "seedRadius": 2,
+    "seedThickness": 1,
+    "center": [
+      24,
+      24,
+      24
+    ]
+  },
+  "tick1": 123,
+  "tick2": 259,
+  "t1": 5.714469007113987,
+  "t2": 14.148307646109096,
+  "m1": 3.7196306616966043e-17,
+  "m2": 1.4867455696838622e-16,
+  "dmOracle": 1.1147825035142019e-16,
+  "dmDemand": 1.152442484257226e-16,
+  "clip12": 108.344042799358,
+  "hole12": 6.91896982115147,
+  "rate1": 1.0125017598436757e-17,
+  "shape1": {
+    "zLayers": 7,
+    "r1": 6,
+    "nCentral": 121,
+    "cOr": 0.000001225,
+    "rEq": 0.000002021394636431678,
+    "aP": 0.0000019249999999999998,
+    "aC": 0.000002222798536380059
+  },
+  "shape2": {
+    "zLayers": 15,
+    "rCentral": 9,
+    "rMax": 9,
+    "centralFill": 1,
+    "boxFill": 0.8696186961869619,
+    "cOverCirc": 0.7891094518108812,
+    "cOverApothem": 0.9111851088461806,
+    "cOverEqCircle": 0.8677332485779466
+  },
+  "results": [
+    {
+      "rule": "eqarea",
+      "h": 0.175,
+      "fill": "topup",
+      "topUpFraction": 0.30282742190448486,
+      "arm": "uniform-basal",
+      "status": "reached",
+      "failure": null,
+      "wallS": 6.8392874,
+      "solves": 131,
+      "events": 130,
+      "maxNewton": 6,
+      "nonPositive": 0,
+      "maxOuter": 9.905328097169203e-12,
+      "maxBalance": 9.279177425906735e-11,
+      "imbalance": -2.9050653079242724e-15,
+      "vStartM3": 3.7196306616966043e-17,
+      "vEndM3": 1.4523581155411592e-16,
+      "dmAxiM3": 1.0803950493714988e-16,
+      "ratioDm": 0.9691532168523445,
+      "ratioDmDemand": 0.9374828367836826,
+      "ratioRelative": 0.9691532168523446,
+      "rate0M3PerS": 9.522432588859115e-18,
+      "ratioRate0": 0.9404855345959421,
+      "rate0PerVolume": 0.9404855345959421,
+      "readouts": [
+        {
+          "t": 0,
+          "massM3": 3.7196306616966043e-17,
+          "suppliedM3": 0,
+          "rateM3PerS": 9.522432588859115e-18,
+          "solves": 1,
+          "boundary": 19
+        },
+        {
+          "t": 2.1084596597487772,
+          "massM3": 5.887875029678521e-17,
+          "suppliedM3": 2.168244367981917e-17,
+          "rateM3PerS": 1.133499737968621e-17,
+          "solves": 31,
+          "boundary": 21
+        },
+        {
+          "t": 4.2169193194975545,
+          "massM3": 8.434241591367534e-17,
+          "suppliedM3": 4.71461092967093e-17,
+          "rateM3PerS": 1.2948559798551212e-17,
+          "solves": 61,
+          "boundary": 24
+        },
+        {
+          "t": 6.325378979246332,
+          "massM3": 1.1324809395399782e-16,
+          "suppliedM3": 7.605178733703179e-17,
+          "rateM3PerS": 1.442703234969983e-17,
+          "solves": 96,
+          "boundary": 26
+        },
+        {
+          "t": 8.433838638995109,
+          "massM3": 1.4523581155411592e-16,
+          "suppliedM3": 1.0803950493714988e-16,
+          "rateM3PerS": 1.586664336099089e-17,
+          "solves": 131,
+          "boundary": 28
+        }
+      ],
+      "endShape": {
+        "L": 0.000002414988993108593,
+        "R0": 0.00000312559360370069,
+        "D": 4.2644320043813527e-7,
+        "Rmax": 0.0000033558447515673646
+      },
+      "coreHit": false
+    },
+    {
+      "rule": "eqarea",
+      "h": 0.0875,
+      "fill": "topup",
+      "topUpFraction": 0.6123736772585108,
+      "arm": "uniform-basal",
+      "status": "reached",
+      "failure": null,
+      "wallS": 60.461748099999994,
+      "solves": 555,
+      "events": 554,
+      "maxNewton": 6,
+      "nonPositive": 0,
+      "maxOuter": 9.992741881868258e-12,
+      "maxBalance": 2.2266619998801916e-10,
+      "imbalance": 1.4525326539621354e-15,
+      "vStartM3": 3.7196306616966043e-17,
+      "vEndM3": 1.4909675574961285e-16,
+      "dmAxiM3": 1.1190044913264682e-16,
+      "ratioDm": 1.0037872749159205,
+      "ratioDmDemand": 0.9709851091160446,
+      "ratioRelative": 1.0037872749159205,
+      "rate0M3PerS": 9.597599813793815e-18,
+      "ratioRate0": 0.9479094451426562,
+      "rate0PerVolume": 0.9479094451426563,
+      "readouts": [
+        {
+          "t": 0,
+          "massM3": 3.7196306616966043e-17,
+          "suppliedM3": 0,
+          "rateM3PerS": 9.597599813793815e-18,
+          "solves": 1,
+          "boundary": 38
+        },
+        {
+          "t": 2.1084596597487772,
+          "massM3": 5.966496685261232e-17,
+          "suppliedM3": 2.2468660235646276e-17,
+          "rateM3PerS": 1.1613228327853766e-17,
+          "solves": 144,
+          "boundary": 44
+        },
+        {
+          "t": 4.2169193194975545,
+          "massM3": 8.603197576361639e-17,
+          "suppliedM3": 4.8835669146650343e-17,
+          "rateM3PerS": 1.3356929478294106e-17,
+          "solves": 276,
+          "boundary": 49
+        },
+        {
+          "t": 6.325378979246332,
+          "massM3": 1.1592771824778784e-16,
+          "suppliedM3": 7.87314116308218e-17,
+          "rateM3PerS": 1.49422861628656e-17,
+          "solves": 414,
+          "boundary": 54
+        },
+        {
+          "t": 8.433838638995109,
+          "massM3": 1.490967557496129e-16,
+          "suppliedM3": 1.1190044913264686e-16,
+          "rateM3PerS": 1.6473112416862584e-17,
+          "solves": 555,
+          "boundary": 59
+        }
+      ],
+      "endShape": {
+        "L": 0.0000024414408152579215,
+        "R0": 0.0000031016938902493813,
+        "D": 4.77802254564925e-7,
+        "Rmax": 0.0000034224507612281626
+      },
+      "coreHit": false
+    }
+  ]
+}

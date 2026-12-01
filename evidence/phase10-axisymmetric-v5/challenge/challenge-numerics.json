@@ -1,0 +1,157 @@
+{
+  "role": "numerics and science challenger of the draft WP4 V5 protocol (scratch, not evidence)",
+  "reviewer": "Claude Opus 5.5 subagent of the session; same model family as the author and drafter; shared context: read the author's brief, the probe, the probe audit, the code map and the draft, nothing else from the session",
+  "worktreeHead": "176329f (read only; solver code read with git show HEAD:<path>)",
+  "scratchFolder": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v5-protocol\\challenge-numerics",
+  "verdict": "Not ready to register as drafted: one blocker and seven should-fix items. Blocker: the uniform-facet arm is not the oracle's law at -8 C. balance-hv-facet-v7 keeps v6's table, so rough pixels take alphaHK 1 and [10] pixels 0 at every temperature; rough pixels carry 26.74% of case C v7's kinetic demand. The marked case's stated reason, 'matched cross-check' and the oracle-error estimate therefore overclaim, and the verdict hinges on the arm: the probe's top-terrace arm reads 1.125 at 0.04375 um on the same rows. Should-fix: the stepping row's fixed-time reading inflates x_G by about a third (equal start +1.79% to +2.63% against +2.75% to +3.51%, -6 C only); the remaining grid error is about 1.43 times the last increment; the reading's v6 reason is untested and arm-dependent; control (b) overstates what the mark sees (only kinetic-resistance errors beyond about -20% or +38%); check S's exact f0 equality can fail on summation order; the sigma 0.02 rejection reason contradicts the registered definition; and v5s-c7's hard-coded stop can strand the table. Held: every probe and audit number spot-checked matches; the start rule is robust at exact mass (aspect rule moves 0.0016 points); doubling the far field moves 1e-5; O1 has a five-fold margin; the 17-layer clause cannot trip before the registered stops.",
+  "findings": [
+    {
+      "id": "N-B1",
+      "severity": "blocker",
+      "where": "Draft item 2 'Marked case' (protocol-draft.md line 83); 'Reading of the step' (line 70); item 5 'Oracle error estimate' and 'Scope' (lines 112-113); Plan changes 'Compact prism' and 'Case A' bullets (lines 179, 181); Tried and rejected '-6 C as the marked case' (line 195)",
+      "problem": "The marked case's stated reason, that V1b's uniform-facet arm 'is the oracle's classified M1 law only where M1's two laws coincide', is false. balance-hv-facet-v7 keeps aggregate-hv-g1h1-v6's classification table and kinetics. Only [0x] pixels take the basal law and [20] pixels the prism law. [10] pixels take alphaHK 0, and every other boundary pixel ('rough') takes alphaHK 1, at every temperature. So at -8 C no solver-axi arm is the oracle's law either; only the two facet laws coincide there. V5 compares two kinetic rules, not two discretizations of one rule, and the verdict depends on which non-matching arm is chosen. The probe's top-terrace arm gives kink and step cells coefficient one, as the oracle's table does, though it also gives lower terraces one, which the oracle does not. On the same rows it reads outside the mark. 'Matched cross-check' (decision 0063 Consequences), 'measures the oracle's error' (decision 0063 item 3, the reading's first reason), the item 5 'oracle error estimate' and Scope's 'two discretizations' all overclaim. The shape factor treats the hexagon only geometrically, though the oracle's in-plane hexagon corners are kinetically inhibited.",
+      "evidence": "Code: core/src/libbrecht.ts at HEAD 176329f, lines 370-398 (classifyFacet: nT 0 basal, [10] inhibited, [20] prism, else rough) and 451-460 (alphaHKFromPrepared: inhibited 0, rough 1); core/src/surface-policy.ts lines 12-13 (v7 'keeps aggregate-hv-g1h1-v6's classification table, kinetics') and BALANCE_CLASSIFICATION_POLICY. Class shares, recomputed from the probe's per-update records (challenge-numerics/class-shares.log). Over case C v7's interval (e2 ticks 123-259), rough pixels carry 26.74% of the oracle's kinetic demand: a time mean of 68.8 of 897.3 boundary pixels (7.7%), each 4.34 times a basal pixel's demand (arith.log). [10] pixels carry 0% (95.0 pixels, 10.6%), basal 29.62% and prism 43.64%. Per update the rough share runs from 0% to 67.18%. Rough shares on the other intervals are 42.54% (c6), 52.30% (a7) and 64.81% (a6). M1's facet alphaHK at s 0.5% is 0.255 basal and 0.247 prism at -8 C (probe/constants.log), against 1 on rough pixels. Top-terrace on case C v7 (probe/cmp/e2-1000-4000-C.json, -E.json, -F-top-terrace.json) reads 0.979784, 1.045783, 1.100476 and 1.125073 at 0.35, 0.175, 0.0875 and 0.04375 um, outside from 0.0875 um; its geometric tail is about 1.145 (arith.log). The uniform arms read 1.024189 and 1.015429.",
+      "fix": "(1) Replace the reason on line 83, and its mirrors on lines 179, 181 and 195, with: 'At -8 C M1's basal and prism laws coincide within 2.5%, so one uniform law stands for both facet classes. The oracle's v7 classification (v6's table, decision 0064) also gives rough pixels alphaHK 1 and [10] pixels 0 at every temperature, which no solver-axi arm represents. Over case C v7's interval rough pixels carry 26.74% of the demand, and [10] pixels, 10.6% of boundary pixels, carry none.' (2) Retitle item 5's estimate 'oracle minus solver-axi's uniform-facet model'. Put the rule difference first among its known terms, and quote the top-terrace values as the probe's bracket of it (about 10 points at 0.04375 um). (3) Change Scope to 'two kinetic rules and two discretizations'. (4) Have the oracle driver record per-class demand at each update, read only through facetClassOf and balanceBoundaryState (v7) or boundaryState (v6) between relaxField and advanceSurface. The probe did this without changing its trajectory. Report the shares. (5) Add to the author's list, for the maker: can a V5 'met' under the uniform arm stand for decision 0063's matched cross-check? Options: (a) register with the corrected claim; (b) add the top-terrace arm on case C v7 at four grids as reported rows, which are probe-agreement rows costing about 20 min; (c) leave an arm built on the oracle's table to January."
+    },
+    {
+      "id": "N-S1",
+      "severity": "should-fix",
+      "where": "Item 3 'Reading at a time' (line 95); item 6 x_G and x_D definition, F5a and F5b (lines 119, 123-124); item 5 known term 'x_G'; Plan changes correction 'Halving the fill-CFL raises geometric growth by 2.75% to 3.51%'",
+      "problem": "x_G and x_D read the cfl 0.05 row over v5o-c7's fixed times. By t1 that row is already heavier, so its growth over [t1, t2] mixes the stepping effect with growth from a larger crystal, while every solver-axi row starts from v5o-c7's m1. The fixed-time reading overstates the stepping effect on growth from an equal start by about a third in G and by three quarters or more in D. That inflates x_G as a known term of the oracle error, F5b's margin and its claim that 'the literal reading's pass rests on the oracle's stepping error', and the probe's first-order figure of 6% to 7%.",
+      "evidence": "p1 against p3, -6 C only (Rule 11; challenge-numerics/stepping-equal-start.log). The cfl 0.05 run is 4.648% heavier at case A's t1 and 4.167% at case C's t1 time. Fixed-time reading: +3.5147% in G and +1.3305% in D over case A's interval, +2.7508% and +1.0795% over case C's times, as in probe-audit/stepping-audit.log. From an equal start mass over the same duration: +2.6259% and +0.3883%, then +1.7915% and +0.1525%. The cfl 0.05 run grows m1 to m2 in 0.97864 and 0.98569 of the cfl 0.1 run's time. Literal reading against the cfl 0.05 growth: 0.8876 and 0.8800 by the fixed-time reading, 0.8960 and 0.8883 from an equal start (arith.log). Below 0.90 needs x_G above 1.3392% for basal. First-order stepping error: 3.58% to 5.25% from an equal start, against 5.50% to 7.03% by the fixed-time reading.",
+      "fix": "Define x_G and x_D from an equal start. Let t1' be the time at which v5s-c7's interpolated geometric mass equals v5o-c7's m1, by the same linear rule, and read growth over [t1', t1' + (t2 - t1)]. Report the fixed-time reading beside it. Re-base F5a on the -6 C equal-start values (for example x_G 1.0% to 3.5% and x_D -0.5% to 1.0%), and F5b on equal-start x_G. Call x_G 'the change from halving the fill-CFL', not the stepping error, which under first order is about twice that. Note that from an equal start D barely moves, so the ratio over D (0.990720 and 0.982247) is the better stepping-corrected reading; it stays reported only. The stop at t2 already covers t1' + (t2 - t1), which ends before t2."
+    },
+    {
+      "id": "N-S2",
+      "severity": "should-fix",
+      "where": "Item 5 'Oracle error estimate' known terms and 'Reported, not deciding' grid error (lines 111-112); Plan changes 'Grid error' bullet (line 182)",
+      "problem": "'solver-axi's remaining grid error (last increments 2.0405 and 2.0211 points, still rising)' calls the last increment the remaining error. The increments shrink by 0.589 per halving (order 0.76), so the remaining error is about 1.43 times the last increment: about 2.9 points, not 2.0. The known term understates solver-axi's grid error by a third. The mark is still met at the extrapolated values, so the verdict does not change.",
+      "evidence": "Table B1 values (challenge/map-probe.md). arith.log: basal increment ratio 0.5894, geometric tail 2.9295 points (1.436 times the last increment), h->0 about 1.0535; prism tail 2.8944 points (1.432 times), about 1.0444.",
+      "fix": "Call the 0.0875-to-0.04375 um difference 'the last increment'. State that while increments shrink at an order below 1 the remaining error exceeds it, and report the geometric tail as arithmetic: neither a Richardson step nor deciding."
+    },
+    {
+      "id": "N-S3",
+      "severity": "should-fix",
+      "where": "'Reading of the step' (line 70); Plan changes 'Reading of the step' (line 178); Tried and rejected 'The literal reading as the verdict' (line 194)",
+      "problem": "Decision 0063 item 2 bars finer oracle rows, so 'at the oracle's cell size' adds nothing as a qualifier of the oracle alone. The plain reading therefore puts solver-axi at 0.35 um too, and the agent's reading departs from it on two reasons. The first, that solver-axi measures the oracle's error, needs matched kinetics (N-B1). The second, that the fine grid separates the v6 control from v7, holds on the probe's numbers for the uniform arm only. Under top-terrace, v7 also reads outside at the fine grids. No registered outcome tests that reason either: the v6 rows are reported only, so V5 reads met even if they land inside the mark.",
+      "evidence": "Table B2, v6 basal at 0.35, 0.175 and 0.0875 um: 1.035878, 1.108671 and 1.149899. F5c forecasts 1.15 to 1.20 at 0.04375 um, but a miss there changes nothing. Top-terrace v7 reads 1.100476 at 0.0875 um and 1.125073 at 0.04375 um; top-terrace v6 reads 1.262187 at 0.0875 um (probe/cmp/p5-1000-4000-E.json).",
+      "fix": "Register a test of the reason. If v5a-0p04375-c6-basal or -prism reads inside 0.9 to 1.1, the results page states that V5 does not separate v6 from v7 on this case and that the reading's stated reason failed. Alternatively, make 'v6 outside the mark' a condition of reading the verdict at 0.04375 um. Put the reading to the maker before the rows run, with N-B1's correction to its first reason."
+    },
+    {
+      "id": "N-S4",
+      "severity": "should-fix",
+      "where": "Control (b) (line 147)",
+      "problem": "'Showing that the mark sees the kinetic resistance at the marked grid' overstates what an alphaHK 1 row shows. That row removes 80% to 90% of the kinetic resistance and reads about 1.4. With kinetic shares of 0.30 to 0.34 and the marked rows at 1.024 and 1.015, the 10% mark is crossed only by a kinetic-resistance error beyond about -20% to -26% or +38% to +46%. 'Met' therefore does not mean the kinetics agree within 10%. V1b item 6 stated this kind of limit for its prism arm.",
+      "evidence": "arith.log, sphere split with growth scaling as 1/(1 + s_k e): basal -20.3% or -23.0% and +40.6% or +46.0%, prism -22.6% or -25.6% and +37.7% or +42.8%, for s_k 0.34 or 0.30 (shares from probe-audit/regime-audit.log).",
+      "fix": "Replace the clause with the sensitivity, labelled as sphere arithmetic, in control (b) or item 5's Scope: the mark detects only a kinetic-resistance error beyond about -20% or +38%."
+    },
+    {
+      "id": "N-S5",
+      "severity": "should-fix",
+      "where": "Check S (line 136)",
+      "problem": "'The cylinder, f0 and the cells holding it equal the row's' asks for exact equality of a float that the table recomputes 'with its own volumes'. f0 = (m1/2 - V_floor)/V_boundary depends on the order of the ring-volume sums, and the closed form and the summed ring volumes differ in the last bits. A harness copy that sums in a different order would fail S on every solver-axi row, and V5 would read unmet because of an arithmetic order, not a disagreement. The same applies to 'the first event's partial volume equals the start fill's'.",
+      "evidence": "challenge/map-probe.md section (e): 'This closed form reproduces the probe's f0 to 7.7e-15 ... To reproduce the probe's f0 bit for bit, sum the ring volumes as v5lib does (cell index order)'. Harness check 1 compares volumes within 1e-12 relative.",
+      "fix": "Compare f0 and the first event's partial volume within 1e-12 relative, like the start volume, and keep exact equality for the integer cell counts. Alternatively, name the summation order: cell index order, as in v5lib.mts lines 482-503."
+    },
+    {
+      "id": "N-S6",
+      "severity": "should-fix",
+      "where": "Tried and rejected, '-6 C as the marked case' bullet (line 195): '-8 C at sigma_inf 0.02 (c/a_c 0.45 to 0.69, a borderline plate) ... were not compact'",
+      "problem": "The quoted range starts at 350 sites. On the same mass intervals and by the protocol's own definition, the sigma 0.02 run is compact, and more compact than case C. Case C itself is not compact over 500 to 2,000 sites. So compactness here is a property of the chosen interval, and the recorded reason for rejecting sigma 0.02 is not the measured one (Rule 4).",
+      "evidence": "challenge-numerics/compactness.log. p4 (sigma 0.02): 0.599556 to 0.789109 over 1,012 to 3,676 sites (the probe stopped it at 3,676, short of 4,000); 0.537931 to 0.732791 over 500 to 2,000. e2 (case C): 0.537931 to 0.789109 over 1,000 to 4,000; 0.453921 to 0.732791 over 500 to 2,000.",
+      "fix": "Record the actual reasons for preferring sigma 0.01: the probe stopped the sigma 0.02 run at 3,676 sites, short of a fourfold interval from 1,000, and its higher supersaturation lowers the kinetic share. Drop 'not compact' for sigma 0.02, and say in item 2 that case C is compact over 1,000 to 4,000 sites but not over 500 to 2,000."
+    },
+    {
+      "id": "N-S7",
+      "severity": "should-fix",
+      "where": "Item 2 'Loop', v5s-c7's stop (line 86); check R (line 142); item 6 'Probe agreement' (line 117); author's list item 5 (line 33)",
+      "problem": "v5s-c7 stops at the probe's t2, hard-coded, and R refuses it without a start at or after v5o-c7's own t2. Suppose v5o-c7 does not reproduce the probe bit for bit, because the default path moved; item 6 exists to catch that while WP3 is still landing in lk-solver.ts. Its t2 can then move later, the table refuses to assemble, and V5 cannot be read until the stop is re-registered. The protocol also does not say what a bit-level mismatch of an oracle row does to the verdict: stop for diagnosis, or read the new rows.",
+      "evidence": "e2 ends at t2 (tick 259), where its 15-layer cap also stopped it. 17 layers cannot come early: e2's layer pairs arrive 2.53, 2.64 and 2.75 s apart, and the -6 C cfl 0.05 run leads its cfl 0.1 run by 0.25 to 0.52 s per layer pair (challenge-numerics/o1-and-layers.log). v5s-c7 should therefore reach 17 layers near 16.5 s.",
+      "fix": "Stop v5s-c7 at the first update starting at or after 14.648307646109096 s, which is t2 + 0.5 s and about 20 more updates. State that an oracle row that is not bit-identical to its probe run stops the table for diagnosis, and that the rows are read only after a dated plan entry says whether the default path changed."
+    },
+    {
+      "id": "N-N1",
+      "severity": "note",
+      "where": "Tried and rejected, 'The cell-centre start' bullet (line 193): the apothem rule 'moved case C by 1.0 point there'; F5e (line 127)",
+      "problem": "The 1.0 point came from the centre fill's +4.29% mass, not from the aspect. With the top-up start, the apothem rule gives the same floor body at 0.175 um and moves the ratio by 0.0016 points at 0.0875 um, although its start rate differs by 2.3%. The start's detail is forgotten over a fourfold growth, so the start rule is robust at exact mass. F5e is then nearly in-sample: the centre start at the same grid, 0.0163% heavy, should land within about 0.01 points of the top-up row.",
+      "evidence": "challenge-numerics/apothem-topup.log, from the probe's compare.mts (byte-identical copy). At 0.175 um basal: dm 108.03992 against eqarea's 108.04098 um3. At 0.0875 um: basal ratio 1.003768 against 1.003784, prism 0.995216 against 0.995218. f0 is 0.150 against 0.612, and the start rate ratio 0.9697 against 0.9479. At 0.0875 um a +2.87% start mass gave +1.25 points (Table B3), about 0.007 points per 0.0163%.",
+      "fix": "Correct the bullet: with an exact start mass the aspect rule moved case C by under 0.002 points at 0.175 and 0.0875 um (this challenge); keep eqarea. Label F5e's basis as nearly in-sample, or drop F5e (Rule 14)."
+    },
+    {
+      "id": "N-N2",
+      "severity": "note",
+      "where": "Item 3 'Grid' (line 92)",
+      "problem": "No issue found. Doubling the outer extent moved the case C v7 basal ratio by -1.4e-5 relative at 0.175 um and +3.8e-6 at 0.0875 um. Grid sizing and the monopole distance cannot produce a met or unmet reading.",
+      "evidence": "challenge-numerics/extent400.log: dm 108.03950 against 108.04098 um3 at 0.175 um, and 111.90045 against 111.90003 um3 at 0.0875 um.",
+      "fix": "None needed. Optionally cite this beside the grid rule."
+    },
+    {
+      "id": "N-N3",
+      "severity": "note",
+      "where": "Rule 14A answers of O1 and O3 (lines 137, 139)",
+      "problem": "'Would reach the mark unseen' and 'no other check reads the oracle's shape' are inaccurate. On the four probe-known rows, item 6's bit-for-bit match of massBeforeSites, zLayers and rCentral already catches both, and O3 cannot differ from the probe once those match. O1's new coverage is v5s-c7 and any row that is not bit-identical.",
+      "evidence": "Over all eleven probe runs the O1 identity holds to at most 2.08e-13 (p3, cfl 0.05, 716 records; challenge-numerics/o1-and-layers.log), a five-fold margin under 1e-12.",
+      "fix": "Reword both answers to name what item 6 already covers and what each check adds."
+    },
+    {
+      "id": "N-N4",
+      "severity": "note",
+      "where": "Item 2 'Compact' (line 84); O3",
+      "problem": "c/a_c is quantized by layer and ring. One more central ring before the next layer pair would read 0.466 (7 layers, r 7) or 0.529 (9 layers, r 8). The 0.5 bound, 7.6% under the probe's minimum of 0.537931, labels this trajectory and interval rather than the condition.",
+      "evidence": "challenge-numerics/compactness.log.",
+      "fix": "Say so in item 2, beside 'it describes the case and tests nothing'."
+    },
+    {
+      "id": "N-N5",
+      "severity": "note",
+      "where": "Item 3 'Start' (line 91)",
+      "problem": "c = zLayers dx/2 counts outer layers that hold only nuclei. At case C v7's t1 the outer pair is 1.7 s old (box fill 0.926), but at case C v6's t1 it is 0.075 s old (box fill 0.736) and at case A v7's 0.048 s (0.712). Those reported rows therefore start from a longer cylinder than the oracle's filled body. Given N-N1 the effect on the ratio is small, but F5c and F5e inherit it.",
+      "evidence": "challenge-numerics/o1-and-layers.log: e2 has 7 layers from 3.989 s (t1 5.714 s), p5 has 9 layers from 7.290 s (t1 7.365 s), and p1 has 9 layers from 2.938 s (t1 2.986 s). Attached counts from Table A3.",
+      "fix": "Report each row's outer-layer age or box fill at t1 beside its start. The rule does not change."
+    },
+    {
+      "id": "N-N6",
+      "severity": "note",
+      "where": "Item 6, probe agreement for solver-axi rows (line 117)",
+      "problem": "0.1 percentage points is about 1e-3 relative, a thousand times V4's 1e-6 on the same end-time code. The probe's uniform arms reproduced growCrystal to 2.2e-16 relative mass, so an implementation slip of up to 0.1% would pass silently. It cannot move the verdict, but it blunts the check.",
+      "evidence": "V4 protocol item 7: 'A difference above 1e-6 relative is diagnosed'. probe/summary.txt section 0 and probe/selftest.log.",
+      "fix": "Diagnose any difference above 1e-6 relative, as V4 does."
+    },
+    {
+      "id": "N-N7",
+      "severity": "note",
+      "where": "Item 5 'Mark' (line 109) and 'Oracle error estimate' (line 112)",
+      "problem": "The mark takes the oracle as the reference (dm_axi/G - 1), while the estimate takes solver-axi as the reference (G/dm_axi - 1). This is harmless at 1.02, but the two definitions differ by up to a point near the bounds (1/1.1 = 0.909).",
+      "evidence": "Lines 109 and 112.",
+      "fix": "Say once which side 'within 10%' takes as the reference."
+    },
+    {
+      "id": "N-N8",
+      "severity": "note",
+      "where": "Item 5 'a row that does not converge, ends invalid or is refused leaves it unmet'; the six held-out uniform rows at 0.04375 um; item 2's invalid-row clause",
+      "problem": "Every row's convergence is a verdict condition. The held-out uniform-facet rows at 0.04375 um are the largest runs yet on V1b's Newton path. There V4 registered a float64 balance-gap stall signature, applied its remedy to top-terrace rows only, and sent uniform-facet rows back to the author. V5 does not say whether V4's contingency applies. Separately, the WP1b trap row asks the first long growth roster under the policy to say what a run does on the rough-class 'did not converge' throw. The draft's 'a thrown solve ... ends the row as invalid' answers it but does not cite it.",
+      "evidence": "V4 protocol item 3, 'Contingency'. The probe's case C rows at 0.04375 um took 4,516 solves with the balance at most 3.4e-10 (challenge/map-probe.md (b)). Plan, WP1b trap table, row 'A vapor pocket decaying to the smallest doubles in a long growth run'.",
+      "fix": "Add one sentence: a named failure with V4's balance-gap signature on a V5 uniform row returns to the author before any rerun, as V4 item 3 says. Cite the WP1b trap row beside the invalid-row clause."
+    }
+  ],
+  "reExecuted": [
+    "challenge-numerics/class-shares.mjs: oracle demand share by v7 or v6 class over the four V5 intervals and case C over 500 to 2,000 sites, from the probe's per-update records (log class-shares.log)",
+    "challenge-numerics/stepping-equal-start.mjs: p1 against p3 (-6 C) by the draft's fixed-time rule and from an equal start mass (log stepping-equal-start.log); the fixed-time values reproduce probe-audit/stepping-audit.log",
+    "challenge-numerics/o1-and-layers.mjs: the O1 identity over all eleven probe runs and the first time each layer count appears (log o1-and-layers.log)",
+    "challenge-numerics/arith.mjs: the mark's kinetic-resistance sensitivity, the geometric tails of the case C increments, the literal reading against both stepping readings, and per-cell demand by class (log arith.log)",
+    "The probe's compare.mts and v5lib.mts, copied byte for byte (sha256 286fd774... and b766e246...), on case C v7 with the apothem rule and the top-up start at 0.175 and 0.0875 um, both uniform arms (109.8 s; apothem-topup.log, e2-1000-4000-apothem-topup.json)",
+    "The same copy with extentFactor 400 at 0.175 and 0.0875 um, uniform-basal (67.3 s; extent400.log, e2-1000-4000-eqarea-topup-x400.json)",
+    "Compactness of p4 (sigma 0.02) and e2 over 1,000 to 4,000 and 500 to 2,000 sites, and the c/a_c quantization table (compactness.log)",
+    "Exact top-terrace and uniform ratios for case C v7 and v6, read from the probe's cmp JSON",
+    "Read the committed code at HEAD 176329f: core/src/libbrecht.ts (classifyFacet, alphaHKFromPrepared), core/src/surface-policy.ts (the v7 delegation to v6's table, balanceFacetArea), and the solver-cpu/src/lk-solver.ts mode-record counters, which change only in the event mode or under boundaryZeroCrossing 'complete'",
+    "Spot-checked about thirty numbers the draft copies from map-probe.md, derived.log, constants.log, regime-audit.log, shapefactor.log, domain.log and costs; all matched"
+  ],
+  "notChecked": [
+    "No held-out row was run: not v6 or case A at 0.04375 um, not the cfl 0.05 oracle row, not the alphaHK 1 control. No oracle was run at all, so the stepping and domain effects at -8 C remain unmeasured (the equal-start figures are -6 C only, Rule 11).",
+    "No axisymmetric arm built on the oracle's own table (facet law on one-neighbour cells, coefficient one on kinks) exists or was built; where it would read is unknown, presumably between the uniform arm (1.024) and top-terrace (1.125).",
+    "The class shares use the probe's recorded v7 or v6 rate readings (balanceBoundaryState or boundaryState), which the audit tied to the ledgers at 3e-14 to 6.5e-14; the per-class split was not recomputed independently from the solver.",
+    "Code seams, harness wiring, record schemas, evidence pinning, Rule 7 scans, worktree and NAS questions: outside this role.",
+    "The V4 end-time code does not exist yet; whether V5's rows reproduce the probe through it was not testable.",
+    "Costs and F5f were not re-derived beyond the drafter's arithmetic."
+  ]
+}

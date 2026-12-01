@@ -1,0 +1,6 @@
+case C v7 (e2-v7-m8-s10-n48, ticks 123..259): demand by class basal 29.62%, prism 43.64%, inhibited 0.00%, rough 26.74%; time-mean boundary cells basal 331.1, prism 402.4, inhibited 95.0, rough 68.8; per-update rough share 0.00% to 67.18%
+case C v6 (p5-v6-m8-s10-n48, ticks 108..224): demand by class basal 26.59%, prism 30.87%, inhibited 0.00%, rough 42.54%; time-mean boundary cells basal 286.6, prism 295.2, inhibited 142.9, rough 136.1; per-update rough share 16.96% to 60.89%
+case A v7 (p1-v7-m6-s906-n48, ticks 71..157): demand by class basal 21.73%, prism 25.97%, inhibited 0.00%, rough 52.30%; time-mean boundary cells basal 99.3, prism 204.3, inhibited 139.5, rough 119.5; per-update rough share 29.78% to 71.65%
+case A v6 (p2-v6-m6-s906-n48, ticks 66..141): demand by class basal 16.99%, prism 18.19%, inhibited 0.00%, rough 64.81%; time-mean boundary cells basal 83.5, prism 107.7, inhibited 156.1, rough 204.7; per-update rough share 54.02% to 80.82%
+case C v7 [500,2000] (e2-v7-m8-s10-n48, ticks 79..185): demand by class basal 30.68%, prism 36.95%, inhibited 0.00%, rough 32.37%; time-mean boundary cells basal 212.4, prism 215.6, inhibited 74.3, rough 53.7; per-update rough share 0.00% to 67.93%
+node v24.13.1

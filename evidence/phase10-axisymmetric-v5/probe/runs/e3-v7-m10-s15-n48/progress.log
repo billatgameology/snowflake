@@ -1,0 +1,9 @@
+2026-12-01T14:35:47.735Z start policy=balance-hv-facet-v7 T=-10 sigma=0.015 N=48 dx=0.35 hexRadius=23 zHalf=23
+2026-12-01T14:36:17.918Z tick=14 t=4.2602e-1 attached=31 layers=1 r=3 c/a_circ=0.142 sweeps=2898 wall=30s
+2026-12-01T14:36:50.882Z tick=30 t=8.4475e-1 attached=55 layers=3 r=4 c/a_circ=0.333 sweeps=3295 wall=63s
+2026-12-01T14:37:22.149Z tick=40 t=1.1701e+0 attached=129 layers=3 r=4 c/a_circ=0.333 sweeps=2774 wall=94s
+2026-12-01T14:37:53.290Z tick=55 t=1.6476e+0 attached=195 layers=3 r=5 c/a_circ=0.272 sweeps=2930 wall=126s
+2026-12-01T14:38:26.154Z tick=69 t=2.1173e+0 attached=255 layers=3 r=5 c/a_circ=0.272 sweeps=2588 wall=158s
+2026-12-01T14:38:58.018Z tick=79 t=2.4519e+0 attached=303 layers=3 r=6 c/a_circ=0.231 sweeps=2479 wall=190s
+2026-12-01T14:39:29.675Z tick=89 t=2.8277e+0 attached=461 layers=5 r=6 c/a_circ=0.384 sweeps=1957 wall=222s
+2026-12-01T14:40:01.085Z tick=100 t=3.2874e+0 attached=575 layers=5 r=7 c/a_circ=0.333 sweeps=2260 wall=253s

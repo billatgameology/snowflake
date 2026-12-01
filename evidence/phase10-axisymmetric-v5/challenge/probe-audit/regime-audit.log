@@ -1,0 +1,9 @@
+case C v7 at t1: volume 37.1963 um3, sphere radius 2.0708 um, X0 0.14351 um; kinetic share basal 0.3402, prism 0.3449, constant 1 0.0648; rate ratio constant-1 over M1: basal 1.4174, prism 1.4276
+case C v7 at t2: volume 148.6746 um3, sphere radius 3.2864 um, X0 0.14351 um; kinetic share basal 0.2994, prism 0.3038, constant 1 0.0418; rate ratio constant-1 over M1: basal 1.3675, prism 1.3764
+case C v6 at t1: volume 37.1589 um3, sphere radius 2.0701 um, X0 0.14351 um; kinetic share basal 0.3402, prism 0.3450, constant 1 0.0648; rate ratio constant-1 over M1: basal 1.4174, prism 1.4277
+case C v6 at t2: volume 149.0512 um3, sphere radius 3.2891 um, X0 0.14351 um; kinetic share basal 0.2993, prism 0.3038, constant 1 0.0418; rate ratio constant-1 over M1: basal 1.3675, prism 1.3763
+case A v7 at t1: volume 18.8543 um3, sphere radius 1.6511 um, X0 0.14298 um; kinetic share basal 0.2180, prism 0.3394, constant 1 0.0797; rate ratio constant-1 over M1: basal 1.1769, prism 1.3931
+case A v7 at t2: volume 74.6415 um3, sphere radius 2.6119 um, X0 0.14298 um; kinetic share basal 0.1819, prism 0.2962, constant 1 0.0519; rate ratio constant-1 over M1: basal 1.1589, prism 1.3472
+case A v6 at t1: volume 18.6282 um3, sphere radius 1.6445 um, X0 0.14298 um; kinetic share basal 0.2184, prism 0.3398, constant 1 0.0800; rate ratio constant-1 over M1: basal 1.1771, prism 1.3936
+case A v6 at t2: volume 75.0344 um3, sphere radius 2.6165 um, X0 0.14298 um; kinetic share basal 0.1818, prism 0.2961, constant 1 0.0518; rate ratio constant-1 over M1: basal 1.1588, prism 1.3470
+node v24.13.1

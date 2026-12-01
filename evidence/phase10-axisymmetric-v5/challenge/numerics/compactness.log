@@ -1,0 +1,15 @@
+c/a_c (oracle.mts cOverCirc) over mass intervals, first record >= m1 to first record >= m2 (or the run end); probe runs read only
+p4-v7-m8-s20-n48 [1000, 4000] records 97 c/a_c min 0.599556 max 0.789109 mass first 1012.5 last 3676.2 reached m2: false
+p4-v7-m8-s20-n48 [500, 2000] records 78 c/a_c min 0.537931 max 0.732791 mass first 504.1 last 2022.5 reached m2: true
+e2-v7-m8-s10-n48 [1000, 4000] records 137 c/a_c min 0.537931 max 0.789109 mass first 1001.8 last 4004.1 reached m2: true
+e2-v7-m8-s10-n48 [500, 2000] records 107 c/a_c min 0.453921 max 0.732791 mass first 505.8 last 2015.4 reached m2: true
+zLayers 7 r 6 c/a_c 0.537931
+zLayers 7 r 7 c/a_c 0.466321
+zLayers 9 r 7 c/a_c 0.599556
+zLayers 9 r 8 c/a_c 0.529107
+zLayers 11 r 8 c/a_c 0.646686
+zLayers 11 r 9 c/a_c 0.578680
+zLayers 13 r 9 c/a_c 0.683895
+zLayers 13 r 10 c/a_c 0.618814
+zLayers 15 r 9 c/a_c 0.789109
+node v24.13.1

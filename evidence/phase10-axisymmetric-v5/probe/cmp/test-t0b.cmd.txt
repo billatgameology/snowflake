@@ -1,0 +1,1 @@
+node compare.mts --run runs/t0-v7-m6-s906-n48 --tick1 70 --tick2 91 --hs 0.175 --rules eqarea --out cmp/test-t0b

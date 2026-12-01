@@ -1,0 +1,31 @@
+# rerun 2026-12-01T08:21:45-08:00 node v24.13.1: node C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/v5-probe/oraclecmp.mts <p1> <p3> <times>
+## case A interval, times as in stepping.log
+A C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p1-v7-m6-s906-n48 (balance-hv-facet-v7, N 48, cfl 0.1); last t 20.968873497764605
+B C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p3-v7-m6-s906-n48-c05 (balance-hv-facet-v7, N 48, cfl 0.05); last t 20.55583072125025
+  t 2.986444: A geometric 507.781 demand 523.517 | B geometric 531.383 demand 531.472 | B/A geometric 1.0465
+  t 7.586916: A geometric 2010.228 demand 2075.263 | B geometric 2086.637 demand 2103.865 | B/A geometric 1.0380
+  growth 2.986444..7.586916: A geometric 1502.447 demand 1551.747; B geometric 1555.254 demand 1572.393; B/A geometric 1.0351, demand 1.0133
+## case A interval, exact t1 t2 of p1
+A C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p1-v7-m6-s906-n48 (balance-hv-facet-v7, N 48, cfl 0.1); last t 20.968873497764605
+B C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p3-v7-m6-s906-n48-c05 (balance-hv-facet-v7, N 48, cfl 0.05); last t 20.55583072125025
+  t 2.986444077552193: A geometric 507.781 demand 523.517 | B geometric 531.383 demand 531.472 | B/A geometric 1.0465
+  t 7.586916194700555: A geometric 2010.228 demand 2075.263 | B geometric 2086.637 demand 2103.865 | B/A geometric 1.0380
+  growth 2.986444077552193..7.586916194700555: A geometric 1502.447 demand 1551.747; B geometric 1555.254 demand 1572.393; B/A geometric 1.0351, demand 1.0133
+## case C window, times as in stepping.log
+A C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p1-v7-m6-s906-n48 (balance-hv-facet-v7, N 48, cfl 0.1); last t 20.968873497764605
+B C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p3-v7-m6-s906-n48-c05 (balance-hv-facet-v7, N 48, cfl 0.05); last t 20.55583072125025
+  t 5.714469: A geometric 1302.943 demand 1347.433 | B geometric 1357.232 demand 1367.756 | B/A geometric 1.0417
+  t 14.148308: A geometric 5266.740 demand 5430.693 | B geometric 5430.066 demand 5495.093 | B/A geometric 1.0310
+  growth 5.714469..14.148308: A geometric 3963.797 demand 4083.260; B geometric 4072.834 demand 4127.337; B/A geometric 1.0275, demand 1.0108
+## case C window, exact t1 t2 of e2
+A C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p1-v7-m6-s906-n48 (balance-hv-facet-v7, N 48, cfl 0.1); last t 20.968873497764605
+B C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p3-v7-m6-s906-n48-c05 (balance-hv-facet-v7, N 48, cfl 0.05); last t 20.55583072125025
+  t 5.714469007113987: A geometric 1302.943 demand 1347.433 | B geometric 1357.232 demand 1367.756 | B/A geometric 1.0417
+  t 14.148307646109096: A geometric 5266.740 demand 5430.693 | B geometric 5430.066 demand 5495.093 | B/A geometric 1.0310
+  growth 5.714469007113987..14.148307646109096: A geometric 3963.797 demand 4083.260; B geometric 4072.834 demand 4127.337; B/A geometric 1.0275, demand 1.0108
+## case B interval as in stepping.log
+A C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p1-v7-m6-s906-n48 (balance-hv-facet-v7, N 48, cfl 0.1); last t 20.968873497764605
+B C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p3-v7-m6-s906-n48-c05 (balance-hv-facet-v7, N 48, cfl 0.05); last t 20.55583072125025
+  t 2.986444: A geometric 507.781 demand 523.517 | B geometric 531.383 demand 531.472 | B/A geometric 1.0465
+  t 11.921979: A geometric 4025.423 demand 4159.878 | B geometric 4160.023 demand 4207.861 | B/A geometric 1.0334
+  growth 2.986444..11.921979: A geometric 3517.642 demand 3636.361; B geometric 3628.640 demand 3676.390; B/A geometric 1.0316, demand 1.0110

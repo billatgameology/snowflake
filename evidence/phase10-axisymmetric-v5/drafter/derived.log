@@ -1,0 +1,23 @@
+float64 bound: |1.1 - 1| = 0.10000000000000009 <= 0.1 ? false; |0.9 - 1| = 0.09999999999999998 <= 0.1 ? true
+clip/demand case C v7 3.4908%, case A v7 3.7695%
+partial / m1 at t1: case C v7 17.84%; case C v6 15.96%; case A v7 23.00%; case A v6 17.68%
+case C v7 b: 0.35 below 0.04375 by 10.95%; increments 5.7113, 3.4618, 2.0405; orders 0.722, 0.763; oracle error estimate -2.3618%
+case C v7 p: 0.35 below 0.04375 by 10.95%; increments 5.6688, 3.4324, 2.0211; orders 0.724, 0.764; oracle error estimate -1.5195%
+F5b: below 0.90 at 0.35 needs x > 1.3392% (basal), 0.4673% (prism); 0.04375 <= 1.02 needs x >= 0.4107% (basal); >= 0.95 needs x <= 6.8873% (prism)
+  at x 0.02: 0.35 0.8942 / 0.8865; 0.04375 1.0041 / 0.9955
+  at x 0.0275: 0.35 0.8876 / 0.8800; 0.04375 0.9968 / 0.9883
+  at x 0.04: 0.35 0.8770 / 0.8694; 0.04375 0.9848 / 0.9764
+case C v6 basal: values 1.035878, 1.108671, 1.149899; increments 7.2793, 4.1228 points; ratio 0.5664; next by ratio 1.1732; next if repeated 1.1911; range 1.15 to 1.2 admits next increments 0.0101 to 5.0101 points
+case C v6 prism: values 1.026633, 1.099046, 1.139969; increments 7.2413, 4.0923 points; ratio 0.5651; next by ratio 1.1631; next if repeated 1.1809; range 1.15 to 1.2 admits next increments 1.0031 to 6.0031 points
+case A v6 basal: values 1.210598, 1.31497, 1.37105; increments 10.4372, 5.6080 points; ratio 0.5373; next by ratio 1.4012; next if repeated 1.4271; range 1.38 to 1.44 admits next increments 0.8950 to 6.8950 points
+case A v6 prism: values 0.979883, 1.069581, 1.116981; increments 8.9698, 4.7400 points; ratio 0.5284; next by ratio 1.1420; next if repeated 1.1644; range 1.12 to 1.17 admits next increments 0.3019 to 5.3019 points
+case A v7 basal (topup): values 0.990012, 1.060374, 1.107921; increments 7.0362, 4.7547 points; ratio 0.6757; next by ratio 1.1401; next if repeated 1.1555; range 1.13 to 1.15 admits next increments 2.2079 to 4.2079 points
+case A v7 prism (topup): values 0.805992, 0.866648, 0.905873; increments 6.0656, 3.9225 points; ratio 0.6467; next by ratio 0.9312; next if repeated 0.9451; range 0.92 to 0.94 admits next increments 1.4127 to 3.4127 points
+case A v7 centre 0.0875 minus topup: basal 1.2521, prism 1.0174 points (start +2.8739%)
+centre minus topup (basal), points: C v7 0.35 1.1768; C v7 0.175 -1.7512; C v6 0.35 3.0357; A v7 0.35 -1.8129; A v6 0.35 5.0548; A v6 0.175 1.2363
+oracle walls sum 2284.0 s; v5s-c7 estimate 1209 to 1489 s
+measured topup rows 2110.0 s; control (a) 12.8 s
+roster before control (b): 8877 to 9367 s = 2.47 to 2.60 core-hours; with control (b) at 1800 s: 3.10
+check 11: V1-V3 147.3 s + V1b 295.8 s + V4 nine coarse 335.4 s = 778.5 s
+V4 four finest rows: 1.27 to 1.37 core-hours
+node v24.13.1

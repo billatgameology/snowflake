@@ -1,0 +1,12 @@
+T -6 sigma 0.00906 R 1 um: basal s 0.2440% alphaHK 0.388 kinetic share 0.269; prism s 0.3591% alphaHK 0.218 kinetic share 0.396
+T -6 sigma 0.00906 R 1.5 um: basal s 0.2055% alphaHK 0.325 kinetic share 0.227; prism s 0.3166% alphaHK 0.177 kinetic share 0.349
+T -6 sigma 0.00906 R 2 um: basal s 0.1828% alphaHK 0.283 kinetic share 0.202; prism s 0.2903% alphaHK 0.152 kinetic share 0.320
+T -6 sigma 0.00906 R 3 um: basal s 0.1564% alphaHK 0.228 kinetic share 0.173; prism s 0.2579% alphaHK 0.120 kinetic share 0.285
+T -8 sigma 0.02 R 1 um: basal s 0.6104% alphaHK 0.327 kinetic share 0.305; prism s 0.6169% alphaHK 0.322 kinetic share 0.308
+T -8 sigma 0.02 R 1.5 um: basal s 0.5224% alphaHK 0.271 kinetic share 0.261; prism s 0.5286% alphaHK 0.266 kinetic share 0.264
+T -8 sigma 0.02 R 2 um: basal s 0.4697% alphaHK 0.234 kinetic share 0.235; prism s 0.4758% alphaHK 0.230 kinetic share 0.238
+T -8 sigma 0.02 R 3 um: basal s 0.4073% alphaHK 0.187 kinetic share 0.204; prism s 0.4130% alphaHK 0.184 kinetic share 0.206
+T -8 sigma 0.01 R 1 um: basal s 0.4209% alphaHK 0.197 kinetic share 0.421; prism s 0.4259% alphaHK 0.193 kinetic share 0.426
+T -8 sigma 0.01 R 1.5 um: basal s 0.3733% alphaHK 0.161 kinetic share 0.373; prism s 0.3782% alphaHK 0.157 kinetic share 0.378
+T -8 sigma 0.01 R 2 um: basal s 0.3436% alphaHK 0.137 kinetic share 0.344; prism s 0.3483% alphaHK 0.134 kinetic share 0.348
+T -8 sigma 0.01 R 3 um: basal s 0.3068% alphaHK 0.108 kinetic share 0.307; prism s 0.3114% alphaHK 0.106 kinetic share 0.311

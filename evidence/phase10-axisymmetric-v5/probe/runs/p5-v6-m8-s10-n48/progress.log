@@ -1,0 +1,25 @@
+2026-12-01T14:50:55.146Z start policy=aggregate-hv-g1h1-v6 T=-8 sigma=0.01 N=48 dx=0.35 hexRadius=23 zHalf=23
+2026-12-01T14:51:27.642Z tick=16 t=1.3691e+0 attached=67 layers=3 r=3 c/a_circ=0.427 sweeps=2446 wall=33s
+2026-12-01T14:52:00.545Z tick=33 t=2.3719e+0 attached=117 layers=3 r=4 c/a_circ=0.333 sweeps=2989 wall=65s
+2026-12-01T14:52:31.512Z tick=44 t=3.0328e+0 attached=189 layers=5 r=4 c/a_circ=0.554 sweeps=1815 wall=96s
+2026-12-01T14:53:02.344Z tick=55 t=3.7603e+0 attached=257 layers=5 r=4 c/a_circ=0.554 sweeps=2844 wall=127s
+2026-12-01T14:53:34.573Z tick=67 t=4.5474e+0 attached=341 layers=5 r=5 c/a_circ=0.454 sweeps=2663 wall=159s
+2026-12-01T14:54:05.345Z tick=78 t=5.2955e+0 attached=493 layers=7 r=5 c/a_circ=0.635 sweeps=2272 wall=190s
+2026-12-01T14:54:35.997Z tick=89 t=6.1067e+0 attached=619 layers=7 r=6 c/a_circ=0.538 sweeps=2369 wall=221s
+2026-12-01T14:55:06.779Z tick=101 t=6.9286e+0 attached=727 layers=7 r=6 c/a_circ=0.538 sweeps=1434 wall=252s
+2026-12-01T14:55:37.042Z tick=111 t=7.6706e+0 attached=901 layers=9 r=6 c/a_circ=0.692 sweeps=2232 wall=282s
+2026-12-01T14:56:10.061Z tick=123 t=8.6268e+0 attached=1119 layers=9 r=7 c/a_circ=0.600 sweeps=2248 wall=315s
+2026-12-01T14:56:40.620Z tick=135 t=9.5216e+0 attached=1317 layers=9 r=7 c/a_circ=0.600 sweeps=2003 wall=345s
+2026-12-01T14:57:10.737Z tick=146 t=1.0393e+1 attached=1485 layers=11 r=7 c/a_circ=0.733 sweeps=2111 wall=376s
+2026-12-01T14:57:43.349Z tick=157 t=1.1303e+1 attached=1829 layers=11 r=8 c/a_circ=0.647 sweeps=1994 wall=408s
+2026-12-01T14:58:13.650Z tick=169 t=1.2260e+1 attached=2051 layers=11 r=8 c/a_circ=0.647 sweeps=1504 wall=439s
+2026-12-01T14:58:46.179Z tick=182 t=1.3335e+1 attached=2279 layers=11 r=8 c/a_circ=0.647 sweeps=1547 wall=471s
+2026-12-01T14:59:17.856Z tick=193 t=1.4267e+1 attached=2723 layers=13 r=9 c/a_circ=0.684 sweeps=1688 wall=503s
+2026-12-01T14:59:49.443Z tick=205 t=1.5289e+1 attached=3115 layers=13 r=9 c/a_circ=0.684 sweeps=1430 wall=534s
+2026-12-01T15:00:22.148Z tick=217 t=1.6324e+1 attached=3319 layers=13 r=9 c/a_circ=0.684 sweeps=1592 wall=567s
+2026-12-01T15:00:52.158Z tick=228 t=1.7275e+1 attached=3463 layers=13 r=9 c/a_circ=0.684 sweeps=1472 wall=597s
+2026-12-01T15:01:24.127Z tick=240 t=1.8328e+1 attached=4249 layers=15 r=10 c/a_circ=0.714 sweeps=1454 wall=629s
+2026-12-01T15:01:54.495Z tick=251 t=1.9319e+1 attached=4629 layers=15 r=10 c/a_circ=0.714 sweeps=1336 wall=659s
+2026-12-01T15:02:25.143Z tick=262 t=2.0305e+1 attached=4821 layers=15 r=10 c/a_circ=0.714 sweeps=1362 wall=690s
+2026-12-01T15:02:56.498Z tick=273 t=2.1277e+1 attached=4929 layers=15 r=10 c/a_circ=0.714 sweeps=1358 wall=721s
+2026-12-01T15:03:15.771Z end stop=max-layers tick=279 t=21.810452975640356 attached=5457 wall=740.6s

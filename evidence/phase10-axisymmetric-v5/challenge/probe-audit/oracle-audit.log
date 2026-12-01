@@ -1,0 +1,82 @@
+
+=== case C v7: runs/e2-v7-m8-s10-n48 (balance-hv-facet-v7, T -8, sigma 0.01, N 48, cfl 0.1); records 259, with shape 259
+  ticks consecutive from 1: true; tBefore(k+1) == tBefore(k) + dt(k) exactly: true (max gap 0); mass non-decreasing: true
+  over all 259 records: max |attached+partial - (seed+fillLedger+holeDeficit)| / rhs = 8.104e-14; max |d(fillLedger+clipped) - demandRate*dt| / (demandRate*dt) = 2.913e-12; max residual 1.009e-10, max divergence 1.000e-7
+  t1: tick 123 (index 122), tBefore 5.714469007113987 s, mass 1001.7631551330708 sites (previous record's mass 988.573059435014); t2: tick 259, tBefore 14.148307646109096 s, mass 4004.0720927041934 sites (previous 3976.531266661809)
+  dt 8.433838638995109 s; geometric growth 3002.3089375711224 sites = 111.47825035142019 um3 (m1 37.19630661696604 um3, m2 148.6745569683862 um3; site volume 3.71308391872578e-20 m3 [compare.mts], 3.71308391872578e-20 [driver])
+  demand integral 3103.734010549134 sites (ledger) vs 3103.7340105493354 (sum rate*dt), rel diff 6.491e-14; = 115.2442484257226 um3
+  placed fill 2995.3899677497766 sites = 111.22134319564229 um3; clipped 108.344042799358 sites; hole-fill deficit 6.91896982115147 sites over 78 hole fills; geometric - (placed + hole) = 1.942e-10 sites
+  geometric/demand 0.9673215962987541; geometric/placed 1.002309872803154; updates 136 (91 with attachment), sweeps 233869, relaxation 491.7 s
+  shape t1: layers 7, r 6 (rMax 6), central cells 121 of 127, box fill 0.9257592800899888, c/a_c 0.537931295557488 (recomputed 0.537931295557488), attached 823, partial 178.7631551330707
+  shape t2: layers 15, r 9 (rMax 9), central cells 271 of 271, box fill 0.8696186961869619, c/a_c 0.7891094518108812 (recomputed 0.7891094518108812), attached 3535, partial 469.07209270419355
+  c/a_c over ticks 123..259 inclusive: min 0.537931295557488 (tick 123), max 0.7891094518108812 (tick 259); excluding t2: 0.537931295557488 to 0.76426525662788; recompute max diff 0; c/a_p 0.6211495565912797 to 0.9111851088461806
+  compare.mts t1 line: c 1.2249999999999999 um, R_eq 2.021394636431678 um, c/R_eq 0.6060172407316092, c/a_p 0.6363636363636364, "c/a_c" from the central count 0.5511070751355519
+  to t2: contact false, max layers 15, max divergence 1.0000e-7, max residual 1.0085e-10, max sweeps 3875
+  wall: end of update before t2 873.0 s; t2's relaxation done 877.0 s; record t2 written 877.0 s; updates to t2 inclusive 259, sweeps 496775; run stop max-layers at wall 877.0 s, last tick 259
+  cmp/e2-1000-4000-A.json: tick1 123 (same), tick2 259 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.244248426 vs 115.244248426 um3), clip12 equal, hole12 equal
+  cmp/e2-1000-4000-B.json: tick1 123 (same), tick2 259 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.244248426 vs 115.244248426 um3), clip12 equal, hole12 equal
+  cmp/e2-1000-4000-C.json: tick1 123 (same), tick2 259 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.244248426 vs 115.244248426 um3), clip12 equal, hole12 equal
+  cmp/e2-1000-4000-E.json: tick1 123 (same), tick2 259 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.244248426 vs 115.244248426 um3), clip12 equal, hole12 equal
+  cmp/e2-1000-4000-F-uniform-basal.json: tick1 123 (same), tick2 259 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.244248426 vs 115.244248426 um3), clip12 equal, hole12 equal
+  cmp/e2-1000-4000-F-uniform-prism.json: tick1 123 (same), tick2 259 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.244248426 vs 115.244248426 um3), clip12 equal, hole12 equal
+  cmp/e2-1000-4000-F-top-terrace.json: tick1 123 (same), tick2 259 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.244248426 vs 115.244248426 um3), clip12 equal, hole12 equal
+
+=== case C v6: runs/p5-v6-m8-s10-n48 (aggregate-hv-g1h1-v6, T -8, sigma 0.01, N 48, cfl 0.1); records 279, with shape 279
+  ticks consecutive from 1: true; tBefore(k+1) == tBefore(k) + dt(k) exactly: true (max gap 0); mass non-decreasing: true
+  over all 279 records: max |attached+partial - (seed+fillLedger+holeDeficit)| / rhs = 6.376e-14; max |d(fillLedger+clipped) - demandRate*dt| / (demandRate*dt) = 3.185e-12; max residual 1.306e-10, max divergence 1.000e-7
+  t1: tick 108 (index 107), tBefore 7.365037011564347 s, mass 1000.755896542897 sites (previous record's mass 983.7335759299365); t2: tick 224, tBefore 16.842797506370793 s, mass 4014.215431194841 sites (previous 3980.6014299884755)
+  dt 9.477760494806446 s; geometric growth 3013.459534651944 sites = 111.89228137847007 um3 (m1 37.15890626023431 um3, m2 149.0511876387044 um3; site volume 3.71308391872578e-20 m3 [compare.mts], 3.71308391872578e-20 [driver])
+  demand integral 3116.0456287054762 sites (ledger) vs 3116.045628705622 (sum rate*dt), rel diff 4.685e-14; = 115.70138913962067 um3
+  placed fill 3012.1426198564727 sites = 111.84338322697609 um3; clipped 103.90300884900319 sites; hole-fill deficit 1.316914795324325 sites over 18 hole fills; geometric - (placed + hole) = 1.469e-10 sites
+  geometric/demand 0.9670781155742735; geometric/placed 1.0004372020059045; updates 116 (72 with attachment), sweeps 200402, relaxation 313.2 s
+  shape t1: layers 9, r 6 (rMax 6), central cells 127 of 127, box fill 0.7357830271216098, c/a_c 0.691625951431056 (recomputed 0.691625951431056), attached 841, partial 159.75589654289695
+  shape t2: layers 13, r 9 (rMax 9), central cells 271 of 271, box fill 0.9693443088277036, c/a_c 0.6838948582360971 (recomputed 0.6838948582360971), attached 3415, partial 599.215431194841
+  c/a_c over ticks 108..224 inclusive: min 0.5995560487738422 (tick 118), max 0.76426525662788 (tick 189); excluding t2: 0.5995560487738422 to 0.76426525662788; recompute max diff 0; c/a_p 0.6923076923076923 to 0.88249750329277
+  compare.mts t1 line: c 1.575 um, R_eq 2.070905513359377 um, c/R_eq 0.7605368713539566, c/a_p 0.7986208584745025, "c/a_c" from the central count 0.691625951431056
+  to t2: contact false, max layers 13, max divergence 9.9996e-8, max residual 9.4709e-11, max sweeps 3791
+  wall: end of update before t2 583.0 s; t2's relaxation done 586.2 s; record t2 written 586.2 s; updates to t2 inclusive 224, sweeps 436200; run stop max-layers at wall 740.6 s, last tick 279
+  cmp/p5-1000-4000-A.json: tick1 108 (same), tick2 224 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.701389140 vs 115.701389140 um3), clip12 equal, hole12 equal
+  cmp/p5-1000-4000-B.json: tick1 108 (same), tick2 224 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.701389140 vs 115.701389140 um3), clip12 equal, hole12 equal
+  cmp/p5-1000-4000-C.json: tick1 108 (same), tick2 224 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.701389140 vs 115.701389140 um3), clip12 equal, hole12 equal
+  cmp/p5-1000-4000-E.json: tick1 108 (same), tick2 224 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 115.701389140 vs 115.701389140 um3), clip12 equal, hole12 equal
+
+=== case A v7: runs/p1-v7-m6-s906-n48 (balance-hv-facet-v7, T -6, sigma 0.00906, N 48, cfl 0.1); records 364, with shape 364
+  ticks consecutive from 1: true; tBefore(k+1) == tBefore(k) + dt(k) exactly: true (max gap 0); mass non-decreasing: true
+  over all 364 records: max |attached+partial - (seed+fillLedger+holeDeficit)| / rhs = 1.468e-13; max |d(fillLedger+clipped) - demandRate*dt| / (demandRate*dt) = 6.158e-12; max residual 1.352e-10, max divergence 1.000e-7
+  t1: tick 71 (index 70), tBefore 2.986444077552193 s, mass 507.78093861356933 sites (previous record's mass 495.7366900303386); t2: tick 157, tBefore 7.586916194700555 s, mass 2010.228001125055 sites (previous 1987.634712886539)
+  dt 4.600472117148362 s; geometric growth 1502.4470625114857 sites = 55.78712026548183 um3 (m1 18.854332374015268 um3, m2 74.6414526394971 um3; site volume 3.71308391872578e-20 m3 [compare.mts], 3.71308391872578e-20 [driver])
+  demand integral 1551.7465914941736 sites (ledger) vs 1551.7465914942272 (sum rate*dt), rel diff 3.458e-14; = 57.61765314814559 um3
+  placed fill 1493.2536270155786 sites = 55.44576029050489 um3; clipped 58.49296447859518 sites; hole-fill deficit 9.193435495851642 sites over 52 hole fills; geometric - (placed + hole) = 5.548e-11 sites
+  geometric/demand 0.968229652152664; geometric/placed 1.0061566470220342; updates 86 (53 with attachment), sweeps 168398, relaxation 251.1 s
+  shape t1: layers 9, r 4 (rMax 4), central cells 61 of 61, box fill 0.7122040072859745, c/a_c 0.9979487157886733 (recomputed 0.9979487157886733), attached 391, partial 116.78093861356935
+  shape t2: layers 15, r 6 (rMax 6), central cells 127 of 127, box fill 0.9097112860892388, c/a_c 1.15270991905176 (recomputed 1.15270991905176), attached 1733, partial 277.2280011250549
+  c/a_c over ticks 71..157 inclusive: min 0.8170571691028833 (tick 79), max 1.1801936887041646 (tick 115); excluding t2: 0.8170571691028833 to 1.1801936887041646; recompute max diff 0; c/a_p 0.9434563530497265 to 1.3627702877384937
+  compare.mts t1 line: c 1.575 um, R_eq 1.4352360730972693 um, c/R_eq 1.097380444598997, c/a_p 1.1523319193960637, "c/a_c" from the central count 0.9979487157886733
+  to t2: contact false, max layers 15, max divergence 9.9995e-8, max residual 6.0006e-11, max sweeps 3847
+  wall: end of update before t2 425.1 s; t2's relaxation done 427.5 s; record t2 written 427.5 s; updates to t2 inclusive 157, sweeps 322775; run stop domain-contact at wall 1055.7 s, last tick 364
+  cmp/p1-500-2000-A.json: tick1 71 (same), tick2 157 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 57.617653148 vs 57.617653148 um3), clip12 equal, hole12 equal
+  cmp/p1-500-2000-B.json: tick1 71 (same), tick2 157 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 57.617653148 vs 57.617653148 um3), clip12 equal, hole12 equal
+  cmp/p1-500-2000-C.json: tick1 71 (same), tick2 157 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 57.617653148 vs 57.617653148 um3), clip12 equal, hole12 equal
+  cmp/p1-500-2000-D.json: tick1 71 (same), tick2 157 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 57.617653148 vs 57.617653148 um3), clip12 equal, hole12 equal
+  cmp/p1-500-2000-E.json: tick1 71 (same), tick2 157 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 57.617653148 vs 57.617653148 um3), clip12 equal, hole12 equal
+
+=== case A v6: runs/p2-v6-m6-s906-n48 (aggregate-hv-g1h1-v6, T -6, sigma 0.00906, N 48, cfl 0.1); records 373, with shape 373
+  ticks consecutive from 1: true; tBefore(k+1) == tBefore(k) + dt(k) exactly: true (max gap 0); mass non-decreasing: true
+  over all 373 records: max |attached+partial - (seed+fillLedger+holeDeficit)| / rhs = 7.344e-14; max |d(fillLedger+clipped) - demandRate*dt| / (demandRate*dt) = 3.270e-12; max residual 1.977e-10, max divergence 1.000e-7
+  t1: tick 66 (index 65), tBefore 4.189273994944414 s, mass 501.6905741618383 sites (previous record's mass 489.6854546926474); t2: tick 141, tBefore 9.70180061500935 s, mass 2020.8111518550434 sites (previous 1993.8015570475386)
+  dt 5.5125266200649365 s; geometric growth 1519.1205776932052 sites = 56.40622187638057 um3 (m1 18.628192030966254 um3, m2 75.03441390734683 um3; site volume 3.71308391872578e-20 m3 [compare.mts], 3.71308391872578e-20 [driver])
+  demand integral 1571.1178644846989 sites (ledger) vs 1571.1178644847457 (sum rate*dt), rel diff 2.981e-14; = 58.336924770409254 um3
+  placed fill 1518.300552793537 sites = 56.37577366370145 um3; clipped 52.81731169116172 sites; hole-fill deficit 0.8200248996204578 sites over 12 hole fills; geometric - (placed + hole) = 4.775e-11 sites
+  geometric/demand 0.9669042737232525; geometric/placed 1.000540093921562; updates 75 (49 with attachment), sweeps 154653, relaxation 223.2 s
+  shape t1: layers 7, r 5 (rMax 5), central cells 85 of 91, box fill 0.6483516483516484, c/a_c 0.6354889093022426 (recomputed 0.6354889093022426), attached 413, partial 88.69057416183827
+  shape t2: layers 15, r 7 (rMax 7), central cells 169 of 169, box fill 0.7072978303747535, c/a_c 0.9992600812897369 (recomputed 0.9992600812897369), attached 1793, partial 227.81115185504342
+  c/a_c over ticks 66..141 inclusive: min 0.6354889093022426 (tick 66), max 0.9992600812897369 (tick 140); excluding t2: 0.6354889093022426 to 0.9992600812897369; recompute max diff 0; c/a_p 0.7337993857053429 to 1.1538461538461537
+  compare.mts t1 line: c 1.2249999999999999 um, R_eq 1.6942125196650226 um, c/R_eq 0.7230497861284871, c/a_p 0.7592566023652966, "c/a_c" from the central count 0.6575355056394069
+  to t2: contact false, max layers 15, max divergence 9.9992e-8, max residual 6.1904e-11, max sweeps 3767
+  wall: end of update before t2 390.5 s; t2's relaxation done 393.3 s; record t2 written 393.3 s; updates to t2 inclusive 141, sweeps 296949; run stop domain-contact at wall 969.1 s, last tick 373
+  cmp/p2-500-2000-A.json: tick1 66 (same), tick2 141 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 58.336924770 vs 58.336924770 um3), clip12 equal, hole12 equal
+  cmp/p2-500-2000-B.json: tick1 66 (same), tick2 141 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 58.336924770 vs 58.336924770 um3), clip12 equal, hole12 equal
+  cmp/p2-500-2000-C.json: tick1 66 (same), tick2 141 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 58.336924770 vs 58.336924770 um3), clip12 equal, hole12 equal
+  cmp/p2-500-2000-E.json: tick1 66 (same), tick2 141 (same), t1 equal, t2 equal, m1 equal, m2 equal, dmOracle equal, dmDemand equal (mine ledger 58.336924770 vs 58.336924770 um3), clip12 equal, hole12 equal
+
+node v24.13.1

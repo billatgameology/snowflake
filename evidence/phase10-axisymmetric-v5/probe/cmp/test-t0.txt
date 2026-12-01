@@ -1,0 +1,23 @@
+V5 probe comparison (scratch). Oracle run C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\t0-v7-m6-s906-n48
+  oracle: policy balance-hv-facet-v7, T -6 C, sigma_inf 0.00906, N 48, dx 0.35 um
+  t1 = 2.937565 s (tick 70), mass 495.7367 sites = 18.40712 um3 (attached 391, partial 104.737); layers 9, r 4, central cells 61 (full hexagon 61), box fill 0.712
+  t1 shape: c 1.5750 um, R_eq 1.4352 um, apothem 1.3668 um, circumradius 1.5782 um; c/R_eq 1.0974, c/a_p 1.1523, c/a_c 0.9979
+  t2 = 3.975484 s (tick 91), mass 762.3095 sites = 28.30519 um3; layers 9, r 5, box fill 0.756, c/a_c 0.8171
+  oracle mass growth dm = 9.89807 um3 over dt = 1.037919 s (m2/m1 1.5377); demand rate at t1 9.14942 um3/s
+  rule eqarea, h 0.35 um: target R 1.3872 um (3.964 cells), c 1.5223 um (4.349 cells); filled 4 x 4 cells, R_f 1.400 um, c_f 1.400 um, c_f/R_f 1.0000 (target 1.0974), start volume 17.24106 um3 (-6.33% vs oracle m1); grid 58 x 59, core 10 x 11, extent 351.4 um
+    uniform-basal reached solves 1 wall 0.0 s; dm 9.71376 um3, ratio dm 0.9814, ratio dm/V 1.0478; start rate ratio 1.0229 (per volume 1.0921); end L 1.680 R0 1.623 hollow 0.063 um; maxNewton 5, nonPositive 0, imbalance 0.0e+0
+    uniform-prism reached solves 1 wall 0.0 s; dm 8.18005 um3, ratio dm 0.8264, ratio dm/V 0.8823; start rate ratio 0.8614 (per volume 0.9196); end L 1.629 R0 1.593 hollow 0.037 um; maxNewton 5, nonPositive 0, imbalance 0.0e+0
+    top-terrace   reached solves 1 wall 0.0 s; dm 8.90357 um3, ratio dm 0.8995, ratio dm/V 0.9604; start rate ratio 0.9376 (per volume 1.0010); end L 1.746 R0 1.577 hollow 0.120 um; maxNewton 5, nonPositive 0, imbalance 0.0e+0
+  rule eqarea, h 0.175 um: target R 1.3872 um (7.927 cells), c 1.5223 um (8.699 cells); filled 8 x 9 cells, R_f 1.400 um, c_f 1.575 um, c_f/R_f 1.1250 (target 1.0974), start volume 19.39619 um3 (5.37% vs oracle m1); grid 74 x 76, core 19 x 21, extent 351.4 um
+    uniform-basal reached solves 18 wall 0.4 s; dm 10.77005 um3, ratio dm 1.0881, ratio dm/V 1.0326; start rate ratio 1.0903 (per volume 1.0347); end L 1.864 R0 1.610 hollow 0.103 um; maxNewton 5, nonPositive 0, imbalance -3.2e-16
+    uniform-prism reached solves 16 wall 0.4 s; dm 8.97807 um3, ratio dm 0.9071, ratio dm/V 0.8608; start rate ratio 0.9219 (per volume 0.8748); end L 1.810 R0 1.584 hollow 0.065 um; maxNewton 6, nonPositive 0, imbalance -3.2e-16
+    top-terrace   reached solves 20 wall 0.5 s; dm 10.03308 um3, ratio dm 1.0136, ratio dm/V 0.9620; start rate ratio 0.9895 (per volume 0.9390); end L 1.941 R0 1.585 hollow 0.139 um; maxNewton 5, nonPositive 0, imbalance -3.2e-16
+  rule apothem, h 0.35 um: target R 1.3648 um (3.899 cells), c 1.5727 um (4.494 cells); filled 4 x 4 cells, R_f 1.400 um, c_f 1.400 um, c_f/R_f 1.0000 (target 1.1523), start volume 17.24106 um3 (-6.33% vs oracle m1); grid 58 x 59, core 10 x 11, extent 363.1 um
+    uniform-basal reached solves 1 wall 0.0 s; dm 9.71365 um3, ratio dm 0.9814, ratio dm/V 1.0477; start rate ratio 1.0229 (per volume 1.0921); end L 1.680 R0 1.623 hollow 0.063 um; maxNewton 5, nonPositive 0, imbalance 0.0e+0
+    uniform-prism reached solves 1 wall 0.0 s; dm 8.17996 um3, ratio dm 0.8264, ratio dm/V 0.8823; start rate ratio 0.8614 (per volume 0.9196); end L 1.629 R0 1.593 hollow 0.037 um; maxNewton 5, nonPositive 0, imbalance 0.0e+0
+    top-terrace   reached solves 1 wall 0.0 s; dm 8.90346 um3, ratio dm 0.8995, ratio dm/V 0.9604; start rate ratio 0.9376 (per volume 1.0010); end L 1.746 R0 1.577 hollow 0.120 um; maxNewton 5, nonPositive 0, imbalance -1.8e-16
+  rule apothem, h 0.175 um: target R 1.3648 um (7.799 cells), c 1.5727 um (8.987 cells); filled 8 x 9 cells, R_f 1.400 um, c_f 1.575 um, c_f/R_f 1.1250 (target 1.1523), start volume 19.39619 um3 (5.37% vs oracle m1); grid 74 x 76, core 19 x 21, extent 363.1 um
+    uniform-basal reached solves 18 wall 0.4 s; dm 10.76993 um3, ratio dm 1.0881, ratio dm/V 1.0326; start rate ratio 1.0903 (per volume 1.0347); end L 1.864 R0 1.610 hollow 0.103 um; maxNewton 5, nonPositive 0, imbalance -6.4e-16
+    uniform-prism reached solves 16 wall 0.4 s; dm 8.97798 um3, ratio dm 0.9070, ratio dm/V 0.8608; start rate ratio 0.9218 (per volume 0.8748); end L 1.810 R0 1.584 hollow 0.065 um; maxNewton 6, nonPositive 0, imbalance -3.2e-16
+    top-terrace   reached solves 20 wall 0.4 s; dm 10.03297 um3, ratio dm 1.0136, ratio dm/V 0.9619; start rate ratio 0.9895 (per volume 0.9390); end L 1.941 R0 1.585 hollow 0.139 um; maxNewton 5, nonPositive 0, imbalance -3.2e-16
+  total wall 2.5 s, node v24.13.1

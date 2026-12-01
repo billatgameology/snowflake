@@ -1,0 +1,192 @@
+{
+  "verdict": "No blocker. Every governing quotation matches its source word for word (WP4 step, G4 row, charter 3.1 reference-tier sentence, decision 0063 item 3 and Consequences, V1-V3 item 6 sentence, AGENTS ledger sentence), and every probe number I traced agrees with the audit and probe files. The draft has ten should-fix items (a verdict clause that contradicts the reported-only list, an ambiguous ledger instant, proportion at 1.7x V1b by words, an ADR 0061 inconsistency, table-recomputation independence, missing refusal tests, forecast-rule inconsistencies, an unsupported v6 rationale, an incomplete overrule statement, an overclaim about the audit) and several notes.",
+  "findings": [
+    {
+      "id": "RF1",
+      "severity": "should-fix",
+      "where": "Item 5 Mark ('every check passes on every row except check S on control (a)') against item 7 O3 and item 5 'Reported, not deciding: ... every oracle row's compactness'",
+      "problem": "O3 is a check, so the mark clause makes compactness of v5o-c6, v5o-a7, v5o-a6 and v5s-c7 verdict-bearing, while item 5 says their compactness is reported only. v5s-c7 is the risky one: its c/a_c was never seen (probe e2 at cfl 0.1 starts at 0.537931 against the 0.5 bound set after the probe; cfl 0.05 changes the path), and no forecast covers it. An unmarked held-out row could make V5 unmet on a bound the draft says 'tests nothing'. Same exposure for any invalid held-out row under 'a row that ... ends invalid ... leaves it unmet'.",
+      "evidence": "map-probe.md Table A3 (c/a_c min 0.537931 at tick 123, case C v7); draft item 2 'The bound was set after the probe saw 0.537931 to 0.789109'; item 5 reported list; item 7 O3.",
+      "fix": "Say O3 is verdict-bearing on v5o-c7 only and reported on the other oracle rows, or state that a held-out row's O3 miss is recorded and does not decide. Say the same for an invalid v5s-c7 (V1b's all-rows rule was written for marked-or-checked rows)."
+    },
+    {
+      "id": "RF2",
+      "severity": "should-fix",
+      "where": "Item 2 'A record holds ... fillLedger, saturationClippedFill, holeFillDeficit' and item 7 O1",
+      "problem": "The instant of the ledger readings is not stated. The probe wrote mass-before with ledgers read AFTER advanceSurface (oracle.mts lines 205-233), so its O1 identity only holds against the previous record's ledgers (map-probe.md section (a), map-code.md 2.2). The draft stops at the t2 record without advancing and defines D as the change of 19 + fillLedger + saturationClippedFill 'between the two starts'. If the driver copies the probe's post-advance ledgers, O1 fails by one update's fill (about 1e-2 relative), or D is shifted by one update. Not silent (O1 would fail loudly), but the registered text does not pin it.",
+      "evidence": "oracle.mts lines 205-207 (mass before), 231-233 (ledgers after advance); oraclecmp.mts lines 15-21 (previous-record ledgers); draft item 2 loop.",
+      "fix": "State that every ledger field of a record is read after relaxField() and before advanceSurface(), so mass, ledgers and D at a start are one instant; note that this differs from the probe's per-record pairing and that item 6 compares only tBefore, mass, zLayers and rCentral."
+    },
+    {
+      "id": "RF3",
+      "severity": "should-fix",
+      "where": "Whole protocol section; header 'The protocol section is 107 plan lines (V1b's is 91)'",
+      "problem": "The line count is not a measure of length here. By words the section is 4,586 (29.6 KB) against V1b's 2,633 (16.5 KB), 1.7 times, and V4's is 7,438. The maker asked for light process (Rule 14B; brief: 'WP3's protocol ran to 870 lines and was reported to the maker as too long'). The draft adds seven new checks (S, O1-O5, R), a thirteen-row-style check 11, three controls and six forecasts for a cross-check whose mark the probe already reads inside.",
+      "evidence": "wc on draft lines 66-174 (4586 words, 29610 bytes) against plan lines 2119-2210 (2633 words, 16468 bytes). Header says 109 lines by sed; the draft says 107.",
+      "fix": "State length by words, and cut: fold O4 and O5 into one 'published options and mode records' check, fold F5b into F5a, drop the item 4 'Not in V5' list to one sentence, move the per-grid cost sentences of item 8 to the results page. Rule 14B: the line counts '107' and '91' also read 109 and 92."
+    },
+    {
+      "id": "RF4",
+      "severity": "should-fix",
+      "where": "Item 9 ('The probe, challenge and drafter folders are committed and pinned') against item 1 ('events files are a full event collection under decision 0061 ... kept in out/') and header point 13",
+      "problem": "The draft keeps V5's own per-update records out of Git under ADR 0061 / Rule 15 but commits the probe's identical kind of payload: runs/*/events.jsonl (2,498,132 B) and snapshots.jsonl (4,404,585 B). Decision 0061 lists 'full event/snapshot collections' as NAS payloads with 'No numeric file-size threshold'. Header point 13 flags only the snapshots as optional and the protocol text does not carry that choice. Item 6's bit-for-bit comparison needs only (tick, tBefore, massBeforeSites, zLayers, rCentral) to each t2.",
+      "evidence": "map-code.md 5.2 (probe folder 262 files, 8,169,423 B; runs 6,972,401 B; item 7 needs 781 records, about 50 KB); decision 0061 'Decision' section; AGENTS Rule 15.",
+      "fix": "Commit the 781-record extract (or the four to-t2 event files) with sha256 of the full files and keep snapshots.jsonl and the rest of events.jsonl out, as the header offers; put that choice in item 9."
+    },
+    {
+      "id": "RF5",
+      "severity": "should-fix",
+      "where": "Item 1 ('`crosscheck.ts` holds item 3') and item 7 R / S",
+      "problem": "Rule 9: the table must not recompute interval, start and ratio with the same function the row producer used. The text puts item 3 in one module, crosscheck.ts, and says only that S rebuilds the start 'with its own volumes'. V1b's pattern is a separate harness copy in checks.ts. Nothing says the table's recomputation (interval, G, D, P, start, ratio, reading rule) is a second implementation, so a bug in crosscheck.ts would agree with itself, which is the 'report agreeing with itself' case in Rule 6.",
+      "evidence": "Draft item 1 and item 7 R; map-code.md 3.1 (checks.ts is 'the harness's own copy'); AGENTS Rule 9.",
+      "fix": "Say the table's recomputation lives in checks.ts as an independent copy (records and events only, no import of crosscheck.ts), and that the constructed-record tests run both implementations on the same inputs."
+    },
+    {
+      "id": "RF6",
+      "severity": "should-fix",
+      "where": "Item 1 Tests paragraph",
+      "problem": "Tests are listed for the seam, the start rule, interval/ratio/compactness/verdict on constructed records, and a driver at N16 'which pass O1, O2, O4 and O5'. No test shows that O2, O4, O5 or R can refuse: a record with an unconverged relaxation, a mode record other than fill-cfl/plain/throw, an extra option key or a 20-site seed, a duplicate or missing id, a stale oracle digest, mixed commits. V4's committed text lists 'the table's refusals' among its harness tests. Only O1 has an executed control (c); S has (a). Rule 6 and Rule 9 want bypasses pinned by executed negative cases.",
+      "evidence": "Draft item 1 Tests; V4 protocol item 1 Tests ('the table's refusals (item 10)'); AGENTS Rule 6 first bullet.",
+      "fix": "Add one sentence: constructed-record tests refuse each of O2, O4, O5 and R's refusals by name, each next to a passing counterpart."
+    },
+    {
+      "id": "RF7",
+      "severity": "should-fix",
+      "where": "Item 6 Forecasts and the Marking rules paragraph; F5a-F5f ids",
+      "problem": "(a) The rule 'forecasts only on rows no scratch run has seen' and the sentence 'nothing is forecast except F5f's cost' on probe-run rows is broken by F5b, which names v5a-0p35-c7 and v5a-0p04375-c7 (all four rows probe-seen; only the denominator is unseen). The draft's own header says F5b adds no row; the 'eight rows' list does not contain these four. (b) F5e names two rows whose centre-start twins the probe already ran at 0.0163% start error (1.139588, 0.930629), both inside the F5e ranges, so it is a near-seen row. (c) F5a-F5f collide with the existing F5 and F6 ids and read as sub-forecasts of F5. (d) F5c's range 1.15 to 1.20 differs from the brief's 1.15 to 1.21 and is not in the header's list of departures. (e) the quantity F5b reads (ratio over v5s-c7's G) is not in item 5's reported list, so the table need not compute it.",
+      "evidence": "map-probe.md Table B3 (centre start 1.139588 / 0.930629, start error 0.0163%); plan forecast table lines 20-157 (F5, F6 exist; F45 last); brief item 8 (1.15 to 1.21).",
+      "fix": "Say F5b is a conditional forecast over an unseen denominator and amend the marking-rule sentence; note F5e's near-twin or drop it; number F46-F51; list the F5c range change; add 'ratios over v5s-c7's G' to item 5's reported list and to R."
+    },
+    {
+      "id": "RF8",
+      "severity": "should-fix",
+      "where": "Reading of the step ('so that reading cannot tell the oracle's known v6 growth deficit from v7') and item 5 Mark",
+      "problem": "The stated reason for reading the mark at 0.04375 um is that there the v6 control is expected outside 10%. No verdict clause uses it: the c6 and a6 rows are 'reported, not deciding', the v6 outcome appears only in forecasts F5c/F5d, and the mark's 'every control fails' list is (a)-(c). So the rationale is not enforced, and the reading that was chosen after the probe saw both readings pass the v7 rows is justified by something the verdict ignores. 'Cannot' is true only of the 10% test at 0.35 um (1.035878 and 1.026633 are inside it).",
+      "evidence": "Draft 'Reading of the step'; item 5; map-probe.md Table B2.",
+      "fix": "Either register v5a-0p04375-c6-{basal,prism} reading outside 10% as a stated expectation that does not decide (and say so), or soften the sentence to 'the 10% mark at 0.35 um does not separate the v6 control from v7'. Add that the choice was made after the probe."
+    },
+    {
+      "id": "RF9",
+      "severity": "should-fix",
+      "where": "'Reading of the step (the agent's; the maker may overrule)' and item 2",
+      "problem": "Only the grid reading is flagged as overrulable. Other readings of the step's words are also the agent's: 'compact prism' as the -8 C case with a 0.5 to 2 bound set after seeing 0.537931 (the probe's own table calls -8 C/0.01 'near-compact ... a little below 0.67' and -8 C/0.02 at 0.45 a 'borderline plate'); 'mass growth' as geometric growth rather than demand or placed fill; a cylinder start for a prism. The Plan changes entry lists them but without the overrule wording.",
+      "evidence": "summary.txt section 1 table (-8 C 0.01 'near-compact'; -8 C 0.02 'borderline plate'); draft Plan changes bullets 2 and 3.",
+      "fix": "Extend the sentence to name the case, the compactness bound and the denominator as the agent's readings the maker may overrule, and say which rows would be read under each overrule (the c/a_c numbers are already in the records; the demand and placed ratios are already reported)."
+    },
+    {
+      "id": "RF10",
+      "severity": "should-fix",
+      "where": "Intro paragraph of item 'A scratch design probe ...' and Plan changes entry ('an audit that recomputed every probe number from the raw records')",
+      "problem": "'Every probe number' is a census claim the audit does not support. map-probe.md recomputes the oracle intervals, ledgers, shapes, 52 solver-axi ratios, wall times, the stepping comparison and the regime arithmetic; it did not recompute constants.log, shapefactor.log, domain.log, the oracle's sweep statistics or summary.txt's c/a milestone tables, and it says the 'values the brief copies ... that this audit recomputed agree' (Rule 6: 'every' needs the complete named set).",
+      "evidence": "map-probe.md opening paragraph and the table of scripts (audit-oracle, audit-cmp, oraclecmp, audit-stepping, audit-regime; no domain, constants or shapefactor script).",
+      "fix": "Write 'recomputed the oracle intervals, ledgers, shapes, the 52 solver-axi ratios, the stepping comparison and the sphere arithmetic from the raw records' and list the files not recomputed (constants.log, shapefactor.log, domain.log)."
+    },
+    {
+      "id": "RF11",
+      "severity": "note",
+      "where": "Item 8 Costs: 'v5s-c7 about 1,210 to 1,490 s, 877.0 s times the -6 C wall ratio of cfl 0.05 to cfl 0.1 at equal times, 1.38 to 1.70'",
+      "problem": "1.378 is the equal-MASS ratio at 500 sites. The equal-TIME ratios (the stop is a time) are 1.429, 1.520 and 1.698, so the equal-time range is 1.43 to 1.70 and 1,253 to 1,490 s.",
+      "evidence": "map-probe.md disagreement 4; Table C1 note.",
+      "fix": "Write 1.43 to 1.70 and 1,250 to 1,490 s, or say 'equal mass or time'."
+    },
+    {
+      "id": "RF12",
+      "severity": "note",
+      "where": "Header point 7: 'about 18 MB of solver-axi per-solve records'",
+      "problem": "No file or derivation gives 18 MB. The traceable figure is about 1.9 MB per case C row at 0.04375 um (2,252 and 2,264 solves at V1b's 840 B, map-code.md 5.2). A sum over 32 rows is plausible near 15 to 18 MB but is not computed anywhere.",
+      "evidence": "map-code.md 5.2; drafter/derived.log has no size line.",
+      "fix": "Compute it from the probe's per-row event counts and cite the script, or write 'about 1.9 MB per case C row at 0.04375 um'."
+    },
+    {
+      "id": "RF13",
+      "severity": "note",
+      "where": "Header point 13: 'brief.md line 185 names a bare Rule 7 stem in inline code ... it needs a rule7-waive: marker'",
+      "problem": "Wrong. scripts/lint-rule7.mjs lets an inline code span that is exactly one bare stem pass ('a span that is exactly one bare stem is a structural mention'), and 'node scripts/lint-rule7.mjs --file' on brief.md and on the draft both print 'rule7: clean (1 files scanned)'. The code map's trap 10 is the source of the claim.",
+      "evidence": "scripts/lint-rule7.mjs lines 85-100 (BARE_STEM span skip); run on brief.md, protocol-draft.md and a one-line test file: all clean, exit 0.",
+      "fix": "Drop the waiver instruction for brief.md; keep 'checked with --file' for the committed .mts, .txt, .log and .json files."
+    },
+    {
+      "id": "RF14",
+      "severity": "note",
+      "where": "Header point 14 and 'V4 ... not yet committed' wording",
+      "problem": "Stale. HEAD is now 176329f ('Register the WP4 V4 protocol before any V4 code'); the V4 protocol is committed in the plan (lines 2211-2340), V4's evidence folder exists, and V4's committed item 10 records 394 files checked. The draft's 'HEAD a59f362' and 'the plan holds V4's registration uncommitted' are no longer true, and its 'V4 item N' cites should be re-checked against the committed text (I spot-checked item 3 Growth, item 5 orders, item 9 timings and item 10 clean-tree rule: all present).",
+      "evidence": "git log -3: 176329f, a59f362, 1e8e876; plan line 2330.",
+      "fix": "Rewrite point 14 and cite the committed V4 text and its Rule 12 sentence."
+    },
+    {
+      "id": "RF15",
+      "severity": "note",
+      "where": "Opening paragraph (kinetics rest on V1-V3 item 6 and the item 3 amendment)",
+      "problem": "Rule 12 asks that a freeze record its source-currency check. V4's committed item 1 says 'M1's source-currency check is V1b's (item 1), and V4 freezes no new parameter'. V5 freezes the oracle option list and the mark but has no such line.",
+      "evidence": "Plan V4 item 1 Arm bullet; V1b item 1 (research/phase10-wp2-source-currency.md, arXiv 2306.13087v1, checked 2026-11-29).",
+      "fix": "Add one sentence: M1's currency check is V1b item 1's; V5 freezes no new parameter."
+    },
+    {
+      "id": "RF16",
+      "severity": "note",
+      "where": "Item 2 Marked case: 'V1b's uniform-facet arm, the only solver-axi kinetics that has met a mark'",
+      "problem": "Overbroad. The constant-coefficient arm met V3's twelve marks (alphaHK 1 and 0.01) and V2's, per the plan's V1-V3 results, so 'only' is false unless it reads 'the only M1 kinetics'. Also, coinciding sigma0 (0.6827% and 0.6995%, constants.log) is necessary, not sufficient, for the uniform arm to be the oracle's law: the oracle also has inhibited and rough pixels and the v7 facet-area factor.",
+      "evidence": "Plan WP4 step list (V2 and V3 met); constants.log; AGENTS 'aggregate v4/v5/v6: [01] basal, [20] prism, [10] inhibited'.",
+      "fix": "Write 'the only M1 kinetics that has met a mark' and 'only where' as a necessary condition (already 'only where'); add that the oracle's other classes are not represented."
+    },
+    {
+      "id": "RF17",
+      "severity": "note",
+      "where": "Item 5 Mark 'every control fails as item 7 requires' and control (c)",
+      "problem": "The table recomputes the verdict from published bytes, but control (c) is a unit test. V1-V3 and V1b read module-replacement controls from the exact-suite receipt (V1B_SUITE_CONTROLS, map-code.md 3.4). The draft does not say how the table learns that (c) failed O1.",
+      "evidence": "map-code.md 3.4 'module-replacement controls are read from the suite's receipt'; plan WP4 V1b results ('the receipt for the module-replacement controls').",
+      "fix": "State that (c) is read from the exact npm.cmd test receipt as in V1b."
+    },
+    {
+      "id": "RF18",
+      "severity": "note",
+      "where": "Item 7 O4",
+      "problem": "O4 names the values to accept and one key never to read, but not what happens to a missing or extra key in the mode record. AGENTS Rule 9: 'Silently dropping an unrecognized diagnostic/status field is fail-open evidence'; WP3's harness rule refuses a record missing a mode field. WP3 work is changing modeRecord() in this same file.",
+      "evidence": "AGENTS Rule 9; map-code.md 2.3 (15-key modeRecord; key list pinned in lk-oracle-modes.test.ts:57-73).",
+      "fix": "Say the table refuses a mode record whose key set differs from the 15 recorded at the V5 commit (named list), and that the three mode values are compared by exact string."
+    },
+    {
+      "id": "RF19",
+      "severity": "note",
+      "where": "Item 3 Ratio ('volume at t_end less m1') and check S ('start volume equals m1 within 1e-12 relative')",
+      "problem": "If the start can differ from m1 by up to 1e-12 the ratio should subtract the row's own start total (the probe's dm_axi = end volume - vStart, compare.mts line 175), not m1. The effect is far below any reading but the two definitions are not the same number.",
+      "evidence": "compare.mts line 175.",
+      "fix": "Write 'less the row's own start volume (both halves)'."
+    },
+    {
+      "id": "RF20",
+      "severity": "note",
+      "where": "Companion edit to V1-V3 item 1 and item 1 'the only harness file that constructs LKSolver'",
+      "problem": "(a) The insertion 'after \"and the harness constructs none\"' lands before the existing parenthetical '(its @vcc/solver-cpu import also exports LKSolver)', giving two adjacent parentheticals. (b) verification/known-answer/static-solve.ts and (WP3) verification/oracle-modes/main.ts also construct LKSolver, so 'only harness file' should read 'only file of verification/axisymmetric/'. (c) Decision 0063 item 2's phrase 'no new fine-grid row starts on the existing stepping' is about the discovery series' fine rows (0063 Alternatives, 'the four fine rows use a 5 s preparation'); using it for 'finer oracle cells' is a reading, not its text.",
+      "evidence": "Plan V1-V3 item 1; grep 'new LKSolver' verification; decision 0063 item 2 and Alternatives.",
+      "fix": "Place the insertion after the closing parenthesis; narrow the scope phrase; say 'read as'."
+    },
+    {
+      "id": "RF21",
+      "severity": "note",
+      "where": "Item 6 'the 26 roster rows and four control (a) rows ... The audit reran the 32 rows at 0.35 and 0.175 um bit-identical'",
+      "problem": "The 32 reran rows are four intervals x two grids x two arms x two fills (top-up and centre); the sentence puts them after the 26 + 4 list so they read as a subset of it. Also the shown orders '0.57 to 0.92 over all probe rows' do not name the set (case A v7's 0.04375 point is a centre start; v6 orders are one pair per case).",
+      "evidence": "map-probe.md disagreement 9 and (b) paragraph on rerun.",
+      "fix": "Say '32 rows (top-up and centre starts) at 0.35 and 0.175 um' and name the set behind 0.57 to 0.92."
+    }
+  ],
+  "reExecuted": [
+    "Read in full: brief.md, summary.txt, map-probe.md, map-code.md, the draft; read the plan's WP4 step list, V1-V3 protocol items 1-6, V1b protocol (all), V4 committed items 1, 3-6, 8-10, the F-table and marking-rule headers, Plan changes 2026-11-30 and the 2026-12-01 answer on kept readings; decisions 0063 (items 2-5, 7, Consequences), 0064 (item 8, Authority), 0061 (Decision), charter 3.1 sentence; lessons B1, B2, D3.",
+    "Word-for-word quotation check: WP4 V5 step, G4 row, charter 'Each tier is checked against the one below it on a case both can run.', decision 0063 item 3 and Consequences sentence, V1-V3 item 6 'V4 and V5 measure their own grid error as WP4 registers them', AGENTS 'Excess is not deposited ice or physical uptake': all match.",
+    "Ran node scripts/lint-rule7.mjs --file on the draft and on brief.md (both clean) and on a one-line test file with a bare-stem code span (clean), read-only; confirmed scripts/lint-rule7.mjs span rule (lines 85-100).",
+    "Read oracle.mts lines 40-300, oraclecmp.mts lines 1-50, compare.mts lines 44-62, 104-125, 170-185, v5lib.mts lines 445-508 and checked the draft's line locators (50-69, 98-150, 166-260, 9-35, 47-122, 173-182, 449-504) and the loop semantics (records written after advanceSurface, stop tests after).",
+    "Read spec.json and cmd.txt of e2, p5, p1, p2, p3: option lists equal the draft's list; e2 ran with --maxLayers 15, p5 with 17; seed 19 sites.",
+    "Read the committed-at-1e8e876 lk-solver.ts (git show, copied outside the worktree) lines 1885-1892, 3186-3294: boundaryState, balanceBoundaryState, facetClassOf, domainContact are read-only, as the draft says.",
+    "Recomputed by hand or from derived.log: F5b limits (1.3392% and 6.8873%; 0.9882 at x = 2.750841%), F5c/F5d/F5e next-increment windows, clipped/demand 3.4908% and 3.7695%, 1/ratio - 1 estimates (-2.3618%, -1.5195%), the 10.95% gap, check-11 sum 778.5 s, 42 = 4 + 1 + 32 + 4 + 1, 26 probe-seen roster rows, the command block's process counts and the --only prefix matches.",
+    "Checked the plan for existing F5/F6 ids and the last forecast id (F45), the V1-V3 item 1 sentence the companion edit amends, and git log (HEAD is 176329f).",
+    "Counted words: draft protocol section 4,586; V1b 2,633; V4 7,438."
+  ],
+  "notChecked": [
+    "No solver or oracle run; the probe runs, cmp JSON files and Table E were not recomputed (I relied on map-probe.md, which names its scripts, and spot-checked A1, B1-B4, C1-C2 against summary.txt).",
+    "constants.log was read for -8 C alphaHK coincidence only; shapefactor.log, domain.log (read: 0.9977 and 0.9998 agree), costs.log and stepping.log were not re-derived.",
+    "Did not diff V4's committed text against protocol-final.md line by line; V4 cites were spot-checked.",
+    "Did not open growth.ts, body.ts or table.ts beyond the line facts the code map gives (AXI_COMPLETION_FILL line 47 and references.ts line 10 were confirmed).",
+    "Did not check decision 0064 item 7's criteria, decision 0065, or whether WP3's uncommitted lk-solver.ts changes alter modeRecord() keys.",
+    "Did not read research/phase10-wp2-source-currency.md."
+  ]
+}

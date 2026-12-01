@@ -1,0 +1,11 @@
+case A interval (p1's own t1, t2): t1 2.986444077552193 t2 7.586916194700555
+  A (cfl 0.1) mass at t1 507.7809, at t2 2010.2280, growth 1502.4471 sites
+  B (cfl 0.05) mass at t1 531.3832 (4.648% heavier), at t2 2086.6370
+  B over A - 1, geometric: draft's fixed-time reading 3.5147%; equal start mass (B from t 2.895617, same duration) 2.6259%; demand at equal start 0.3883%
+  B needs 4.502223 s to grow A's m1 -> m2 against A's 4.600472 s (ratio 0.97864)
+case C's times (both runs at -6 C): t1 5.714469007113987 t2 14.148307646109096
+  A (cfl 0.1) mass at t1 1302.9431, at t2 5266.7396, growth 3963.7965 sites
+  B (cfl 0.05) mass at t1 1357.2317 (4.167% heavier), at t2 5430.0660
+  B over A - 1, geometric: draft's fixed-time reading 2.7508%; equal start mass (B from t 5.558844, same duration) 1.7915%; demand at equal start 0.1525%
+  B needs 8.313168 s to grow A's m1 -> m2 against A's 8.433839 s (ratio 0.98569)
+node v24.13.1

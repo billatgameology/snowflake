@@ -1,0 +1,16 @@
+V5 probe comparison (scratch). Oracle run C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p2-v6-m6-s906-n48
+  oracle: policy aggregate-hv-g1h1-v6, T -6 C, sigma_inf 0.00906, N 48, dx 0.35 um
+  t1 = 4.189274 s (tick 66), mass 501.6906 sites = 18.62819 um3 (attached 413, partial 88.691); layers 7, r 5, central cells 85 (full hexagon 91), box fill 0.648
+  t1 shape: c 1.2250 um, R_eq 1.6942 um, apothem 1.6134 um, circumradius 1.8630 um; c/R_eq 0.7230, c/a_p 0.7593, c/a_c 0.6575
+  t2 = 14.532061 s (tick 198), mass 4027.7506 sites = 149.55376 um3; layers 19, r 9, box fill 0.692, c/a_c 0.9995
+  oracle mass growth dm = 130.92557 um3 over dt = 10.342787 s (m2/m1 8.0284); demand rate at t1 7.55916 um3/s
+  oracle kinetic-demand integral over the same interval 135.15084 um3 (geometric/demand 0.9687; clipping 117.498 sites, hole-fill deficit 3.704 sites)
+  rule apothem, h 0.35 um: target R 1.5747 um (4.499 cells), c 1.1956 um (3.416 cells); centre fill 4 x 3 cells, R_f 1.400 um, c_f 1.050 um, c_f/R_f 0.7500 (target 0.7593), start volume 12.93080 um3 (-30.58% vs oracle m1); top-up start: floor 4 x 3 cells plus a uniform boundary fill to m1; grid 72 x 69, core 18 x 15, extent 630.6 um
+    centre uniform-basal reached start -30.58% solves 49 wall 0.9 s; dm 149.84454 um3, ratio dm 1.1445 (vs demand 1.1087), ratio dm/V 1.6488; start rate ratio 1.1068 (per volume 1.5944); end L 3.025 R0 3.084 hollow 0.858 um; maxNewton 5, nonPositive 0, imbalance 3.8e-15
+    centre uniform-prism reached start -30.58% solves 41 wall 0.8 s; dm 119.45591 um3, ratio dm 0.9124 (vs demand 0.8839), ratio dm/V 1.3144; start rate ratio 0.9275 (per volume 1.3362); end L 2.785 R0 3.001 hollow 0.488 um; maxNewton 5, nonPositive 0, imbalance 0.0e+0
+    centre top-terrace   reached start -30.58% solves 48 wall 0.9 s; dm 138.86709 um3, ratio dm 1.0607 (vs demand 1.0275), ratio dm/V 1.5280; start rate ratio 1.0250 (per volume 1.4766); end L 3.317 R0 2.770 hollow 0.631 um; maxNewton 5, nonPositive 0, imbalance -1.9e-15
+  rule apothem, h 0.175 um: target R 1.5747 um (8.998 cells), c 1.1956 um (6.832 cells); centre fill 9 x 7 cells, R_f 1.575 um, c_f 1.225 um, c_f/R_f 0.7778 (target 0.7593), start volume 19.09313 um3 (2.50% vs oracle m1); top-up start: floor 8 x 6 cells plus a uniform boundary fill to m1; grid 97 x 91, core 36 x 30, extent 630.6 um
+    centre uniform-basal reached start 2.50% solves 209 wall 8.8 s; dm 171.25759 um3, ratio dm 1.3081 (vs demand 1.2672), ratio dm/V 1.2762; start rate ratio 1.3066 (per volume 1.2748); end L 3.101 R0 2.822 hollow 1.009 um; maxNewton 5, nonPositive 0, imbalance -2.6e-14
+    centre uniform-prism reached start 2.50% solves 181 wall 7.8 s; dm 138.14170 um3, ratio dm 1.0551 (vs demand 1.0221), ratio dm/V 1.0294; start rate ratio 1.1045 (per volume 1.0776); end L 2.864 R0 2.873 hollow 0.688 um; maxNewton 6, nonPositive 0, imbalance -9.0e-15
+    centre top-terrace   reached start 2.50% solves 220 wall 9.2 s; dm 160.69934 um3, ratio dm 1.2274 (vs demand 1.1890), ratio dm/V 1.1975; start rate ratio 1.1993 (per volume 1.1701); end L 3.628 R0 2.884 hollow 1.277 um; maxNewton 5, nonPositive 0, imbalance -1.0e-14
+  total wall 28.3 s, node v24.13.1

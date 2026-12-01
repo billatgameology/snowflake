@@ -1,0 +1,122 @@
+{
+  "stop": "max-layers",
+  "tick": 279,
+  "simTimeSeconds": 21.810452975640356,
+  "attachedCount": 5457,
+  "partialFill": 691.0310334920895,
+  "massSites": 6148.03103349209,
+  "ledgerMassSites": 6148.031033491873,
+  "fillLedger": 6126.43362550776,
+  "clipped": 206.58511209100817,
+  "holeDeficit": 2.5974079841136444,
+  "holeFillCountTotal": 38,
+  "totalSweeps": 510482,
+  "maxDivergence": 9.999613780171925e-8,
+  "wallS": 740.6308082,
+  "finalShape": {
+    "zLayers": 17,
+    "kMinRel": -8,
+    "kMaxRel": 8,
+    "rCentral": 11,
+    "rMax": 11,
+    "nCentral": 391,
+    "centralFillFraction": 0.9848866498740554,
+    "boxFillFraction": 0.8085642317380353,
+    "halfLengthCells": 8.5,
+    "circumradiusCells": 11.503622617824933,
+    "apothemCells": 9.962429422585638,
+    "rEqCircleCells": 10.381945822193465,
+    "cOverCirc": 0.7388976744446744,
+    "cOverApothem": 0.8532055424884425,
+    "cOverEqCircle": 0.8187289883395044,
+    "basalCaliper2": 44,
+    "layers": [
+      [
+        -8,
+        114,
+        9
+      ],
+      [
+        -7,
+        325,
+        10
+      ],
+      [
+        -6,
+        331,
+        10
+      ],
+      [
+        -5,
+        331,
+        10
+      ],
+      [
+        -4,
+        331,
+        10
+      ],
+      [
+        -3,
+        355,
+        11
+      ],
+      [
+        -2,
+        367,
+        11
+      ],
+      [
+        -1,
+        379,
+        11
+      ],
+      [
+        0,
+        391,
+        11
+      ],
+      [
+        1,
+        379,
+        11
+      ],
+      [
+        2,
+        367,
+        11
+      ],
+      [
+        3,
+        355,
+        11
+      ],
+      [
+        4,
+        331,
+        10
+      ],
+      [
+        5,
+        331,
+        10
+      ],
+      [
+        6,
+        331,
+        10
+      ],
+      [
+        7,
+        325,
+        10
+      ],
+      [
+        8,
+        114,
+        9
+      ]
+    ]
+  },
+  "finishedAt": "2026-12-01T15:03:15.770Z"
+}

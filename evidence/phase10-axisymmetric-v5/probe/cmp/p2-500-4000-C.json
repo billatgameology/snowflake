@@ -1,0 +1,513 @@
+{
+  "runDir": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v5-probe\\runs\\p2-v6-m6-s906-n48",
+  "spec": {
+    "surfacePolicy": "aggregate-hv-g1h1-v6",
+    "dims": {
+      "nx": 48,
+      "ny": 48,
+      "nz": 48
+    },
+    "tempC": -6,
+    "sigmaInfinity": 0.00906,
+    "dxUm": 0.35,
+    "pressurePa": 101325,
+    "paramSet": "M1",
+    "cflFill": 0.1,
+    "relaxTol": 1e-9,
+    "divTol": 1e-7,
+    "relaxMaxSweeps": 200000,
+    "rngSeed": 1,
+    "noiseEpsilon": 0,
+    "domain": "hexPrism",
+    "farField": "monopole-matched",
+    "seedRadius": 2,
+    "seedThickness": 1,
+    "center": [
+      24,
+      24,
+      24
+    ]
+  },
+  "tick1": 66,
+  "tick2": 198,
+  "t1": 4.189273994944414,
+  "t2": 14.53206112825883,
+  "m1": 1.8628192030966253e-17,
+  "m2": 1.4955375954354213e-16,
+  "dmOracle": 1.3092556751257587e-16,
+  "dmDemand": 1.3515084295436338e-16,
+  "clip12": 117.49835246244979,
+  "hole12": 3.704117420224801,
+  "rate1": 7.559160204153808e-18,
+  "shape1": {
+    "zLayers": 7,
+    "r1": 5,
+    "nCentral": 85,
+    "cOr": 0.000001225,
+    "rEq": 0.0000016942125196650227,
+    "aP": 0.0000016134202800262552,
+    "aC": 0.0000018630172659783197
+  },
+  "shape2": {
+    "zLayers": 19,
+    "rCentral": 9,
+    "rMax": 9,
+    "centralFill": 1,
+    "boxFill": 0.6919790250534085,
+    "cOverCirc": 0.9995386389604496,
+    "cOverApothem": 1.1541678045384955,
+    "cOverEqCircle": 1.0991287815320658
+  },
+  "results": [
+    {
+      "rule": "eqarea",
+      "h": 0.35,
+      "fill": "topup",
+      "topUpFraction": 0.4918401749777383,
+      "arm": "uniform-basal",
+      "status": "reached",
+      "failure": null,
+      "wallS": 0.986283,
+      "solves": 52,
+      "events": 51,
+      "maxNewton": 5,
+      "nonPositive": 0,
+      "maxOuter": 6.179262449477176e-12,
+      "maxBalance": 1.1529782757135447e-10,
+      "imbalance": -3.8128982166506074e-15,
+      "vStartM3": 1.8628192030966253e-17,
+      "vEndM3": 1.7587801932188816e-16,
+      "dmAxiM3": 1.572498272909219e-16,
+      "ratioDm": 1.201062789174601,
+      "ratioDmDemand": 1.1635134776334375,
+      "ratioRelative": 1.2010627891746009,
+      "rate0M3PerS": 8.366343835168522e-18,
+      "ratioRate0": 1.106782183366237,
+      "rate0PerVolume": 1.106782183366237,
+      "readouts": [
+        {
+          "t": 0,
+          "massM3": 1.8628192030966253e-17,
+          "suppliedM3": 0,
+          "rateM3PerS": 8.366343835168522e-18,
+          "solves": 1,
+          "boundary": 7
+        },
+        {
+          "t": 2.585696783328604,
+          "massM3": 4.5445535458295714e-17,
+          "suppliedM3": 2.6817343427329458e-17,
+          "rateM3PerS": 1.2620793570025544e-17,
+          "solves": 14,
+          "boundary": 9
+        },
+        {
+          "t": 5.171393566657208,
+          "massM3": 8.166031116279279e-17,
+          "suppliedM3": 6.303211913182654e-17,
+          "rateM3PerS": 1.5440689852317165e-17,
+          "solves": 26,
+          "boundary": 11
+        },
+        {
+          "t": 7.757090349985813,
+          "massM3": 1.2536030262261997e-16,
+          "suppliedM3": 1.0673211059165372e-16,
+          "rateM3PerS": 1.8253194095820433e-17,
+          "solves": 40,
+          "boundary": 13
+        },
+        {
+          "t": 10.342787133314417,
+          "massM3": 1.7587801932188814e-16,
+          "suppliedM3": 1.5724982729092188e-16,
+          "rateM3PerS": 2.0358384595674983e-17,
+          "solves": 52,
+          "boundary": 14
+        }
+      ],
+      "endShape": {
+        "L": 0.000003086039038251983,
+        "R0": 0.00000320603671368398,
+        "D": 7.483095667099503e-7,
+        "Rmax": 0.0000034650005591821353
+      },
+      "coreHit": false
+    },
+    {
+      "rule": "eqarea",
+      "h": 0.35,
+      "fill": "topup",
+      "topUpFraction": 0.4918401749777383,
+      "arm": "uniform-prism",
+      "status": "reached",
+      "failure": null,
+      "wallS": 0.899674,
+      "solves": 47,
+      "events": 46,
+      "maxNewton": 5,
+      "nonPositive": 0,
+      "maxOuter": 9.761393839651246e-12,
+      "maxBalance": 9.600851699906387e-11,
+      "imbalance": 1.9064491083253037e-15,
+      "vStartM3": 1.8628192030966253e-17,
+      "vEndM3": 1.4514481844294481e-16,
+      "dmAxiM3": 1.2651662641197856e-16,
+      "ratioDm": 0.966324827271237,
+      "ratioDmDemand": 0.9361142235324396,
+      "ratioRelative": 0.9663248272712369,
+      "rate0M3PerS": 7.011263103713138e-18,
+      "ratioRate0": 0.9275187870552608,
+      "rate0PerVolume": 0.9275187870552609,
+      "readouts": [
+        {
+          "t": 0,
+          "massM3": 1.8628192030966253e-17,
+          "suppliedM3": 0,
+          "rateM3PerS": 7.011263103713138e-18,
+          "solves": 1,
+          "boundary": 7
+        },
+        {
+          "t": 2.585696783328604,
+          "massM3": 4.0468322317912193e-17,
+          "suppliedM3": 2.1840130286945938e-17,
+          "rateM3PerS": 9.393181825532961e-18,
+          "solves": 9,
+          "boundary": 9
+        },
+        {
+          "t": 5.171393566657208,
+          "massM3": 6.952615400771973e-17,
+          "suppliedM3": 5.089796197675348e-17,
+          "rateM3PerS": 1.282921977981901e-17,
+          "solves": 24,
+          "boundary": 11
+        },
+        {
+          "t": 7.757090349985813,
+          "massM3": 1.0468546053447689e-16,
+          "suppliedM3": 8.605726850351063e-17,
+          "rateM3PerS": 1.4865669476243344e-17,
+          "solves": 34,
+          "boundary": 12
+        },
+        {
+          "t": 10.342787133314417,
+          "massM3": 1.4514481844294477e-16,
+          "suppliedM3": 1.265166264119785e-16,
+          "rateM3PerS": 1.6894518827109066e-17,
+          "solves": 47,
+          "boundary": 13
+        }
+      ],
+      "endShape": {
+        "L": 0.000002871319449861454,
+        "R0": 0.0000031033731394174435,
+        "D": 4.058804071833606e-7,
+        "Rmax": 0.0000032027557575647516
+      },
+      "coreHit": false
+    },
+    {
+      "rule": "eqarea",
+      "h": 0.35,
+      "fill": "topup",
+      "topUpFraction": 0.4918401749777383,
+      "arm": "top-terrace",
+      "status": "reached",
+      "failure": null,
+      "wallS": 1.0753466,
+      "solves": 58,
+      "events": 57,
+      "maxNewton": 5,
+      "nonPositive": 0,
+      "maxOuter": 8.054629183489544e-12,
+      "maxBalance": 1.9252070865910826e-10,
+      "imbalance": 0,
+      "vStartM3": 1.8628192030966253e-17,
+      "vEndM3": 1.6593009600456733e-16,
+      "dmAxiM3": 1.4730190397360107e-16,
+      "ratioDm": 1.1250812715358456,
+      "ratioDmDemand": 1.0899074008982745,
+      "ratioRelative": 1.1250812715358458,
+      "rate0M3PerS": 7.748036422710019e-18,
+      "ratioRate0": 1.0249864023853368,
+      "rate0PerVolume": 1.0249864023853368,
+      "readouts": [
+        {
+          "t": 0,
+          "massM3": 1.8628192030966253e-17,
+          "suppliedM3": 0,
+          "rateM3PerS": 7.748036422710019e-18,
+          "solves": 1,
+          "boundary": 7
+        },
+        {
+          "t": 2.585696783328604,
+          "massM3": 4.3978668005729366e-17,
+          "suppliedM3": 2.5350475974763113e-17,
+          "rateM3PerS": 1.1089185271685382e-17,
+          "solves": 13,
+          "boundary": 10
+        },
+        {
+          "t": 5.171393566657208,
+          "massM3": 7.76660082253347e-17,
+          "suppliedM3": 5.903781619436845e-17,
+          "rateM3PerS": 1.3600358780567138e-17,
+          "solves": 25,
+          "boundary": 12
+        },
+        {
+          "t": 7.757090349985813,
+          "massM3": 1.1878572526981033e-16,
+          "suppliedM3": 1.0015753323884408e-16,
+          "rateM3PerS": 1.7067441717192543e-17,
+          "solves": 41,
+          "boundary": 15
+        },
+        {
+          "t": 10.342787133314417,
+          "massM3": 1.659300960045673e-16,
+          "suppliedM3": 1.4730190397360105e-16,
+          "rateM3PerS": 1.959490759153658e-17,
+          "solves": 58,
+          "boundary": 17
+        }
+      ],
+      "endShape": {
+        "L": 0.0000033336378431362316,
+        "R0": 0.0000028777760382442444,
+        "D": 5.331246802115395e-7,
+        "Rmax": 0.0000028865084323389067
+      },
+      "coreHit": false
+    },
+    {
+      "rule": "eqarea",
+      "h": 0.175,
+      "fill": "topup",
+      "topUpFraction": 0.3445795907299583,
+      "arm": "uniform-basal",
+      "status": "reached",
+      "failure": null,
+      "wallS": 8.509903699999999,
+      "solves": 208,
+      "events": 207,
+      "maxNewton": 5,
+      "nonPositive": 0,
+      "maxOuter": 9.302766571415642e-12,
+      "maxBalance": 1.0134317479686287e-10,
+      "imbalance": -2.4101282554630996e-14,
+      "vStartM3": 1.8628192030966253e-17,
+      "vEndM3": 1.883793506443306e-16,
+      "dmAxiM3": 1.6975115861336435e-16,
+      "ratioDm": 1.2965470521795457,
+      "ratioDmDemand": 1.256012577521877,
+      "ratioRelative": 1.2965470521795457,
+      "rate0M3PerS": 9.355758430835885e-18,
+      "ratioRate0": 1.2376716696247336,
+      "rate0PerVolume": 1.2376716696247336,
+      "readouts": [
+        {
+          "t": 0,
+          "massM3": 1.8628192030966253e-17,
+          "suppliedM3": 0,
+          "rateM3PerS": 9.355758430835885e-18,
+          "solves": 1,
+          "boundary": 15
+        },
+        {
+          "t": 2.585696783328604,
+          "massM3": 4.7992871771371896e-17,
+          "suppliedM3": 2.936467974040564e-17,
+          "rateM3PerS": 1.3225307072110834e-17,
+          "solves": 48,
+          "boundary": 20
+        },
+        {
+          "t": 5.171393566657208,
+          "massM3": 8.703288947745148e-17,
+          "suppliedM3": 6.840469744648522e-17,
+          "rateM3PerS": 1.661367460741509e-17,
+          "solves": 101,
+          "boundary": 24
+        },
+        {
+          "t": 7.757090349985813,
+          "massM3": 1.3415099944913388e-16,
+          "suppliedM3": 1.1552280741816763e-16,
+          "rateM3PerS": 1.9605662680564626e-17,
+          "solves": 154,
+          "boundary": 27
+        },
+        {
+          "t": 10.342787133314417,
+          "massM3": 1.8837935064433068e-16,
+          "suppliedM3": 1.6975115861336442e-16,
+          "rateM3PerS": 2.22102038081566e-17,
+          "solves": 208,
+          "boundary": 31
+        }
+      ],
+      "endShape": {
+        "L": 0.000002955964654108863,
+        "R0": 0.0000029422537140451687,
+        "D": 9.72048050959418e-7,
+        "Rmax": 0.0000036451731912264277
+      },
+      "coreHit": false
+    },
+    {
+      "rule": "eqarea",
+      "h": 0.175,
+      "fill": "topup",
+      "topUpFraction": 0.3445795907299583,
+      "arm": "uniform-prism",
+      "status": "reached",
+      "failure": null,
+      "wallS": 8.006613500000002,
+      "solves": 182,
+      "events": 181,
+      "maxNewton": 6,
+      "nonPositive": 0,
+      "maxOuter": 9.170016748109542e-12,
+      "maxBalance": 2.1889465838414112e-10,
+      "imbalance": -1.5063301596644372e-14,
+      "vStartM3": 1.8628192030966253e-17,
+      "vEndM3": 1.5564740761158953e-16,
+      "dmAxiM3": 1.3701921558062327e-16,
+      "ratioDm": 1.0465428425006604,
+      "ratioDmDemand": 1.013824350521371,
+      "ratioRelative": 1.0465428425006604,
+      "rate0M3PerS": 7.891154539013604e-18,
+      "ratioRate0": 1.0439194733136312,
+      "rate0PerVolume": 1.0439194733136314,
+      "readouts": [
+        {
+          "t": 0,
+          "massM3": 1.8628192030966253e-17,
+          "suppliedM3": 0,
+          "rateM3PerS": 7.891154539013604e-18,
+          "solves": 1,
+          "boundary": 15
+        },
+        {
+          "t": 2.585696783328604,
+          "massM3": 4.2798566805152394e-17,
+          "suppliedM3": 2.4170374774186144e-17,
+          "rateM3PerS": 1.1044374488089013e-17,
+          "solves": 45,
+          "boundary": 19
+        },
+        {
+          "t": 5.171393566657208,
+          "massM3": 7.432373838599437e-17,
+          "suppliedM3": 5.569554635502811e-17,
+          "rateM3PerS": 1.3352802561710325e-17,
+          "solves": 87,
+          "boundary": 23
+        },
+        {
+          "t": 7.757090349985813,
+          "massM3": 1.1215614745393527e-16,
+          "suppliedM3": 9.352795542296902e-17,
+          "rateM3PerS": 1.588529954714808e-17,
+          "solves": 135,
+          "boundary": 26
+        },
+        {
+          "t": 10.342787133314417,
+          "massM3": 1.5564740761158948e-16,
+          "suppliedM3": 1.3701921558062322e-16,
+          "rateM3PerS": 1.790423206006544e-17,
+          "solves": 182,
+          "boundary": 29
+        }
+      ],
+      "endShape": {
+        "L": 0.0000027257228969774964,
+        "R0": 0.000003012600595686161,
+        "D": 6.741503360198194e-7,
+        "Rmax": 0.000003336419809047588
+      },
+      "coreHit": false
+    },
+    {
+      "rule": "eqarea",
+      "h": 0.175,
+      "fill": "topup",
+      "topUpFraction": 0.3445795907299583,
+      "arm": "top-terrace",
+      "status": "reached",
+      "failure": null,
+      "wallS": 9.755255199999999,
+      "solves": 216,
+      "events": 215,
+      "maxNewton": 5,
+      "nonPositive": 0,
+      "maxOuter": 9.827507690749755e-12,
+      "maxBalance": 4.112275492273093e-10,
+      "imbalance": -1.2050641277315498e-14,
+      "vStartM3": 1.8628192030966253e-17,
+      "vEndM3": 1.7821606776048646e-16,
+      "dmAxiM3": 1.595878757295202e-16,
+      "ratioDm": 1.2189206337730116,
+      "ratioDmDemand": 1.1808130252166353,
+      "ratioRelative": 1.2189206337730116,
+      "rate0M3PerS": 8.627123203671215e-18,
+      "ratioRate0": 1.1412806410599097,
+      "rate0PerVolume": 1.1412806410599097,
+      "readouts": [
+        {
+          "t": 0,
+          "massM3": 1.8628192030966253e-17,
+          "suppliedM3": 0,
+          "rateM3PerS": 8.627123203671215e-18,
+          "solves": 1,
+          "boundary": 15
+        },
+        {
+          "t": 2.585696783328604,
+          "massM3": 4.629061699320485e-17,
+          "suppliedM3": 2.7662424962238594e-17,
+          "rateM3PerS": 1.2138239977853297e-17,
+          "solves": 50,
+          "boundary": 21
+        },
+        {
+          "t": 5.171393566657208,
+          "massM3": 8.284511223641098e-17,
+          "suppliedM3": 6.421692020544472e-17,
+          "rateM3PerS": 1.5049104533996916e-17,
+          "solves": 105,
+          "boundary": 26
+        },
+        {
+          "t": 7.757090349985813,
+          "massM3": 1.2720767906026207e-16,
+          "suppliedM3": 1.0857948702929582e-16,
+          "rateM3PerS": 1.898361463925251e-17,
+          "solves": 167,
+          "boundary": 31
+        },
+        {
+          "t": 10.342787133314417,
+          "massM3": 1.7821606776048656e-16,
+          "suppliedM3": 1.595878757295203e-16,
+          "rateM3PerS": 2.0865040242129133e-17,
+          "solves": 216,
+          "boundary": 36
+        }
+      ],
+      "endShape": {
+        "L": 0.000003505019918628555,
+        "R0": 0.0000029377756264761875,
+        "D": 0.0000012569880802829047,
+        "Rmax": 0.0000029682548399358187
+      },
+      "coreHit": false
+    }
+  ]
+}

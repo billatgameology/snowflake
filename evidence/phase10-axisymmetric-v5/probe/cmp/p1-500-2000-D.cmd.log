@@ -1,0 +1,2 @@
+node v24.13.1; start 2026-12-01T07:03:52-08:00; node compare.mts --run runs/p1-v7-m6-s906-n48 --mass1 500 --mass2 2000 --hs 0.04375 --rules eqarea --fills centre --maxWall 3000 --out cmp/p1-500-2000-D
+end 2026-12-01T07:23:36-08:00

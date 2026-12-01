@@ -1,0 +1,7 @@
+2026-12-01T14:37:23.269Z start policy=aggregate-hv-g1h1-v6 T=-6 sigma=0.00906 N=48 dx=0.35 hexRadius=23 zHalf=23
+2026-12-01T14:37:53.945Z tick=15 t=1.1392e+0 attached=69 layers=3 r=3 c/a_circ=0.427 sweeps=3229 wall=31s
+2026-12-01T14:38:24.619Z tick=30 t=2.0132e+0 attached=123 layers=5 r=3 c/a_circ=0.712 sweeps=2685 wall=61s
+2026-12-01T14:38:56.371Z tick=41 t=2.6610e+0 attached=203 layers=5 r=4 c/a_circ=0.554 sweeps=2363 wall=93s
+2026-12-01T14:39:26.683Z tick=53 t=3.3979e+0 attached=305 layers=7 r=4 c/a_circ=0.776 sweeps=1650 wall=123s
+2026-12-01T14:39:59.689Z tick=65 t=4.1893e+0 attached=413 layers=7 r=5 c/a_circ=0.635 sweeps=2588 wall=156s
+2026-12-01T14:40:30.148Z tick=76 t=4.9133e+0 attached=563 layers=9 r=5 c/a_circ=0.817 sweeps=2165 wall=187s

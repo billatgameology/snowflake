@@ -1,0 +1,1 @@
+node compare.mts --run runs/e2-v7-m8-s10-n48 --mass1 1000 --mass2 4000 --hs 0.04375 --rules eqarea --fills topup --arms uniform-prism --maxWall 3000 --out cmp/e2-1000-4000-F-uniform-prism

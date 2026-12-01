@@ -1,0 +1,17 @@
+# node oraclecmp.mts runs/p1-v7-m6-s906-n48 runs/p6-v7-m6-s906-n64 <times> (v24.13.1)
+A C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p1-v7-m6-s906-n48 (balance-hv-facet-v7, N 48, cfl 0.1); last t 20.968873497764605
+B C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p6-v7-m6-s906-n64 (balance-hv-facet-v7, N 64, cfl 0.1); last t 12.064333073201915
+  t 1: A geometric 124.543 demand 127.719 | B geometric 124.455 demand 127.576 | B/A geometric 0.9993
+  t 2: A geometric 291.687 demand 301.159 | B geometric 292.564 demand 300.908 | B/A geometric 1.0030
+  t 2.986444: A geometric 507.781 demand 523.517 | B geometric 506.956 demand 522.841 | B/A geometric 0.9984
+  t 4: A geometric 769.351 demand 795.753 | B geometric 771.311 demand 796.213 | B/A geometric 1.0025
+  t 4.776731: A geometric 1001.847 demand 1034.437 | B geometric 1002.980 demand 1034.384 | B/A geometric 1.0011
+  t 6: A geometric 1403.076 demand 1452.131 | B geometric 1402.932 demand 1452.527 | B/A geometric 0.9999
+  t 7.586916: A geometric 2010.228 demand 2075.263 | B geometric 2005.905 demand 2074.320 | B/A geometric 0.9978
+  t 9: A geometric 2610.092 demand 2695.704 | B geometric 2604.105 demand 2694.690 | B/A geometric 0.9977
+  growth 1..9: A geometric 2485.549 demand 2567.985; B geometric 2479.650 demand 2567.114; B/A geometric 0.9976, demand 0.9997
+A C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p1-v7-m6-s906-n48 (balance-hv-facet-v7, N 48, cfl 0.1); last t 20.968873497764605
+B C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\p6-v7-m6-s906-n64 (balance-hv-facet-v7, N 64, cfl 0.1); last t 12.064333073201915
+  t 2.986444: A geometric 507.781 demand 523.517 | B geometric 506.956 demand 522.841 | B/A geometric 0.9984
+  t 7.586916: A geometric 2010.228 demand 2075.263 | B geometric 2005.905 demand 2074.320 | B/A geometric 0.9978
+  growth 2.986444..7.586916: A geometric 1502.447 demand 1551.747; B geometric 1498.948 demand 1551.479; B/A geometric 0.9977, demand 0.9998

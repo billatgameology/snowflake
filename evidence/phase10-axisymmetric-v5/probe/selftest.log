@@ -1,0 +1,6 @@
+basal: growCrystal events 9, t 2.0523470375e+0 s, target mass 3.787860988093e-17 m3; v5lib solves 9, status reached, mass 3.787860988093e-17 (rel 2.220e-16), readout at t_end 3.787860988093e-17 (rel 2.220e-16), ledger imbalance -3.57e-16
+  growCrystal completions 8, v5lib events 8
+prism: growCrystal events 9, t 2.4347341137e+0 s, target mass 3.787860988093e-17 m3; v5lib solves 9, status reached, mass 3.787860988093e-17 (rel 2.220e-16), readout at t_end 3.787860988093e-17 (rel 2.220e-16), ledger imbalance -3.57e-16
+  growCrystal completions 8, v5lib events 8
+top-terrace smoke: status reached, solves 8, mass 3.561848e-17, readouts 2.582082e-17, 3.561848e-17, imbalance 7.15e-16, nonPositive 0
+node v24.13.1

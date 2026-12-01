@@ -1,0 +1,60 @@
+{
+  "kind": "v5-probe-oracle-run (scratch, not evidence)",
+  "snapshot": "git archive 1fa4b6b core solver-cpu solver-axi",
+  "node": "v24.13.1",
+  "argv": [
+    "--policy",
+    "v7",
+    "--T",
+    "-6",
+    "--sigma",
+    "0.00906",
+    "--N",
+    "48",
+    "--cfl",
+    "0.05",
+    "--maxWall",
+    "3300",
+    "--out",
+    "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/v5-probe/runs/p3-v7-m6-s906-n48-c05"
+  ],
+  "options": {
+    "surfacePolicy": "balance-hv-facet-v7",
+    "dims": {
+      "nx": 48,
+      "ny": 48,
+      "nz": 48
+    },
+    "tempC": -6,
+    "sigmaInfinity": 0.00906,
+    "dxUm": 0.35,
+    "pressurePa": 101325,
+    "paramSet": "M1",
+    "cflFill": 0.05,
+    "relaxTol": 1e-9,
+    "divTol": 1e-7,
+    "relaxMaxSweeps": 200000,
+    "rngSeed": 1,
+    "noiseEpsilon": 0,
+    "domain": "hexPrism",
+    "farField": "monopole-matched",
+    "seedRadius": 2,
+    "seedThickness": 1,
+    "center": [
+      24,
+      24,
+      24
+    ]
+  },
+  "derived": {
+    "vKinMS": 0.0004549616114734149,
+    "x0M": 1.4297540209548192e-7,
+    "mIceLedger": 307463.74700241134,
+    "siteVolumeM3": 3.71308391872578e-20,
+    "hexRadius": 23,
+    "zHalfExtent": 23,
+    "activeCells": 77879,
+    "seedSites": 19
+  },
+  "startedAt": "2026-12-01T14:50:26.865Z"
+}

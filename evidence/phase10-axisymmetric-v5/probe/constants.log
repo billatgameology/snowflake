@@ -1,0 +1,9 @@
+T -5: sigma0 basal 0.0987% prism 0.4155%, X0 0.1427 um, dx/X0 2.453, vKin 494.8 um/s, sigmaWater 0.02953; alphaHK basal/prism at s=0.2% 0.610/0.125, 0.5% 0.821/0.436, 1% 0.906/0.660, 2% 0.952/0.812
+T -6: sigma0 basal 0.2310% prism 0.5475%, X0 0.1430 um, dx/X0 2.448, vKin 455.0 um/s, sigmaWater 0.03958; alphaHK basal/prism at s=0.2% 0.315/0.065, 0.5% 0.630/0.335, 1% 0.794/0.578, 2% 0.891/0.761
+T -7: sigma0 basal 0.4385% prism 0.6513%, X0 0.1432 um, dx/X0 2.443, vKin 418.0 um/s, sigmaWater 0.04979; alphaHK basal/prism at s=0.2% 0.112/0.039, 0.5% 0.416/0.272, 1% 0.645/0.521, 2% 0.803/0.722
+T -8: sigma0 basal 0.6827% prism 0.6995%, X0 0.1435 um, dx/X0 2.439, vKin 383.9 um/s, sigmaWater 0.06014; alphaHK basal/prism at s=0.2% 0.033/0.030, 0.5% 0.255/0.247, 1% 0.505/0.497, 2% 0.711/0.705
+T -9: sigma0 basal 0.9408% prism 0.6779%, X0 0.1438 um, dx/X0 2.434, vKin 352.3 um/s, sigmaWater 0.07065; alphaHK basal/prism at s=0.2% 0.009/0.034, 0.5% 0.152/0.258, 1% 0.390/0.508, 2% 0.625/0.713
+T -10: sigma0 basal 1.2023% prism 0.5916%, X0 0.1441 um, dx/X0 2.430, vKin 323.1 um/s, sigmaWater 0.08131; alphaHK basal/prism at s=0.2% 0.002/0.052, 0.5% 0.090/0.306, 1% 0.301/0.553, 2% 0.548/0.744
+T -12: sigma0 basal 1.7271% prism 0.3244%, X0 0.1446 um, dx/X0 2.420, vKin 271.1 um/s, sigmaWater 0.10308; alphaHK basal/prism at s=0.2% 0.000/0.197, 0.5% 0.032/0.523, 1% 0.178/0.723, 2% 0.422/0.850
+T -15: sigma0 basal 2.5413% prism 0.1911%, X0 0.1454 um, dx/X0 2.406, vKin 207.4 um/s, sigmaWater 0.13684; alphaHK basal/prism at s=0.2% 0.000/0.385, 0.5% 0.006/0.682, 1% 0.079/0.826, 2% 0.281/0.909
+node v24.13.1

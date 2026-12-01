@@ -1,0 +1,12 @@
+V5 probe comparison (scratch). Oracle run C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\runs\e2-v7-m8-s10-n48
+  oracle: policy balance-hv-facet-v7, T -8 C, sigma_inf 0.01, N 48, dx 0.35 um
+  t1 = 5.714469 s (tick 123), mass 1001.7632 sites = 37.19631 um3 (attached 823, partial 178.763); layers 7, r 6, central cells 121 (full hexagon 127), box fill 0.926
+  t1 shape: c 1.2250 um, R_eq 2.0214 um, apothem 1.9250 um, circumradius 2.2228 um; c/R_eq 0.6060, c/a_p 0.6364, c/a_c 0.5511
+  t2 = 14.148308 s (tick 259), mass 4004.0721 sites = 148.67456 um3; layers 15, r 9, box fill 0.870, c/a_c 0.7891
+  oracle mass growth dm = 111.47825 um3 over dt = 8.433839 s (m2/m1 3.9970); demand rate at t1 10.12502 um3/s
+  oracle kinetic-demand integral over the same interval 115.24425 um3 (geometric/demand 0.9673; clipping 108.344 sites, hole-fill deficit 6.919 sites)
+  rule eqarea, h 0.175 um: target R 2.1377 um (12.215 cells), c 1.2955 um (7.403 cells); centre fill 12 x 7 cells, R_f 2.100 um, c_f 1.225 um, c_f/R_f 0.5833 (target 0.6060), start volume 33.94334 um3 (-8.75% vs oracle m1); top-up start: floor 12 x 7 cells plus a uniform boundary fill to m1; grid 108 x 98, core 39 x 29, extent 1357.0 um
+    topup  uniform-basal reached start 0.00% (f0 0.303) solves 131 wall 6.8 s; dm 108.03950 um3, ratio dm 0.9692 (vs demand 0.9375), ratio dm/V 0.9692; start rate ratio 0.9405 (per volume 0.9405); end L 2.415 R0 3.126 hollow 0.426 um; maxNewton 6, nonPositive 0, imbalance -2.9e-15
+  rule eqarea, h 0.0875 um: target R 2.1377 um (24.431 cells), c 1.2955 um (14.805 cells); centre fill 24 x 15 cells, R_f 2.100 um, c_f 1.313 um, c_f/R_f 0.6250 (target 0.6060), start volume 36.36786 um3 (-2.23% vs oracle m1); top-up start: floor 24 x 14 cells plus a uniform boundary fill to m1; grid 154 x 134, core 77 x 57, extent 1357.0 um
+    topup  uniform-basal reached start 0.00% (f0 0.612) solves 555 wall 60.5 s; dm 111.90045 um3, ratio dm 1.0038 (vs demand 0.9710), ratio dm/V 1.0038; start rate ratio 0.9479 (per volume 0.9479); end L 2.441 R0 3.102 hollow 0.478 um; maxNewton 6, nonPositive 0, imbalance 1.5e-15
+  total wall 67.3 s, node v24.13.1

@@ -1,0 +1,813 @@
+// SCRATCH design probe for WP4 V4 (faceted column at -5 C, M1). Not evidence, not registered.
+// Builds the WP4 design note's top-terrace rule on top of solver-axi (imported read-only from the
+// worktree), with the V1b closure and Newton iteration copied in structure from newton.ts, and
+// event stepping to a fixed time. No repository file is edited.
+//
+// Rule as implemented here (readings marked R#):
+//  R1 Boundary cell: empty cell with a filled face neighbour (solver-axi's crystalFaceMask; the axis
+//     and the mirror plane are not faces).
+//  R2 Facing: exactly one filled face neighbour, in z -> basal-facing (up if it is below, down if
+//     above); exactly one, in r -> prism-facing (out if the ice is at smaller r, in if larger);
+//     filled neighbours in both r and z -> kink; two in the same direction only (S and N, or W and
+//     E) -> concave ("deeper concave", design note). Kink and concave cells are never terrace cells.
+//  R3 Run: a maximal set of adjacent cells of the same facing and the same sense along the terrace
+//     direction (r for basal, z for prism), in one row (basal) or one column (prism).
+//  R4 End of a run: at the axis (basal run reaching i = 0) or the mirror plane (prism run reaching
+//     j = 0); otherwise the end is an "outside edge" when the supporting layer (the filled cells the
+//     run sits on) does not continue beyond the end, i.e. the cell diagonally beyond the end cell in
+//     the supporting row/column is empty. When the support continues, the neighbour beyond the end
+//     is necessarily a kink or concave cell: a step rises from the terrace.
+//  R5 Top terrace: both ends are axis, mirror plane or outside edge.
+//  R6 Kinetics: top-terrace basal-facing cells take core's alphaHK("basal", T, s, M1), prism-facing
+//     ones alphaHK("prism", T, s, M1), at the cell's own surface value s from the V1b closure
+//     (bisection, solver-axi's surfaceValue) with F = 1. Every other boundary cell takes coefficient
+//     one with the solver's window area factor F: conductance D A / (h/2 + F X0) per crystal face,
+//     the constant arm's conductance at alphaHK 1, linear in the field. (Coefficient one is used for
+//     any sign of the cell value; the probe counts cells with sigma_P <= 0, expected never.)
+//  R7 One coefficient per cell, shared by all its crystal faces (as V1b).
+//  R8 Stepping: exact event stepping as solver-axi's growCrystal (advance to the earliest completion,
+//     complete every f >= 1 - 1e-12 with a rounding credit, reclassify, re-solve warm), but ending at
+//     a fixed time: the last step is cut at t_end and fills advance partially. Optional K > 1:
+//     several completions per solve (each cell completes at its own time inside the step at frozen
+//     rates; new boundary cells start only at the next solve; no fill passes one, no excess moves).
+// Newton: undamped, outer test ||D_G^-1 (b_G - A_G u)|| <= 1e-11 ||D_G^-1 b_G|| and balance 1e-9,
+// inner targets of V1b item 3, all through solver-axi's own exported functions.
+
+//
+// V5 PROBE COPY (2026-12-01; scratch, not evidence). Copied byte for byte from ../v4-probe/v4lib.mts
+// (sha256 b8d62323...), imports repointed to the committed snapshot of 1fa4b6b in ./src-1fa4b6b, and
+// extended with:
+//  - arm "uniform-basal" / "uniform-prism": V1b's uniform-facet arm (core's M1 law of that facet on
+//    every crystal face at the cell's own surface value), the solver's window area factor F unchanged
+//    on every boundary cell, solved by the same Newton port (solveMixed) with every boundary cell on
+//    that law. The default arm "top-terrace" runs the V4 probe's code unchanged.
+//  - readout times: the mass (both halves, start + supplied) at each time in readTimes, taken inside
+//    the step that contains it at that step's constant rates; it does not change the trajectory.
+const SNAP = "file:///C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/v5-probe/src-1fa4b6b";
+export const axi: any = await import(`${SNAP}/solver-axi/src/index.ts`);
+export const core: any = await import(`${SNAP}/core/src/libbrecht.ts`);
+
+export const NONE = 0;
+export const BASAL_UP = 1;
+export const BASAL_DOWN = 2;
+export const PRISM_OUT = 3;
+export const PRISM_IN = 4;
+export const KINK = 5;
+export const CONCAVE = 6;
+export const LAW_ONE = 0;
+export const LAW_BASAL = 1;
+export const LAW_PRISM = 2;
+
+export interface Run {
+  kind: number;
+  line: number; // row j for basal runs, column i for prism runs
+  a: number;
+  b: number;
+  endA: string; // "axis" | "mirror" | "edge" | "step"
+  endB: string;
+  top: boolean;
+}
+
+export interface Classification {
+  cls: Uint8Array;
+  terrace: Uint8Array;
+  law: Uint8Array;
+  runs: Run[];
+}
+
+export function classify(nr: number, nz: number, filled: Uint8Array): Classification {
+  const n = nr * nz;
+  const cls = new Uint8Array(n);
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nr; i++) {
+      const p = i + nr * j;
+      if (filled[p] === 1) continue;
+      const W = i > 0 && filled[p - 1] === 1;
+      const E = i + 1 < nr && filled[p + 1] === 1;
+      const S = j > 0 && filled[p - nr] === 1;
+      const N = j + 1 < nz && filled[p + nr] === 1;
+      const r = W || E;
+      const z = S || N;
+      if (!r && !z) continue;
+      if (r && z) cls[p] = KINK;
+      else if (z) cls[p] = S && N ? CONCAVE : S ? BASAL_UP : BASAL_DOWN;
+      else cls[p] = W && E ? CONCAVE : W ? PRISM_OUT : PRISM_IN;
+    }
+  }
+  const terrace = new Uint8Array(n);
+  const law = new Uint8Array(n);
+  const runs: Run[] = [];
+  // Basal runs along r, row by row.
+  for (let j = 0; j < nz; j++) {
+    let i = 0;
+    while (i < nr) {
+      const c = cls[i + nr * j] as number;
+      if (c !== BASAL_UP && c !== BASAL_DOWN) {
+        i++;
+        continue;
+      }
+      let b = i;
+      while (b + 1 < nr && cls[b + 1 + nr * j] === c) b++;
+      const js = c === BASAL_UP ? j - 1 : j + 1;
+      const endA = i === 0 ? "axis" : filled[i - 1 + nr * js] === 1 ? "step" : "edge";
+      const endB = b === nr - 1 ? "edge" : filled[b + 1 + nr * js] === 1 ? "step" : "edge";
+      const top = endA !== "step" && endB !== "step";
+      runs.push({ kind: c, line: j, a: i, b, endA, endB, top });
+      if (top) {
+        for (let k = i; k <= b; k++) {
+          terrace[k + nr * j] = 1;
+          law[k + nr * j] = LAW_BASAL;
+        }
+      }
+      i = b + 1;
+    }
+  }
+  // Prism runs along z, column by column.
+  for (let i = 0; i < nr; i++) {
+    let j = 0;
+    while (j < nz) {
+      const c = cls[i + nr * j] as number;
+      if (c !== PRISM_OUT && c !== PRISM_IN) {
+        j++;
+        continue;
+      }
+      let b = j;
+      while (b + 1 < nz && cls[i + nr * (b + 1)] === c) b++;
+      const is = c === PRISM_OUT ? i - 1 : i + 1;
+      const endA = j === 0 ? "mirror" : filled[is + nr * (j - 1)] === 1 ? "step" : "edge";
+      const endB = b === nz - 1 ? "edge" : filled[is + nr * (b + 1)] === 1 ? "step" : "edge";
+      const top = endA !== "step" && endB !== "step";
+      runs.push({ kind: c, line: i, a: j, b, endA, endB, top });
+      if (top) {
+        for (let k = j; k <= b; k++) {
+          terrace[i + nr * k] = 1;
+          law[i + nr * k] = LAW_PRISM;
+        }
+      }
+      j = b + 1;
+    }
+  }
+  return { cls, terrace, law, runs };
+}
+
+const LABEL = { kind: "v4-top-terrace-probe" };
+
+export interface Closure {
+  surface: Float64Array;
+  coefficient: Float64Array;
+  derivative: Float64Array;
+  conductance: Float64Array;
+  jacobian: Float64Array;
+  nonPositive: number;
+}
+
+export interface MixedProblem {
+  geom: any; // AxiCrystalGeometry with base.areaFactor replaced by the probe's F
+  physics: any;
+  law: Uint8Array;
+  laws: { basal: any; prism: any };
+  sigmaInf: number;
+}
+
+export function mixedClosure(prob: MixedProblem, u: Float64Array): Closure {
+  const { geom, physics, law, laws, sigmaInf } = prob;
+  const base = geom.base;
+  const n = base.n;
+  const surface = new Float64Array(n);
+  const coefficient = new Float64Array(n);
+  const derivative = new Float64Array(n);
+  let nonPositive = 0;
+  const halfWidth = geom.halfWidthM;
+  const X0 = physics.kineticLengthM;
+  for (const p of geom.boundaryCells as Int32Array) {
+    const sigmaP = (u[p] as number) + sigmaInf;
+    const kind = law[p] as number;
+    const F = base.areaFactor[p] as number;
+    if (kind === LAW_ONE) {
+      if (!(sigmaP > 0)) nonPositive++;
+      coefficient[p] = 1;
+      derivative[p] = 1;
+      // Surface value of the linear closure, for reporting only: (sigma - s)/(h/2) = s/(F X0).
+      surface[p] = (sigmaP * (F * X0)) / (F * X0 + halfWidth);
+    } else {
+      const lw = kind === LAW_BASAL ? laws.basal : laws.prism;
+      const s = axi.surfaceValue(lw, sigmaP, F, halfWidth, X0);
+      surface[p] = s;
+      coefficient[p] = axi.facetCoefficient(lw, s);
+      derivative[p] = axi.jacobianCoefficient(lw, s);
+      if (!(sigmaP > 0)) nonPositive++;
+    }
+  }
+  return {
+    surface,
+    coefficient,
+    derivative,
+    conductance: axi.crystalConductances(geom, physics, coefficient),
+    jacobian: axi.crystalConductances(geom, physics, derivative),
+    nonPositive,
+  };
+}
+
+export interface MixedResult {
+  converged: boolean;
+  failure: string | null;
+  u: Float64Array;
+  closure: Closure;
+  picard: any;
+  measures: any;
+  newtonSteps: number;
+  iterations: number;
+  restarts: number;
+  outer: number[];
+  enclosed: number;
+}
+
+export function solveMixed(prob: MixedProblem, start: Float64Array): MixedResult {
+  const base = prob.geom.base;
+  const n = base.n;
+  let u = Float64Array.from(start);
+  const enclosed = axi.enclosedVaporCells(base) as number;
+  let cl = mixedClosure(prob, u);
+  let picard = axi.operatorFromCrystal(prob.geom, LABEL, cl.conductance, null);
+  let measures = axi.residualMeasures(picard, u);
+  const outer: number[] = [measures.relativeScaledResidual];
+  let steps = 0;
+  let iterations = 0;
+  let restarts = 0;
+  const finish = (converged: boolean, failure: string | null): MixedResult => ({
+    converged,
+    failure,
+    u,
+    closure: cl,
+    picard,
+    measures,
+    newtonSteps: steps,
+    iterations,
+    restarts,
+    outer,
+    enclosed,
+  });
+  if (enclosed > 0) return finish(false, "enclosed-vapor");
+  for (;;) {
+    const uptake = axi.matrixUptake(picard, u) as number;
+    if (!(measures.scaledRhsNorm > 0) || !(uptake > 0)) throw new Error("probe Newton: no uptake at this iterate");
+    if (axi.outerTestHolds(measures)) return finish(true, null);
+    if (steps >= axi.AXI_NEWTON_MAX_STEPS) return finish(false, "newton-step-limit");
+    const rhs = new Float64Array(n);
+    for (const p of prob.geom.boundaryCells as Int32Array) {
+      const value = u[p] as number;
+      rhs[p] = (cl.jacobian[p] as number) * value - (cl.conductance[p] as number) * (value + prob.sigmaInf);
+    }
+    const system = axi.operatorFromCrystal(prob.geom, LABEL, cl.jacobian, rhs);
+    const targets = axi.innerTargets(picard, measures, uptake);
+    const inner = axi.solvePcgToTargets(system, u, targets);
+    steps++;
+    iterations += inner.iterations as number;
+    restarts += inner.restarts as number;
+    if (!inner.converged) return finish(false, "pcg-iteration-limit");
+    u = inner.x;
+    cl = mixedClosure(prob, u);
+    picard = axi.operatorFromCrystal(prob.geom, LABEL, cl.conductance, null);
+    measures = axi.residualMeasures(picard, u);
+    outer.push(measures.relativeScaledResidual);
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Measurements of a crystal state (filled cells plus partial fills), half plane.
+
+export interface Shape {
+  halfLengthM: number; // max over ice columns of H_i
+  axisHeightM: number; // H_0
+  hollowDepthM: number; // halfLength - H_0
+  rimColumn: number; // argmax column of H_i
+  equatorRadiusM: number; // R_0 (row j = 0)
+  maxRadiusM: number; // max over ice rows of R_j
+  volumeM3: number; // both halves: 2 (completed + sum f V)
+  H: number[]; // H_i per column with ice (core columns)
+  R: number[]; // R_j per row with ice
+  oneCellRimCells: number; // filled cells whose two radial neighbours are empty (axis mirrored)
+  oneCellPlateCells: number; // filled cells whose two axial neighbours are empty (mirror plane mirrored)
+}
+
+// H_i: top edge of the highest filled cell of column i plus h times the fill of the cell above it.
+// R_j: outer edge of the outermost filled cell of row j plus h times the fill of the cell beyond it.
+export function measureShape(grid: any, filled: Uint8Array, fill: Float64Array): Shape {
+  const { nr, nz, re, ze } = grid;
+  const h = grid.cellSizeM;
+  const H: number[] = [];
+  const R: number[] = [];
+  let halfLength = -Infinity;
+  let rimColumn = -1;
+  for (let i = 0; i < grid.coreCellsR; i++) {
+    let top = -1;
+    for (let j = grid.coreCellsZ - 1; j >= 0; j--) {
+      if (filled[i + nr * j] === 1) {
+        top = j;
+        break;
+      }
+    }
+    if (top < 0) break;
+    const above = top + 1 < nz ? (fill[i + nr * (top + 1)] as number) : 0;
+    const Hi = (ze[top + 1] as number) + above * h;
+    H.push(Hi);
+    if (Hi > halfLength) {
+      halfLength = Hi;
+      rimColumn = i;
+    }
+  }
+  for (let j = 0; j < grid.coreCellsZ; j++) {
+    let out = -1;
+    for (let i = grid.coreCellsR - 1; i >= 0; i--) {
+      if (filled[i + nr * j] === 1) {
+        out = i;
+        break;
+      }
+    }
+    if (out < 0) break;
+    const beyond = out + 1 < nr ? (fill[out + 1 + nr * j] as number) : 0;
+    R.push((re[out + 1] as number) + beyond * h);
+  }
+  let volume = 0;
+  let rims = 0;
+  let plates = 0;
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nr; i++) {
+      const p = i + nr * j;
+      const v = axi.ringVolume(re[i], re[i + 1], (ze[j + 1] as number) - (ze[j] as number)) as number;
+      if (filled[p] === 1) {
+        volume += v;
+        const westEmpty = i > 0 ? filled[p - 1] !== 1 : false; // axis mirrors the cell onto itself
+        const eastEmpty = i + 1 < nr ? filled[p + 1] !== 1 : true;
+        if (westEmpty && eastEmpty) rims++;
+        const southEmpty = j > 0 ? filled[p - nr] !== 1 : false; // mirror plane mirrors the cell onto itself
+        const northEmpty = j + 1 < nz ? filled[p + nr] !== 1 : true;
+        if (southEmpty && northEmpty) plates++;
+      } else if ((fill[p] as number) !== 0) {
+        volume += (fill[p] as number) * v;
+      }
+    }
+  }
+  return {
+    halfLengthM: halfLength,
+    axisHeightM: H[0] ?? 0,
+    hollowDepthM: halfLength - (H[0] ?? 0),
+    rimColumn,
+    equatorRadiusM: R[0] ?? 0,
+    maxRadiusM: R.length > 0 ? Math.max(...R) : 0,
+    volumeM3: 2 * volume,
+    H,
+    R,
+    oneCellRimCells: rims,
+    oneCellPlateCells: plates,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// ASCII map of the core region: rows from the top down. '#' ice; boundary cells by class and law:
+// B basal top terrace, P prism top terrace, k kink, c concave, b basal-facing not top, p prism-facing
+// not top; digits 1-9 an empty non-boundary cell holding fill (never expected); '.' vapor.
+export function asciiMap(grid: any, filled: Uint8Array, cls: Uint8Array, terrace: Uint8Array, maxI: number, maxJ: number): string {
+  const { nr } = grid;
+  const lines: string[] = [];
+  for (let j = maxJ; j >= 0; j--) {
+    let line = `${String(j).padStart(4)} `;
+    for (let i = 0; i <= maxI; i++) {
+      const p = i + nr * j;
+      if (filled[p] === 1) line += "#";
+      else {
+        const c = cls[p] as number;
+        if (c === NONE) line += ".";
+        else if (c === KINK) line += "k";
+        else if (c === CONCAVE) line += "c";
+        else if (c === BASAL_UP || c === BASAL_DOWN) line += terrace[p] === 1 ? "B" : "b";
+        else line += terrace[p] === 1 ? "P" : "p";
+      }
+    }
+    lines.push(line);
+  }
+  lines.push(`     ${"0".padEnd(maxI + 1, " ")}  (i rightward from the axis, j upward from the mirror plane)`);
+  return lines.join("\n");
+}
+
+export function fillMap(grid: any, filled: Uint8Array, fill: Float64Array, maxI: number, maxJ: number): string {
+  const { nr } = grid;
+  const lines: string[] = [];
+  for (let j = maxJ; j >= 0; j--) {
+    let line = `${String(j).padStart(4)} `;
+    for (let i = 0; i <= maxI; i++) {
+      const p = i + nr * j;
+      if (filled[p] === 1) line += "#";
+      else {
+        const f = fill[p] as number;
+        line += f === 0 ? "." : String(Math.min(9, Math.floor(10 * f)));
+      }
+    }
+    lines.push(line);
+  }
+  return lines.join("\n");
+}
+
+// ---------------------------------------------------------------------------------------------
+// Growth to a fixed time.
+
+export interface V4Options {
+  cellSizeM: number;
+  sigmaInf: number;
+  tempC: number;
+  pressurePa: number;
+  tEndS: number;
+  radiusM: number; // start cylinder radius
+  halfLengthM: number; // start cylinder half-length
+  coreRM: number; // physical extent of the uniform core in r
+  coreZM: number; // physical extent of the uniform core in z
+  extentM: number; // outer extent in r and z (monopole there)
+  completionsPerSolve: number; // 1 = exact event stepping
+  batchMode?: string; // for K > 1: "frozen-all" (default) or "frozen-field"
+  sampleEvery?: number; // record a shape sample every this many events
+  maxWallS?: number; // stop (recorded as cut) beyond this wall time
+  log?: (s: string) => void;
+  // V5 extension.
+  arm?: "top-terrace" | "uniform-basal" | "uniform-prism";
+  readTimes?: number[]; // mass readouts (both halves, m^3) at these times, without changing the trajectory
+  // Start "topup": the floor cylinder (floor(R/h) x floor(c/h) whole cells) plus one uniform fill
+  // fraction on every boundary cell of it, so the start mass (both halves) equals this volume exactly.
+  topUpVolumeM3?: number;
+  // With a top-up: "floor" (default) fills floor(R/h) x floor(c/h) whole cells; "centre" keeps the
+  // cell-centre fill of (R, c) and tops up only if its volume is below topUpVolumeM3 (else no fill).
+  topUpCore?: "floor" | "centre";
+}
+
+export function makeCase(o: V4Options) {
+  const h = o.cellSizeM;
+  const coreCellsR = Math.round(o.coreRM / h);
+  const coreCellsZ = Math.round(o.coreZM / h);
+  if (Math.abs(coreCellsR * h - o.coreRM) > 1e-9 * o.coreRM || Math.abs(coreCellsZ * h - o.coreZM) > 1e-9 * o.coreZM) {
+    throw new Error("core extents must be whole cells");
+  }
+  const grid = axi.makeAxiGrid({ cellSizeM: h, coreCellsR, coreCellsZ, extentRM: o.extentM, extentZM: o.extentM });
+  const floorCore = o.topUpVolumeM3 !== undefined && (o.topUpCore ?? "floor") === "floor";
+  const rCells = floorCore ? Math.floor(o.radiusM / h + 1e-9) : o.radiusM / h;
+  const zCells = floorCore ? Math.floor(o.halfLengthM / h + 1e-9) : o.halfLengthM / h;
+  const filled = axi.fillByCentre(grid, (rc: number, zc: number) => rc < rCells && zc < zCells) as Uint8Array;
+  return { grid, filled };
+}
+
+function bump(counts: number[], k: number): void {
+  counts[k] = (counts[k] ?? 0) + 1;
+}
+
+export function growV4(o: V4Options) {
+  const log = o.log ?? (() => {});
+  const t0 = performance.now();
+  const { grid, filled: startFilled } = makeCase(o);
+  const n = grid.nr * grid.nz;
+  const conditions = { tempC: o.tempC, pressurePa: o.pressurePa, sigmaInfinity: o.sigmaInf };
+  const physics = axi.axiPhysics(conditions);
+  const laws = {
+    basal: axi.facetLaw({ kind: "uniform-facet", facet: "basal", set: "M1" }, o.tempC),
+    prism: axi.facetLaw({ kind: "uniform-facet", facet: "prism", set: "M1" }, o.tempC),
+  };
+  const outer = { side: "monopole", top: "monopole" };
+  const cIce = physics.cIcePerM3 as number;
+  const cSat = physics.cSatPerM3 as number;
+  const filled = Uint8Array.from(startFilled);
+  const fill = new Float64Array(n);
+  let field: Float64Array = new Float64Array(n);
+  const K = o.completionsPerSolve;
+  const mode = o.batchMode ?? "frozen-all";
+  if (mode !== "frozen-all" && mode !== "frozen-field") throw new Error(`unknown batch mode ${mode}`);
+
+  let startVolumeHalf = 0;
+  for (let j = 0; j < grid.nz; j++) {
+    for (let i = 0; i < grid.nr; i++) {
+      if (filled[i + grid.nr * j] === 1) {
+        startVolumeHalf += axi.ringVolume(grid.re[i], grid.re[i + 1], grid.ze[j + 1] - grid.ze[j]);
+      }
+    }
+  }
+  // V5 extension: the top-up start's uniform fill on the floor cylinder's boundary cells.
+  let initialPartialHalf = 0;
+  let topUpFraction = 0;
+  if (o.topUpVolumeM3 !== undefined) {
+    const g0 = axi.assembleCrystalGeometry(grid, filled, physics, outer, o.sigmaInf);
+    let boundaryVolumeHalf = 0;
+    for (const p of g0.boundaryCells as Int32Array) boundaryVolumeHalf += g0.base.volume[p] as number;
+    const deficitHalf = o.topUpVolumeM3 / 2 - startVolumeHalf;
+    topUpFraction = deficitHalf / boundaryVolumeHalf;
+    if (o.topUpCore === "centre" && topUpFraction < 0) topUpFraction = 0; // core already above the target: no top-up
+    if (!(topUpFraction >= 0 && topUpFraction < 1)) throw new Error(`top-up fraction ${topUpFraction} outside [0, 1)`);
+    for (const p of g0.boundaryCells as Int32Array) {
+      fill[p] = topUpFraction;
+      initialPartialHalf += topUpFraction * (g0.base.volume[p] as number);
+    }
+  }
+  let completedHalf = startVolumeHalf;
+  let creditsHalf = 0;
+  let suppliedHalf = 0;
+  let time = 0;
+  let events = 0;
+  let solves = 0;
+  let newtonSteps = 0;
+  let iterations = 0;
+  let restarts = 0;
+  let maxNewton = 0;
+  let maxOuterFinal = 0;
+  let maxBalance = 0;
+  let nonPositive = 0;
+  let status = "running";
+  let failure: string | null = null;
+  const rate = new Float64Array(n);
+  const samples: any[] = [];
+  // V5 extension: mass readouts.
+  const readTimes = [...(o.readTimes ?? [])].sort((x, y) => x - y);
+  let readIdx = 0;
+  const readouts: Array<{ t: number; massM3: number; suppliedM3: number; rateM3PerS: number; solves: number; boundary: number }> = [];
+  const terraceHistory: any[] = [];
+  let prevLaw: Uint8Array | null = null;
+  let prevBoundary: Uint8Array | null = null;
+  let lawSwitches = 0; // cells that were boundary cells at both consecutive solves and changed law
+  let facetToOne = 0;
+  let oneToFacet = 0;
+  let flipEvents = 0; // solves at which at least one cell switched from a facet law to coefficient one
+  let maxFlip = 0; // the most cells switched at one solve
+  const flipSizes: number[] = [];
+  let maxBoundary = 0;
+  let lastCls: Uint8Array = new Uint8Array(n);
+  let lastTerrace: Uint8Array = new Uint8Array(n);
+  let completedByLaw = [0, 0, 0];
+  let completedByClass = [0, 0, 0, 0, 0, 0, 0];
+  const fStats = { kinkMin: Infinity, kinkMax: -Infinity, otherMin: Infinity, otherMax: -Infinity, sumKink: 0, nKink: 0 };
+  let lastSurface: Float64Array | null = null;
+  let lastLaw: Uint8Array = new Uint8Array(n);
+  const stepTimes: number[] = [];
+
+  // Classify the current crystal and build its geometry with the probe's F (1 on top terraces);
+  // records the law-switch statistics against the previous classification.
+  const armName = o.arm ?? "top-terrace";
+  if (armName !== "top-terrace" && armName !== "uniform-basal" && armName !== "uniform-prism") throw new Error(`unknown arm ${String(armName)}`);
+  if (armName !== "top-terrace" && K !== 1) throw new Error("uniform arms run exact event stepping only");
+  const build = () => {
+    const geometry = axi.assembleCrystalGeometry(grid, filled, physics, outer, o.sigmaInf);
+    const cl = classify(grid.nr, grid.nz, filled);
+    if (armName !== "top-terrace") {
+      // V5 extension: one facet law on every boundary cell, the solver's own window F unchanged.
+      const lawAll = new Uint8Array(n);
+      const value = armName === "uniform-basal" ? LAW_BASAL : LAW_PRISM;
+      for (const p of geometry.boundaryCells as Int32Array) lawAll[p] = value;
+      maxBoundary = Math.max(maxBoundary, (geometry.boundaryCells as Int32Array).length);
+      lastCls = cl.cls;
+      lastTerrace = new Uint8Array(n);
+      lastLaw = lawAll;
+      return { geometry, geom: geometry, cl: { cls: cl.cls, terrace: lastTerrace, law: lawAll, runs: [] as Run[] } };
+    }
+    const F = Float64Array.from(geometry.base.areaFactor as Float64Array);
+    for (const p of geometry.boundaryCells as Int32Array) {
+      if (cl.terrace[p] === 1) F[p] = 1;
+      else {
+        const f = F[p] as number;
+        if (cl.cls[p] === KINK) {
+          fStats.kinkMin = Math.min(fStats.kinkMin, f);
+          fStats.kinkMax = Math.max(fStats.kinkMax, f);
+          fStats.sumKink += f;
+          fStats.nKink++;
+        } else {
+          fStats.otherMin = Math.min(fStats.otherMin, f);
+          fStats.otherMax = Math.max(fStats.otherMax, f);
+        }
+      }
+    }
+    const geom = { ...geometry, base: { ...geometry.base, areaFactor: F } };
+    const boundaryMask = new Uint8Array(n);
+    for (const p of geometry.boundaryCells as Int32Array) boundaryMask[p] = 1;
+    maxBoundary = Math.max(maxBoundary, (geometry.boundaryCells as Int32Array).length);
+    if (prevLaw !== null && prevBoundary !== null) {
+      let flippedNow = 0;
+      for (const p of geometry.boundaryCells as Int32Array) {
+        if (prevBoundary[p] !== 1) continue;
+        const a = prevLaw[p] as number;
+        const b = cl.law[p] as number;
+        if (a !== b) {
+          lawSwitches++;
+          if (a !== LAW_ONE && b === LAW_ONE) {
+            facetToOne++;
+            flippedNow++;
+          } else if (a === LAW_ONE && b !== LAW_ONE) oneToFacet++;
+        }
+      }
+      if (flippedNow > 0) flipEvents++;
+      maxFlip = Math.max(maxFlip, flippedNow);
+      flipSizes.push(flippedNow);
+    }
+    prevLaw = cl.law;
+    prevBoundary = boundaryMask;
+    lastCls = cl.cls;
+    lastTerrace = cl.terrace;
+    lastLaw = cl.law;
+    terraceHistory.push({
+      t: time,
+      top: cl.runs.filter((r) => r.top).map((r) => [r.kind, r.line, r.a, r.b]),
+    });
+    return { geometry, geom, cl };
+  };
+
+  let localUpdates = 0;
+  outerLoop: for (;;) {
+    let state = build();
+    for (let p = 0; p < n; p++) if (filled[p] === 1) field[p] = 0;
+    const ts = performance.now();
+    const res = solveMixed({ geom: state.geom, physics, law: state.cl.law, laws, sigmaInf: o.sigmaInf }, field);
+    stepTimes.push(performance.now() - ts);
+    solves++;
+    newtonSteps += res.newtonSteps;
+    iterations += res.iterations;
+    restarts += res.restarts;
+    maxNewton = Math.max(maxNewton, res.newtonSteps);
+    nonPositive += res.closure.nonPositive;
+    if (!res.converged) {
+      status = "not-converged";
+      failure = res.failure;
+      log(`solve ${solves} failed: ${String(res.failure)} (enclosed ${res.enclosed})`);
+      break outerLoop;
+    }
+    maxOuterFinal = Math.max(maxOuterFinal, res.measures.relativeScaledResidual);
+    maxBalance = Math.max(maxBalance, res.measures.balance);
+    if (solves % 250 === 0) {
+      log(`progress: solve ${solves}, t ${time.toFixed(4)} s of ${o.tEndS}, wall ${((performance.now() - t0) / 1000).toFixed(1)} s, boundary ${(state.geometry.boundaryCells as Int32Array).length}`);
+    }
+    field = res.u;
+    lastSurface = res.closure.surface;
+    // Crystal conductance per boundary cell: the converged closure's, or after a frozen-field local update
+    // the closure re-evaluated at the frozen cell values. Ring volumes do not depend on the crystal.
+    let G: Float64Array = res.picard.crystalG;
+    const volume: Float64Array = res.picard.volume;
+    let sinceSolve = 0;
+    let firstAfterSolve = true;
+    for (;;) {
+      const boundary = state.geometry.boundaryCells as Int32Array;
+      const cl = state.cl;
+      // Rates and completion times.
+      const order: Array<[number, number]> = [];
+      let totalRate = 0;
+      for (const p of boundary) {
+        const g = G[p] as number;
+        const uptake = cSat * g * ((field[p] as number) + o.sigmaInf);
+        if (!(uptake > 0)) throw new Error(`non-positive uptake at cell ${p}`);
+        rate[p] = uptake;
+        totalRate += uptake;
+        order.push([((1 - (fill[p] as number)) * cIce * (volume[p] as number)) / uptake, p]);
+      }
+      order.sort((x, y) => x[0] - y[0]);
+      const earliest = (order[0] as [number, number])[0];
+      const remaining = o.tEndS - time;
+      // V5 extension: readouts inside this step, at its constant rates (both halves).
+      const stepEnd = Math.min(time + earliest, o.tEndS);
+      while (readIdx < readTimes.length && (readTimes[readIdx] as number) <= stepEnd) {
+        const tr = readTimes[readIdx] as number;
+        const supplied = suppliedHalf + (totalRate * (tr - time)) / cIce;
+        readouts.push({ t: tr, massM3: 2 * (startVolumeHalf + initialPartialHalf + supplied), suppliedM3: 2 * supplied, rateM3PerS: (2 * totalRate) / cIce, solves, boundary: boundary.length });
+        readIdx++;
+      }
+      if (firstAfterSolve && o.sampleEvery !== undefined && (solves - 1) % o.sampleEvery === 0) {
+        const sh = measureShape(grid, filled, fill);
+        samples.push({ t: time, L: sh.halfLengthM, R: sh.equatorRadiusM, D: sh.hollowDepthM, V: sh.volumeM3, boundary: boundary.length });
+      }
+      firstAfterSolve = false;
+      if (o.maxWallS !== undefined && (performance.now() - t0) / 1000 > o.maxWallS) {
+        status = "cut-wall";
+        break outerLoop;
+      }
+      if (earliest >= remaining) {
+        // Final partial step to t_end: no completion (a completion exactly at t_end is left at f < 1 or = 1 - eps).
+        for (const p of boundary) {
+          const f = (fill[p] as number) + ((rate[p] as number) * remaining) / (cIce * (volume[p] as number));
+          fill[p] = Math.min(f, 1);
+        }
+        suppliedHalf += (totalRate * remaining) / cIce;
+        time = o.tEndS;
+        status = "reached";
+        break outerLoop;
+      }
+      if (K <= 1 || mode === "frozen-field") {
+        // Exact event stepping, as growCrystal: to the earliest completion at the current rates.
+        let step = earliest;
+        const reached = new Float64Array(n);
+        for (let shorten = 0; ; shorten++) {
+          let over = false;
+          for (const p of boundary) {
+            const f = (fill[p] as number) + ((rate[p] as number) * step) / (cIce * (volume[p] as number));
+            reached[p] = f;
+            if (f > 1) over = true;
+          }
+          if (!over) break;
+          if (shorten > 64) throw new Error("fill stays above one");
+          step -= step * 2 ** -52;
+        }
+        let done = 0;
+        for (const p of boundary) {
+          const f = reached[p] as number;
+          if (f >= axi.AXI_COMPLETION_FILL) {
+            filled[p] = 1;
+            fill[p] = 0;
+            field[p] = 0;
+            completedHalf += volume[p] as number;
+            creditsHalf += (1 - f) * (volume[p] as number);
+            bump(completedByLaw, cl.law[p] as number);
+            bump(completedByClass, cl.cls[p] as number);
+            done++;
+          } else fill[p] = f;
+        }
+        if (done === 0) throw new Error("no completion");
+        suppliedHalf += (totalRate * step) / cIce;
+        time += step;
+        events += done;
+        sinceSolve += done;
+        if (K <= 1 || sinceSolve >= K) continue outerLoop;
+        // Frozen-field local update: reclassify, rebuild faces and area factors, and re-evaluate every
+        // boundary cell's closure (law, F, faces) at its cell value from the last solve; no field solve.
+        state = build();
+        const local = mixedClosure({ geom: state.geom, physics, law: state.cl.law, laws, sigmaInf: o.sigmaInf }, field);
+        nonPositive += local.nonPositive;
+        G = local.conductance;
+        localUpdates++;
+        continue;
+      }
+      // Frozen-all batching: the K-th earliest completion time (capped at t_end), each cell completing at
+      // its own time inside the step at frozen rates and frozen classes; no fill passes one.
+      const step = Math.min((order[Math.min(K, order.length) - 1] as [number, number])[0], remaining);
+      let done = 0;
+      for (const [tau, p] of order) {
+        if (tau <= step) {
+          // completes inside the step: supplied (1 - f) V exactly
+          suppliedHalf += (1 - (fill[p] as number)) * (volume[p] as number);
+          filled[p] = 1;
+          fill[p] = 0;
+          field[p] = 0;
+          completedHalf += volume[p] as number;
+          bump(completedByLaw, cl.law[p] as number);
+          bump(completedByClass, cl.cls[p] as number);
+          done++;
+        } else {
+          const add = ((rate[p] as number) * step) / (cIce * (volume[p] as number));
+          fill[p] = (fill[p] as number) + add;
+          suppliedHalf += add * (volume[p] as number);
+        }
+      }
+      time += step;
+      events += done;
+      if (time >= o.tEndS) {
+        status = "reached";
+        break outerLoop;
+      }
+      continue outerLoop;
+    }
+  }
+  const wallS = (performance.now() - t0) / 1000;
+  let partialHalf = 0;
+  for (let p = 0; p < n; p++) {
+    if ((fill[p] as number) !== 0) {
+      const i = p % grid.nr;
+      const j = (p - i) / grid.nr;
+      partialHalf += (fill[p] as number) * (axi.ringVolume(grid.re[i], grid.re[i + 1], grid.ze[j + 1] - grid.ze[j]) as number);
+    }
+  }
+  const imbalance = (completedHalf + partialHalf - creditsHalf - (startVolumeHalf + initialPartialHalf + suppliedHalf)) / startVolumeHalf;
+  const shape = measureShape(grid, filled, fill);
+  return {
+    options: { ...o, log: undefined },
+    grid: { nr: grid.nr, nz: grid.nz, coreCellsR: grid.coreCellsR, coreCellsZ: grid.coreCellsZ, n, h: grid.cellSizeM },
+    status,
+    failure,
+    time,
+    events,
+    solves,
+    localUpdates,
+    batchMode: K <= 1 ? "exact" : mode,
+    newtonSteps,
+    iterations,
+    restarts,
+    maxNewton,
+    maxOuterFinal,
+    maxBalance,
+    nonPositive,
+    wallS,
+    meanSolveMs: stepTimes.reduce((a, b) => a + b, 0) / Math.max(1, stepTimes.length),
+    maxBoundary,
+    lawSwitches,
+    facetToOne,
+    oneToFacet,
+    flipEvents,
+    maxFlip,
+    flipSizes,
+    completedByLaw,
+    completedByClass,
+    fStats,
+    ledger: { startVolumeHalf, initialPartialHalf, topUpFraction, startTotalM3: 2 * (startVolumeHalf + initialPartialHalf), completedHalf, partialHalf, creditsHalf, suppliedHalf, imbalanceOverStart: imbalance },
+    shape,
+    samples,
+    readouts,
+    arm: armName,
+    terraceHistory,
+    final: { filled, fill, cls: lastCls, terrace: lastTerrace, law: lastLaw, surface: lastSurface, grid },
+  };
+}

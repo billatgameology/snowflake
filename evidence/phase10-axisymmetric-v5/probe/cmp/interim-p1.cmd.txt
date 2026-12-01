@@ -1,0 +1,1 @@
+node compare.mts --run runs/p1-v7-m6-s906-n48 --tick1 70 --tick2 128 --rules eqarea --hs 0.35,0.175 --out cmp/interim-p1

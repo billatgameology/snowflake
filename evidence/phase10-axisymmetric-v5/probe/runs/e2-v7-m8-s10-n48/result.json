@@ -1,0 +1,112 @@
+{
+  "stop": "max-layers",
+  "tick": 259,
+  "simTimeSeconds": 14.199982446797772,
+  "attachedCount": 3571,
+  "partialFill": 456.36126564925456,
+  "massSites": 4027.3612656492546,
+  "ledgerMassSites": 4027.3612656490914,
+  "fillLedger": 3999.7330295535803,
+  "clipped": 146.29287602756088,
+  "holeDeficit": 8.628236095511166,
+  "holeFillCountTotal": 96,
+  "totalSweeps": 496775,
+  "maxDivergence": 9.999983412511611e-8,
+  "wallS": 876.9713277999999,
+  "finalShape": {
+    "zLayers": 15,
+    "kMinRel": -7,
+    "kMaxRel": 7,
+    "rCentral": 9,
+    "rMax": 9,
+    "nCentral": 271,
+    "centralFillFraction": 1,
+    "boxFillFraction": 0.8784747847478475,
+    "halfLengthCells": 7.5,
+    "circumradiusCells": 9.504384952922168,
+    "apothemCells": 8.231038816577163,
+    "rEqCircleCells": 8.64320920316365,
+    "cOverCirc": 0.7891094518108812,
+    "cOverApothem": 0.9111851088461806,
+    "cOverEqCircle": 0.8677332485779466,
+    "basalCaliper2": 38,
+    "layers": [
+      [
+        -7,
+        24,
+        8
+      ],
+      [
+        -6,
+        271,
+        9
+      ],
+      [
+        -5,
+        271,
+        9
+      ],
+      [
+        -4,
+        271,
+        9
+      ],
+      [
+        -3,
+        271,
+        9
+      ],
+      [
+        -2,
+        271,
+        9
+      ],
+      [
+        -1,
+        271,
+        9
+      ],
+      [
+        0,
+        271,
+        9
+      ],
+      [
+        1,
+        271,
+        9
+      ],
+      [
+        2,
+        271,
+        9
+      ],
+      [
+        3,
+        271,
+        9
+      ],
+      [
+        4,
+        271,
+        9
+      ],
+      [
+        5,
+        271,
+        9
+      ],
+      [
+        6,
+        271,
+        9
+      ],
+      [
+        7,
+        24,
+        8
+      ]
+    ]
+  },
+  "finishedAt": "2026-12-01T14:50:22.986Z"
+}

@@ -1,0 +1,379 @@
+WP4 V5 design probe: the probe agent's report (scratch, not evidence, not registered)
+Author: a Claude Opus 5.5 subagent of the session, 2026-12-01, under the main session's brief.
+Nothing in the repository was edited, created, deleted or committed; npm test was not run. Every
+number below is a probe value from the files named in section 8, not a solver result of record.
+Rules for reading: "ratio" = solver-axi mass growth over the oracle's mass growth between the same
+t1 and t2, unrounded values rounded here to 3 decimals. "c/a_c" = half-length (layers x dx / 2)
+over the WP1 equal-area circumradius sqrt(r^2 + r + 1/3) of the central layer's largest hex
+distance r; "c/a_p" = over the apothem (c/a_p = 1.1547 c/a_c). Both read low just after a new
+outer ring starts, since they treat the partial ring as full (section 1). Masses are in oracle
+sites (one site = (sqrt(3)/2) dx^3 = 3.7131e-20 m3 at dx 0.35 um); dm in um3.
+
+0. Setup
+
+- Sources: `git archive 1fa4b6b core solver-cpu solver-axi verification runner/src package.json
+  tsconfig.base.json` extracted into src-1fa4b6b/ (the last four only read, never imported).
+  `@vcc/core`, `@vcc/solver-cpu`, `@vcc/solver-axi` resolve through three directory junctions
+  src-1fa4b6b/node_modules/@vcc/{core,solver-cpu,solver-axi} -> the snapshot's own folders
+  (PowerShell New-Item -ItemType Junction). Node follows junctions to the real path, so the files
+  load from outside node_modules and Node's type stripping applies. Scripts import the snapshot by
+  file URL; no live worktree file was imported. Node v24.13.1 (the .nvmrc version) for every run.
+- Oracle driver oracle.mts: `new LKSolver({...})` with no test hook (testMode, override and extra
+  seed sites all absent): surfacePolicy balance-hv-facet-v7 or aggregate-hv-g1h1-v6, paramSet M1,
+  dims N^3, domain hexPrism, centre domainCenter, farField monopole-matched, dxUm 0.35, pressure
+  101325 Pa, seedRadius 2 / seedThickness 1 (19 sites), cflFill 0.1 (0.05 in one check),
+  relaxTol 1e-9, divTol 1e-7 (as WP1/WP1b and the discovery runner use), relaxMaxSweeps 200000,
+  noiseEpsilon 0, rngSeed 1. Default stepping, as runner/src/post-phase10-discovery.ts drives it:
+  relaxField(), then advanceSurface(), repeated; stop on domain contact, a layer or wall cap.
+  Every update records the geometric mass before it (attached + partial fill on boundary cells),
+  the kinetic-demand rate from the accepted boundary state (v7: balanceBoundaryState, A_b alphaHK
+  vKin sigma_b / dx; v6: boundaryState), sweeps, the ledgers and the shape.
+- Mass identity: at the end of every finished run attached + partial = seed + fillLedger +
+  holeFillDeficit to rounding (e.g. p3: 9780.876452826295 vs 9780.876452826835 sites).
+- Determinism: three longer reruns reproduce the shorter runs they replaced bit for bit on every
+  recorded field (t0 vs p1: 91 updates; e4 vs p2: 76; e1 vs p4: 111).
+- solver-axi side: v5lib.mts is ../v4-probe/v4lib.mts copied byte for byte (sha256 b8d62323...),
+  imports repointed to the snapshot, plus: arms uniform-basal / uniform-prism (V1b's uniform-facet
+  arm, the solver's window F on every cell, solved by the probe's Newton port), mass readouts at
+  fixed times inside a step at its constant rates, and a top-up start (section 2). The top-terrace
+  arm is the V4 probe's code unchanged. selftest.mts: v5lib's uniform arms reproduce solver-axi's
+  own growCrystal (uniform-facet, basal and prism) to 2.2e-16 relative mass on the same start and
+  time (selftest.log).
+
+1. Conditions (question 1)
+
+M1 at the candidates (constants.log): sigma0 basal / prism = 0.2310% / 0.5475% at -6 C, 0.6827% /
+0.6995% at -8 C (equal within 2.5%), 1.2023% / 0.5916% at -10 C. X0 0.1430 to 0.1441 um, so
+dx/X0 = 2.43 to 2.45 at 0.35 um, far below the 12 to 14 where the v7 balance solve can throw at
+the rough-site zero crossing (decision 0065). Exploration under v7 at N48 (runs e1 to e3, t0):
+
+| Condition (v7, N48) | c/a_c reached | verdict |
+|---|---|---|
+| -6 C, sigma_inf 0.00906 | 0.82-1.18 for mass 500-2000; 1.00-1.40 for 1000-4000; 1.48 at contact | compact, then columnar beyond about 3000 sites |
+| -8 C, 0.02 | 0.45-0.69 from 350 sites to 3676 | borderline plate |
+| -8 C, 0.01 | 0.45-0.73 for 500-2000; 0.54-0.79 for 1000-4000 (c/a_p 0.62-0.91) | near-compact, at or a little below 0.67 early in 1000-4000; faceted (box fill 0.87-0.93) |
+| -10 C, 0.015 | 0.11-0.38 to mass 761 | plate, stopped |
+
+The seed is a one-layer plate, so every condition starts plate-like (c/a_c 0.2) and needs about
+300 to 1000 sites before basal nucleation brings c/a up. At -8 C, where M1's two laws coincide, the
+lattice keeps the seed's flatness longer.
+
+Chosen, and why:
+- Main case: -6 C, 101325 Pa, sigma_inf 0.00906 (the discovery campaign's lane A anchor and lane C
+  f 0.15 row), interval mass 500 -> 2000 sites. Compact by both measures throughout (c/a_c
+  0.82-1.18, c/a_p 0.94-1.36), from 9 layers / r 4 (about 3 um across) to 15 layers / r 6
+  (4.6 um), t 2.986 -> 7.587 s, reached in 427 s of one process. Kinetic share of the resistance on
+  a sphere of 1.5-2 um (regime.log): 0.20-0.23 under the basal law, 0.32-0.35 under the prism law.
+  Its weakness: M1's basal and prism laws differ by a factor 2.4 in sigma0, so the two uniform-facet
+  arms bracket the oracle and neither is "the" law.
+- Second case: -8 C, 101325 Pa, sigma_inf 0.01, interval 1000 -> 4000 sites (t 5.714 -> 14.148 s,
+  7 -> 15 layers, r 6 -> 9, c/a_c 0.54-0.79, c/a_p 0.62-0.91). Kinetic share 0.34-0.38 on both laws.
+  The two M1 laws coincide, so the registered uniform-facet arm is a faithful single law here; the
+  crystal is a little flatter than 0.67 by c/a_c at the start of the interval.
+- The v6 controls at the same two conditions (p2, p5): c/a_c 0.64-1.16 at -6 C from 500 sites to
+  contact (compact throughout), 0.54-0.76 at -8 C from 500 sites (0.60-0.76 over 1000-4000).
+  p2 has the configuration of the discovery campaign's row c-t06-f0p15-m1 (v6, M1, N48, 0.35 um,
+  seed 2/1, cflFill 0.1, same tolerances). Core's aspectRatio, which that runner reports, computed
+  on p2's snapshot when it first reaches lattice extent 21 (19 layers, partial r 10 ring) reads
+  1.000000, equal to that row's committed terminal value 1.0 (evidence/post-phase10-discovery-
+  campaign-v1/README.md; lanec-check.log). A consistency check on the driver, not an identity check;
+  the campaign's raw rows were not opened. (My c/a_c reads 0.904 there because it applies the
+  full-hexagon circumradius to a partly filled outer ring; read c/a_c as a bracket, low by up to
+  about one ring just after a new ring starts.)
+
+Oracle mass and shape at mass milestones (N48; t in s; wall = seconds of one process from start):
+
+| run | 500 | 1000 | 2000 | 4000 |
+|---|---|---|---|---|
+| p1 v7 -6 C | t 2.99, 9 layers r 4, c/a_c 1.00, wall 177 | t 4.78, 11 r 5, 1.00, 280 | t 7.59, 15 r 6, 1.15, 427 | t 11.92, 21 r 8, 1.23, 627 |
+| p2 v6 -6 C | t 4.19, 7 r 5, 0.64, 170 | t 6.39, 11 r 6, 0.85, 267 | t 9.70, 15 r 7, 1.00, 393 | t 14.53, 19 r 9, 1.00, 543 |
+| e2 v7 -8 C 0.01 | t 3.59, 5 r 5, 0.45, 238 | t 5.71, 7 r 6, 0.54, 385 | t 9.08, 11 r 7, 0.73, 611 | t 14.15, 15 r 9, 0.79, 877 |
+| p5 v6 -8 C 0.01 | t 4.87, 7 r 5, 0.64, 177 | t 7.37, 9 r 6, 0.69, 273 | t 11.22, 11 r 8, 0.65, 408 | t 16.84, 13 r 9, 0.68, 586 |
+
+At matched mass the v6 demand rate is 0.82-0.84 of v7's at -6 C (9.15 vs 7.70 um3/s near 500
+sites; 15.8 vs 13.0 near 2000). The v7 crystal is a hexagonal prism with rounded basal edges: new
+basal layers nucleate at the six corners and spread inward (snapshots.jsonl; e.g. p1 tick 115:
+layer counts 6, 66, 85, 91 x7, 85, 66, 6), box fill 0.71-0.91 at -6 C and 0.87-0.93 at -8 C.
+
+2. The axisymmetric counterpart (question 2)
+
+Start-matching rules (compare.mts). t1 and t2 are the starts of the first interface updates whose
+geometric mass reaches the two thresholds (exact there). At t1: c = layers dx / 2; central-layer
+area A = n (sqrt(3)/2) dx^2 from its attached count n; R_eq = sqrt(A/pi); apothem a_p =
+sqrt(A / (2 sqrt 3)). Cylinder of volume V = m1 (attached + partial) and aspect c/R:
+- eqarea: c/R = c / R_eq (for a full prism this is R = R_eq and the same length);
+- apothem: c/R = c / a_p (5.0% larger aspect, R 1.6% smaller, c 3.3% longer at equal volume).
+Fills: "centre" = cell-centre fill of that cylinder (the brief's rule); "topup" = the floor
+cylinder floor(R/h) x floor(c/h) plus one uniform fill fraction on all its boundary cells so the
+start mass equals m1 exactly; "attached" = centre fill of the cylinder of the attached volume only
+(what the oracle's field sees) plus a uniform fill up to m1 (impossible at fine h, where the oracle's
+partial mass, 18-23% of m1, exceeds one fine boundary layer: reported "not run").
+Grid: core = the end crystal estimate (start x (m2/m1)^(1/3) x 1.3) plus max(4, ceil(R_c/2h)) cells,
+stretched at 1.1 to a monopole at 200 x the end size; no run reached its core edge.
+Growth: exact event stepping for t2 - t1 with a partial last step (V4 probe code), Newton outer
+test 1e-11 and balance 1e-9. Over all 291 solver-axi runs that ran (27 "attached" starts could not;
+axi-checks.log): every solve converged in at most 6 Newton steps (largest final outer measure
+1.00e-11, balance 9.99e-10), no boundary cell had a non-positive value, the ledger closed to
+4.0e-14 of the start volume, and no crystal reached its core edge.
+
+Results, ratio over the oracle's geometric mass growth (in brackets: over its kinetic-demand
+integral; geometric/demand = 0.965 to 0.969 over every interval here). "start" is the solver-axi
+start mass error against m1.
+
+A. v7, -6 C, mass 508 -> 2010 (x3.96, dt 4.600 s). Oracle dm 55.79 um3 (demand 57.62).
+| h um | start | uniform-basal | uniform-prism | top-terrace |
+|---|---|---|---|---|
+| 0.35 centre | -8.56% | 0.972 (0.941) | 0.789 (0.764) | 0.905 (0.876) |
+| 0.35 topup / attached | 0 | 0.990 / 0.987 | 0.806 / 0.805 | 0.915 / 0.924 |
+| 0.35 apothem centre | +14.30% | 1.039 | 0.848 | 0.959 |
+| 0.175 centre (= apothem centre) | +2.87% | 1.078 (1.044) | 0.880 (0.852) | 1.004 (0.972) |
+| 0.175 topup (= attached) | 0 | 1.060 (1.027) | 0.867 (0.839) | 0.987 (0.956) |
+| 0.0875 centre | +2.87% | 1.120 (1.085) | 0.916 (0.887) | 1.051 (1.018) |
+| 0.0875 topup | 0 | 1.108 (1.073) | 0.906 (0.877) | 1.039 (1.006) |
+| 0.04375 centre | +0.02% | 1.140 (1.103) | 0.931 (0.901) | 1.071 (1.037) |
+
+B. v7, -6 C, mass 508 -> 4025 (x7.9, dt 8.936 s; c/a_c 0.82-1.40). Oracle dm 130.61 um3 (demand 135.02).
+| 0.35 centre / topup | -8.56% / 0 | 0.989 / 1.000 | 0.795 / 0.807 | 0.921 / 0.931 |
+| 0.175 centre / topup | +2.87% / 0 | 1.086 / 1.068 | 0.878 / 0.866 | 1.012 / 1.002 |
+| 0.0875 centre | +2.87% | 1.129 | 0.914 | 1.064 |
+
+C. v7, -8 C sigma 0.01, mass 1002 -> 4004 (x4.0, dt 8.434 s). Oracle dm 111.48 um3 (demand 115.24).
+| 0.35 centre / topup | +4.29% / 0 | 0.924 / 0.912 | 0.916 / 0.904 | 0.985 / 0.980 |
+| 0.175 centre / topup | -8.75% / 0 | 0.952 / 0.969 | 0.944 / 0.961 | 1.030 / 1.046 |
+| 0.0875 centre | -2.23% | 0.999 (0.967) | 0.991 (0.959) | 1.095 (1.059) |
+| 0.0875 topup | 0 | 1.004 (0.971) | 0.995 (0.963) | 1.101 (1.065) |
+| 0.04375 topup | 0 | 1.024 (0.991) | 1.015 (0.982) | 1.125 (1.088) |
+(Interval 506 -> 2015, dt 5.495 s, c/a_c 0.45-0.73: 0.35 topup 0.885 / 0.877 / 0.960; 0.175 topup 0.958 /
+0.949 / 1.031; 0.0875 centre, start +8.72%: 1.022 / 1.013 / 1.109.)
+
+D. v6 control, -6 C, mass 502 -> 2021 (x4.0, dt 5.513 s, c/a_c 0.64-1.00). Oracle dm 56.41 um3 (demand 58.34).
+| 0.35 centre / topup | +8.46% / 0 | 1.261 / 1.211 | 1.027 / 0.980 | 1.195 / 1.133 |
+| 0.175 centre / topup | +2.50% / 0 | 1.327 / 1.315 | 1.080 / 1.070 | 1.243 / 1.232 |
+| 0.0875 centre | -4.83% | 1.360 | 1.106 | 1.282 |
+| 0.0875 topup | 0 | 1.371 (1.326) | 1.117 (1.080) | 1.294 (1.251) |
+(Interval 502 -> 4028, dt 10.343 s: 0.35 topup 1.201 / 0.966 / 1.125; 0.175 topup 1.297 / 1.047 /
+1.219; 0.0875 centre 1.344 / 1.085 / 1.275.)
+
+E. v6 control, -8 C sigma 0.01, mass 1001 -> 4014 (x4.0, dt 9.478 s, c/a_c 0.60-0.76). Oracle dm
+111.89 um3 (demand 115.70).
+| 0.35 centre / topup | +4.40% / 0 | 1.066 / 1.036 | 1.057 / 1.027 | 1.144 / 1.103 |
+| 0.175 centre / topup | -1.31% / 0 | 1.110 / 1.109 | 1.100 / 1.099 | 1.205 / 1.204 |
+| 0.0875 centre | +1.87% | 1.158 | 1.148 | 1.275 |
+| 0.0875 topup | 0 | 1.150 (1.112) | 1.140 (1.102) | 1.262 (1.221) |
+(Interval 507 -> 2025: 0.35 topup 1.033 / 1.023 / 1.120; 0.175 topup 1.126 / 1.116 / 1.210.)
+
+What the tables show:
+- solver-axi's mass growth rises with refinement and has not converged at 0.04375 um (32 cells per
+  radius). Case A with exact start mass (topup at 0.35-0.0875, centre +0.02% at 0.04375): basal
+  0.990, 1.060, 1.108, 1.140; prism 0.806, 0.867, 0.906, 0.931; top-terrace 0.915, 0.987, 1.039,
+  1.071. Increments per halving 7.0, 4.8, 3.2 points (basal), 6.1, 3.9, 2.5 (prism), 7.2, 5.2, 3.2
+  (top-terrace): they shrink by about 1.5 per halving, an observed order near 0.6, slower than
+  V1/V1b's first-order growing sphere (error about 0.3-0.4 over cells per radius). At the oracle's
+  cell size solver-axi is 13-15% below its 0.04375 um value. An extrapolation to h -> 0 would add
+  roughly 2.5 to 6.5 more points (geometric series of the last increment with ratio 0.5 to 0.67:
+  case A about 1.17-1.20 basal, 0.96-0.98 prism, 1.10-1.14 top-terrace);
+  four grids do not pin it, so the protocol must measure this grid error rather than assume an order.
+  Case C (topup at every grid): basal 0.912, 0.969, 1.004, 1.024 and prism 0.904, 0.961, 0.995,
+  1.015, increments 5.7, 3.5, 2.0 points (ratio about 1.7 per halving, order near 0.8); to h -> 0
+  roughly +2 to +3 more points, about 1.04-1.05 for both uniform arms. Case C top-terrace 0.980,
+  1.046, 1.101, 1.125 (increments 6.6, 5.5, 2.4).
+- The start rule matters at 0.35 um (centre fill misses m1 by -31% to +14% depending on the state;
+  the oracle's half-length of an odd layer count is always a half-integer number of 0.35 um cells,
+  so cell-centre filling at h = dx misses it by half a cell) and moves the ratio by up to 6 points;
+  at 0.175 um the exact-mass variants move it by 1-2 points. The aspect rule itself matters less:
+  eqarea and apothem gave the same body at 0.175 um in case A, and in case C the apothem centre
+  start (+4.3% mass) read only 1.0 point above eqarea topup at 0.175 um.
+- The interval length matters little: case A over x4 and x8 mass agree within 1.1 points.
+- The arms: at -6 C the oracle lies between uniform-prism and uniform-basal; top-terrace is nearest
+  to it at 0.175 um and finer, uniform-basal at 0.35 um. At -8 C both uniform arms agree within 0.9 points and approach 1.0 at 0.0875 um; top-terrace runs
+  7-10 points above them. Under v6 the ratios rise by 17-26 points at -6 C and 12-16 points at -8 C
+  over v7's (topup, same grid), because v6's oracle grows slower: its demand rate at matched mass is
+  0.82-0.84 of v7's at -6 C (WP1's growth-total deficit).
+- The two resolution errors push in opposite directions: solver-axi under-grows when coarse (ratio
+  low) and the oracle's geometric reading at cfl 0.1 under-grows (ratio high). A rough combination,
+  this probe's arithmetic only: the h -> 0 estimates above divided by 1.06-1.07 (the oracle's
+  geometric dm to converged stepping) give case A basal about 1.09-1.13, prism 0.90-0.92,
+  top-terrace 1.03-1.08, and case C's uniform arms about 0.97-0.99. The oracle factor is from
+  -6 C only (not transferable by Rule 11), and both extrapolations are uncertain by several points.
+- Instantaneous rates are a poor readout: along the t0 trajectory the solver-axi/oracle rate ratio
+  at matched states scatters with sd 0.05 (cmp/ratecurve-t0-topup.log), because the oracle's rate
+  moves with each layer's nucleation and spreading; integrated growth over x4 mass is stable.
+
+Oracle-side numbers that bear on a 10% mark:
+- Stepping (v7, -6 C only): halving the fill-CFL (0.1 -> 0.05, run p3) raises the oracle's
+  geometric mass growth by 3.51% over case A's interval, 3.16% over case B's and 2.75% over
+  t 5.71-14.15 s, and the demand integral by 1.33% / 1.10% / 1.08% (oraclecmp; stepping.log). The
+  geometric/demand gap (0.965-0.969 at cfl 0.1) is the clipped excess (58.5 sites over case A,
+  3.9% of dm) less hole fill (9.2 sites); at cfl 0.05 it shrinks to about 0.99. If first order, the
+  cfl 0.1 geometric reading is about 6-7% below converged stepping and the demand reading 2-3%.
+- Domain (v7, -6 C only; N64 run p6 against N48 p1; domain.log): masses agree within 0.3% at every
+  read time from 1 to 9 s; over case A's interval the N64 growth is 0.9977 of N48's (geometric) and
+  0.9998 (demand). At these sizes (crystal at most 15 layers / 13 cells across in N48) the domain is
+  not a significant error. Not checked at -8 C or under v6 (Rule 11: not transferable).
+
+3. Shape factor (question 3; shapefactor.log)
+
+Westbrook et al. Eq.(3), C_hex = 0.58 (1 + 0.95 A^0.75) a (a the circumradius, A = L/2a), against
+Smythe's cylinder fit, C = 0.637 (1 + 0.868 A^0.76) a_cyl (both transcribed in
+research/westbrook-2008.md):
+- eqarea cylinder (same cross-section area and length): C_hex / C_cyl = 1.0092 to 1.0104 for c/a_c
+  0.5 to 1.5 (1.0101 at c/a_c 1.0; 1.0103 at 0.8).
+- apothem rule at equal volume: 1.0045 to 1.0132 (1.0082 at c/a_c 1.0).
+- Kinetics-limited bound, surface area: hexagonal prism / eqarea cylinder 1.026 to 1.038;
+  apothem rule 1.033.
+So the hexagonal cross-section accounts for about +1% in the diffusion-limited part (fit
+uncertainty about 1% for the prism, 0.2% for the cylinder) and at most +3-4% where kinetics limit,
+with 20-38% kinetic shares here: about +1.5% to +2% overall. The cylinder should grow slightly
+slower than the prism on this account; the arm-to-arm spread (about 20 points at -6 C) and the
+grid dependence (about 15 points from 0.35 to 0.04375 um) are an order larger.
+
+4. Costs (question 4; costs.log)
+
+Oracle, N48, one process each, up to four of mine at once (plus one process of another lane
+throughout); ms per sweep 1.1-1.2 with one or two running, 1.5-1.8 with four. Every interface
+update needs a full relaxation, with or without an attachment before it (median 1,436-1,938 sweeps
+at N48, 3,562-3,757 at N64, the same either way), because the monopole-matched shell value moves
+with each update's volume rate. The divergence test is the binding criterion: in all 2,715 of the
+2,801 relaxations longer than 50 sweeps the divergence measure ended near 1e-7 while the residual
+stayed far below 1e-9 (largest 2.3e-10). Cost is therefore about (number of updates) x 1,500-2,000
+sweeps, and the number of updates scales with 1/cflFill.
+| run | what | stop | wall s | sim t s | mass sites |
+|---|---|---|---|---|---|
+| t0 | v7 -6 C timing probe | wall cap 240 s | 240 | 4.03 | 777 |
+| p1 | v7 -6 C | domain contact (33 layers) | 1056 | 21.04 | 9821 |
+| p2 | v6 -6 C | domain contact | 969 | 31.99 | 14898 |
+| p3 | v7 -6 C, cfl 0.05 | domain contact | 1883 | 20.59 | 9781 |
+| e2 | v7 -8 C 0.01 | 15 layers | 877 | 14.20 | 4027 |
+| p5 | v6 -8 C 0.01 | 17 layers | 741 | 21.81 | 6148 |
+| p6 | v7 -6 C, N64 | wall cap 2700 s | 2710 | 12.13 | 4134 |
+| e1/p4 | v7 -8 C 0.02 | stopped by me at 314 / 585 s | | 5.77 | 3676 |
+| e3 | v7 -10 C 0.015 | stopped at 273 s (plate) | | 3.49 | 761 |
+| e4 | v6 -6 C | stopped at 187 s (replaced by p2) | | 4.84 | 632 |
+Wall to the case intervals' ends: mass 2000 in 393-611 s, 4000 in 543-877 s (N48). N64: 3.15 ms
+per sweep and 3,753 sweeps per update on average (N48 p1: 1.79 ms and 1,620), so the same
+trajectory costs 4.3-4.4x: mass 1000 / 2000 / 4000 at 1235 / 1850 / 2684 s (N48: 280 / 427 / 627 s).
+The cfl 0.05 row takes twice the updates (716 against 364 to contact) and 1.5-1.6x the wall to the
+same mass (634 s to 2000, 1014 s to 4000).
+solver-axi per arm and interval: under 1 s at 0.35 um, 3-9 s at 0.175, 27-93 s at 0.0875, 6-8
+minutes at 0.04375 for case A and 14-19 minutes for case C (841-1141 s, three arms at once).
+Estimate for a V5 roster as sketched in section 6 (two conditions, two policies, oracle to its
+interval end at N48; solver-axi three arms x four grids, topup and centre starts; the cfl 0.05
+row): oracle rows 7-15 minutes each and the cfl 0.05 row 11-25 minutes, four at once, so about 25
+minutes of wall; solver-axi 2-4 hours of single-process time (0.04375 um dominates at 6-19
+minutes per arm and start; topup alone halves it), 30-60 minutes of wall at four processes. About
+1-1.5 hours of wall in all, no row near the one-hour rule (the longest N48 row here: 1883 s, the
+cfl 0.05 row run on to contact, 1014 s to 4000 sites; the optional N64 row needs about 31 minutes
+to 2000 sites and 45 minutes to 4000).
+
+5. Failure modes seen (question 5)
+
+- Non-compact growth: -10 C plate; -8 C flat until about 1000 sites; -6 C v7 columnar beyond about
+  3000 sites (c/a_c 1.27-1.53 from 2840 to 7340 sites). The compact window must be registered by
+  mass (or c/a) bounds, not by time, and differs between v7 and v6 (v6 stays 0.64-1.16 at -6 C).
+- Contact guard: p1, p2 and p3 stopped at 33 layers (z extent above 0.65 x 48) at 9,800-14,900
+  sites; the registered intervals end at 15 (case A) or 21 (case B) layers, 31-44% of N.
+- Relaxation: no unconverged relaxation, no solver error, no zero-crossing throw in any of the 11
+  oracle runs (2,801 interface updates). The divergence test binds (section 4). The smallest
+  boundary value seen was 1.2e-13 (a fraction, at concave cells late in the runs), positive, with no
+  throw; at dx/X0 2.44 the v7 solve's diagnosed throw range (from 12-14) is far away.
+- Timing: each case's oracle row reached its interval end in 7-15 minutes at N48 (both policies);
+  N64 costs 4.3-4.4x N48 for the same trajectory; solver-axi at 0.04375 um is the slowest piece.
+- Mass reading: geometric and demand totals differ by 3.1-3.5% at cfl 0.1, and the stepping check
+  moves the geometric total about 3%; a protocol must say which it reads.
+- Start: at 0.35 um the matched cylinder is 3-4 cells in radius and the start mass error is up to
+  31%; the "attached" start is impossible at fine h; topup is exact at every h.
+- solver-axi resolution: not converged at 0.04375 um; 13-15% low at 0.35 um against its 0.04375 um
+  value, increments shrinking by about 1.5 per halving (section 2).
+- Shapes are not matched beyond the start: solver-axi's crystals end with shallow basal hollows
+  (0.06-0.5 um deep, deepest under top-terrace and at fine h); the oracle's end layers nucleate at
+  the corners. Not compared quantitatively.
+- Process: during 06:43-06:47 three short interim comparison runs (seconds to one minute each) ran
+  alongside four oracle processes, so five of my processes ran at once briefly; otherwise at most four.
+
+6. What a V5 protocol should register (proposals, the maker's or the protocol author's to adopt)
+
+- Case: compact prism from the canonical 19-site seed with production M1 kinetics; two conditions,
+  -8 C sigma_inf 0.01 (mark; M1's laws coincide) and -6 C sigma_inf 0.00906 (reported; the laws
+  bracket). Oracle as probed: N48 hexPrism, monopole-matched, dx 0.35 um, 101325 Pa, cflFill 0.1
+  default stepping, relaxTol 1e-9, divTol 1e-7, noise 0, rngSeed 1, under balance-hv-facet-v7 with
+  the matched aggregate-hv-g1h1-v6 control at each condition.
+- Interval: t1 and t2 = starts of the first updates whose geometric mass reaches 1000 and 4000 sites
+  (-8 C) or 500 and 2000 (-6 C); stop the run at 17 layers (or the 4000/2000 threshold) so no row
+  approaches the guard. Read both oracle totals: geometric (attached + partial) and the
+  kinetic-demand integral; name one as the mark's denominator (the demand integral is nearer the
+  converged stepping by this probe's cfl check).
+- Start rule: equal mass, eqarea aspect, topup fill (floor cylinder plus a uniform boundary fill to
+  m1, exact at every h); report the cell-centre fill beside it.
+- solver-axi: h = 0.35 um (the oracle's cell size, as WP4 names), 0.175, 0.0875 and 0.04375 um;
+  monopole at 200 end radii; event stepping; arms uniform-facet basal and prism, and top-terrace if
+  V4 accepts it. Read the mark at the finest registered grid (0.0875 um, or 0.04375 um where
+  affordable) and report the difference between the two finest grids as solver-axi's grid error,
+  as V4 reads its "two finest" grids; no Richardson step, since the observed order (about 0.6 to
+  0.8) is not established. Report the 0.35 um value as resolution context: there solver-axi is 13-15% below
+  its 0.04375 um value, which alone uses up the 10% mark.
+- Mark: |ratio - 1| <= 0.10 for the uniform-facet arm(s) at -8 C under v7.
+- What the probe's own values (v7, topup, geometric denominator) imply for each possible mark,
+  grids 0.35 / 0.175 / 0.0875 / 0.04375 um: case C uniform basal 0.912 / 0.969 / 1.004 / 1.024 and
+  prism 0.904 / 0.961 / 0.995 / 1.015, inside at every grid; case C top-terrace 0.980 / 1.046 /
+  1.101 / 1.125, outside from 0.0875 um; case A basal 0.990 / 1.060 / 1.108 / 1.140, outside from
+  0.0875 um; case A prism 0.806 / 0.867 / 0.906 / 0.931, outside at 0.35 and 0.175 um; case A
+  top-terrace 0.915 / 0.987 / 1.039 / 1.071, inside at every grid (case A at 0.04375 um is the
+  centre start, +0.02% mass). So which arm, grid and case carry
+  the mark decides the verdict; the choice must be made before the rows run.
+- Controls and checks, each executed: the v6 rows (reported beside the mark; this probe has them at
+  0.98-1.21 at 0.35 um and 1.12-1.37 at 0.0875 um, topup); the cfl 0.05 oracle row over the marked interval
+  (stepping sensitivity, measured here +2.8% to +3.5% in geometric dm at -6 C); a start control
+  (centre against topup) at 0.35 and 0.175 um. The N64 row is optional: the probe measured the
+  domain effect at -6 C as 0.2% of dm, far below the other terms. Rule 14A answer: each catches a
+  plausible accidental bias in the mark's numerator or denominator (stepping, start quantization)
+  that this probe measured at 2-10 points, against a 10-point mark; none guards against hostile
+  control.
+- Every probed row is deterministic and reproduced bit for bit here, so the probe's own rows are an
+  implementation check in a protocol, not forecasts. Held-out rows that would carry forecasts:
+  case C at a further grid (0.021875 um, about 30-60 minutes per arm, if affordable), a third
+  condition between the two (for example -7 C, sigma_inf 0.01), or case C's oracle row extended past
+  4000 sites with a second interval. Probe-based expectations to start from (v7, topup start, ratio
+  over geometric dm): case C uniform arms 0.90-0.93 at 0.35 um, 0.96-0.98 at 0.175, 0.99-1.01 at
+  0.0875, 1.01-1.03 at 0.04375, and the two uniform arms within 1.5 points of each other at every
+  grid; case C top-terrace 7-10 points above them; case A at 0.35 um prism about 0.81 (a miss of
+  the 10% mark) and basal about 0.99; v6 rows 1.07-1.32 at 0.175 um and 1.12-1.37 at 0.0875 um.
+- Not covered by this probe: a second seed or domain shape; latent heat; WP3's event stepping in the
+  oracle (would remove the clipping gap); any reference independent of both solvers.
+
+7. Limits
+
+Two conditions, one seed, one domain size per row (one N64 check), N48 hexPrism. The solver-axi
+start matches volume and nominal aspect only; the oracle's rounded edges and corner nuclei are not
+represented, and the aspect counts every occupied layer, including end layers holding only the
+six corner nuclei, so it overstates the oracle's effective half-length a little (a volume-weighted
+length would be an alternative rule). The stepping and domain checks ran at -6 C under v7 only. No independent review; the comparison script's oracle bookkeeping (tick/tBefore,
+geometric vs demand) was checked against the run's own ledger identity only.
+
+8. Files (all under C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v5-probe\)
+
+Scripts:
+- oracle.mts: the oracle driver (section 0). Launched as
+  `bash launch.sh oracle.mts <label> --policy v7|v6 --T <C> --sigma <s> --N <n> [--cfl 0.05]
+  [--maxWall s] [--maxLayers k]`; launch.sh writes runs/<label>/cmd.txt (node version, exact
+  command, start and end), stdout.txt, stderr.txt and exit.txt.
+- v5lib.mts (solver-axi growth to a fixed time, three arms, readouts, top-up start), selftest.mts.
+- compare.mts: one oracle interval against solver-axi, every h x rule x fill x arm given;
+  `node compare.mts --run runs/<label> --mass1 <sites> --mass2 <sites> --hs ... --rules ...
+  --fills ... [--arms ...] --out cmp/<case>-<A..F>`. batch-cmp.sh, chain-cmp.sh, chain2.sh run the
+  matrices (A: eqarea centre and attached at 0.35, 0.175, 0.0875; B: apothem centre at 0.35, 0.175;
+  C: topup at 0.35, 0.175; D: 0.04375 centre, case A; E: topup at 0.0875; F: topup at 0.04375,
+  case C).
+- table.mts (every comparison in one table), oraclecmp.mts (oracle runs at matched times),
+  summarize.mts, costs.mts, ratecurve.mts (instantaneous rate ratios), constants.mts, regime.mts,
+  shapefactor.mts.
+Logs and outputs:
+- runs/<label>/ for t0, e1, e2, e3, e4, p1, p2, p3, p4, p5, p6: cmd.txt, spec.json, events.jsonl
+  (one record per interface update), snapshots.jsonl (attached set and partial fills at each shape
+  change), progress.log, result.json (finished runs), stdout/stderr/exit.
+- cmp/: <case>-<X>.json and .txt per comparison, *.batch.log, p1-500-2000-D.log,
+  p1-500-2000-A.rerun.log (the first A run threw at the impossible "attached" start before writing
+  its JSON; the rerun reproduced its numbers), topup-0p0875.log, e2-1000-4000-F-<arm>.log,
+  ratecurve-*.
+- table.log, costs.log, stepping.log, domain.log, axi-checks.log, lanec-check.log (from
+  lanec-check.mts), selftest.log, constants.log, regime.log, shapefactor.log, this summary.txt.
+- src-1fa4b6b/: the committed snapshot and its node_modules/@vcc junctions.
