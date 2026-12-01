@@ -4,9 +4,9 @@
 // export refusals, the timeline refusal of the event mode, and the check that relaxation does not
 // read the fill array. Numerics verification only: no validation, habit or gate claim.
 //
-// Cases 3 and 5 of the protocol's list for this file, and the accelerated half of case 4, need the
-// event update and the accelerated relaxation, which later WP3 steps build; each is marked TODO
-// below where it belongs. A case may be split, never dropped.
+// Case 5 of the protocol's list for this file, and the accelerated halves of cases 3 and 4, need the
+// accelerated relaxation, which a later WP3 step builds; each is marked TODO below where it belongs.
+// A case may be split, never dropped.
 
 import { describe, expect, it } from "vitest";
 import {
@@ -280,9 +280,77 @@ describe("decision 0065 options — case 2: every refusal by name, with its admi
   });
 });
 
-// TODO (WP3 protocol item 5, lk-oracle-modes case 3, built with the event update and the
-// accelerated relaxation): after a relaxation and an update in each mode, RelaxationReport has
-// exactly its 8 keys and SurfaceReport its 6.
+describe("decision 0065 item 4 — case 3: the reports gain no key in any mode", () => {
+  // The discovery runner writes both reports whole into its event lines, so a key added in any mode
+  // would move default output bytes (WP3 protocol item 1, Records).
+  const RELAXATION_KEYS = [
+    "converged",
+    "divergenceResidual",
+    "minLocalSurfaceExchangeDiagnostic",
+    "residual",
+    "shellClampDiagnostic",
+    "smootherDriftDiagnostic",
+    "surfaceExchangeDiagnostic",
+    "sweeps",
+  ];
+  const SURFACE_KEYS = [
+    "attachedNow",
+    "deltaTimeSeconds",
+    "holeFillCount",
+    "maxKineticFillIncrement",
+    "skippedUnconverged",
+    "stalled",
+  ];
+
+  /** One relaxation and one update; both reports' keys, and the kind the update recorded. */
+  function cycle(solver: LKSolver, label: string): LKModeRecord["lastUpdateKind"] {
+    const relaxation = solver.relaxField();
+    expect(relaxation.converged, label).toBe(true);
+    expect(Object.keys(relaxation).sort(), label).toEqual(RELAXATION_KEYS);
+    const surface = solver.advanceSurface();
+    expect(Object.keys(surface).sort(), label).toEqual(SURFACE_KEYS);
+    expect(Object.keys(solver.lastRelaxation as object).sort(), label).toEqual(RELAXATION_KEYS);
+    return solver.modeRecord().lastUpdateKind;
+  }
+
+  it("the default stepping, the control", () => {
+    expect(cycle(new LKSolver(production), "fill-cfl")).toBe("fill-cfl");
+    expect(cycle(new LKSolver({ ...production, surfacePolicy: BALANCE }), "fill-cfl v7")).toBe("fill-cfl");
+  });
+
+  it("the event mode, after an update of each kind", () => {
+    const kinds = new Set<string>();
+    for (const surfacePolicy of [V6, BALANCE] as const) {
+      // From the seed on the monopole shell: far-field updates, then a step.
+      const solver = new LKSolver({ ...production, surfacePolicy, steppingMode: "event" });
+      let kind = cycle(solver, `${surfacePolicy} first`);
+      kinds.add(kind as string);
+      for (let update = 2; update <= 8 && kind !== "step"; update++) {
+        kind = cycle(solver, `${surfacePolicy} ${update}`);
+        kinds.add(kind as string);
+      }
+      expect(kind).toBe("step");
+      expect(solver.modeRecord().farFieldUpdates).toBeGreaterThan(0);
+      // A boundary cell set to f = 1 makes the next update a zero-time topology update.
+      solver.f[solver.boundaryCells()[0] as number] = 1;
+      kinds.add(cycle(solver, `${surfacePolicy} topology`) as string);
+    }
+    // A zeroed field after one loose sweep has no positive rate and no cutoff: a stall.
+    const stalling = new LKSolver({
+      ...production,
+      steppingMode: "event",
+      relaxTol: 1e9,
+      divTol: 1e308,
+      relaxMaxSweeps: 1,
+    });
+    stalling.sigma.fill(0);
+    kinds.add(cycle(stalling, "stall") as string);
+    expect([...kinds].sort()).toEqual(["far-field", "stalled", "step", "topology"]);
+  }, 900_000);
+
+  // TODO (WP3 protocol item 5, case 3's accelerated half, built with the accelerated relaxation):
+  // the same key sets after a relaxation and an update under relaxationMode "accelerated".
+});
 
 describe("decision 0065 — case 4: relaxation does not read the fill array", () => {
   // If this case fails, WP3 stops and the plan records it (decision 0065 item 9; protocol step 2).
@@ -533,12 +601,15 @@ describe("decision 0065 item 1 — case 7: the event mode refuses a timeline eve
   }
 
   it("throws by name and leaves the epoch, the cycle phase and the fields unchanged", () => {
-    // TODO (WP3 protocol item 5, built with the event update): also refuse after an event update
-    // and continue the run, as the lk-balance-policy.test.ts pattern does after its refusal.
     const solver = new LKSolver({ ...production, steppingMode: "event" });
     const internals = solver as unknown as Internals;
-    for (const stage of ["at the cycle boundary", "after an accepted relaxation"] as const) {
+    for (const stage of [
+      "at the cycle boundary",
+      "after an accepted relaxation",
+      "after an event update",
+    ] as const) {
       if (stage === "after an accepted relaxation") expect(solver.relaxField().converged).toBe(true);
+      if (stage === "after an event update") expect(solver.advanceSurface().skippedUnconverged).toBe(false);
       const epoch = internals.mutationEpoch;
       const phase = solver.cyclePhase();
       const field = solver.sigma.slice();
@@ -561,7 +632,11 @@ describe("decision 0065 item 1 — case 7: the event mode refuses a timeline eve
       expect(firstDifference(solver.f, fill), stage).toBe(-1);
       expect(firstDifference(solver.a, attached), stage).toBe(-1);
     }
-    expect(solver.cyclePhase()).toBe("ready");
+    expect(solver.cyclePhase()).toBe("boundary");
+    expect(solver.tick).toBe(1);
+    // The run goes on as if nothing had been asked (the lk-balance-policy.test.ts pattern).
+    expect(solver.step().relaxation.converged).toBe(true);
+    expect(solver.tick).toBe(2);
 
     // Timeline events under v7 stay refused exactly as decision 0064 left them, event mode or not.
     const balance = new LKSolver({ ...production, surfacePolicy: BALANCE, steppingMode: "event" });

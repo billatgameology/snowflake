@@ -24,8 +24,12 @@
 // `steppingMode`, `relaxationMode` and, under v6 only, `boundaryZeroCrossing: "complete"`, the
 // completion of the boundary solve where it throws today with an accepted iterate of exactly 0.
 // The default path runs the same numerical statements in the same order; the new code runs only
-// behind a check of a non-default selection. `modeRecord()` reports them; no report, checkpoint or
-// resume export carries them, and both exports refuse them.
+// behind a check of a non-default selection, and the default update only also notes its kind and
+// fill step for the record. `modeRecord()` reports them; no report, checkpoint or resume export
+// carries them, and both exports refuse them. Under `steppingMode: "event"` each interface update
+// is one of item 3's (advanceEventUpdate): a zero-time topology update, a monopole far-field
+// update, or a step to the next cell completion or an earlier decision 0059 cutoff; the fill-CFL is
+// then never read.
 //
 // Dispositions (§4.4 component 5): no kappa freezing (the selected boundary condition is the
 // only exchange path), no melting, hole-filling kept, noise is a per-cell multiplicative
@@ -127,10 +131,18 @@ export interface LKModeRecord {
   readonly farFieldUpdates: number;
   /** Sum over converged relaxations of the completions in their final sweep (protocol item 4). */
   readonly zeroCrossingCompletions: number;
-  /** The most recent interface update; null before the first and until the event update fills them. */
+  /**
+   * The most recent interface update of this solver, null before its first: "fill-cfl" for every
+   * default-stepping update, else the event update's kind. The fill step is the time the fill used,
+   * the report's `deltaTimeSeconds`: 0 for a zero-time update or a stall.
+   */
   readonly lastUpdateKind: LKUpdateKind | null;
   readonly lastUpdateFillStepSeconds: number | null;
-  /** Event mode under monopole-matched only: the largest shell-target difference item 3 (b) tested. */
+  /**
+   * Event mode under monopole-matched only: the largest shell-target difference item 3 (b) tested
+   * in the last update; null where it was not tested (a topology update, another far field, or the
+   * default stepping).
+   */
   readonly lastUpdateShellTargetDifference: number | null;
   /** The most recent relaxation. The extrapolation fields stay 0 under plain relaxation. */
   readonly lastRelaxationExtrapolations: number;
@@ -712,12 +724,24 @@ export class LKSolver implements SurfaceOperator {
   private sweepZeroCrossingCompletions = 0;
   private relaxationZeroCrossingCompletions = 0;
   private zeroCrossingCompletionTotal = 0;
-  /** Decision 0065 items 2 to 4: written by the event update and the accelerated relaxation only. */
+  /**
+   * Decision 0065 items 2 to 4: the counts are written by the event update and the accelerated
+   * relaxation only; the last update's kind and fill step by every update.
+   */
   private zeroTimeTopologyUpdateCount = 0;
   private farFieldUpdateCount = 0;
   private lastUpdateKind: LKUpdateKind | null = null;
   private lastUpdateFillStepSeconds: number | null = null;
   private lastUpdateShellTargetDifference: number | null = null;
+  /**
+   * Decision 0065 item 3 (b), event mode only: the far-field updates since the run's start or the
+   * last attachment or time advance, and the last one's pair for the secant step, the rate its
+   * relaxation used and its staged rate less that rate. All three reset at an attachment or a time
+   * advance.
+   */
+  private farFieldUpdatesSinceProgress = 0;
+  private farFieldPreviousUsedRate = 0;
+  private farFieldPreviousRateDifference = 0;
   private lastRelaxationExtrapolations = 0;
   private lastRelaxationRestarts = 0;
   private lastRelaxationExtrapolationMilliseconds = 0;
@@ -2670,17 +2694,11 @@ export class LKSolver implements SurfaceOperator {
    * §4.4 interface update. Aggregate v4/v5 use the cached Eq. 5.34 `(alphaHK,sigma_b)` pair
    * and H_b=1 once per boundary pixel. Legacy v3 retains its named per-contact formula.
    * balance-hv-facet-v7 uses its cached pair once per boundary pixel with H_b=1/A_b.
-   * The adaptive fill-CFL bounds the selected policy's per-cell kinetic increment.
+   * The adaptive fill-CFL bounds the selected policy's per-cell kinetic increment. In the event
+   * mode of decision 0065 the update is advanceEventUpdate's instead, from the same cached pairs,
+   * and `tick` counts it whatever its kind.
    */
   advanceSurface(): SurfaceReport {
-    if (this.steppingMode === "event") {
-      // Interim, until decision 0065 item 3's event update is built (WP3 protocol item 3): fail by
-      // name rather than run a fill-CFL update under the event name.
-      throw new Error(
-        "steppingMode event is admitted (decision 0065 item 3) but its update is not built yet; " +
-          "this solver refuses to run a fill-CFL update under that name",
-      );
-    }
     if (this.cycleState !== "ready") {
       throw new Error(
         "advanceSurface requires exactly one accepted converged relaxField; an unconverged " +
@@ -2690,7 +2708,8 @@ export class LKSolver implements SurfaceOperator {
     this.beginMutation();
     this.cycleState = "advancing";
     try {
-      const report = this.advanceSurfaceUpdate();
+      const report =
+        this.steppingMode === "event" ? this.advanceEventUpdate() : this.advanceSurfaceUpdate();
       this._tick++;
       this.cycleState = "boundary";
       return report;
@@ -2810,6 +2829,9 @@ export class LKSolver implements SurfaceOperator {
     // update must continue to report the most recent completed update, never a staged value.
     this.lastMaxFillVelocityMS = stagedMaxFillVelocityMS;
     this.volumeRateM3PerS = stagedVolumeRate;
+    // Decision 0065 item 4's record of the last update, read only by modeRecord().
+    this.lastUpdateKind = "fill-cfl";
+    this.lastUpdateFillStepSeconds = deltaTime;
 
     return {
       attachedNow: toAttach.length,
@@ -2819,6 +2841,283 @@ export class LKSolver implements SurfaceOperator {
       stalled: maxRate <= 0,
       skippedUnconverged: false,
     };
+  }
+
+  /**
+   * Decision 0065 item 3, the event update (WP3 protocol item 3). After an accepted relaxation it
+   * makes exactly one of these, tested in this order:
+   *
+   * (a) Topology at zero time. Every unattached boundary cell at f = 1, whatever its rate, and every
+   *     cell the unchanged hole-fill rule fills attach together. No time advances and no kinetic
+   *     fill is placed; a hole fill keeps today's deficit 1 - f and count, an f = 1 cell adds
+   *     neither. Each hole-fill level is thus its own update.
+   * (b) Far field, monopole-matched only. When the largest difference over shell cells between the
+   *     target from this update's staged volume rate and the target from the rate the relaxation
+   *     used, both by the clamp's own expression, exceeds 1e-6 of sigmaInfinity, no time advances,
+   *     nothing fills or attaches, and the next relaxation gets the staged rate or, from the second
+   *     such update since the run's start or the last attachment or time advance, the secant step on
+   *     the last two, unless its denominator is zero or its result is not finite or is negative.
+   *     The eighth such update fails the run by name before it publishes anything.
+   * (c) Step. One plus four EPSILON, times the smallest (1 - f)/rate over positive rates; a step
+   *     that is not finite or not above 2^53 times Number.MIN_VALUE fails by name before any fill.
+   *     A step reaching a decision 0059 cutoff ahead in binary64 fills for the smaller of the step
+   *     and the time to the cutoff and sets the time to the cutoff exactly. With no positive rate
+   *     the fill step is the time to a cutoff ahead; with neither, the update stalls as today.
+   * (d) Completion, decided from start-of-step state: a cell whose raw = rate times the fill step
+   *     reaches its room 1 - f places the room and records the excess as clipping; one whose f + raw
+   *     rounds to 1 places raw; either completes, and completions attach together. No hole fills
+   *     here: (a) takes the next level.
+   *
+   * Rates are the cached pair's, formed exactly as advanceSurfaceUpdate forms them. There is no
+   * snap: each quotient comes from the cell's own rate and fill and the minimum is exact, so an
+   * orbit with bitwise-equal rates and fills completes together. Decision 0059's window stays the
+   * relaxation's, so an update landing on the cutoff fills with the pre-switch pair. Placed fill
+   * plus clipping is the sum of rate times fill step over the boundary cells; hole-fill deficit and
+   * count stay separate. Every update but (b) publishes its staged volume rate as the default does,
+   * so a topology update leaves the pre-attachment field's rate for (b) to iterate.
+   */
+  private advanceEventUpdate(): SurfaceReport {
+    const boundary = this.boundaryList;
+    const nBoundary = boundary.length;
+    const rateArr = new Float64Array(nBoundary); // per-cell fill rate, units of v/dx
+    let maxRate = 0;
+    for (let bi = 0; bi < nBoundary; bi++) {
+      const x = boundary[bi];
+      // The event mode is admitted under aggregate-hv-g1h1-v6 and balance-hv-facet-v7 only.
+      const velocity = this.boundaryAlphaHK[x] * this.vKinMS * this.boundarySigma[x];
+      const rate = this.boundaryPixelBalance
+        ? (balanceFacetArea(this.nTAtt[x], this.nZAtt[x]) * velocity) / this.dxM
+        : velocity / this.dxM;
+      rateArr[bi] = rate;
+      if (rate > maxRate) maxRate = rate;
+    }
+    const stagedMaxFillVelocityMS = maxRate * this.dxM;
+    let stagedVolumeRate = 0;
+    if (this.farField === "monopole-matched") {
+      let rateSum = 0;
+      for (let bi = 0; bi < nBoundary; bi++) rateSum += rateArr[bi];
+      const siteVolumeM3 = (Math.sqrt(3) / 2) * this.dxM * this.dxM * this.dxM;
+      stagedVolumeRate = rateSum * siteVolumeM3;
+    }
+
+    // (a) Topology at zero time. Unattached f = 1 cells first, then the unchanged hole-fill rule
+    // in boundary order, as the default orders its completions before its hole fills. The rule's
+    // loop changes a cell only where it fills it, so nothing moves unless (a) is the update.
+    const toAttach: number[] = [];
+    for (let bi = 0; bi < nBoundary; bi++) {
+      const x = boundary[bi];
+      if (this.f[x] === 1) toAttach.push(x);
+    }
+    let holeFillCount = 0;
+    for (let bi = 0; bi < nBoundary; bi++) {
+      const x = boundary[bi];
+      if (this.f[x] < 1 && this.nTAtt[x] >= 4 && this.nZAtt[x] >= 1) {
+        this.holeFillDeficit += 1 - this.f[x];
+        this.f[x] = 1;
+        toAttach.push(x);
+        holeFillCount++;
+      }
+    }
+    if (toAttach.length > 0) {
+      this.holeFillCountTotal += holeFillCount;
+      for (const x of toAttach) this.attachCell(x);
+      this.rebuildBoundaryList();
+      this.lastAttached = toAttach;
+      this.lastMaxFillVelocityMS = stagedMaxFillVelocityMS;
+      this.volumeRateM3PerS = stagedVolumeRate;
+      this.zeroTimeTopologyUpdateCount++;
+      this.resetFarFieldSequence();
+      this.recordEventUpdate("topology", 0, null);
+      return {
+        attachedNow: toAttach.length,
+        maxKineticFillIncrement: 0,
+        holeFillCount,
+        deltaTimeSeconds: 0,
+        stalled: false,
+        skippedUnconverged: false,
+      };
+    }
+
+    // (b) Far field. The difference is computed and recorded whenever this test is reached.
+    let shellTargetDifference: number | null = null;
+    if (this.farField === "monopole-matched") {
+      shellTargetDifference = this.largestShellTargetDifference(stagedVolumeRate);
+      const farFieldFires = shellTargetDifference > 1e-6 * this.sigmaInfinity;
+      if (farFieldFires) {
+        if (this.farFieldUpdatesSinceProgress >= 7) {
+          throw new Error(
+            "event stepping far-field update 8 without an attachment or time advance fails the " +
+              `run: the monopole shell did not settle within 7 (largest shell-target difference ` +
+              `${shellTargetDifference} above 1e-6 of sigmaInfinity ${this.sigmaInfinity}; ` +
+              "decision 0065 item 3 (b))",
+          );
+        }
+        const usedRate = this.volumeRateM3PerS;
+        const rateDifference = stagedVolumeRate - usedRate;
+        let selectedRate = stagedVolumeRate;
+        if (this.farFieldUpdatesSinceProgress > 0) {
+          // The secant step on the last two far-field updates, u2 - d2 (u2 - u1) / (d2 - d1),
+          // with u the rate a relaxation used and d its staged rate less u.
+          const denominator = rateDifference - this.farFieldPreviousRateDifference;
+          if (denominator !== 0) {
+            const secant =
+              usedRate - rateDifference * (usedRate - this.farFieldPreviousUsedRate) / denominator;
+            if (Number.isFinite(secant) && !(secant < 0)) selectedRate = secant;
+          }
+        }
+        this.farFieldUpdatesSinceProgress++;
+        this.farFieldPreviousUsedRate = usedRate;
+        this.farFieldPreviousRateDifference = rateDifference;
+        this.farFieldUpdateCount++;
+        this.lastAttached = [];
+        this.lastMaxFillVelocityMS = stagedMaxFillVelocityMS;
+        this.volumeRateM3PerS = selectedRate;
+        this.recordEventUpdate("far-field", 0, shellTargetDifference);
+        return {
+          attachedNow: 0,
+          maxKineticFillIncrement: 0,
+          holeFillCount: 0,
+          deltaTimeSeconds: 0,
+          stalled: false,
+          skippedUnconverged: false,
+        };
+      }
+    }
+
+    // (c) Step, decided before any fill is placed.
+    const cutoffSeconds = this.experimentalBasalWidthHistory?.cutoffSeconds;
+    let fillStep: number;
+    let landingSeconds: number | null = null;
+    if (maxRate > 0) {
+      let smallestQuotient = Infinity;
+      for (let bi = 0; bi < nBoundary; bi++) {
+        const rate = rateArr[bi];
+        if (rate > 0) {
+          const quotient = (1 - this.f[boundary[bi]]) / rate;
+          if (quotient < smallestQuotient) smallestQuotient = quotient;
+        }
+      }
+      const step = (1 + 4 * Number.EPSILON) * smallestQuotient;
+      if (!Number.isFinite(step)) {
+        throw new Error(
+          `event stepping completion step ${step} s is not finite (smallest (1 - f)/rate ` +
+            `${smallestQuotient} s); no fill was placed (decision 0065 item 3 (c))`,
+        );
+      }
+      if (!(step > 2 ** 53 * Number.MIN_VALUE)) {
+        throw new Error(
+          `event stepping completion step ${step} s is not above 2^53 times Number.MIN_VALUE; ` +
+            "no fill was placed (decision 0065 item 3 (c))",
+        );
+      }
+      if (
+        cutoffSeconds !== undefined &&
+        cutoffSeconds > this.simTimeSeconds &&
+        this.simTimeSeconds + step >= cutoffSeconds
+      ) {
+        fillStep = Math.min(step, cutoffSeconds - this.simTimeSeconds);
+        landingSeconds = cutoffSeconds;
+      } else {
+        fillStep = step;
+      }
+    } else if (cutoffSeconds !== undefined && cutoffSeconds > this.simTimeSeconds) {
+      fillStep = cutoffSeconds - this.simTimeSeconds;
+      landingSeconds = cutoffSeconds;
+    } else {
+      // No positive rate and no cutoff ahead: the update stalls as today, and only tick advances.
+      this.lastAttached = [];
+      this.lastMaxFillVelocityMS = stagedMaxFillVelocityMS;
+      this.volumeRateM3PerS = stagedVolumeRate;
+      this.recordEventUpdate("stalled", 0, shellTargetDifference);
+      return {
+        attachedNow: 0,
+        maxKineticFillIncrement: 0,
+        holeFillCount: 0,
+        deltaTimeSeconds: 0,
+        stalled: true,
+        skippedUnconverged: false,
+      };
+    }
+
+    // (d) Completion from start-of-step state; each cell reads only its own fill.
+    let maxKineticFillIncrement = 0;
+    for (let bi = 0; bi < nBoundary; bi++) {
+      const x = boundary[bi];
+      const raw = rateArr[bi] * fillStep;
+      const room = 1 - this.f[x];
+      if (raw >= room) {
+        this.fillLedger += room;
+        this.saturationClippedFill += raw - room;
+        this.f[x] = 1;
+        toAttach.push(x);
+      } else if (this.f[x] + raw === 1) {
+        // E4's rounding witness: raw is short of the room but f + raw rounds to 1, so the
+        // cell completes having placed raw, with no clipping.
+        this.fillLedger += raw;
+        this.f[x] = 1;
+        toAttach.push(x);
+      } else {
+        this.fillLedger += raw;
+        this.f[x] += raw;
+      }
+      if (raw > maxKineticFillIncrement) maxKineticFillIncrement = raw;
+    }
+    // A landing sets the time to the cutoff exactly; the fill step is still what the fill used.
+    if (landingSeconds !== null) this.simTimeSeconds = landingSeconds;
+    else this.simTimeSeconds += fillStep;
+    for (const x of toAttach) this.attachCell(x);
+    if (toAttach.length > 0) this.rebuildBoundaryList();
+    this.lastAttached = toAttach;
+    this.lastMaxFillVelocityMS = stagedMaxFillVelocityMS;
+    this.volumeRateM3PerS = stagedVolumeRate;
+    this.resetFarFieldSequence();
+    this.recordEventUpdate("step", fillStep, shellTargetDifference);
+    return {
+      attachedNow: toAttach.length,
+      maxKineticFillIncrement,
+      holeFillCount: 0,
+      deltaTimeSeconds: fillStep,
+      stalled: false,
+      skippedUnconverged: false,
+    };
+  }
+
+  /**
+   * Decision 0065 item 3 (b): the largest absolute difference over the clamped shell cells between
+   * the target from `stagedVolumeRate` and the target from the rate the relaxation used, each by
+   * the shell clamp's own expression, so the second is bitwise the target the clamp installed.
+   */
+  private largestShellTargetDifference(stagedVolumeRate: number): number {
+    const usedScale = this.volumeRateM3PerS / (4 * Math.PI * this.x0M * this.vKinMS);
+    const stagedScale = stagedVolumeRate / (4 * Math.PI * this.x0M * this.vKinMS);
+    let largest = 0;
+    for (let cell = 0; cell < this.dirichletCells.length; cell++) {
+      const x = this.dirichletCells[cell];
+      if (this.blocked[x] === 1) continue;
+      const usedTarget = this.sigmaInfinity - usedScale / this.shellRadiusM[cell];
+      const stagedTarget = this.sigmaInfinity - stagedScale / this.shellRadiusM[cell];
+      const difference = Math.abs(stagedTarget - usedTarget);
+      if (difference > largest) largest = difference;
+    }
+    return largest;
+  }
+
+  /** Decision 0065 item 3 (b): an attachment or a time advance starts a new far-field sequence. */
+  private resetFarFieldSequence(): void {
+    this.farFieldUpdatesSinceProgress = 0;
+    this.farFieldPreviousUsedRate = 0;
+    this.farFieldPreviousRateDifference = 0;
+  }
+
+  /** Decision 0065 item 4's record of the last event update, read only by modeRecord(). */
+  private recordEventUpdate(
+    kind: LKUpdateKind,
+    fillStepSeconds: number,
+    shellTargetDifference: number | null,
+  ): void {
+    this.lastUpdateKind = kind;
+    this.lastUpdateFillStepSeconds = fillStepSeconds;
+    this.lastUpdateShellTargetDifference = shellTargetDifference;
   }
 
   /** The rule's exact bookkeeping claim, measurably (§4.4 component 6; SurfaceOperator). */
