@@ -3,7 +3,7 @@
 - **Phase:** Phase 10 — Continuing exploration toward multiple promising leads (decision 0062), with the scope added by decision 0063
 - **Status:** in progress
 - **Started:** 2026-11-29 (session 1 began the evening before the dated schedule, which still counts from Monday 2026-11-30)
-- **Last touched:** 2026-11-29 by Claude Fable 5.2 (local session 1)
+- **Last touched:** 2026-11-30 by Claude Opus 5.5 (local session 1)
 
 Decision [0063](../decisions/0063-adopt-phase10-instrument-and-measurement-program.md) carries the
 charter amendment this plan depends on. The maker accepted it on 2026-11-29 and the charter is at
@@ -55,7 +55,7 @@ silently.
 | Gate | Date | Measured quantity | Rule |
 |---|---|---|---|
 | G1 | 2026-12-04 | Equal-history MSE of the M1 kinetic sphere on the six registered levitation histories | No threshold; this measures the model. Both facet scores are read. From 20 to 50 the cold regime becomes a named lead. Under 5 the forecast below is wrong and the Phase 9 reading of this family is revised. At 87 or above, check the comparator before concluding anything. **Reported 2026-11-29: 43.61 and 29.55; the cold regime is a named lead** ([results page](../../evidence/phase10-kinetic-sphere-v1/README.md)). |
-| G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% at the marked resolutions of the diffusion-limited cases (K1 at 12 cells, K2 at 8 cells on the short axis, K3) and under 1% domain change in K4. Above 10% at a marked resolution, stop 3D science for a repair of at most one week. From 5% to 10%, no stop: the error is recorded and every later 3D result carries it. Read on both totals of the [WP1 protocol](#wp1-protocol-registered-2026-11-30-before-any-harness-code-or-solve); the verdict at each mark is the worse of the two. **Reported 2026-11-30: at the six marks the transport total is +4.3% to +8.2% and the growth total -31.6% to -18.2%; by the registered rule G2 reads stop for repair. The decision is the maker's** ([results page](../../evidence/phase10-known-answer-v1/README.md)). |
+| G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% at the marked resolutions of the diffusion-limited cases (K1 at 12 cells, K2 at 8 cells on the short axis, K3) and under 1% domain change in K4. Above 10% at a marked resolution, stop 3D science for a repair of at most one week. From 5% to 10%, no stop: the error is recorded and every later 3D result carries it. Read on both totals of the [WP1 protocol](#wp1-protocol-registered-2026-11-30-before-any-harness-code-or-solve); the verdict at each mark is the worse of the two. **Reported 2026-11-30: at the six marks the transport total is +4.3% to +8.2% and the growth total -31.6% to -18.2%; by the registered rule G2 reads stop for repair. The decision is the maker's** ([results page](../../evidence/phase10-known-answer-v1/README.md)). **Decided 2026-11-30 on the WP1b table: G2 does not pass.** Under `balance-hv-facet-v7` the six marks read +4.3% to +8.2% on its single total, so the band is recorded and nothing stops, and two K4 pairs change by more than one point. The maker took the reading as computed; every later 3D result carries its policy's recorded error, and WP8 stays closed ([results](../../evidence/phase10-known-answer-balance-v1/README.md); Plan changes). |
 | G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows | Field difference at most 1e-6 of the far-field value. A ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. |
 | G5 | 2027-01-15 | Each WP5 comparison | Fair and run with its score and grid error, or dropped by name. Unfinished comparisons are cut, not extended. 5d, which may run to Jan 22, is admitted or dropped by name at G5 and its score goes to G6. |
@@ -232,6 +232,11 @@ needs its own decision record (Rule 5).
 5. All outputs are development evidence. Phase 7 stays on hold. No validation label is claimed.
 6. One review per gate by a model that did not write the work, with its limits stated (Rule 10).
 7. The decision 0061 backup comes before closing any worktree that owns useful output.
+8. A new page that quotes a growth number measured under `aggregate-hv-g1h1-v4` to `v6` says
+   beside it that on WP1's 34 static rows v6, whose boundary and fill law v4 and v5 share,
+   credited the crystal with 0.60 to 0.79 of the vapor the field removed, and that production
+   kinetics and growth were not tested (added 2026-11-30, in place of a note on completed
+   evidence).
 
 ### Lessons to reread before the risky actions
 
@@ -260,7 +265,10 @@ Dates are targets that assume work starts Monday 2026-11-30.
       directory metadata only (no file in that checkout was opened): row `cf11-hil-c-h1-w6-s5`
       is still running as one single-threaded worker, its newest boundary file is extent 49 of
       57, written November 26; the other three fine rows have exit records dated November 28
-      and 29, unread.
+      and 29, unread. Session 1, 2026-11-30 19:46 Pacific, again from the process list and
+      file timestamps only: PIDs 612 and 30832 are gone, no process names that checkout, and the
+      row's `exit.json` was written at 15:57 that day. The run has ended; its exit record is
+      unread.
 - [ ] When it ends, record the four fine-row endpoints in that owning plan as its registered
       representation check of the 5 s width contrast on 0.175 µm cells, and run the decision 0061
       preservation steps. That check is not continuum convergence or domain independence, and no
@@ -488,12 +496,13 @@ that opens it.
       34 rows, (b) at most 5.59%, (c) both trends fall; G2 worst band `recorded`, verdict
       `domain-change-above-one-point`; F18 to F25 hit, F26 open
       ([results](../../evidence/phase10-known-answer-balance-v1/README.md)).
-- [ ] One results page and one non-author review; the maker reads G2 again.
+- [x] One results page and one non-author review; the maker reads G2 again.
       Page and review done 2026-11-30: the [results page](../../evidence/phase10-known-answer-balance-v1/README.md),
       and the [review record](../../evidence/phase10-known-answer-balance-v1/review.md) in two parts
       (the implementation before the rows; the page after them, on a third model), no blocker in
       either. Exact `npm.cmd test` at `c3f2512` passed 267 files and 3319 tests, 23 skipped, exit 0.
-      Waiting on the maker: G2's reading, and the decisions under Open questions.
+      The maker read G2 the same day and took the agent's recommendations (Plan changes,
+      "the maker's decisions after WP1b").
 
 Lessons and traps for whoever implements it (Rule 2):
 
@@ -1290,6 +1299,39 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   most 6.6% on one. In the mutation check, the mutant that leaves `[20]` pixels out of the
   exchange total stops every maintained-shell relaxation from converging, so its full run only
   waited out test timeouts. It was stopped by hand and run again with `--bail 1`.
+- **2026-11-30, the maker's decisions after WP1b.** Asked which policy K5 and V5 run under, with
+  the other open WP1b questions listed (G2's reading, the one-hour rule, a warm-lead roster),
+  the maker answered "I have no idea and will take all of your recommendation". The agent's
+  recommendations are therefore the decisions:
+  - *Policy.* K5 and V5 run under `balance-hv-facet-v7`, and so would WP8 if it opened. Each
+    growth roster under it carries the matched `aggregate-hv-g1h1-v6` control that decision 0064
+    item 8 requires. Reason: the policy has one total and met (a) to (c) for 1.9% more sweeps,
+    while under v6 the growth total was 0.60 to 0.79 of transport on the 34 static rows, so a V5
+    read against v6 would mostly measure that known deficit, as the record's Alternatives say.
+  - *G2.* The computed reading stands, and it is not a pass. Nothing stops, because the worst
+    band is recorded. Every later 3D result carries its policy's recorded error: +4.3% to +8.2%
+    at the marks under the balance policy, and the growth total's -31.6% to -18.2% under v6.
+    WP8's opening condition is not amended after the result. With each row's cavity term
+    removed the K4 change is at most 0.039 points under the balance policy; that is context,
+    not a pass.
+  - *The one-hour rule.* The restart proof, recorded before the roster started, meets Decision
+    item 8 for these static rows, and nothing is re-run. A later roster estimates each row's
+    time from a measured cost before launch and stages, or proves resume for, any row expected
+    to come near an hour.
+  - *Warm lead.* No roster now. The warm rows change conditions with a `timelineEvent`, and
+    decision 0064 refuses timeline events and the runner flag under the policy, so a matched
+    re-run needs a further record first. The WP3 record says whether event stepping and timeline
+    events run under the policy; if they do, the matched pair is registered with it. Until then
+    the portfolio carries the warm lead's dependence on v6 as a recorded unresolved check.
+  - *Completed v4 to v6 evidence.* No note is added to it; it stays byte-stable. The bias is
+    stated in the charter (v1.33), the specification (§4.4) and both WP1 pages, and operating
+    rule 8 covers new pages.
+- **2026-11-30, order of work after G2 (the agent's change).** With G2 not passed WP8 stays
+  closed, so G3's ratio no longer opens anything by itself. WP4's transport cases V1 to V3 come
+  first: they are on the path to every January comparison, and need no new record. WP3 follows;
+  it still carries K5, the first growth test of the balance policy, and the rough-site repair,
+  and its decision record is drafted for the maker before any stepping code. G3 is reported on
+  its date, or with a dated record of why it has none.
 
 ## Open questions
 
@@ -1308,16 +1350,20 @@ For the maker:
   say what acceptance is expected to buy, and its Consequences what it does not fix. Answered
   2026-11-30 with "Accept as written".
 - The finding about the source's grid convention is now in the specification (§4.4,
-  component 2). Still open: should completed evidence under v4 to v6 carry a note about the
-  growth bias?
+  component 2). Should completed evidence under v4 to v6 carry a note about the growth bias?
+  Answered 2026-11-30: no; see Plan changes and operating rule 8.
 - After the WP1b results page: which policy do K5, V5 and WP8 run under, and does a matched
-  re-run of one warm-lead case under both policies get a roster?
-- G2 under the balance policy (reported 2026-11-30): the six marks read +4.3% to +8.2%, so the
-  worst band is `recorded`, and two K4 pairs change by more than one point, so the verdict is
-  `domain-change-above-one-point`. That is not a pass, and WP8 opens only when G2 passes. Does
-  the maker accept that reading as G2's result, or amend the condition?
-- The longest WP1b row ran 60.6 minutes. Does the maker accept the protocol's reading that the
-  recorded restart proof meets Decision item 8's one-hour rule for static rows?
+  re-run of one warm-lead case under both policies get a roster? Answered 2026-11-30: the
+  balance policy with a v6 control; no warm-lead roster before the WP3 record.
+- G2 under the balance policy (reported 2026-11-30): accept `domain-change-above-one-point` as
+  G2's result, or amend the condition? Answered 2026-11-30: the reading stands, G2 does not
+  pass and WP8 stays closed.
+- The longest WP1b row ran 60.6 minutes. Does the restart proof meet Decision item 8's one-hour
+  rule for static rows? Answered 2026-11-30: yes.
+- The long run ended on 2026-11-30 (WP0). Its checkout, plan and output belong to the
+  central-filling plan's executor, and the kickoff brief keeps this program's sessions out of
+  that checkout, so the endpoint table and the decision 0061 preservation wait for that
+  executor, or for the maker to hand them to this program.
 
 For the next session:
 
