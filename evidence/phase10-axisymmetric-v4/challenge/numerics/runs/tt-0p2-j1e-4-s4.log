@@ -1,0 +1,3 @@
+top-terrace h 0.2 jitter 0.0001 seed 4: status reached, solves 202, events 201, wall 13.4 s, maxOuter 2.845e-12, maxBal 1.891e-10, ledger -4.90e-15
+  4 s: L 5.218517 H0 4.580944 D 0.637573 R0 2.523289 Rmax 2.596944 V 203.2959 rim1 0 plate1 0
+  8 s: L 6.223612 H0 4.839019 D 1.384593 R0 2.993019 Rmax 3.055977 V 333.6177 rim1 1 plate1 0

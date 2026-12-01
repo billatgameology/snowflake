@@ -1,0 +1,132 @@
+{
+  "role": "numerics challenger, WP4 V4 protocol draft (2026-12-01)",
+  "reviewer": "Claude Opus 5.5 subagent; shares the session's context files (brief, probe, extension, code map, draft); read-only for the repository",
+  "scriptsAndLogs": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\",
+  "verdict": "The verdict machinery is numerically sound and the not-converged reading is safe: per-cell rate perturbations from 1e-12 to 1e-3 at every solve, the 4 s and 8 s readouts, the layer-cycle phase and the outer 1e-11 test move the 8 s measures by at most 0.12% (D at 0.4 um) and 0.016% (D at 0.1 um), against a D pair near 18% (same-grid frozen-field error at 0.05 um is +1.43% at 4 s). The measures are well defined on every probe shape (D >= 0 always; spikes and plateaus enter L and H_0 continuously). Not sound: (1) blocker for the interpretation, not the verdict: the registered mechanism (the rim sharpens, so its outer cell samples a rising value) is contradicted by a fixed-shape refinement, in which the same cell's value rises by the same 8-12% per halving when only the cells shrink, which is the design note's first failure mode; (2) v4u differs from v4t in three ways and cannot isolate the top-terrace test; (3) the v4k positive control can barely fail (L and R0 include the identical start) and cannot speak to D; (4) the flux balance carries a float64 offset of up to 1.8e-10 at 0.05 um relative to the inner solve's sum, and Newton stalls into newton-step-limit when the offset reaches the limit (shown at 0.0125 um); (5) F43's near-tie basis is contradicted by measurement; (6) the 8 s rim-top surface value is a layer-cycle snapshot.",
+  "findings": [
+    {
+      "id": "N1-corner-sample-not-sharpening",
+      "severity": "blocker",
+      "where": "Draft preamble, second paragraph ('The probe associates this with the rim top ... The rim top stays a few cells wide on every grid, so it sharpens as the cells shrink, and at 4 s its outer cell's surface value rises from 0.127% to 0.165%'); item 5's rim-top readings; item 6 'Not converged' ('with item 5's mechanism readings'); brief item 8 ('with the probe's mechanism, now measured').",
+      "problem": "The registered mechanism says the rim top's outer cell samples a rising surface value because the rim sharpens. On a fixed crystal shape the same cell's value rises by the same amount when only the cells shrink, so the rise is the design note's first failure mode (the corner cell samples a field that still changes with the grid), not sharpening. Item 5's readings (rim-top width in cells, outer-cell value at 4 s and 8 s) cannot tell the two apart, so V4 would record, as measured, a mechanism that a single-solve test contradicts, and January's question would be aimed by it. The verdict itself is unaffected.",
+      "evidence": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\refine-shape.log: the probe's 0.4 um crystal at 4 s (rim top 1.2 um wide), split exactly onto finer grids and solved once with the rule: outer-cell s 0.1268%, 0.1424%, 0.1576%, 0.1708% at cells of 0.4, 0.2, 0.1, 0.05 um with the rim width fixed at 1.2 um, against the probe's grown rims at 4 s 0.127%, 0.142%, 0.154%, 0.165%; the probe's 0.1 um crystal: 0.1542%, 0.1670%, 0.1767% at 0.1, 0.05, 0.025 um; total uptake on the fixed 0.4 um shape moves only 0.63% (3.835e-12 to 3.859e-12 matrix units). C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\start-corner.log and C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\start-corner-fine.log: on the start cylinder (identical on every grid) the end-face corner cell under the rule reads 0.1349%, 0.1517%, 0.1681%, 0.1823%, 0.1933%, 0.2012% at 0.4 to 0.0125 um, pairs 7.8% (0.1/0.05), 5.7% (0.05/0.025), 3.9% (0.025/0.0125); the end-face centre is converged (0.0978% at 0.1 and 0.05 um). With the M1 basal law the layer speed scales like s^(1 + sigma0/s), about s^1.6 here, so an 8% corner-sample rise per halving is about a 13% faster rim, the size of the probe's growth-relative L pairs (12.59%, 14.08%, 12.10%; drafter/derived.log).",
+      "fix": "(1) Replace the causal sentence with the measured one: on a fixed shape the rim top's outer cell samples a surface value 8 to 12% higher per halving of the cell, the same rise the grown rims show; the rim's width in cells is reported, not offered as the cause. (2) Add to item 5 a fixed-shape reading: each published v4t state at 4 s, split 2x2 and 4x4 and solved once with the rule, plus the start body on every grid (already solved for check 5), reporting the rim-top outer cell's and the end-face corner's surface value per grid (seconds to about a minute per state). (3) Scope the finding to the registered grids (h/X0 0.70 and 0.35) and say the start-body corner sample still moves 3.9% per halving at 0.0125 um, so V4 cannot tell slow convergence from none. (4) Name the design note's first failure mode as the association measured, not the top-terrace test, unless N2's separation is added."
+    },
+    {
+      "id": "N2-v4u-confounds-three-changes",
+      "severity": "should-fix",
+      "where": "Item 4 'Diagnostic' ('It keeps the nonlinear law at corners and drops the top-terrace test, which the design note names as the first suspect'); Plan changes 'First suspect' ('the uniform-facet arm, which separates that test from the nonlinear law at corners'); preamble ('one M1 basal law on every face, with no top-terrace test').",
+      "problem": "v4u differs from v4t in three ways, not one: no top-terrace test, the window area factor instead of F = 1 on top terraces, and the basal law instead of the prism law on prism faces. On the start cylinder, where every run is a top terrace so the test does nothing, F = 1 and the prism law each slow the corner sample's convergence by themselves. A v4u pass therefore cannot implicate the top-terrace test.",
+      "evidence": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\start-corner-isolate.log, end-face corner s from 0.1 to 0.05 um and the pair: the rule (prism law on the side, F = 1) 0.1681% to 0.1823% (7.8%); prism law with the window F 0.1847% to 0.1950% (5.3%); basal law everywhere with F = 1 0.1397% to 0.1458% (4.2%); v4u's closure 0.1529% to 0.1558% (1.9%), then 0.1567% and 0.1566% at 0.025 and 0.0125 um. Probe selftest.log: every run on the cylinder is a top terrace.",
+      "fix": "State in item 4 and Plan changes that v4u differs in these three ways, and register now how its outcome is read: a v4u pass shows that this combination converges on this case, not that the top-terrace test causes v4t's non-convergence. If the separation the design note asks for is wanted, add a coarse diagnostic arm, the rule without its topology test (each basal- and prism-facing cell takes its facet's M1 law with F = 1; coefficient one only on kink and concave cells), at 0.4, 0.2 and 0.1 um (about 2.5 min), or at least report the start-body corner per variant (seconds)."
+    },
+    {
+      "id": "N3-weak-positive-control",
+      "severity": "should-fix",
+      "where": "Item 4 'Control'; item 6 'Control'; F41.",
+      "problem": "As registered, the constant control can hardly fail and cannot speak to the measure the verdict turns on. L and R0 include the identical 4 um and 2 um start, so the 5% mark trips only if the length growth differs by 21.7% or the radial growth by 15.5% between the two finest grids; the verdict arm's own length-growth pairs (12.1% to 14.1%) would pass it. The control grows no hollow, so it says nothing about whether D can converge on this geometry and stepping.",
+      "evidence": "probe/ext/table.log lines 87-95: v4k L 5.1730, 5.1798, 5.1960 um, pairs 0.13%, 0.31%; (L - 4 um) 0.58%, 1.35%; R0 pairs 0.33%, 0.08%; (R0 - 2 um) 1.04%, 0.26%; D 0.12 to 2.08 cells. Thresholds: 5% x 5.196/1.196 = 21.7%; 5% x 2.9486/0.9486 = 15.5%. drafter/derived.log: v4t (L - 4 um) pairs 12.59%, 14.08%, 12.10%. v4k's L increments grew (0.0068, 0.0162 um) and are not readout noise: its 8 s L lies within 0.01% of the smooth 6-8 s trend, rms 0.1 to 0.3 nm (C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\phase-noise.log); at the same ratio its (0.1, 0.05) (L - 4 um) pair would be 3.1%.",
+      "fix": "Read the control on L, R0, (L - 4 um) and (R0 - 2 um) at 5%, any one at 5% or more triggering 'cannot be laid on the facet rule' (expected about 1.3-3.1% and 0.1-0.3%: a pass that means something, and one that can fail). State in item 6 that the control covers length and radius growth under smooth kinetics on this geometry and stepping, not D, and that v4u is the only arm with a hollow. Add the growth-relative clause to F41."
+    },
+    {
+      "id": "N4-balance-measure-stall",
+      "severity": "should-fix",
+      "where": "Item 3 'Probe record' ('Values just under the limits are where Newton stops under the inner forcing, not a float64 floor'); item 3 'Contingency'; item 8 check 3.",
+      "problem": "The Newton loop uses two balance measures that are equal in exact arithmetic but not in float64: the outer test's |inflow - uptake|/uptake (fluxTotals) and the inner solve's |sum(b - A x)|/U target. Their gap grows with the grid, to about 1.8e-10 at 0.05 um (18% of the 1e-9 limit). If an iterate has m <= 1e-12 and a sum balance <= 1e-9 but a flux balance above 1e-9, the inner solve returns at once at every later step and the solve ends in newton-step-limit; this is demonstrated at 0.0125 um. At V4's grids no stall occurred, with a margin of about 4x at 0.05 um, but any stall in any of the 13 rows stops the V4 reading for a reason unrelated to the rule. Item 3's sentence holds for the outer measure, not for the balance.",
+      "evidence": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\balance-gap-sweep.log, balance-gap-TT-0p05-start.log, balance-gap-TT-0p05-grown4s.log and diag-*.log in that folder: |flux - sum| up to 1.5e-12 (0.4 um), 2.0e-11 (0.2 um, whole 8 s run), 2.7e-11 (0.1 um, whole v4t and v4u 8 s runs), 1.775e-10 (0.05 um, 612 solves to 1.5 s; 0.77-1.38e-10 on the start body and the probe's 4 s and 8 s crystals). balance-gap-TTwF-0p0125.log and newton-trace-TTwF-0p0125.short.log: start body at 0.0125 um (n 564,224), prism law with window F: iterate 6 has m 5.9e-13, flux balance 1.110e-9, sum balance 1.14e-10; the inner solve takes 0 iterations at steps 7 to 50 and the solve ends in newton-step-limit. diag-tt-0p2-t8.log, diag-tt-0p1-t8.log, diag-uf-0p1-t8.log, diag-tt-0p05-t1p5.log: no stall state and no zero-iteration exit in 753, 3,072, 2,765 and 2,196 inner solves; the largest sum balance at an inner exit on the 1e-12 scaled floor was 2.7e-10, 3.1e-10, 1.8e-10 and 1.9e-10 of U, against the about 8.2e-10 a stall needs at 0.05 um.",
+      "fix": "(1) Correct the sentence: the balance carries a float64 offset of up to about 1.8e-10 at 0.05 um, growing with the grid. (2) Register in the contingency the diagnosis of this failure (newton-step-limit whose last steps have zero inner iterations, m <= 1e-12, sum balance <= 1e-9 and flux balance above it) and its remedy, chosen now: for example the V4 sibling Newton entry's inner sum target max(0.5e-9, 1e-3 bal) U, the outer test and its limits unchanged; or an explicit statement that V1b's targets are kept and this residual risk is accepted. (3) In check 3, say the balance is recomputed with the flux formula in the solver's order (harnessFluxTotals), since the sum formula differs by up to about 1.8e-10 at 0.05 um, enough to flip a 9.98e-10 balance."
+    },
+    {
+      "id": "N5-F43-near-tie-basis-contradicted",
+      "severity": "should-fix",
+      "where": "Item 7 F43 'Basis' ('top-terrace floors grow plateaus that turn on near-ties of completion times ... and this change may flip them'); the companion forecast row for F43.",
+      "problem": "Measurement contradicts the basis. Perturbing every boundary cell's rate at every solve moves the 8 s measures linearly and by tiny amounts; near-tie flips happen but do not move L, R0, V or D measurably. F43's bounds (0.5% and 3%) are 25 to 200 times the measured sensitivity, so as written it says little and 70% understates it.",
+      "evidence": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\jitter-table.log: rate jitter of 1e-12, 1e-10 and 1e-6 left every v4t row at 0.4, 0.2, 0.1 um identical in its top-terrace runs at every solve, its solve counts (44, 202, 837) and its plateau time (0, 0.307, 0.505 s); 1e-4 and 1e-3 changed event orders (first differing solve 13 to 360) but moved the 8 s measures linearly in the jitter, at most L 0.013%, R0 0.0025%, V 0.0065% and D 0.124% at 0.4 um, D 0.021% at 0.2 um and D 0.016% at 0.1 um, with the 0.1 um plateau time 0.500 to 0.505 s. phase-noise.log in the same folder: the 8 s readout lies within 0.12% (D) and 0.04% (L, R0) of the smooth 6-8 s trend at 0.1 um. probe/ext/table.log lines 113-118: the larger core moved every v4u measure by at most 0.02%.",
+      "fix": "Replace the plateau rationale with these numbers. Either tighten F43 to an informative claim (for example L, R0 and V within 0.1% and D within 0.5%, about 75%), or keep the bounds and raise the confidence to about 95%."
+    },
+    {
+      "id": "N6-rim-top-value-is-a-snapshot",
+      "severity": "should-fix",
+      "where": "Item 5 ('the surface value of the rim top's outer cell (its largest r) at 4 s and 8 s, from the published field and the row's own closure').",
+      "problem": "The 8 s value is a snapshot of where the rim stands in its layer cycle and is not monotone in h on the probe's own rows; read across grids it can show any trend.",
+      "evidence": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\rim-analysis.log (fresh reruns of the probe's exact rows): at 8 s 0.1205%, 0.1111%, 0.1458% at 0.4, 0.2, 0.1 um (rim-top widths 4, 1, 5 cells); the 4-8 s time-weighted mean 0.1157%, 0.1263%, 0.1375%; within each run 0.104-0.127%, 0.106-0.142%, 0.103-0.155%. Probe final-analysis.log: the 0.05 um frozen-field 8 s snapshot reads 0.1191%, below the 0.1 um one.",
+      "fix": "Record the outer cell's surface value at every solve in the row record (the solver has it from its closure), report its 4-8 s time-weighted mean, minimum and maximum beside the 4 s and 8 s snapshots, and state that no trend is read from a snapshot. Pair it with N1's fixed-shape reading."
+    },
+    {
+      "id": "N7-same-grid-batching-error",
+      "severity": "note",
+      "where": "Item 7, F39 and F40 'Basis'.",
+      "problem": "The bases use only coarser-grid batching errors, though the probe's records hold a same-grid comparison at 0.05 um; and F40's L range rests on the frozen-field row while the exact-grid trend extrapolates above it.",
+      "evidence": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\ff-at-4s.log: the 0.05 um frozen-field run interpolated at 4 s (samples 0.075 s apart) against the exact 4 s run: L +0.33%, D +1.43%, R0 -0.17%, V +0.05%. Exact D(0.05, 8 s) is then about 2.2942/1.0143 = 2.26 um, a pair of about 18.4%, inside F40 and far from F39's 1.9433 um. The exact rows' L trend (increments 0.280, 0.364 um, order -0.38) extrapolates to 7.06 um, above F40's 7.00 um bound; the frozen-field row gives about 6.92 um.",
+      "fix": "Add the same-grid 4 s comparison to both bases, and say that F40's L range rests on the frozen-field row, not on the exact-grid trend."
+    },
+    {
+      "id": "N8-check5-start-body-values",
+      "severity": "note",
+      "where": "Item 3 'Starts' ('For the basal law that means a surface value under 0.285%; the probe's basal rim reads 0.09% to 0.17%').",
+      "problem": "The claim is supported with the grown rim's values, but check 5 runs on the start body.",
+      "evidence": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\start-check5.log: on the start cylinder the largest basal s is 0.1349%, 0.1517%, 0.1681%, 0.1823% at 0.4 to 0.05 um; alphaHK(s*) times the window F is at most 0.645, 0.700, 0.746, 0.781 on top-terrace cells; the coefficient-one field lies below the solution on every vapor cell; the two starts agree in uptake to 5.0e-12, 2.8e-12, 1.1e-12, 9.8e-13 in 5-6 and 6-7 Newton steps.",
+      "fix": "Cite the start-body values; the claim holds there with margin."
+    },
+    {
+      "id": "N9-arithmetic-edge-cases",
+      "severity": "note",
+      "where": "Item 5 (observed order); item 6 (verdict formula).",
+      "problem": "The observed order is undefined when an increment is zero or the increments change sign (the probe prints 'sign change'), and the verdict formula reads not converged if D(0.05) = 0 even when both are 0.",
+      "evidence": "probe/table.log line 23 ('Rmax sign change'); probe/ext/table.log line 45 ('R0 sign change').",
+      "fix": "Define the order as not computed in those cases and report the increments; state D > 0 on both finest v4t grids as a precondition (met on every probe row)."
+    },
+    {
+      "id": "N10-agreement-tolerance-loose",
+      "severity": "note",
+      "where": "Item 7 'Probe agreement' (within 0.1% relative).",
+      "problem": "The probe trajectories are reproducible far below 0.1%; a correct solver should agree to about 1e-9 relative, so 0.1% would pass a small implementation deviation.",
+      "evidence": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\jitter-table.log: 1e-6 rate jitter leaves every v4t row's terrace runs identical and moves the 8 s measures by at most 1.3e-6 relative (D at 0.4 um); the copied loop reproduced the probe's 0.4, 0.2 and 0.1 um rows to every printed digit (runs\\tt-0p4-j0.json, runs\\tt-0p2-j0.json, runs\\tt-0p1-j0.json in that folder, against probe/table.log).",
+      "fix": "Expect bit for bit and diagnose any difference above 1e-6 relative."
+    },
+    {
+      "id": "N11-head-moved-again",
+      "severity": "note",
+      "where": "Drafter's gap 'HEAD moved'.",
+      "problem": "Stale: HEAD is now 1e8e876 ('Add WP3 event stepping', solver-cpu files only) and the tree is clean; the previously uncommitted solver-cpu changes are committed.",
+      "evidence": "git log and git status at 07:31 on 2026-12-01; git diff --stat 9c0eadc HEAD over solver-axi, core, verification and the V1 and V1b evidence is empty.",
+      "fix": "Update the gap; keep 'run on a committed tree' and record the run commit, since the harness still loads solver-cpu at import (references.ts:10)."
+    },
+    {
+      "id": "N12-summary-denominator",
+      "severity": "note",
+      "where": "Plan changes, 'A correction to the committed probe summary'.",
+      "problem": "13.8% is not an arithmetic slip: it is the same difference over the coarse value.",
+      "evidence": "0.3563/2.5880 = 13.77% (coarse denominator) against 0.3563/2.9443 = 12.10% (fine denominator); the summary's 4 s figure, 10.4%, uses the fine denominator.",
+      "fix": "Say the summary's 8 s figure uses the coarse denominator; 12.10% is the pair as the protocol defines it."
+    },
+    {
+      "id": "N13-cost-and-width-confirmed",
+      "severity": "note",
+      "where": "Item 9; F45; F44 basis.",
+      "problem": "None: a confirmation.",
+      "evidence": "C:\\Users\\biao3\\AppData\\Local\\Temp\\claude\\b9bb4fea776bc6e1\\ec92fa2b-049f-4a62-925c-c3d0369768ff\\scratchpad\\v4-protocol\\challenge-numerics\\runs\\batch.status and the run logs: twelve concurrent 0.1 um processes took 147-149 s (v4t), 135-136 s (v4u) and 67 s (v4k) against 124.4, 123.4 and 58.3 s alone, 1.1-1.2x, so four lanes should stay near the estimate (v4t-0p05 about 30-35 min). rim-analysis.log: the rim-top width on the brief's definition, recomputed from fresh reruns' classification, is 2.42, 3.11, 3.29 cells, equal to drafter/probe-facts.log.",
+      "fix": "None needed; optionally cite the concurrency measurement in item 9."
+    }
+  ],
+  "reExecuted": [
+    "Copied the extension's v4lib.mts and run-ext.mts into challenge-numerics and added, in the copy only: per-cell per-solve rate jitter from a deterministic hash, a per-solve rim-top record, and Newton balance counters (v4lib.mts, run-ch.mts, run-diag.mts).",
+    "Reran v4t unperturbed at 0.4, 0.2 and 0.1 um to 8 s with the 4 s readout: identical to the probe's L, H0, D, R0, Rmax, V at 4 s and 8 s (e.g. 0.1 um: L 6.587992, D 1.846136, R0 3.016596, V 343.3185; 837 solves).",
+    "Jitter batches: v4t at 0.4, 0.2, 0.1 um with 1e-12, 1e-10, 1e-6, 1e-4, 1e-3 (2-6 seeds each); v4u at 0.2 and 0.1 um with 1e-10, 1e-4, 1e-3; v4k at 0.2 and 0.1 um with 1e-10 and 1e-3 (jitter-table.log).",
+    "Rim-top width (brief's definition) and the outer cell's surface value per solve, time-weighted over 4-8 s, from fresh classification (rim-analysis.log).",
+    "Layer-cycle phase of L, D, R0 at the 8 s readout by quadratic fits over 6-8 s (phase-noise.log).",
+    "Start-body solves at 0.4 to 0.0125 um for the rule and three variants (start-corner*.log), and check 5's two starts (start-check5.log).",
+    "Fixed-shape refinement of the probe's 4 s crystals at 0.4, 0.2, 0.1 um onto finer grids (refine-shape.log).",
+    "Newton traces and the flux-balance versus sum-balance gap at 0.4 to 0.0125 um, including the stall at 0.0125 um (balance-gap*.log, newton-trace-TTwF-0p0125.short.log), and stall-precondition counters along whole 8 s runs at 0.2 and 0.1 um (v4t, v4u) and 0.05 um to 1.5 s (diag-*.log).",
+    "Same-grid frozen-field batching error at 4 s from the probe's records (ff-at-4s.log); the drafter's pair, threshold and monopole arithmetic checked by hand against probe/table.log and drafter/derived.log."
+  ],
+  "notChecked": [
+    "No held-out row was run (v4t-0p05 to 8 s, v4u-0p05, v4k-0p05, v4d-0p1), by design; the 0.05 um checks stop at 1.5 s of growth.",
+    "The root cause of the flux-balance offset was not traced, only measured; the stall's per-solve probability over a whole 0.05 um row was not measured.",
+    "The jitter models uncorrelated per-cell noise; v4d's domain change is smooth and correlated and was not run.",
+    "The probe's classifier was reused, not re-derived from the protocol text; check 12's copy and the hand-built shapes were not re-audited.",
+    "Cost at four concurrent 0.05 um rows was not measured.",
+    "No review of solver-axi or harness code beyond the balance, inner-target and flux-total functions read here.",
+    "Rule 12 currency, row-record size and ADR 0061, Rule 7 scans and the plan's other sections were outside this role."
+  ]
+}

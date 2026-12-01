@@ -1,0 +1,3 @@
+constant h 0.2 jitter 1e-10 seed 3: status reached, solves 159, events 158, wall 5.1 s, maxOuter 9.981e-13, maxBal 2.719e-11, ledger -1.96e-15
+  4 s: L 4.634647 H0 4.552494 D 0.082152 R0 2.503757 Rmax 2.615065 V 182.9515 rim1 0 plate1 0
+  8 s: L 5.179778 H0 5.017127 D 0.162651 R0 2.946098 Rmax 3.153075 V 284.7650 rim1 0 plate1 0

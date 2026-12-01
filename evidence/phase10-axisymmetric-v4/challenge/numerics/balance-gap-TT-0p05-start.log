@@ -1,0 +1,14 @@
+TT h 0.05 um (start body): n 60401, boundary 120
+  iterate 0: m 1.000e+0 bal_out 1.0000e+0 | plainSum/U: Picard 1.0000e+0, Newton system 1.0000e+0 | gap bal_out - Newton 0.000e+0 | outer test false
+     inner: iterations 158, restarts 0, exit plainSum/U 9.5840e-4
+  iterate 1: m 1.336e-1 bal_out 5.6896e-1 | plainSum/U: Picard 5.6896e-1, Newton system 5.6896e-1 | gap bal_out - Newton 5.394e-11 | outer test false
+     inner: iterations 175, restarts 0, exit plainSum/U 5.1415e-4
+  iterate 2: m 1.628e-2 bal_out 1.0192e-1 | plainSum/U: Picard 1.0192e-1, Newton system 1.0192e-1 | gap bal_out - Newton 1.104e-10 | outer test false
+     inner: iterations 181, restarts 0, exit plainSum/U 9.4038e-5
+  iterate 3: m 3.895e-4 bal_out 2.3895e-3 | plainSum/U: Picard 2.3895e-3, Newton system 2.3895e-3 | gap bal_out - Newton 1.158e-10 | outer test false
+     inner: iterations 186, restarts 0, exit plainSum/U 2.1033e-6
+  iterate 4: m 3.236e-7 bal_out 5.2924e-7 | plainSum/U: Picard 5.2938e-7, Newton system 5.2938e-7 | gap bal_out - Newton -1.382e-10 | outer test false
+     inner: iterations 215, restarts 0, exit plainSum/U 9.4639e-10
+  iterate 5: m 2.538e-11 bal_out 8.4039e-10 | plainSum/U: Picard 9.4572e-10, Newton system 9.4573e-10 | gap bal_out - Newton -1.053e-10 | outer test false
+     inner: iterations 46, restarts 0, exit plainSum/U 2.6683e-11
+  iterate 6: m 9.924e-13 bal_out 1.1388e-10 | plainSum/U: Picard 2.6681e-11, Newton system 2.6683e-11 | gap bal_out - Newton 8.720e-11 | outer test true

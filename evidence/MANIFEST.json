@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1864,
- "totalBytes": 340400896,
+ "fileCount": 2258,
+ "totalBytes": 352341760,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -7461,6 +7461,1582 @@
   "phase10-oracle-modes-v1/challenge/second.log": {
    "bytes": 3714,
    "sha256": "07d46e11c1ebca4abfc3a8b5fbb76d429d99954cf7b365804bee01538730e184"
+  },
+  "phase10-axisymmetric-v4/challenge/README.md": {
+   "bytes": 2926,
+   "sha256": "7282020983fe56e1832061a7f35c0515f9a973557989eb57225dc73e18f58ad0"
+  },
+  "phase10-axisymmetric-v4/challenge/brief.md": {
+   "bytes": 12076,
+   "sha256": "802ffc9a4a0ab5d467f07d2448e5865ad99b22eebaaab1c65522bc2bc673c2a1"
+  },
+  "phase10-axisymmetric-v4/challenge/challenge-facts.json": {
+   "bytes": 9561,
+   "sha256": "cf86b1620a6e5c3ccc1ae089728fc26cdcb50203ee58f17b61504fdf56c01f4b"
+  },
+  "phase10-axisymmetric-v4/challenge/challenge-numerics.json": {
+   "bytes": 23451,
+   "sha256": "ae294c33eb9e75ac44e7332c1b6a982cf6ecef3987f343ff10a5df2a0bb6c472"
+  },
+  "phase10-axisymmetric-v4/challenge/challenge-rules.json": {
+   "bytes": 22286,
+   "sha256": "dbd0ecc8c04b24c5f4996ba0b965a5b0c105a66dbfd1debc782aa17b8864a39c"
+  },
+  "phase10-axisymmetric-v4/challenge/maps/grid-sizes.mts": {
+   "bytes": 2157,
+   "sha256": "9002b7b2716ce40ec9393800b8d4fc2fc95308db42d42c1211436a63d6fc6500"
+  },
+  "phase10-axisymmetric-v4/challenge/maps/map-code.md": {
+   "bytes": 34963,
+   "sha256": "64026d2e78468b8eb22ed21bc49891aa3f92aa799d7e93a00b6ad989a45fd45c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/balance-gap-TT-0p05-grown4s.log": {
+   "bytes": 1502,
+   "sha256": "c0f076789ab4ad2b8e805b5812d619528de36334658f11fe07370e5466254f45"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/balance-gap-TT-0p05-start.log": {
+   "bytes": 1504,
+   "sha256": "96040e708cf9c54ba16d675bde1a9b2ee14f6935ce28602095563d1676d400e1"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/balance-gap-TTwF-0p0125.log": {
+   "bytes": 1688,
+   "sha256": "0280c6f4b6b9a3a0a6cc6d22994f3a1d32f543febf04fa22a549163969ae3f68"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/balance-gap-sweep.log": {
+   "bytes": 3200,
+   "sha256": "4f45cc998fbf7cce970a4b53b9fcd23499a0a29b833010d17febb808e83b4d6d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/balance-gap.mts": {
+   "bytes": 4945,
+   "sha256": "31cf1405843ec057327b9e5d8bcf1ce874a1adf493b8e7eb2b29a69a7b54f31c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/batch-jitter.sh": {
+   "bytes": 1725,
+   "sha256": "9ea0a8fec524a3009c3e3704102fea4843bc5dcdd36d08fd6daa025c6d22bf73"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/batch-jitter2.sh": {
+   "bytes": 1255,
+   "sha256": "6cb09c2a18f588f35ac7ad2952369dcfd764963a2d93e0d5c938e77372ac1ac4"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/diag-tt-0p05-t1p5.log": {
+   "bytes": 496,
+   "sha256": "854e2d7f21431001d511766eba2c042003186d3a0eaf40e722e3e93d0d650c59"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/diag-tt-0p1-t8.log": {
+   "bytes": 493,
+   "sha256": "c66dffe3c7f8e5ab07a2d46fc0998e1c44f81a427b5e79574f0c74b8b4d8de7c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/diag-tt-0p2-t8.log": {
+   "bytes": 490,
+   "sha256": "a1a8c01d400985c2c6db0e11bd424afb3b3336a35a9c8b182a282b948ed42095"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/diag-uf-0p1-t8.log": {
+   "bytes": 495,
+   "sha256": "336e26513cdd94e4b1a1a5cfcc9efce7a46e070c7d495ec0576c081acd296e8e"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/ff-at-4s.log": {
+   "bytes": 820,
+   "sha256": "bb4d2e4581011c258871de6645b851c0c7a91a81dd9020862b29c8e288fd83ba"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/ff-at-4s.mts": {
+   "bytes": 1621,
+   "sha256": "1bdbb9eafe7f0c340e7331b5daee9c54acd536909bd3cfee565ef6d4f371af90"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/jitter-table.log": {
+   "bytes": 17694,
+   "sha256": "321bd2b48486ae2875744e03315d05c4edf2473ddccaf5ac438099efad36e80f"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/jitter-table.mts": {
+   "bytes": 3447,
+   "sha256": "ed1970821ae732bef2b6c454282df5ad2a585788916b14a50d28dc5b6295ce0a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/newton-trace-TTwF-0p0125.short.log": {
+   "bytes": 6124,
+   "sha256": "8d8fcee5ba7e3651a57ae3a723f0dd834637795164395040f1380226267e01d7"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/newton-trace.mts": {
+   "bytes": 3151,
+   "sha256": "446de736102fd46e4502cae7abfff090126ba622d8f5856a8a84b31a432dd49d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/phase-noise.log": {
+   "bytes": 2100,
+   "sha256": "cc148f51f5ad66e18b3a690db1121ed07147bd4fe638f96394992eeef368f52c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/phase-noise.mts": {
+   "bytes": 2490,
+   "sha256": "0087300c0387b8220a8cd263d3bdc29d2cd9f2ba5bb454f953b8e3a35829b688"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/refine-shape.log": {
+   "bytes": 2108,
+   "sha256": "7c61bdb0ecb925454578b0966764af01905c4e6e8e5586775bc7a6a84a8c2c10"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/refine-shape.mts": {
+   "bytes": 3352,
+   "sha256": "348262efdea2c5ac306c467b044b2b1fb202290d1d41d70e71d1b75d0e4d2bea"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/rim-analysis.log": {
+   "bytes": 645,
+   "sha256": "f42eb6b53cfb03cb55312f4e46cc8689f4df60be4a9b6e5900f30d8bf1203a6f"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/rim-analysis.mts": {
+   "bytes": 1810,
+   "sha256": "80dc83ae1b8d64e7d84ccbbcb0dff7bbddcc21fd169619aefb89428474f97922"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/run-ch.mts": {
+   "bytes": 3457,
+   "sha256": "35e245f454f638eab2cf682cf4a199921247b9974fb0c541dd49c1fd4dbdc84f"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/run-diag.mts": {
+   "bytes": 1750,
+   "sha256": "364b65535fc74099e45b29ae429ee027c865b783c8599aac6af1f4ecfb49b434"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/run-ext.mts": {
+   "bytes": 7969,
+   "sha256": "09200e4279b522de2fe24d768bb4e6551e78e984fe62eb74b37d6bed756e2540"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/batch.status": {
+   "bytes": 2559,
+   "sha256": "0f574a3da13ab49233efdd4f58bade27cc070559e88625cd1cc3aff8ed36be2a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/batch2.status": {
+   "bytes": 3035,
+   "sha256": "4f47c79aa2ed691682c64890a4f2c1b1805ad19f98eedbb707fd971a854eb910"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p1-j1e-10-s1.json": {
+   "bytes": 65358,
+   "sha256": "114e1b3f3d286db590065ef07b1baf118ec642c3bdc998dcc90481cc60141c09"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p1-j1e-10-s1.log": {
+   "bytes": 458,
+   "sha256": "f3dcb606bbef3fb166e5e25ba70c251cc268dade41d35d17bc485d6adda8c0bb"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p1-j1e-10-s2.json": {
+   "bytes": 65347,
+   "sha256": "289ef49ac414bc4a11ae690f464cbb3fe734f0f9f0af015ca6c6614d0d692ed5"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p1-j1e-10-s2.log": {
+   "bytes": 458,
+   "sha256": "7b3432e714fc4f77a04aa75f50fca6855ab79cad389eca904fec44ceebeb8135"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p1-j1e-3-s1.json": {
+   "bytes": 65334,
+   "sha256": "35bbd8184d06413d84db62d94a6110b2552e56c48bb51dd333418f67830e521a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p1-j1e-3-s1.log": {
+   "bytes": 458,
+   "sha256": "2c9b3aab01b6da295a94ea217ba1790471ce69596934ef806501207d88021fb5"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p1-j1e-3-s2.json": {
+   "bytes": 65362,
+   "sha256": "ee15d3b3fb46743ea7e8e114995425e30b25053d8d39a86bde081a2b7f699b51"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p1-j1e-3-s2.log": {
+   "bytes": 458,
+   "sha256": "886ccc19e6f4e825d248784c61e292b7a567dbc885de1c26acb0070bbf980478"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p2-j1e-10-s1.json": {
+   "bytes": 15496,
+   "sha256": "adc99e2b8e65900da342f943743a6b42386deb177e2317ece3cb5e89243de684"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p2-j1e-10-s1.log": {
+   "bytes": 331,
+   "sha256": "0a03b77d124a68cdb637c0efebc3f7fc567acfd6964d80efb7b9f4146615bd66"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p2-j1e-10-s2.json": {
+   "bytes": 15479,
+   "sha256": "36b28793359e69eea00c2f46c3e4d0061d7e5caa6c65d05098c3e5b7a063294e"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p2-j1e-10-s2.log": {
+   "bytes": 331,
+   "sha256": "d76c39d2e994d51b8d1a8d2ed7b677106ccd56dd6e57ad9c75c46258105acc21"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p2-j1e-10-s3.json": {
+   "bytes": 15481,
+   "sha256": "57dbcfe4c75a073d8e44e1c5378d8830e99bfefb5d33ce8dc9fc85f5d3957f44"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/ck-0p2-j1e-10-s3.log": {
+   "bytes": 331,
+   "sha256": "e79ab5448e7becd7aee2b4c39cd4058d534a5fb12b096bd094e6d7ea18e444ec"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j0.json": {
+   "bytes": 222601,
+   "sha256": "1c6b66f8c352bc6b9c0c478328c88c771ecbbeffaf0bf2a738b70d723c0e4d06"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j0.log": {
+   "bytes": 522,
+   "sha256": "af3178557d73cf918faf28cb9d2b1320279893f690bfbdf1e19a2daef7f83d0d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-10-s1.json": {
+   "bytes": 222624,
+   "sha256": "51f8d04d3a4e960e35ffbf029989577e0247cf4894d8f894402f5121354c5ff3"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-10-s1.log": {
+   "bytes": 526,
+   "sha256": "bb992b60dac9635ebdf50102dff58123788544da1fc2688277b4fa1a401b4bff"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-10-s2.json": {
+   "bytes": 222659,
+   "sha256": "771d78f28d43969e8ad83151d418daae4e112e6965acedc673582e88820ede10"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-10-s2.log": {
+   "bytes": 526,
+   "sha256": "7aaba32a3b85693ea500b5e420cb2e606c09083ecf2f38d872bf5e1089c953c0"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-10-s3.json": {
+   "bytes": 222705,
+   "sha256": "b26332cb927bb9e35086e73db2d279023ce1520c63fd6cd38811e52af35ddcb6"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-10-s3.log": {
+   "bytes": 526,
+   "sha256": "50ad811d44c035b8c04e41581f76f0824109d8c9458f48b0d31805d402b9fed6"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-10-s4.json": {
+   "bytes": 222747,
+   "sha256": "df0fdc4bffa25ab3e36da309a4f43a65228fcb95b9c18b4e5e1a19d1d0ef5d1a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-10-s4.log": {
+   "bytes": 526,
+   "sha256": "d8a62ccdf83309cc669a9be72c70f548906f82a6080415582941c3e09cf14a17"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-12-s1.json": {
+   "bytes": 222685,
+   "sha256": "e589c2f373575ac47d20e6402bbddfcdf81e56d9f32638b044b010d34d88eeec"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-12-s1.log": {
+   "bytes": 526,
+   "sha256": "9a59e3c44293fc98e104401df73eef62349ab5a23198b3af73df22ad154bbfe5"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-12-s2.json": {
+   "bytes": 222702,
+   "sha256": "d0fdfb674e08593f142a8f2e88ba2825080d4e8a9b12b275fa827e4ee3a74a7e"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-12-s2.log": {
+   "bytes": 526,
+   "sha256": "343117afdd15d0564d07fd08399ce4bf1fcb9f3bbdd0b8fb752f9a031a746862"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-3-s1.json": {
+   "bytes": 222779,
+   "sha256": "288d727370a3b538f68711b97c26f0fbec140552261962937d5a250e999478cd"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-3-s1.log": {
+   "bytes": 526,
+   "sha256": "168a9e7e203d4403370fa8140e72ee00cff3a8affbcb43bd099b3f46d8c56cc4"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-3-s2.json": {
+   "bytes": 222733,
+   "sha256": "357932707974ec5e536e0c7ff9f45b67c284fd3c816088089342e38eed45d367"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-3-s2.log": {
+   "bytes": 526,
+   "sha256": "8e8a6116834045740b0288893250f101ba46d73c84493b5aa64aac9793fa45e0"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-3-s3.json": {
+   "bytes": 222694,
+   "sha256": "34e041df818ade9ba88652d3b7b6ab120a8288497aba78da95acf974a93c9140"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-3-s3.log": {
+   "bytes": 526,
+   "sha256": "e59646fd04ddff19338b760df704570796a8abb9e80a4a35779087bcaa932482"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-4-s1.json": {
+   "bytes": 222696,
+   "sha256": "630a8271cff13105415e87ef7c4b9670d6485c1004cecb8db82dfcfa40f4ab94"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-4-s1.log": {
+   "bytes": 527,
+   "sha256": "b14342dccb4cdce5cc0738f300e34e0e8ab29e9ba2abe5cf31efd11965871c02"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-4-s2.json": {
+   "bytes": 222684,
+   "sha256": "abeb333362c17b905ea2daf87dadebe981e4737ba82b999988a597894582245c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-4-s2.log": {
+   "bytes": 527,
+   "sha256": "420897c8e1774f6bd2a57231078b5ab60fa6bf0368d9701515895a5124ba3abd"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-4-s3.json": {
+   "bytes": 222603,
+   "sha256": "f3fdd38048429910a92aeaf656ed736d69f5e61d12e5eb365d2475ca920d1e55"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-4-s3.log": {
+   "bytes": 527,
+   "sha256": "76e406698c2202967be9eb87d9544773808e107b1e64553a0ca6a0a74491b9dc"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-6-s1.json": {
+   "bytes": 222669,
+   "sha256": "739ce0636fd729b51c8c3a8f3c7c094f8d0bcd627dd789893ae05d0074baa86f"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-6-s1.log": {
+   "bytes": 529,
+   "sha256": "e64de9abd4aa49979a405bd353627915c0c461d6015aa1c96bbd9f3dea85e43e"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-6-s2.json": {
+   "bytes": 222616,
+   "sha256": "6f26084270f8ad37925b238006b31f3f3dcf309dc2df9916e743ae3fb0c20342"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-6-s2.log": {
+   "bytes": 529,
+   "sha256": "710125427cfba124ff61810cd87210822f70bbbae73b793b09de025f6cbef5cc"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-6-s3.json": {
+   "bytes": 222644,
+   "sha256": "03d76e394f6388c0ee7b36368eee85860f150f1c1b7cf7cc89fc3beea521f888"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p1-j1e-6-s3.log": {
+   "bytes": 529,
+   "sha256": "47e8fd5500b236ca710590fc6d26fe8196915eec2831e206f71b90566778c476"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j0.json": {
+   "bytes": 53475,
+   "sha256": "fa0b7e41c38078aea87bb65b37481546d6e7c825a4a7d0d6210ca30a8393bc34"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s1.json": {
+   "bytes": 53510,
+   "sha256": "99c1924bd3adda2766f9b51fa665769dc2dc5fbc923c2aeaea917fe887e2d577"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s1.log": {
+   "bytes": 335,
+   "sha256": "c2593086b6930f657ed9385a4557cf75ea98ead2d25af98b0b663e975a02fabd"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s2.json": {
+   "bytes": 53556,
+   "sha256": "5abf65982b5193f269922bf17b0e45f7fef9206a51f4088d4098d9855ecf05a9"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s2.log": {
+   "bytes": 335,
+   "sha256": "441559b109302fa4c817d74fa6ffc0c9ad35f3c569deadb7bd0868b9e0c5f84c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s3.json": {
+   "bytes": 53520,
+   "sha256": "42acab831784e9136b6d19e1ff8dbac7fb0f79a71581913a3c97a38fc639c253"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s3.log": {
+   "bytes": 335,
+   "sha256": "51d398adb50cdf5a510be800d33765160a6346c471fefd1866713629b2cbe114"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s4.json": {
+   "bytes": 53573,
+   "sha256": "da816d128007141633d883542c43a840f7183b66a9a97c0f461cd61d490dbbcd"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s4.log": {
+   "bytes": 335,
+   "sha256": "b6c629eb1a9e68612888d412fb3f29bb7a814e2679a49a27bba67e76ede6a61d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s5.json": {
+   "bytes": 53492,
+   "sha256": "146dd2869010fad4411a7013f5213b63edd9139a5310002b1d983b4a2497c357"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s5.log": {
+   "bytes": 335,
+   "sha256": "4796d465d74b5dabafc0d55d417272d679a8eb0a9e0c4e11ecef69548b0a7d66"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s6.json": {
+   "bytes": 53491,
+   "sha256": "488b319341495a0f17b520e394273f0cabd1b98e66cae0add525130e2468d282"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-10-s6.log": {
+   "bytes": 335,
+   "sha256": "73341715364f2b757f35582cf19b3948576fbfb58bbfcf04b9ddc7f16d1bcf40"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-12-s1.json": {
+   "bytes": 53466,
+   "sha256": "24126be55fb86ab899e93ea07c7a49ca25994ecc9d3c8bed3bcc5d14a37fdb5f"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-12-s1.log": {
+   "bytes": 335,
+   "sha256": "ae74bd55acab028af4f6fe78f459aedebdc16f9af5369a0ffb6528e812e3815a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-12-s2.json": {
+   "bytes": 53505,
+   "sha256": "d45d696264cdaa418e7c2a8b761ab32d503228472ed9f4011a7b203c727f5847"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-12-s2.log": {
+   "bytes": 335,
+   "sha256": "9561e376a973b4a7b14a0d18ab9183a76460057653d63130e269150b45a0eaef"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-12-s3.json": {
+   "bytes": 53538,
+   "sha256": "df403c3e56b9b1a7632a5d984f89a4a88f7523d515ab7aa02b9669e6e6899c5e"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-12-s3.log": {
+   "bytes": 335,
+   "sha256": "c55b8901a424758665ae4c71168e285b4e91bb360268a08b495083d0dbe951cd"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-3-s1.json": {
+   "bytes": 53537,
+   "sha256": "b553bbb2a3d31d443aea18cd1feff0080a32677109bfae1b825ff2ce37c3774a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-3-s1.log": {
+   "bytes": 335,
+   "sha256": "cced6af3089a494e15f09dad4be33a9ed8560483f605d61ae48d79d91dc1460d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-3-s2.json": {
+   "bytes": 53545,
+   "sha256": "87242d84e1c788204cbbc01e87543e1c033929a7c056e79adb2752d13635cd97"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-3-s2.log": {
+   "bytes": 335,
+   "sha256": "2e7cec5d786ea3fef67102f7980a29fcbebd3f43f8ccc26e79435ea297c27882"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-3-s3.json": {
+   "bytes": 53478,
+   "sha256": "09a586a4b6970998450eaa3e5db625d50f5c123f18f9ca89bdc7272db2aeb6ef"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-3-s3.log": {
+   "bytes": 335,
+   "sha256": "d8614b1dc9502732fea1796b49ea960145a33ca08a5b3cb54e6264dd66730869"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-3-s4.json": {
+   "bytes": 53555,
+   "sha256": "bd0488c2418928d7209168450ca5bbd198155d6c2cccfcef5b6b4b62747cc91e"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-3-s4.log": {
+   "bytes": 335,
+   "sha256": "0d0a9a2a7a541dd38c01066e5127ea6b24c59c6345779ebbe8a3483ee072964c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-4-s1.json": {
+   "bytes": 53523,
+   "sha256": "e997dac5f23224263e6d8b5cee55fec19b4cdc5478174427603a60971196322a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-4-s1.log": {
+   "bytes": 336,
+   "sha256": "9fd148d7001608b4c3298cfc17813626b508ff4e5161d607c7d974b6166a20d2"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-4-s2.json": {
+   "bytes": 53498,
+   "sha256": "b416b35798d6ca591c687195e54869a83b6e30419b1090195c3dca51639da4be"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-4-s2.log": {
+   "bytes": 336,
+   "sha256": "a5ac5d3e0b3ff1de8601cfce192540ce219ba2688c4bb014ea97de3e7ebd3bf4"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-4-s3.json": {
+   "bytes": 53500,
+   "sha256": "99e15061357882edb9b77b3c187a9d2e5c2cd5cfff5d72ed94a68c6449f48b17"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-4-s3.log": {
+   "bytes": 336,
+   "sha256": "0d757a778f7ad2b4492554c3da0c1c67f5fd4741a607fdc340033d5041c9a868"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-4-s4.json": {
+   "bytes": 53494,
+   "sha256": "1228dd9a4d621a2b44a98a1d8716a012755d7db4e1d6ff01300b066ebb35d7f4"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-4-s4.log": {
+   "bytes": 336,
+   "sha256": "83177ab5ca7ac9b11c2877a254dc90e470b92d33d95f09332575260cb577b02a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-6-s1.json": {
+   "bytes": 53524,
+   "sha256": "0705d5220025eef6cfc379b7bdbc3f962a512477068acde51de6a59b7f86542a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-6-s1.log": {
+   "bytes": 338,
+   "sha256": "f17ac5447131c467c8630d1f7527f0b90eaeb7eb1b1c49bf0490d4a4a9d4af8d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-6-s2.json": {
+   "bytes": 53542,
+   "sha256": "29b66d6710a8c1704953c86c2c647440b5852f32d3a1dcfa8b7f2db6afd6c042"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-6-s2.log": {
+   "bytes": 338,
+   "sha256": "bf70dd1aa367cbd129621e81a146d120603181ad658811b6951ba79831f471c3"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-6-s3.json": {
+   "bytes": 53519,
+   "sha256": "4cbb6194fb3e1d9f4d75273a085516ceb52d256de134d6ccf360e0b24bfe0592"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-6-s3.log": {
+   "bytes": 338,
+   "sha256": "c7cd2fe84d3ae3bfb0bde132980a1d18ae282b6c928c744831975f565b0d3ce1"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-6-s4.json": {
+   "bytes": 53547,
+   "sha256": "f528cc340ff6d1c7d4ad1877e7909693d0499d7b3b33a239efc4cda616a0f973"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p2-j1e-6-s4.log": {
+   "bytes": 338,
+   "sha256": "7923d25e5f0da46d2d6ec7317249f078f89234cd78f2706f5ab5f5d037fcbc5d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j0.json": {
+   "bytes": 11819,
+   "sha256": "863b2603afc615b9836f5807d0ef8f885301d4f0223c9d22076a68d989659826"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s1.json": {
+   "bytes": 11817,
+   "sha256": "03821534cb81151725fc23b02dfb0510ba1244f4e3d57ad62fa4f33821f46eef"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s1.log": {
+   "bytes": 332,
+   "sha256": "689a5d2cfb5cb9162934b7f253c09ebb2b27dcc3e8b9a39d65f7091e50703a72"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s2.json": {
+   "bytes": 11827,
+   "sha256": "835118e68de17be9dd2523c0da6da905f0deaa0e06daa9769637b7e76af1808d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s2.log": {
+   "bytes": 332,
+   "sha256": "59127f43b1b0e6d666b5c43b3c415e1d43b3d897a56a4a49d7663337fdd17cc5"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s3.json": {
+   "bytes": 11829,
+   "sha256": "2f54db869f038ec455c2d4315874009ab42726d43fcd4165dce8b67d5bbf73fe"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s3.log": {
+   "bytes": 332,
+   "sha256": "473ee1cb635fbd5cd1d43c8412ad40205d43df2ae0437f00bcf893e82ab16b08"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s4.json": {
+   "bytes": 11834,
+   "sha256": "c2cc922c098a1e2c3cf27f20ee31fdd24872489995ddbb40fcf16b3e9e01d864"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s4.log": {
+   "bytes": 332,
+   "sha256": "0720504cac12410d679de90439c2cb018f72d8b6f9026a90f6933bb6306adcd4"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s5.json": {
+   "bytes": 11825,
+   "sha256": "b2a694f5f5124f4052e0d06bdfcda1bbf24808e22ad89fccd551a5b9674869e4"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s5.log": {
+   "bytes": 332,
+   "sha256": "05dc4cc1eaa425de9f1117c86e917b2a0f373b13b267eeec3923c49182c52a08"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s6.json": {
+   "bytes": 11858,
+   "sha256": "9f39d17d8bfd43193b9c32cf6a68dddfb7513f5da8d057c6df7909d4c8894e72"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-10-s6.log": {
+   "bytes": 332,
+   "sha256": "b7983c25bd63619967323ea6664710b96098eda23839aec5d3f722a89f3cf132"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-12-s1.json": {
+   "bytes": 11836,
+   "sha256": "36c70bf2d6ee3b61226bef45dccca953911ff2138ab50a2eb123eb9367713051"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-12-s1.log": {
+   "bytes": 332,
+   "sha256": "e94732e733cf2fe4f7922b2303d3c2ec17b242c84c788d1e38327ad956c624a7"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-12-s2.json": {
+   "bytes": 11839,
+   "sha256": "01178c7106f9f47e3b7ffd9277a1e2e846de144460f979a42ecf6b27cd76034e"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-12-s2.log": {
+   "bytes": 332,
+   "sha256": "a91036583ae5ff9889b1e448ede3ceca9b788388bef35d79df4b845759da2d0b"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-12-s3.json": {
+   "bytes": 11853,
+   "sha256": "42c4d028ac19833fd1585b479d22868e911a499ed1a3b74452a164166d2ca533"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-12-s3.log": {
+   "bytes": 332,
+   "sha256": "6053c77daf28fe47d189011f9cb65c62bbdb30cd19646355399009bb04e07695"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-3-s1.json": {
+   "bytes": 11814,
+   "sha256": "d756effeabb3150ac89354dc27a020dd6050a9fac18aac115282ea8602966df7"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-3-s1.log": {
+   "bytes": 332,
+   "sha256": "e5a0da0e9a7bc37631fec5d123caf85770cb81b871009ded1a5186c2014300dd"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-3-s2.json": {
+   "bytes": 11832,
+   "sha256": "6247806f31313d9abd0a6150abb074e4649ddcff66482f05b6c1bd0640cb5bd9"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-3-s2.log": {
+   "bytes": 332,
+   "sha256": "c9d77dc67aa97175e80444dfc76ee65555b79ce7a35d5fac4e20bb0c7a064efd"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-3-s3.json": {
+   "bytes": 11821,
+   "sha256": "0e8bdb393e2e97b8fd2a3394e8f0884c80e6bf313bc3ffa7fce844d9a129818c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-3-s3.log": {
+   "bytes": 332,
+   "sha256": "ec6b529b48cdb4d843e72ca9bbc0392eb393f7315df0cbabbed63c7dc1a1870c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-3-s4.json": {
+   "bytes": 11857,
+   "sha256": "731f56fec9073d2f42b818e0b86a12843d048cfbb3f87eaad1314385b7c69eb2"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-3-s4.log": {
+   "bytes": 332,
+   "sha256": "5322dc953373e924a0281e3179216bf7bbb7279e74a4398956d04e5879cb011e"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-4-s1.json": {
+   "bytes": 11824,
+   "sha256": "39b618bfbbce1d5f6fe49570b16caa383730977b8b081ac2aae6d5d5cc72676c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-4-s1.log": {
+   "bytes": 333,
+   "sha256": "d67e66656ef16dd827cade70a73d2227bf2fd701e0cd27c7f710d626f9f1b1ab"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-4-s2.json": {
+   "bytes": 11816,
+   "sha256": "6aa7de245f9b5c1a33e27adf661b1d3e6239998278e9149c986c253e6f83de67"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-4-s2.log": {
+   "bytes": 333,
+   "sha256": "77e37ba060ff0c8c0668a90d66cd3172fb6ad124b87ec3484c36746fd75567b1"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-4-s3.json": {
+   "bytes": 11858,
+   "sha256": "6355e64f74d3a7372acefaa9fd74565c52352b9da5a9780ebfae2fcb9f1007d4"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-4-s3.log": {
+   "bytes": 333,
+   "sha256": "222c7e5e5c97907dad7bf99659544e0163971517ccda71405a9cff4d5e7ee868"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-4-s4.json": {
+   "bytes": 11850,
+   "sha256": "ad6fe9bc3a1e5afd3a1221b7372f32f7aeb5ab25686d2b7c40a733b1ef98fe1d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-4-s4.log": {
+   "bytes": 333,
+   "sha256": "cb51e451680fb92e7d45cc9e199d044820fa9d8e949cbf093a3a576eafbd5af7"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-6-s1.json": {
+   "bytes": 11829,
+   "sha256": "e910e690bb79f4c8538b160b9395b951223d69d1a26c764d4603197dd84c65b3"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-6-s1.log": {
+   "bytes": 335,
+   "sha256": "5510247edae472db61a79f8cecbf5326e9cccc68dfb6a157be31a02107490714"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-6-s2.json": {
+   "bytes": 11834,
+   "sha256": "5ff8a0a46b0fd207c677d4f38ab6388b97af4614943c237864ed0bd7f625ae4e"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-6-s2.log": {
+   "bytes": 335,
+   "sha256": "be2b3883202b1eda64a324cf7d3f21e96315a49181c74c32f9c34d1986541933"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-6-s3.json": {
+   "bytes": 11828,
+   "sha256": "1fa98332dbbd9d8d3a8c3b051f8883a0174adc438825bbd452f1dfec827f52fb"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-6-s3.log": {
+   "bytes": 335,
+   "sha256": "3b2d6dbf762626e8aa2e9892c53d03359cc0898cb541be37da98a904a45fc5fa"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-6-s4.json": {
+   "bytes": 11826,
+   "sha256": "ac13412e0009567aced25a26d3db1cda8ff4ef4d408dcf2fccdf28c9857e9efa"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/tt-0p4-j1e-6-s4.log": {
+   "bytes": 335,
+   "sha256": "dcdc32d5bc7363122ac2e3830c29ecfecd6acb781763fa412da0ba8ddb7c70eb"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-10-s1.json": {
+   "bytes": 79896,
+   "sha256": "e6b85e3ab0ec854adccf916aff104cc8a4cc59d9c6fca932c4e7ce592332315f"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-10-s1.log": {
+   "bytes": 528,
+   "sha256": "05a60f6937e45a709de1dd66a72d8ee68399261e959478c1c78ee456c996f41d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-10-s2.json": {
+   "bytes": 79913,
+   "sha256": "b291db737a63727845757eb88886c18b21b09c1064d1af06cc4409a33ce6f3b4"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-10-s2.log": {
+   "bytes": 528,
+   "sha256": "91b9e4d59e18e0420bfd709bdb22e350db25162c092a813313a8160ea940d293"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-10-s3.json": {
+   "bytes": 79900,
+   "sha256": "bed04705501dd4238118b3588cb1b97c4db8f49e3adbf5ed3b01555936b06be9"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-10-s3.log": {
+   "bytes": 526,
+   "sha256": "fa1a262c496e0adc04eb9b3c3940f604d1e7b33b68cffd8f320794808de15328"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-3-s1.json": {
+   "bytes": 79886,
+   "sha256": "47c21d7cf6ad3451c043826bb077c811a7c910c1d56e0fcf29390a1837b28047"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-3-s1.log": {
+   "bytes": 528,
+   "sha256": "2eb42a155fac8b3ce37284a187297f38138a320e0b91caa948775dc43d6ca137"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-3-s2.json": {
+   "bytes": 79883,
+   "sha256": "de25109b82504d8381416bab99d5a6bf3b81f09ad07139046505ff7e59b05bf8"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-3-s2.log": {
+   "bytes": 528,
+   "sha256": "9a344ed4a56cc0142fc462709df1fc387e6b02112ecff6bf5d78bda7b24725ba"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-4-s1.json": {
+   "bytes": 79943,
+   "sha256": "f3dc349db43f930099ae7a3f591500f492fa6903d6cd6d034f342c67dbd5e326"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-4-s1.log": {
+   "bytes": 529,
+   "sha256": "0a361fcd99231514b22cf68e67cdd56a69544df11f30e687745b7e38dbcce3ae"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-4-s2.json": {
+   "bytes": 79898,
+   "sha256": "26f9a49adb859ad558d757aa7e73ef628089b3470bf7bd6b2283451d04205644"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p1-j1e-4-s2.log": {
+   "bytes": 529,
+   "sha256": "23f67de3db2f595baac636a4c98a9ee4acc9353a0dba023152d67e8f19bda9b4"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-10-s1.json": {
+   "bytes": 19414,
+   "sha256": "067d248766bdf79b12afd0c77c5b7ac1d65764a90284d33e32fc569b033b67e5"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-10-s1.log": {
+   "bytes": 337,
+   "sha256": "d0ac20f9ce1ddcb2ca347c138d29bd8d330079ad5de7ec2aad939e4206eba75e"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-10-s2.json": {
+   "bytes": 19433,
+   "sha256": "d2114140c4be653fee90df318739314cab15a6322680321edbeb01bb2e752cec"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-10-s2.log": {
+   "bytes": 337,
+   "sha256": "46b217585e0b14b08b6ab22855dfbf91509ecd52bb0eda9c16534691634a2d4b"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-10-s3.json": {
+   "bytes": 19406,
+   "sha256": "06c7251dd084cb38db98e6e970d9852e004fab21fffbf204af1c3aaa321c8cd8"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-10-s3.log": {
+   "bytes": 337,
+   "sha256": "9e5c441918360d9df6496699357a4ff7ad17b676704b9bdbb0af583c43e7372c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-10-s4.json": {
+   "bytes": 19416,
+   "sha256": "a1c9109cda2a5b0016dde82a838ba2634ea3915dbc5b97ca19bd98fe859173f8"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-10-s4.log": {
+   "bytes": 337,
+   "sha256": "d0789ddb21366c247c4dcdbffcff8539ef131704497141e46f1b993d82c6cde1"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-3-s1.json": {
+   "bytes": 19411,
+   "sha256": "b9a58d175fe747a02392c1e611a01a5c344aa870b46e8db1a4f7039a84dc3650"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-3-s1.log": {
+   "bytes": 337,
+   "sha256": "4f5e1f6384a4f53092e5f13d8195747ecd401ef51498412e6a4edff862fefd1a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-3-s2.json": {
+   "bytes": 19420,
+   "sha256": "3f055b3b269a405485b2c9f9cd77b666fc8760c1cac8374e1dea63b8d6eff41f"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-3-s2.log": {
+   "bytes": 337,
+   "sha256": "fb92f0b01902b0c0af164699b73379fdbb66676eb09f2e699425b647abe92430"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-3-s3.json": {
+   "bytes": 19393,
+   "sha256": "3620a457cc44a7177144f35d0b74a4ed785b36e573d87e5dbe7e43899acff71d"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-3-s3.log": {
+   "bytes": 337,
+   "sha256": "80eee16d41676124619a8452dad3918ded9327517a557e29f5f4e86071e86793"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-4-s1.json": {
+   "bytes": 19393,
+   "sha256": "c97697e53535ebc899c9d0178c06d8823dc0df7db0721f6f93c51b99babe33ef"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-4-s1.log": {
+   "bytes": 338,
+   "sha256": "a89c0519464a12916e281ae8246f1e637d401f51d072f909fb82ba2c3e874b94"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-4-s2.json": {
+   "bytes": 19404,
+   "sha256": "c9268e3d81f3e0bec11760220771ed1af9b003a7de9134b0614144ef33f3d5be"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-4-s2.log": {
+   "bytes": 338,
+   "sha256": "664a97e136566d2003828873003651dee48125694f84a954619f91040425b650"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-4-s3.json": {
+   "bytes": 19413,
+   "sha256": "e1f50842869e783987dd0eaa70afafe2785f356044e9591813a33b560528f07c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/runs/uf-0p2-j1e-4-s3.log": {
+   "bytes": 338,
+   "sha256": "102f5f46d0301db8e9c8d9fc713fe7c056ddca7b037b007d2a19e3a2c6aaab20"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/start-check5.log": {
+   "bytes": 1201,
+   "sha256": "84a1528a04a8fe574ceeba5d7a3c697d5dc0a0e1a33a1f0aae1d470047eda8eb"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/start-check5.mts": {
+   "bytes": 3855,
+   "sha256": "a2e7fc76247e5486cafeb2d4ad65a16acc1dad7c42a70495c8f7c01962db2768"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/start-corner-fine.log": {
+   "bytes": 538,
+   "sha256": "1e7d91b61cb884b8edbf93fe97f730b08e5fb514c5adc890900f8d1254b46c0c"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/start-corner-fine.mts": {
+   "bytes": 2693,
+   "sha256": "7dac12bd9bc2e6f4ffc7b8c40c3848936364b79ad6997f69b30d98150c1e5562"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/start-corner-isolate.log": {
+   "bytes": 1466,
+   "sha256": "c7e1572d427de09bb234078897d5ab08475347d2c4ebcf36dbce39f1d6363239"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/start-corner-isolate.mts": {
+   "bytes": 2910,
+   "sha256": "9b204c15c96114469de1b8f446272dc8758955bf3323188635e93e4a88adf5df"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/start-corner.log": {
+   "bytes": 1059,
+   "sha256": "dcc1197551bf842481c5119c32e1961e7b2fca15ccacd74ebf52ffa1cec1e0ae"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/start-corner.mts": {
+   "bytes": 2699,
+   "sha256": "14e22372236b80111049a815fb416eaa1cd5e7e8c84de7f19a4086b6c9b7996a"
+  },
+  "phase10-axisymmetric-v4/challenge/numerics/v4lib.mts": {
+   "bytes": 46051,
+   "sha256": "0147ae1becdc4f3b36f76f28f2d3be93a735ac0025c68c4786f88bd6b109c735"
+  },
+  "phase10-axisymmetric-v4/drafter/changes.md": {
+   "bytes": 9958,
+   "sha256": "ba493770db2e8aed9bafafbf16545c16593a820a4c7083aa2b2993017e6308f2"
+  },
+  "phase10-axisymmetric-v4/drafter/derived.log": {
+   "bytes": 1828,
+   "sha256": "19a6f6d69ec4a3d2b551a910e4ccf4553e42ace4df185353527ecb3089d9dcef"
+  },
+  "phase10-axisymmetric-v4/drafter/derived.mts": {
+   "bytes": 3544,
+   "sha256": "66164ed2c76296e1ca90ea5b76bc7bc5b03b701c2052690f4db05ffa77855ad3"
+  },
+  "phase10-axisymmetric-v4/drafter/grid-sizes-v4u.log": {
+   "bytes": 1061,
+   "sha256": "8ffaee6295ff1066693b3c8a5d325ab704cc5170d5a29611d3f29e46cb63a4f7"
+  },
+  "phase10-axisymmetric-v4/drafter/grid-sizes-v4u.mts": {
+   "bytes": 1524,
+   "sha256": "c16298cbeb08b17de0cfa2bac716f89b4777fc5ffca9995363f426db6d50e9f5"
+  },
+  "phase10-axisymmetric-v4/drafter/probe-facts.log": {
+   "bytes": 12692,
+   "sha256": "d4bdc6f0989856042ed85142ef5df1c54ba3e7d9b75d820b207a06bbdf91bc15"
+  },
+  "phase10-axisymmetric-v4/drafter/probe-facts.mts": {
+   "bytes": 6973,
+   "sha256": "04daa59acb2b31e3dd01afdf3c039821f09f8df2f3ea55e7f64ed3be091cd726"
+  },
+  "phase10-axisymmetric-v4/drafter/protocol-draft.md": {
+   "bytes": 40825,
+   "sha256": "0cd3e32bf59f46accad1b9c0cc3b512d33fe8af6a68de804dac7e2f831dbd747"
+  },
+  "phase10-axisymmetric-v4/drafter/protocol-final.md": {
+   "bytes": 65206,
+   "sha256": "b0b0c54605c0e20601cb8071535c4930a706f0c6ff244e9d34fb070540a83aad"
+  },
+  "phase10-axisymmetric-v4/drafter/revise-checks/top-terrace-window-f.log": {
+   "bytes": 647,
+   "sha256": "fd5784ee595d276cd5439e80d28aafa69486aaab38ae85af27c1c08f4d8c2ec7"
+  },
+  "phase10-axisymmetric-v4/drafter/revise-checks/top-terrace-window-f.mts": {
+   "bytes": 2989,
+   "sha256": "4e501efb273f48df56dddd0c0c363b2affc7b75bdf49b836a411ad03059b6dd5"
+  },
+  "phase10-axisymmetric-v4/probe/batch-frozen.ps1": {
+   "bytes": 972,
+   "sha256": "fb0c226dfe1499bda086ec00cdaed6cd804d0b5226b170ef4a0f4536a00843bc"
+  },
+  "phase10-axisymmetric-v4/probe/batch-quick.ps1": {
+   "bytes": 1091,
+   "sha256": "22b1d4ab0b9b6cf1547c941e0d10a2d0307e20232ae465d331b1d7006d73a92c"
+  },
+  "phase10-axisymmetric-v4/probe/compare.mts": {
+   "bytes": 2179,
+   "sha256": "299c1ffae3395f7239d01e833ec57149e2198033c99d4adfb51d84317e0064fc"
+  },
+  "phase10-axisymmetric-v4/probe/constants.log": {
+   "bytes": 1262,
+   "sha256": "02b2b8d65da70e0a49405266c484b007e6081066afbf8e8b1ddcb7bd74d50d25"
+  },
+  "phase10-axisymmetric-v4/probe/constants.mts": {
+   "bytes": 2633,
+   "sha256": "31b453446dba205a9c0302ee7ec1b9835bf777259b2f5eb23ce89c3f06c2831b"
+  },
+  "phase10-axisymmetric-v4/probe/explore/h0.4-s0.5-t16.json": {
+   "bytes": 16919,
+   "sha256": "36435652ef74eae9e36296ed80454eaa7bcde5bcac8cc176e2d3197d71d65c50"
+  },
+  "phase10-axisymmetric-v4/probe/explore/h0.4-s0.5-t16.log": {
+   "bytes": 2048,
+   "sha256": "d187c7f4cfce03c8a14ba770ada35fac4e97e37097ab49d41d9b34a13a0e1a53"
+  },
+  "phase10-axisymmetric-v4/probe/explore/h0.4-s0.5-t16.map.txt": {
+   "bytes": 1078,
+   "sha256": "2a36ba76992fcf7646b465f225403c0e250760f4fa472302559d5be0f5447aeb"
+  },
+  "phase10-axisymmetric-v4/probe/explore/h0.4-s1-t8.json": {
+   "bytes": 16518,
+   "sha256": "aff845eb6496cfb24f23dd3bd6d85e11452e9dba61cbb824820977caa40705cd"
+  },
+  "phase10-axisymmetric-v4/probe/explore/h0.4-s1-t8.log": {
+   "bytes": 2108,
+   "sha256": "79a20c31cf6264b03e3bc5ceafcdab28bdefed57447cfd6e77ce307a4c2f4ad0"
+  },
+  "phase10-axisymmetric-v4/probe/explore/h0.4-s1-t8.map.txt": {
+   "bytes": 1097,
+   "sha256": "bef068bbac67d19d2fd1cd9f79dc8a19e56ebdf5496f8860f4f49b30ad1ffdf5"
+  },
+  "phase10-axisymmetric-v4/probe/explore/h0.4-s2-t4.json": {
+   "bytes": 17216,
+   "sha256": "346f78f5f85db5b1e1dc6c4dcc4079f7edf221f0d6a4a377022d95e036cea93b"
+  },
+  "phase10-axisymmetric-v4/probe/explore/h0.4-s2-t4.log": {
+   "bytes": 1919,
+   "sha256": "88f940e303047337346da2cf7ee2b3158e6331dcf7f7c9da605471155c468c6e"
+  },
+  "phase10-axisymmetric-v4/probe/explore/h0.4-s2-t4.map.txt": {
+   "bytes": 953,
+   "sha256": "99948c4fb46fe1c3eb5f19d32556ba612be1014954c06b74ba97eb1da92549dd"
+  },
+  "phase10-axisymmetric-v4/probe/ext/batch.ps1": {
+   "bytes": 1600,
+   "sha256": "07ba72a07686bb99b2b7bf95377574b3146aa3a0b6c26e31277e5159ec8a66dc"
+  },
+  "phase10-axisymmetric-v4/probe/ext/crosscheck.mts": {
+   "bytes": 4002,
+   "sha256": "42a8d367e99bddb46d6261ab8971bb52fbfb041f0f3c29f6ad06085c6873e515"
+  },
+  "phase10-axisymmetric-v4/probe/ext/extrapolate.log": {
+   "bytes": 3583,
+   "sha256": "ddc806f6011020a3004ef5e03e6676ed14c7a3f80d99324f17e1a75e4642147a"
+  },
+  "phase10-axisymmetric-v4/probe/ext/extrapolate.mts": {
+   "bytes": 1976,
+   "sha256": "5b488e88191b089c343e4b33a9470bcb6fb76ecd90209eef663db8be176c3875"
+  },
+  "phase10-axisymmetric-v4/probe/ext/facts-select.mts": {
+   "bytes": 1944,
+   "sha256": "92372971c3661b67d47ecf74b2afa1dd1d0161b141df8851e0863f367ff7f9c5"
+  },
+  "phase10-axisymmetric-v4/probe/ext/facts-selected.json": {
+   "bytes": 50913,
+   "sha256": "7083f8cceaf1735a81c8404ddbab4b931632c752dbb131aed7926076e53376e6"
+  },
+  "phase10-axisymmetric-v4/probe/ext/facts-selected.txt": {
+   "bytes": 16992,
+   "sha256": "895d3a02a2044969f828ce23f67348a3794474ffd82b7ed61fd30061246b06a8"
+  },
+  "phase10-axisymmetric-v4/probe/ext/facts.json": {
+   "bytes": 118526,
+   "sha256": "6b91c93388cbbef8f3e7349f1d4628c3d561ecf6993f0fb8f40cda8452ff68cf"
+  },
+  "phase10-axisymmetric-v4/probe/ext/facts.mts": {
+   "bytes": 10618,
+   "sha256": "fe57a5584e4ac66e62c01b9c127b4bb703ec91f6d436f649b10756b18b07bbf1"
+  },
+  "phase10-axisymmetric-v4/probe/ext/margins-tt.log": {
+   "bytes": 704,
+   "sha256": "5193d20b0bb40fe9476016d597ff3c3790c98adae607250b5bbef0858ad8daf0"
+  },
+  "phase10-axisymmetric-v4/probe/ext/margins-tt.mts": {
+   "bytes": 1447,
+   "sha256": "f570f7ed8cac3dfaa9a3978f0745f73e69724a2fe29520786e8cd3919d8a1ef2"
+  },
+  "phase10-axisymmetric-v4/probe/ext/regress-tt-0p4.log": {
+   "bytes": 352,
+   "sha256": "01a37aebbbe7ee66971e3b6c6ae095a51d182fd55001db8211612bc0b0a4a100"
+  },
+  "phase10-axisymmetric-v4/probe/ext/regress-tt.mts": {
+   "bytes": 2734,
+   "sha256": "858ecc66fad6c5bca50561a6e56d4f118f2c947eacbd8def058a2b6fe2da8cea"
+  },
+  "phase10-axisymmetric-v4/probe/ext/run-ext.mts": {
+   "bytes": 7969,
+   "sha256": "09200e4279b522de2fe24d768bb4e6551e78e984fe62eb74b37d6bed756e2540"
+  },
+  "phase10-axisymmetric-v4/probe/ext/run-v4.mts": {
+   "bytes": 5643,
+   "sha256": "2e1ec93be212119569d547cc57b36d06e4315a99890ac83ae5b67b74115ac267"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/batch.status": {
+   "bytes": 809,
+   "sha256": "ac8cf2d17aec351813f60abd981c7ec4c5f9fb1324c3b180c8db6ad181f26b92"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/cross-v4k-0p1.log": {
+   "bytes": 387,
+   "sha256": "71a83e98ab1d289c273a30a1da8f1dd2cf7e9a395b5522c9c9344f7c01936a1b"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/cross-v4k-0p2.log": {
+   "bytes": 766,
+   "sha256": "97a09b817a50717a3410b33b4eed0ed02ef4b801eff03103fe36cd0891b1fa2d"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/cross-v4k-0p4.log": {
+   "bytes": 756,
+   "sha256": "2cf4a5087eaa8c891490eb7492639e5f0ed7e9d2063ecd71324c19ab27b996ef"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/cross-v4u-0p1.log": {
+   "bytes": 394,
+   "sha256": "0a6d91f43a8394cd6ab4a397f55c6d19c9285d871c36b9e4a62a9f2bd1430078"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/cross-v4u-0p2.log": {
+   "bytes": 780,
+   "sha256": "5cdf7aced9a3f2a0a0eda5392ffe7c3dabb2b59c4ff08757f562d5253748a2fd"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/cross-v4u-0p4.log": {
+   "bytes": 766,
+   "sha256": "7b2a337a82f573367e4e7636d8753153a358dff7dc88ae0446eda02ac92b1555"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/regress-tt-0p2.log": {
+   "bytes": 702,
+   "sha256": "20fcc6210702c870827e155fdf4812575535ac9f3861b9d8485eda80e00910fc"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4k-0p1.json": {
+   "bytes": 347640,
+   "sha256": "98c958254bd2492a30e09f408da946f56a865206da4542b95cce61539b87cc3f"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4k-0p1.log": {
+   "bytes": 4750,
+   "sha256": "cf4437e6d441fba9b1c4856d54b7040a0c1d04f9d2c572e04de22723574d2d6a"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4k-0p1.map.txt": {
+   "bytes": 8277,
+   "sha256": "ec52857a645d0c11440c5c9a9e021046f11a63824813c39047db1cf992dddd1e"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4k-0p2.json": {
+   "bytes": 86702,
+   "sha256": "fa822089df219bbac50958347742594398a3d884d5f6ecb8781ed65dc29db55e"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4k-0p2.log": {
+   "bytes": 10148,
+   "sha256": "4598441750e13fc08eda30ff65d26347b13b462eaa586190cacaa06e68d76ce9"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4k-0p2.map.txt": {
+   "bytes": 2986,
+   "sha256": "6ea035ce4a9de045f530a8c5ef5be3548c470574c98e5953315cc146b43ae520"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4k-0p4.json": {
+   "bytes": 23583,
+   "sha256": "7b445d536f178c52a77bac39d810e690051041701a11bf6b7bdc8ff57f39c8ee"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4k-0p4.log": {
+   "bytes": 3284,
+   "sha256": "c93b46255c51e4dfe3e61be5f0efe4eaa05b4837d3e6dd308822438e79b75cf9"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4k-0p4.map.txt": {
+   "bytes": 1383,
+   "sha256": "f9c3c7f4b4aaae12e66d3f7efe3a6f973fa541fd5c88bacac6aa4d4325cb3c15"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-0p1.json": {
+   "bytes": 416109,
+   "sha256": "c1ba905d0229b3052b30247ecbdba22577db0d9158f24f8b51bc65cd0e80962b"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-0p1.log": {
+   "bytes": 5020,
+   "sha256": "8ae769cae2e04aa221d095a38f1c9fd94bc1ead7adc1e9ff4bce954a95c66d77"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-0p1.map.txt": {
+   "bytes": 10140,
+   "sha256": "4202de1251b92bc1d3cbb41929e9474e2e716c35e6ff81fb18375355d72c250f"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-0p2.json": {
+   "bytes": 105522,
+   "sha256": "9083fbf7d82c85d9503c153067768d53eaa53135b36304347a1fff182cf240af"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-0p2.log": {
+   "bytes": 11124,
+   "sha256": "aaed4780612efc2b95f4fe37f04553e71a52d88ca5e8743e9af4d126c39261f1"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-0p2.map.txt": {
+   "bytes": 3418,
+   "sha256": "093f563aa947f5f7ee8dbaa22d9001a5ef020e965141394a9636efe96ccec498"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-0p4.json": {
+   "bytes": 28851,
+   "sha256": "a45fd352ee8718579920ed4de1f8627e5e332498d5456c63e654e3e9a4455038"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-0p4.log": {
+   "bytes": 3519,
+   "sha256": "7801e79d6a9552d4c03e4f7dd61faf7f78ad8af16667726a2f913f267171c497"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-0p4.map.txt": {
+   "bytes": 1578,
+   "sha256": "05d86ab4e0c19de1e25d98d05665b78fc30c65f67ca1e623651a4bf69f7c468e"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-core8x12-0p1.json": {
+   "bytes": 416458,
+   "sha256": "bf5c35b90037e2a3773fc30c35c1e86af59567c7932dba8a8e4e1a551420fc68"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-core8x12-0p1.log": {
+   "bytes": 2511,
+   "sha256": "5ab9b51a56a69ad022db43065ef23b900e509392902925a49a8f2e35c1d850c9"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-core8x12-0p1.map.txt": {
+   "bytes": 10140,
+   "sha256": "608e8efcd40f5e4c09c6c1f350388b1fa4ac89c08a8969e4d7774a96f276a42b"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-core8x12-0p2.json": {
+   "bytes": 105556,
+   "sha256": "babe2a13ebf34690e7a2cbf016e16437d2aff44362fc9fd149e0f429aeeb5260"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-core8x12-0p2.log": {
+   "bytes": 5564,
+   "sha256": "8c48332704d8e749e947126837538db1b0abdfb6e9f914adeba05afcfe42469b"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-core8x12-0p2.map.txt": {
+   "bytes": 3418,
+   "sha256": "b4b9f6f50133cd46e030ddf84fbcbb7ef0b60eeedf7d6c2f4f538fbb8a27e2c8"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-core8x12-0p4.json": {
+   "bytes": 28811,
+   "sha256": "abf1d1191ff118793f7d59ef498e10f444649ff30e925042eea44945f2e4f67d"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-core8x12-0p4.log": {
+   "bytes": 3519,
+   "sha256": "f36fc79485deda07573b75826a9d24b20a9082fbfa974ff612478c727e51e300"
+  },
+  "phase10-axisymmetric-v4/probe/ext/runs/v4u-core8x12-0p4.map.txt": {
+   "bytes": 1578,
+   "sha256": "eb8a860a2b88fddd8e196ff04c4b5e5a7eb40dea8f4d0903ead691d31d1e740c"
+  },
+  "phase10-axisymmetric-v4/probe/ext/selftest-ext.log": {
+   "bytes": 2626,
+   "sha256": "8b8051c8480f7748ac881c42bfb3da5789e9cfd5a65303c2c494d448153df1c6"
+  },
+  "phase10-axisymmetric-v4/probe/ext/selftest-ext.mts": {
+   "bytes": 5634,
+   "sha256": "605358bffa6076b0b7cf8ddf800e74cff859c538458be7cf6305d13840052035"
+  },
+  "phase10-axisymmetric-v4/probe/ext/selftest.mts": {
+   "bytes": 4081,
+   "sha256": "421f6db0c257a1d8d89512d5662cdd0286879ccf60b1bafa510951f7ba7607e1"
+  },
+  "phase10-axisymmetric-v4/probe/ext/summary.txt": {
+   "bytes": 13259,
+   "sha256": "1a9863133363ef75eaf3cc19cb7a52c7372717907cea9e56e2639e2d3b655ce6"
+  },
+  "phase10-axisymmetric-v4/probe/ext/table-ext.mts": {
+   "bytes": 11771,
+   "sha256": "aca836cae8213f0abf07622681150a61edad2c055b311b3b01fb1ce09b9f63cb"
+  },
+  "phase10-axisymmetric-v4/probe/ext/table.log": {
+   "bytes": 21604,
+   "sha256": "e40f82707516e4565a99c65bf9b097078559057539634e55e253e4f50af10380"
+  },
+  "phase10-axisymmetric-v4/probe/ext/table.mts": {
+   "bytes": 3057,
+   "sha256": "c5c96b83056b679fa8a25f64daf6ed3c76785e97460b74cd7e676ab3ef3ee3b1"
+  },
+  "phase10-axisymmetric-v4/probe/ext/v4lib.mts": {
+   "bytes": 42227,
+   "sha256": "acbeb2a23bddc74c27aa0b667f4ad13df4fc7487296900eda757f05f6ba4dd5f"
+  },
+  "phase10-axisymmetric-v4/probe/final-analysis.log": {
+   "bytes": 7137,
+   "sha256": "947d47411352fa3d0f6f4a956209328266d5312461ba58272c9b38b9438095ed"
+  },
+  "phase10-axisymmetric-v4/probe/final-analysis.mts": {
+   "bytes": 5409,
+   "sha256": "d1a7b4da89ef59f289d0d97e328e44d15d2cdd55079f7936831b975887e50905"
+  },
+  "phase10-axisymmetric-v4/probe/overlay-t8.txt": {
+   "bytes": 1817,
+   "sha256": "48fac5028841fe60dad54cadb447bf98e9f839fe92bd58dc32c335874eb2e504"
+  },
+  "phase10-axisymmetric-v4/probe/overlay.mts": {
+   "bytes": 2289,
+   "sha256": "b7f5271107cd25474f9dfc54d69063cc201ec3fb52ed17e06af29bd071bd00b5"
+  },
+  "phase10-axisymmetric-v4/probe/plateaus.log": {
+   "bytes": 947,
+   "sha256": "6a9a21e574e897b25bb9f355367b4507c5a7f404d49af0ac479a4a9a9628539f"
+  },
+  "phase10-axisymmetric-v4/probe/plateaus.mts": {
+   "bytes": 1802,
+   "sha256": "177894f0036f47633a2ef6514c4b8960d5510551edc3a141db05d7065b7617be"
+  },
+  "phase10-axisymmetric-v4/probe/run-v4.mts": {
+   "bytes": 5643,
+   "sha256": "2e1ec93be212119569d547cc57b36d06e4315a99890ac83ae5b67b74115ac267"
+  },
+  "phase10-axisymmetric-v4/probe/runs/batch-frozen.status": {
+   "bytes": 347,
+   "sha256": "ccbfb93b131a9768008f1911aeb95c0f52bb289462a2e11f4fb9b9c6d888b491"
+  },
+  "phase10-axisymmetric-v4/probe/runs/batch-quick.status": {
+   "bytes": 455,
+   "sha256": "4996800c372cbef3558dadc86a9f4dd9128663debe97ed5b2ab41a171319e827"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.05-s1-t4-K1.json": {
+   "bytes": 413837,
+   "sha256": "48a6ee7b592e97788feb82972262a67025fa8e0ff072fc0e554163ec18af5b68"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.05-s1-t4-K1.log": {
+   "bytes": 18359,
+   "sha256": "cb6e28ea05f0f2bc8e694b59c7483b9d5794305d0682b6e63169d0bc7a842649"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.05-s1-t4-K1.map.txt": {
+   "bytes": 15955,
+   "sha256": "8a35f719469c3970fc1afb08e2e12b46524f7b371a0129a39d950b9b2364fdb1"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.05-s1-t8-K4-ff.json": {
+   "bytes": 767845,
+   "sha256": "36c2e23de6ef44217b34062aca17e537eab8487a168883389ea6c174c9be4802"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.05-s1-t8-K4-ff.log": {
+   "bytes": 2566,
+   "sha256": "abc9e7dbc799f84c9c4a79614b8bb82dc15d60dba3ca2b75f798fb758c4f6fbc"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.05-s1-t8-K4-ff.map.txt": {
+   "bytes": 20693,
+   "sha256": "d0abf9846c15c00b621184b0175b7d18ab60e9d0976d98fe8446972bae3c58bf"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t4-K1.json": {
+   "bytes": 105510,
+   "sha256": "b60c46fe2a0744130c6a8e6fa07c9f2f1c7b15a97ffa9a3d343593a2baecacd5"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t4-K1.log": {
+   "bytes": 6740,
+   "sha256": "df0d01c62b96996ec75a49ca8c3a0b5f039afd30fec362586d4c229e3c95679b"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t4-K1.map.txt": {
+   "bytes": 5099,
+   "sha256": "f0bc8718ee1ace2019d6f394a2e8e7f38991a4801970d57a50abbdde06110b2b"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K1.json": {
+   "bytes": 197348,
+   "sha256": "9837f68d58c25f7f5f24c2156a728d5c70343cac99a12b625703f74bf650d088"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K1.log": {
+   "bytes": 8429,
+   "sha256": "311ed8f54cdedc46d16cc6d1564003b2023bcd13eba5dace06d4f158b8309b46"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K1.map.txt": {
+   "bytes": 6834,
+   "sha256": "bbee203fac9a1dae6bf46286fa09aa5185ea1fd7e71968a7bb61ca128c38a61a"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K16-ff.json": {
+   "bytes": 182329,
+   "sha256": "0b0eefe876760887a10aa79799c33edaed07ce98bf7ef5a15be18b2d7c58fd12"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K16-ff.log": {
+   "bytes": 8652,
+   "sha256": "fbe2cb1e956fdeb3d746d8bdc18d1e74603761bbe6c28231395116dbf0009f01"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K16-ff.map.txt": {
+   "bytes": 6844,
+   "sha256": "ca65f0c120cefd27ddfdd30f05b5c6a97b26e873bcbfaaba642beb3bc1e0c3cc"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K16.json": {
+   "bytes": 54275,
+   "sha256": "5bcaeb6e7713d24d10ce8d20aabbb436a252ecfaad9f899e9e902c91f1afbcf3"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K16.log": {
+   "bytes": 7445,
+   "sha256": "ed240c007d43f0531333e58cb95f3ed844c69feb76e056cb2bec8d1fe0ca93d4"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K16.map.txt": {
+   "bytes": 5780,
+   "sha256": "ef1d99f956855f73c8b041e7d8423b3ee692fc74f22db4c4a757945dbfdadbe1"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K2-ff.json": {
+   "bytes": 188495,
+   "sha256": "cdbdee7f6cb618fbbb591c62deda8de9e1582e2f196e940774381225780147a6"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K2-ff.log": {
+   "bytes": 8716,
+   "sha256": "e147f90348d129aa5d52bf3b33928e15d64c57938d85f19d5005316eca28dfa3"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K2-ff.map.txt": {
+   "bytes": 6840,
+   "sha256": "ecbfafdd85fe908eb1f5f43e92047a5ab9025e7c4147dcd963ab703ba5b5f0b5"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K2.json": {
+   "bytes": 122927,
+   "sha256": "e38c3898295bf384426aebd0e71f93136a4c661d99aca129712fc569df65f760"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K2.log": {
+   "bytes": 8537,
+   "sha256": "12382724d5dc768daf7ba8a0402f5677b2f38506477fab5f2453981f8f18503a"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K2.map.txt": {
+   "bytes": 6720,
+   "sha256": "336aa6120c9385f899c2d36310f8a128a9683327ba721a3fea2a71941a54db30"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K4-ff.json": {
+   "bytes": 184908,
+   "sha256": "33e046fadffc49b16e205a7acaf6acf14c1a98a92762c2a9dfd0898225d75e6e"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K4-ff.log": {
+   "bytes": 8699,
+   "sha256": "56fa193a63c1649bee244731c145b19dc168dc1c4cdef151bae015aece1751fe"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K4-ff.map.txt": {
+   "bytes": 6894,
+   "sha256": "9ca73d18aeb24cb673fd6b0f85dffe6fdcdd733d71b9c5bd120acfa8c2837760"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K4.json": {
+   "bytes": 86170,
+   "sha256": "a67c8eb1c8fcdc8b845b4b0b662e36d56074fb897929356f54233f284214eade"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K4.log": {
+   "bytes": 8255,
+   "sha256": "dfbd021a7ff79e937e22663e207941f139dda5adb4272d2e1b879c7100caf349"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K4.map.txt": {
+   "bytes": 6528,
+   "sha256": "7a79f02cd4e565f978a3a49b2fc1eb0f79b7afc2197c43befa6ad9736e5e8c16"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K8-ff.json": {
+   "bytes": 182959,
+   "sha256": "f899d8bd97755c5beb7af8ed177a36ddc6afd9292fcb89d419a66d058c021a8e"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K8-ff.log": {
+   "bytes": 8586,
+   "sha256": "73ec7ff50172e7b1edf5e5713c526d1406a0f7e848ab06eadc9c7e1767d37e3d"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K8-ff.map.txt": {
+   "bytes": 6784,
+   "sha256": "5e5ceef534c77ea6cc4b4521da6801a857e40ecb1e26a10d333fbc9bd2241904"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K8.json": {
+   "bytes": 65111,
+   "sha256": "403c3407b6480689fc1e9f95164ce4c465bece35306ed4de0820593214609c08"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K8.log": {
+   "bytes": 7239,
+   "sha256": "f58fce5a33611d62e1e75930a08523063de29a4d4c3345711f7a7a54829ffa12"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.1-s1-t8-K8.map.txt": {
+   "bytes": 5530,
+   "sha256": "858ef68d1ed3f5d6869ccb5dd00210d49869aeb0f1f695fdfdad5b9e17f4cc62"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t4-K1.json": {
+   "bytes": 27783,
+   "sha256": "710c66758d6fc547ed6086914a04959c41964f3a600099078f8eddda26ec44f2"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t4-K1.log": {
+   "bytes": 3213,
+   "sha256": "a8ac11a342c3fb7f46430d85043493c651e608a292ea1d25077a6c8af58c224e"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t4-K1.map.txt": {
+   "bytes": 1974,
+   "sha256": "612a1ff27f489d57ddff17eb11c066b5833453348c405ddfab28d93eb93dc4c1"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K1.json": {
+   "bytes": 54573,
+   "sha256": "5a90465faa213c408c03db0daddc491d5bca2604dbfdaf784c114d8bab2d6deb"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K1.log": {
+   "bytes": 3679,
+   "sha256": "44cd46a4ca1aca511e579573784a93ff53a41b650aba7fbc9bf0dd399a6ade78"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K1.map.txt": {
+   "bytes": 2343,
+   "sha256": "3da85dcc5da3167d25cf4707e37e398dd0608f4515a5a8d37dc7e08fbc42a7cb"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K2-ff.json": {
+   "bytes": 49664,
+   "sha256": "bc63a14e25511af01ca2ae5066ff145a64174a42147383ec70e9af36c7656f91"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K2-ff.log": {
+   "bytes": 3706,
+   "sha256": "37860872b19ef13582b7bdbe26681d3edc2d49ae0061697cc3e2a112bce6e06c"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K2-ff.map.txt": {
+   "bytes": 2327,
+   "sha256": "5694a1cc54cc6cc11e20a98fb13695832c16e6761005a6737f853c66ef17941a"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K2.json": {
+   "bytes": 34145,
+   "sha256": "38dfee87f12a265ee73ebe2bea184e3133bf2338bf23e68c78041840e9e59d95"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K2.log": {
+   "bytes": 3575,
+   "sha256": "987d134032dbdb92994c40e11177117a118fd98817d9be46825d8a546222b765"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K2.map.txt": {
+   "bytes": 2244,
+   "sha256": "5b8f09d68acaf57dae0edd2212ca710b26081e96981c0dcef30fc193e69f1c4f"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K4-ff.json": {
+   "bytes": 48444,
+   "sha256": "b1a3d3975534493ff267f5098271ea0c1a6ccfbed220a10cae72b9ad9b05c7bc"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K4-ff.log": {
+   "bytes": 3770,
+   "sha256": "67df6502a30dd60082b6543a5f24bb8e787beea094b095f1014b4579308e0bf8"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K4-ff.map.txt": {
+   "bytes": 2398,
+   "sha256": "d0b773f953a34d00d638cb786dcab40f2830454e40030faf60da65521d9f1d27"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K4.json": {
+   "bytes": 23516,
+   "sha256": "63ac825b5c961c03b15a587a37c4d512c623e3c128987dac5220480379b194b4"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K4.log": {
+   "bytes": 3322,
+   "sha256": "d048e92882f974cff3dc02fb658ff338dec8cf4c2df57d95dd8dcdc6cb00ccf0"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K4.map.txt": {
+   "bytes": 1997,
+   "sha256": "875a1651a7cb0066640aef2495b179e217e7c659e438f296975c33262508d795"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K8-ff.json": {
+   "bytes": 47720,
+   "sha256": "c218f051e7a934c3c3ec87ea748deb3010a4f5a5627074a0685a27d61fc2fd58"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K8-ff.log": {
+   "bytes": 3696,
+   "sha256": "b80ebd6c26115a243e66481a45799dffd75604edcfcde6b948ce34d86549ea75"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K8-ff.map.txt": {
+   "bytes": 2323,
+   "sha256": "6f1ec32ce975fff1a43cbd12c848f6f79ed158bb938458a39dacd52711bd2b3a"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K8.json": {
+   "bytes": 18170,
+   "sha256": "5bed973425fa6716562b045562745e1f079d11ad64e937678c462aa59d313af2"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K8.log": {
+   "bytes": 3489,
+   "sha256": "25db191797fda69c344ddf0b7236854aaa74174d8f839aa2b65842365e365f41"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.2-s1-t8-K8.map.txt": {
+   "bytes": 2201,
+   "sha256": "283e6f2279dddb923a9455e7dd06c93e8d9cfe912b0ab110e8926b413e9345f1"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t4-K1.json": {
+   "bytes": 11336,
+   "sha256": "c5a1621d2c42f8eb4571e9cf02a00c8a22edb5c9682a62f8b874bf65e61f0b40"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t4-K1.log": {
+   "bytes": 2019,
+   "sha256": "86e3cf0872d3f9ad83bdb92ad7e6e287a413a367fdb16f4fb3a1ba2d5bc9e964"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t4-K1.map.txt": {
+   "bytes": 951,
+   "sha256": "383c244e43375fc0952b22db7d15fc244a3e4112133ee22a502480153dbd3d97"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K1.json": {
+   "bytes": 19944,
+   "sha256": "75d809678fe385d5357a1b40b387f2764204203bb238cc0797992a174d5ce92e"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K1.log": {
+   "bytes": 2149,
+   "sha256": "dc758fafcd6df20a5e2f3246ee1d54b2b5f58723fa8f0530f210260b7c6afbb5"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K1.map.txt": {
+   "bytes": 1097,
+   "sha256": "bef068bbac67d19d2fd1cd9f79dc8a19e56ebdf5496f8860f4f49b30ad1ffdf5"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K2-ff.json": {
+   "bytes": 16447,
+   "sha256": "4f46fceac51c9b46a5931e15e91b43f91d5b876d0af81dbda5d57ef107210c4c"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K2-ff.log": {
+   "bytes": 2232,
+   "sha256": "4c2266f5ed524d30d140252fc22aea2f63b33fde0110553fe3646ff8f0ed8dbc"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K2-ff.map.txt": {
+   "bytes": 1078,
+   "sha256": "bcd540b6f1cb389e8e5375743e0c33d03a03c3e34cfe01138cc25be06bbf9d69"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K2.json": {
+   "bytes": 12316,
+   "sha256": "15541e1edc9d4878a32aea7955995d141e43e753e9e8c06365e23b1eda338320"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K2.log": {
+   "bytes": 2132,
+   "sha256": "a9ef1dc86b2b5edee909b9d1a0629c43107af7f26503d03ad067bf60d9f04df7"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K2.map.txt": {
+   "bytes": 1029,
+   "sha256": "1a546a5a6177de4c7f6127d2cdf672428f6e559e1e0c291cc5a0690f04f94214"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K4-ff.json": {
+   "bytes": 14829,
+   "sha256": "c700c432340746374b0079a116978060de8d99e0866fd037c0bdb2c792bf899f"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K4-ff.log": {
+   "bytes": 2283,
+   "sha256": "41e2efc4ea1018c26b81202db4cdd7a030ea54ab6fbda369b5f12835b10496f4"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K4-ff.map.txt": {
+   "bytes": 1129,
+   "sha256": "64c3d52a2921714ba6f8337ac2ae1012985de800bb03edd7bdac46e6a4cd1e4e"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K4.json": {
+   "bytes": 8552,
+   "sha256": "94234f1237e59ec62996a41042203cb841071422ce1693a386ce985c3cb4a4ef"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K4.log": {
+   "bytes": 2097,
+   "sha256": "83d0cb2f874b7a007ae69fdcd6fdb0012a7be0d3c4ee49d71ba2af47294f0951"
+  },
+  "phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K4.map.txt": {
+   "bytes": 997,
+   "sha256": "a776750e7e7bf3574f963b5a7193b8081064eb916c92a003a047b54895100938"
+  },
+  "phase10-axisymmetric-v4/probe/selftest.log": {
+   "bytes": 3119,
+   "sha256": "a7ff65df385184b262b172a0f9b5f4a0dcea55d86d165f7cf46d6fb4c725e0e8"
+  },
+  "phase10-axisymmetric-v4/probe/selftest.mts": {
+   "bytes": 4081,
+   "sha256": "421f6db0c257a1d8d89512d5662cdd0286879ccf60b1bafa510951f7ba7607e1"
+  },
+  "phase10-axisymmetric-v4/probe/summary.txt": {
+   "bytes": 9629,
+   "sha256": "508f5d0bd431855cc6f4979fb94995c1f5d228a496aa1942b5433dcf3f6a6374"
+  },
+  "phase10-axisymmetric-v4/probe/table.log": {
+   "bytes": 2846,
+   "sha256": "bc0c558bf07977b28f2bf1a79f656c8fe0747269b029890c67b429487d01d970"
+  },
+  "phase10-axisymmetric-v4/probe/table.mts": {
+   "bytes": 3057,
+   "sha256": "c5c96b83056b679fa8a25f64daf6ed3c76785e97460b74cd7e676ab3ef3ee3b1"
+  },
+  "phase10-axisymmetric-v4/probe/terraces-t8.log": {
+   "bytes": 2648,
+   "sha256": "237ad52c92b26451af788cc36844976f24570b1bc5a93961ed498be7018a3469"
+  },
+  "phase10-axisymmetric-v4/probe/terraces.mts": {
+   "bytes": 3437,
+   "sha256": "c4b5eae0d627e944bb79e9ab3ee2f556c1a092be4c40a58872ef29c346aa8f49"
+  },
+  "phase10-axisymmetric-v4/probe/v4lib.mts": {
+   "bytes": 29692,
+   "sha256": "b8d6232303afd15e346f2885921fad0df2fa5b0f640c64ae821e61ef9ebce37d"
+  },
+  "phase10-axisymmetric-v4/probe/verify/h0.2-K1.json": {
+   "bytes": 54653,
+   "sha256": "f36fbcef24770f51d270000716a40ba1e7244d0d2239132ee35071db5f011d71"
+  },
+  "phase10-axisymmetric-v4/probe/verify/h0.2-K1.map.txt": {
+   "bytes": 2343,
+   "sha256": "3da85dcc5da3167d25cf4707e37e398dd0608f4515a5a8d37dc7e08fbc42a7cb"
+  },
+  "phase10-axisymmetric-v4/probe/verify/h0.2-K4.json": {
+   "bytes": 23602,
+   "sha256": "789017b9678aa7791b7858d41d43193b61fcf8cd4dcb3e9ab7a9eb19b6ae0cf0"
+  },
+  "phase10-axisymmetric-v4/probe/verify/h0.2-K4.map.txt": {
+   "bytes": 1997,
+   "sha256": "875a1651a7cb0066640aef2495b179e217e7c659e438f296975c33262508d795"
+  },
+  "phase10-axisymmetric-v4/probe/verify/h0.4-K1.json": {
+   "bytes": 14031,
+   "sha256": "9102984b50a0ef9f9adf8ae349892a5c238f4eeffb100a4b9a1d3973db31b7bd"
+  },
+  "phase10-axisymmetric-v4/probe/verify/h0.4-K1.map.txt": {
+   "bytes": 1097,
+   "sha256": "bef068bbac67d19d2fd1cd9f79dc8a19e56ebdf5496f8860f4f49b30ad1ffdf5"
   }
  }
 }

@@ -1,0 +1,151 @@
+{
+  "role": "rules",
+  "verdict": "No blocker. The three plan quotations are verbatim and unsoftened (WP4 step, G4 row, WP4 list; F9 also verbatim), no bare alpha or beta appears in the draft, the existing arms are protected by check 11 over all 66 prior rows, and the verdict is assembled by a separate table step from published state. Fourteen should-fix items remain, mostly missing provenance or stated scope: Rule 12 currency, a dirty shared tree, row-directory handling in the table, a vacuity risk and a coarse control for checks 12 and 7, F44 and F9 partly in-sample, the one-hour rule's source and fallback, and a plan-text claim about length that is stronger than the measurement.",
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "should-fix",
+      "where": "Gaps found (Rule 12); item 1 Arm bullet",
+      "problem": "V4 freezes a protocol whose rule is read from the 2015 paper and the 2013 paper, and neither record checked later work. The M1 currency note (research/phase10-wp2-source-currency.md) covers the kinetics law, not the stepped-surface rule. Rule 12 says do not split a freeze from its provenance.",
+      "evidence": "research/1509.08543v1.md line 177: 'later work not checked'. research/libbrecht-2013-174806.md 'Not checked' lists refs [10], [11], [25] and figures only. grep of phase10-wp2-source-currency.md finds no cellular-automaton or surface-diffusion currency entry.",
+      "fix": "Before the registration commit, do one bounded search of Libbrecht's later cellular-automaton and surface-diffusion output, record it in a short research note with date, and cite it in item 1. If nothing is searched, item 1 must say V4 tests this plan's own design rule (marked 'design' in the note) and why the papers' later work cannot supersede it; do not leave the gap only in the drafter's list."
+    },
+    {
+      "id": "R2",
+      "severity": "should-fix",
+      "where": "Gaps found (HEAD moved); item 10 Execution",
+      "problem": "The requirement to run check 11, the rows and the exact suite on a committed tree is in the drafter's notes, not in the protocol. The shared worktree carries another session's uncommitted solver-cpu edits, and the V1b row record's run block has command, node, host and times but no commit or tree state, so rows cannot be tied to the code that made them.",
+      "evidence": "git status shows ' M solver-cpu/src/lk-solver.ts', ' M solver-cpu/test/lk-oracle-modes.test.ts', '?? solver-cpu/test/lk-event-stepping.test.ts'. V1b row keys end '...totals, field, run'; run holds command, node, host, startedAt. Plan line 1832 already says WP3 futureCheck 4 runs 'on a clean tree or in one recorded detached worktree'. AGENTS Rule 6: only exact npm test on a clean run supports a full-suite claim; Rule 16.",
+      "fix": "Add to item 10: rows, check 11 and the exact suite run on a clean tree at one named commit (or one recorded detached worktree, Rule 16, with path, commit, purpose and removal condition in the plan). Add git HEAD and a clean flag to each V4 row record's run block, and have the table refuse rows whose commit differs from the others or from the table's own."
+    },
+    {
+      "id": "R3",
+      "severity": "should-fix",
+      "where": "Item 1 'Field file and row record', item 8 opening line, item 9 'table reading every row directory under --in'",
+      "problem": "The table reads every row directory below --in. The protocol refuses a missing row but does not say it refuses a duplicate row id across directories, an id outside the thirteen, or a rerun's superseded record. Item 6 promises 'both runs reported' after an implementation error, which invites a second record of the same id inside --in. A stray or stale row consumed silently is fail-open evidence (Rule 9).",
+      "evidence": "Draft item 9 commands: four row directories a to d under out/phase10-axisymmetric-v4/rows, table --in that parent. Item 8: 'refuses to assemble while any registered row or check result is missing' covers absence only.",
+      "fix": "State that the table requires exactly the thirteen registered ids, each once, refuses duplicates and unknown ids, records each consumed record's sha256, and that superseded runs go in a named folder outside --in and are cited on the results page."
+    },
+    {
+      "id": "R4",
+      "severity": "should-fix",
+      "where": "Item 5 measures, item 8 checks 3, 8 and 12",
+      "problem": "D and L include h times the partial fill of the top cell, so per-cell fills enter the verdict measures at up to h/D = 0.05/2.3 = 2% of D, against a 5% threshold. The checks verify fills only in aggregate (ledger, check 8) and occupancy (check 12 from completions). A wrong per-cell split of uptake, for example a face shared by two cells, closes the ledger and leaves occupancy right while shifting H_i. The 0.05 um row at 8 s, the verdict row, has no probe reference either (the probe's 0.05 um 8 s row was frozen-field), so probe agreement does not cover it.",
+      "evidence": "Draft item 5: 'H_i is the top edge of the highest filled cell in column i, plus h times the fill of the cell above it'. Item 7: probe agreement at 0.05 um only at 4 s. probe/table.log: D at 0.05 um 8 s is the 'frozen-field K4' row.",
+      "fix": "Publish each field state with the fills at the last event before the cut (and before the 4 s cut), and have the table recompute the readout fills from check 3's recomputed per-cell uptakes over the remaining time, comparing every boundary cell to 1e-9 relative. If that is judged disproportionate (Rule 14B), say in item 7 that v4t-0p05 at 8 s rests on probe agreement at the other seven (grid, time) pairs plus check 8, and name that limit on the results page."
+    },
+    {
+      "id": "R5",
+      "severity": "should-fix",
+      "where": "Item 8 controls, first control",
+      "problem": "Check 12 is justified (Rule 14A) by subtle misreadings: an end test, a sense, a tie. The only classifier control makes every terrace a top terrace, a gross mutation any classifier comparison would catch. It does not show check 12 can fail on the subtle cases it was admitted for. The text also does not state that an unmutated run passes the same checks on the same state, which makes a control non-vacuous.",
+      "evidence": "Draft item 8: 'A classifier that makes every terrace a top terrace must fail checks 3 and 12'. Rule 14A answer for check 12 names 'an end test, a sense, a tie'. Probe selftest.log shows the cylinder cases and a rim cell where end-kind matters.",
+      "fix": "Add one more module-replacement mutation in the same test file on the same v4t-0p4 state: a classifier that treats a down-step as a step (or reads the diagonal on the wrong side of a run end). It must fail check 12 and the hand-built-shape test. State that the unmutated run passes all checks first, so each control has a measured pass and a measured failure."
+    },
+    {
+      "id": "R6",
+      "severity": "should-fix",
+      "where": "Item 8 controls, second control (area factor not reset on top terraces)",
+      "problem": "The control only fails checks 3 and 7 if at least one top-terrace cell has a window F different from 1 on the control state. If the v4t-0p4 state at 8 s has none, the mutation changes nothing and the control passes vacuously. The draft does not say how many such cells the state holds.",
+      "evidence": "Draft item 8: 'must fail checks 3 and 7' with no count. On a flat top terrace in a cylinder the window centroid can sit at P and give F = 1 already (item 2 of V1-V3: 'F = 1 if the centroid is P').",
+      "fix": "Require the control to report the count of top-terrace cells with window F != 1 at the checked states, and pick the state (an event near 4 s or 8 s) where it is positive. Say the control is void if the count is zero."
+    },
+    {
+      "id": "R7",
+      "severity": "should-fix",
+      "where": "Item 7 forecast table F44; Gaps note 7; marking-rules paragraph",
+      "problem": "F44 names all four grids although three were already measured from the probe (2.42, 3.11, 3.29 cells), and its band 2 to 6 cells contains all three. Three of its four clauses are known true before the run, which inflates a hit and breaks the brief's rule that forecasts cover only what no scratch run has seen. The marking paragraph's 'except F44's three in-sample grids' states the exception but does not justify it.",
+      "evidence": "Draft F44 basis: 'applied to the probe's terrace histories: 2.42, 3.11 and 3.29 cells ... (in-sample)'. Brief item 10: 'Forecasts cover only what no scratch run has seen'.",
+      "fix": "Drop the three coarse grids from F44: forecast only 'the rim top's width at 0.05 um lies in 3.0 to 5.0 cells', and report the coarse grids as probe agreement or as an unmarked reading. If the author keeps 'all four grids', label F44 'in-sample for three of four clauses' in the forecast table itself and count it as one forecast clause for the register."
+    },
+    {
+      "id": "R8",
+      "severity": "should-fix",
+      "where": "Forecast marking rules; F44 definition (item 5); F43; F39 wording",
+      "problem": "Four marking gaps that a later reader would have to decide after the run. (a) F44 has no rule for a grid with no rim top at some solves or at all (item 5 says that time is reported, not counted). (b) F43 'within 0.5% of v4t-0p1' does not name the base or sign. (c) The marking paragraph says values are 'read at 8 s' while F44 is time-weighted over 4 to 8 s. (d) F39's headline 'V4 reads not converged' differs from its clause (D only): if D passes but L or R0 fails, V4 reads not converged and F39 misses.",
+      "evidence": "Draft F39, F43, F44 rows and the marking-rules paragraph.",
+      "fix": "Add to the marking paragraph: a grid with no rim top at any solve in 4 to 8 s is a miss for F44; F43's error is (v4d - v4t)/v4t, absolute value; F44 is read over 4 to 8 s; F39 is marked on D's pair only, and retitle it 'The verdict arm's hollow depth differs between 0.1 and 0.05 um at 8 s by 5% or more'."
+    },
+    {
+      "id": "R9",
+      "severity": "should-fix",
+      "where": "Item 9 Costs; item 7 F45; Execution traps",
+      "problem": "Item 9 and F45 rest on an unstated 'one-hour rule' and say only 'no resume code; a killed row is rerun'. The rule's source is decision 0064 item 8 ('any run over an hour needs a resume decision or independently terminal stages'). The 30 to 34 minute estimate for v4t-0p05 comes from 523 ms per solve with one other process running; the protocol launches four at once and does not require measuring this host's process and memory budget first (AGENTS Execution). A 1.7 times slowdown would take the verdict row past an hour with no stated fallback.",
+      "evidence": "docs/decisions/0064 line 305 and 604. Draft item 9: 'run as four processes at once ... Each is expected under the one-hour rule'. probe table.log: 0.05 um 4 s took 897.5 s for 1,716 solves, 520 ms per solve.",
+      "fix": "Cite 0064 item 8 in item 9. Require a pre-launch check: run v4t-0p1 under the planned four-process load and compare its ms per solve with the probe's 147.3 ms; if the projection for v4t-0p05 exceeds 60 minutes, lower concurrency or stop and record a resume decision in a dated plan entry before launching. Record actual concurrency and memory used."
+    },
+    {
+      "id": "R10",
+      "severity": "should-fix",
+      "where": "Plan changes entry, first bullet ('Not in V4'); item 6 'Reported' bullet",
+      "problem": "The reason for dropping the plan's second hollow-depth readout is stated as fact and stronger than the measurement: 'length, which includes the rim, does not converge either', and that a reach on lower terraces cannot change the rim top. The measured scope is the probe: L minus the 4 um start differs 12.10% between the two finest grids, while L itself passed the 5% test at 4 s (2.90%) and is near it at 8 s (5.13%, frozen-field). D = L - H0, so a reach that restores the facet law on the hollow floor would change H0 and D, however small H0's pair is (about -2%). Rule 6 asks for scoped claims; Rule 13 for interpretation not stated as mechanism.",
+      "evidence": "probe/table.log: L pair 2.90% at 4 s, 5.13% at 8 s (frozen-field); H0 pairs -1.67%, -2.05%, -1.97% at 8 s. drafter/derived.log: 12.10% for L - 4 um.",
+      "fix": "Reword to: in the probe, the non-convergence sits mainly in L's growth beyond the start (12.10% for L - 4 um, 0.1 to 0.05 um at 8 s, frozen-field) and H0's pairs are about 2%, so a reach on the hollow floor is not expected to close it; this is an association from one probe run, and the reach is moved to January's question as one candidate rule."
+    },
+    {
+      "id": "R11",
+      "severity": "should-fix",
+      "where": "Companion edits; Plan changes",
+      "problem": "The plan's design note still says, at line 1968, 'V4 therefore reports length, radius and hollow depth on four grids, and hollow depth both with the reach unlimited and with a stated physical reach.' The companion edits add a status line under the WP4 step but do not annotate the design note, so a reader of the note meets a readout V4 no longer reports. Rule 13: propagate accepted changes to the documents readers meet. The same holds for the design note's 'several completions may share one solve' (line 1950) and the far-field '200 crystal radii' reading.",
+      "evidence": "docs/plans/phase10-two-month-program-nov30.md lines 1950, 1919, 1968 to 1969. The companion edits list one status line, seven forecast rows and one marking paragraph.",
+      "fix": "Add a one-sentence bracketed note at each of those three places in the design note ('Not used in V4: see Plan changes, 2026-12-0X'), as the 2026-12-01 revision of the note did for the 2013 reading."
+    },
+    {
+      "id": "R12",
+      "severity": "should-fix",
+      "where": "Item 6 'Unread' and 'Control' bullets; Gaps note on row-record size",
+      "problem": "Two registration gaps that matter at G4 on Dec 24. (a) 'Unread' and the failed-control case say what the results page states but not what G4's V4 reading is: unmet, unread or open. Decision 0063's consequences say a non-converging facet-and-step rule stops the main January science, so G4 needs a defined reading in every branch. (b) The row record carries every solve's completions and runs (several megabytes for v4t-0p05; about 10 MB in all, against 3.3 MB for the 20 V1b rows). ADR 0061 keeps bulk event collections out of Git. The protocol neither says the records are concise claim artifacts nor moves the events.",
+      "evidence": "docs/decisions/0063 line 186: 'If gate G4 shows that, the main January science does not happen'. du of evidence/phase10-axisymmetric-v1b/rows: 3.3M, largest record 826 KB at about 800 events. AGENTS Rule 15 and ADR 0061.",
+      "fix": "(a) Add: G4's V4 reading is 'converged' only on a read verdict of converged with a passing control; a not-converged verdict with a passing control reads 'not converged'; any unread or control-failed branch reads 'not read', January narrowing is held for the maker, and no rerun happens before a dated plan entry. (b) Classify the record in item 1: either keep the events in the row record as a concise numeric record under the V1b precedent and say so, or put the per-event arrays in the field file in out/ (digest in the record), with the committed record keeping counts, measures and run lists needed for check 12."
+    },
+    {
+      "id": "R13",
+      "severity": "should-fix",
+      "where": "Item 8 check 12; item 10 review; Plan changes provenance placeholder",
+      "problem": "Check 12's independence is by text only: the harness classifier is written from item 2 by the same session that writes the solver's, so a shared misreading of item 2 passes both. Rule 10 requires the review to record model, shared-context status, what was re-executed and not checked, and the Plan changes entry has only a placeholder. Rule 14B allows one lane and one bounded review.",
+      "evidence": "Draft Plan changes: '[To fill after the challenge: each challenger's model, what it reran ...]'. Item 10: 'one non-author review'.",
+      "fix": "In item 10 require the one non-author review to derive the classes and runs of the hand-built shapes from item 2's text without reading terrace.ts or the harness classifier, and compare. Fill the Plan changes entry with each challenger's model, shared-context status, what it reran and did not check, and say no second pass runs unless a blocker is found."
+    },
+    {
+      "id": "R14",
+      "severity": "should-fix",
+      "where": "Item 6 verdict; item 2 Far field; Not converged bullet",
+      "problem": "Scope statements are missing for readers who meet the G4 row alone. (a) V4 compares grids of 5 to 40 cells per radius; no V1-V3 or V1b mark transfers to them (V1 growing is unmet at 16 cells, +2.50%), and 'converged' means grid agreement of a rule, not accuracy. (b) Decision 0063 says a G4 non-convergence 'also bears on the 3D oracle', while the charter lets axisymmetric results transfer only through the matched cross-check; the draft says nothing, so a not-converged finding can be read as a finding on the oracle's G-G or LK rules. (c) The far-field reading puts 1,200 um at 171 half-lengths, under 200, so the strict reading is met only by v4d-0p1.",
+      "evidence": "docs/plans line 1864: V1 growing +2.50% and +3.27% against 2%. docs/decisions/0063 lines 186 and 183 to 184. Draft item 2: '171 half-lengths'.",
+      "fix": "Add three sentences to item 6: the verdict reads grid agreement of solver-axi's rule on one case at one temperature and far field and is not an error against a reference (Rule 11); it does not by itself bear on the 3D oracle, which the matched cross-check settles; and the far-field effect on L, R0 and D is reported from v4d-0p1 beside the verdict, since the registered far field is below 200 half-lengths."
+    },
+    {
+      "id": "R15",
+      "severity": "note",
+      "where": "Item 7 probe agreement; item 8 check 13; item 5 start for check 5",
+      "problem": "Three small points. (a) The agreement mark is 0.1% relative although the extension shows event-for-event and bit-for-bit equality; a near-tie flip (plateaus, 0.505 s of 8 s at 0.1 um) could produce a few tenths of a percent without a bug, so report whether equality is exact as well as the 0.1% mark. (b) Check 13's 2 um on uniform-facet rows was chosen after measuring margins of 2.40 to 2.60 um; say so in the check, which the Tried and rejected entry already does. (c) The check-5 claim that the constant-arm field lies below the solution is argued for the basal surface value (0.285%); the top-terrace prism law is not covered, and the monotone comparison needs the coefficient condition at the lower field, not only at the solution.",
+      "evidence": "Draft items 3, 7, 8; probe/ext/summary.txt section 1; probe/plateaus.log as cited in F43.",
+      "fix": "(a) Add a reported column 'event-for-event equal: yes/no'. (b) Add 'chosen after the probe' to check 13. (c) State the prism condition or say check 5 on a prism top terrace is reported, not relied on; drop the 'below the solution' claim if it is not derived for both laws."
+    },
+    {
+      "id": "R16",
+      "severity": "note",
+      "where": "Item 6 verdict; harness tests; Rule 7 hand scan",
+      "problem": "Three housekeeping points. (a) The fixed time of 8 s was picked after the probe showed 4 s and 8 s; both read not converged on the probe's rows (D pairs 18.48% at 4 s exact, 19.53% at 8 s frozen-field), so no cherry-pick arises, but the text should say the choice followed the probe and that a disagreement between the 4 s and 8 s readings is reported. (b) Constructed-record tests for the verdict should include an exactly 5% pair, 4.999% and a negative-direction pair (x at 0.05 um below x at 0.1 um), since the rule is absolute and strict. (c) The Rule 7 hand scan covers the probe's 217 files, but challenge/ and drafter/ files are added after it, and .md files there are in the lint's scope.",
+      "evidence": "probe/table.log 4 s and 8 s pairs; draft item 10 'the probe's 217 files'.",
+      "fix": "(a) One sentence in item 6. (b) Add those three constructed cases to the harness tests line in item 1. (c) Rerun the hand scan after the challenge folder is complete and record its date and file count in item 10."
+    }
+  ],
+  "reExecuted": [
+    "Read the brief, the plan's WP4 section (step list, G4 row, F9 row, design note, V1-V3 and V1b protocols, forecast table, Plan changes headers), decision 0063's relevant clauses, the charter's Phase 10 and reference-tier clauses, ADR 0064 item 8 text, and the draft in full.",
+    "Compared the three governing quotations and F9 with the plan's lines 60, 121, 1879 to 1888 character by character: verbatim.",
+    "Grepped the draft for bare alpha and beta names: none; alphaHK only.",
+    "Checked .nvmrc (24.13.1) and node -v (v24.13.1); runner/test/suite-integrity.test.ts solver-axi floor is 8 with 8 test files present, so adding terrace.test.ts gives 9.",
+    "Confirmed git status shows the three uncommitted solver-cpu files; confirmed V1b row records have no commit field (keys listed); sizes of V1 and V1b row directories (2.1 MB and 3.3 MB).",
+    "Confirmed F37 and F38 exist, so F39 onward is free; confirmed probe/table.log pair values (4 s D 18.99%, 24.53%, 18.48%; 8 s D 26.07%, 25.00%, 19.53%; L 5.13% frozen-field) and the summary's 'switch only from facet to one' census.",
+    "Did not rerun any probe, extension or drafter script."
+  ],
+  "notChecked": [
+    "The arithmetic and sources of F39 to F45 (derived.log, probe-facts.log) and the grid-size and cost estimates; other challengers' roles.",
+    "Whether the drafter's classifier text equals probe/v4lib.mts classify, and map-code.md against the current solver-axi source.",
+    "Whether any later Libbrecht output supersedes the 2013 and 2015 rule (R1 asks for the search; none was run here).",
+    "Whether window F differs from 1 on any top-terrace cell of v4t-0p4 (R6), and the per-cell fill concern's size (R4); both need a run.",
+    "ADR 0061 text beyond AGENTS Rule 15's summary, and the lint:rule7 scope for .md files in evidence folders.",
+    "Host memory and core budget for four parallel processes (R9)."
+  ]
+}

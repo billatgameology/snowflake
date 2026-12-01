@@ -1,0 +1,80 @@
+{
+  "verdict": "No blocker. Every plan quotation matches word for word; every probe, extension, drafter-log and repository number I traced is right. Seven wording or precision problems, none of which changes a registered number or verdict.",
+  "findings": [
+    {
+      "id": "FA1",
+      "severity": "should-fix",
+      "where": "Gaps found, 'HEAD moved'",
+      "problem": "The draft says commit 218f0e0 'changed solver-cpu ... and added 969 lines to the plan's WP3'. 218f0e0 adds no plan lines. The plan's +969/-3 comes from 1fa4b6b (+965/-2) and f509f38 (+4/-1), and it is spread over WP3 (873 lines at 961), Plan changes (68), Tried and rejected (18), the forecast table (F37, F38) and WP2/WP3 edits, not WP3 alone. The dirty-tree list also omits solver-cpu/test/lk-oracle-modes.test.ts.",
+      "evidence": "git diff -U0 9c0eadc HEAD on the plan: hunks at 149, 378, 926-928, 961 (+873), 2321 (+18), 2807 (+68). git show --numstat per commit: 1fa4b6b 965/2, f509f38 4/1, 218f0e0 none. git status: M lk-solver.ts, M lk-oracle-modes.test.ts, ?? lk-event-stepping.test.ts.",
+      "fix": "Write: 'HEAD is now 218f0e0, three commits past 9c0eadc: the plan gained 969 lines in 1fa4b6b and f509f38 (873 of them in WP3), and 218f0e0 changed solver-cpu.' List the third modified file."
+    },
+    {
+      "id": "FA2",
+      "severity": "note",
+      "where": "Item 9 (Costs); 'Tried and rejected' second entry",
+      "problem": "Two figures use different bases from the sources they cite. (a) '523 ms per solve': probe/table.log prints 520.3 and summary.txt says 520; 523.0 is the drafter's 897.5/1716. (b) 'about 45 min' for v4u-0p05 on the 8.0 x 12.0 core: the extension gives no such figure; 31 min x 1.40 (172.7/123.4) is 43 min.",
+      "evidence": "probe/table.log line 7 (520.3 ms/solve); drafter/derived.log (523.0 ms); probe/ext/summary.txt section 6 (about 31 min); drafter/probe-facts.log (core8x12-0p1 wallS 172.7).",
+      "fix": "Say '523 ms (wall over solves; the table's mean is 520.3)' and 'about 43 min (31 min x 1.40)', or keep 'about 45' and name it the drafter's rounding."
+    },
+    {
+      "id": "FA3",
+      "severity": "note",
+      "where": "Gaps found, 'Row-record size'",
+      "problem": "'About 10 MB' for all thirteen understates the draft's own arithmetic. 840 bytes per event is right (V1b v1bg-32-basal 826,264 bytes / 985 events = 839; prism 823,906 / 976 = 844). Events are about 4,710 (v4t), 4,650 (v4u), 3,770 (v4k) and 850 (v4d), about 14,000 in all, so about 11.7 MB before the runs and measures. v4t-0p05 alone is about 3 MB, which is 'several' only loosely.",
+      "evidence": "evidence/phase10-axisymmetric-v1b/rows/*.row.json sizes; events = solves - 1 from probe/table.log and probe/ext/table.log, with 0.05 um at about 3,627 solves (drafter/derived.log) and 2,890 for v4k (ext/summary.txt).",
+      "fix": "Write 'about 12 MB' or 'at least 10 MB', and 'about 3 MB' for v4t-0p05."
+    },
+    {
+      "id": "FA4",
+      "severity": "note",
+      "where": "Item 10 (Execution), Rule 7 hand check",
+      "problem": "'lint:rule7 skips .mts, .txt, .log and .json' is incomplete. scripts/lint-rule7.mjs scans only its CODE_EXTENSIONS (no .mts, .ps1, .log, .txt, .json, .err) and .md. The probe holds batch*.ps1 and .err files too. The figure '217 files, no Rule 7 name, no Math.random' is right: v4-probe has 217 files and rule7-scan.mjs reports 0 tokens and 0 Math.random lines. The scan does not cover the challenge/ and drafter/ folders, which do not exist yet or were not scanned.",
+      "evidence": "scripts/lint-rule7.mjs lines 55-60 and 112-114; find v4-probe -type f gives 217; node rule7-scan.mjs v4-probe gives '217 files, 0 Rule 7 token(s), 0 Math.random line(s)'. Scanning v4-protocol gives hits only in rule7-scan.mjs itself (the scanner's own patterns).",
+      "fix": "Say 'skips every extension it does not list, among them .mts, .ps1, .txt, .log, .err and .json', and rerun the hand scan over probe, extension, challenge and drafter at commit time, as the 217 covers the probe only."
+    },
+    {
+      "id": "FA5",
+      "severity": "note",
+      "where": "Item 7 final paragraph and the marking-rules paragraph ('nothing is forecast, except F44's three in-sample grids')",
+      "problem": "F45 also names rows the scratch runs have seen: the nine coarser rows' wall times are probe or extension measurements (1.1, 10.9, 124.4 s and so on). The 'except F44' statement is therefore incomplete. F39's verdict also uses the exact 0.1 um row from the probe.",
+      "evidence": "Forecast table F45 'Every row takes under one hour, and the thirteen under 2.5 core-hours'; item 9 gives the coarse rows' times from probe/table.log and probe/ext/table.log.",
+      "fix": "Write 'except F44's three in-sample grids and F45's cost, which includes rows the scratch runs timed'."
+    },
+    {
+      "id": "FA6",
+      "severity": "note",
+      "where": "F43 basis",
+      "problem": "'Frozen-field batching at 0.1 um moved L, R0, V and D by at most 0.53%, 0.43%, 0.05% and 0.83%' holds only for two or four completions per solve (K2-ff, K4-ff). K8-ff moves L by 2.06% and D by 5.90%, and K16-ff by 3.83% and 10.80%. The figures are right for the two or four case; 'at most' as written reads as all frozen-field runs.",
+      "evidence": "drafter/probe-facts.log 'batching error' block: h 0.1 K2-ff L 0.246 D 0.826 R0 -0.204 V 0.001; K4-ff L 0.533 D 0.299 R0 -0.426 V 0.048; K8-ff L 2.063 D 5.904; K16-ff L 3.834 D 10.804.",
+      "fix": "Add 'with two or four completions per solve' (the same limit already used in the first Tried and rejected entry)."
+    },
+    {
+      "id": "FA7",
+      "severity": "note",
+      "where": "Item 3, 'Starts' (check 5 argument)",
+      "problem": "The arithmetic is right: window F lies in [1, sqrt 2], so the bound is 1/sqrt 2 = 0.7071, and for the basal law 0.0987%/ln(sqrt 2) = 0.2848%. But the support quoted ('the probe's basal rim reads 0.09% to 0.17%') is the grown column's rim at 4 to 8 s, not the start cylinder where check 5 runs. The prism bound (0.4155%/ln(sqrt 2) = 1.199%) is not stated, though check 5 also meets prism top terraces.",
+      "evidence": "probe/summary.txt section 2 (0.09-0.17% on the basal rim, 0.14-0.23% on the prism face, in the grown column); probe/constants.log sigma0 basal 0.0987%, prism 0.4155%; V1-V3 item 2 and V1b check 7 give 1 <= F <= sqrt 2.",
+      "fix": "Cite a start-cylinder surface value, or say the bound is checked on the start body by check 5 itself, and give the prism bound of 1.20%."
+    }
+  ],
+  "reExecuted": [
+    "Matched every plan quotation (WP4 step, G4 row, WP4 list, F9 row, 'at least 200 crystal radii', 'with a stated physical reach') against docs/plans/phase10-two-month-program-nov30.md at HEAD 218f0e0 with whitespace normalised: all five match word for word.",
+    "Re-read the probe summary measure definitions and compared them with item 5's five quotations: verbatim.",
+    "Recomputed from probe-facts.log: 5,355 solves at 0.1 and 0.05 um (2,571 + 2,784), largest outer 9.944e-12 (h0.1 K16) and balance 9.982e-10 (h0.1 K4), both frozen-all; exact-run maxima 9.931e-12 and 9.912e-10; maxNewton 6.",
+    "Recomputed the finest pair of L - 4 um at 8 s: (6.9443-6.5880)/(6.9443-4) = 12.10%; summary.txt says 13.8%, so the correction is right. 4 s: 10.37%.",
+    "Checked the F39 threshold (1.8461/0.95 = 1.9433 um, 15.29% below 2.2942), F40's implied batching-error ranges, F41 to F44 against ext/table.log, ext/extrapolate.log, plateaus.log and probe-facts.log, and the core-hour sum (about 4,985 s = 1.38 h).",
+    "Checked n and core sizes against probe/table.log and drafter/grid-sizes-v4u.log (6,375; 11,781; 24,564; 60,401; v4d 32,361; v4u at 8x12: 77,361), and the line locators cited from probe/ext/table.log (11-32, 23-26, 62-64, 113-118), all correct.",
+    "Repository at HEAD 218f0e0: solver-axi, core, verification and the V1 and V1b evidence unchanged since 9c0eadc (git diff --stat empty); libbrecht.ts sha256 starts d18d3086; references.ts:10 imports @vcc/solver-cpu; REGISTERED_SUITES solver-axi floor is 8 and solver-axi/test has 8 files; AXI_CASES and V1B_CASES exist; references.ts refuses uniform-facet in two switches (lines 54, 67); assembleOperator refuses it (operator.ts:110); .nvmrc and node are 24.13.1; 46 V1-V3 and 20 V1b row records exist.",
+    "V1b facts: 295.8 s for the twenty rows (README line 107); regression.log sums to 147.29 s over 46 rows, so the draft's 147.3 s is the V1-V3 rerun time under V1b (the original is 148.3 s); 840 bytes per event confirmed from row sizes.",
+    "Found the Rule 12 note in research/1509.08543v1.md line 177 ('later work not checked') and the p. 4 values 5 micron and 10 nm at line 148.",
+    "Found the 969-line plan growth in commits 1fa4b6b and f509f38, not 218f0e0 (FA1)."
+  ],
+  "notChecked": [
+    "Whether the classification rules R1 to R7, the protocol's forecast confidences or the verdict thresholds are the right choices (my role was traceability).",
+    "Whether each per-row cost estimate holds at 0.05 um: it is an extrapolation and nothing here can test it.",
+    "The probe code's behaviour beyond reading v4lib.mts's header, classify's comments, measureShape and the growth-loop end test; I did not rerun any probe.",
+    "The claim that 'a boundary cell's law switched only from a facet law to coefficient one' in every run: I took it from summary.txt section 1 and did not recompute it from the run JSONs.",
+    "Whether solver-cpu's current uncommitted edits affect anything solver-axi loads: only noted."
+  ]
+}

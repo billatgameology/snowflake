@@ -1,0 +1,3 @@
+uniform-facet h 0.2 jitter 0.001 seed 2: status reached, solves 202, events 201, wall 12.7 s, maxOuter 9.964e-12, maxBal 1.993e-10, ledger -2.45e-15
+  4 s: L 4.962273 H0 4.501339 D 0.460935 R0 2.561643 Rmax 2.978154 V 211.6906 rim1 0 plate1 0
+  8 s: L 5.681260 H0 4.779910 D 0.901350 R0 3.003986 Rmax 3.762651 V 350.3704 rim1 0 plate1 0

@@ -1,0 +1,77 @@
+=== 1. every probe run record (runs/*.json)
+h0.05-s1-t4-K1.json        h 0.05  t 4.000 mode undefined    solves  1716 events  1715 L 5.5494 H0 4.5132 D 1.0362 R0 2.5599 Rmax 2.5839 V 209.79 wall 897.5 s maxOuter 9.931e-12 maxBal 9.601e-10 maxNewton 6 restarts 125 status reached
+h0.05-s1-t8-K4-ff.json     h 0.05  t 8.000 mode frozen-field solves   855 events  3419 L 6.9443 H0 4.6501 D 2.2942 R0 3.0219 Rmax 3.0509 V 350.01 wall 527.9 s maxOuter 9.813e-12 maxBal 8.545e-10 maxNewton 6 restarts 23 status reached
+h0.1-s1-t4-K1.json         h 0.1   t 4.000 mode undefined    solves   396 events   395 L 5.3887 H0 4.5440 D 0.8447 R0 2.5440 Rmax 2.5906 V 206.98 wall 61.5 s maxOuter 9.904e-12 maxBal 9.836e-10 maxNewton 6 restarts 3 status reached
+h0.1-s1-t8-K1.json         h 0.1   t 8.000 mode undefined    solves   837 events   836 L 6.5880 H0 4.7419 D 1.8461 R0 3.0166 Rmax 3.0637 V 343.32 wall 124.4 s maxOuter 9.904e-12 maxBal 9.912e-10 maxNewton 6 restarts 7 status reached
+h0.1-s1-t8-K16-ff.json     h 0.1   t 8.000 mode frozen-field solves    55 events   872 L 6.8406 H0 4.7950 D 2.0456 R0 2.9779 Rmax 3.0403 V 351.13 wall 13.2 s maxOuter 6.891e-12 maxBal 9.874e-10 maxNewton 6 restarts 1 status reached
+h0.1-s1-t8-K16.json        h 0.1   t 8.000 mode undefined    solves    44 events   703 L 5.6510 H0 4.8462 D 0.8048 R0 2.9000 Rmax 2.9557 V 289.93 wall 9.8 s maxOuter 9.944e-12 maxBal 9.492e-10 maxNewton 6 restarts 0 status reached
+h0.1-s1-t8-K2-ff.json      h 0.1   t 8.000 mode frozen-field solves   421 events   840 L 6.6042 H0 4.7428 D 1.8614 R0 3.0105 Rmax 3.0587 V 343.32 wall 70.4 s maxOuter 9.417e-12 maxBal 9.799e-10 maxNewton 6 restarts 3 status reached
+h0.1-s1-t8-K2.json         h 0.1   t 8.000 mode undefined    solves   412 events   823 L 6.4896 H0 4.7795 D 1.7101 R0 3.0121 Rmax 3.0576 V 338.06 wall 68.7 s maxOuter 9.300e-12 maxBal 9.908e-10 maxNewton 6 restarts 3 status reached
+h0.1-s1-t8-K4-ff.json      h 0.1   t 8.000 mode frozen-field solves   213 events   848 L 6.6231 H0 4.7715 D 1.8517 R0 3.0038 Rmax 3.0519 V 343.48 wall 38.7 s maxOuter 9.738e-12 maxBal 9.931e-10 maxNewton 6 restarts 1 status reached
+h0.1-s1-t8-K4.json         h 0.1   t 8.000 mode undefined    solves   204 events   812 L 6.2633 H0 4.8121 D 1.4512 R0 3.0005 Rmax 3.0395 V 327.82 wall 35.6 s maxOuter 9.824e-12 maxBal 9.982e-10 maxNewton 6 restarts 2 status reached
+h0.1-s1-t8-K8-ff.json      h 0.1   t 8.000 mode frozen-field solves   108 events   856 L 6.7239 H0 4.7688 D 1.9551 R0 2.9854 Rmax 3.0366 V 345.81 wall 22.5 s maxOuter 8.604e-12 maxBal 9.927e-10 maxNewton 6 restarts 1 status reached
+h0.1-s1-t8-K8.json         h 0.1   t 8.000 mode undefined    solves    94 events   746 L 5.9173 H0 4.8990 D 1.0183 R0 2.9703 Rmax 3.0121 V 311.89 wall 19.4 s maxOuter 9.045e-12 maxBal 9.484e-10 maxNewton 6 restarts 0 status reached
+h0.2-s1-t4-K1.json         h 0.2   t 4.000 mode undefined    solves    84 events    83 L 5.2185 H0 4.5810 D 0.6376 R0 2.5233 Rmax 2.5969 V 203.30 wall 4.7 s maxOuter 2.213e-12 maxBal 1.420e-10 maxNewton 6 restarts 0 status reached
+h0.2-s1-t8-K1.json         h 0.2   t 8.000 mode undefined    solves   202 events   201 L 6.2236 H0 4.8390 D 1.3846 R0 2.9930 Rmax 3.0560 V 333.62 wall 10.9 s maxOuter 2.813e-12 maxBal 2.601e-10 maxNewton 6 restarts 0 status reached
+h0.2-s1-t8-K2-ff.json      h 0.2   t 8.000 mode frozen-field solves   101 events   200 L 6.2544 H0 4.8568 D 1.3976 R0 2.9861 Rmax 3.0502 V 334.41 wall 6.2 s maxOuter 6.092e-12 maxBal 1.983e-10 maxNewton 6 restarts 0 status reached
+h0.2-s1-t8-K2.json         h 0.2   t 8.000 mode undefined    solves    97 events   192 L 6.0140 H0 4.9306 D 1.0834 R0 2.9814 Rmax 3.0473 V 324.45 wall 6.0 s maxOuter 9.203e-12 maxBal 9.701e-10 maxNewton 6 restarts 0 status reached
+h0.2-s1-t8-K4-ff.json      h 0.2   t 8.000 mode frozen-field solves    52 events   206 L 6.3364 H0 4.8450 D 1.4914 R0 2.9637 Rmax 3.0535 V 340.15 wall 3.6 s maxOuter 9.398e-12 maxBal 3.708e-10 maxNewton 6 restarts 0 status reached
+h0.2-s1-t8-K4.json         h 0.2   t 8.000 mode undefined    solves    45 events   179 L 5.8201 H0 5.0069 D 0.8133 R0 2.9450 Rmax 3.0166 V 309.25 wall 3.0 s maxOuter 9.653e-12 maxBal 6.362e-10 maxNewton 6 restarts 0 status reached
+h0.2-s1-t8-K8-ff.json      h 0.2   t 8.000 mode frozen-field solves    27 events   209 L 6.4875 H0 4.8862 D 1.6013 R0 2.9576 Rmax 3.0276 V 342.30 wall 2.2 s maxOuter 8.829e-12 maxBal 8.689e-10 maxNewton 6 restarts 0 status reached
+h0.2-s1-t8-K8.json         h 0.2   t 8.000 mode undefined    solves    21 events   162 L 5.6392 H0 4.9794 D 0.6598 R0 2.9019 Rmax 2.9842 V 289.74 wall 1.5 s maxOuter 6.261e-12 maxBal 4.316e-10 maxNewton 6 restarts 0 status reached
+h0.4-s1-t4-K1.json         h 0.4   t 4.000 mode undefined    solves    20 events    19 L 5.1316 H0 4.6151 D 0.5165 R0 2.5100 Rmax 2.6119 V 199.06 wall 0.5 s maxOuter 4.116e-12 maxBal 2.455e-10 maxNewton 5 restarts 0 status reached
+h0.4-s1-t8-K1.json         h 0.4   t 8.000 mode undefined    solves    44 events    43 L 5.9436 H0 4.9200 D 1.0236 R0 2.9514 Rmax 3.0593 V 320.92 wall 1.1 s maxOuter 4.116e-12 maxBal 2.903e-10 maxNewton 5 restarts 0 status reached
+h0.4-s1-t8-K2-ff.json      h 0.4   t 8.000 mode frozen-field solves    23 events    44 L 6.0507 H0 4.9242 D 1.1264 R0 2.9314 Rmax 3.0614 V 327.45 wall 0.7 s maxOuter 4.042e-12 maxBal 2.062e-10 maxNewton 5 restarts 0 status reached
+h0.4-s1-t8-K2.json         h 0.4   t 8.000 mode undefined    solves    21 events    41 L 5.6110 H0 5.0615 D 0.5495 R0 2.8960 Rmax 3.0921 V 308.08 wall 0.6 s maxOuter 3.838e-12 maxBal 2.414e-10 maxNewton 5 restarts 0 status reached
+h0.4-s1-t8-K4-ff.json      h 0.4   t 8.000 mode frozen-field solves    12 events    46 L 6.1211 H0 4.9733 D 1.1479 R0 2.8896 Rmax 3.0642 V 330.56 wall 0.4 s maxOuter 6.514e-12 maxBal 9.225e-11 maxNewton 5 restarts 0 status reached
+h0.4-s1-t8-K4.json         h 0.4   t 8.000 mode undefined    solves    10 events    39 L 5.4465 H0 5.0649 D 0.3816 R0 2.8942 Rmax 3.0350 V 285.15 wall 0.3 s maxOuter 6.951e-12 maxBal 4.430e-11 maxNewton 5 restarts 0 status reached
+
+=== batching error against exact stepping at 8 s, (batched - exact)/exact
+  h 0.4 K2      L -5.595%  D -46.315%  R0 -1.876%  Rmax 1.073%  V -4.000%  H0 2.876%  solves 21 vs 44 (48%), wall 0.6 vs 1.1 s
+  h 0.4 K4      L -8.363%  D -62.713%  R0 -1.939%  Rmax -0.793%  V -11.145%  H0 2.944%  solves 10 vs 44 (23%), wall 0.3 vs 1.1 s
+  h 0.4 K2-ff   L 1.802%  D 10.051%  R0 -0.678%  Rmax 0.067%  V 2.035%  H0 0.085%  solves 23 vs 44 (52%), wall 0.7 vs 1.1 s
+  h 0.4 K4-ff   L 2.987%  D 12.143%  R0 -2.094%  Rmax 0.160%  V 3.003%  H0 1.082%  solves 12 vs 44 (27%), wall 0.4 vs 1.1 s
+  h 0.2 K2      L -3.368%  D -21.749%  R0 -0.387%  Rmax -0.284%  V -2.748%  H0 1.891%  solves 97 vs 202 (48%), wall 6.0 vs 10.9 s
+  h 0.2 K4      L -6.483%  D -41.262%  R0 -1.604%  Rmax -1.289%  V -7.304%  H0 3.469%  solves 45 vs 202 (22%), wall 3.0 vs 10.9 s
+  h 0.2 K8      L -9.390%  D -52.347%  R0 -3.043%  Rmax -2.349%  V -13.153%  H0 2.901%  solves 21 vs 202 (10%), wall 1.5 vs 10.9 s
+  h 0.2 K2-ff   L 0.495%  D 0.940%  R0 -0.231%  Rmax -0.188%  V 0.237%  H0 0.367%  solves 101 vs 202 (50%), wall 6.2 vs 10.9 s
+  h 0.2 K4-ff   L 1.812%  D 7.716%  R0 -0.978%  Rmax -0.082%  V 1.958%  H0 0.123%  solves 52 vs 202 (26%), wall 3.6 vs 10.9 s
+  h 0.2 K8-ff   L 4.241%  D 15.655%  R0 -1.183%  Rmax -0.930%  V 2.601%  H0 0.975%  solves 27 vs 202 (13%), wall 2.2 vs 10.9 s
+  h 0.1 K2      L -1.494%  D -7.371%  R0 -0.148%  Rmax -0.197%  V -1.531%  H0 0.795%  solves 412 vs 837 (49%), wall 68.7 vs 124.4 s
+  h 0.1 K4      L -4.928%  D -21.392%  R0 -0.533%  Rmax -0.790%  V -4.515%  H0 1.481%  solves 204 vs 837 (24%), wall 35.6 vs 124.4 s
+  h 0.1 K8      L -10.180%  D -44.839%  R0 -1.535%  Rmax -1.684%  V -9.153%  H0 3.313%  solves 94 vs 837 (11%), wall 19.4 vs 124.4 s
+  h 0.1 K16     L -14.223%  D -56.405%  R0 -3.865%  Rmax -3.523%  V -15.550%  H0 2.200%  solves 44 vs 837 (5%), wall 9.8 vs 124.4 s
+  h 0.1 K2-ff   L 0.246%  D 0.826%  R0 -0.204%  Rmax -0.164%  V 0.001%  H0 0.021%  solves 421 vs 837 (50%), wall 70.4 vs 124.4 s
+  h 0.1 K4-ff   L 0.533%  D 0.299%  R0 -0.426%  Rmax -0.384%  V 0.048%  H0 0.625%  solves 213 vs 837 (25%), wall 38.7 vs 124.4 s
+  h 0.1 K8-ff   L 2.063%  D 5.904%  R0 -1.035%  Rmax -0.885%  V 0.726%  H0 0.568%  solves 108 vs 837 (13%), wall 22.5 vs 124.4 s
+  h 0.1 K16-ff  L 3.834%  D 10.804%  R0 -1.283%  Rmax -0.763%  V 2.275%  H0 1.120%  solves 55 vs 837 (7%), wall 13.2 vs 124.4 s
+
+=== 2. rim-top width (cells): brief's definition (4 to 8 s by time, ties to larger r) and the probe's (terraces-t8.log)
+  h0.4-s1-t8-K1        brief 2.42 cells (min 1, max 4; covered 4.000 s, no rim top 0.000 s; 1:0.46s 2:1.68s 3:1.58s 4:0.28s)   probe-definition 2.55 cells
+  h0.2-s1-t8-K1        brief 3.11 cells (min 1, max 5; covered 4.000 s, no rim top 0.000 s; 1:0.39s 2:0.72s 3:1.41s 4:1.05s 5:0.44s)   probe-definition 3.16 cells
+  h0.1-s1-t8-K1        brief 3.29 cells (min 1, max 5; covered 4.000 s, no rim top 0.000 s; 1:0.40s 2:0.69s 3:1.01s 4:1.14s 5:0.76s)   probe-definition 3.33 cells
+  h0.1-s1-t8-K2-ff     brief 3.30 cells (min 1, max 6; covered 4.000 s, no rim top 0.000 s; 1:0.42s 2:0.65s 3:0.97s 4:1.23s 5:0.74s 6:0.00s)   probe-definition 3.33 cells
+  h0.1-s1-t8-K4-ff     brief 3.41 cells (min 1, max 6; covered 4.000 s, no rim top 0.000 s; 1:0.34s 2:0.64s 3:0.98s 4:1.16s 5:0.84s 6:0.03s)   probe-definition 3.44 cells
+  h0.1-s1-t8-K8-ff     brief 3.52 cells (min 1, max 6; covered 4.000 s, no rim top 0.000 s; 1:0.29s 2:0.67s 3:0.90s 4:1.08s 5:0.90s 6:0.16s)   probe-definition 3.54 cells
+  h0.2-s1-t8-K4-ff     brief 3.20 cells (min 1, max 5; covered 4.000 s, no rim top 0.000 s; 1:0.36s 2:0.73s 3:0.97s 4:1.63s 5:0.31s)   probe-definition 3.16 cells
+  h0.4-s1-t8-K4-ff     brief 2.69 cells (min 1, max 4; covered 4.000 s, no rim top 0.000 s; 1:0.59s 2:0.76s 3:1.95s 4:0.69s)   probe-definition 2.80 cells
+  h0.05-s1-t8-K4-ff    brief 3.98 cells (min 1, max 7; covered 4.000 s, no rim top 0.000 s; 1:0.29s 2:0.46s 3:0.78s 4:0.82s 5:0.92s 6:0.61s 7:0.12s)   probe-definition 3.98 cells
+  (2 to 4 s on the 4 s runs, for reference)
+  h0.4-s1-t4-K1        2-4 s: 2.28 cells (min 1, max 5; no rim top 0.000 s)
+  h0.2-s1-t4-K1        2-4 s: 2.89 cells (min 1, max 4; no rim top 0.000 s)
+  h0.1-s1-t4-K1        2-4 s: 3.38 cells (min 1, max 5; no rim top 0.000 s)
+  h0.05-s1-t4-K1       2-4 s: 3.93 cells (min 1, max 7; no rim top 0.000 s)
+  h0.1-s1-t8-K1        2-4 s: 3.38 cells (min 1, max 5; no rim top 0.000 s)
+  h0.05-s1-t8-K4-ff    2-4 s: 4.07 cells (min 1, max 7; no rim top 0.000 s)
+
+=== 3. probe extension row records (ext/runs/*.json): top-level keys of one record
+  v4k-0p1.json: options, arm, constantAlphaHK, minSigmaP, endFace, margin, grid, status, failure, time, events, solves, localUpdates, batchMode, newtonSteps, iterations, restarts, maxNewton, maxOuterFinal, maxBalance, nonPositive, wallS, meanSolveMs, maxBoundary, lawSwitches, facetToOne, oneToFacet, flipEvents, maxFlip, completedByLaw, completedByClass, fStats, ledger, shape, samples, readout, hollow, finalCrystal
+  v4k-0p1.json: wallS 58.3 solves 687; readout keys t,eventTimeS,wallS,solves,events,newtonSteps,maxNewton,iterations,restarts,maxOuterFinal,maxBalance,nonPositive; has 38 keys
+  v4k-0p2.json: wallS 4.7 solves 159; readout keys t,eventTimeS,wallS,solves,events,newtonSteps,maxNewton,iterations,restarts,maxOuterFinal,maxBalance,nonPositive; has 38 keys
+  v4k-0p4.json: wallS 0.4 solves 34; readout keys t,eventTimeS,wallS,solves,events,newtonSteps,maxNewton,iterations,restarts,maxOuterFinal,maxBalance,nonPositive; has 38 keys
+  v4u-0p1.json: wallS 123.4 solves 847; readout keys t,eventTimeS,wallS,solves,events,newtonSteps,maxNewton,iterations,restarts,maxOuterFinal,maxBalance,nonPositive; has 38 keys
+  v4u-0p2.json: wallS 11.0 solves 202; readout keys t,eventTimeS,wallS,solves,events,newtonSteps,maxNewton,iterations,restarts,maxOuterFinal,maxBalance,nonPositive; has 38 keys
+  v4u-0p4.json: wallS 1.2 solves 46; readout keys t,eventTimeS,wallS,solves,events,newtonSteps,maxNewton,iterations,restarts,maxOuterFinal,maxBalance,nonPositive; has 38 keys
+  v4u-core8x12-0p1.json: wallS 172.7 solves 848; readout keys t,eventTimeS,wallS,solves,events,newtonSteps,maxNewton,iterations,restarts,maxOuterFinal,maxBalance,nonPositive; has 38 keys
+  v4u-core8x12-0p2.json: wallS 14.9 solves 202; readout keys t,eventTimeS,wallS,solves,events,newtonSteps,maxNewton,iterations,restarts,maxOuterFinal,maxBalance,nonPositive; has 38 keys
+  v4u-core8x12-0p4.json: wallS 1.4 solves 46; readout keys t,eventTimeS,wallS,solves,events,newtonSteps,maxNewton,iterations,restarts,maxOuterFinal,maxBalance,nonPositive; has 38 keys

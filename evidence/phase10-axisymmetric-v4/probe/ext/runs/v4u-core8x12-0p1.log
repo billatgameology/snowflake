@@ -1,0 +1,18 @@
+﻿V4 probe extension run: arm uniform-facet, h 0.1 um, sigma_inf 0.01, t_end 8 s, readout 4 s, start r 2 um, half-length 4 um, node v24.13.1
+progress: solve 250, t 2.5616 s of 8, wall 58.5 s, boundary 69
+progress: solve 500, t 4.8532 s of 8, wall 107.6 s, boundary 77
+progress: solve 750, t 7.0809 s of 8, wall 154.8 s, boundary 86
+--- readout at 4 s (event at 3.967257 s): solves 406, completed 405, Newton 1349 (max 5), PCG 144453, restarts 1, wall 89.4 s
+    L 4.9767 um (rim column 20), H0 4.4809 um, D 0.4959 um (completed-cell hollow 5 cells), R0 2.5614 um, Rmax 3.0305 um, V 214.4750 um3
+    max outer 9.783e-12, max balance 9.929e-10, ledger imbalance -3.923e-15, nonPositive 0, min sigma_P 0.0617%
+    end-face centre (0,44) s 0.0702% sigma_P 0.0763% F 1.000; corner (23,49) s 0.1174% sigma_P 0.1325% F 1.167
+    outer edges r 3.100 um, z 5.000 um; core margin r 4.900 um, z 7.000 um
+--- end: status reached; t 8 s; grid 154 x 194 = 29876 cells (core 80 x 120); solves 848, completed 847, Newton 2768 (max 5), PCG 290428, restarts 4; wall 172.7 s (mean solve 201.9 ms)
+    L 5.6936 um (rim column 22), H0 4.7495 um, D 0.9441 um (completed-cell hollow 9 cells), R0 3.0001 um, Rmax 3.8580 um, V 357.2725 um3
+    max outer 9.956e-12, max balance 9.929e-10, ledger imbalance 0.000e+0, credits 0.000e+0 of start, nonPositive 0, min sigma_P 0.0454%
+    end-face centre (0,47) s 0.0571% sigma_P 0.0607% F 1.000; corner (26,56) s 0.1030% sigma_P 0.1148% F 1.167
+    outer edges r 3.900 um, z 5.700 um; core margin r 4.100 um, z 6.300 um
+    completed by class [-, bUp, bDown, pOut, pIn, kink, concave] [0,18,0,22,0,807,0]; one-cell rim cells 0, one-cell plate cells 0; max boundary 90
+    H profile (um): 4.750 4.750 4.750 4.751 4.752 4.754 4.755 4.754 4.751 4.745 4.734 4.723 4.733 4.812 4.957 5.158 5.328 5.445 5.532 5.608 5.653 5.679 5.694 5.687 5.670 5.642 5.604 5.549 5.510 5.452 5.401 5.321 5.244 5.148 5.035 4.885 4.737 4.543
+    R profile (um): 3.000 3.000 3.001 3.001 3.001 3.002 3.003 3.004 3.004 3.005 3.006 3.008 3.009 3.010 3.012 3.013 3.015 3.016 3.017 3.018 3.019 3.020 3.022 3.024 3.026 3.027 3.025 3.020 3.010 2.994 2.959 2.957 3.035 3.181 3.376 3.526 3.629 3.712 3.776 3.822 3.844 3.858 3.848 3.831 3.800 3.743 3.703 3.637 3.585 3.512 3.435 3.348 3.244 3.121 2.952 2.749
+    hollow: {"firstDPositiveS":0.3380671672511675,"firstDOneCellS":0.7755348244536395,"firstCompletedHollowS":0.3380671672511675,"lastDNonPositiveAfterFirstS":null,"samplesDPositive":847,"samples":848}

@@ -1,0 +1,24 @@
+﻿
+=== fixed time t = 4 s (sigma_inf 1%, -5 C, 101325 Pa, M1, start r 2 um / half-length 4 um)
+h(um) stepping        cells(n)  core     solves completed Newton(max) PCG-it    wall(s) ms/solve  L(um)   R0(um)  Rmax(um) D(um)   V(um3)   D/h(cells) status
+ 0.40 exact              6375  16x26       20     19      76(5)     4211      0.5    25.3  5.1316  2.5100  2.6119  0.5165   199.06     1.3  reached
+ 0.20 exact             11781  32x52       84     83     309(6)    22185      4.7    55.2  5.2185  2.5233  2.5969  0.6376   203.30     3.2  reached
+ 0.10 exact             24564  64x104     396    395    1439(6)   145101     61.5   153.9  5.3887  2.5440  2.5906  0.8447   206.98     8.4  reached
+ 0.05 exact             60401  128x208   1716   1715    6219(6)   886929    897.5   520.3  5.5494  2.5599  2.5839  1.0362   209.79    20.7  reached
+  0.4 -> 0.2 um, (fine - coarse)/fine: L 1.67%, R0 0.53%, Rmax -0.58%, D 18.99%, V 2.08%, H0 (axis height) -0.75%
+  0.2 -> 0.1 um, (fine - coarse)/fine: L 3.16%, R0 0.82%, Rmax -0.25%, D 24.53%, V 1.78%, H0 (axis height) -0.81%
+  0.1 -> 0.05 um, (fine - coarse)/fine: L 2.90%, R0 0.62%, Rmax -0.26%, D 18.48%, V 1.34%, H0 (axis height) -0.68%
+  observed order over 0.4, 0.2, 0.1 um: L -0.97, R0 -0.64, Rmax 1.23, D -0.77, V 0.20, H0 (axis height) -0.11
+  observed order over 0.2, 0.1, 0.05 um: L 0.08, R0 0.38, Rmax -0.07, D 0.11, V 0.39, H0 (axis height) 0.26
+
+=== fixed time t = 8 s (sigma_inf 1%, -5 C, 101325 Pa, M1, start r 2 um / half-length 4 um)
+h(um) stepping        cells(n)  core     solves completed Newton(max) PCG-it    wall(s) ms/solve  L(um)   R0(um)  Rmax(um) D(um)   V(um3)   D/h(cells) status
+ 0.40 exact              6375  16x26       44     43     166(5)     9036      1.1    24.0  5.9436  2.9514  3.0593  1.0236   320.92     2.6  reached
+ 0.20 exact             11781  32x52      202    201     753(6)    52877     10.9    53.2  6.2236  2.9930  3.0560  1.3846   333.62     6.9  reached
+ 0.10 exact             24564  64x104     837    836    3072(6)   299339    124.4   147.3  6.5880  3.0166  3.0637  1.8461   343.32    18.5  reached
+ 0.05 frozen-field K4   60401  128x208    855   3419    3319(6)   519387    527.9   606.7  6.9443  3.0219  3.0509  2.2942   350.01    45.9  reached
+  0.4 -> 0.2 um, (fine - coarse)/fine: L 4.50%, R0 1.39%, Rmax -0.11%, D 26.07%, V 3.81%, H0 (axis height) -1.67%
+  0.2 -> 0.1 um, (fine - coarse)/fine: L 5.53%, R0 0.78%, Rmax 0.25%, D 25.00%, V 2.83%, H0 (axis height) -2.05%
+  0.1 -> 0.05 um, (fine - coarse)/fine: L 5.13%, R0 0.18%, Rmax -0.42%, D 19.53%, V 1.91%, H0 (axis height) -1.97%
+  observed order over 0.4, 0.2, 0.1 um: L -0.38, R0 0.82, Rmax sign change, D -0.35, V 0.39, H0 (axis height) -0.26
+  observed order over 0.2, 0.1, 0.05 um: L 0.03, R0 2.15, Rmax sign change, D 0.04, V 0.54, H0 (axis height) 0.08

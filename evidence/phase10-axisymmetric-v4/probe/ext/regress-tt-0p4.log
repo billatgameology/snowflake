@@ -1,0 +1,3 @@
+﻿h 0.4 um, 8 s end vs h0.4-s1-t8-K1.json: L 5.943595 um, D 1.023556 um, R0 2.951378 um, V 320.920028 um3, solves 44; IDENTICAL (shape, counts, maxima, ledger)
+h 0.4 um, 4 s readout vs h0.4-s1-t4-K1.json: L 5.131608 um, D 0.516461 um, R0 2.509983 um, V 199.061540 um3, solves 20; IDENTICAL (shape, counts, maxima, ledger)
+regress-tt: all identical

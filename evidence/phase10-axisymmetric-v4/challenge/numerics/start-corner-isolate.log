@@ -1,0 +1,13 @@
+h 0.4 um, h/X0 2.803, corner (4,10), window F 1.3416: TT s 0.1349% (sigmaP 0.2258%) | TT-wF s 0.1548% (sigmaP 0.2402%) | UF s 0.1387% (sigmaP 0.2099%) | UF-F1 s 0.1216% (sigmaP 0.1973%)
+h 0.2 um, h/X0 1.401, corner (9,20), window F 1.3416: TT s 0.1517% (sigmaP 0.2071%) | TT-wF s 0.1708% (sigmaP 0.2209%) | UF s 0.1473% (sigmaP 0.1866%) | UF-F1 s 0.1314% (sigmaP 0.1748%)
+h 0.1 um, h/X0 0.701, corner (19,40), window F 1.3416: TT s 0.1681% (sigmaP 0.2009%) | TT-wF s 0.1847% (sigmaP 0.2129%) | UF s 0.1529% (sigmaP 0.1739%) | UF-F1 s 0.1397% (sigmaP 0.1638%)
+h 0.05 um, h/X0 0.350, corner (39,80), window F 1.3416: TT s 0.1823% (sigmaP 0.2009%) | TT-wF s 0.1950% (sigmaP 0.2104%) | UF s 0.1558% (sigmaP 0.1666%) | UF-F1 s 0.1458% (sigmaP 0.1587%)
+h 0.025 um, h/X0 0.175, corner (79,160), window F 1.3416: TT s 0.1933% (sigmaP 0.2035%) | TT-wF s 0.2021% (sigmaP 0.2102%) | UF s 0.1567% (sigmaP 0.1621%) | UF-F1 s 0.1498% (sigmaP 0.1566%)
+file:///C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/v4-protocol/challenge-numerics/start-corner-isolate.mts:46
+    if (!r.converged) throw new Error(`${name} at ${hUm}: ${r.failure}`);
+                            ^
+
+Error: TT-wF at 0.0125: newton-step-limit
+    at file:///C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/v4-protocol/challenge-numerics/start-corner-isolate.mts:46:29
+
+Node.js v24.13.1

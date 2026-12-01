@@ -1,0 +1,55 @@
+﻿C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v4-probe\runs\h0.4-s1-t8-K1.json
+  h 0.4 um, converged true, Newton 6
+  rim top (basal top terrace) row 14 i 3..6, width 1.6 um: i3: s 0.0890% v 0.145 um/s; i4: s 0.0939% v 0.162 um/s; i5: s 0.1026% v 0.194 um/s; i6: s 0.1205% v 0.263 um/s
+  coefficient-one cells within 3 cells of the rim top: (0,12) cls1 F 1.104 s 0.0119%; (1,12) kink F 1.331 s 0.0097%; (2,13) kink F 1.362 s 0.0215%
+  outer prism top terrace column 7 j 0..13 (5.6 um): s 0.1885% .. 0.2160%, v 0.103 .. 0.156 um/s
+  hollow floor (basal run from the axis, coefficient one) row 12 i 0..0 (0.4 um wide): s 0.0119% .. 0.0119%, v 0.059 .. 0.059 um/s; facet law would give v 0.000 um/s at the axis cell's s
+  coefficient-one cells: F in [1.104, 1.362]; kink cells 2, mean F 1.346; prism law cells 14, basal law cells 4
+C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v4-probe\runs\h0.2-s1-t8-K1.json
+  h 0.2 um, converged true, Newton 6
+  rim top (basal top terrace) row 31 i 13..13, width 0.2 um: i13: s 0.1111% v 0.226 um/s
+  coefficient-one cells within 3 cells of the rim top: (10,30) cls1 F 1.287 s 0.0437%; (11,30) cls1 F 1.202 s 0.0392%; (12,30) kink F 1.054 s 0.0302%; (14,30) kink F 1.368 s 0.0758%
+  outer prism top terrace column 15 j 6..29 (4.8 um): s 0.1428% .. 0.1945%, v 0.039 .. 0.114 um/s
+  hollow floor (basal run from the axis, coefficient one) row 24 i 0..4 (1 um wide): s 0.0081% .. 0.0061%, v 0.040 .. 0.030 um/s; facet law would give v 0.000 um/s at the axis cell's s
+  coefficient-one cells: F in [1.000, 1.414]; kink cells 7, mean F 1.309; prism law cells 24, basal law cells 1
+C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v4-probe\runs\h0.1-s1-t8-K1.json
+  h 0.1 um, converged true, Newton 6
+  rim top (basal top terrace) row 65 i 25..29, width 0.5 um: i25: s 0.1011% v 0.188 um/s; i26: s 0.1085% v 0.216 um/s; i27: s 0.1166% v 0.248 um/s; i28: s 0.1279% v 0.292 um/s; i29: s 0.1458% v 0.366 um/s
+  coefficient-one cells within 3 cells of the rim top: (22,63) kink F 1.404 s 0.0383%; (23,64) cls1 F 1.395 s 0.0558%; (24,64) kink F 1.331 s 0.0481%
+  outer prism top terrace column 30 j 0..64 (6.5 um): s 0.1832% .. 0.2081%, v 0.094 .. 0.140 um/s
+  hollow floor (basal run from the axis, coefficient one) row 47 i 0..11 (1.2 um wide): s 0.0062% .. 0.0034%, v 0.031 .. 0.017 um/s; facet law would give v 0.000 um/s at the axis cell's s
+  coefficient-one cells: F in [1.000, 1.414]; kink cells 12, mean F 1.375; prism law cells 65, basal law cells 5
+C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v4-probe\runs\h0.4-s1-t4-K1.json
+  h 0.4 um, converged true, Newton 5
+  rim top (basal top terrace) row 12 i 3..5, width 1.2 um: i3: s 0.0990% v 0.181 um/s; i4: s 0.1081% v 0.214 um/s; i5: s 0.1268% v 0.288 um/s
+  coefficient-one cells within 3 cells of the rim top: (0,11) cls1 F 1.151 s 0.0286%; (1,11) cls1 F 1.231 s 0.0280%; (2,11) kink F 1.265 s 0.0218%
+  outer prism top terrace column 6 j 0..11 (4.8 um): s 0.1974% .. 0.2255%, v 0.119 .. 0.177 um/s
+  hollow floor (basal run from the axis, coefficient one) row 11 i 0..1 (0.8 um wide): s 0.0286% .. 0.0280%, v 0.141 .. 0.139 um/s; facet law would give v 0.004 um/s at the axis cell's s
+  coefficient-one cells: F in [1.151, 1.265]; kink cells 1, mean F 1.265; prism law cells 12, basal law cells 3
+C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v4-probe\runs\h0.2-s1-t4-K1.json
+  h 0.2 um, converged true, Newton 6
+  rim top (basal top terrace) row 26 i 10..11, width 0.4 um: i10: s 0.1215% v 0.267 um/s; i11: s 0.1421% v 0.351 um/s
+  coefficient-one cells within 3 cells of the rim top: (7,24) kink F 1.362 s 0.0282%; (8,25) cls1 F 1.395 s 0.0516%; (9,25) kink F 1.242 s 0.0397%
+  outer prism top terrace column 12 j 0..25 (5.199999999999999 um): s 0.1957% .. 0.2257%, v 0.116 .. 0.177 um/s
+  hollow floor (basal run from the axis, coefficient one) row 22 i 0..2 (0.6 um wide): s 0.0181% .. 0.0176%, v 0.089 .. 0.087 um/s; facet law would give v 0.000 um/s at the axis cell's s
+  coefficient-one cells: F in [1.000, 1.395]; kink cells 4, mean F 1.300; prism law cells 26, basal law cells 2
+C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v4-probe\runs\h0.1-s1-t4-K1.json
+  h 0.1 um, converged true, Newton 6
+  rim top (basal top terrace) row 53 i 21..24, width 0.4 um: i21: s 0.1117% v 0.228 um/s; i22: s 0.1219% v 0.268 um/s; i23: s 0.1346% v 0.320 um/s; i24: s 0.1542% v 0.402 um/s
+  coefficient-one cells within 3 cells of the rim top: (18,52) cls1 F 1.364 s 0.0619%; (19,52) cls1 F 1.305 s 0.0581%; (20,52) kink F 1.265 s 0.0508%
+  outer prism top terrace column 25 j 0..52 (5.300000000000001 um): s 0.1936% .. 0.2199%, v 0.112 .. 0.164 um/s
+  hollow floor (basal run from the axis, coefficient one) row 45 i 0..11 (1.2 um wide): s 0.0187% .. 0.0137%, v 0.092 .. 0.068 um/s; facet law would give v 0.000 um/s at the axis cell's s
+  coefficient-one cells: F in [1.000, 1.404]; kink cells 7, mean F 1.368; prism law cells 53, basal law cells 4
+C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v4-probe\runs\h0.05-s1-t4-K1.json
+  h 0.05 um, converged true, Newton 6
+  rim top (basal top terrace) row 110 i 45..50, width 0.3 um: i45: s 0.1121% v 0.230 um/s; i46: s 0.1203% v 0.262 um/s; i47: s 0.1282% v 0.294 um/s; i48: s 0.1371% v 0.330 um/s; i49: s 0.1486% v 0.378 um/s; i50: s 0.1653% v 0.450 um/s
+  coefficient-one cells within 3 cells of the rim top: (42,109) cls1 F 1.287 s 0.0725%; (43,109) cls1 F 1.305 s 0.0716%; (44,109) kink F 1.265 s 0.0667%
+  outer prism top terrace column 51 j 0..109 (5.5 um): s 0.1922% .. 0.2136%, v 0.109 .. 0.151 um/s
+  hollow floor (basal run from the axis, coefficient one) row 90 i 0..26 (1.35 um wide): s 0.0160% .. 0.0091%, v 0.079 .. 0.045 um/s; facet law would give v 0.000 um/s at the axis cell's s
+  coefficient-one cells: F in [1.000, 1.414]; kink cells 14, mean F 1.360; prism law cells 110, basal law cells 6
+C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v4-probe\runs\h0.05-s1-t8-K4-ff.json
+  h 0.05 um, converged true, Newton 6
+  rim top (basal top terrace) row 138 i 55..59, width 0.25 um: i55: s 0.0924% v 0.157 um/s; i56: s 0.0992% v 0.181 um/s; i57: s 0.1052% v 0.203 um/s; i58: s 0.1115% v 0.227 um/s; i59: s 0.1191% v 0.257 um/s
+  coefficient-one cells within 3 cells of the rim top: (60,136) kink F 1.387 s 0.0972%; (52,137) cls1 F 1.287 s 0.0583%; (53,137) cls1 F 1.305 s 0.0576%; (54,137) kink F 1.265 s 0.0538%; (60,137) cls3 F 1.413 s 0.1099%
+  outer prism top terrace column 61 j 119..135 (0.85 um): s 0.1061% .. 0.1545%, v 0.010 .. 0.052 um/s
+  coefficient-one cells: F in [1.000, 1.414]; kink cells 27, mean F 1.341; prism law cells 17, basal law cells 18

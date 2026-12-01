@@ -1,0 +1,10 @@
+shape from h 0.4 um, cells 0.4 um (h/X0 2.803): rim top row 12 i 3..5 (3 cells, 1.200 um); outer cell s 0.1268% (sigmaP 0.2083%), inner cell s 0.0990%; half-plane uptake 3.835100e-12 (matrix units); Newton 5
+shape from h 0.4 um, cells 0.2 um (h/X0 1.401): rim top row 24 i 6..11 (6 cells, 1.200 um); outer cell s 0.1424% (sigmaP 0.1922%), inner cell s 0.0953%; half-plane uptake 3.850924e-12 (matrix units); Newton 6
+shape from h 0.4 um, cells 0.1 um (h/X0 0.701): rim top row 48 i 12..23 (12 cells, 1.200 um); outer cell s 0.1576% (sigmaP 0.1872%), inner cell s 0.0916%; half-plane uptake 3.856733e-12 (matrix units); Newton 6
+shape from h 0.4 um, cells 0.05 um (h/X0 0.350): rim top row 96 i 24..47 (24 cells, 1.200 um); outer cell s 0.1708% (sigmaP 0.1876%), inner cell s 0.0874%; half-plane uptake 3.859144e-12 (matrix units); Newton 6
+shape from h 0.2 um, cells 0.2 um (h/X0 1.401): rim top row 26 i 10..11 (2 cells, 0.400 um); outer cell s 0.1421% (sigmaP 0.1918%), inner cell s 0.1215%; half-plane uptake 3.987237e-12 (matrix units); Newton 6
+shape from h 0.2 um, cells 0.1 um (h/X0 0.701): rim top row 52 i 20..23 (4 cells, 0.400 um); outer cell s 0.1570% (sigmaP 0.1863%), inner cell s 0.1156%; half-plane uptake 3.993765e-12 (matrix units); Newton 6
+shape from h 0.2 um, cells 0.05 um (h/X0 0.350): rim top row 104 i 40..47 (8 cells, 0.400 um); outer cell s 0.1698% (sigmaP 0.1864%), inner cell s 0.1096%; half-plane uptake 3.997758e-12 (matrix units); Newton 6
+shape from h 0.1 um, cells 0.1 um (h/X0 0.701): rim top row 53 i 21..24 (4 cells, 0.400 um); outer cell s 0.1542% (sigmaP 0.1827%), inner cell s 0.1117%; half-plane uptake 4.134050e-12 (matrix units); Newton 6
+shape from h 0.1 um, cells 0.05 um (h/X0 0.350): rim top row 106 i 42..49 (8 cells, 0.400 um); outer cell s 0.1670% (sigmaP 0.1832%), inner cell s 0.1058%; half-plane uptake 4.137205e-12 (matrix units); Newton 6
+shape from h 0.1 um, cells 0.025 um (h/X0 0.175): rim top row 212 i 84..99 (16 cells, 0.400 um); outer cell s 0.1767% (sigmaP 0.1856%), inner cell s 0.1002%; half-plane uptake 4.139522e-12 (matrix units); Newton 6

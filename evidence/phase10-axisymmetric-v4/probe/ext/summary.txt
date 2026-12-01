@@ -1,0 +1,171 @@
+WP4 V4 probe extension: the uniform-facet and constant arms on the probe's column case
+(scratch, not evidence, not registered)
+Author: a Claude Opus 5.5 subagent of the session, 2026-12-01, under the author's brief
+C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v4-protocol\brief.md.
+Nothing in the repository was edited or committed. The probe's own files are unchanged. Everything
+here is in C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\v4-probe\ext\
+and the file names below are in that folder; "../" is the probe's folder. Numbers are copied from
+table.log unless another file is named.
+
+In short. Both arms ran on 0.4, 0.2 and 0.1 um to 8 s with the 4 s readout. Every solve
+converged, no cell value went non-positive, and every ledger closes within 1.2e-14 of the start
+volume. The constant control converges in length and radius: its finest pair differs by 0.31% (L)
+and 0.08% (R0) at 8 s. The uniform-facet arm grows a hollow on every grid, and its hollow-depth
+differences shrink with each halving: 7.18%, then 4.60% at 8 s; 16.55%, then 7.10% at 4 s. In the
+probe the top-terrace arm's differed by 26.1%, 25.0% and 19.5% at 8 s (the last pair with
+frozen-field batching). One protocol problem: at 8 s the uniform-facet crystal comes within 2.40
+to 2.60 um of the core edge in r, so check 13 as briefed (3 um) would make every v4u row invalid.
+A core of 8.0 x 12.0 um moves its numbers by at most 0.02%.
+
+1. What was built, and the checks that it is solver-axi's own arms
+
+- Copied ../v4lib.mts and ../run-v4.mts into ext/ and extended the copies. The top-terrace path is
+  unchanged. Added arm "uniform-facet": the M1 basal law on every boundary cell, solved by the
+  probe's Newton port on solver-axi's geometry with its window F unchanged (no reset to 1). Added
+  arm "constant": the operator from solver-axi's assembleOperator for { constant, alphaHK 0.1 },
+  solved by solvePcg, as growCrystal does. Added the 4 s readout: at the event whose step would
+  reach 4 s (the end rule's test), fills advance to 4 s on a copy (min(f, 1), no completion); the
+  field is the last solve's.
+- One solve on the start cylinder, through the growth loop itself (selftest-ext.log): uniform-facet
+  equals solveSteady's Newton result bit for bit at 0.4, 0.2 and 0.1 um (0 of 6,375, 11,781 and
+  24,564 field entries differ; 0 surface values differ; 5 Newton steps each; 271, 386 and 565 inner
+  iterations on both sides). Constant equals solveSteady's constant-arm result bit for bit (0
+  entries differ; 116, 153 and 231 iterations on both sides). A second route to the constant
+  operator (crystalConductances with 0.1 on every cell, then operatorFromCrystal) gives identical
+  diagonal, right side, crystal conductances and off-diagonals, and the same field.
+- Whole trajectories (runs/cross-*.log): every completion event before 8 s equals growCrystal's bit
+  for bit (start time, step, cells and fills) on all three grids for both arms: 45, 201 and 846
+  events (uniform-facet), 33, 158 and 686 (constant). growCrystal has no readout, so the readout
+  does not change the trajectory.
+- Readout regression (regress-tt-0p4.log, runs/regress-tt-0p2.log): the top-terrace arm run once to
+  8 s with the readout reproduces the probe's separate 4 s and 8 s runs exactly at 0.4 and 0.2 um
+  (shape, counts, solver maxima, ledger).
+- For the brief's item 9: a solver whose v4u and v4k rows are growCrystal's paths plus the end time
+  and the readout should match these rows exactly, not only within 0.1%. The row records are
+  runs/v4u-0p4.json ... runs/v4k-0p1.json (ids as the brief's).
+
+2. The rows (per-grid tables, pairs, increments and orders in table.log)
+
+At 8 s, h = 0.4 / 0.2 / 0.1 um:
+- uniform-facet: L 5.6650 / 5.6806 / 5.6935 um; H0 4.8290 / 4.7799 / 4.7495 um; D 0.8359 / 0.9006 /
+  0.9441 um; R0 3.0080 / 3.0039 / 2.9999 um; Rmax 3.6304 / 3.7633 / 3.8578 um; V 338.77 / 350.37 /
+  357.24 um3. Solves 46 / 202 / 847; completions 45 / 201 / 846; Newton steps 182 / 778 / 2,765,
+  at most 5 per solve; PCG iterations 9,921 / 51,920 / 267,716; restarts 0; wall 1.2 / 11.0 /
+  123.4 s. Largest outer measure 5.43e-12 / 9.96e-12 / 9.84e-12 (limit 1e-11); largest balance
+  2.42e-10 / 1.99e-10 / 4.24e-10 (limit 1e-9). Ledger imbalance -4.90e-16 / -4.41e-15 / -1.47e-15.
+  No non-positive cell value; smallest boundary-cell value 0.0531% / 0.0547% / 0.0454%.
+- constant alphaHK 0.1: L 5.1730 / 5.1798 / 5.1960 um; H0 5.1258 / 5.0171 / 4.9875 um; D 0.0472 /
+  0.1627 / 0.2085 um; R0 2.9363 / 2.9461 / 2.9486 um; Rmax 3.0844 / 3.1531 / 3.1948 um; V 274.60 /
+  284.76 / 290.30 um3. Solves 34 / 159 / 687; completions 33 / 158 / 686; no Newton (a linear
+  solve); PCG iterations 3,671 / 22,223 / 140,486; restarts 0 / 0 / 26; wall 0.4 / 4.7 / 58.3 s.
+  Largest measure 9.76e-13 / 9.98e-13 / 9.99e-13 (solvePcg's limit 1e-12); largest balance
+  5.50e-12 / 2.72e-11 / 2.93e-11. Ledger -4.90e-16 / -1.96e-15 / -1.13e-14. No non-positive cell
+  value; smallest 0.1787% / 0.1731% / 0.1871%.
+At 4 s:
+- uniform-facet: L 4.9299 / 4.9620 / 4.9767; H0 4.5455 / 4.5013 / 4.4808; D 0.3844 / 0.4606 /
+  0.4958; R0 2.5576 / 2.5616 / 2.5613; Rmax 2.8877 / 2.9785 / 3.0304 um; V 207.00 / 211.69 /
+  214.46 um3. Solves 19 / 91 / 406; completions 18 / 90 / 405; Newton at most 5 per solve; wall
+  0.5 / 5.1 / 59.1 s; largest outer 9.96e-13 / 2.21e-12 / 9.80e-12; balance 2.42e-10 / 1.14e-10 /
+  3.08e-10.
+- constant: L 4.6265 / 4.6346 / 4.6447; H0 4.5967 / 4.5525 / 4.5364; D 0.0298 / 0.0822 / 0.1083;
+  R0 2.4950 / 2.5038 / 2.5062; Rmax 2.5737 / 2.6151 / 2.6396 um; V 178.66 / 182.95 / 185.42 um3.
+  Solves 16 / 71 / 339; restarts 0 / 0 / 16; wall 0.2 / 2.0 / 29.3 s.
+
+3. Differences between grids, (fine - coarse)/fine; pairs 0.4->0.2 and 0.2->0.1 um
+
+- uniform-facet, 8 s: L 0.27%, 0.23%; R0 -0.14%, -0.13%; Rmax 3.53%, 2.45%; D 7.18%, 4.60%;
+  V 3.31%, 1.92%; H0 -1.03%, -0.64%. Increments: L +0.0156, +0.0130 um; D +0.0647, +0.0435 um;
+  R0 -0.0041, -0.0040 um; V +11.61, +6.87 um3. Observed order: L 0.26, R0 0.05, Rmax 0.49,
+  D 0.57, V 0.76, H0 0.69. Growth-relative: (L - 4 um) 0.93%, 0.77%; (R0 - 2 um) -0.41%, -0.40%.
+- uniform-facet, 4 s: L 0.65%, 0.30%; R0 0.16%, -0.01%; Rmax 3.05%, 1.72%; D 16.55%, 7.10%;
+  V 2.22%, 1.29%. Increments D +0.0762, +0.0352 um. Orders: L 1.13, D 1.11, V 0.76, R0 sign change.
+  Growth-relative (L - 4 um) 3.34%, 1.51%.
+- constant, 8 s: L 0.13%, 0.31%; R0 0.33%, 0.08%; Rmax 2.18%, 1.31%; D 70.99%, 21.99%; V 3.57%,
+  1.91%. Increments: L +0.0068, +0.0162 um (order -1.25: the increment grew); R0 +0.0098,
+  +0.0025 um (order 1.97). Growth-relative: (L - 4 um) 0.58%, 1.35%; (R0 - 2 um) 1.04%, 0.26%.
+- constant, 4 s: L 0.18%, 0.22%; R0 0.35%, 0.10%; D 63.77%, 24.14%; V 2.34%, 1.33%.
+- The constant arm's D is not a hollow: a shallow dish of 0.07 to 2.08 cells, the end face rounded
+  at its edge (0.0472 to 0.2085 um at 8 s). Its relative differences are large and say little;
+  the brief reads this arm on L and R0 only.
+
+4. Uniform-facet: the end face and the hollow
+
+- Surface values s (V1b closure) at the end-face centre (the cell above the axis column's highest
+  filled cell) and corner (the cell above the highest filled row at its largest radius; on a
+  hollow, the rim top's outer cell). 8 s: centre 0.0634%, 0.0557%, 0.0571%; corner 0.1058%,
+  0.1050%, 0.1030%; corner over centre 1.667, 1.886, 1.802. 4 s: centre 0.0785%, 0.0735%,
+  0.0702%; corner 0.1186%, 0.1235%, 0.1173%. The corner value does not drift with the grid. The
+  top-terrace rim's outer cell did, in the probe: 0.127, 0.142, 0.154, 0.165% at 4 s.
+- A hollow forms on every grid. The first completion on each grid is the corner cell (at 1.593,
+  0.720 and 0.338 s); D > 0 from then on in every per-solve sample. The constant arm's first
+  completion is its corner cell too (2.480, 1.176, 0.563 s). By depth, uniform-facet: D >= 0.2 um
+  at 2.190, 1.820, 1.508 s; >= 0.4 um at 4.210, 3.450, 3.194 s; >= 0.8 um at 7.848, 7.218,
+  6.721 s.
+- Snapshots of the rim top (the highest completed layer) widen in cells as the grid refines: 1, 3
+  and 8 cells (0.40, 0.60, 0.80 um) at 8 s; 1, 4 and 6 cells at 4 s. The probe's top-terrace rim
+  top, time-weighted over 4 to 8 s, stayed 2.55 to 3.98 cells on all four grids.
+- Shape (maps in runs/v4u-*.map.txt): hopper-like. The edge grows fastest both ways: a thick rim
+  stands above a flat floor, and the prism face bulges near the old top corner (Rmax 0.62 to
+  0.86 um beyond R0 at 8 s). Rmax converges more slowly than R0 (3.53%, 2.45%). The 0.4 um grid
+  has one one-cell rim cell and one one-cell plate cell at 4 s and 8 s; the finer grids have none.
+- Reading (one case, three grids; an association, not a proof): with the M1 basal law on every
+  face and no top-terrace test, the hollow-depth pairs shrink. So on this case the nonlinear law
+  at corners does not, by itself, reproduce the top-terrace arm's non-convergence.
+
+5. Check 13 (3 um core margin at 8 s) and a core-size diagnostic
+
+- Margin = the core edge minus the outer edge of the farthest filled or partly filled cell.
+  uniform-facet at 8 s: 2.40, 2.60, 2.50 um in r (under 3 um on all three grids); 4.40, 4.60,
+  4.70 um in z. At 4 s: 3.20, 3.40, 3.30 um. constant at 8 s: 3.20 um in r on all three grids
+  (passes). The probe's top-terrace rows at 8 s: 3.20, 3.20, 3.30 um in r and 4.40, 4.00, 3.80 um
+  in z; the 0.05 um frozen-field row 3.30 and 3.45 um (margins-tt.log). All pass.
+- Diagnostic (not a registered row): uniform-facet with core 8.0 x 12.0 um, extent unchanged.
+  L, R0, Rmax, D, V and H0 move by at most 0.02% at 4 s and 8 s on all three grids; margins become
+  4.00 to 4.20 um in r at 8 s. At 0.1 um it takes 848 solves instead of 847, and its largest
+  balance is 9.929e-10 against 1e-9 (runs/v4u-core8x12-0p1.log).
+- So what fails is the margin rule; the numbers it guards move by at most 0.02% here.
+  Recommendation: give the v4u rows the 8.0 x 12.0 um core (the domain row's), whose numbers are in
+  runs/v4u-core8x12-*.json for the agreement check. The alternative is to state check 13 per arm.
+  The author rules.
+
+6. Costs (this host, Node v24.13.1; non-transferable, Rule 11)
+
+- To 4 s / 8 s: uniform-facet 0.5 / 1.2 s, 5.1 / 11.0 s, 59.1 / 123.4 s; constant 0.2 / 0.4 s,
+  2.0 / 4.7 s, 29.3 / 58.3 s. Mean ms per solve: 25.2, 53.5, 144.3 (uniform-facet; the probe's
+  top-terrace 24, 53, 147) and 11.5, 28.4, 83.5 (constant).
+- Concurrency: the two 0.4 um rows ran alone, one after the other. Then lanes ran at once, never
+  more than three processes of mine: v4u-0p1, v4k-0p1, v4k-0p2 and v4u-0p2 each ran beside one or
+  two other processes of mine, and v4u-0p1 also beside one process of another agent in its last
+  45 s. 24 logical processors.
+- Estimate for 0.05 um, not run (held out): solves grew 4.39x and 4.19x per halving
+  (uniform-facet) and 4.68x and 4.32x (constant). At 4.2x, v4u-0p05 needs about 3,560 solves; at
+  the probe's 520 ms per solve at 0.05 um, about 31 min. v4k-0p05 needs about 2,890 solves at
+  about 240 to 290 ms, about 12 to 14 min. Both under the one-hour rule, if these hold.
+
+7. Arithmetic for the forecasts (extrapolations, not measurements; extrapolate.log)
+
+- uniform-facet D, (0.1, 0.05) pair if the last increment repeats: at 8 s, 3.00% at the observed
+  order 0.57, 4.40% at order 0 (same increment), 2.25% at order 1. At 4 s, 3.17% at order 1.11,
+  6.63% at order 0. So the 8 s pair stays under 5% unless the next increment exceeds about
+  0.050 um (the last was 0.0435 um). The 4 s pair passes only if the order holds.
+- constant L and R0 at 8 s: 0.74% (L at its order -1.25) or 0.31% (order 0); R0 0.02% to 0.08%.
+  Far under 5% either way.
+- uniform-facet L and R0 at 8 s: 0.19% and -0.13% at the observed orders.
+
+8. Not done, and limits
+
+- 0.05 um not run (held out). One case. Scratch code, no independent review. The extension's own
+  Newton port is the probe's (proved equal to solveNewton here and along whole trajectories).
+- The constant arm's "surface value" (s = sigma_P F X0 / (F X0 + alphaHK h/2)) is reported in
+  table.log for completeness; the brief asked for the uniform-facet arm's only.
+- The first launch of lane A failed in 0.1 s (a PowerShell array bug in batch.ps1); four
+  "lane A" lines in runs/batch.status record it. It was fixed and rerun; its stray files deleted.
+- The worktree's HEAD moved from 9c0eadc to f509f38 during this task (1fa4b6b and f509f38, another
+  session's commits). Neither touches solver-axi/ or core/, and those two folders have no
+  uncommitted changes, so every run imported the same solver bytes. Another session's uncommitted
+  solver-cpu/ edits were not touched; this task wrote nothing in the worktree.
+- Files: v4lib.mts, run-ext.mts, selftest-ext.mts, regress-tt.mts, crosscheck.mts, table-ext.mts,
+  extrapolate.mts, margins-tt.mts, batch.ps1; row records runs/v4u-*.json and runs/v4k-*.json, with
+  .log and .map.txt; the core diagnostic runs/v4u-core8x12-*. selftest.mts and table.mts are
+  unused copies of the probe's. facts.json lists every number of table.log and of the files above
+  with its file and line (458); facts-selected.json is the subset returned to the workflow (212).

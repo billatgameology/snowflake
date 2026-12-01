@@ -1,0 +1,85 @@
+﻿V4 probe extension run: arm constant (alphaHK 0.1), h 0.4 um, sigma_inf 0.01, t_end 8 s, readout 4 s, start r 2 um, half-length 4 um, node v24.13.1
+--- readout at 4 s (event at 3.188839 s): solves 16, completed 15, Newton 0 (max 0), PCG 1734, restarts 0, wall 0.2 s
+    L 4.6265 um (rim column 2), H0 4.5967 um, D 0.0298 um (completed-cell hollow 0 cells), R0 2.4950 um, Rmax 2.5737 um, V 178.6623 um3
+    max outer 9.758e-13, max balance 5.500e-12, ledger imbalance 0.000e+0, nonPositive 0, min sigma_P 0.2039%
+    end-face centre (0,11) s 0.2784% sigma_P 0.3174% F 1.000; corner (4,11) s 0.3438% sigma_P 0.3814% F 1.278
+    outer edges r 2.800 um, z 4.800 um; core margin r 3.600 um, z 5.600 um
+--- end: status reached; t 8 s; grid 75 x 85 = 6375 cells (core 16 x 26); solves 34, completed 33, Newton 0 (max 0), PCG 3671, restarts 0; wall 0.4 s (mean solve 11.5 ms)
+    L 5.1730 um (rim column 2), H0 5.1258 um, D 0.0472 um (completed-cell hollow 0 cells), R0 2.9363 um, Rmax 3.0844 um, V 274.6041 um3
+    max outer 9.758e-13, max balance 5.500e-12, ledger imbalance -4.904e-16, credits 7.105e-18 of start, nonPositive 0, min sigma_P 0.1787%
+    end-face centre (0,12) s 0.2448% sigma_P 0.2791% F 1.000; corner (5,12) s 0.3156% sigma_P 0.3502% F 1.278
+    outer edges r 3.200 um, z 5.200 um; core margin r 3.200 um, z 5.200 um
+    completed by class [-, bUp, bDown, pOut, pIn, kink, concave] [0,2,0,2,0,29,0]; one-cell rim cells 0, one-cell plate cells 0; max boundary 18
+    H profile (um): 5.126 5.147 5.173 5.145 5.096 4.919 4.573
+    R profile (um): 2.936 2.939 2.946 2.961 2.984 3.015 3.050 3.084 3.064 3.024 2.882 2.573
+    hollow: {"firstDPositiveS":2.480203690296205,"firstDOneCellS":null,"firstCompletedHollowS":2.480203690296205,"lastDNonPositiveAfterFirstS":null,"samplesDPositive":33,"samples":34}
+=== readout at 4 s
+classes at the last solve (b/p basal- or prism-facing, k kink, c concave; this arm's law ignores them)
+  13 .........
+  12 .........
+  11 bbbbb....
+  10 #####k...
+   9 ######p..
+   8 ######p..
+   7 ######p..
+   6 ######p..
+   5 ######p..
+   4 ######p..
+   3 ######p..
+   2 ######p..
+   1 ######p..
+   0 ######p..
+     0          (i rightward from the axis, j upward from the mirror plane)
+
+fills (# ice, digit = floor(10 f), . empty)
+  13 .........
+  12 .........
+  11 45544....
+  10 #####6...
+   9 ######3..
+   8 ######3..
+   7 ######4..
+   6 ######3..
+   5 ######3..
+   4 ######2..
+   3 ######2..
+   2 ######2..
+   1 ######2..
+   0 ######2..
+
+=== t_end 8 s
+classes at the last solve (b/p basal- or prism-facing, k kink, c concave; this arm's law ignores them)
+  14 ..........
+  13 ..........
+  12 bbbbbb....
+  11 ######k...
+  10 #######p..
+   9 #######p..
+   8 #######p..
+   7 #######p..
+   6 #######p..
+   5 #######p..
+   4 #######p..
+   3 #######p..
+   2 #######p..
+   1 #######p..
+   0 #######p..
+     0           (i rightward from the axis, j upward from the mirror plane)
+
+fills (# ice, digit = floor(10 f), . empty)
+  14 ..........
+  13 ..........
+  12 889872....
+  11 ######4...
+  10 #######2..
+   9 #######5..
+   8 #######6..
+   7 #######7..
+   6 #######6..
+   5 #######5..
+   4 #######4..
+   3 #######4..
+   2 #######3..
+   1 #######3..
+   0 #######3..
+

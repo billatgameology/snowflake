@@ -1,0 +1,2 @@
+uniform-facet h 0.1 um to 8 s (reached): solves 847, Newton steps 2765, wall 132.6 s; max outer 9.843e-12, max balance 4.2375e-10
+  inner solves 2765; zero-iteration inner exits 0; exits with both targets at their floors and the sum binding (exit sum > 5e-10 U) 0; largest exit sum at the scaled floor 1.839e-10 U; largest |flux balance - plain-sum balance| 2.737e-11; iterates in the stall state (m <= 1e-12, plain sum <= 1e-9 < flux balance) 0; iterates with flux balance in (0.9e-9, 1e-9] 22

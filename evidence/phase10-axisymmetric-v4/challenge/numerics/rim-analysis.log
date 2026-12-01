@@ -1,0 +1,3 @@
+tt-0p4-j0.json: h 0.4 um; 4-8 s covered 4.000 s; rim-top width time-weighted 2.42 cells; outer-cell s time-weighted 0.1157%, min 0.1041%, max 0.1268%; in force at 4 s: width 3, s 0.1268%; at 8 s: width 4, s 0.1205%
+tt-0p2-j0.json: h 0.2 um; 4-8 s covered 4.000 s; rim-top width time-weighted 3.11 cells; outer-cell s time-weighted 0.1263%, min 0.1056%, max 0.1421%; in force at 4 s: width 2, s 0.1421%; at 8 s: width 1, s 0.1111%
+tt-0p1-j0.json: h 0.1 um; 4-8 s covered 4.000 s; rim-top width time-weighted 3.29 cells; outer-cell s time-weighted 0.1375%, min 0.1026%, max 0.1549%; in force at 4 s: width 4, s 0.1542%; at 8 s: width 5, s 0.1458%

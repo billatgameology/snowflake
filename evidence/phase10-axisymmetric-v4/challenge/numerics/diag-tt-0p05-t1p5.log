@@ -1,0 +1,2 @@
+top-terrace h 0.05 um to 1.5 s (reached): solves 612, Newton steps 2196, wall 364.2 s; max outer 9.931e-12, max balance 8.6513e-10
+  inner solves 2196; zero-iteration inner exits 0; exits with both targets at their floors and the sum binding (exit sum > 5e-10 U) 0; largest exit sum at the scaled floor 1.879e-10 U; largest |flux balance - plain-sum balance| 1.775e-10; iterates in the stall state (m <= 1e-12, plain sum <= 1e-9 < flux balance) 0; iterates with flux balance in (0.9e-9, 1e-9] 30

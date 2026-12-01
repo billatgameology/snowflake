@@ -1,0 +1,13 @@
+﻿=== h 0.4 um: grid 75 x 85 = 6375 cells, core 16 x 26, start cylinder 50 cells (5 x 10 expected 50)
+(a) uniform-facet basal, my growth path's first solve vs solveSteady (Newton): 0 of 6375 field entries differ, 0 surface values differ; Newton steps 5 vs 5, inner iterations 271 vs 271, restarts 0 vs 0; solver-axi outer measure 9.146e-13, balance 1.786e-10, uptake 380776883361.0064; BIT FOR BIT
+(b) constant alphaHK 0.1, my growth path's first solve vs solveSteady (solvePcg): 0 of 6375 field entries differ; iterations 116 vs 116, restarts 0 vs 0; solver-axi measure 8.180e-13, balance 8.920e-13, uptake 286959295653.32745; BIT FOR BIT
+    second route (crystalConductances at 0.1 + operatorFromCrystal) vs assembleOperator: diag 0, rhs 0, crystalG 0, off-diagonals 0 entries differ; its solvePcg field differs in 0 entries; boundary cells 15; IDENTICAL
+=== h 0.2 um: grid 99 x 119 = 11781 cells, core 32 x 52, start cylinder 200 cells (10 x 20 expected 200)
+(a) uniform-facet basal, my growth path's first solve vs solveSteady (Newton): 0 of 11781 field entries differ, 0 surface values differ; Newton steps 5 vs 5, inner iterations 386 vs 386, restarts 0 vs 0; solver-axi outer measure 8.208e-13, balance 2.204e-11, uptake 383372783037.27; BIT FOR BIT
+(b) constant alphaHK 0.1, my growth path's first solve vs solveSteady (solvePcg): 0 of 11781 field entries differ; iterations 153 vs 153, restarts 0 vs 0; solver-axi measure 6.873e-13, balance 1.508e-11, uptake 291220563758.9464; BIT FOR BIT
+    second route (crystalConductances at 0.1 + operatorFromCrystal) vs assembleOperator: diag 0, rhs 0, crystalG 0, off-diagonals 0 entries differ; its solvePcg field differs in 0 entries; boundary cells 30; IDENTICAL
+=== h 0.1 um: grid 138 x 178 = 24564 cells, core 64 x 104, start cylinder 800 cells (20 x 40 expected 800)
+(a) uniform-facet basal, my growth path's first solve vs solveSteady (Newton): 0 of 24564 field entries differ, 0 surface values differ; Newton steps 5 vs 5, inner iterations 565 vs 565, restarts 0 vs 0; solver-axi outer measure 1.075e-12, balance 3.182e-12, uptake 384567026709.5756; BIT FOR BIT
+(b) constant alphaHK 0.1, my growth path's first solve vs solveSteady (solvePcg): 0 of 24564 field entries differ; iterations 231 vs 231, restarts 0 vs 0; solver-axi measure 8.699e-13, balance 7.684e-12, uptake 293496076759.5535; BIT FOR BIT
+    second route (crystalConductances at 0.1 + operatorFromCrystal) vs assembleOperator: diag 0, rhs 0, crystalG 0, off-diagonals 0 entries differ; its solvePcg field differs in 0 entries; boundary cells 60; IDENTICAL
+selftest-ext: all checks pass

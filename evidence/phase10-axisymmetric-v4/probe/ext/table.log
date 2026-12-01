@@ -1,0 +1,126 @@
+V4 probe extension: tables (scratch, not evidence). Case: -5 C, 101325 Pa, sigma_inf 0.01, M1 (core, unchanged), start cylinder r 2 um and
+half-length 4 um by cell-centre fill, uniform core 6.4 x 10.4 um, stretched to 1200 um in r and z with a monopole on both outer faces,
+exact event stepping to 8 s with a 4 s readout taken without changing the trajectory. Measures as the probe: H_i top edge of column i's
+highest filled cell plus h times the fill of the cell above; L = max H_i; H0 = H_0; D = L - H0; R0 outer edge of row 0 plus h times the
+fill beyond; Rmax = max over rows; V both halves, completed plus partial. End face (completed cells only): centre = the cell above column
+0's highest filled cell; corner = the cell above the highest filled row at its largest radius (on a hollow, the rim top's outer cell).
+Core margin = core edge minus the outer edge of the farthest filled or partly filled cell (the brief's check 13 asks for 3 um at 8 s).
+
+=== implementation checks
+=== h 0.4 um: grid 75 x 85 = 6375 cells, core 16 x 26, start cylinder 50 cells (5 x 10 expected 50)
+(a) uniform-facet basal, my growth path's first solve vs solveSteady (Newton): 0 of 6375 field entries differ, 0 surface values differ; Newton steps 5 vs 5, inner iterations 271 vs 271, restarts 0 vs 0; solver-axi outer measure 9.146e-13, balance 1.786e-10, uptake 380776883361.0064; BIT FOR BIT
+(b) constant alphaHK 0.1, my growth path's first solve vs solveSteady (solvePcg): 0 of 6375 field entries differ; iterations 116 vs 116, restarts 0 vs 0; solver-axi measure 8.180e-13, balance 8.920e-13, uptake 286959295653.32745; BIT FOR BIT
+    second route (crystalConductances at 0.1 + operatorFromCrystal) vs assembleOperator: diag 0, rhs 0, crystalG 0, off-diagonals 0 entries differ; its solvePcg field differs in 0 entries; boundary cells 15; IDENTICAL
+=== h 0.2 um: grid 99 x 119 = 11781 cells, core 32 x 52, start cylinder 200 cells (10 x 20 expected 200)
+(a) uniform-facet basal, my growth path's first solve vs solveSteady (Newton): 0 of 11781 field entries differ, 0 surface values differ; Newton steps 5 vs 5, inner iterations 386 vs 386, restarts 0 vs 0; solver-axi outer measure 8.208e-13, balance 2.204e-11, uptake 383372783037.27; BIT FOR BIT
+(b) constant alphaHK 0.1, my growth path's first solve vs solveSteady (solvePcg): 0 of 11781 field entries differ; iterations 153 vs 153, restarts 0 vs 0; solver-axi measure 6.873e-13, balance 1.508e-11, uptake 291220563758.9464; BIT FOR BIT
+    second route (crystalConductances at 0.1 + operatorFromCrystal) vs assembleOperator: diag 0, rhs 0, crystalG 0, off-diagonals 0 entries differ; its solvePcg field differs in 0 entries; boundary cells 30; IDENTICAL
+=== h 0.1 um: grid 138 x 178 = 24564 cells, core 64 x 104, start cylinder 800 cells (20 x 40 expected 800)
+(a) uniform-facet basal, my growth path's first solve vs solveSteady (Newton): 0 of 24564 field entries differ, 0 surface values differ; Newton steps 5 vs 5, inner iterations 565 vs 565, restarts 0 vs 0; solver-axi outer measure 1.075e-12, balance 3.182e-12, uptake 384567026709.5756; BIT FOR BIT
+(b) constant alphaHK 0.1, my growth path's first solve vs solveSteady (solvePcg): 0 of 24564 field entries differ; iterations 231 vs 231, restarts 0 vs 0; solver-axi measure 8.699e-13, balance 7.684e-12, uptake 293496076759.5535; BIT FOR BIT
+    second route (crystalConductances at 0.1 + operatorFromCrystal) vs assembleOperator: diag 0, rhs 0, crystalG 0, off-diagonals 0 entries differ; its solvePcg field differs in 0 entries; boundary cells 60; IDENTICAL
+selftest-ext: all checks pass
+h 0.4 um, 8 s end vs h0.4-s1-t8-K1.json: L 5.943595 um, D 1.023556 um, R0 2.951378 um, V 320.920028 um3, solves 44; IDENTICAL (shape, counts, maxima, ledger)
+h 0.4 um, 4 s readout vs h0.4-s1-t4-K1.json: L 5.131608 um, D 0.516461 um, R0 2.509983 um, V 199.061540 um3, solves 20; IDENTICAL (shape, counts, maxima, ledger)
+h 0.2 um, 8 s end vs h0.2-s1-t8-K1.json: L 6.223605 um, D 1.384574 um, R0 2.993023 um, V 333.617628 um3, solves 202; IDENTICAL (shape, counts, maxima, ledger)
+h 0.2 um, 4 s readout vs h0.2-s1-t4-K1.json: L 5.218512 um, D 0.637558 um, R0 2.523291 um, V 203.295677 um3, solves 84; IDENTICAL (shape, counts, maxima, ledger)
+crosscheck uniform-facet h 0.4 um to 8 s: my completion events 45 (status reached, solves 46, completed cells 45); growCrystal events 46 (status reached, to radius factor 1.500722, time to target 8.028004801427388); mismatched events before t_end: 0; growCrystal's event 45 starts at my last completion time: true (its step passes t_end: true); wall: mine 1.2 s, growCrystal 1.2 s
+crosscheck uniform-facet h 0.2 um to 8 s: my completion events 201 (status reached, solves 202, completed cells 201); growCrystal events 202 (status reached, to radius factor 1.517667, time to target 8.027833660650792); mismatched events before t_end: 0; growCrystal's event 201 starts at my last completion time: true (its step passes t_end: true); wall: mine 11.1 s, growCrystal 11.1 s
+crosscheck uniform-facet h 0.1 um to 8 s: my completion events 846 (status reached, solves 847, completed cells 846); growCrystal events 848 (status reached, to radius factor 1.527517, time to target 8.027506171020478); mismatched events before t_end: 0; growCrystal's event 846 starts at my last completion time: true (its step passes t_end: true); wall: mine 135.4 s, growCrystal 128.3 s
+crosscheck constant h 0.4 um to 8 s: my completion events 33 (status reached, solves 34, completed cells 33); growCrystal events 34 (status reached, to radius factor 1.399275, time to target 8.031697129245066); mismatched events before t_end: 0; growCrystal's event 33 starts at my last completion time: true (its step passes t_end: true); wall: mine 0.4 s, growCrystal 0.4 s
+crosscheck constant h 0.2 um to 8 s: my completion events 158 (status reached, solves 159, completed cells 158); growCrystal events 159 (status reached, to radius factor 1.416325, time to target 8.031047246059236); mismatched events before t_end: 0; growCrystal's event 158 starts at my last completion time: true (its step passes t_end: true); wall: mine 4.9 s, growCrystal 4.9 s
+crosscheck constant h 0.1 um to 8 s: my completion events 686 (status reached, solves 687, completed cells 686); growCrystal events 688 (status reached, to radius factor 1.425444, time to target 8.030577768568484); mismatched events before t_end: 0; growCrystal's event 686 starts at my last completion time: true (its step passes t_end: true); wall: mine 64.2 s, growCrystal 69.3 s
+
+=== uniform-facet basal M1, window F everywhere (v4u): t = 4 s (sigma_inf 1%, -5 C, 101325 Pa, M1, start r 2 um / half-length 4 um, exact event stepping)
+h(um) cells(n) core     solves compl Newton(max)   PCG-it rst  wall(s) ms/solve  L(um)   H0(um)  D(um)   R0(um)  Rmax(um) V(um3)   D/h    maxOuter  maxBal    ledger     nonPos minSigmaP status
+ 0.40    6375  16x26       19    18       76(5)     4186   0      0.5     26.4  4.9299  4.5455  0.3844  2.5576  2.8877   207.00   0.96  9.96e-13  2.42e-10  -4.90e-16      0  0.0675%  reached
+ 0.20   11781  32x52       91    90      361(5)    23971   0      5.1     54.8  4.9620  4.5013  0.4606  2.5616  2.9785   211.69   2.30  2.21e-12  1.14e-10  -1.23e-15      0  0.0619%  reached
+ 0.10   24564  64x104     406   405     1326(5)   131894   0     59.1    144.1  4.9767  4.4808  0.4958  2.5613  3.0304   214.46   4.96  9.80e-12  3.08e-10  -3.68e-15      0  0.0617%  reached
+  0.4 -> 0.2 um, (fine - coarse)/fine: L 0.65%, R0 0.16%, Rmax 3.05%, D 16.55%, V 2.22%, H0 -0.98%
+  0.4 -> 0.2 um, growth-relative (fine - coarse)/(fine - start): (L - 4 um) 3.34%, (R0 - 2 um) 0.72%
+  0.4 -> 0.2 um, increments (fine - coarse): L +0.0321 um, R0 +0.0040 um, Rmax +0.0908 um, D +0.0762 um, V +4.69 um3, H0 -0.0441 um
+  0.2 -> 0.1 um, (fine - coarse)/fine: L 0.30%, R0 -0.01%, Rmax 1.72%, D 7.10%, V 1.29%, H0 -0.46%
+  0.2 -> 0.1 um, growth-relative (fine - coarse)/(fine - start): (L - 4 um) 1.51%, (R0 - 2 um) -0.05%
+  0.2 -> 0.1 um, increments (fine - coarse): L +0.0147 um, R0 -0.0003 um, Rmax +0.0520 um, D +0.0352 um, V +2.77 um3, H0 -0.0205 um
+  observed order over 0.4, 0.2, 0.1 um: L 1.13, R0 sign change, Rmax 0.80, D 1.11, V 0.76, H0 1.11
+  h 0.4 um end face: centre (0,11) s 0.0785% [cell value 0.1098%, F 1.000]; corner (4,12) s 0.1186% [cell value 0.1813%, F 1.151]; corner/centre 1.510; top layer 1 cells (i 4..4, 0.40 um); completed-cell hollow 1 cells; core margin r 3.20 um, z 5.20 um
+  h 0.2 um end face: centre (0,22) s 0.0735% [cell value 0.0869%, F 1.000]; corner (11,24) s 0.1235% [cell value 0.1540%, F 1.278]; corner/centre 1.681; top layer 4 cells (i 8..11, 0.80 um); completed-cell hollow 2 cells; core margin r 3.40 um, z 5.40 um
+  h 0.1 um end face: centre (0,44) s 0.0702% [cell value 0.0763%, F 1.000]; corner (23,49) s 0.1173% [cell value 0.1325%, F 1.167]; corner/centre 1.671; top layer 6 cells (i 18..23, 0.60 um); completed-cell hollow 5 cells; core margin r 3.30 um, z 5.40 um
+
+=== uniform-facet basal M1, window F everywhere (v4u): t = 8 s (sigma_inf 1%, -5 C, 101325 Pa, M1, start r 2 um / half-length 4 um, exact event stepping)
+h(um) cells(n) core     solves compl Newton(max)   PCG-it rst  wall(s) ms/solve  L(um)   H0(um)  D(um)   R0(um)  Rmax(um) V(um3)   D/h    maxOuter  maxBal    ledger     nonPos minSigmaP status
+ 0.40    6375  16x26       46    45      182(5)     9921   0      1.2     25.2  5.6650  4.8290  0.8359  3.0080  3.6304   338.77   2.09  5.43e-12  2.42e-10  -4.90e-16      0  0.0531%  reached
+ 0.20   11781  32x52      202   201      778(5)    51920   0     11.0     53.5  5.6806  4.7799  0.9006  3.0039  3.7633   350.37   4.50  9.96e-12  1.99e-10  -4.41e-15      0  0.0547%  reached
+ 0.10   24564  64x104     847   846     2765(5)   267716   0    123.4    144.3  5.6935  4.7495  0.9441  2.9999  3.8578   357.24   9.44  9.84e-12  4.24e-10  -1.47e-15      0  0.0454%  reached
+  0.4 -> 0.2 um, (fine - coarse)/fine: L 0.27%, R0 -0.14%, Rmax 3.53%, D 7.18%, V 3.31%, H0 -1.03%
+  0.4 -> 0.2 um, growth-relative (fine - coarse)/(fine - start): (L - 4 um) 0.93%, (R0 - 2 um) -0.41%
+  0.4 -> 0.2 um, increments (fine - coarse): L +0.0156 um, R0 -0.0041 um, Rmax +0.1328 um, D +0.0647 um, V +11.61 um3, H0 -0.0491 um
+  0.2 -> 0.1 um, (fine - coarse)/fine: L 0.23%, R0 -0.13%, Rmax 2.45%, D 4.60%, V 1.92%, H0 -0.64%
+  0.2 -> 0.1 um, growth-relative (fine - coarse)/(fine - start): (L - 4 um) 0.77%, (R0 - 2 um) -0.40%
+  0.2 -> 0.1 um, increments (fine - coarse): L +0.0130 um, R0 -0.0040 um, Rmax +0.0945 um, D +0.0435 um, V +6.87 um3, H0 -0.0305 um
+  observed order over 0.4, 0.2, 0.1 um: L 0.26, R0 0.05, Rmax 0.49, D 0.57, V 0.76, H0 0.69
+  h 0.4 um end face: centre (0,12) s 0.0634% [cell value 0.0797%, F 1.151]; corner (4,14) s 0.1058% [cell value 0.1564%, F 1.151]; corner/centre 1.667; top layer 1 cells (i 4..4, 0.40 um); completed-cell hollow 2 cells; core margin r 2.40 um, z 4.40 um (UNDER 3 um)
+  h 0.2 um end face: centre (0,23) s 0.0557% [cell value 0.0623%, F 1.000]; corner (11,28) s 0.1050% [cell value 0.1296%, F 1.167]; corner/centre 1.886; top layer 3 cells (i 9..11, 0.60 um); completed-cell hollow 5 cells; core margin r 2.60 um, z 4.60 um (UNDER 3 um)
+  h 0.1 um end face: centre (0,47) s 0.0571% [cell value 0.0607%, F 1.000]; corner (26,56) s 0.1030% [cell value 0.1148%, F 1.167]; corner/centre 1.802; top layer 8 cells (i 19..26, 0.80 um); completed-cell hollow 9 cells; core margin r 2.50 um, z 4.70 um (UNDER 3 um)
+  v4u h 0.4 um hollow timing (per-solve samples at the start of each step): first D > 0 at 1.593 s, first D >= h at 4.210 s, first completed-cell hollow at 1.593 s; D <= 0 again after that: never; D > 0 in 45 of 46 samples; first D >= 0.1 um at 1.593 s, >= 0.2 um at 2.190 s, >= 0.4 um at 4.210 s, >= 0.8 um at 7.848 s
+  v4u h 0.2 um hollow timing (per-solve samples at the start of each step): first D > 0 at 0.720 s, first D >= h at 1.820 s, first completed-cell hollow at 0.720 s; D <= 0 again after that: never; D > 0 in 201 of 202 samples; first D >= 0.1 um at 0.833 s, >= 0.2 um at 1.820 s, >= 0.4 um at 3.450 s, >= 0.8 um at 7.218 s
+  v4u h 0.1 um hollow timing (per-solve samples at the start of each step): first D > 0 at 0.338 s, first D >= h at 0.776 s, first completed-cell hollow at 0.338 s; D <= 0 again after that: never; D > 0 in 846 of 847 samples; first D >= 0.1 um at 0.776 s, >= 0.2 um at 1.508 s, >= 0.4 um at 3.194 s, >= 0.8 um at 6.721 s
+
+=== constant alphaHK 0.1, window F (v4k): t = 4 s (sigma_inf 1%, -5 C, 101325 Pa, M1, start r 2 um / half-length 4 um, exact event stepping)
+h(um) cells(n) core     solves compl Newton(max)   PCG-it rst  wall(s) ms/solve  L(um)   H0(um)  D(um)   R0(um)  Rmax(um) V(um3)   D/h    maxOuter  maxBal    ledger     nonPos minSigmaP status
+ 0.40    6375  16x26       16    15         n/a     1734   0      0.2     12.2  4.6265  4.5967  0.0298  2.4950  2.5737   178.66   0.07  9.76e-13  5.50e-12    0.00e+0      0  0.2039%  reached
+ 0.20   11781  32x52       71    70         n/a    10021   0      2.0     27.7  4.6346  4.5525  0.0822  2.5038  2.6151   182.95   0.41  9.82e-13  2.54e-11  -4.90e-16      0  0.2032%  reached
+ 0.10   24564  64x104     339   338         n/a    70188  16     29.3     85.0  4.6447  4.5364  0.1083  2.5062  2.6396   185.42   1.08  9.99e-13  2.93e-11  -1.72e-15      0  0.2095%  reached
+  0.4 -> 0.2 um, (fine - coarse)/fine: L 0.18%, R0 0.35%, Rmax 1.58%, D 63.77%, V 2.34%, H0 -0.97%
+  0.4 -> 0.2 um, growth-relative (fine - coarse)/(fine - start): (L - 4 um) 1.29%, (R0 - 2 um) 1.74%
+  0.4 -> 0.2 um, increments (fine - coarse): L +0.0082 um, R0 +0.0088 um, Rmax +0.0414 um, D +0.0524 um, V +4.29 um3, H0 -0.0442 um
+  0.2 -> 0.1 um, (fine - coarse)/fine: L 0.22%, R0 0.10%, Rmax 0.93%, D 24.14%, V 1.33%, H0 -0.35%
+  0.2 -> 0.1 um, growth-relative (fine - coarse)/(fine - start): (L - 4 um) 1.56%, (R0 - 2 um) 0.48%
+  0.2 -> 0.1 um, increments (fine - coarse): L +0.0101 um, R0 +0.0024 um, Rmax +0.0245 um, D +0.0261 um, V +2.47 um3, H0 -0.0161 um
+  observed order over 0.4, 0.2, 0.1 um: L -0.30, R0 1.84, Rmax 0.76, D 1.00, V 0.80, H0 1.46
+  h 0.4 um end face: centre (0,11) s 0.2784% [cell value 0.3174%, F 1.000]; corner (4,11) s 0.3438% [cell value 0.3814%, F 1.278]; corner/centre 1.235; top layer 5 cells (i 0..4, 2.00 um); completed-cell hollow 0 cells; core margin r 3.60 um, z 5.60 um
+  h 0.2 um end face: centre (0,22) s 0.2473% [cell value 0.2647%, F 1.000]; corner (8,23) s 0.3252% [cell value 0.3447%, F 1.167]; corner/centre 1.315; top layer 4 cells (i 5..8, 0.80 um); completed-cell hollow 1 cells; core margin r 3.60 um, z 5.60 um
+  h 0.1 um end face: centre (0,45) s 0.2472% [cell value 0.2558%, F 1.000]; corner (20,46) s 0.3236% [cell value 0.3333%, F 1.167]; corner/centre 1.309; top layer 8 cells (i 13..20, 0.80 um); completed-cell hollow 1 cells; core margin r 3.70 um, z 5.70 um
+
+=== constant alphaHK 0.1, window F (v4k): t = 8 s (sigma_inf 1%, -5 C, 101325 Pa, M1, start r 2 um / half-length 4 um, exact event stepping)
+h(um) cells(n) core     solves compl Newton(max)   PCG-it rst  wall(s) ms/solve  L(um)   H0(um)  D(um)   R0(um)  Rmax(um) V(um3)   D/h    maxOuter  maxBal    ledger     nonPos minSigmaP status
+ 0.40    6375  16x26       34    33         n/a     3671   0      0.4     11.5  5.1730  5.1258  0.0472  2.9363  3.0844   274.60   0.12  9.76e-13  5.50e-12  -4.90e-16      0  0.1787%  reached
+ 0.20   11781  32x52      159   158         n/a    22223   0      4.7     28.4  5.1798  5.0171  0.1627  2.9461  3.1531   284.76   0.81  9.98e-13  2.72e-11  -1.96e-15      0  0.1731%  reached
+ 0.10   24564  64x104     687   686         n/a   140486  26     58.3     83.5  5.1960  4.9875  0.2085  2.9486  3.1948   290.30   2.08  9.99e-13  2.93e-11  -1.13e-14      0  0.1871%  reached
+  0.4 -> 0.2 um, (fine - coarse)/fine: L 0.13%, R0 0.33%, Rmax 2.18%, D 70.99%, V 3.57%, H0 -2.17%
+  0.4 -> 0.2 um, growth-relative (fine - coarse)/(fine - start): (L - 4 um) 0.58%, (R0 - 2 um) 1.04%
+  0.4 -> 0.2 um, increments (fine - coarse): L +0.0068 um, R0 +0.0098 um, Rmax +0.0687 um, D +0.1155 um, V +10.16 um3, H0 -0.1087 um
+  0.2 -> 0.1 um, (fine - coarse)/fine: L 0.31%, R0 0.08%, Rmax 1.31%, D 21.99%, V 1.91%, H0 -0.59%
+  0.2 -> 0.1 um, growth-relative (fine - coarse)/(fine - start): (L - 4 um) 1.35%, (R0 - 2 um) 0.26%
+  0.2 -> 0.1 um, increments (fine - coarse): L +0.0162 um, R0 +0.0025 um, Rmax +0.0417 um, D +0.0458 um, V +5.54 um3, H0 -0.0296 um
+  observed order over 0.4, 0.2, 0.1 um: L -1.25, R0 1.97, Rmax 0.72, D 1.33, V 0.88, H0 1.87
+  h 0.4 um end face: centre (0,12) s 0.2448% [cell value 0.2791%, F 1.000]; corner (5,12) s 0.3156% [cell value 0.3502%, F 1.278]; corner/centre 1.289; top layer 6 cells (i 0..5, 2.40 um); completed-cell hollow 0 cells; core margin r 3.20 um, z 5.20 um
+  h 0.2 um end face: centre (0,25) s 0.2335% [cell value 0.2499%, F 1.000]; corner (11,25) s 0.3041% [cell value 0.3207%, F 1.278]; corner/centre 1.302; top layer 12 cells (i 0..11, 2.40 um); completed-cell hollow 0 cells; core margin r 3.20 um, z 5.20 um
+  h 0.1 um end face: centre (0,49) s 0.2055% [cell value 0.2126%, F 1.000]; corner (23,51) s 0.2913% [cell value 0.3001%, F 1.167]; corner/centre 1.418; top layer 11 cells (i 13..23, 1.10 um); completed-cell hollow 2 cells; core margin r 3.20 um, z 5.20 um
+  v4k h 0.4 um hollow timing (per-solve samples at the start of each step): first D > 0 at 2.480 s, first D >= h at never, first completed-cell hollow at 2.480 s; D <= 0 again after that: never; D > 0 in 33 of 34 samples; first D >= 0.1 um at never, >= 0.2 um at never, >= 0.4 um at never, >= 0.8 um at never
+  v4k h 0.2 um hollow timing (per-solve samples at the start of each step): first D > 0 at 1.176 s, first D >= h at never, first completed-cell hollow at 1.176 s; D <= 0 again after that: never; D > 0 in 158 of 159 samples; first D >= 0.1 um at 5.156 s, >= 0.2 um at never, >= 0.4 um at never, >= 0.8 um at never
+  v4k h 0.1 um hollow timing (per-solve samples at the start of each step): first D > 0 at 0.563 s, first D >= h at 3.683 s, first completed-cell hollow at 0.563 s; D <= 0 again after that: never; D > 0 in 686 of 687 samples; first D >= 0.1 um at 3.683 s, >= 0.2 um at 7.682 s, >= 0.4 um at never, >= 0.8 um at never
+
+=== the three arms side by side (top-terrace: the probe's exact runs; v4u and v4k: this extension)
+  t 4 s, h 0.4 um: top-terrace L 5.1316 D 0.5165 R0 2.5100 Rmax 2.6119 V 199.06 | uniform-facet L 4.9299 D 0.3844 R0 2.5576 Rmax 2.8877 V 207.00 | constant L 4.6265 D 0.0298 R0 2.4950 Rmax 2.5737 V 178.66
+  t 4 s, h 0.2 um: top-terrace L 5.2185 D 0.6376 R0 2.5233 Rmax 2.5969 V 203.30 | uniform-facet L 4.9620 D 0.4606 R0 2.5616 Rmax 2.9785 V 211.69 | constant L 4.6346 D 0.0822 R0 2.5038 Rmax 2.6151 V 182.95
+  t 4 s, h 0.1 um: top-terrace L 5.3887 D 0.8447 R0 2.5440 Rmax 2.5906 V 206.98 | uniform-facet L 4.9767 D 0.4958 R0 2.5613 Rmax 3.0304 V 214.46 | constant L 4.6447 D 0.1083 R0 2.5062 Rmax 2.6396 V 185.42
+  t 8 s, h 0.4 um: top-terrace L 5.9436 D 1.0236 R0 2.9514 Rmax 3.0593 V 320.92 | uniform-facet L 5.6650 D 0.8359 R0 3.0080 Rmax 3.6304 V 338.77 | constant L 5.1730 D 0.0472 R0 2.9363 Rmax 3.0844 V 274.60
+  t 8 s, h 0.2 um: top-terrace L 6.2236 D 1.3846 R0 2.9930 Rmax 3.0560 V 333.62 | uniform-facet L 5.6806 D 0.9006 R0 3.0039 Rmax 3.7633 V 350.37 | constant L 5.1798 D 0.1627 R0 2.9461 Rmax 3.1531 V 284.76
+  t 8 s, h 0.1 um: top-terrace L 6.5880 D 1.8461 R0 3.0166 Rmax 3.0637 V 343.32 | uniform-facet L 5.6935 D 0.9441 R0 2.9999 Rmax 3.8578 V 357.24 | constant L 5.1960 D 0.2085 R0 2.9486 Rmax 3.1948 V 290.30
+
+=== diagnostic: v4u with core 8.0 x 12.0 um (extent 1200 um unchanged) against the 6.4 x 10.4 um rows, (large - small)/large
+  t 4 s, h 0.4 um: L 0.00%, R0 0.00%, Rmax 0.00%, D 0.02%, V 0.01%, H0 0.00%; large-core L 4.9300 D 0.3845 R0 2.5577 Rmax 2.8878; its core margin r 4.80 um, z 6.80 um; solves 19 vs 19
+  t 4 s, h 0.2 um: L 0.00%, R0 0.00%, Rmax 0.00%, D 0.01%, V 0.01%, H0 0.00%; large-core L 4.9620 D 0.4607 R0 2.5617 Rmax 2.9786; its core margin r 5.00 um, z 7.00 um; solves 91 vs 91
+  t 4 s, h 0.1 um: L 0.00%, R0 0.00%, Rmax 0.00%, D 0.01%, V 0.01%, H0 0.00%; large-core L 4.9767 D 0.4959 R0 2.5614 Rmax 3.0305; its core margin r 4.90 um, z 7.00 um; solves 406 vs 406
+  t 8 s, h 0.4 um: L 0.00%, R0 0.01%, Rmax 0.01%, D 0.02%, V 0.02%, H0 0.00%; large-core L 5.6651 D 0.8360 R0 3.0082 Rmax 3.6307; its core margin r 4.00 um, z 6.00 um; solves 46 vs 46
+  t 8 s, h 0.2 um: L 0.00%, R0 0.00%, Rmax 0.01%, D 0.01%, V 0.01%, H0 0.00%; large-core L 5.6807 D 0.9007 R0 3.0040 Rmax 3.7635; its core margin r 4.20 um, z 6.20 um; solves 202 vs 202
+  t 8 s, h 0.1 um: L 0.00%, R0 0.00%, Rmax 0.00%, D 0.01%, V 0.01%, H0 0.00%; large-core L 5.6936 D 0.9441 R0 3.0001 Rmax 3.8580; its core margin r 4.10 um, z 6.30 um; solves 848 vs 847
+
+=== costs (this host, Node v24.13.1; non-transferable, Rule 11)
+  v4u-0p4: to 4 s 0.5 s (19 solves), to 8 s 1.2 s (46 solves, mean 25.2 ms per solve, 9921 PCG iterations, 216 per solve)
+  v4u-0p2: to 4 s 5.1 s (91 solves), to 8 s 11.0 s (202 solves, mean 53.5 ms per solve, 51920 PCG iterations, 257 per solve)
+  v4u-0p1: to 4 s 59.1 s (406 solves), to 8 s 123.4 s (847 solves, mean 144.3 ms per solve, 267716 PCG iterations, 316 per solve)
+  v4k-0p4: to 4 s 0.2 s (16 solves), to 8 s 0.4 s (34 solves, mean 11.5 ms per solve, 3671 PCG iterations, 108 per solve)
+  v4k-0p2: to 4 s 2.0 s (71 solves), to 8 s 4.7 s (159 solves, mean 28.4 ms per solve, 22223 PCG iterations, 140 per solve)
+  v4k-0p1: to 4 s 29.3 s (339 solves), to 8 s 58.3 s (687 solves, mean 83.5 ms per solve, 140486 PCG iterations, 204 per solve)

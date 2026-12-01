@@ -1,0 +1,48 @@
+﻿V4 probe run: h 0.4 um, sigma_inf 0.01, t_end 8 s, K 1, start r 2 um, half-length 4 um
+status reached; t 8 s; grid 75 x 85 = 6375 cells (core 16 x 26); solves 44, completed cells 43, Newton steps 166 (max 5), PCG iterations 9036, restarts 0; wall 1.1 s (mean solve 23.6 ms)
+half-length 5.9436 um (rim column 5), axis height 4.9200 um, hollow depth 1.0236 um, equator radius 2.9514 um, max radius 3.0593 um, volume 320.9200 um3
+ledger imbalance -1.471e-15, credits 0.000e+0 of start; max outer measure 4.116e-12, max balance 2.903e-10; nonPositive 0
+law switches 34 (facet->one 34, one->facet 0); completed by law [one, basal, prism] [37,4,2], by class [-, bUp, bDown, pOut, pIn, kink, concave] [0,4,0,2,0,37,0]; one-cell rim cells 0, one-cell plate cells 0; F kink [1.054, 1.414] other [1.000, 1.413]
+H profile (um): 4.920 4.983 5.258 5.641 5.891 5.944 5.780
+R profile (um): 2.951 2.953 2.956 2.961 2.968 2.978 2.991 3.010 3.034 3.056 3.059 3.045 3.006 2.900
+classes at the last solve (B/P top terrace with facet law; b/p/k/c coefficient one)
+  16 ..........
+  15 ..........
+  14 ...BBBB...
+  13 ..k####P..
+  12 bk#####P..
+  11 #######P..
+  10 #######P..
+   9 #######P..
+   8 #######P..
+   7 #######P..
+   6 #######P..
+   5 #######P..
+   4 #######P..
+   3 #######P..
+   2 #######P..
+   1 #######P..
+   0 #######P..
+     0           (i rightward from the axis, j upward from the mirror plane)
+
+fills at t_end (# ice, digit = floor(10 f), . empty)
+  16 ..........
+  15 ..........
+  14 ...1784...
+  13 ..1####2..
+  12 34#####5..
+  11 #######6..
+  10 #######6..
+   9 #######6..
+   8 #######5..
+   7 #######5..
+   6 #######4..
+   5 #######4..
+   4 #######4..
+   3 #######4..
+   2 #######3..
+   1 #######3..
+   0 #######3..
+
+terrace surface values at the last solve: P(7,0) 0.1885%, P(7,1) 0.1886%, P(7,2) 0.1889%, P(7,3) 0.1892%, P(7,4) 0.1898%, P(7,5) 0.1905%, P(7,6) 0.1914%, P(7,7) 0.1925%, P(7,8) 0.1940%, P(7,9) 0.1959%, P(7,10) 0.1985%, P(7,11) 0.2020%, P(7,12) 0.2073%, P(7,13) 0.2160%, B(3,14) 0.0890%, B(4,14) 0.0939%, B(5,14) 0.1026%, B(6,14) 0.1205%
+

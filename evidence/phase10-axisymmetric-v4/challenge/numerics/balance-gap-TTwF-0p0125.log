@@ -1,0 +1,16 @@
+TT-wF h 0.0125 um (start body): n 564224, boundary 480
+  iterate 0: m 1.000e+0 bal_out 1.0000e+0 | plainSum/U: Picard 1.0000e+0, Newton system 1.0000e+0 | gap bal_out - Newton 0.000e+0 | outer test false
+     inner: iterations 547, restarts 0, exit plainSum/U 1.3987e-4
+  iterate 1: m 1.416e-1 bal_out 6.1389e-1 | plainSum/U: Picard 6.1389e-1, Newton system 6.1389e-1 | gap bal_out - Newton 4.060e-10 | outer test false
+     inner: iterations 585, restarts 0, exit plainSum/U 6.2502e-5
+  iterate 2: m 1.969e-2 bal_out 1.2911e-1 | plainSum/U: Picard 1.2911e-1, Newton system 1.2911e-1 | gap bal_out - Newton 9.385e-10 | outer test false
+     inner: iterations 604, restarts 0, exit plainSum/U 2.4477e-5
+  iterate 3: m 6.213e-4 bal_out 4.2096e-3 | plainSum/U: Picard 4.2096e-3, Newton system 4.2096e-3 | gap bal_out - Newton 9.659e-10 | outer test false
+     inner: iterations 612, restarts 0, exit plainSum/U 8.6869e-7
+  iterate 4: m 9.798e-7 bal_out 3.9422e-6 | plainSum/U: Picard 3.9410e-6, Newton system 3.9410e-6 | gap bal_out - Newton 1.164e-9 | outer test false
+     inner: iterations 654, restarts 0, exit plainSum/U 3.8794e-9
+  iterate 5: m 9.196e-10 bal_out 4.9968e-9 | plainSum/U: Picard 3.8851e-9, Newton system 3.8851e-9 | gap bal_out - Newton 1.112e-9 | outer test false
+     inner: iterations 652, restarts 1, exit plainSum/U 1.1426e-10
+  iterate 6: m 5.913e-13 bal_out 1.1101e-9 | plainSum/U: Picard 1.1425e-10, Newton system 1.1425e-10 | gap bal_out - Newton 9.958e-10 | outer test false
+     inner: iterations 0, restarts 0, exit plainSum/U 1.1425e-10
+     STALL: the inner solve returned at once and the outer test fails; Newton would repeat this until newton-step-limit

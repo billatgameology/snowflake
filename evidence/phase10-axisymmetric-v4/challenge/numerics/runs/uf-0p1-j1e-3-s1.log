@@ -1,0 +1,6 @@
+progress: solve 250, t 2.5617 s of 8, wall 40.9 s, boundary 69
+progress: solve 500, t 4.8541 s of 8, wall 81.1 s, boundary 77
+progress: solve 750, t 7.0796 s of 8, wall 119.9 s, boundary 86
+uniform-facet h 0.1 jitter 0.001 seed 1: status reached, solves 847, events 846, wall 134.5 s, maxOuter 9.908e-12, maxBal 4.312e-10, ledger -9.81e-16
+  4 s: L 4.976674 H0 4.480804 D 0.495870 R0 2.561299 Rmax 3.030224 V 214.4601 rim1 0 plate1 0
+  8 s: L 5.693636 H0 4.749554 D 0.944082 R0 3.000140 Rmax 3.857508 V 357.2317 rim1 0 plate1 0

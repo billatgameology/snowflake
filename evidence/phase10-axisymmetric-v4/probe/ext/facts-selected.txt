@@ -1,0 +1,212 @@
+self-test uniform-facet basal h 0.4 um, first solve on the start cylinder vs solveSteady | 0 of 6375 field entries differ (bit for bit) | table.log line 11
+self-test constant alphaHK 0.1 h 0.4 um, first solve on the start cylinder vs solveSteady | 0 of 6375 field entries differ (bit for bit) | table.log line 12
+self-test uniform-facet basal h 0.2 um, first solve on the start cylinder vs solveSteady | 0 of 11781 field entries differ (bit for bit) | table.log line 15
+self-test constant alphaHK 0.1 h 0.2 um, first solve on the start cylinder vs solveSteady | 0 of 11781 field entries differ (bit for bit) | table.log line 16
+self-test uniform-facet basal h 0.1 um, first solve on the start cylinder vs solveSteady | 0 of 24564 field entries differ (bit for bit) | table.log line 19
+self-test constant alphaHK 0.1 h 0.1 um, first solve on the start cylinder vs solveSteady | 0 of 24564 field entries differ (bit for bit) | table.log line 20
+trajectory cross-check vs growCrystal, uniform-facet h 0.4 um to 8 s | mismatched events = 0 | table.log line 27
+trajectory cross-check vs growCrystal, uniform-facet h 0.2 um to 8 s | mismatched events = 0 | table.log line 28
+trajectory cross-check vs growCrystal, uniform-facet h 0.1 um to 8 s | mismatched events = 0 | table.log line 29
+trajectory cross-check vs growCrystal, constant h 0.4 um to 8 s | mismatched events = 0 | table.log line 30
+trajectory cross-check vs growCrystal, constant h 0.2 um to 8 s | mismatched events = 0 | table.log line 31
+trajectory cross-check vs growCrystal, constant h 0.1 um to 8 s | mismatched events = 0 | table.log line 32
+v4u h 0.4 um at 4 s | L = 4.9299 um | table.log line 36
+v4u h 0.4 um at 4 s | H_0 = 4.5455 um | table.log line 36
+v4u h 0.4 um at 4 s | D = 0.3844 um | table.log line 36
+v4u h 0.4 um at 4 s | R0 = 2.5576 um | table.log line 36
+v4u h 0.4 um at 4 s | Rmax = 2.8877 um | table.log line 36
+v4u h 0.4 um at 4 s | V = 207.00 um3 (both halves) | table.log line 36
+v4u h 0.4 um at 4 s | solves = 19 | table.log line 36
+v4u h 0.4 um at 4 s | wall time = 0.5 s | table.log line 36
+v4u h 0.2 um at 4 s | L = 4.9620 um | table.log line 37
+v4u h 0.2 um at 4 s | H_0 = 4.5013 um | table.log line 37
+v4u h 0.2 um at 4 s | D = 0.4606 um | table.log line 37
+v4u h 0.2 um at 4 s | R0 = 2.5616 um | table.log line 37
+v4u h 0.2 um at 4 s | Rmax = 2.9785 um | table.log line 37
+v4u h 0.2 um at 4 s | V = 211.69 um3 (both halves) | table.log line 37
+v4u h 0.2 um at 4 s | solves = 91 | table.log line 37
+v4u h 0.2 um at 4 s | wall time = 5.1 s | table.log line 37
+v4u h 0.1 um at 4 s | L = 4.9767 um | table.log line 38
+v4u h 0.1 um at 4 s | H_0 = 4.4808 um | table.log line 38
+v4u h 0.1 um at 4 s | D = 0.4958 um | table.log line 38
+v4u h 0.1 um at 4 s | R0 = 2.5613 um | table.log line 38
+v4u h 0.1 um at 4 s | Rmax = 3.0304 um | table.log line 38
+v4u h 0.1 um at 4 s | V = 214.46 um3 (both halves) | table.log line 38
+v4u h 0.1 um at 4 s | solves = 406 | table.log line 38
+v4u h 0.1 um at 4 s | wall time = 59.1 s | table.log line 38
+v4u pair 0.4->0.2 um at 4 s | (fine - coarse)/fine L 0.65% | table.log line 39
+v4u pair 0.4->0.2 um at 4 s | (fine - coarse)/fine R0 0.16% | table.log line 39
+v4u pair 0.4->0.2 um at 4 s | (fine - coarse)/fine D 16.55% | table.log line 39
+v4u pair 0.2->0.1 um at 4 s | (fine - coarse)/fine L 0.30% | table.log line 42
+v4u pair 0.2->0.1 um at 4 s | (fine - coarse)/fine R0 -0.01% | table.log line 42
+v4u pair 0.2->0.1 um at 4 s | (fine - coarse)/fine D 7.10% | table.log line 42
+v4u h 0.4 um at 4 s, end face | surface value s at the end-face centre cell (0,11) = 0.0785% | table.log line 46
+v4u h 0.4 um at 4 s, end face | surface value s at the end-face corner cell (4,12) = 0.1186% | table.log line 46
+v4u h 0.2 um at 4 s, end face | surface value s at the end-face centre cell (0,22) = 0.0735% | table.log line 47
+v4u h 0.2 um at 4 s, end face | surface value s at the end-face corner cell (11,24) = 0.1235% | table.log line 47
+v4u h 0.1 um at 4 s, end face | surface value s at the end-face centre cell (0,44) = 0.0702% | table.log line 48
+v4u h 0.1 um at 4 s, end face | surface value s at the end-face corner cell (23,49) = 0.1173% | table.log line 48
+v4u h 0.4 um at 8 s | L = 5.6650 um | table.log line 52
+v4u h 0.4 um at 8 s | H_0 = 4.8290 um | table.log line 52
+v4u h 0.4 um at 8 s | D = 0.8359 um | table.log line 52
+v4u h 0.4 um at 8 s | R0 = 3.0080 um | table.log line 52
+v4u h 0.4 um at 8 s | Rmax = 3.6304 um | table.log line 52
+v4u h 0.4 um at 8 s | V = 338.77 um3 (both halves) | table.log line 52
+v4u h 0.4 um at 8 s | solves = 46 | table.log line 52
+v4u h 0.4 um at 8 s | largest Newton steps per solve = 5 | table.log line 52
+v4u h 0.4 um at 8 s | PCG iterations = 9921 | table.log line 52
+v4u h 0.4 um at 8 s | PCG restarts = 0 | table.log line 52
+v4u h 0.4 um at 8 s | wall time = 1.2 s | table.log line 52
+v4u h 0.4 um at 8 s | largest outer measure = 5.43e-12 (limit 1e-11, Newton outer test) | table.log line 52
+v4u h 0.4 um at 8 s | largest balance = 2.42e-10 (limit 1e-9) | table.log line 52
+v4u h 0.4 um at 8 s | ledger imbalance over the start volume = -4.90e-16 | table.log line 52
+v4u h 0.4 um at 8 s | non-positive cell values = 0 (smallest boundary-cell sigma_P 0.0531%) | table.log line 52
+v4u h 0.2 um at 8 s | L = 5.6806 um | table.log line 53
+v4u h 0.2 um at 8 s | H_0 = 4.7799 um | table.log line 53
+v4u h 0.2 um at 8 s | D = 0.9006 um | table.log line 53
+v4u h 0.2 um at 8 s | R0 = 3.0039 um | table.log line 53
+v4u h 0.2 um at 8 s | Rmax = 3.7633 um | table.log line 53
+v4u h 0.2 um at 8 s | V = 350.37 um3 (both halves) | table.log line 53
+v4u h 0.2 um at 8 s | solves = 202 | table.log line 53
+v4u h 0.2 um at 8 s | largest Newton steps per solve = 5 | table.log line 53
+v4u h 0.2 um at 8 s | PCG iterations = 51920 | table.log line 53
+v4u h 0.2 um at 8 s | PCG restarts = 0 | table.log line 53
+v4u h 0.2 um at 8 s | wall time = 11.0 s | table.log line 53
+v4u h 0.2 um at 8 s | largest outer measure = 9.96e-12 (limit 1e-11, Newton outer test) | table.log line 53
+v4u h 0.2 um at 8 s | largest balance = 1.99e-10 (limit 1e-9) | table.log line 53
+v4u h 0.2 um at 8 s | ledger imbalance over the start volume = -4.41e-15 | table.log line 53
+v4u h 0.2 um at 8 s | non-positive cell values = 0 (smallest boundary-cell sigma_P 0.0547%) | table.log line 53
+v4u h 0.1 um at 8 s | L = 5.6935 um | table.log line 54
+v4u h 0.1 um at 8 s | H_0 = 4.7495 um | table.log line 54
+v4u h 0.1 um at 8 s | D = 0.9441 um | table.log line 54
+v4u h 0.1 um at 8 s | R0 = 2.9999 um | table.log line 54
+v4u h 0.1 um at 8 s | Rmax = 3.8578 um | table.log line 54
+v4u h 0.1 um at 8 s | V = 357.24 um3 (both halves) | table.log line 54
+v4u h 0.1 um at 8 s | solves = 847 | table.log line 54
+v4u h 0.1 um at 8 s | largest Newton steps per solve = 5 | table.log line 54
+v4u h 0.1 um at 8 s | PCG iterations = 267716 | table.log line 54
+v4u h 0.1 um at 8 s | PCG restarts = 0 | table.log line 54
+v4u h 0.1 um at 8 s | wall time = 123.4 s | table.log line 54
+v4u h 0.1 um at 8 s | largest outer measure = 9.84e-12 (limit 1e-11, Newton outer test) | table.log line 54
+v4u h 0.1 um at 8 s | largest balance = 4.24e-10 (limit 1e-9) | table.log line 54
+v4u h 0.1 um at 8 s | ledger imbalance over the start volume = -1.47e-15 | table.log line 54
+v4u h 0.1 um at 8 s | non-positive cell values = 0 (smallest boundary-cell sigma_P 0.0454%) | table.log line 54
+v4u pair 0.4->0.2 um at 8 s | (fine - coarse)/fine L 0.27% | table.log line 55
+v4u pair 0.4->0.2 um at 8 s | (fine - coarse)/fine R0 -0.14% | table.log line 55
+v4u pair 0.4->0.2 um at 8 s | (fine - coarse)/fine D 7.18% | table.log line 55
+v4u pair 0.4->0.2 um at 8 s | increment D +0.0647 um | table.log line 57
+v4u pair 0.2->0.1 um at 8 s | (fine - coarse)/fine L 0.23% | table.log line 58
+v4u pair 0.2->0.1 um at 8 s | (fine - coarse)/fine R0 -0.13% | table.log line 58
+v4u pair 0.2->0.1 um at 8 s | (fine - coarse)/fine D 4.60% | table.log line 58
+v4u pair 0.2->0.1 um at 8 s | increment D +0.0435 um | table.log line 60
+v4u h 0.4 um at 8 s, end face | surface value s at the end-face centre cell (0,12) = 0.0634% | table.log line 62
+v4u h 0.4 um at 8 s, end face | surface value s at the end-face corner cell (4,14) = 0.1058% | table.log line 62
+v4u h 0.4 um at 8 s, end face | core margin in r = 2.40 um (z 4.40 um; check 13 asks 3 um at 8 s) | table.log line 62
+v4u h 0.2 um at 8 s, end face | surface value s at the end-face centre cell (0,23) = 0.0557% | table.log line 63
+v4u h 0.2 um at 8 s, end face | surface value s at the end-face corner cell (11,28) = 0.1050% | table.log line 63
+v4u h 0.2 um at 8 s, end face | core margin in r = 2.60 um (z 4.60 um; check 13 asks 3 um at 8 s) | table.log line 63
+v4u h 0.1 um at 8 s, end face | surface value s at the end-face centre cell (0,47) = 0.0571% | table.log line 64
+v4u h 0.1 um at 8 s, end face | surface value s at the end-face corner cell (26,56) = 0.1030% | table.log line 64
+v4u h 0.1 um at 8 s, end face | core margin in r = 2.50 um (z 4.70 um; check 13 asks 3 um at 8 s) | table.log line 64
+v4u h 0.4 um hollow timing | first D > 0 at t = 1.593 s | table.log line 65
+v4u h 0.4 um hollow timing | first D >= 0.4 um at t = 4.210 s | table.log line 65
+v4u h 0.2 um hollow timing | first D > 0 at t = 0.720 s | table.log line 66
+v4u h 0.2 um hollow timing | first D >= 0.4 um at t = 3.450 s | table.log line 66
+v4u h 0.1 um hollow timing | first D > 0 at t = 0.338 s | table.log line 67
+v4u h 0.1 um hollow timing | first D >= 0.4 um at t = 3.194 s | table.log line 67
+v4k h 0.4 um at 4 s | L = 4.6265 um | table.log line 71
+v4k h 0.4 um at 4 s | H_0 = 4.5967 um | table.log line 71
+v4k h 0.4 um at 4 s | D = 0.0298 um | table.log line 71
+v4k h 0.4 um at 4 s | R0 = 2.4950 um | table.log line 71
+v4k h 0.4 um at 4 s | Rmax = 2.5737 um | table.log line 71
+v4k h 0.4 um at 4 s | V = 178.66 um3 (both halves) | table.log line 71
+v4k h 0.4 um at 4 s | solves = 16 | table.log line 71
+v4k h 0.4 um at 4 s | wall time = 0.2 s | table.log line 71
+v4k h 0.2 um at 4 s | L = 4.6346 um | table.log line 72
+v4k h 0.2 um at 4 s | H_0 = 4.5525 um | table.log line 72
+v4k h 0.2 um at 4 s | D = 0.0822 um | table.log line 72
+v4k h 0.2 um at 4 s | R0 = 2.5038 um | table.log line 72
+v4k h 0.2 um at 4 s | Rmax = 2.6151 um | table.log line 72
+v4k h 0.2 um at 4 s | V = 182.95 um3 (both halves) | table.log line 72
+v4k h 0.2 um at 4 s | solves = 71 | table.log line 72
+v4k h 0.2 um at 4 s | wall time = 2.0 s | table.log line 72
+v4k h 0.1 um at 4 s | L = 4.6447 um | table.log line 73
+v4k h 0.1 um at 4 s | H_0 = 4.5364 um | table.log line 73
+v4k h 0.1 um at 4 s | D = 0.1083 um | table.log line 73
+v4k h 0.1 um at 4 s | R0 = 2.5062 um | table.log line 73
+v4k h 0.1 um at 4 s | Rmax = 2.6396 um | table.log line 73
+v4k h 0.1 um at 4 s | V = 185.42 um3 (both halves) | table.log line 73
+v4k h 0.1 um at 4 s | solves = 339 | table.log line 73
+v4k h 0.1 um at 4 s | wall time = 29.3 s | table.log line 73
+v4k pair 0.4->0.2 um at 4 s | (fine - coarse)/fine L 0.18% | table.log line 74
+v4k pair 0.4->0.2 um at 4 s | (fine - coarse)/fine R0 0.35% | table.log line 74
+v4k pair 0.4->0.2 um at 4 s | (fine - coarse)/fine D 63.77% | table.log line 74
+v4k pair 0.2->0.1 um at 4 s | (fine - coarse)/fine L 0.22% | table.log line 77
+v4k pair 0.2->0.1 um at 4 s | (fine - coarse)/fine R0 0.10% | table.log line 77
+v4k pair 0.2->0.1 um at 4 s | (fine - coarse)/fine D 24.14% | table.log line 77
+v4k h 0.4 um at 8 s | L = 5.1730 um | table.log line 87
+v4k h 0.4 um at 8 s | H_0 = 5.1258 um | table.log line 87
+v4k h 0.4 um at 8 s | D = 0.0472 um | table.log line 87
+v4k h 0.4 um at 8 s | R0 = 2.9363 um | table.log line 87
+v4k h 0.4 um at 8 s | Rmax = 3.0844 um | table.log line 87
+v4k h 0.4 um at 8 s | V = 274.60 um3 (both halves) | table.log line 87
+v4k h 0.4 um at 8 s | solves = 34 | table.log line 87
+v4k h 0.4 um at 8 s | PCG iterations = 3671 | table.log line 87
+v4k h 0.4 um at 8 s | PCG restarts = 0 | table.log line 87
+v4k h 0.4 um at 8 s | wall time = 0.4 s | table.log line 87
+v4k h 0.4 um at 8 s | largest outer measure = 9.76e-13 (limit 1e-12, solvePcg test) | table.log line 87
+v4k h 0.4 um at 8 s | largest balance = 5.50e-12 (limit 1e-9) | table.log line 87
+v4k h 0.4 um at 8 s | ledger imbalance over the start volume = -4.90e-16 | table.log line 87
+v4k h 0.4 um at 8 s | non-positive cell values = 0 (smallest boundary-cell sigma_P 0.1787%) | table.log line 87
+v4k h 0.2 um at 8 s | L = 5.1798 um | table.log line 88
+v4k h 0.2 um at 8 s | H_0 = 5.0171 um | table.log line 88
+v4k h 0.2 um at 8 s | D = 0.1627 um | table.log line 88
+v4k h 0.2 um at 8 s | R0 = 2.9461 um | table.log line 88
+v4k h 0.2 um at 8 s | Rmax = 3.1531 um | table.log line 88
+v4k h 0.2 um at 8 s | V = 284.76 um3 (both halves) | table.log line 88
+v4k h 0.2 um at 8 s | solves = 159 | table.log line 88
+v4k h 0.2 um at 8 s | PCG iterations = 22223 | table.log line 88
+v4k h 0.2 um at 8 s | PCG restarts = 0 | table.log line 88
+v4k h 0.2 um at 8 s | wall time = 4.7 s | table.log line 88
+v4k h 0.2 um at 8 s | largest outer measure = 9.98e-13 (limit 1e-12, solvePcg test) | table.log line 88
+v4k h 0.2 um at 8 s | largest balance = 2.72e-11 (limit 1e-9) | table.log line 88
+v4k h 0.2 um at 8 s | ledger imbalance over the start volume = -1.96e-15 | table.log line 88
+v4k h 0.2 um at 8 s | non-positive cell values = 0 (smallest boundary-cell sigma_P 0.1731%) | table.log line 88
+v4k h 0.1 um at 8 s | L = 5.1960 um | table.log line 89
+v4k h 0.1 um at 8 s | H_0 = 4.9875 um | table.log line 89
+v4k h 0.1 um at 8 s | D = 0.2085 um | table.log line 89
+v4k h 0.1 um at 8 s | R0 = 2.9486 um | table.log line 89
+v4k h 0.1 um at 8 s | Rmax = 3.1948 um | table.log line 89
+v4k h 0.1 um at 8 s | V = 290.30 um3 (both halves) | table.log line 89
+v4k h 0.1 um at 8 s | solves = 687 | table.log line 89
+v4k h 0.1 um at 8 s | PCG iterations = 140486 | table.log line 89
+v4k h 0.1 um at 8 s | PCG restarts = 26 | table.log line 89
+v4k h 0.1 um at 8 s | wall time = 58.3 s | table.log line 89
+v4k h 0.1 um at 8 s | largest outer measure = 9.99e-13 (limit 1e-12, solvePcg test) | table.log line 89
+v4k h 0.1 um at 8 s | largest balance = 2.93e-11 (limit 1e-9) | table.log line 89
+v4k h 0.1 um at 8 s | ledger imbalance over the start volume = -1.13e-14 | table.log line 89
+v4k h 0.1 um at 8 s | non-positive cell values = 0 (smallest boundary-cell sigma_P 0.1871%) | table.log line 89
+v4k pair 0.4->0.2 um at 8 s | (fine - coarse)/fine L 0.13% | table.log line 90
+v4k pair 0.4->0.2 um at 8 s | (fine - coarse)/fine R0 0.33% | table.log line 90
+v4k pair 0.4->0.2 um at 8 s | (fine - coarse)/fine D 70.99% | table.log line 90
+v4k pair 0.4->0.2 um at 8 s | increment D +0.1155 um | table.log line 92
+v4k pair 0.2->0.1 um at 8 s | (fine - coarse)/fine L 0.31% | table.log line 93
+v4k pair 0.2->0.1 um at 8 s | (fine - coarse)/fine R0 0.08% | table.log line 93
+v4k pair 0.2->0.1 um at 8 s | (fine - coarse)/fine D 21.99% | table.log line 93
+v4k pair 0.2->0.1 um at 8 s | increment D +0.0458 um | table.log line 95
+v4k h 0.4 um at 8 s, end face | core margin in r = 3.20 um (z 5.20 um; check 13 asks 3 um at 8 s) | table.log line 97
+v4k h 0.2 um at 8 s, end face | core margin in r = 3.20 um (z 5.20 um; check 13 asks 3 um at 8 s) | table.log line 98
+v4k h 0.1 um at 8 s, end face | core margin in r = 3.20 um (z 5.20 um; check 13 asks 3 um at 8 s) | table.log line 99
+core diagnostic v4u core 8.0 x 12.0 um, h 0.4 um at 8 s | largest change of L, R0, Rmax, D, V, H0 against the 6.4 x 10.4 um core = 0.02% | table.log line 116
+core diagnostic v4u core 8.0 x 12.0 um, h 0.2 um at 8 s | largest change of L, R0, Rmax, D, V, H0 against the 6.4 x 10.4 um core = 0.01% | table.log line 117
+core diagnostic v4u core 8.0 x 12.0 um, h 0.1 um at 8 s | largest change of L, R0, Rmax, D, V, H0 against the 6.4 x 10.4 um core = 0.01% | table.log line 118
+extrapolated (0.1, 0.05) pair, v4u D at 8 s (arithmetic, not a measurement) | at the observed order 0.57: 3.00% | extrapolate.log line 7
+extrapolated (0.1, 0.05) pair, v4u D at 8 s (arithmetic, not a measurement) | at order 0 (same increment): 4.40% | extrapolate.log line 7
+extrapolated (0.1, 0.05) pair, v4k L at 8 s (arithmetic, not a measurement) | at the observed order -1.25: 0.74% | extrapolate.log line 13
+extrapolated (0.1, 0.05) pair, v4k L at 8 s (arithmetic, not a measurement) | at order 0 (same increment): 0.31% | extrapolate.log line 13
+extrapolated (0.1, 0.05) pair, v4k R0 at 8 s (arithmetic, not a measurement) | at the observed order 1.97: 0.02% | extrapolate.log line 14
+extrapolated (0.1, 0.05) pair, v4k R0 at 8 s (arithmetic, not a measurement) | at order 0 (same increment): 0.08% | extrapolate.log line 14
+estimate v4u-0p05 (not run, held out) | about 3,560 solves | summary.txt line 141
+estimate v4u-0p05 (not run, held out) | about 31 min to 8 s | summary.txt line 142
+estimate v4k-0p05 (not run, held out) | about 2,890 solves | summary.txt line 142
+estimate v4k-0p05 (not run, held out) | about 12 to 14 min to 8 s | summary.txt line 143

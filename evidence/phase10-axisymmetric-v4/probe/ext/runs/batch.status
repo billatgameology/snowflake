@@ -1,0 +1,25 @@
+﻿v4u-0p4 exit 0 after 1.3 s
+v4k-0p4 exit 0 after 0.5 s
+lane A  exit 1 after 0.1 s
+lane A f exit 1 after 0.1 s
+lane A  exit 1 after 0.1 s
+lane A - exit 1 after 0.1 s
+lane A done
+lane C v4u-0p2 exit 0 after 11.1 s
+lane C regress-tt-0p2 exit 0 after 11.7 s
+lane C cross-v4u-0p4 exit 0 after 2.5 s
+lane C cross-v4u-0p2 exit 0 after 22.3 s
+lane C done
+lane B v4k-0p1 exit 0 after 58.5 s
+lane B v4k-0p2 exit 0 after 4.8 s
+lane B cross-v4k-0p4 exit 0 after 0.9 s
+lane B cross-v4k-0p2 exit 0 after 9.9 s
+lane B done
+lane A v4u-0p1 exit 0 after 123.5 s
+lane A done
+lane F v4u-core8x12-0p4 exit 0 after 1.5 s
+lane F v4u-core8x12-0p2 exit 0 after 15 s
+lane D cross-v4k-0p1 exit 0 after 133.6 s
+lane E cross-v4u-0p1 exit 0 after 263.8 s
+lane F v4u-core8x12-0p1 exit 0 after 172.9 s
+lane F done

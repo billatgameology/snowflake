@@ -1,0 +1,138 @@
+WP4 V4 design probe: the probe agent's report (scratch, not evidence, not registered)
+Author: a Claude Opus 5.5 subagent of the session, 2026-12-01, under the author's brief. Nothing in
+the repository was edited or committed by the probe. Code and outputs are in this folder.
+
+The rule as I implemented it does not converge on this case. Radius and volume converge, but
+length and hollow depth do not: each halving of the cell size adds about the same amount, from
+0.4 um down to 0.05 um. The rim top stays a few cells wide on every grid, so the rim gets sharper
+as the cells shrink. Exact event stepping at 0.05 um would take about half an hour per 8 s run on
+this host.
+
+1. The rule as implemented, and the readings made
+
+Built in v4lib.mts on top of solver-axi, imported read-only, using its geometry, area-factor
+window, operator, surfaceValue closure and inner solver.
+- R1, boundary cell: an empty cell with a filled face neighbour (solver-axi's crystalFaceMask; the
+  axis and the mirror plane are not faces).
+- R2, facing: exactly one filled face neighbour, in z: basal-facing, "up" or "down"; exactly one,
+  in r: prism-facing, "out" or "in"; filled neighbours in both r and z: kink; two in the same
+  direction only (S+N, or W+E): concave. Reading: "one filled neighbour in z only" means exactly
+  one. "Same-facing" includes the sense. Kink and concave cells are never terrace cells.
+- R3, run: maximal adjacent same-facing cells along r (basal runs, per row) or along z (prism runs,
+  per column).
+- R4, ends of a run: the axis, for a basal run reaching i=0; the mirror plane, for a prism run
+  reaching j=0. Otherwise an "outside edge" when the supporting layer does not continue past the
+  end, i.e. the cell diagonally beyond the end, in the supporting row or column, is empty. If the
+  support continues, the neighbour is necessarily a kink or concave cell: a rising step.
+  Consequence of this reading: a down-step counts as an outside edge even when other ice sits one
+  cell away.
+- R5, top terrace: both ends are axis, mirror plane or outside edge. Checked on hand-built shapes
+  (selftest.log).
+- R6, kinetics on top terraces: core's alphaHK("basal" or "prism", T, s, "M1"), at the cell's own
+  surface value s from the V1b closure, with F = 1. Kinetics elsewhere: coefficient one, i.e. the
+  constant arm's conductance D A/(h/2 + F X0) per crystal face, with solver-axi's 29-cell window F,
+  for any sign of the cell value; no non-positive cell value ever occurred.
+- R7: one coefficient per cell, shared by all its crystal faces.
+- R8, Newton: solver-axi's V1b design via its own exported functions (outer test 1e-11 and balance
+  1e-9, inner targets, full steps). The mix of linear and convex closures keeps the
+  convex-M-function argument.
+- R9, stepping: exact event stepping as in growCrystal (complete at f >= 1-1e-12 with credit,
+  reclassify, rebuild faces and F, re-solve warm), stopped at a fixed time with a partial last step.
+- Structural consequence, measured: a cell's law can only switch from facet to one, never back.
+  One-to-facet switches were 0 on every run.
+- Implementation checks: forced to the basal law everywhere, the Newton port reproduces
+  solver-axi's uniform-facet solve bit for bit (0 of 6,375 field entries differ); forced to
+  coefficient one, it matches the constant arm at alphaHK 1 to 3e-12; the growth ledger closes to
+  about 1e-14 of the start volume; no non-positive cell value occurred.
+
+Measures, defined exactly:
+- H_i is the top edge of the highest filled cell in column i, plus h times the fill of the cell
+  above it.
+- Half-length L = max over i of H_i (the rim, once a hollow exists).
+- Hollow depth D = L - H_0, where H_0 is the axis column.
+- R0 is the outer edge of row 0 (the mirror plane) plus h times the fill of the cell beyond it.
+- V is the volume of both halves, completed plus partial.
+
+2. The case and why
+
+- What M1 implies at -5 C. Core gives sigma0 of 0.0987% for basal and 0.4155% for prism
+  (prefactors 1), X0 = 0.1427 um and vKin = 494.8 um/s. The basal coefficient is above the prism
+  one at every surface value: 0.373 vs 0.016 at s = 0.1% (ratio 24), 0.610 vs 0.125 at 0.2% (4.9),
+  and 0.906 vs 0.660 at 1% (1.4). So the c-axis grows faster (a column) wherever the surface
+  supersaturation stays below about 0.5%.
+- Case: -5 C, 101325 Pa, sigma_inf 1%. Start: a cylinder of radius 2 um and half-length 4 um,
+  exact on all four grids (5x10 up to 40x80 cells). Uniform core 6.4 x 10.4 um, at least 3 um of
+  margin. Monopole far field at 1200 um, the same on every grid. Fixed time 8 s, plus 4 s as a
+  second readout.
+- sigma scan at 0.4 um: 0.5% at 16 s: L 6.14, D 1.11, R0 2.82 um; 1% at 8 s: L 5.94, D 1.02,
+  R0 2.95 um; 2% at 4 s: L 5.85, D 1.01, R0 3.02 um. 1% is V1/V1b's value and the lowest value in
+  WP5b's list.
+- Habit: surface values 0.09-0.17% on the basal rim and 0.14-0.23% on the prism face. Length grew
+  about 2-3 times faster than radius, and that ratio itself depends on the grid.
+
+3. Per-grid tables: see table.log (copied from the run records in runs/).
+
+4. Differences between grids (fine - coarse)/fine
+
+At 8 s: 0.4->0.2: L 4.50%, D 26.1%, R0 1.39%, V 3.81%; 0.2->0.1: L 5.53%, D 25.0%, R0 0.78%,
+V 2.83%; 0.1->0.05: L 5.13%, D 19.5%, R0 0.18%, V 1.91%. Increments per halving: L +0.280, +0.364,
++0.356 um; D +0.361, +0.462, +0.448 um; R0 +0.042, +0.024, +0.005 um; V +12.7, +9.7, +6.7 um3.
+Observed order over the three finest grids: L 0.03, D 0.04, R0 2.15, V 0.54. The 0.05 row at 8 s
+uses frozen-field batching (4 completions per solve); its error, measured against exact stepping
+on 0.1 um, is +0.53% in L, so that pair straddles the 5% mark for L.
+
+At 4 s, all exact: 0.4->0.2: L 1.67%, D 19.0%, R0 0.53%, V 2.08%; 0.2->0.1: L 3.16%, D 24.5%,
+R0 0.82%, V 1.78%; 0.1->0.05: L 2.90%, D 18.5%, R0 0.62%, V 1.34%. Increments: L +0.087, +0.170,
++0.161 um; D +0.121, +0.207, +0.192 um.
+
+- Hollow depth fails. The hollow is well resolved (2.6, 6.9, 18.5 and 45.9 cells deep at 8 s).
+- Radius passes and converges. Volume converges slowly (order about 0.4-0.5).
+- Length has constant increments, yet at 4 s it passes the "two finest within 5%" mark (2.90%),
+  only because L includes the identical 4 um start: relative to the growth (L - 4 um), the finest
+  pair differs by 10.4% at 4 s and 13.8% at 8 s.
+- 0.1 and 0.05 um are both below the kinetic length (0.143 um).
+
+Mechanism (a measured association, not a proof): once the hollow opens, the rim top is the only
+facet-law region of the basal end. It stays about 2.5-4 cells wide on every grid: time-weighted
+over the second half of the run at 8 s, 2.55, 3.16, 3.33 and 3.98 cells (1.02, 0.63, 0.33 and
+0.20 um); at 4 s, 1.77, 2.90, 3.40 and 3.96 cells. The rim's outer cell samples a rising surface
+supersaturation at 4 s: 0.127, 0.142, 0.154, 0.165%; its facet-law velocity 0.288, 0.351, 0.402,
+0.450 um/s. The rim's speed between 4 and 8 s is 0.203, 0.251, 0.300 and 0.349 um/s. The axis
+height at 8 s is 4.920, 4.839, 4.742 and 4.650 um. The prism face's top terrace runs the whole
+face; its growth from 4 to 8 s converges (+0.441, +0.470, +0.473 um).
+
+5. Failure modes from the design note, as observed
+1. The corner cell samples a field that changes with the grid: seen at the rim's outer cell.
+2. The top-terrace test flipping: every new layer switches a whole face from facet law to
+   coefficient one on a single completion (largest switch per run 12, 29, 63 and 137 cells; totals
+   34, 173, 643 and 2,674). On the hollow floor, whichever cells complete first leave a raised
+   central plateau whose top row becomes a facet-law top terrace and almost stops growing; this
+   happens for 0%, 3.8%, 6.3% and 15.7% of the 8 s, up to 26 cells (1.3 um) wide at 0.05 um
+   (plateaus.log).
+3. Relief under one cell being invisible: not examined.
+4. Area factor near corners: the window spans the whole 3-4 cell rim on every grid; cells next to
+   the rim top get F between 1.05 and 1.40. Not judged against any reference.
+5. Hollow floor at coefficient one: seen; the floor is 0.4-1.35 um wide, its surface value about
+   0.003-0.03%, starved by the rim.
+6. One-cell features without surface energy: a 1-cell rim top occurs about 0.3-0.4 s out of 4 s on
+   the 0.2-0.05 um grids, and the 0.2 um crystal ends with a 1-cell spike. No 1-cell plates. This
+   is the leading cause of non-convergence.
+
+6. Cost
+Time per solve 24, 53, 147 and 520 ms at 0.4, 0.2, 0.1 and 0.05 um (the last with a second probe
+process running); PCG iterations per solve 205, 262, 358, 517; solves to 8 s 44, 202, 837, about
+3,630 (estimated at 0.05); exact wall time to 8 s 1.1 s, 10.9 s, 124 s, about 32-34 min
+(estimated). Exact runs to 4 s took 0.5, 4.7, 61.5 and 898 s. At 0.05 um the largest outer
+measure was 9.93e-12 against 1e-11 and the largest balance 9.6e-10 against 1e-9, with 125 inner
+solver restarts (7 at 0.1 um, none at 0.4 and 0.2).
+
+Several completions per solve, against exact stepping on the same grid at 8 s: freezing everything
+between solves always slows growth (0.1 um, 4 per solve: L -4.9%, D -21%). Sharing only the field
+solve ("frozen-field"; classes, faces, F and closures re-evaluated at each completion against the
+last field): 0.1 um, 2 per solve L +0.25%, D +0.83%; 4 per solve L +0.53%, D +0.30%, at 31% of the
+cost; 8 per solve L +2.1%, D +5.9%.
+
+7. Not finished: exact stepping at 0.05 um to 8 s; the design note's second hollow-depth readout
+with a stated physical reach; relief under one cell; the area factor near corners against any
+reference; only one case; no independent review of the classification code beyond the hand-built
+shapes.

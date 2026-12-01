@@ -1,0 +1,14 @@
+TT h 0.05 um (grown crystal): n 60401, boundary 167
+  iterate 0: m 1.000e+0 bal_out 1.0000e+0 | plainSum/U: Picard 1.0000e+0, Newton system 1.0000e+0 | gap bal_out - Newton 0.000e+0 | outer test false
+     inner: iterations 142, restarts 0, exit plainSum/U 8.8603e-4
+  iterate 1: m 6.815e-2 bal_out 6.2811e-1 | plainSum/U: Picard 6.2811e-1, Newton system 6.2811e-1 | gap bal_out - Newton 4.442e-11 | outer test false
+     inner: iterations 150, restarts 0, exit plainSum/U 2.5212e-4
+  iterate 2: m 8.222e-3 bal_out 1.5373e-1 | plainSum/U: Picard 1.5373e-1, Newton system 1.5373e-1 | gap bal_out - Newton 1.130e-10 | outer test false
+     inner: iterations 153, restarts 0, exit plainSum/U 9.4659e-5
+  iterate 3: m 3.067e-4 bal_out 6.2367e-3 | plainSum/U: Picard 6.2367e-3, Newton system 6.2367e-3 | gap bal_out - Newton 1.299e-10 | outer test false
+     inner: iterations 158, restarts 0, exit plainSum/U 4.9260e-6
+  iterate 4: m 6.054e-7 bal_out 1.5965e-5 | plainSum/U: Picard 1.5965e-5, Newton system 1.5965e-5 | gap bal_out - Newton 1.045e-10 | outer test false
+     inner: iterations 170, restarts 0, exit plainSum/U 1.1688e-8
+  iterate 5: m 5.411e-10 bal_out 1.1838e-8 | plainSum/U: Picard 1.1723e-8, Newton system 1.1723e-8 | gap bal_out - Newton 1.157e-10 | outer test false
+     inner: iterations 177, restarts 0, exit plainSum/U 2.0614e-11
+  iterate 6: m 9.089e-13 bal_out 1.2443e-10 | plainSum/U: Picard 2.0617e-11, Newton system 2.0615e-11 | gap bal_out - Newton 1.038e-10 | outer test true

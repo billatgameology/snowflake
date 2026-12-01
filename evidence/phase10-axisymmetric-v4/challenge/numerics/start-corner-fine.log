@@ -1,0 +1,2 @@
+h 0.025 um (h/X0 0.175): corner (79,160) window F 1.3416 | top-terrace s 0.1933% sigmaP 0.2035% | uniform-facet s 0.1567% sigmaP 0.1621% | coefficient-one s 0.0941% sigmaP 0.1003% || centre: top-terrace s 0.0977% sigmaP 0.1008%, uniform-facet s 0.0928% sigmaP 0.0956%
+h 0.0125 um (h/X0 0.088): corner (159,320) window F 1.3416 | top-terrace s 0.2012% sigmaP 0.2065% | uniform-facet s 0.1566% sigmaP 0.1593% | coefficient-one s 0.0942% sigmaP 0.0973% || centre: top-terrace s 0.0977% sigmaP 0.0993%, uniform-facet s 0.0928% sigmaP 0.0942%
