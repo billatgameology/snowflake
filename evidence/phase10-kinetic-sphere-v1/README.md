@@ -84,6 +84,19 @@ the continuum overpredicts it 5.2 times at 300 s against 1.8 to 2.8 for the othe
    stated maximum, is worth about 0.11 in these units on the six, so the smaller gaps are not
    resolved.
 
+## Figure
+
+![Predicted over observed mass ratio at 300 s against the stated supersaturation, for the continuum and the two M1 brackets](figure-ratio-300s.svg)
+
+Each marker is one history at 300 s: the continuum (circles), M1 on an all-basal sphere (squares)
+and M1 on an all-prism sphere (triangles), against the stated ambient supersaturation. The three
+arms are offset sideways by 0.45 points, and histories at the same supersaturation by 0.15, so
+that markers do not hide one another. The dashed line is agreement. The values are
+`predictedOverObservedAt300` in [`table.json`](table.json), drawn by [`figure.mjs`](figure.mjs)
+(added 2026-11-30; no number changed), and the table under item 2 gives their ranges. The stated
+supersaturations are not one consistent public set (next section), so the horizontal positions
+carry that uncertainty.
+
 ## Reconciliation with the measuring group's own fits
 
 The 2020 reanalysis of these histories fits one constant coefficient per history to the **shape**

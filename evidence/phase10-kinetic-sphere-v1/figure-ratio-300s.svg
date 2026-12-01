@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Predicted over observed mass ratio at 300 s, sixteen levitation histories</title>
+<desc id="d">For each history, the predicted over observed mass ratio at 300 s against the stated ambient supersaturation over ice, for diffusion and heat only, M1 on an all-basal sphere and M1 on an all-prism sphere. Values are predictedOverObservedAt300 from table.json. A dashed line marks agreement.</desc>
+<rect x="0" y="0" width="760" height="450" fill="#fcfcfb"/>
+<line x1="74" y1="386.0" x2="590" y2="386.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="66" y="390.0" font-size="12" fill="#52514e" text-anchor="end">0</text>
+<line x1="74" y1="325.3" x2="590" y2="325.3" stroke="#e4e3de" stroke-width="1"/>
+<text x="66" y="329.3" font-size="12" fill="#52514e" text-anchor="end">1</text>
+<line x1="74" y1="264.5" x2="590" y2="264.5" stroke="#e4e3de" stroke-width="1"/>
+<text x="66" y="268.5" font-size="12" fill="#52514e" text-anchor="end">2</text>
+<line x1="74" y1="203.8" x2="590" y2="203.8" stroke="#e4e3de" stroke-width="1"/>
+<text x="66" y="207.8" font-size="12" fill="#52514e" text-anchor="end">3</text>
+<line x1="74" y1="143.1" x2="590" y2="143.1" stroke="#e4e3de" stroke-width="1"/>
+<text x="66" y="147.1" font-size="12" fill="#52514e" text-anchor="end">4</text>
+<line x1="74" y1="82.4" x2="590" y2="82.4" stroke="#e4e3de" stroke-width="1"/>
+<text x="66" y="86.4" font-size="12" fill="#52514e" text-anchor="end">5</text>
+<line x1="74.0" y1="386" x2="74.0" y2="391" stroke="#52514e" stroke-width="1"/>
+<text x="74.0" y="406" font-size="12" fill="#52514e" text-anchor="middle">0</text>
+<line x1="160.0" y1="386" x2="160.0" y2="391" stroke="#52514e" stroke-width="1"/>
+<text x="160.0" y="406" font-size="12" fill="#52514e" text-anchor="middle">5</text>
+<line x1="246.0" y1="386" x2="246.0" y2="391" stroke="#52514e" stroke-width="1"/>
+<text x="246.0" y="406" font-size="12" fill="#52514e" text-anchor="middle">10</text>
+<line x1="332.0" y1="386" x2="332.0" y2="391" stroke="#52514e" stroke-width="1"/>
+<text x="332.0" y="406" font-size="12" fill="#52514e" text-anchor="middle">15</text>
+<line x1="418.0" y1="386" x2="418.0" y2="391" stroke="#52514e" stroke-width="1"/>
+<text x="418.0" y="406" font-size="12" fill="#52514e" text-anchor="middle">20</text>
+<line x1="504.0" y1="386" x2="504.0" y2="391" stroke="#52514e" stroke-width="1"/>
+<text x="504.0" y="406" font-size="12" fill="#52514e" text-anchor="middle">25</text>
+<line x1="590.0" y1="386" x2="590.0" y2="391" stroke="#52514e" stroke-width="1"/>
+<text x="590.0" y="406" font-size="12" fill="#52514e" text-anchor="middle">30</text>
+<line x1="74" y1="386" x2="590" y2="386" stroke="#52514e" stroke-width="1"/>
+<text x="332" y="428" font-size="13" fill="#0b0b0b" text-anchor="middle">Stated ambient supersaturation over ice (%)</text>
+<text transform="translate(22 219) rotate(-90)" font-size="13" fill="#0b0b0b" text-anchor="middle">Predicted / observed mass ratio at 300 s</text>
+<line x1="74" y1="325.3" x2="590" y2="325.3" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="586" y="341.3" font-size="12" fill="#52514e" text-anchor="end">predicted = observed</text>
+<circle cx="254.2" cy="264.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="256.8" cy="265.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="235.7" cy="248.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="238.3" cy="218.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="240.8" cy="254.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="133.8" cy="251.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="136.3" cy="251.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="357.4" cy="214.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="359.9" cy="239.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="192.7" cy="279.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="195.3" cy="70.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="197.8" cy="269.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="554.3" cy="260.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="556.9" cy="239.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="559.5" cy="228.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="562.1" cy="244.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="256.9" y="286.9" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="259.5" y="290.0" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="238.4" y="285.2" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="241.0" y="270.0" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="243.6" y="286.9" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="136.5" y="308.4" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="139.1" y="305.9" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="360.1" y="246.3" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="362.7" y="264.7" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="195.4" y="302.0" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="198.0" y="184.6" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="200.6" y="300.5" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="557.0" y="274.7" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="559.6" y="257.9" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="562.2" y="249.1" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<rect x="564.8" y="262.1" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="269.6,295.4 275.6,306.4 263.6,306.4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="272.2,299.1 278.2,310.1 266.2,310.1" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="251.2,298.8 257.2,309.8 245.2,309.8" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="253.7,288.3 259.7,299.3 247.7,299.3" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="256.3,299.1 262.3,310.1 250.3,310.1" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="149.3,322.8 155.3,333.8 143.3,333.8" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="151.8,319.8 157.8,330.8 145.8,330.8" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="372.9,259.2 378.9,270.2 366.9,270.2" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="375.4,275.0 381.4,286.0 369.4,286.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="208.2,309.6 214.2,320.6 202.2,320.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="210.7,219.9 216.7,230.9 204.7,230.9" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="213.3,310.9 219.3,321.9 207.3,321.9" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="569.8,281.7 575.8,292.7 563.8,292.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="572.4,266.7 578.4,277.7 566.4,277.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="575.0,259.0 581.0,270.0 569.0,270.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<polygon points="577.5,270.7 583.5,281.7 571.5,281.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<text x="205.3" y="74.5" font-size="12" fill="#52514e">731b</text>
+<circle cx="608.0" cy="243.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="620" y="247.2" font-size="12" fill="#0b0b0b">Diffusion and heat only</text>
+<rect x="603.0" y="260.9" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="620" y="269.9" font-size="12" fill="#0b0b0b">M1, all basal</text>
+<polygon points="608.0,275.4 614.0,286.4 602.0,286.4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<text x="620" y="285.9" font-size="12" fill="#0b0b0b">M1, all prism</text>
+<circle cx="80.0" cy="26.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="92" y="30" font-size="12" fill="#0b0b0b">Diffusion and heat only</text>
+<rect x="270.8" y="21.0" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="287.79999999999995" y="30" font-size="12" fill="#0b0b0b">M1, all basal</text>
+<polygon points="405.6,19.5 411.6,30.5 399.6,30.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<text x="417.59999999999997" y="30" font-size="12" fill="#0b0b0b">M1, all prism</text>
+</svg>

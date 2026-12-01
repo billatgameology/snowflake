@@ -31,6 +31,13 @@ to be transcribed with locators before any code is written.
   published; two entries in the reference list (pp.13-14) are still marked submitted or in press.
 - Identity with the journal article (J. Atmos. Sci. 65, 206-219, 2008) is NOT confirmed. A check
   of Eq.(3) against that article is still owed before the formula is frozen (project Rule 12).
+- Access attempt, 2026-11-30 (session 1). The arXiv listing for physics/0610038 shows three
+  versions, v3 the last, with the comment "submitted to J. Atmospheric Sciences" and no journal
+  reference. The University of Reading repository record (centaur.reading.ac.uk/1265) holds no
+  full text. The publisher's page for DOI 10.1175/2007JAS2315.1 answered HTTP 403 from its
+  content network both to a scripted request and in a browser, and was not tried further. The
+  check therefore stays owed and needs a copy the maker obtains. It moves no WP1 number: the K3
+  references are the project's own walk-on-spheres values, and Eq.(3) is reported beside them.
 
 ## Definition and convention
 
@@ -160,7 +167,8 @@ oblate, semi-axes a > c:    C = a*e / asin(e),  where e = sqrt(1 - c^2/a^2)   [p
 
 - No figure was digitized: markers in Figs.5, 8, 9, 11, 13 and 14 were not readable beyond a
   coarse visual check, and the A = 50 point (fit 10.94) lies above the plotted range of Fig.5.
-- The journal article, the arXiv listing and the version history were not consulted (no network).
+- The journal article was not consulted: it could not be obtained (Version and currency, access
+  attempt of 2026-11-30). The arXiv listing and version history were read on that date.
 - Cited primary sources were not read: McDonald 1963, Smythe 1962, Hwang and Mascagni 2004,
   Chiruta and Wang 2005, Podzimek 1966, Zhou et al. 1994, Pruppacher and Klett 1997.
 - The paper's other shapes (Secs.3b-3e, Eqs.5-8) were read but are not transcribed here.

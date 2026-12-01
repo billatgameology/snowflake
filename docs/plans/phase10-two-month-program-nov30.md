@@ -839,10 +839,12 @@ oracle's value against the probe's is a check of the implementation and not a fo
       so its coefficients do not depend on the stated supersaturation; the scorer fits the absolute
       rate. The two agree only at 28.6%. No published comparison with the barrier law was found;
       the measuring group compared the histories with a nucleation-limited law of another form.
-- [ ] Two-page note with scores, figure and limits (Snomax-frozen droplets, electric field,
+- [x] Two-page note with scores, figure and limits (Snomax-frozen droplets, electric field,
       unobserved shape and crystal structure). Check: committed by Dec 11. The [results page](../../evidence/phase10-kinetic-sphere-v1/README.md)
       of 2026-11-29 has the scores, the reconciliation and the limits, with the fairness check in its
-      notes file; the figure is still to add.
+      notes file. The figure was added on 2026-11-30: predicted over observed mass ratio at 300 s
+      for every history and the continuum and M1 arms, drawn by `figure.mjs` from `table.json`
+      alone, so no source row enters it and no number changed.
 
 Verification of the WP2 code, 2026-11-29: exact `npm.cmd test` at clean `eda4a5c` on Node
 v24.13.1 exited 0 with 260 test files and 3176 tests passed, 23 skipped, in

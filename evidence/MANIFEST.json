@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1648,
- "totalBytes": 333479860,
+ "fileCount": 1650,
+ "totalBytes": 333496692,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -5899,8 +5899,8 @@
    "sha256": "12493521577acae7b791c69839d03adc653f050c97aa3e4390c38e1e6d15339b"
   },
   "phase10-kinetic-sphere-v1/README.md": {
-   "bytes": 11086,
-   "sha256": "42ff54a7721260bc7cc0ffe6c13fd79f43a83df36ceb9e42a8bcaea3c7c1c45e"
+   "bytes": 11932,
+   "sha256": "0e3acc4fd9a39b4f51a7207edd661fbc273e42d1540b51228a6678789e0d2403"
   },
   "phase10-kinetic-sphere-v1/table.json": {
    "bytes": 125794,
@@ -6597,6 +6597,14 @@
   "phase10-known-answer-balance-v1/npm-test-c3f2512.log": {
    "bytes": 156257,
    "sha256": "5fa86b8e6076170d6cce0032153056087373c1f1b071897d18d0fde31f6a77ba"
+  },
+  "phase10-kinetic-sphere-v1/figure.mjs": {
+   "bytes": 6617,
+   "sha256": "fa775104827a299aec62f9346fd8b047f532f116a6a1116cd4775c44c418184e"
+  },
+  "phase10-kinetic-sphere-v1/figure-ratio-300s.svg": {
+   "bytes": 9369,
+   "sha256": "01476bef7e3107b8b7680f67fc0f4dd4051029173300886d57a77c0414531943"
   }
  }
 }
