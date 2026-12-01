@@ -20,6 +20,13 @@
 // units. That is a property of the field solve, not a vapor-loss = ice-gain claim. No statement
 // or operand order of legacy-v3 or aggregate v4/v5/v6 is changed by it.
 //
+// Decision 0065 adds three construction-time selections, each defaulting to today's behaviour:
+// `steppingMode`, `relaxationMode` and, under v6 only, `boundaryZeroCrossing: "complete"`, the
+// completion of the boundary solve where it throws today with an accepted iterate of exactly 0.
+// The default path runs the same numerical statements in the same order; the new code runs only
+// behind a check of a non-default selection. `modeRecord()` reports them; no report, checkpoint or
+// resume export carries them, and both exports refuse them.
+//
 // Dispositions (§4.4 component 5): no kappa freezing (the selected boundary condition is the
 // only exchange path), no melting, hole-filling kept, noise is a per-cell multiplicative
 // alphaHK slowdown applied identically in the boundary condition and growth, drift unsupported.
@@ -85,6 +92,55 @@ export interface LKExperimentalBasalWidthHistory {
   readonly cutoffSeconds: number;
 }
 
+/** Decision 0065 item 3: the default fill-CFL stepping, or the opt-in event stepping. */
+export type LKSteppingMode = "fill-cfl" | "event";
+/** Decision 0065 item 2: the default plain relaxation, or the opt-in accelerated relaxation. */
+export type LKRelaxationMode = "plain" | "accelerated";
+/** Decision 0065 item 8: the default throwing boundary solve, or the opt-in v6 completion. */
+export type LKBoundaryZeroCrossing = "throw" | "complete";
+/** Decision 0065 item 4: the kind of one interface update. */
+export type LKUpdateKind = "fill-cfl" | "topology" | "far-field" | "step" | "stalled";
+
+/**
+ * The construction-time argument of `LKSolver.restoreDiscovery` (decision 0065 item 4; WP3
+ * protocol item 1). Exactly one of the two shapes is admitted: test (ii) restores into accelerated
+ * relaxation, test (iv) into the zero-crossing completion. No checkpoint format records a mode,
+ * so a run restored with either claims no resumed equality and extends no row's evidence.
+ */
+export type LKDiscoveryRestoreModes =
+  | { readonly relaxationMode: "accelerated" }
+  | { readonly boundaryZeroCrossing: "complete" };
+
+/**
+ * Decision 0065 item 4's record of a solver's modes and counts (WP3 protocol item 1), returned by
+ * `LKSolver.modeRecord()`. `RelaxationReport` and `SurfaceReport` gain no key in any mode, so
+ * these values live here and nowhere in the default path's output.
+ */
+export interface LKModeRecord {
+  readonly steppingMode: LKSteppingMode;
+  readonly relaxationMode: LKRelaxationMode;
+  readonly boundaryZeroCrossing: LKBoundaryZeroCrossing;
+  /** The fill-CFL, or "not-applicable" in the event mode, where it is never read. */
+  readonly cflFill: number | "not-applicable";
+  /** Run counts since construction or restore. */
+  readonly zeroTimeTopologyUpdates: number;
+  readonly farFieldUpdates: number;
+  /** Sum over converged relaxations of the completions in their final sweep (protocol item 4). */
+  readonly zeroCrossingCompletions: number;
+  /** The most recent interface update; null before the first and until the event update fills them. */
+  readonly lastUpdateKind: LKUpdateKind | null;
+  readonly lastUpdateFillStepSeconds: number | null;
+  /** Event mode under monopole-matched only: the largest shell-target difference item 3 (b) tested. */
+  readonly lastUpdateShellTargetDifference: number | null;
+  /** The most recent relaxation. The extrapolation fields stay 0 under plain relaxation. */
+  readonly lastRelaxationExtrapolations: number;
+  readonly lastRelaxationRestarts: number;
+  /** Wall-clock milliseconds; no result, criterion or bitwise comparison may read it. */
+  readonly lastRelaxationExtrapolationMilliseconds: number;
+  readonly lastRelaxationZeroCrossingCompletionsFinalSweep: number;
+  readonly lastRelaxationZeroCrossingCompletionsAllSweeps: number;
+}
+
 export interface LKSolverOptions {
   /** Coupled classifier/Robin/fill policy. Required: evidence must never rely on a default. */
   readonly surfacePolicy: LKSurfacePolicy;
@@ -105,6 +161,16 @@ export interface LKSolverOptions {
   readonly experimentalBasalWidthCells?: number;
   /** ADR 0059: optional early/late window evaluated before each complete coupled update. */
   readonly experimentalBasalWidthHistory?: LKExperimentalBasalWidthHistory;
+  /**
+   * Decision 0065 item 3, default "fill-cfl". "event" is admitted under aggregate-hv-g1h1-v6 and
+   * balance-hv-facet-v7 only, refuses noise, an explicit `cflFill` and timeline events, and is
+   * never recorded by a checkpoint.
+   */
+  readonly steppingMode?: LKSteppingMode;
+  /** Decision 0065 item 2, default "plain". "accelerated" is admitted under v6 and v7 only. */
+  readonly relaxationMode?: LKRelaxationMode;
+  /** Decision 0065 item 8, default "throw". "complete" is admitted under aggregate-hv-g1h1-v6 only. */
+  readonly boundaryZeroCrossing?: LKBoundaryZeroCrossing;
   /** Fill-CFL bound on the selected policy's max per-cell kinetic fill increment. */
   readonly cflFill?: number; // default 0.1
   /** Relaxation: per-sweep max |change| / sigmaInfinity below this = converged. */
@@ -343,13 +409,151 @@ export type LKCycleState =
   | "incomplete"
   | "transitioning";
 
+/** What one constructed or restored solver selects, for the refusals of decision 0065 items 1 and 8. */
+interface OracleModeSelection {
+  readonly steppingMode: unknown;
+  readonly relaxationMode: unknown;
+  readonly boundaryZeroCrossing: unknown;
+  readonly surfacePolicy: LKSurfacePolicy;
+  readonly experimentalFacetDips: unknown;
+  readonly experimentalHoleFilling: unknown;
+  readonly noiseEpsilon: number;
+  readonly explicitCflFill: boolean;
+}
+
+const ORACLE_MODE_POLICIES: readonly LKSurfacePolicy[] = [
+  "aggregate-hv-g1h1-v6",
+  "balance-hv-facet-v7",
+];
+const ZERO_CROSSING_COMPLETION_POLICIES: readonly LKSurfacePolicy[] = ["aggregate-hv-g1h1-v6"];
+
+/**
+ * Decision 0065 items 1 and 8 (WP3 protocol item 1): refuse, by name, every selection the record
+ * does not admit. Called after the R26 hook guard and the ordinary option checks. The default
+ * values pass without further work. Refusing the completion with either hole-filling value is the
+ * protocol's reading: item 8 names only the width options as allowed.
+ */
+function refuseInadmissibleOracleModes(selection: OracleModeSelection): void {
+  const { steppingMode, relaxationMode, boundaryZeroCrossing } = selection;
+  if (steppingMode !== "fill-cfl" && steppingMode !== "event") {
+    throw new Error(`steppingMode must be fill-cfl or event, got ${String(steppingMode)}`);
+  }
+  if (relaxationMode !== "plain" && relaxationMode !== "accelerated") {
+    throw new Error(`relaxationMode must be plain or accelerated, got ${String(relaxationMode)}`);
+  }
+  if (boundaryZeroCrossing !== "throw" && boundaryZeroCrossing !== "complete") {
+    throw new Error(
+      `boundaryZeroCrossing must be throw or complete, got ${String(boundaryZeroCrossing)}`,
+    );
+  }
+  const selected: [string, readonly LKSurfacePolicy[]][] = [];
+  if (steppingMode === "event") selected.push(["steppingMode event", ORACLE_MODE_POLICIES]);
+  if (relaxationMode === "accelerated") {
+    selected.push(["relaxationMode accelerated", ORACLE_MODE_POLICIES]);
+  }
+  if (boundaryZeroCrossing === "complete") {
+    selected.push(["boundaryZeroCrossing complete", ZERO_CROSSING_COMPLETION_POLICIES]);
+  }
+  for (const [name, policies] of selected) {
+    if (!policies.includes(selection.surfacePolicy)) {
+      throw new Error(
+        `${name} requires ${policies.join(" or ")}, got ${selection.surfacePolicy} (decision 0065)`,
+      );
+    }
+    if (selection.experimentalFacetDips !== undefined) {
+      throw new Error(`${name} cannot combine with experimentalFacetDips (decision 0065 item 1)`);
+    }
+    if (selection.experimentalHoleFilling !== undefined) {
+      throw new Error(
+        `${name} cannot combine with experimentalHoleFilling ` +
+          `${String(selection.experimentalHoleFilling)} (decision 0065 item 1)`,
+      );
+    }
+  }
+  if (steppingMode === "event") {
+    if (selection.noiseEpsilon > 0) {
+      throw new Error(
+        "steppingMode event refuses noiseEpsilon above 0: the noise is keyed to the update " +
+          "counter, which zero-time updates advance (decision 0065 item 1)",
+      );
+    }
+    if (selection.explicitCflFill) {
+      throw new Error(
+        "steppingMode event refuses an explicit cflFill: the fill-CFL is not applicable in the " +
+          "event mode and keeps its default unread (decision 0065 item 4)",
+      );
+    }
+  }
+}
+
+/** The pair a discovery restore carries into the constructor (decision 0065 item 4). */
+interface AdmittedRestoreModes {
+  readonly relaxationMode: LKRelaxationMode;
+  readonly boundaryZeroCrossing: LKBoundaryZeroCrossing;
+}
+
+const ADMITTED_RESTORE_MODES =
+  'exactly { relaxationMode: "accelerated" } or { boundaryZeroCrossing: "complete" }';
+
+/**
+ * WP3 protocol item 1: `restoreDiscovery`'s argument admits exactly the two shapes of
+ * `LKDiscoveryRestoreModes` and refuses every other key or value by name, event stepping
+ * included, since no test restores into it. Each value is read once.
+ */
+function admitDiscoveryRestoreModes(value: unknown): AdmittedRestoreModes {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error(
+      `LK restoreDiscovery modes must be an object holding ${ADMITTED_RESTORE_MODES} ` +
+        "(decision 0065 item 4)",
+    );
+  }
+  const record = value as Record<string, unknown>;
+  const keys = Object.keys(record);
+  if (keys.length !== 1) {
+    throw new Error(
+      `LK restoreDiscovery modes must hold one key, got [${keys.join(", ")}]; it admits ` +
+        `${ADMITTED_RESTORE_MODES} (decision 0065 item 4)`,
+    );
+  }
+  const key = keys[0];
+  const selected = record[key];
+  if (key === "relaxationMode" && selected === "accelerated") {
+    return { relaxationMode: "accelerated", boundaryZeroCrossing: "throw" };
+  }
+  if (key === "boundaryZeroCrossing" && selected === "complete") {
+    return { relaxationMode: "plain", boundaryZeroCrossing: "complete" };
+  }
+  throw new Error(
+    `LK restoreDiscovery modes refuses ${key} ${String(selected)}; it admits ` +
+      `${ADMITTED_RESTORE_MODES} (decision 0065 item 4)`,
+  );
+}
+
+/**
+ * A discovery adoption restored with an admitted mode. The ordinary adoptions stay the bare decoded
+ * states, so `fromResumeStateV3` and a mode-free `restoreDiscovery` hand over exactly what they did.
+ */
+class LKDiscoveryModeAdoption {
+  readonly state: AdoptedDiscoveryResumeState;
+  readonly modes: AdmittedRestoreModes;
+
+  constructor(state: AdoptedDiscoveryResumeState, modes: AdmittedRestoreModes) {
+    this.state = state;
+    this.modes = modes;
+  }
+}
+
 /**
  * Module-private, one-shot identity capability for decoded-state adoption. A symbol-keyed branch is
  * forgeable by a Proxy whose `has` trap is handed the otherwise-secret symbol. WeakMap lookup uses
  * object identity without invoking Proxy traps, so only the exact fresh token created below can
- * select the internal constructor path.
+ * select the internal constructor path. A restore's admitted modes travel only inside this value
+ * (decision 0065 item 4), never as a public constructor parameter.
  */
-const LK_RESUME_ADOPTIONS = new WeakMap<object, LKResumeAdoptedStateV3 | AdoptedDiscoveryResumeState>();
+const LK_RESUME_ADOPTIONS = new WeakMap<
+  object,
+  LKResumeAdoptedStateV3 | AdoptedDiscoveryResumeState | LKDiscoveryModeAdoption
+>();
 
 export class LKSolver implements SurfaceOperator {
   readonly surfacePolicy: LKSurfacePolicy;
@@ -365,6 +569,10 @@ export class LKSolver implements SurfaceOperator {
   readonly experimentalHoleFilling: LKExperimentalHoleFilling | undefined = undefined;
   readonly experimentalBasalWidthCells: number | undefined = undefined;
   readonly experimentalBasalWidthHistory: LKExperimentalBasalWidthHistory | undefined = undefined;
+  /** Decision 0065's selections, fixed at construction or restore. No setter exists. */
+  readonly steppingMode: LKSteppingMode;
+  readonly relaxationMode: LKRelaxationMode;
+  readonly boundaryZeroCrossing: LKBoundaryZeroCrossing;
   readonly cflFill: number;
   readonly relaxTol: number;
   readonly divTol: number;
@@ -496,6 +704,23 @@ export class LKSolver implements SurfaceOperator {
   private closedPlacedFillVaporUnits = 0;
   /** Ice-cell ledger value at the start of the current constant-temperature segment. */
   private currentTemperatureSegmentStartFill = 0;
+  /**
+   * Decision 0065 item 8's counts. They move only under boundaryZeroCrossing "complete": the
+   * completions of the current (or last) sweep and relaxation, and the run total of final-sweep
+   * completions over converged relaxations, the pixels whose cached pair a fill reads.
+   */
+  private sweepZeroCrossingCompletions = 0;
+  private relaxationZeroCrossingCompletions = 0;
+  private zeroCrossingCompletionTotal = 0;
+  /** Decision 0065 items 2 to 4: written by the event update and the accelerated relaxation only. */
+  private zeroTimeTopologyUpdateCount = 0;
+  private farFieldUpdateCount = 0;
+  private lastUpdateKind: LKUpdateKind | null = null;
+  private lastUpdateFillStepSeconds: number | null = null;
+  private lastUpdateShellTargetDifference: number | null = null;
+  private lastRelaxationExtrapolations = 0;
+  private lastRelaxationRestarts = 0;
+  private lastRelaxationExtrapolationMilliseconds = 0;
 
   /**
    * Consume one core-decoder ownership envelope and construct directly around its final arrays.
@@ -521,11 +746,26 @@ export class LKSolver implements SurfaceOperator {
     }
   }
 
-  /** ADR 0060 development-only continuation; ordinary checkpoint eligibility is unchanged. */
-  static restoreDiscovery(decoded: DecodedDiscoveryResumeCheckpoint): LKSolver {
+  /**
+   * ADR 0060 development-only continuation; ordinary checkpoint eligibility is unchanged.
+   *
+   * `modes` is decision 0065 item 4's construction-time argument, passed only by the WP3 harness
+   * and tests: exactly `{ relaxationMode: "accelerated" }` or `{ boundaryZeroCrossing: "complete" }`.
+   * It is checked before the decoded state is taken, so a refused call consumes nothing, and the
+   * restored solver then applies the refusals of items 1 and 8. Such a run claims no resumed
+   * equality and extends no row's evidence.
+   */
+  static restoreDiscovery(
+    decoded: DecodedDiscoveryResumeCheckpoint,
+    modes?: LKDiscoveryRestoreModes,
+  ): LKSolver {
+    const admittedModes = modes === undefined ? undefined : admitDiscoveryRestoreModes(modes);
     const adopted = takeDecodedDiscoveryResumeCheckpoint(decoded);
     const constructionToken = Object.create(null) as object;
-    LK_RESUME_ADOPTIONS.set(constructionToken, adopted);
+    LK_RESUME_ADOPTIONS.set(
+      constructionToken,
+      admittedModes === undefined ? adopted : new LKDiscoveryModeAdoption(adopted, admittedModes),
+    );
     try {
       return Reflect.construct(LKSolver, [constructionToken]) as LKSolver;
     } finally {
@@ -543,7 +783,8 @@ export class LKSolver implements SurfaceOperator {
       if (!LK_RESUME_ADOPTIONS.delete(input)) {
         throw new Error("LK resume construction capability was already consumed");
       }
-      const state = adopted;
+      const state = adopted instanceof LKDiscoveryModeAdoption ? adopted.state : adopted;
+      const restoreModes = adopted instanceof LKDiscoveryModeAdoption ? adopted.modes : undefined;
       const discovery = "schema" in state ? state : null;
       // The core wire reserves the matched no-dip spelling, but its kinetics do not exist yet.
       // Consuming such an envelope must fail here instead of silently substituting M1 or widening
@@ -582,6 +823,21 @@ export class LKSolver implements SurfaceOperator {
       this.farField = state.farField;
       this.center = Object.freeze(state.center);
       this.testAlphaOverride = undefined;
+      // Decision 0065 item 4: no resume format records a mode. Only restoreDiscovery's admitted
+      // argument selects one, never event stepping, and the restored state meets items 1 and 8.
+      this.steppingMode = "fill-cfl";
+      this.relaxationMode = restoreModes?.relaxationMode ?? "plain";
+      this.boundaryZeroCrossing = restoreModes?.boundaryZeroCrossing ?? "throw";
+      refuseInadmissibleOracleModes({
+        steppingMode: this.steppingMode,
+        relaxationMode: this.relaxationMode,
+        boundaryZeroCrossing: this.boundaryZeroCrossing,
+        surfacePolicy: this.surfacePolicy,
+        experimentalFacetDips: this.experimentalFacetDips,
+        experimentalHoleFilling: this.experimentalHoleFilling,
+        noiseEpsilon: this.noiseEpsilon,
+        explicitCflFill: false,
+      });
 
       requirePositiveFinite(this.dxM, "derived resume dxM");
       const resumedScales = deriveEnvironmentScales(
@@ -701,6 +957,9 @@ export class LKSolver implements SurfaceOperator {
     ] as const);
     this.testAlphaOverride = options.testAlphaOverride;
     this.divTol = options.divTol ?? 1e-6;
+    this.steppingMode = options.steppingMode ?? "fill-cfl";
+    this.relaxationMode = options.relaxationMode ?? "plain";
+    this.boundaryZeroCrossing = options.boundaryZeroCrossing ?? "throw";
     this.testHookEverUsed =
       options.testAlphaOverride !== undefined || options.testExtraSeedSites !== undefined;
 
@@ -789,6 +1048,19 @@ export class LKSolver implements SurfaceOperator {
     if ("phi" in options) {
       throw new Error("drift phi is unsupported under LibbrechtKinetics (attachment-kinetics §4.4)");
     }
+    // Decision 0065 items 1 and 8, after the R26 hook guard and the ordinary checks above and
+    // before any kinetics preparation or allocation: each refusal names its option.
+    refuseInadmissibleOracleModes({
+      steppingMode: this.steppingMode,
+      relaxationMode: this.relaxationMode,
+      boundaryZeroCrossing: this.boundaryZeroCrossing,
+      surfacePolicy: this.surfacePolicy,
+      experimentalFacetDips: this.experimentalFacetDips,
+      experimentalHoleFilling: this.experimentalHoleFilling,
+      noiseEpsilon: this.noiseEpsilon,
+      // As for every option here, null reads as absent (`??` above).
+      explicitCflFill: options.cflFill !== undefined && options.cflFill !== null,
+    });
 
     requirePositiveFinite(this.dxM, "derived dxM");
     const initialScales = deriveEnvironmentScales(
@@ -1024,8 +1296,60 @@ export class LKSolver implements SurfaceOperator {
     return this.cycleState;
   }
 
+  /**
+   * Decision 0065 item 4's record (WP3 protocol item 1): the three selections, the fill-CFL or
+   * "not-applicable" in the event mode, the run counts, and the last update and relaxation.
+   * Read-only: it reports state and never sets it.
+   */
+  modeRecord(): LKModeRecord {
+    const record: LKModeRecord = {
+      steppingMode: this.steppingMode,
+      relaxationMode: this.relaxationMode,
+      boundaryZeroCrossing: this.boundaryZeroCrossing,
+      cflFill: this.steppingMode === "event" ? "not-applicable" : this.cflFill,
+      zeroTimeTopologyUpdates: this.zeroTimeTopologyUpdateCount,
+      farFieldUpdates: this.farFieldUpdateCount,
+      zeroCrossingCompletions: this.zeroCrossingCompletionTotal,
+      lastUpdateKind: this.lastUpdateKind,
+      lastUpdateFillStepSeconds: this.lastUpdateFillStepSeconds,
+      lastUpdateShellTargetDifference: this.lastUpdateShellTargetDifference,
+      lastRelaxationExtrapolations: this.lastRelaxationExtrapolations,
+      lastRelaxationRestarts: this.lastRelaxationRestarts,
+      lastRelaxationExtrapolationMilliseconds: this.lastRelaxationExtrapolationMilliseconds,
+      lastRelaxationZeroCrossingCompletionsFinalSweep: this.sweepZeroCrossingCompletions,
+      lastRelaxationZeroCrossingCompletionsAllSweeps: this.relaxationZeroCrossingCompletions,
+    };
+    return Object.freeze(record);
+  }
+
+  /**
+   * Decision 0065 item 4: no checkpoint format records a mode, so both resume exports refuse a
+   * non-default selection by name, before their other checks.
+   */
+  private refuseOracleModesInExport(exportName: string): void {
+    if (this.steppingMode !== "fill-cfl") {
+      throw new Error(
+        `${exportName} refuses steppingMode ${this.steppingMode}: no checkpoint format records ` +
+          "a mode (decision 0065 item 4)",
+      );
+    }
+    if (this.relaxationMode !== "plain") {
+      throw new Error(
+        `${exportName} refuses relaxationMode ${this.relaxationMode}: no checkpoint format ` +
+          "records a mode (decision 0065 item 4)",
+      );
+    }
+    if (this.boundaryZeroCrossing !== "throw") {
+      throw new Error(
+        `${exportName} refuses boundaryZeroCrossing ${this.boundaryZeroCrossing}: no checkpoint ` +
+          "format records a mode (decision 0065 item 4)",
+      );
+    }
+  }
+
   /** Complete completed-cycle state for the separately identified discovery runner. */
   exportDiscoveryResumeState(): DiscoveryResumeState {
+    this.refuseOracleModesInExport("discovery resume export");
     if (this.cycleState !== "boundary") {
       throw new Error(`discovery resume requires cycle-boundary state (state=${this.cycleState})`);
     }
@@ -1085,6 +1409,7 @@ export class LKSolver implements SurfaceOperator {
    * epoch after every awaited sink write.
    */
   resumeStateV3(): LKResumeStateV3 {
+    this.refuseOracleModesInExport("LK resume export");
     if (this.experimentalFacetDips !== undefined || this.experimentalHoleFilling !== undefined ||
       this.experimentalBasalWidthCells !== undefined) {
       throw new Error("experimental LK modes are not represented by ordinary LK checkpoints");
@@ -1257,6 +1582,14 @@ export class LKSolver implements SurfaceOperator {
       throw new Error(
         `${this.surfacePolicy} supports constant environment only: timeline events under it ` +
           "need their own decision (ADR 0064)",
+      );
+    }
+    if (this.steppingMode === "event") {
+      // Decision 0065 item 1: tick triggers would change meaning when zero-time updates advance
+      // the counter, and no roster needs an event. Before beginMutation, like the refusal above.
+      throw new Error(
+        "steppingMode event supports constant environment only: timeline events are refused " +
+          "under it (decision 0065 item 1)",
       );
     }
     if (this.cycleState !== "boundary") {
@@ -1762,6 +2095,19 @@ export class LKSolver implements SurfaceOperator {
     const solved = sigmaOpp / (1 + alphaHKBoundary * ratio);
     const residualTolerance = Math.max(1e-9 * sigmaOpp, Number.MIN_VALUE);
     if (Math.abs(solved - sigmaBoundary) > residualTolerance) {
+      if (this.boundaryZeroCrossing === "complete" && sigmaBoundary === 0 && sigmaOpp > 0) {
+        // Decision 0065 item 8, opt-in and v6 only, reached only where the solve above fails:
+        // its accepted iterate is exactly 0 for a positive input. Test the candidate
+        // Number.MIN_VALUE with the unchanged residual tolerance; when it passes, return the
+        // coefficient there and the map's value, the existing convention, and count it.
+        const candidateCoefficient = this.cellAlphaHK(index, Number.MIN_VALUE);
+        const candidateMap = sigmaOpp / (1 + candidateCoefficient * ratio);
+        if (Math.abs(candidateMap - Number.MIN_VALUE) <= residualTolerance) {
+          this.sweepZeroCrossingCompletions++;
+          this.relaxationZeroCrossingCompletions++;
+          return { alphaHKBoundary: candidateCoefficient, sigmaBoundary: candidateMap, sigmaOpp };
+        }
+      }
       throw new Error(
         `aggregate boundary solve did not converge (cell ${index}: sigma_b ${solved} vs iterate ${sigmaBoundary})`,
       );
@@ -2116,6 +2462,8 @@ export class LKSolver implements SurfaceOperator {
         this.boundarySigmaCandidate[x] = candidate;
       }
     } else {
+      // Decision 0065 item 8 counts completions per sweep, and only under its opt-in.
+      if (this.boundaryZeroCrossing === "complete") this.sweepZeroCrossingCompletions = 0;
       for (const x of this.boundaryList) {
         const boundary = this.solveAggregateBoundary(x, dst);
         const localExchange = dst[x] - boundary.sigmaBoundary;
@@ -2195,6 +2543,14 @@ export class LKSolver implements SurfaceOperator {
 
   /** §4.4 step 1: relax to tolerance; for either maintained shell, require divergence too. */
   relaxField(onProgress?: (progress: RelaxationProgress) => void): RelaxationReport {
+    if (this.relaxationMode === "accelerated") {
+      // Interim, until decision 0065 item 2's accelerated branch is built (WP3 protocol item 2):
+      // fail by name rather than run plain sweeps under the accelerated name.
+      throw new Error(
+        "relaxationMode accelerated is admitted (decision 0065 item 2) but not built yet; " +
+          "this solver refuses to run plain sweeps under that name",
+      );
+    }
     if (this.cycleState !== "boundary" && this.cycleState !== "incomplete") {
       throw new Error(`LK relaxation is not allowed in state ${this.cycleState}`);
     }
@@ -2208,6 +2564,10 @@ export class LKSolver implements SurfaceOperator {
     this.boundarySigma.fill(0);
     this.boundarySigmaOpp.fill(0);
     this.boundarySigmaCandidate.fill(0);
+    if (this.boundaryZeroCrossing === "complete") {
+      this.sweepZeroCrossingCompletions = 0;
+      this.relaxationZeroCrossingCompletions = 0;
+    }
     try {
       this.basalWidthUpdateActive = this.basalWidthHistoryActive();
       this.refreshBasalWidthCache();
@@ -2290,6 +2650,10 @@ export class LKSolver implements SurfaceOperator {
           metersSmootherDrift(this.surfacePolicy) ? smootherDrift : null,
         minLocalSurfaceExchangeDiagnostic: minLocalSurfaceExchange,
       };
+      if (converged && this.boundaryZeroCrossing === "complete") {
+        // Decision 0065 item 8: the final sweep's completions are the cached pairs the fill reads.
+        this.zeroCrossingCompletionTotal += this.sweepZeroCrossingCompletions;
+      }
       this.lastRelaxation = report;
       this.cycleState = converged ? "ready" : "incomplete";
       return report;
@@ -2309,6 +2673,14 @@ export class LKSolver implements SurfaceOperator {
    * The adaptive fill-CFL bounds the selected policy's per-cell kinetic increment.
    */
   advanceSurface(): SurfaceReport {
+    if (this.steppingMode === "event") {
+      // Interim, until decision 0065 item 3's event update is built (WP3 protocol item 3): fail by
+      // name rather than run a fill-CFL update under the event name.
+      throw new Error(
+        "steppingMode event is admitted (decision 0065 item 3) but its update is not built yet; " +
+          "this solver refuses to run a fill-CFL update under that name",
+      );
+    }
     if (this.cycleState !== "ready") {
       throw new Error(
         "advanceSurface requires exactly one accepted converged relaxField; an unconverged " +
