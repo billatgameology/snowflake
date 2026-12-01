@@ -375,7 +375,10 @@ largest ratio of cell size to kinetic length that converges.
       [`research/westbrook-2008.md`](../../research/westbrook-2008.md) from the third arXiv
       version: the prism result is an empirical fit to Monte Carlo values, good to about 1 to 2%,
       and its length `a` is half the corner-to-corner width of the hexagon. The check against the
-      journal article is still owed before the formula is frozen. The same record holds the exact
+      journal article was owed before the formula is frozen; done 2026-12-01 from the Internet
+      Archive's capture of the journal's full-text page and the publisher's equation images: Eq.(3),
+      Eq.(4), the width, the aspect ratio and the stated accuracy match the arXiv version, and
+      Crossref lists no correction (record, "Journal check"). The same record holds the exact
       sphere, disc and spheroid forms for K1 and K2. Run 2026-11-30. Marked rows, transport and
       growth: plate +4.3% and -18.2%; block +8.2% and -24.1%; column +4.9% and -25.2%. The
       published fit is +0.22% to +0.37% from this program's own walk.

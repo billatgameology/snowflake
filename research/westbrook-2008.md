@@ -29,8 +29,10 @@ to be transcribed with locators before any code is written.
   inference, not stated in the file: a compile-time date from a later regeneration of the PDF).
 - No journal reference is printed on p.1 or anywhere else, and nothing says accepted, in press or
   published; two entries in the reference list (pp.13-14) are still marked submitted or in press.
-- Identity with the journal article (J. Atmos. Sci. 65, 206-219, 2008) is NOT confirmed. A check
-  of Eq.(3) against that article is still owed before the formula is frozen (project Rule 12).
+- Identity with the journal article (J. Atmos. Sci. 65(1), 206-219, January 2008) is confirmed
+  for every formula and definition this project uses: Eq.(3), Eq.(4), the width 2a and the aspect
+  ratio A, and the stated accuracy. The check of 2026-12-01 is recorded below; before it, this
+  bullet said the check was owed before the formula is frozen (project Rule 12).
 - Access attempt, 2026-11-30 (session 1). The arXiv listing for physics/0610038 shows three
   versions, v3 the last, with the comment "submitted to J. Atmospheric Sciences" and no journal
   reference. The University of Reading repository record (centaur.reading.ac.uk/1265) holds no
@@ -38,6 +40,42 @@ to be transcribed with locators before any code is written.
   content network both to a scripted request and in a browser, and was not tried further. The
   check therefore stays owed and needs a copy the maker obtains. It moves no WP1 number: the K3
   references are the project's own walk-on-spheres values, and Eq.(3) is reported beside them.
+- Journal check, 2026-12-01 (session 1, the agent, at the maker's direction to download sources
+  itself). OpenAlex lists the publisher's PDF as free to read, but the publisher's address still
+  answered HTTP 403 to a scripted request, and both Internet Archive captures of that PDF address
+  are the challenge page (HTTP 202), not the article. The agent completed no human check. Two
+  sources served without one were used instead:
+  - the Internet Archive's capture `20261018231418` of the article's full-text page
+    `https://journals.ametsoc.org/view/journals/atsc/65/1/2007jas2315.1.xml`;
+  - the two equation images that page references, fetched from the publisher.
+
+  | file (in `research/westbrook-2008-jas/`, gitignored) | bytes | sha256 |
+  |---|---|---|
+  | `jas-full-text-wayback-20261018231418.html.gz` (gzip as served; the HTML is 1,081,236 bytes, sha256 `597f5fa9…`) | 104,435 | `e964fefeac90deef971082070348a57b8d3b77f67df550e5cd057249d89eafd0` |
+  | `inline-i1520-0469-65-1-206-e3.gif` | 1,982 | `b9b7d7f3d4bc845bac8e19b2c6ad8dc73ffaa4b7d37c2fc4a0beba444fd05c1b` |
+  | `inline-i1520-0469-65-1-206-e4.gif` | 2,200 | `5ce453046083015a3ee924c72e189d39e8a6a853735b06b1a87a6b941053b934` |
+
+  The images were read by eye, and the page text by script.
+
+  | Item | Journal | arXiv v3 |
+  |---|---|---|
+  | Eq.(3), image `e3` | `C = 0.58(1 + 0.95 A^0.75) a` | same |
+  | Eq.(4), image `e4` | `C = 0.637(1 + 0.868 A^0.76) a_cyl` | same |
+  | Fig. 5 caption | fitted curve `C/a = 0.58(1 + 0.95 A^0.75)` | same fit |
+  | Width 2a (Sec. 3a) | the maximum span across the basal (hexagonal) crystal face | same wording |
+  | Aspect ratio (Sec. 3a) | `A = L/2a`; columns are `A > 1`, plates `A < 1` | same |
+  | Accuracy | 250 000 walkers per crystal; points accurate to about 1%, and the equation within 1% of them | same |
+  | Bracketing cylinders | the prism data lie between the circumscribed cylinder (diameter 2a) and the inscribed one | same |
+
+  The page's text renders the inscribed cylinder's diameter as "3 a": its square-root sign is
+  lost in extraction, and `sqrt(3) a` above stands.
+
+  The page also gives: received 06 Oct 2006, accepted 19 Apr 2007, published January 2008.
+
+  For source currency, Crossref's record for the DOI lists no update, correction or retraction
+  ("updated-by" absent). A bibliographic search found no corrigendum.
+
+  The values the project uses are unchanged, and Eq.(3) may be frozen as transcribed above.
 
 ## Definition and convention
 
