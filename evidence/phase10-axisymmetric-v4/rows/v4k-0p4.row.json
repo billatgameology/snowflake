@@ -1,0 +1,136 @@
+{
+ "schema": "phase10-axisymmetric-v4-row-v1",
+ "label": "numerics verification: WP4 axisymmetric reference solver, V4",
+ "claimBoundary": "Numerics and development evidence about one lattice rule for stepped surfaces on one case (decision 0063 item 3; WP4 V4 protocol, registered 2026-12-01): grid agreement of this solver's rule at one temperature and one far field, not an error against a reference. No physical claim, no validation claim, no test hook; probe and extension values are scratch values, not solver results.",
+ "id": "v4k-0p4",
+ "case": {
+  "id": "v4k-0p4",
+  "set": "v4",
+  "family": "v4k",
+  "role": "control",
+  "cellTag": "0p4",
+  "cellSizeM": 4e-7,
+  "arm": {"kind":"constant","alphaHK":0.1},
+  "grid": {"coreCellsR":16,"coreCellsZ":26,"extentRM":0.0012,"extentZM":0.0012},
+  "coreRM": 0.0000064,
+  "coreZM": 0.0000104,
+  "body": {"kind":"disc","radiusCells":5,"halfThicknessCells":10},
+  "outer": {"side":"monopole","top":"monopole"},
+  "endTimeS": 8,
+  "readoutTimesS": [4],
+  "fixedShapeSplits": [],
+  "coreMarginM": 0.000003,
+  "checks": [1,2,3,7,8,13],
+  "probeKnownTimesS": [4,8],
+  "heldOut": false,
+  "probe": [
+   {
+    "timeS": 4,
+    "file": "evidence/phase10-axisymmetric-v4/probe/ext/runs/v4k-0p4.json",
+    "path": [
+     "readout",
+     "shape"
+    ],
+    "halfLengthM": 0.000004626466516834886,
+    "equatorRadiusM": 0.000002495007116294258,
+    "hollowDepthM": 2.976325519545489e-8,
+    "volumeM3": 1.7866233783345942e-16,
+    "source": "evidence/phase10-axisymmetric-v4/probe/ext/runs/v4k-0p4.json, readout.shape"
+   },
+   {
+    "timeS": 8,
+    "file": "evidence/phase10-axisymmetric-v4/probe/ext/runs/v4k-0p4.json",
+    "path": [
+     "shape"
+    ],
+    "halfLengthM": 0.000005172983503191559,
+    "equatorRadiusM": 0.0000029363026388870627,
+    "hollowDepthM": 4.718268756412112e-8,
+    "volumeM3": 2.7460410989572764e-16,
+    "source": "evidence/phase10-axisymmetric-v4/probe/ext/runs/v4k-0p4.json, shape"
+   }
+  ],
+  "scratchRuns": [
+   {"file":"evidence/phase10-axisymmetric-v4/probe/ext/runs/v4k-0p4.json","kind":"extension","endTimeS":8,"solves":34,"sampleEvery":1,"samples":34,"terraceHistory":false}
+  ],
+  "description": "constant alphaHK 0.1 (control): V1's arm; h 0.4 um; start cylinder r 2 um, half-length 4 um; to 8 s with a 4 s readout"
+ },
+ "kind": "timed-growth",
+ "arm": {"kind":"constant","alphaHK":0.1},
+ "conditions": {"tempC":-5,"pressurePa":101325,"sigmaInfinity":0.01},
+ "physics": {"diffusivityM2S":0.00002,"cSatPerM3":1.0945345989294159e+23,"kineticLengthM":1.4270855714079807e-7,"vKinMS":0.0004948206108280616,"cIcePerM3":3.1e+28},
+ "outer": {"side":"monopole","top":"monopole"},
+ "grid": {"cellSizeM":4e-7,"nr":75,"nz":85,"coreCellsR":16,"coreCellsZ":26,"extentRM":0.0012,"extentZM":0.0012,"stretchedCellsR":59,"stretchedCellsZ":59,"ratioR":1.0996298738843509,"ratioZ":1.0995548165605342,"re":[0,4e-7,8e-7,0.0000012,0.0000016,0.000002,0.0000024,0.0000028,0.0000032,0.0000036,0.000004,0.0000044,0.0000048,0.000005199999999999999,0.0000056,0.000006,0.0000064,0.00000683985194955374,0.0000073235262933693045,0.000007855389051060311,0.000008440241228223856,0.000009083362154039192,0.000009790557136585897,0.000010568209866055376,0.00001142334003888772,0.000012363666722994056,0.000013397678036047995,0.000014534707765816488,0.000015785019624164576,0.00001715989989527599,0.000018671759314404316,0.000020334245096791267,0.000022162364128011955,0.000024172618427758742,0.000026383154109864777,0.00002881392518319589,0.00003148687367200471,0.00003442612768165292,0.00003765821919759646,0.000041212323583656124,0.000045120522941470734,0.00004941809570841932,0.00005414383510814781,0.00005934039932828155,0.00006505469658629916,0.00007133830855947075,0.00007824795600106763,0.00008584601074585613,0.0000942010587266343,0.0001033885190840351,0.0001134913249581612,0.00012460067210740458,0.00013681684211206454,0.00015025010759363858,0.00016502172762099682,0.00018126504228874833,0.00019912667634831174,0.00021876786275659788,0.0002403658980896806,0.0002641157429591481,0.0002902317818777335,0.00031894975846013645,0.00035052890342765795,0.0003852542746256692,0.0004234393301767256,0.00046542875799660064,0.0005116015872146459,0.0005623746095845687,0.0006182061417699343,0.0006796001624656978,0.0007471108617006335,0.0008213476433861902,0.000902980626268659,0.0009927466929405117,0.001091456141513975,0.0012],"ze":[0,4e-7,8e-7,0.0000012,0.0000016,0.000002,0.0000024,0.0000028,0.0000032,0.0000036,0.000004,0.0000044,0.0000048,0.000005199999999999999,0.0000056,0.000006,0.0000064,0.000006799999999999999,0.0000072,0.0000076,0.000008,0.0000084,0.0000088,0.0000092,0.0000096,0.000009999999999999999,0.000010399999999999999,0.000010839821926624213,0.000011323430244472802,0.000011855184099691954,0.000012439876612422805,0.000013082778081002897,0.000013789683487353977,0.000014566964731759989,0.000015421628067868784,0.000016361377255624904,0.000017394683001380997,0.000018530859311106782,0.00001978014744492774,0.000021153808229742504,0.000022664223562005895,0.000024325008015602984,0.000026151131560824522,0.000028159054500607463,0.000030366875840328184,0.00003279449642852323,0.000035463798339054616,0.000038398842111633634,0.0000416260836285889,0.00004517461258276118,0.00004907641468602582,0.00005336665998193649,0.000058084019861281234,0.00006327101563806418,0.00006897440182790501,0.00007524558758364933,0.0000821411000869238,0.00008972309407255263,0.00009805991207858382,0.00010722670047190401,0.00011730608680217041,0.00012838892458958925,0.00014057511225990473,0.00015397449360831072,0.0001687078479088819,0.0001849079785941678,0.000202720910318084,0.00022230720519218002,0.0002438434100595672,0.0002675236478519372,0.00029356136737383645,0.000322191267286393,0.00035367141163289054,0.00038828555597510286,0.0004263457051077039,0.0004681949254054676,0.0005142104371531766,0.0005648070147318679,0.0006204407253099966,0.0006816130397393128,0.0007488753527102229,0.000822833952910389,0.0009041554879865567,0.0009935729735696534,0.0010918924005272794,0.0012]},
+ "startFilledCells": [[0,0],[1,0],[2,0],[3,0],[4,0],[0,1],[1,1],[2,1],[3,1],[4,1],[0,2],[1,2],[2,2],[3,2],[4,2],[0,3],[1,3],[2,3],[3,3],[4,3],[0,4],[1,4],[2,4],[3,4],[4,4],[0,5],[1,5],[2,5],[3,5],[4,5],[0,6],[1,6],[2,6],[3,6],[4,6],[0,7],[1,7],[2,7],[3,7],[4,7],[0,8],[1,8],[2,8],[3,8],[4,8],[0,9],[1,9],[2,9],[3,9],[4,9]],
+ "growth": {"status":"reached","failure":null,"endTimeS":8,"readoutTimesS":[4],"innerBalanceFloor":null,"startRadiusM":0.000002884499140614817,"events":34,"completions":33,"heldAtOne":0,"newtonSteps":null,"innerIterations":3671,"restarts":0,"largest":{"outerMeasure":9.757673163953115e-13,"balance":5.50036368166908e-12,"uptakeErrorBound":4.96522651855276e-10},"ledger":{"startVolumeHalfM3":5.0265482457436697e-17,"completedVolumeHalfM3":1.1561060965210439e-16,"partialVolumeHalfM3":2.1691445295759422e-17,"creditsHalfM3":3.5715773419608426e-34,"suppliedHalfM3":8.70365724904271e-17,"imbalanceOverStart":0}},
+ "states": [
+  {
+   "name": "readout",
+   "timeS": 4,
+   "eventIndex": 15,
+   "heldAtOne": 0,
+   "filledCells": 65,
+   "partialCells": 16,
+   "partialAtOne": 0,
+   "ledger": {"startVolumeHalfM3":5.0265482457436697e-17,"completedVolumeHalfM3":7.740884298445251e-17,"partialVolumeHalfM3":1.1922325932277246e-17,"creditsHalfM3":1.1161179193627634e-34,"suppliedHalfM3":3.9065686459293056e-17,"imbalanceOverStart":0},
+   "shape": {"halfLengthM":0.000004626466516834886,"axisHeightM":0.000004596703261639431,"hollowDepthM":2.976325519545489e-8,"rimColumn":2,"equatorRadiusM":0.000002495007116294258,"maxRadiusM":0.0000025736651908602473,"volumeM3":1.7866233783345942e-16,"columns":6,"rows":11,"oneCellRimCells":0,"oneCellPlateCells":0,"columnHeightsM":[0.000004596703261639431,0.000004608802874032722,0.000004626466516834886,0.0000045864033682363275,0.000004568123804592419,0.000004248270725024233],"rowRadiiM":[0.000002495007116294258,0.0000024965514919751495,0.0000025003859197628,0.0000025072290318089845,0.0000025182970992246715,0.000002534736460650159,0.0000025544954513509156,0.0000025736651908602473,0.0000025440545735657674,0.0000025228356301815082,0.000002248270725024233]},
+   "coreMargin": {"outerEdgeRM":0.0000028,"outerEdgeZM":0.0000048,"marginRM":0.0000036,"marginZM":0.000005599999999999999,"marginRCells":9,"marginZCells":14},
+   "rimTop": {"line":11,"first":0,"last":4,"width":5,"outerCell":[4,11],"surface":0.0034375421814562867}
+  },
+  {
+   "name": "final",
+   "timeS": 8,
+   "eventIndex": 33,
+   "heldAtOne": 0,
+   "filledCells": 83,
+   "partialCells": 18,
+   "partialAtOne": 0,
+   "ledger": {"startVolumeHalfM3":5.0265482457436697e-17,"completedVolumeHalfM3":1.1561060965210439e-16,"partialVolumeHalfM3":2.1691445295759422e-17,"creditsHalfM3":3.5715773419608426e-34,"suppliedHalfM3":8.70365724904271e-17,"imbalanceOverStart":0},
+   "shape": {"halfLengthM":0.000005172983503191559,"axisHeightM":0.000005125800815627438,"hollowDepthM":4.718268756412112e-8,"rimColumn":2,"equatorRadiusM":0.0000029363026388870627,"maxRadiusM":0.0000030843760312063534,"volumeM3":2.7460410989572764e-16,"columns":7,"rows":12,"oneCellRimCells":0,"oneCellPlateCells":0,"columnHeightsM":[0.000005125800815627438,0.000005146549078203066,0.000005172983503191559,0.000005145090355169653,0.000005095513933894213,0.000004919294765882981,0.000004572590936195836],"rowRadiiM":[0.0000029363026388870627,0.000002938906234514048,0.0000029464999041748587,0.0000029606676969658234,0.000002983615205508973,0.000003015398606362723,0.000003050389661948217,0.0000030843760312063534,0.0000030641635107489967,0.000003023536203772745,0.000002882291720420586,0.000002572590936195835]},
+   "coreMargin": {"outerEdgeRM":0.0000032,"outerEdgeZM":0.000005199999999999999,"marginRM":0.0000032,"marginZM":0.000005199999999999999,"marginRCells":8,"marginZCells":13},
+   "rimTop": {"line":12,"first":0,"last":5,"width":6,"outerCell":[5,12],"surface":0.0031559196862076967}
+  }
+ ],
+ "startCheck": null,
+ "fixedShapes": [],
+ "readings": {"rimTop":{"fromS":4,"toS":8,"coveredS":4,"withoutRimTopS":0,"solves":19,"solvesWithoutRimTop":0,"widthMean":5.137646235827551,"surfaceMean":0.003295306634682471,"surfaceMin":0.0029606423205452976,"surfaceMax":0.0035706093423869584},"lawSwitches":{"pairs":33,"facetToOne":28,"oneToFacet":0,"pairsWithFacetToOne":4,"largestFacetToOne":10}},
+ "field": {
+  "file": "v4k-0p4.field.f64",
+  "bytes": 1430560,
+  "sha256": "36005ff5199f38da702838cf8f159106d0cd1ac619cb40beaf9ad5bdf9290094",
+  "layout": [
+   {"name":"readout.filled","length":6375},
+   {"name":"readout.fill","length":6375},
+   {"name":"readout.u","length":6375},
+   {"name":"readout.volume","length":6375},
+   {"name":"readout.areaR","length":6460},
+   {"name":"readout.areaZ","length":75},
+   {"name":"readout.diag","length":6375},
+   {"name":"readout.offW","length":6375},
+   {"name":"readout.offE","length":6375},
+   {"name":"readout.offS","length":6375},
+   {"name":"readout.offN","length":6375},
+   {"name":"readout.crystalG","length":6375},
+   {"name":"readout.outerG","length":6375},
+   {"name":"readout.rhs","length":6375},
+   {"name":"readout.areaFactor","length":6375},
+   {"name":"final.filled","length":6375},
+   {"name":"final.fill","length":6375},
+   {"name":"final.u","length":6375},
+   {"name":"final.volume","length":6375},
+   {"name":"final.areaR","length":6460},
+   {"name":"final.areaZ","length":75},
+   {"name":"final.diag","length":6375},
+   {"name":"final.offW","length":6375},
+   {"name":"final.offE","length":6375},
+   {"name":"final.offS","length":6375},
+   {"name":"final.offN","length":6375},
+   {"name":"final.crystalG","length":6375},
+   {"name":"final.outerG","length":6375},
+   {"name":"final.rhs","length":6375},
+   {"name":"final.areaFactor","length":6375}
+  ]
+ },
+ "events": {"file":"v4k-0p4.events.json","bytes":40732,"sha256":"684ba652d4a77f63b3b35ae3e79c6d4f58fb7210c875a54608db262016dcf896","count":34},
+ "run": {"command":"node verification/axisymmetric/main.ts rows --set v4 --only v4t-0p1,v4t-0p4,v4t-0p2,v4u-0p4,v4u-0p2,v4u-0p1,v4k-0p4,v4k-0p2,v4k-0p1 --out out/phase10-axisymmetric-v4/rows/d","node":"v24.13.1","host":{"platform":"win32","arch":"x64","cpuModel":"Intel(R) Core(TM) Ultra 9 285K"},"startedAt":"2026-12-01T19:18:59.467Z","finishedAt":"2026-12-01T19:19:00.094Z","wallSeconds":0.5557394000000204,"peakResidentKiB":251364,"commit":"f6842e57076587306425d3ae6f37ef4ea2f3019d","clean":true,"treeAtStart":{"commit":"f6842e57076587306425d3ae6f37ef4ea2f3019d","clean":true},"treeAtEnd":{"commit":"f6842e57076587306425d3ae6f37ef4ea2f3019d","clean":true},"growthSeconds":0.4792253999999957,"fixedShapeSeconds":0}
+}

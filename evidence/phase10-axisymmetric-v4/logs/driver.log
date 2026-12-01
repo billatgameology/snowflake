@@ -1,0 +1,7 @@
+start 2026-12-01T19:08:28Z head f6842e57076587306425d3ae6f37ef4ea2f3019d clean-lines 0 node v24.13.1
+vitest exit 0 2026-12-01T19:08:57Z
+check 11 reruns exits 0 0 2026-12-01T19:13:54Z
+rows launched 2026-12-01T19:13:54Z pids 1518 1519 1520 1521
+load check {"growthSeconds":139.91304330000003,"solves":837,"msPerSolve":167.16014731182798,"ratio":1.1348278839906856,"projectedMinutes":38.58414805568331,"stop":false} 2026-12-01T19:16:24Z
+rows exits a 0 b 0 c 0 d 0 2026-12-01T19:45:16Z
+table exit 0 2026-12-01T19:45:26Z clean-lines 0 head f6842e57076587306425d3ae6f37ef4ea2f3019d
