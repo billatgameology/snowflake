@@ -139,6 +139,10 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F27 | The two held-out kinetic spheres, `v1h-20-a0p01` and `v1h-40-a0p01`, are each within 0.5% of their reference | 70% | WP4 | open |
 | F28 | In `v1g-16-a0p1` and `v1g-16-a0p01` the event-averaged uptake over the completed-volume sphere's is 0.99 to 1.01 | 70% | WP4 | open |
 | F29 | The 46 V1–V3 rows take under one core-hour together and none over ten minutes | 90% | WP4 | open |
+| F30 | Under proposed decision 0065, its test (i) passes for both policies in all three cases | 75% | WP3 | open |
+| F31 | In that record's test (iii) the exact-4.375 s event-stepping run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth | 70% | WP3 | open |
+| F32 | In G3 accelerated and plain fields agree within 1e-6 of `sigmaInfinity` at every matched tick | 85% | WP3, G3 | open |
+| F33 | With that record's zero-crossing completion on, all three retained failure checkpoints complete the failing relaxation and the next cycle, every check passing | 85% | WP3 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -211,6 +215,13 @@ unrounded. F8 is marked at G4 by the protocol's item 6: a V case passes when eve
 within its mark, every item 8 check passes and every control fails, and a row that does not
 converge or is refused leaves it unmet. The probe expects V1 growing to miss its mark at 16 cells;
 if it does, F8 misses, whatever the 32-cell reading of item 6 allows next.
+
+**Marking rules for F30–F33, fixed 2026-11-30 with proposed decision 0065, before any WP3 code.**
+They are the record's, written before any code or run; its Forecasts table gives each basis. Each
+is marked on the record's test named in the table above, by that test's own pass rule, once the
+protocol the record requires is committed. F32's basis is an estimate, not a measurement. If
+decision 0065 is rejected, F30–F33 close as not tested; if only its item 8 is declined, F33 closes
+as not tested.
 
 ### Budget and limits
 
@@ -879,7 +890,10 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       unattached `f = 1` cell, and says how the rerun requirement is met for an opt-in mode. The
       same record, or another, decides whether the rough-site repair is an explicit opt-in or a
       new named surface-policy version; the default path does not change. Check: record accepted
-      by the maker before the first stepping commit.
+      by the maker before the first stepping commit. Status 2026-11-30:
+      [decision 0065](../decisions/0065-add-event-stepping-accelerated-relaxation-and-rough-site-completion.md)
+      is proposed and awaits the maker (Plan changes; Open questions). On acceptance its item 9
+      corrects this step and the four below, K5's trigger, the G3 row, F7 and the WP3 lessons rows.
 - [ ] Confirm by test that the relaxation does not read the per-cell fill array, so the field is
       unchanged between attachments. Check: test committed. If false, stop and record it.
 - [ ] Opt-in accelerated relaxation (Anderson or Chebyshev) wrapped around the existing sweep, with
@@ -1531,6 +1545,21 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     at `alphaHK` 1 is a diagnostic; `verification/**/*.ts` joins the root typecheck; all nine
     absorber staircases get walks; the held-out rows are at `alphaHK` 0.01 only; V1b's reference is
     the heat-free equation; the seventeen probe files are kept.
+- **2026-11-30, decision 0065 proposed (the agent's).** WP3's further record,
+  [decision 0065](../decisions/0065-add-event-stepping-accelerated-relaxation-and-rough-site-completion.md),
+  was drafted from a read-only map, challenged by two read-only skeptics (numerics on Claude Opus
+  5.5, the author's model; authority on Claude Sonnet 5.5), revised, then reviewed once more by a
+  non-author on Claude Sonnet 5.5 with a numerics and an authority lens. That review found one
+  blocker, proposed charter sentences that were untrue for updates advancing no time, and gave the
+  verdict "accept after fixes"; every finding was applied or answered in the record's revision,
+  and no further pass ran (Rule 14B). Neither review ran the solver or a test. The record adds
+  opt-in event stepping and accelerated relaxation under `aggregate-hv-g1h1-v6` and
+  `balance-hv-facet-v7`, and a severable completion of the boundary solve at the rough-site zero
+  crossing under v6 only; defaults, registered protocols and archived evidence do not change. It
+  also finds this plan's warm-lead premise wrong: the warm rows use decision 0059's early-only
+  width option, not timeline events, and v7 refuses that option, so the warm lead stays a
+  recorded v6 dependence; the correction is made at acceptance. Forecasts F30–F33 join the table.
+  Nothing in WP3 starts before the maker answers.
 
 ## Open questions
 
@@ -1567,6 +1596,10 @@ For the maker:
   expects, the protocol reads the 32-cell growing rows before letting kinetics run in the
   axisymmetric solver (Plan changes). Keep that reading, or hold all kinetics there for the maker
   after such a miss?
+- [Decision 0065](../decisions/0065-add-event-stepping-accelerated-relaxation-and-rough-site-completion.md)
+  (proposed 2026-11-30): accept it as written, accept it without item 8 (the rough-site
+  completion, which no planned run needs), or reject it? No WP3 stepping code starts before the
+  answer.
 
 For the next session:
 
