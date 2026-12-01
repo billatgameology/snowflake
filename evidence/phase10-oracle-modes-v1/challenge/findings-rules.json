@@ -1,0 +1,105 @@
+{
+ "verdict": "No blocker found. The draft copies decision 0065 item 9's criteria, checks and mutation paragraph verbatim, and I confirmed this by script against the accepted record. It authorizes nothing item 6 forbids, keeps defaults byte-stable, limits the restore argument to the harness and tests, adds no runner route, and keeps test hooks inside item 1's allowance. The 11 should-fix findings are real defects to correct before the commit. Three matter most: (1) the draft changes how F31 is marked, (2) the mutation rule is stricter than the record's, (3) futureCheck 4 depends on a clean tree in a worktree another session also uses. There are also 3 notes. Several repository-state facts in the draft went stale after it was written, because HEAD moved from 3fc5a80 to df4b3df.",
+ "findings": [
+  {
+   "severity": "should-fix",
+   "draftText": "F31 is marked on `iii-4p375`: a hit when its first nine post-switch groups, merged where consecutive groups complete within one default step of the c00625 archive (the archived `deltaTimeSeconds` of the update that attached the earlier group's cells), equal in order the nine tracked batches ... the unmerged reading is reported beside it.",
+   "problem": "The plan's marking rules for F30 to F33 were fixed on 2026-11-30 as the record's, marked by the record's own test and pass rule. The draft makes a new, looser merged reading the one that decides F31. A literal miss can then become a hit. The merge also uses another run's archived step, from a different configuration (Rule 11). Registering it before any run is not post hoc, but it is an unrecorded change to a fixed marking rule.",
+   "evidence": "docs/plans/phase10-two-month-program-nov30.md lines 224-229: 'They are the record's ... marked on the record's test ... by that test's own pass rule'. Decision 0065 F31 reads: 'the exact-4.375 s run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth'.",
+   "proposedText": "F31 is marked on `iii-4p375` by the record's wording: its first nine post-switch groups, as the event run forms them, equal in order the nine tracked batches (6, 24, 12, 12, 6, 12, 12, 12, 24 sites; `historicalReference.orderedNineNonemptyPostSwitchBatches`) and its tenth equals `candidateSiteGroups.lateral24`. A second reading, merging consecutive event groups that complete within one archived default step of the c00625 row, is reported beside it as a protocol reading for the maker. It does not change the mark. The Plan-changes entry names this reading."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "A mutation meets the record when the test, evaluated with the mutated runs in place of the unmutated ones and the same other runs, fails: `step-x1p1` on all six (i) cases, `far-field-off` on both `m15` cases, `stop-1e-6` on all three (ii) rows. Per-case outcomes are reported; a case on which a mutation passes is labelled insensitive to it.",
+   "problem": "The record says the named mutations 'must fail their tests, or the mode is not adopted on that test'. The test fails when any case fails. The draft requires failure on every case and makes any exception a ground for not adopting the mode. That adds a rejection ground the maker did not accept, and one that may be unattainable. A x1.1 step on a case whose group spacing is coarse can still pass the fourfold ratio. It is also ambiguous whether an 'insensitive' case rejects the mode.",
+   "evidence": "Decision 0065 item 9 closing paragraph: 'The protocol names executed mutations that must fail their tests, or the mode is not adopted on that test'. Draft R-M text above.",
+   "proposedText": "A mutation meets the record when test (i) (or (ii)), evaluated with the mutated runs in place of the unmutated ones and the same other runs, fails as a whole. Per-case outcomes are reported, and a case on which the mutation passes is labelled insensitive to it. An insensitive case does not by itself reject the mode. The mode is not adopted on a test only when the mutation leaves that test passing as a whole."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "R-iv2 *futureCheck 4* is exact `npm.cmd test` at the stable implementation commit on a clean tree ... (Blockers) the stable-checkpoint suite waits for a clean tree, or its receipt names the dirty paths and the run is repeated clean before the results commit.",
+   "problem": "The worktree is shared with the WP4 session, which commits solver-axi and verification/axisymmetric work continuously (6c2ad4f, df4b3df landed after the draft's base). A clean tree at a WP3 commit may never occur. Exact `npm test` here also runs the other session's solver-axi suites, so their failures could block WP3's futureCheck. Rule 16 allows one temporary detached review worktree, recorded in the plan.",
+   "evidence": "git log shows 6c2ad4f and df4b3df on this branch after 3fc5a80. vitest.config.ts includes solver-axi/test. AGENTS.md Rule 16 'At most one temporary detached review worktree'. Rule 6: only exact `npm test` supports a full-suite-green claim.",
+   "proposedText": "R-iv2 *futureCheck 4* is exact `npm.cmd test` run in one temporary detached worktree at the exact implementation commit (path, commit, tree and removal condition recorded in the plan, removed after the receipt). The receipt names the commit and tree and records exit and duration. Suites from other sessions in that commit count as part of the run and are reported by name if they fail."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "*Review, part 1* (Dec 7): one non-author review of the implementation and harness before any evidence run ... *Results* (Dec 13 to 17): ... part 2 of the review on the page",
+   "problem": "Rule 14B allows one limplementation lane and at most one bounded review engagement after interfaces and checks stabilize. The draft schedules two review engagements, and the protocol itself is also under review. Two blocker-bearing verdicts are to go to the maker, not to a further rebuild.",
+   "evidence": "AGENTS.md Rule 14B: 'one implementation lane and at most one bounded review engagement after interfaces/checks stabilize'.",
+   "proposedText": "*Review* (Dec 7): one non-author review of the implementation and harness before any evidence run, with its provenance (model, shared-context status, what was re-executed, what was not checked) recorded on the results page. The results page gets the author's skeptical pass under Rule 13 and no second review engagement unless the maker asks for one."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "Each coefficient is one scalar applied identically at every cell in a fixed order of accumulation, so exact D6h equivariance survives evaluated arithmetic (AGENTS.md; decisions 0023 and 0024).",
+   "problem": "The scalars come from inner products summed over the free cells in index order. That is a global reduction whose floating-point result depends on summation order, so it is not equivariant under a lattice permutation of a non-invariant state. What does hold is that an exactly D6h-invariant state gets the same scalars at every orbit member, so invariance is preserved. The claim exceeds what the D6h tests check, which all start from invariant states. AGENTS.md says every 'cannot' or 'always' claim needs a scoped derivation.",
+   "evidence": "AGENTS.md: 'Reductions over a permuted neighborhood depend on the operand multiset, not gather order'. Draft item 5 D6h cases use the canonical invariant seed only.",
+   "proposedText": "Each coefficient is one scalar from inner products summed over the free cells in index order and applied identically at every cell in a fixed order of accumulation. An exactly D6h-invariant state therefore receives the same scalars at every orbit member, and invariance survives; the protocol claims no equivariance for a non-invariant state, and the D6h cases test invariance on the canonical seed."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "The 34-row rerun: all 34 v6 rows of the WP1 roster, through `verification/known-answer/` with `--zero-crossing complete` ... R-iv5 every rerun row's numeric fields equal the committed row's bit for bit",
+   "problem": "(a) The known-answer rows impose a constant coefficient through `testAlphaOverride`, so the coefficient never steps at zero and the completion cannot fire. The rerun is a no-op regression check, not evidence about production kinetics, and the draft does not say so. It is the 'constant test override that hides the discontinuity' that futureCheck 1 warns about. (b) 'Every numeric field' is wrong as stated. Each row also carries `run.wallSeconds` and resume-stage fields that no rerun reproduces, and only the table's copied wall time is excluded.",
+   "evidence": "verification/known-answer/static-solve.ts line 2 (constructs LKSolver with testMode: true to impose a constant attachment coefficient); table.ts:499 copies lattice.run.wallSeconds; main.ts:54 `resumedAtSweeps`; diagnosis futureChecks item 1.",
+   "proposedText": "The rerun's expected `zeroCrossingCompletions` is 0 in every row, and the receipt reports that count. The rerun shows only that the flag changes nothing where a constant test coefficient hides the zero crossing; it supports no claim about production kinetics, and futureChecks 1 to 3 carry that burden. R-iv5: every rerun row's solver, conditions and result fields equal the committed row's bit for bit, except the row's run-section timing and restart fields (`wallSeconds`, `resumedAtSweeps` and similar), which are listed per row. The assembled table equals `table.json` in every field except the copied `wallSeconds`, which are listed."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "Outputs. Records, fields and mutants stay in the ignored `out/phase10-oracle-modes/` ... The bulk records and fields, which `compare.ts` reads to rederive every verdict (Rule 9), are published to the NAS under ADR 0061 before this worktree closes",
+   "problem": "Rule 15 requires choosing a provisional stable asset ID, immutable version, class, serving and retention policy before durable placement. The draft names none. It does not say which `out/` paths are external evidence, which are declared scratch (mutants, restored inputs), or where the commit binding for the table's rederivation sits. Rule 9 needs the bytes `compare.ts` reads to be recoverable.",
+   "evidence": "AGENTS.md Rule 15: 'choose a provisional stable ID/immutable version before durable placement'; docs/local-assets.md standard procedure.",
+   "proposedText": "Outputs. Provisional collection `phase10-oracle-modes-runs@2026-12-<day>` (class external-evidence, not served), holding the run records and fields that `compare.ts` reads. Declared scratch: mutants, restored collections and extracted inputs. Tracked in `evidence/phase10-oracle-modes-v1/`: the table, summaries, per-cell attachment times, receipts, review record and results page, pinned in `evidence/MANIFEST.json`, plus the collection ID, locator and binding. Publication follows local-assets.md and is verified before the worktree closes under Rule 16."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "623: node verification/oracle-modes/main.ts inputs ... --tar <GNU tar 1.35, path recorded> --out out/phase10-oracle-modes/inputs ... 1. *Inputs* (Dec 2). Restore both collections to the catalogue's destinations",
+   "problem": "Record item 9 requires exact commands in the registered protocol. The `inputs` command contains an unresolved placeholder. The prose says 'catalogue's destinations' while the commands restore to `out/restores/...`, so the two disagree.",
+   "evidence": "Draft item 10 step 1 text and command block; decision 0065 item 9: 'commands'.",
+   "proposedText": "Name the tar binary exactly (for example `--tar \"C:/Program Files/Git/usr/bin/tar.exe\"`, the one `tar --version` reports as 1.35 on this host), and replace the prose with: 'Restore both collections to `out/restores/<id>-<version>` (the destinations of the commands below).'"
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "`runner/test/suite-integrity.test.ts` (another session's uncommitted edit sits in it, so WP3 raises no floor and never stages it) ... (`runner/test/suite-integrity.test.ts:52-60` at HEAD)",
+   "problem": "The statement is stale. The edit is now committed (`git diff 3fc5a80 HEAD` shows one changed line, the solver-axi floor), and HEAD is df4b3df, not the 3fc5a80 the header names. The reason given for not raising floors no longer holds. The file's own comment says raising the floor on add is the point, and the cost map found the solver-cpu floor (10) far below its 22 present files. Line numbers cited 'at HEAD' need re-verification.",
+   "evidence": "git diff --stat 3fc5a80 HEAD shows runner/test/suite-integrity.test.ts changed; suite-integrity.test.ts REGISTERED_SUITES comment 'Raising the floor on add is the point'; map-costs/map.md section 0.",
+   "proposedText": "Delete the parenthetical. State the base commit as the one actually at HEAD when the protocol commits and re-verify every cited line number then. Either raise the solver-cpu and runner floors in the same commit as the new test files, or record that WP3 leaves them unchanged because they guard against file loss and not against additions."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "Rule 14A: the plausible failure is an accidental flag or helper that routes a mode into the runner ... (route test); Rule 14A: the harness restates the runner's option mapping ... (construction check)",
+   "problem": "Rule 14A is answered for two controls only. Other new verifier seams carry no answer in the existing plan: `table` refusing to assemble 'while any ... unit-test receipt is missing', `oracle-modes-harness.test.ts` (a test of the compare logic), and the `inputs` member checks beyond what the record needs. An unanswered 14A means do not build it. The unit-test-receipt requirement in `table` is also a validator of a validator and is undefined.",
+   "evidence": "AGENTS.md Rule 14A and Rule 14 'No review-of-review or validator whose main purpose is validating another validator'; draft item 10 step 4 `table` paragraph.",
+   "proposedText": "Drop the unit-test-receipt requirement from `table` (the unit tests run in exact `npm test`, whose receipt is its own item). For `oracle-modes-harness.test.ts`, add the 14A answer: the harness computes every verdict (Rule 9), so its negative controls (refused missing mode field, refused mixed table, mutation applied once) are the in-scope failure, and nothing else is tested."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "*(i).* ... If either projects over an hour at the planned concurrency, N becomes 8, then 6; past that, the maker decides. ... N changes only by item 9's cost rule.",
+   "problem": "Record (i) says 'N fixed in the protocol'. A contingent N set after a costing step comes close to leaving it open. The text also says item 9's cost rule, but item 9 contains no N cost rule; the closest is item 7's hour limit. The wording attributes a rule to the record that it does not state.",
+   "evidence": "Decision 0065 item 9 test (i): 'N fixed in the protocol'; item 7 on runs over an hour.",
+   "proposedText": "N is fixed at 10. If the costing step projects any (i) run over an hour at the planned concurrency, the protocol is not silently changed. A dated plan entry before the roster starts, using wall time only, sets N to 8, then 6, as a reading of item 7's hour limit, and tells the maker; past 6 the maker decides."
+  },
+  {
+   "severity": "note",
+   "draftText": "an explicit `cflFill` (the protocol's reading of \"the fill-CFL as not applicable in the event mode\")",
+   "problem": "This refusal is not in the record's item 1, which lists noise and timeline events for the event mode. It is labelled a reading, which is honest. K5 and later work need to know that an explicit `cflFill` is refused by name in the event mode.",
+   "evidence": "Decision 0065 item 1 refusal list; item 4 'with the fill-CFL as not applicable'.",
+   "proposedText": "Keep it, and repeat it in the Plan-changes entry as a reading for the maker to overrule, beside the R-iv4 and R-iv5 readings."
+  },
+  {
+   "severity": "note",
+   "draftText": "`experimentalFacetDips` or `experimentalHoleFilling` ... refused",
+   "problem": "Hole filling is unconditional in the default (`experimentalHoleFilling !== \"disabled\"`), and `undefined` means the rule is active. The refusal should say 'any defined value, including \"enabled\"'. The draft's hole-fill cases (item 5) then must not pass `experimentalHoleFilling: \"enabled\"` as `lk-hole-filling.test.ts` does for its ordinary M1 case.",
+   "evidence": "solver-cpu/src/lk-solver.ts:2421 `if (this.experimentalHoleFilling !== \"disabled\")`; lk-solver.ts:810-841; lk-hole-filling.test.ts lines 49-53.",
+   "proposedText": "Add: 'the refusal is of any defined value (\"enabled\" and \"disabled\" alike); undefined keeps the unchanged hole-fill rule active, and the mode cases leave the option unset.'"
+  },
+  {
+   "severity": "note",
+   "draftText": "F37 ... lies in 3 to 10 ... 55%",
+   "problem": "The plan's convention is inclusive bounds, so a ratio of exactly 10 counts as a hit for F37 and also as 'ten or more' under G3's reading. This is harmless but should be written down when the marking rule for F37 and F38 is fixed, as the plan does for F34 to F36.",
+   "evidence": "Plan marking rules for F7 ('bounds are inclusive and anything else is a miss') and F34 to F36.",
+   "proposedText": "Add to the Plan-changes entry: 'Marking rules for F37 and F38, fixed 2026-12-01 before any WP3 code: bounds inclusive; F37 is marked on the ratio R-ii4 defines; F38 on the c00625 pass rule of R-iii2.'"
+  }
+ ],
+ "reExecuted": "I ran a script, saved in the scratchpad rules folder, that compares every quoted block in the draft's item 7 with decision 0065. The criteria (i) to (iv), the checks paragraph and the mutation paragraph match character for character after whitespace normalization. The four `futureChecks` quotes match failure-diagnosis-nov22.json lines 88-91. I read the diagnosis's three checkpoint ticks, cells and times (621/141280/31.608 s, 652/137184/34.191 s, 1275/137184/31.324 s) and the hil-exploration roster's `cflFill` 0.0125, and both agree with the draft. I read the Phase 2b frozen-controls table, and the draft's sigmaInfinity 0.002, 101325 Pa, 0.35 µm, 1e-9/1e-7, 200000-sweep values match it. For repository state I checked: `git diff 3fc5a80..HEAD` on solver-cpu, core, runner, verification/known-answer and vitest.config.ts (only suite-integrity.test.ts changed); the vitest include list; the `lint:rule7` and `assets:*` scripts and their flags; that no file under runner/src, solver-cpu/src or core/src contains the three new field names; and that nothing under verification/ contains `encodeLKCheckpoint`, `resumeStateV3`, `exportDiscoveryResumeState`, `restoreDiscovery` or `fromResumeState`. I also checked the following. The AGENTS.md line for event stepping exists. The plan's marking rules for F30-F33 and F7 and the G3 row read as I describe. The hole-fill rule is conditional only on `experimentalHoleFilling !== \\\"disabled\\\"`. `cflFill` defaults to 0.1 and is validated in (0,1). `LK_RESUME_ADOPTIONS` and `restoreDiscovery` exist with one parameter. The residual check at `solveAggregateBoundary` uses `max(1e-9*sigmaOpp, Number.MIN_VALUE)`. The known-answer tests live in solver-cpu/test and import verification/known-answer. The known-answer harness sets no experimental option and uses a constant test coefficient. A bare-alpha/beta/Greek grep of the draft found nothing. I did not run the solver, any test or any build.",
+ "notChecked": "I did not re-verify most lk-solver.ts line citations beyond those listed above. I did not open `phase10-c0v-moving-static-reference.test.ts` far enough to prove the draft's claim that adding a call inside `relaxField` leaves its source parse unchanged. The drafter maps (map-code, map-assets, map-costs) were only grepped, not read in full. I did not check the cost and time estimates, the archive member paths and digests, or the NAS catalogue entries, and I did not open any archive. I did not check the Anderson numerics (pivot threshold, restart factor, depth 10). I did not check whether the mutants' import resolution works from `out/`. I did not run the verbatim comparison on the Rule 7 `lint:rule7` scanner itself. I did not check the lessons-table rows or the plan's Plan-changes acceptance entry beyond confirming the AGENTS.md line exists. I did not run the harness or any test.\""
+}

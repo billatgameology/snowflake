@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1842,
- "totalBytes": 340193923,
+ "fileCount": 1864,
+ "totalBytes": 340400896,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -7373,6 +7373,94 @@
   "phase10-axisymmetric-v1b/npm-test-df4b3df.log": {
    "bytes": 150967,
    "sha256": "ba34bd347953fb0aef4ab45542cb743821673602b0802903fa154ca3b5b57e8f"
+  },
+  "phase10-oracle-modes-v1/challenge/README.md": {
+   "bytes": 3139,
+   "sha256": "a5ac97cccec07baeb50982867b2a47e32cacd3266cd2cd1ed873afdd501163e6"
+  },
+  "phase10-oracle-modes-v1/challenge/attach.log": {
+   "bytes": 3463,
+   "sha256": "c77d6b1f611e4b62216e974b4300aee262a3d8c72cca98d6b2661eb2fb9c9e62"
+  },
+  "phase10-oracle-modes-v1/challenge/changes.md": {
+   "bytes": 8872,
+   "sha256": "4cbee046ec965ab15d08a05ed7573435231e68bb75b92a82fc0732fa600ba5e2"
+  },
+  "phase10-oracle-modes-v1/challenge/checks/drafter-verb-final.mjs": {
+   "bytes": 1261,
+   "sha256": "2aa24157b23d334ee7f6dc0c882181085ee968b716f6f65781de09735fa325cb"
+  },
+  "phase10-oracle-modes-v1/challenge/checks/drafter-verbatim.mjs": {
+   "bytes": 772,
+   "sha256": "505baba434088c5984a5532c73437e177c9f364f82617c62176671c536d90684"
+  },
+  "phase10-oracle-modes-v1/challenge/checks/facts-cmp.mjs": {
+   "bytes": 1184,
+   "sha256": "b41b574ce090e0f76419d1a56a5c8ff4971c7945dbf24b298cc68eebcb39d31c"
+  },
+  "phase10-oracle-modes-v1/challenge/checks/facts-fc.mjs": {
+   "bytes": 1125,
+   "sha256": "c36a9310ae1cddfb5d54f6a96682fbb58c79865812207b447db63eb7d50fd9f3"
+  },
+  "phase10-oracle-modes-v1/challenge/checks/facts-hex.mjs": {
+   "bytes": 392,
+   "sha256": "6c2005fbbfcbed9f419875b3f8e0ae3a9b3c16be5254cb0b3152f501f509b49e"
+  },
+  "phase10-oracle-modes-v1/challenge/checks/facts-res-keys.txt": {
+   "bytes": 200,
+   "sha256": "a1d11806620bdf3884dbe5b2c502e0c8230958673373f3ca9a26fbb386888ee0"
+  },
+  "phase10-oracle-modes-v1/challenge/checks/rules-verb.mjs": {
+   "bytes": 1261,
+   "sha256": "d7887e88ddfdfcfde82081058477aaaeb3493ab77d2482a8649212c47f30cc34"
+  },
+  "phase10-oracle-modes-v1/challenge/cold.log": {
+   "bytes": 3734,
+   "sha256": "99f17db38504ed59436f8f484449e5e2305b64a67b67482b71eceeaacc56fc7c"
+  },
+  "phase10-oracle-modes-v1/challenge/exp-anderson-fullgram.mjs": {
+   "bytes": 10449,
+   "sha256": "c17108322ff52fa88de514c2ab78054abd15cb6cc8d15654223450e4ea845144"
+  },
+  "phase10-oracle-modes-v1/challenge/exp-anderson.mjs": {
+   "bytes": 10126,
+   "sha256": "a640540c7b7de097c9a48bb2a5fe4dd82e3df7a44e77adcaf809356110d16117"
+  },
+  "phase10-oracle-modes-v1/challenge/findings-facts.json": {
+   "bytes": 12778,
+   "sha256": "d68773a358d922f9df0921ee040c57b5cc941338a3606d5e0ed4888a611b71d5"
+  },
+  "phase10-oracle-modes-v1/challenge/findings-numerics.json": {
+   "bytes": 23948,
+   "sha256": "b119a5579ff1e122f71de88a5baa0ec3b3fd4fe86edb66a22156e0fde5d21c65"
+  },
+  "phase10-oracle-modes-v1/challenge/findings-rules.json": {
+   "bytes": 20649,
+   "sha256": "ec4d8d2647427ae5fce1bdc5db559ebe67c55beb707ebcb8b03d2268d3c3257f"
+  },
+  "phase10-oracle-modes-v1/challenge/maps/map-assets.md": {
+   "bytes": 28728,
+   "sha256": "62459d4c7ff6c353b0f5a80fe9c91f9bbdbdad66b96c07f9cd47effcb10a179a"
+  },
+  "phase10-oracle-modes-v1/challenge/maps/map-code.md": {
+   "bytes": 40391,
+   "sha256": "4bd3512e37270a712f8bee3c78926184f7b0307eb83db1feaa597f0a6207f937"
+  },
+  "phase10-oracle-modes-v1/challenge/maps/map-costs.md": {
+   "bytes": 26563,
+   "sha256": "06ad241805e876e2e164da5a00133ca61a5a3f5a68dbacc58a74de6125d7b0df"
+  },
+  "phase10-oracle-modes-v1/challenge/maps/ratio.mjs": {
+   "bytes": 1000,
+   "sha256": "f05dec25bac0e0c2003bc5b5de657968c6a219aecc1d087ff7fedb553c8156b7"
+  },
+  "phase10-oracle-modes-v1/challenge/maps/scalar-solve-check.mjs": {
+   "bytes": 3224,
+   "sha256": "a474946815568467d7fc44b5848a18dd8a0e6d8f097d43a82b4783b73e685e73"
+  },
+  "phase10-oracle-modes-v1/challenge/second.log": {
+   "bytes": 3714,
+   "sha256": "07d46e11c1ebca4abfc3a8b5fbb76d429d99954cf7b365804bee01538730e184"
   }
  }
 }

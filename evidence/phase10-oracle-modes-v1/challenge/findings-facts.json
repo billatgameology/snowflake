@@ -1,0 +1,70 @@
+{
+ "verdict": "The draft's facts hold up. I found no blocker. All six quoted record blocks are word-for-word identical to decision 0065 item 9, and the four futureChecks are character-identical to the diagnosis JSON. Nearly every file name, line locator, row id, tick, cutoff, hex value and count traced to its source. The exceptions are four should-fix items (a stale suite receipt, stale \"uncommitted work\" statements, a 34-row cost figure the cited log does not support, and a roster check that cannot see two of its listed controls) and five notes.",
+ "findings": [
+  {
+   "severity": "should-fix",
+   "draftText": "The last recorded exact `npm.cmd test` took 1,125 s (267 files, `c47bf12`); the new files add an estimated 5 minutes.",
+   "problem": "This is not the last recorded exact run. A later receipt exists and the plan cites it.",
+   "evidence": "evidence/phase10-axisymmetric-v1/npm-test-b473de1.log, lines 1086-1089, reads Test Files 274 passed, Tests 3375 passed and 23 skipped, Duration 1107.32 s. The plan cites that run as the exact npm test at b473de1 (274 files, 3,375 tests, 23 skipped). c47bf12's 1,125.23 s and 267 files are in evidence/phase10-known-answer-balance-v1/npm-test-c47bf12.log. The cost map used the older log.",
+   "proposedText": "The last recorded exact `npm.cmd test` took 1,107 s (274 files, `b473de1`, evidence/phase10-axisymmetric-v1/npm-test-b473de1.log); the new files add an estimated 5 minutes."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "`runner/test/suite-integrity.test.ts` (another session's uncommitted edit sits in it, so WP3 raises no floor and never stages it) ... | Another session's work in this worktree | Uncommitted `solver-axi/`, `verification/axisymmetric/` and `suite-integrity.test.ts` edits ... | *futureCheck 4 needs a clean tree.* Another session's uncommitted files sit in this worktree; ... (header: \"The code map read `solver-cpu/src/lk-solver.ts` at `3fc5a80`\")",
+   "problem": "As of this review the statements are false. HEAD is df4b3df, not 3fc5a80, and the working tree is clean. The suite-integrity edit (solver-axi floor 7 to 8) is already committed.",
+   "evidence": "`git log` shows df4b3df and 6c2ad4f above 3fc5a80. `git diff 3fc5a80 HEAD -- runner/test/suite-integrity.test.ts` is the one-line change at line 31, floor 7 to 8, committed in 6c2ad4f (`git log -- runner/test/suite-integrity.test.ts`). `git status --short` is empty. `git diff --stat 3fc5a80 HEAD -- solver-cpu/src core/src runner/src` is empty, so the code map's reading of lk-solver.ts still holds. The draft's line locators for suite-integrity (52-60, 85-98) are correct at HEAD.",
+   "proposedText": "Header: \"The code map read `solver-cpu/src/lk-solver.ts` at `3fc5a80`; `solver-cpu/src`, `core/src` and `runner/src` are unchanged at the registration commit.\" Replace the suite-integrity parenthesis with: \"(WP3 raises no floor; the solver-axi floor edit is committed at `6c2ad4f`, and WP3 commits stage named paths only)\". Phrase the traps row and the futureCheck 4 paragraph conditionally: \"if another session leaves uncommitted files, the receipt names the dirty paths and the run is repeated clean\"."
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "The 34-row rerun cost 4.68 core-hours for v6 at concurrency 8, longest row 3,560 s (`evidence/phase10-known-answer-v1/roster.log`)",
+   "problem": "4.68 core-hours is the sum over the 32 lattice rows in roster.log, not 34. Two rows are absent from the log. 3,560 s is correct.",
+   "evidence": "roster.log has 32 `.lattice: exit 0` lines and 32 `.reference: exit 0` lines ('64 tasks'). `k1-ball12-a1.lattice` and `k1-ball6-a1.lattice` have no entry. The lattice-only sum from the log is 4.6806 h. The 34 rows' `run.wallSeconds` in evidence/phase10-known-answer-v1/rows/*.lattice.json sum to 16,890.122 s, which is 4.69 h. Including references the log sums to 4.98 h. The plan says '4.7 core-hours'. The longest entry, `k1-ball24-a0p01-k4.lattice` at 3560 s, is confirmed.",
+   "proposedText": "The 34 lattice rows cost 4.69 core-hours in all (sum of the rows' `run.wallSeconds`; `roster.log` covers 32 of them, 4.68 h, at concurrency 8), longest row 3,560 s (`evidence/phase10-known-answer-v1/roster.log`)"
+  },
+  {
+   "severity": "should-fix",
+   "draftText": "Each restored solver's controls are checked against `evidence/hil-exploration-2026-11-18/registered-roster.json` (202650 Pa, N64, width 3 early-only, `cflFill` 0.0125, v6, monopole-matched).",
+   "problem": "The roster file holds no surface policy and no far-field condition, so it cannot check two of the listed controls.",
+   "evidence": "`grep -c 'monopole\\|aggregate-hv'` on registered-roster.json and launch.json returns 0 for both. The roster rows carry tempC, fraction, sigmaInfinity, pressurePa, seedRadius/Thickness, experimentalBasalWidthCells, historyMode, cutoffSeconds, cflFill 0.0125, dimsN 64, dxUm, paramSet M1 only. Values 202650, 3, early-only and 0.0125 are confirmed for the three rows. The diagnosis JSON does not state v6 or monopole-matched either.",
+   "proposedText": "Each restored solver's controls are checked against `evidence/hil-exploration-2026-11-18/registered-roster.json` (202650 Pa, N64, width 3 early-only, `cflFill` 0.0125, per-row `tempC`, `sigmaInfinity` and cutoff; the roster carries no `surfacePolicy` or `farField`). The harness requires `aggregate-hv-g1h1-v6` and `monopole-matched` as its own constants and checks them against the decoded checkpoint's exported controls."
+  },
+  {
+   "severity": "note",
+   "draftText": "0.2 is the largest fill-CFL any registered protocol or existing symmetry test uses (decision 0024's erratum)",
+   "problem": "Other existing tests use larger fill-CFL, though none is a symmetry test. The claim needs its scope.",
+   "evidence": "cflFill 0.25 in runner/test/discovery-resume.test.ts:15, discovery-resume-publication.test.ts:24 and discovery-retained-observations.test.ts:13; 0.26 in runner/test/phase10-c0v-moving-static-reference.test.ts:51; 0.5 in runner/test/post-phase10-followup.test.ts:122 and post-phase10-spatial.test.ts:28. In solver-cpu/test the maximum found is 0.2 (monopole-far-field.test.ts:131-150 and others). I did not check registered protocols for larger values.",
+   "proposedText": "0.2 is the largest fill-CFL any existing solver-cpu symmetry test uses (decision 0024's erratum); runner smoke tests use up to 0.5 but check no symmetry"
+  },
+  {
+   "severity": "note",
+   "draftText": "canonical seed in 32³ `hexPrism`, monopole-matched, −5 °C and −15 °C, `sigmaInfinity` 0.0075, CAK_A1, `relaxTol` 1e-8, `divTol` 1e-6 (the `monopole-far-field.test.ts:131-150` configuration)",
+   "problem": "The cited test is at −5 °C only, with `base.sigmaInfinity` 0.0075 at −5 °C. The −15 °C run is a WP3 addition, not part of that configuration. Reusing 0.0075 at −15 °C is unexplained.",
+   "evidence": "solver-cpu/test/monopole-far-field.test.ts lines 15-29 (`tempC: -5`, `sigmaInfinity: 0.0075`) and 131-150 (single configuration, cflFill 0.2, 40 steps).",
+   "proposedText": "(the `monopole-far-field.test.ts:131-150` configuration at −5 °C, repeated at −15 °C with the same `sigmaInfinity` as a stated test value)"
+  },
+  {
+   "severity": "note",
+   "draftText": "the Phase 2b frozen controls ([`phase-2b-v4-convergence-failure-and-v5.md`](phase-2b-v4-convergence-failure-and-v5.md), lines 211-233)",
+   "problem": "The cited line range is slightly off. Also, the Phase 2b frozen domain is 96 × 96 × 96, centre [48,48,48], which the draft correctly overrides.",
+   "evidence": "The `### Frozen controls` heading is at line 209, the table runs lines 215-233, and the prose paragraph is at 211. Table values match the draft: sigmaInfinity 0.002, 101325 Pa, 0.35 µm, CAK_A1, relaxTol 1e-9, divTol 1e-7, 200000 sweeps, seed radius 2 thickness 1, rngSeed 1, noise 0.",
+   "proposedText": "(…, lines 209-233; domain 96³ there, 64³ here)"
+  },
+  {
+   "severity": "note",
+   "draftText": "6 to 18 core-hours in all (cost map) ... Total estimate: 20 to 30 core-hours against WP3's 100.",
+   "problem": "The cost map's 6 to 18 core-hours covers 30 trajectories, not the 38 processes in the paragraph. The '20 to 30' total appears in no map, and its low end is above the sum of the map's low ends.",
+   "evidence": "map-costs/map.md line 78 ('30 processes ... 6 to 18') and the section-7 roll-up row '(i) 30 trajectories, N = 10, N64: 6 to 18'. The same roll-up gives (iii) 1 to 6, (iv) under 1 plus 4.7 for the rerun, npm test about 0.4, and a total of 'about 10 to 50'. Summing those lower bounds with the draft's own rerun gives about 12.",
+   "proposedText": "6 to 18 core-hours for the 30 trajectories, plus the eight mutation runs (cost map, not separately estimated). Total estimate: about 12 to 35 core-hours (cost map roll-up with the 4.7 core-hour rerun), against WP3's 100."
+  },
+  {
+   "severity": "note",
+   "draftText": "the event run stops after its first update that advances time past T₁₀, the time of its tenth group ... a default run stops at its first update with `simTimeSeconds >= 1.5 · T₁₀` ... (and for (ii)) T₁₀ ... T₁₁, the tick of the second nonempty update after S",
+   "problem": "The symbol T₁₀ is used for two different things: a time in (i) and a tick in (ii). It is also hard-coded to 10 although N may fall to 8 or 6 under the cost rule.",
+   "evidence": "Draft items 6 (i) and 6 (ii): T₁₀ is `simTimeSeconds` of the tenth group in (i), but `S + additionalUpdates` (a tick, e.g. 218+16=234) in (ii) (step 1 'T₁₀ (checked equal to S plus `additionalUpdates`)'). Item 6 (i) allows N to become 8 or 6. The record writes T_N for (i).",
+   "proposedText": "Use T_N (time) for (i) and U₁, U₂ (ticks of the first and second nonempty updates after S) for (ii); write 'the event run stops after its first update that advances time past T_N' and 'simTimeSeconds >= 1.5 · T_N'."
+  }
+ ],
+ "reExecuted": "I compared by script the draft's quoted blocks (line 237 and lines 440-445) with decision 0065 item 9, and all six are identical after stripping quote markers. I compared the four futureChecks (lines 451-454) with failure-diagnosis-nov22.json `futureChecks[0..3]` in code, and all four are string-equal. Computed binary64 hex for 4.375, 4.405660600214821, 4.380642722495915, 4.382359983941278 and 0.003375; all match the draft (`4011800000000000`, `40119f657e0ccb26`, `401185c734b25249`, `4011878960294eb8`, `3f6ba5e353f7ced9`). Checked these against source files at HEAD df4b3df, and all match:\\n- Locators: about 45 line locators in lk-solver.ts (660, 712-722, 752-754, 844, 1028, 1087-1091, 1250-1267, 1592, 1763-1764, 1790-1827, 2138-2147, 2212, 2226, 2231-2252, 2274, 2322, 2336-2356, 2384-2390, 2424, 2440). The sets 352/525-534 and 1750-1768 were also checked, plus the matching test, runner, core, solver-gpu and verification locators.\\n- Rows and results: the nine batch sizes (6,24,12,12,6,12,12,12,24); `lateral24`/`axial12`; additionalUpdates 16/44/83 giving ticks 234/478/951; switchCycle 113/224/448; pause S 218/434/868; results.json lines 136/173/321; grade.mjs lines 113-118.\\n- Diagnosis and counts: the diagnosis row ids, ticks, cells, ratios, times, hashes and replayWallSeconds; `RelaxationReport` has 8 keys and `SurfaceReport` has 6; `core/src/libbrecht.ts` sha256 prefix `d18d3086`; roster.log longest 3560 s; table.json 60,756 bytes; 34 lattice rows.\\n- Costs and plan: 190,528 active cells (map derivation); G3 row text and F7 rule in the plan; 0063 items 4 and 5; and the claim that no existing verification file contains the three banned names. I ran the code map's scratch scalar-solve script (it reads no repo file); it reproduces 'completed' at the regression ratios and THROW at 4 ULP for ratios 7 and 10 under the control coefficient.",
+ "notChecked": "I did not open any archive or NAS payload, so the derived archive member paths, T₁₁ and the tick-S captures stay untraced; the draft already says so. I did not run any repository test, solver or build, and I did not run the draft's proposed commands or check that each command's flags exist beyond `assets:*`, `lint:rule7`, `run-roster.ts`/`main.ts table` and the `--policy` default. Items I took from the maps without re-deriving: the 1.5 to 3 sweeps per extrapolation arithmetic, the F37 and F38 probabilities, the 5 to 25 s relaxation costs, the 'two earlier runs lost to shutdown' history and the claim that `assets:audit` exits 1 for three unrelated entries. I did not check the claims that no registered protocol uses a fill-CFL above 0.2, that the spec §4.4 tests 12 to 16 and charter v1.34 text match, or that the Anderson/Walker-Ni citation is accurate (the draft itself says it is from memory)."
+}

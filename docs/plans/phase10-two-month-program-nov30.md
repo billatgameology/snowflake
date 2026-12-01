@@ -146,6 +146,8 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F34 | The four held-out static V1b spheres, `v1bhs-24` and `v1bhs-48` at both facets, are each within 0.25% of their reference | 85% | WP4 | **Hit**, 2026-12-01: -0.1073%, -0.0571%, -0.0823% and -0.0830% ([results](../../evidence/phase10-axisymmetric-v1b/README.md)) |
 | F35 | `v1bhg-24-basal` reads +1.55% to +1.85% and `v1bhg-24-prism` +1.10% to +1.40% | 70% | WP4 | **Hit**: +1.6862% and +1.1865% |
 | F36 | Every Newton solve of the six held-out V1b rows meets the outer test within 10 Newton steps | 85% | WP4 | **Hit**: at most 7 steps |
+| F37 | G3's wall ratio, total plain over total accelerated relaxation wall time on test (ii)'s three rows, lies in 3 to 10 | 70% | WP3, G3 | open |
+| F38 | In test (iii) the c00625 row matches its matched run's order, apart from ties | 75% | WP3 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -918,9 +920,11 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       at v1.34 and spec §4.4 holds the modes and tests 12 to 16 (Plan changes). Its item 9's
       corrections are applied to this step, to the accelerated-relaxation, event-stepping, repair
       and acceptance steps below, to K5's trigger, the G3 row, F7 and the WP3 lessons rows.
-- [ ] Commit the protocol here before any WP3 code, as decision 0065 item 9 requires: rosters,
+- [x] Commit the protocol here before any WP3 code, as decision 0065 item 9 requires: rosters,
       harness path, commands, test files and cases, and the record's criteria copied verbatim.
-      Check: the protocol commit precedes the first WP3 code commit.
+      Check: the protocol commit precedes the first WP3 code commit. Done 2026-12-01: the
+      [WP3 protocol](#wp3-protocol-registered-2026-12-01-before-any-wp3-code) is registered below
+      the step list, before any WP3 code (Plan changes).
 - [ ] Confirm by test that the relaxation does not read the per-cell fill array, so the field is
       unchanged between attachments. Check: test committed. If false, stop and record it.
 - [ ] Opt-in accelerated relaxation (decision 0065 item 2): the accelerator, named in the
@@ -950,6 +954,879 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       sweeps and wall time are recorded per relaxation. (iii): event stepping from the seed, once
       switching exactly at 4.375 s and once per archived row at its recorded switch time, which
       separates stepping from the late switch. Check: G3 table committed by Dec 18.
+
+#### WP3 protocol (registered 2026-12-01, before any WP3 code)
+
+[Decision 0065](../decisions/0065-add-event-stepping-accelerated-relaxation-and-rough-site-completion.md)
+was accepted as written on 2026-12-01 (charter v1.34). Its item 9 requires this protocol before any
+WP3 code: "rosters, harness path, commands, test files and cases, these criteria verbatim". Three
+read-only maps came first (code, assets, costs; scratch files only), then a draft, three read-only
+challenges of it (numerics, rules, facts) and a revision that applied their findings. The code
+and asset maps, the draft, the numerics challenge and the revision ran on Claude Opus 5.5, the
+cost map and the rules and facts challenges on Claude Sonnet 5.5, each from the record, the
+repository and the files its brief named, without the session's conversation. The code map
+read `solver-cpu/src/lk-solver.ts` at `3fc5a80` and ran one scratch scalar copy of the boundary
+solve; `solver-cpu/src`, `core/src`, `runner/src`, `verification/known-answer/`, `vitest.config.ts`
+and `tsconfig.json` are unchanged from `3fc5a80` to `9c0eadc`, the head when this text was revised,
+and the registering commit re-checks that against its parent. The asset map ran the read-only NAS
+commands of [local assets](../local-assets.md) and opened no archive or member index; the cost map
+ran nothing. The numerics challenge ran a scratch probe of item 2's method on N64 states built from
+the seed under (ii)'s c025 conditions, importing the solver's source and writing nothing to the
+repository; its scripts and logs, the three challenges' findings and the change log are committed
+with this protocol in
+[`evidence/phase10-oracle-modes-v1/challenge/`](../../evidence/phase10-oracle-modes-v1/challenge/).
+No repository test or build ran for this registration. Everything below is numerics verification
+and development evidence: no validation, habit or gate claim, no default change (decision 0065
+item 6), and test hooks only where item 1 allows them. G2 has not passed, so G3's ratio opens
+nothing (G3 row).
+
+**1. Package and repository.**
+
+- *Options.* `LKSolverOptions` gains three optional fields, the record's provisional names kept as
+  final: `steppingMode: "fill-cfl" | "event"`, `relaxationMode: "plain" | "accelerated"` and
+  `boundaryZeroCrossing: "throw" | "complete"`, each defaulting to its first value. Each becomes a
+  `readonly` field assigned in both constructor branches (the adoption branch returns early at
+  `lk-solver.ts:660`). No setter exists.
+- *Admitted* (items 1 and 8). Either mode under `aggregate-hv-g1h1-v6` or `balance-hv-facet-v7`,
+  any far field, and under v6 with the width options of decisions 0058 and 0059. The completion
+  under v6 only, width options allowed. The completion may combine with either mode; no registered
+  run combines them.
+- *Refused by name*, each placed after the R26 hook guard, which stays the first validation
+  (`lk-solver.ts:712-722`, pinned at `solver-cpu/test/lk-solver.test.ts:1282-1293`), each with a
+  test and a control that the admitted configuration constructs:
+  - either mode, or the completion, under `legacy-v3`, `aggregate-hv-g1h1-v4` or `-v5`;
+  - either mode, or the completion, with `experimentalFacetDips` set, or with
+    `experimentalHoleFilling` set to either value, `"enabled"` or `"disabled"` (decisions 0055 to
+    0057; for the completion this is the protocol's reading, because item 8 names only the width
+    options as allowed). Left unset, the unchanged hole-fill rule stays active
+    (`lk-solver.ts:2421`), and every mode case below leaves both options unset;
+  - the completion under v7 ("v7 refuses it until a run needs it");
+  - in the event mode: `noiseEpsilon` above 0 (noise is keyed to `tick`, `lk-solver.ts:1592`); an
+    explicit `cflFill` (the protocol's reading of "the fill-CFL as not applicable in the event
+    mode": the field keeps its default, is never read, and every record says not applicable); and
+    a timeline event, refused in `applyTimelineEnvironment` beside the existing refusals and before
+    `beginMutation` (`lk-solver.ts:1250-1267`), so the mutation epoch, cycle phase and field stay
+    unchanged;
+  - an unknown value of any of the three fields.
+
+  Timeline events under v7 stay refused exactly as decision 0064 left them.
+- *Records* (item 4). `tick` already counts every update, zero-time ones included
+  (`lk-solver.ts:2322`). A read-only accessor `modeRecord()` returns `steppingMode`,
+  `relaxationMode`, `boundaryZeroCrossing`, `cflFill` (the number, or `"not-applicable"` in the
+  event mode) and the run counts `zeroTimeTopologyUpdates`, `farFieldUpdates` and
+  `zeroCrossingCompletions`; for the last update, its kind (`"fill-cfl"`, `"topology"`,
+  `"far-field"`, `"step"` or `"stalled"`), its fill step and, in the event mode under
+  monopole-matched, the largest shell-target difference item 3 (b) tested; and for the last
+  relaxation, its extrapolations, its restarts, the wall time it spent in extrapolation, and its
+  zero-crossing completions in its final sweep and over all its sweeps. The extrapolation time is
+  read from `performance.now()`, a web-standard clock present in Node and in a Web Worker, in the
+  accelerated mode only; no result, criterion or bitwise comparison reads it. `RelaxationReport`
+  and `SurfaceReport` gain no key in any mode: the discovery runner writes both whole into its
+  event lines (`runner/src/post-phase10-discovery.ts:946`, `1093`, `1109`), so a new key would move
+  default output bytes. In the event mode `deltaTimeSeconds` is the fill step, the time the fill
+  used: 0 for a zero-time update or a stall. The change of `simTimeSeconds` can differ from it by
+  rounding (a cutoff reached by rounding, or a step below half an ULP of `simTimeSeconds`);
+  trajectories record both, and ledger recomputations use the fill step. Every harness record and
+  table carries the three mode values and the three counts; a record missing one is refused by
+  name (tested, item 5); a table refuses mixed modes outside the comparisons item 7 names.
+- *Resume, restore and snapshots* (item 4). `exportDiscoveryResumeState` (`lk-solver.ts:1028`) and
+  `resumeStateV3` (`1087`) refuse, by name and before their other checks, a solver whose mode or
+  option is not the default. `LKSolver.restoreDiscovery(decoded, modes?)` gains the record's
+  construction-time argument: `modes` admits exactly `{ relaxationMode: "accelerated" }` (test
+  (ii)) and `{ boundaryZeroCrossing: "complete" }` (test (iv)) and refuses any other key or value
+  by name, event stepping included, since no test restores into it. It travels inside the
+  one-shot `LK_RESUME_ADOPTIONS` value (`lk-solver.ts:352`, `525-534`), never as a public
+  constructor parameter, and the restored solver applies the refusals above. `fromResumeStateV3`
+  is unchanged: the (ii) and (iv) checkpoints are decision 0060's discovery format, because their
+  width rows are refused by `resumeStateV3` (`lk-solver.ts:1088-1091`). Restored runs claim no
+  resumed equality and extend no row's evidence. The version-2 final snapshot is built by callers
+  from public fields and cannot see a mode (`core/src/checkpoint.ts:471-494`, `666-712`), so "no
+  version-2 final snapshot is written under them" is kept by callers: no WP3 file calls
+  `encodeLKCheckpoint`, and the route test checks that.
+- *No runner route.* Nothing under `runner/src` names the three fields or passes the restore
+  argument. A new test, `runner/test/oracle-modes-route.test.ts`, fails if any `.ts` file under
+  `runner/src` contains `steppingMode`, `relaxationMode` or `boundaryZeroCrossing`, or if any file
+  of `verification/oracle-modes/` or `verification/known-answer/` contains `encodeLKCheckpoint`,
+  `resumeStateV3` or `exportDiscoveryResumeState`. Rule 14A: the plausible failure is an
+  accidental flag or helper that routes a mode into the runner, or an ordinary snapshot written
+  from a new-mode state; it is accidental and in scope; it would mix modes silently in
+  claim-bearing output; the existing check reads only `runner/src/main.ts`, and only for the hook
+  names (`runner/test/suite-integrity.test.ts:85-98`); one scan costs seconds. It sees names, not
+  every indirect route, which stays with review.
+- *Files.* In the solver only `solver-cpu/src/lk-solver.ts` changes: options, refusals, the
+  accessor, the accelerated branch of `relaxField`, the event update beside
+  `advanceSurfaceUpdate`, the completion in `solveAggregateBoundary`, the export refusals and the
+  restore argument. `operator.ts` (the report types), `index.ts` (it re-exports `lk-solver.ts`) and
+  `gg-solver.ts` stay unchanged. Not touched:
+  `core/` (`core/src/libbrecht.ts` stays `d18d3086…`, pinned by the frozen Phase 9 M-F/M-K2
+  protocol; no codec changes, since no format records a mode); `solver-gpu/` (v5 only,
+  `solver-gpu/src/lk-conversion.ts:91-92`, so neither mode can reach it); `runner/src`;
+  `vitest.config.ts`; `tsconfig.json`; `runner/test/suite-integrity.test.ts` (WP3 raises no
+  floor: the record's check keeps every existing test file unmodified, and the floors guard against
+  lost files; the new files are named in item 5); every existing test file; every registered
+  protocol and archived artifact. WP3 commits stage named paths only.
+- *Default bytes.* The default path runs the same statements in the same order. `relaxField` keeps
+  its loop on `relaxMaxSweeps`, `let src = this.sigma`, `this.sweep(src, dst)`, the swap and
+  `this.sigma.set(src)`, which `runner/test/phase10-c0v-moving-static-reference.test.ts:679-695`
+  parses in the live file; the accelerated step is a private method called inside that loop that
+  writes into the array `src` holds and never rebinds `src` or `dst`; `boundaryState`'s return
+  statements do not change. The dispatch to a private `sweepAggregate` and its six-tuple stay
+  (`solver-cpu/test/lk-solver.test.ts:677-692` replaces it on the instance). No private member a
+  test reads is renamed (`cycleState`, `boundarySigma`, `volumeRateM3PerS`, `shellRadiusM`,
+  `mutationEpoch` and the rest the code map lists). History arrays are allocated only in the
+  accelerated mode. Rule 7: no identifier or comment carries a bare Greek letter; the
+  accelerator's quantities are named in words.
+
+**2. Accelerated relaxation (item 2): Anderson acceleration of the sweep, depth 10.**
+
+- *Method.* One sweep is a fixed-point map `G` of the field. After every sweep that fails the
+  unchanged dual criterion, the next input is Anderson's extrapolation (Anderson 1965, in the form
+  of Walker and Ni 2011; both cited from memory for the method's identity only, with no project
+  record): with `x` a sweep's input, `g = G(x)` its output and `r = g − x` its residual, and the
+  differences between consecutive residuals and between consecutive outputs over the last up to
+  ten sweeps, the coefficients minimize the 2-norm of `r` less their combination of residual
+  differences, and the next input is `g` less the same combination of output differences. Mixing
+  weight one, no damping.
+- *Cells.* It acts on the free cells: active vapor cells that are not shell, attached, wall or
+  blocked, listed by increasing index at the start of each relaxation (topology is fixed inside
+  one). Every other cell keeps what the sweep wrote, so a shell cell holds its target and an
+  attached or wall cell holds zero, bit for bit.
+- *Least squares.* Normal equations from inner products summed over the free cells in index order,
+  kept incrementally: each iteration computes the inner products of the newest residual difference
+  with itself and with every retained difference (one new row of the matrix) and of every retained
+  difference with the current residual (the right-hand side); every other matrix entry is reused
+  while both of its differences remain in the history, and is dropped with them. Solved by
+  Cholesky. While a pivot is not above 1e-8 of its diagonal entry, the oldest difference is
+  dropped and the factorization repeated; with none left the step is plain. The incremental form is
+  part of the method because the extrapolation's cost enters G3's wall ratio: on one probe
+  relaxation the numerics challenge measured 9.63 ms per extrapolation with every entry recomputed
+  against 5.88 ms incremental, and a wall ratio of 2.70 against 4.01, across G3's floor of 3
+  (reported in its findings; that run's log was not retained).
+- *D6h.* Each coefficient is one scalar, applied identically at every cell in a fixed order of
+  accumulation. From an exactly D6h-invariant state the free-cell set and every history entry are
+  invariant, so the members of each orbit get bitwise-equal inputs, and the step keeps the
+  invariance the sweep keeps under v6 and v7 (decisions 0023 and 0024); the restart and pivot
+  decisions are global, the same at every cell. No equivariance is claimed for a non-invariant
+  state, whose index-order sums depend on the order of the cells. The D6h cases of item 5 test
+  invariance on the canonical seed.
+- *Restart.* The history is empty at the start of every relaxation (the record's restart). Inside
+  one it is cleared, and the next input is that sweep's output, when an extrapolated input holds a
+  non-finite value or a sweep's residual (its existing `maxAbs / sigmaInfinity`,
+  `lk-solver.ts:2226`) exceeds 100 times the smallest residual of that relaxation.
+- *Convergence.* Every sweep is the existing `this.sweep(src, dst)` call with its drift finiteness
+  and bound checks (`lk-solver.ts:2231-2252`) and is tested by the unchanged dual criterion
+  (`2274`). No extrapolation follows a sweep that passes or the sweep that reaches
+  `relaxMaxSweeps`. So the accepted field is always a sweep's output: the final plain sweep decides
+  convergence, its cache holds the `(alphaHK, sigma_b)` pair the interface update reads, and the
+  installed field equals the cached `sigma_b` at every boundary pixel. There is no separate inner
+  stop. Every sweep counts against `relaxMaxSweeps`, in `RelaxationReport.sweeps` and toward F7. A
+  relaxation whose first sweep passes costs one sweep and equals plain relaxation bit for bit.
+- *Why this method.* It needs only evaluations of `G`, so it wraps the sweep unchanged; it needs no
+  spectral bound, which Chebyshev iteration would have to carry between relaxations (history the
+  record restarts) or re-measure in each; it tolerates the nonlinear boundary solve and the
+  non-symmetric boundary update; with unlimited depth on a linear map it is essentially GMRES
+  (Walker and Ni 2011, from memory). Depth 10 is a common setting, chosen before any measurement.
+  One extrapolation in the incremental form reads or writes about 30 to 40 arrays over the free
+  cells. The numerics challenge's probe of this method (three N64 relaxations under c025's
+  conditions from the seed, one process on an idle host; `challenge/cold.log`, `second.log`,
+  `attach.log`) measured 5.2 to 6.0 ms per extrapolation against about 2.2 ms per plain sweep, so
+  an accelerated iteration cost 3.3 to 3.6 plain sweeps; the accelerated relaxations took 14.2 to
+  19.5 times fewer sweeps, ran at plain-over-accelerated wall ratios of 3.76 to 5.57, and ended
+  within 3.1e-8 of `sigmaInfinity` of the plain fields. Non-transferable (Rule 11): the probe's
+  states are not (ii)'s pause states, and its accelerator was a scratch implementation.
+- *If it does not help.* Depth, thresholds and the incremental form are fixed here and are not
+  tuned after any (ii) run. If G3's wall ratio is under 3, G3's rule applies: stop optimizing;
+  plain relaxation stays the only relaxation K5 and later 3D work use, and the result goes under
+  Tried and rejected. If an accelerated relaxation in (ii) does not converge within its sweep cap
+  or throws, (ii) fails and the mode is not adopted. Another accelerator needs its own protocol
+  entry before code; Chebyshev iteration with a per-relaxation spectral estimate is the recorded
+  candidate (Tried and rejected).
+
+**3. Event stepping (item 3).** After an accepted relaxation, `advanceSurface` in the event mode
+makes exactly one of these updates, tested in the record's order (a), (b), (c); each advances
+`tick`.
+
+- (a) *Topology at zero time.* At start of step, every unattached boundary cell with `f === 1` and
+  every cell the unchanged hole-fill rule fills (`f < 1 && nTAtt >= 4 && nZAtt >= 1`,
+  `lk-solver.ts:2424`) attach together. No time advances and no kinetic fill is placed; hole-fill
+  deficit `1 − f` and count are kept as today; an `f = 1` cell adds neither. Each hole-fill level
+  is thus its own update. Counted in `zeroTimeTopologyUpdates`.
+- (b) *Far field* (monopole-matched only). The staged rate is computed as today
+  (`lk-solver.ts:2384-2390`). If the largest absolute difference over shell cells between the
+  target from the staged rate and the target from the rate the relaxation used
+  (`volumeRateM3PerS`), both by the clamp's own expression (`2138-2147`), exceeds
+  `1e-6 · sigmaInfinity`, the update advances no time, places no fill, attaches nothing, and
+  publishes for the next relaxation the staged rate at the first such update since the run's start
+  or the last attachment or time advance, and from the second on the secant step on the last two
+  such updates, `u2 − d2 · (u2 − u1)/(d2 − d1)` with `u` the rate the relaxation used and `d` the
+  staged rate minus `u`, or the staged rate when the denominator is zero or the result is not
+  finite or is negative. Counted in `farFieldUpdates`. The eighth consecutive such update fails
+  the run by name before it publishes, so at most seven occur (protocol reading of "eight such
+  updates ... fail the run"). The count and the secant pairs reset at any attachment or time
+  advance (protocol reading of "at one topology": a cutoff landing changes the kinetics without
+  changing topology).
+- (c) *Step.* `step = (1 + 4·Number.EPSILON) · min over boundary cells with rate > 0 of
+  (1 − f)/rate`, rates from the cached pair as today (`lk-solver.ts:2336-2356`). When any rate is
+  positive and `step` is not finite or not above `2^53 · Number.MIN_VALUE`, the update fails by
+  name before any fill. If `experimentalBasalWidthHistory` has `cutoffSeconds > simTimeSeconds`
+  and `simTimeSeconds + step >= cutoffSeconds` in binary64, the fill step is
+  `min(step, cutoffSeconds − simTimeSeconds)` and `simTimeSeconds` becomes `cutoffSeconds`
+  exactly; otherwise the fill step is `step` and `simTimeSeconds += step`. With no positive rate
+  the fill step is the time to a cutoff ahead, landing the same way; with neither, the update
+  stalls as today (`stalled: true`, nothing advances but `tick`).
+- (d) *Completion.* Each boundary cell gains `raw = rate · fillStep`. If `raw >= 1 − f` it places
+  `1 − f`, records `raw − (1 − f)` as clipping and completes; else if `f + raw` equals 1 in
+  binary64 it places `raw` and completes; else `f += raw`. Decided from start-of-step state;
+  completions attach together; this update fills no hole, since (a) takes the next level.
+- *Rate published.* Every event update publishes its staged volume rate as the default does
+  (`lk-solver.ts:2440`), except (b), which publishes the rate it selects; a zero-time topology
+  update so leaves the pre-attachment field's rate, which (b) then iterates (protocol reading; the
+  record leaves it open).
+- *Ties.* No snap (record, Ties). Each cell's quotient comes from its own rate and fill and the
+  minimum is exact, so an orbit with bitwise-equal rates and fills completes together.
+- *Width window.* Decision 0059's window stays chosen once per relaxation (`lk-solver.ts:2212`):
+  an update landing on the cutoff fills with the pre-switch pair, and the next relaxation switches.
+- *Ledger.* Placed fill plus clipping equals `Σ rate · fillStep` over the boundary cells of each
+  time-advancing update; hole-fill deficit and count stay separate.
+
+**4. The zero-crossing completion (item 8).** In `solveAggregateBoundary` only, at today's throw
+(`lk-solver.ts:1764`), and only with `boundaryZeroCrossing: "complete"`, `sigmaBoundary === 0` and
+`sigmaOpp > 0`: the coefficient `c = cellAlphaHK(index, Number.MIN_VALUE)` and the map
+`m = sigmaOpp/(1 + c · ratio)` are evaluated; if `|m − Number.MIN_VALUE|` is within the unchanged
+residual tolerance (`1763`), the solve returns `{ alphaHKBoundary: c, sigmaBoundary: m, sigmaOpp }`
+and counts one completion; otherwise it throws today's error with today's values (`solved` and the
+iterate 0), byte for byte (protocol reading of "throws as today"). Counts: per relaxation, the
+completions in its final sweep and over all its sweeps; `zeroCrossingCompletions` sums the
+final-sweep counts, the pixels whose cached pair the fill used (protocol reading of "counts the
+event per relaxation"). The balance solve (`1790-1827`) is untouched. Where the solve succeeds
+today the executed statements are today's. At the diagnosed maps the candidate gives coefficient 1
+and `sigma_b = 0`, so that pixel's fill rate is 0 (`2351-2352`); the code map's scratch copy of
+the solve reproduces this and the (iv) control (4 ULP against iterate 0 at `dx/X_0` 7 and 10).
+
+**5. Harness and test files.**
+
+- *The named harness* for tests (i) to (iv) and their mutations is `verification/oracle-modes/`:
+  `cases.ts` (rosters, option builders, registered constants), `trajectory.ts` (drives a
+  constructed or restored solver to a stop rule, recording every update and the fields item 6
+  names), `inputs.ts` (decodes archived checkpoints and event lines from bytes it is handed, and
+  computes F31's hole-fill mapping, item 8), `mutations.ts` (item 7's three source mutations as
+  registered replacements, each search text found exactly once), `compare.ts` (every criterion,
+  mark, ratio, acting check and refusal, computed from records alone), `run-roster.ts`, and
+  `main.ts`, the only file with file I/O, which no test imports. It uses production kinetics and
+  never `testMode`, so decision 0063 item 4 is not engaged; it is the only caller outside
+  `solver-cpu/test` of the restore argument; it imports from `@vcc/core` and `@vcc/solver-cpu`,
+  nothing from `runner/`, and restates the discovery runner's fixed controls and the fw26 rows'
+  options under a construction check (item 6 (iii)). `tsconfig.json` already typechecks
+  `verification/**/*.ts`.
+- *Test hooks.* Only in unit tests under `solver-cpu/test/` and in decision 0063 item 4's harness,
+  `verification/known-answer/`, which is also K5's (item 1). WP3 adds one thing to that harness,
+  for test (iv): `--zero-crossing complete` on `lattice` and `run-roster.ts`, recorded in each
+  row's `run` section with the row's `zeroCrossingCompletions`; absent means `"throw"`, so every
+  command recorded for WP1 and WP1b means what it meant. With the flag, `run-roster.ts` schedules
+  lattice rows only, as it does for a non-default policy, since no reference depends on the
+  option; `table` refuses a directory whose rows differ in it and copies it nowhere.
+- *Unit tests* go in new files in `solver-cpu/test/` (the include list is fixed and checked
+  exactly, `runner/test/suite-integrity.test.ts:52-60`, and does not cover `verification/`), with
+  no Node import; every existing test file stays byte-identical: `lk-oracle-modes.test.ts`,
+  `lk-event-stepping.test.ts`, `lk-oracle-modes-suites.test.ts`, `lk-zero-crossing.test.ts`,
+  `oracle-modes-harness.test.ts`, `known-answer-zero-crossing.test.ts`, plus
+  `runner/test/oracle-modes-route.test.ts` (item 1).
+- *The record's checks*, copied verbatim (decision item 9):
+
+  > *Checks that the code is the rule:* relaxation does not read `f` (if it does, stop); unit cases for a tied orbit, a zero-rate unattached `f = 1` cell, E4's rounding witness, a two-level hole fill, the far-field rule firing and failing by name under a test coefficient that keeps it from settling, a non-finite or too-small completion step, and a cutoff reached by rounding; the ledger identity recomputed outside the solver, clipping at most `8·Number.EPSILON` per completion; exact D6h invariance on the canonical seed with production kinetics under both policies, in the event mode and under accelerated relaxation at the largest admissible fill-CFL; a width-history run switching exactly at its cutoff; the named LK, monopole, hole-filling and balance-policy cases in each mode; every existing test unmodified under exact `npm test`.
+
+- *Cases, file by file.* A case may be split, not dropped. Hooks appear only where named. No case
+  compares `modeRecord()`'s extrapolation time.
+  - `lk-oracle-modes.test.ts`. (1) Admitted constructions (each mode under v6 and v7; v6 with the
+    width options in each mode and with the completion) show their values in the fields and in
+    `modeRecord()`, counts zero, `cflFill` `"not-applicable"` in the event mode. (2) Each refusal
+    of item 1 by name, with its admitted control. (3) After a relaxation and an update in each
+    mode, `RelaxationReport` has exactly its 8 keys and `SurfaceReport` its 6. (4) Relaxation does
+    not read `f`: two solvers identical except `f` on unattached boundary cells (values in
+    [0, 1)), relaxed from the same state, give bitwise-equal fields, reports and cached pairs
+    (through `boundaryState` and `balanceBoundaryState`), under v6 and v7, plain and accelerated;
+    if not, work stops (record). (5) Accelerated relaxation on Dirichlet and monopole shells under
+    v6 and v7: both criteria met; installed field equal bitwise to the cached `sigma_b` at every
+    boundary pixel and to the target at every shell cell, zero at attached and wall cells; a
+    relaxation whose first sweep passes equals plain bitwise; one state relaxed fresh and after an
+    unrelated earlier relaxation gives the same field bitwise (history restarts); a
+    `sweepAggregate` stub breaking the drift bound on its third call throws the existing drift
+    message; with `relaxMaxSweeps` 5 the state is `incomplete`, `sweeps` is 5 and `advanceSurface`
+    throws. (6) An in-memory discovery round trip of a short v6 monopole M1 width run (the
+    `solver-cpu/test/discovery-resume.test.ts:17-29` pattern) restores with
+    `{ relaxationMode: "accelerated" }` and with `{ boundaryZeroCrossing: "complete" }`; event
+    stepping, any other key and any other value are refused by name; both exports refuse each
+    non-default value by name. (7) In the event mode a timeline event throws by name and
+    `mutationEpoch`, `cyclePhase()` and the field are unchanged (the
+    `lk-balance-policy.test.ts:1041-1074` pattern).
+  - `lk-event-stepping.test.ts` (production CAK_A1 unless a hook is named). (1) *Tied orbit*: the
+    first event group on the canonical 19-site seed is a union of whole D6h orbits
+    (`isD6hInvariantSet`), every cell reaching `f = 1` and clipping at most `8·Number.EPSILON`.
+    (2) *Zero-rate unattached `f = 1`*: an inhibited boundary cell set to `f = 1` (the
+    `lk-resume.test.ts:475-503` pattern) attaches in a zero-time topology update with no fill and
+    no deficit. (3) *E4's rounding witness*: `f = 1 − 2^-53` and a computed `raw` in
+    `[2^-54, 2^-53)` complete through `f + raw === 1`, placing `raw`, no clipping. (4) *Two-level
+    hole fill*: a geometry built with `testExtraSeedSites` in which a second cell qualifies only
+    after the first attaches gives two consecutive zero-time updates at one `simTimeSeconds`, with
+    deficits and counts separate. (5) *Far field firing*: on a monopole shell (b) fires at least
+    once, then settles, after which the two targets differ by at most `1e-6 · sigmaInfinity`; the
+    secant falls back to the staged rate on a zero denominator. (6) *Far field failing by name*: a
+    `testAlphaOverride` the test switches between 1 and 0.5 after every update keeps the rate from
+    settling, and the eighth consecutive far-field update throws by name with nothing published.
+    (7) *Non-finite and too-small step*: the cached pair written through a cast (as existing tests
+    reach private state) makes the only positive rate subnormal, so the quotient overflows, and in
+    a second case gives a rate near 1e298 with `1 − f = 2^-53`, so the quotient is subnormal; each
+    fails by name with `f`, the ledgers, `simTimeSeconds` and the attached set unchanged and the
+    state `incomplete`. (8) *Cutoff reached by rounding*: `simTimeSeconds` one ULP below the
+    cutoff and fills set so the step lies between half that ULP and one ULP: time becomes the
+    cutoff exactly and the fill uses the step, which `deltaTimeSeconds` reports. (9) *Width-history
+    run switching exactly at its cutoff*: an early-only run (M1, v6, width 3) with its cutoff at
+    half the first completion time of the same run under the width option alone (identical
+    kinetics before the cutoff) lands `simTimeSeconds === cutoffSeconds`, fills that update with
+    the pre-switch pair, and the next relaxation has the window off. (10) *Ledger*: over at least
+    40 updates with saturating completions and hole fills, under v6 and v7, placed fill plus
+    clipping equals `Σ rate · fillStep` recomputed outside the solver from the public field, raw
+    counts, core's `alphaHK` (with `A_b` under v7) and each update's `deltaTimeSeconds`, to 1e-8
+    relative, as `lk-solver.test.ts:815-853` does for the default; every completion clips at most
+    `8·Number.EPSILON`. (11) *Order and counts*: (a) before (b) before (c); `tick` counts every
+    update; each count equals the number of updates of its kind.
+  - `lk-oracle-modes-suites.test.ts`. (1) *D6h*: the canonical seed in 32³ `hexPrism`,
+    monopole-matched, CAK_A1, `sigmaInfinity` 0.0075, `relaxTol` 1e-8, `divTol` 1e-6 (the
+    `monopole-far-field.test.ts:131-150` configuration at −5 °C, repeated at −15 °C with the same
+    `sigmaInfinity` as a stated test value), under v6 and v7: the event mode for 40 updates, and
+    accelerated relaxation at `cflFill` 0.2 and at 0.9 for 40 updates; after every update the
+    attached set is D6h-invariant, and at the end `symmetryError(a)` is 0 and no orbit of `sigma`
+    or `f` is broken (the `fieldBreaks` pattern, `lk-solver.test.ts:1176-1187`). 0.2 is the
+    largest fill-CFL any existing `solver-cpu` symmetry test uses (decision 0024's erratum; runner
+    smoke tests use up to 0.5 and check no symmetry); 0.9 lies near the validated bound (0, 1)
+    (`lk-solver.ts:752-754`); "largest admissible" is read as both. (2) *Named cases in each mode*,
+    re-instantiated as properties, never as copies of default-mode numbers (E event, A
+    accelerated): LK Robin limits (A; `lk-solver.test.ts:556-630`), divergence identity and drift
+    controls (A; `632-788`), unconverged never advances and one advance per relaxation (E, A;
+    `944-1026`), two identical runs bitwise equal (E, A; `1074-1092`), the ledger with the default
+    step (A); monopole: the first relaxation's shell exactly `sigmaInfinity`, and after 60 updates
+    every shell cell below `sigmaInfinity` and deeper at 28³ than at 40³ (E, A;
+    `monopole-far-field.test.ts:111-124`); hole filling: the `[6,1]` gap geometry
+    (`lk-hole-filling.test.ts:42-95`) with `experimentalHoleFilling` unset, the rule and not
+    decision 0056's option, which the modes refuse, filled in its own zero-time update (E) and as
+    in the default (A), deficit and count separate; balance policy under v7: the identity on the
+    accepted final sweep (A; `lk-balance-policy.test.ts:294-432`), the planar fixed points (A;
+    `433-561`), the ledger with `A_b` (E) and the refusals (E, A).
+  - `lk-zero-crossing.test.ts`. (1) *futureCheck 1*: production M1 at −4.5 °C and −5 °C, 202650
+    Pa, 0.35 µm, whose `dxM/x0M` must equal the diagnosed 4.909672761746783 and 4.905101796449186
+    bit for bit; a boundary cell the v6 classifier calls rough, built with `testExtraSeedSites`
+    (no coefficient override); `solveAggregateBoundary` called through a cast on an input whose
+    opposing cells all hold `2*Number.MIN_VALUE`: option off throws the existing message with
+    `sigma_b 1e-323 vs iterate 0`; option on returns coefficient 1, `sigma_b` 0 and `sigmaOpp`
+    1e-323. (2) *futureCheck 2 controls*, same results with the option on and off: opposing mean 0
+    (coefficient 0, value kept), one ULP (coefficient 0, `sigma_b` 5e-324, accepted today), a
+    normal value; and the residual-too-large control: input `4*Number.MIN_VALUE` at a pressure that
+    makes `dx/X_0` at least 7 (the ratio recorded), under a `testAlphaOverride` that returns 1 at
+    positive values, 0 at zero, and 0 at the first positive call after a call at zero (the
+    candidate call): option on throws the option-off message byte for byte. (3) *Cache and fill
+    coupling*: the instance's `opposingSigma` replaced for one rough cell to return
+    `2*Number.MIN_VALUE`; option on, the relaxation converges, that cell's `boundaryState` reads
+    coefficient 1 and `sigma_b` 0, `sigma` there is 0, the next update leaves its `f` and its
+    ledger contribution unchanged, and the counts read one completion in the final sweep; option
+    off, the relaxation throws. (4) *Option-on identity* (item 7, reading R-iv4): with the option on
+    and off, compared bitwise after every update (field, `f`, `a`, ledgers, `tick`,
+    `simTimeSeconds`, reports): the v6 run of `lk-solver.test.ts:1220-1231`, the 28³ monopole run
+    of `monopole-far-field.test.ts:79-90`, the width-history cutoff run of
+    `lk-basal-width.test.ts:305-361` and the `[6,1]` hole-fill geometry. (5) The option's
+    refusals of item 1.
+  - `oracle-modes-harness.test.ts`, on constructed records, one passing and one failing record for
+    each rule `compare.ts` computes: the fourfold rule and the halving ratios, the per-cell order
+    rule and its one-default-step excuse, the unattached-cell failure, the monopole clause's
+    topology search and ten-update condition, (ii)'s reproduction, field, order and convergence
+    rules, (iii)'s per-cell comparison, F31's hole-fill mapping and reading, F7's and F37's marks
+    and G3's reading; the refusal of a record missing each mode field, of a table mixing modes
+    outside the named comparisons, and of a mutation run inside a criterion; each mutation's acting
+    check refusing a run that shows no effect; `mutations.ts` applying each mutation's registered
+    replacements to a copy and refusing a search text found zero or two times; and one short real
+    trajectory per mode at 16³ through `trajectory.ts`. Rule 14A: `compare.ts` alone computes every
+    verdict and mark from records (Rule 9), so an error there would flip a claim-bearing verdict
+    silently; nothing else computes them; constructed records cost seconds.
+  - `known-answer-zero-crossing.test.ts`: the flag reaches the solver, is recorded in the row with
+    its count, its absence reads `"throw"`, `run-roster.ts` with it schedules no reference, and
+    `table` refuses a directory that mixes the two.
+
+**6. Rosters.**
+
+- *Test (i).* Six cases, `{aggregate-hv-g1h1-v6, balance-hv-facet-v7}` × `{d5, d15, m15}`:
+
+  | Case | Far field | Temperature | Runs per policy |
+  |---|---|---|---|
+  | `d5` | `dirichlet` (fixed-sigma) | −5 °C | event; defaults at `cflFill` 0.1, 0.05, 0.025, 0.0125; event with step × 1.1 |
+  | `d15` | `dirichlet` | −15 °C | the same |
+  | `m15` | `monopole-matched` | −15 °C | the same, plus event with item 3 (b) disabled |
+
+  Common to all: the Phase 2b frozen controls
+  ([`phase-2b-v4-convergence-failure-and-v5.md`](phase-2b-v4-convergence-failure-and-v5.md),
+  lines 209-233) except domain, policy and length: `64 × 64 × 64` `hexPrism` (96³ there), centre
+  `[32,32,32]`, `sigmaInfinity` 0.002, 101325 Pa, 0.35 µm, CAK_A1, canonical seed (radius 2,
+  thickness 1, 19 sites), `rngSeed` 1, noise 0, `relaxTol` 1e-9, `divTol` 1e-7, 200000 sweeps,
+  plain relaxation in every run. N = 10, fixed (item 9 says when a dated entry may lower it). 38
+  runs: 30, six step mutations and two far-field mutations. Why: decision 0065 item 5 names the
+  Phase 2b pair as test (i)'s temperatures, so its controls make (i) the small-scale counterpart of
+  the spec's "full two-temperature rerun"; 64³ keeps each case well inside the record's "each under
+  an hour" (item 9). Stop rules: the event run stops after its first update that advances time past
+  T_N, the time of its Nth group (that update is recorded and unused); a default run stops at its
+  first update with `simTimeSeconds >= 1.5 · T_N`, from the unmutated event run of its case and
+  policy; any run stops by name on domain contact (the 65% guard), a stall, a relaxation that does
+  not converge, or a throw, and its case is then not met. Ids:
+  `i-<v6|v7>-<case>-<event|c0p1|c0p05|c0p025|c0p0125|step1p1|farfield-off>`.
+- *Test (ii).* Rows from `hil-front-forecast@2026-11-26`; common conditions from the tracked roster
+  (`evidence/hil-front-forecast-2026-11-26/registered-roster.json`, its `fixed` block and rows):
+  −4.5 °C, `sigmaInfinity` 0.003375 (binary64 `3f6ba5e353f7ced9`), 101325 Pa, N64, 0.35 µm,
+  canonical seed, `paramSet` M1 without facet dips, `experimentalBasalWidthCells` 3 with the
+  early-only history at 4.375 s, v6, monopole-matched, `relaxTol` 1e-9, `divTol` 1e-7, 200000
+  sweeps, `rngSeed` 1, noise 0.
+
+  | Row | `cflFill` | Pause S | Switch cycle | U₁, first batch after S (results.json) | U₂, second batch after S |
+  |---|---|---|---|---|---|
+  | `fw26-hil-a-s4p375-c025` | 0.025 | 218 | 113 | 234 (S + 16), `axial12` | read from the archive |
+  | `fw26-hil-a-s4p375-c0125` | 0.0125 | 434 | 224 | 478 (S + 44), `lateral24` | read from the archive |
+  | `fw26-hil-a-s4p375-c00625` | 0.00625 | 868 | 448 | 951 (S + 83), `lateral24` | read from the archive |
+
+  The start state is each row's tick-S capture (`captures/generations/tick-<S>/`), after the
+  switch in all three rows, so the width window is off throughout. U₁, the tick of the first
+  nonempty update after S, is the row's tenth post-switch batch; U₂, the tick of the second, is in
+  no committed record: the `inputs` step reads it from the restored `events.jsonl`, and the plan
+  records it before any (ii) run. Each row runs the default stepping over cycles S + 1 to U₂ + 1
+  in three arms: plain (the ordinary `restoreDiscovery`), accelerated
+  (`{ relaxationMode: "accelerated" }`) and the `stop-1e-6` mutation (accelerated arm only). Nine
+  runs. The window holds the relaxation after each of the two batches (protocol reading of
+  "through the second attachment batch after it, so that relaxations after attachments are
+  measured"). The harness checks, as the discovery runner does
+  (`runner/src/post-phase10-discovery.ts:864-867`), that every restored control equals the
+  roster's.
+- *Test (iii).* Four event-mode runs, plain relaxation, from the seed, each with (ii)'s conditions
+  and no `cflFill`:
+
+  | Run | Cutoff (s) | binary64 | Compared with |
+  |---|---|---|---|
+  | `iii-4p375` | 4.375 | `4011800000000000` | the c00625 archive's first ten post-switch batches, mapped (F31, item 8); the three rows, reported |
+  | `iii-c025` | 4.405660600214821 | `40119f657e0ccb26` | `fw26-hil-a-s4p375-c025`, reported |
+  | `iii-c0125` | 4.380642722495915 | `401185c734b25249` | `fw26-hil-a-s4p375-c0125`, reported |
+  | `iii-c00625` | 4.382359983941278 | `4011878960294eb8` | `fw26-hil-a-s4p375-c00625`, the pass rule |
+
+  Cutoffs are each row's recorded `switchSeconds` (`evidence/hil-front-forecast-2026-11-26/results.json`
+  lines 136, 173, 321). Each run stops after its tenth post-switch group; `iii-4p375` runs on as
+  F31's reading needs, at most ten groups more (item 8), and every other comparison uses its first
+  ten post-switch groups. Comparison data: each archived row's `events.jsonl` from cycle 1 through
+  its tenth post-switch batch (cycles 234, 478 and 951) and one update past it. Construction check
+  before any (iii) run: the harness builds the c00625 row in the default stepping, its options
+  checked against the archived `spec.json` row, and runs it through the archived row's second
+  nonempty update; every cycle's attached indices, `simTimeSeconds`, relaxation report and ledgers
+  must equal the archive bit for bit, or (iii) does not start. Rule 14A: the harness restates the
+  runner's option mapping outside `runner/` and could differ silently; the failure is accidental;
+  it would confound (iii)'s comparison; no existing check covers the harness's construction; it
+  costs minutes.
+- *Test (iv).* futureChecks 1 and 2 are the unit tests of item 5. futureCheck 3 replays the three
+  retained checkpoints from `hil-exploration@2026-11-18`
+  ([diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json), lines
+  15-69): `ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w3-s16` at tick 621 (cell 141280),
+  `ex18-hil-a-t5-f0p05-pdouble-r2-h1-w3-s12` at tick 652 (cell 137184) and
+  `ex18-hil-a-t5-f0p1-pdouble-r2-h1-w3-s6` at tick 1275 (cell 137184). Each restored solver's
+  controls are checked against `evidence/hil-exploration-2026-11-18/registered-roster.json`
+  (202650 Pa, N64, width 3 early-only, `cflFill` 0.0125, and each row's `tempC`, `sigmaInfinity`
+  and cutoff); that roster carries no `surfacePolicy` or `farField`, so the harness requires
+  `aggregate-hv-g1h1-v6` and `monopole-matched`, the discovery runner's fixed values
+  (`runner/src/post-phase10-discovery.ts:261-269`), as its own constants and checks them against
+  the decoded checkpoint's controls. Option off (ordinary restore): the next relaxation throws the
+  existing message naming that cell with `sigma_b 1e-323 vs iterate 0`. Option on
+  (`{ boundaryZeroCrossing: "complete" }`): the failing relaxation, its update, then one more
+  relaxation and update ("the subsequent complete cycle"). Ids `iv-<s16|s12|s6>-<off|on>`.
+  futureCheck 4 is exact `npm.cmd test` at the stable implementation commit (R-iv2). The 34-row
+  rerun: all 34 v6 rows of the WP1 roster, through `verification/known-answer/` with
+  `--zero-crossing complete`, compared with `evidence/phase10-known-answer-v1/rows/` and
+  `table.json` (60,756 bytes). Every K row imposes a constant test coefficient that does not fall
+  to zero at zero (`verification/known-answer/static-solve.ts:171-174`), so the completion cannot
+  act there: each row's expected `zeroCrossingCompletions` is 0, the receipt reports it, and the
+  rerun shows only that the option leaves the static path bit-identical. It supports no claim
+  about production kinetics; futureChecks 1 to 3 carry that.
+- *K5* is not registered here. It needs its own entry, committed after (i) passes and (iii) matches
+  and before any K5 code, in `verification/known-answer/` (decision 0063 item 4). It must fix: v7
+  at constant `alphaHK` 0.1 with the matched v6 control (plan, 2026-11-30 decisions; F26 also needs
+  a compact ball, mean boundary area at most 1.2 times a compact ball's); the 6-to-18-cell stop and
+  the radius history from `sphericalAnalytic`'s growth velocity in the same cavity, as K1 compares;
+  the domain and far field; event stepping, with plain relaxation unless (ii) has passed; no use of
+  the harness's chunked staging, because no new-mode run can resume and accelerated relaxation's
+  history makes a chunked relaxation differ from an uninterrupted one; and one uninterrupted run
+  per policy, costed on its first groups, under a cap of at most 24 hours (item 7). The record
+  estimates about 27,000 sites in at least 1,100 groups (Consequences).
+
+**7. Criteria, copied verbatim (decision item 9), and the protocol's readings.**
+
+> - (i) *Event stepping.* Short cases on the canonical seed, production kinetics, both policies, each under an hour: fixed-sigma at −5 °C and −15 °C, monopole-matched at −15 °C. The mode runs to its Nth group (N fixed in the protocol; a group is the cells attached at one simulated time), the default at fill-CFL 0.1, 0.05, 0.025 and 0.0125 to 1.5 times that time; a cell of those groups left unattached fails the test. A cell's attachment time is `simTimeSeconds` after the update that attached it; one default step is that update's `cflFill/max(rate)`. Pass: the largest per-cell attachment-time difference falls at least fourfold from 0.1 to 0.0125, each halving reported, and at 0.0125 the default attaches the mode's groups in order, apart from groups the mode completes within one default step of each other. In the monopole case also, at the last topology up to the Nth group that both runs reach and the default at 0.0125 holds for ten updates or more, the default's field at its last update there and the mode's last field there agree within 1e-6 of `sigmaInfinity` at every cell (the default's lag has settled). Otherwise the mode is not adopted as specified and K5 waits.
+> - (ii) *G3: accelerated relaxation, default stepping.* Rows `fw26-hil-a-s4p375-c025`, `-c0125` and `-c00625`, restored from `hil-front-forecast@2026-11-26`, each run plain and accelerated from its pause state through the second attachment batch after it, so that relaxations after attachments are measured. Pass: the plain run reproduces the archived batches, fields agree within 1e-6 of `sigmaInfinity` at every tick with matching topology, and the attachment order matches apart from cells attached within one update of each other. Sweeps and wall time are recorded per relaxation. G3's ratio, total plain over total accelerated wall time, opens nothing while G2 has not passed; F7 is marked on the same ratio in sweeps, final plain sweeps counted, with 10 to 30 a hit.
+> - (iii) *Stepping comparison* on G3's configuration: the event mode, plain relaxation, from the seed to the tenth post-switch group, once switching exactly at 4.375 s (the intended protocol) and once per archived row with the cutoff at that row's recorded `switchSeconds`, which separates stepping from the late switch. Each row's batches are compared with its matched run's groups and times. The c00625 row must match its matched run's order, apart from ties as in (i), or K5 waits for the maker; the rest is reported.
+> - (iv) *The completion:* the first four of the diagnosis's `futureChecks`. Its regression at `dx/X_0` 4.9097 and 4.9051 gives, option on, coefficient 1 and `sigma_b = 0`. Its residual-too-large control must still throw with the existing message, option on: input `4·Number.MIN_VALUE` at `dx/X_0` 7 or more, under a test coefficient that is 1 at positive values and 0 at zero and at the candidate call (at 2 ULP, the regression's input, the check cannot fail). With the option off each retained checkpoint still throws; with it on, existing suites and the v6 34-row table stay bit-identical.
+>
+> The protocol names executed mutations that must fail their tests, or the mode is not adopted on that test: step × 1.1 for (i), item 3 (b) disabled for (i)'s monopole case, and a 1e-6 stop for (ii); (iv) has its own control.
+
+The first four `futureChecks`, verbatim
+([diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json), lines
+88-91):
+
+> 1. "A production-coefficient rough-site regression at this ratio and sigmaOpp=2*MIN_VALUE; no constant test override that hides the discontinuity."
+> 2. "Explicit zero, minimum-positive, normal-field and residual-too-large refusal controls; inspect cached coefficient/sigma and fill coupling, not only absence of an exception."
+> 3. "Replay these three frozen checkpoint witnesses through the corrected local seam and subsequent complete cycle; verify D6h, divergence/drift and ledger requirements remain enforced."
+> 4. "Exact npm test at one stable scientific implementation checkpoint, with proper plan/ADR or spec amendment if the returned-value/zero-branch contract changes; preserve all historical evidence and producer identity."
+
+*Readings, each the protocol's where the record is open.* Bounds are inclusive, values unrounded,
+and "within" a tolerance means at most it.
+
+- R-i1 *Groups and times.* A group is the cells attached by updates at one value of
+  `simTimeSeconds`, zero-time updates at that time included; T_k is the k-th group's time. A cell's
+  time in either stepping is `simTimeSeconds` after the update that attached it, hole-filled cells
+  included.
+- R-i2 *Difference.* D(c) is the largest absolute difference, over the cells of the event run's
+  groups 1 to N, between the default run's time at fill-CFL c and the event run's. Pass needs
+  D(0.1)/D(0.0125) of at least 4; D(0.1)/D(0.05), D(0.05)/D(0.025) and D(0.025)/D(0.0125) are
+  reported. A cell of those groups unattached when a default run stops fails the case.
+- R-i3 *Order at 0.0125.* For cells p of group g and q of group h with T_g < T_h, a violation is the
+  default at 0.0125 attaching q at a strictly earlier update than p. It is excused when
+  T_h − T_g is at most the larger `deltaTimeSeconds` of the two default updates that attached p and
+  q. Any unexcused violation fails the case.
+- R-i4 *Monopole clause.* A topology is an attached set. Candidates are the topologies the event
+  run reached at or before T_N that the default at 0.0125 also reached and kept as the
+  start-of-step set of ten updates or more; the clause uses the last candidate in the event run's
+  order, the default's accepted field before its last update there and the event run's last
+  accepted field there, compared at every cell. With no candidate the clause fails. *Tolerance
+  stacking, with its measured scope:* the clause compares fields within `1e-6 · sigmaInfinity`,
+  the number at which item 3 (b) stops. At these tolerances the divergence criterion decides each
+  relaxation: tracked N64 monopole rows stop near residual 6e-12 at divergence just under 1e-7
+  (`evidence/hil-bld-first-batch-2026-10-07/actual-prefix/rows/*/events.jsonl`, cycles 1 to 3),
+  and the probe's measured decay makes that a field error near 3e-9 of `sigmaInfinity`. (b)'s stop
+  leaves the event shell within its threshold divided by 1 + B of self-consistency, where B is the
+  staged rate's decrease per unit of the rate used, which the secant pairs measure as
+  −(d2 − d1)/(u2 − u1) − 1; the default's remaining lag after ten updates is B^10 of its
+  post-attachment jump. With both relaxation errors counted, stacking can fail the clause only if B
+  is below about 5e-3 (an estimate; the numerics challenge expects B near 0.05 to 0.2, roughly the
+  crystal's capacitance over the shell radius, unmeasured). The result reports the last far-field
+  difference and B where a secant pair exists.
+- R-ii1 *Window and reproduction.* (ii) runs cycles S + 1 to U₂ + 1 in every arm. "Reproduces"
+  means that each plain cycle equals the archived line bit for bit in attached indices and their
+  order, `attachedCount`, `extent`, `simTimeSeconds`, the relaxation and surface reports and the
+  seven ledger fields. Any difference stops WP3 and returns to the maker: it is a default-path
+  change or a restore defect.
+- R-ii2 *Fields.* At every update of the window whose start-of-step attached sets agree in the two
+  arms, the accepted fields agree within `1e-6 · sigmaInfinity` = 3.375e-9 at every cell.
+- R-ii3 *Order.* Every cell either arm attaches by U₂ is attached by the other by U₂ + 1; a pair of
+  cells attached in opposite orders by the two arms is excused when the plain arm attaches them
+  within one update of each other.
+- R-ii4 *Ratios.* Wall time is each `relaxField` call timed by the harness; sweeps are
+  `RelaxationReport.sweeps`; each accelerated relaxation's record also carries its extrapolation
+  time (item 1). G3's ratio and F7's sweep ratio are totals over every relaxation of the three
+  windows, plain over accelerated. G3's reading: under 3, stop optimizing; from 3 to under 10, WP8
+  stays closed unless the maker opens it; 10 or more, nothing opens because G2 has not passed.
+  Beside G3's ratio, which stays the reading, the results give a load check: the ratio recomputed
+  with every sweep of both arms costed at the plain arm's mean per-sweep time and every
+  extrapolation at the accelerated arm's mean per-extrapolation time (each accelerated arm ends
+  first, so host load falls while plain arms still run).
+- R-ii5 *Convergence.* `compare.ts` recomputes each relaxation's dual criterion from its report
+  (`residual` below `relaxTol` and `divergenceResidual` below `divTol`) and requires `converged`;
+  any failure fails (ii). For a `stop-1e-6` run this recomputation is the mutation's acting check
+  (R-M), not a detection.
+- R-iii1 *Post-switch groups* are those with time strictly after the cutoff. The grader counts
+  nonempty updates after the first update reaching the cutoff (`grade.mjs:114-118`); the two agree
+  except for a group completing exactly at the cutoff, filled under the pre-switch kinetics, which
+  this reading keeps pre-switch.
+- R-iii2 *Comparison.* For each archived row and its matched run: per-cell time differences
+  (archived update time minus group time) over the matched run's groups through its tenth
+  post-switch group, the largest reported; the order rule of R-i3 with the archived update's
+  `deltaTimeSeconds` as the default step; and every cell of those groups attached by the archive
+  through its tenth post-switch batch or in the update after it. The c00625 row passes when it has
+  no unexcused violation and no missing cell; the rest is reported.
+- R-iv1 *futureCheck 3.* "Subsequent complete cycle" is one relaxation and update after the
+  failing relaxation's update. After each: both convergence criteria (the drift bound is enforced
+  by the solver), the attached set D6h-invariant, `symmetryError(a)` 0 and no broken orbit of the
+  field, and placed fill plus clipping equal to the demand recomputed outside the solver from the
+  public field with core's kinetics for `M1_NO_DIP_ABLATION`, which the width option uses outside
+  its window (`lk-solver.ts:844`; every failure lies after its cutoff: 31.6, 34.2 and 31.3 s
+  against 16, 12 and 6 s); the completion counts and the failing cell's cached pair are reported.
+  F33 hits when all three complete both relaxations and updates with every check passing.
+- R-iv2 *futureCheck 4* is exact `npm.cmd test` at the stable implementation commit, on a clean
+  tree in this worktree, as the V1b receipt was (`treeCleanBefore` and `treeCleanAfter`,
+  `evidence/phase10-axisymmetric-v1b/verification.json`). If another session's uncommitted files
+  are present when it must start, it runs instead in one temporary detached worktree at that
+  commit with its own `npm.cmd ci`, whose path, commit, tree, purpose and removal condition the
+  plan records and which is removed once the receipt is committed (Rule 16). The receipt, in
+  `evidence/phase10-oracle-modes-v1/`, names commit, tree, Node, exit, duration and file and test
+  counts. Other sessions' suites in that commit are part of the run; one that fails is reported by
+  name, futureCheck 4 is then not met at that commit, and WP3 edits none of that session's files.
+  The returned-value contract changes only under the option, and the spec already carries it
+  (component 3, decision 0065).
+- R-iv3 *"Still throw with the existing message"*: the option-on message equals the option-off
+  message byte for byte.
+- R-iv4 *"Existing suites ... stay bit-identical" with the option on.* No unmodified test file can
+  take a non-default option, so this reads as: every existing test passes unmodified under exact
+  `npm.cmd test`, and the v6 scenarios those suites pin run bitwise identically with the option on
+  and off (`lk-zero-crossing.test.ts` case 4).
+- R-iv5 *"The v6 34-row table stay bit-identical."* Each rerun row runs at the committed chunk
+  size of 2000 sweeps (the default, which `run-roster.ts` uses) and equals its committed row bit
+  for bit in every field outside its `run` block. The `run` block (`command`, `node`, `startedAt`,
+  `finishedAt`, `wallSeconds`, `resumedAtSweeps`, and the new flag and count) is listed, not
+  compared; so is `relaxation.calls` for a rerun row that resumed, since it counts one process's
+  calls (`verification/known-answer/static-solve.ts:192-209`; no committed row resumed). The table
+  assembled from the rerun rows with the committed references equals the committed `table.json` in
+  every field but the copied `wallSeconds` (`verification/known-answer/table.ts:499`), which the
+  comparison lists. Any other difference fails.
+- R-M *Mutations.* Each is executed, not reasoned: `main.ts mutant <name>` copies
+  `solver-cpu/src/*.ts` to `out/phase10-oracle-modes/mutants/<name>/solver-cpu/src/`, applies its
+  registered replacements, each of whose search texts must occur exactly once, and records every
+  file's SHA-256 before and after; `run ... --mutation <name>` loads that copy, and its records
+  carry the mutation, so no criterion can read them as unmutated.
+  - `step-x1p1`: the event step's factor `(1 + 4·Number.EPSILON)` becomes
+    `1.1 · (1 + 4·Number.EPSILON)`, before the guards, the fill and the landing logic. Acting: at
+    least one completion clips more than `8·Number.EPSILON`.
+  - `far-field-off`: the comparison that fires item 3 (b) is replaced by `false`; the difference is
+    still computed and recorded, and every update publishes its staged rate, the default's lag.
+    Acting: no far-field update, and at least one update whose recorded shell-target difference
+    exceeds `1e-6 · sigmaInfinity`.
+  - `stop-1e-6`: under `relaxationMode: "accelerated"` only, a sweep is accepted when its residual
+    (`maxAbs / sigmaInfinity`) is below 1e-6, and the divergence criterion is not tested; the same
+    predicate replaces the loop exit (`lk-solver.ts:2274`) and the report's `converged`
+    (`2277-2279`), so the arm advances; plain relaxation is unchanged. Two replacements. Acting: at
+    least one accepted relaxation whose report fails the unmutated dual criterion. Reason: at
+    (ii)'s tolerances the divergence criterion decides every acceptance (tracked N64 monopole rows
+    stop near residual 6e-12 at divergence just under 1e-7, the `events.jsonl` of R-i4; an 81³
+    Dirichlet known-answer row stops at residual 3.8e-11 at divergence 9.985e-8,
+    `evidence/phase10-known-answer-v1/rows/k1-ball12-a1.lattice.json`), so loosening `relaxTol`
+    alone accepts the same sweep: in the probe that mutant stopped where the unmutated arm did in
+    all three states, while dropping the divergence test stopped at 168, 149 and 45 sweeps with
+    fields 3.42e-4, 1.92e-4 and 4.81e-5 of `sigmaInfinity` from plain (`challenge/*.log`).
+
+  A mutation meets the record when its test, evaluated with the mutated runs in place of the
+  unmutated ones and the same other runs, fails as a whole by its own criteria (decision 0065
+  item 9): `step-x1p1` substituted in all six (i) cases, `far-field-off` in both `m15` cases,
+  `stop-1e-6` in all three (ii) rows. For (ii) those criteria are R-ii2 and R-ii3. A mutated run
+  that throws, leaves a relaxation unconverged, stops before its stop rule or shows no acting is a
+  failed execution, not a detection: its cause is recorded, and a corrected mutation needs a dated
+  plan entry before it runs. Each case's or row's outcome is reported, and one on which a mutation
+  passes is labelled insensitive to it; an insensitive case does not by itself reject the mode.
+  The mode is not adopted on a test only when its mutation leaves that test passing as a whole.
+  Rule 14A for the acting checks: a mutation that cannot bite, as a looser residual stop alone
+  could not here, would be read as an insensitive test and would reject a sound mode; the test's
+  own criteria cannot tell the two apart; each check reads fields the records already carry.
+- *Named comparisons* (the only mixes a table admits): (i) one event run against defaults of the
+  same case and policy; (ii) plain against accelerated on one row; (iii) one event run against one
+  archived default row; (iv) option on against option off, and the rerun table against the
+  committed one.
+
+**8. Forecasts.** F30 to F33 are the record's (Forecasts table), marked by each test's pass rule as
+the marking rules already say. F7 is marked by its existing rule on R-ii4's sweep ratio.
+
+F31 is marked on `iii-4p375` by (iii)'s own pass rule, order "apart from ties as in (i)", applied
+to F31's words, as the plan's marking rules for F30 to F33 require. The reference is the c00625
+archive, the row that rule binds; `inputs` checks that its first nine post-switch batches are the
+nine tracked batches (6, 24, 12, 12, 6, 12, 12, 12 and 24 sites;
+`evidence/hil-front-forecast-2026-11-26/registered-comparisons.json`,
+`historicalReference.orderedNineNonemptyPostSwitchBatches`) and its tenth is
+`historicalReference.candidateSiteGroups.lateral24`; if not, F31 is not marked until the maker
+reads it. Two steps make the comparison see stepping rather than construction:
+
+1. *Hole fills.* The default fills a hole at the update after the attachment that made it eligible
+   (start-of-step counts, `lk-solver.ts:2416-2434`); item 3 (a) fills it at that attachment's
+   time, in that group (R-i1). Each cell the archive hole-fills from its first post-switch batch
+   through the update after its tenth is therefore moved to the earliest archived batch, pre-switch
+   ones included, after which the unchanged predicate holds for it given every earlier batch and
+   the cells already moved. `inputs` identifies these cells from each line's
+   `surface.holeFillCount` and the predicate recomputed on the archive's preceding attached set,
+   and records them with the batches they leave and join; with none, the batches stand.
+2. *Order, apart from ties.* F31 hits when the run's post-switch groups, taken up to the first that
+   completes the union of the ten mapped batches, attach exactly that union, and R-iii2's order
+   rule, with each archived batch's `deltaTimeSeconds` as its default step, finds no unexcused
+   violation between the run's groups and the mapped batches; otherwise it misses. A batch the
+   event mode splits, or two it completes in the other order within one default step, are ties as
+   in (i). For this `iii-4p375` runs on past its tenth post-switch group until that union is
+   attached or a cell outside it attaches, at most ten groups more.
+
+The c00625 step is a registered tie scale for comparing with that archive, not a measurement
+transferred to the 4.375 s run (Rule 11). The literal reading, the first nine post-switch groups
+equal to the nine batches and the tenth to `lateral24` with neither step, is reported beside it with
+every group's size and time.
+
+Two forecasts are added here, because G3's wall ratio decides G3's reading and (iii)'s c00625 match
+decides K5's start, and the record forecasts neither:
+
+| # | Forecast | Confidence | Basis | Tested by |
+|---|---|---|---|---|
+| F37 | G3's wall ratio, total plain over total accelerated relaxation wall time on (ii)'s three rows, lies in 3 to 10 | 70% | the probe's three N64 relaxations under c025's conditions from the seed ran at wall ratios of 3.76 to 5.57 (a scratch implementation in one process; the windows' relaxations from the pause states are unseen, so non-transferable); F7's 10 to 30 in sweeps divided by the probe's 3.3 to 3.6 sweeps per accelerated iteration gives 2.8 to 9.1 | (ii), G3 |
+| F38 | In (iii) the c00625 row matches its matched run's order, apart from ties | 75% | at fill-CFL 0.00625 one default step is 1/160 of the fastest cell's fill time, and the matched cutoff removes the row's 7.36 ms late switch; both finer rows attached `lateral24` tenth (F31's basis) | (iii) |
+
+Marking rules for F37 and F38, fixed 2026-12-01 before any WP3 code: bounds inclusive and values
+unrounded; F37 on R-ii4's G3 ratio; F38 on R-iii2's c00625 pass rule; anything else is a miss.
+
+**9. Costs, staging and item 7.** Every figure here is non-transferable (Rule 11) and rests on
+other configurations; the costing steps replace it.
+
+- *Units.* 64³ `hexPrism` has 187,551 active cells, 63 active layers of 2,977 (the probe's 170,232
+  free cells are those less 17,300 shell cells and the 19 seed sites; the cost map's 190,528
+  assumed 64 layers). A plain N64 sweep took 2.17 to 2.23 ms in one process on an idle host
+  (probe), and about 2.9 ms at the 15.4 to 15.7 ns per active cell per sweep the WP1 rows measured
+  at concurrency 8 (`evidence/phase10-known-answer-v1/rows/`). An update that changes topology or
+  the shell is followed by a full relaxation (the probe's took 4,261 to 7,139 plain sweeps, 9 to
+  16 s alone), and every event-mode update but a stall is such an update, so cost follows the
+  number of those updates.
+- *(i).* 38 single-threaded processes, one per trajectory. Estimated at N = 10 and 64³: 1 to 15
+  minutes for the 0.0125 default, 1 to 8 for a fixed-sigma event run, 2 to 17 for a monopole event
+  run; 6 to 18 core-hours for the 30 trajectories, plus the eight mutation runs, not separately
+  estimated (cost map). Costing step, before the roster: the first two groups of
+  `i-v6-m15-event` and of `i-v6-m15-c0p0125`, extrapolated linearly to 10 groups (the default to
+  1.5 T_N). The record asks for cases "each under an hour", read here as each run, and each case's
+  event run plus its longest default, which run one after the other. N stays 10 unless the costing
+  step projects either over an hour at the planned concurrency; then a dated plan entry before the
+  roster starts, using wall time only and never a criterion, sets N to 8, then 6, as that limit
+  requires, and tells the maker; below 6 the maker decides. Each run is expected under an hour, so
+  none needs staging.
+- *(ii).* Nine runs of minutes each, under one core-hour. The six timing runs start together, a
+  row's two arms side by side, with no other WP3 process running; the harness records the host's
+  node process count at each run's start and end, other sessions' included, and each relaxation's
+  wall time, with its extrapolation time in the accelerated arm (R-ii4's load check). The three
+  mutation runs follow separately.
+- *(iii).* Four runs from the seed to the tenth post-switch group, `iii-4p375` up to ten groups
+  more; how many groups precede the switch is in no tracked record. Estimated 0.1 to 1.5 hours
+  each on a loaded host (cost map). A new-mode growth trajectory has no resume, so each run is item
+  7's "cannot be split" case: costed on the first three groups of `iii-4p375`, then run
+  uninterrupted under a registered wall cap of 12 hours per run (item 7 allows 24), restarted from
+  its start if interrupted; a run that reaches the cap ends in a named failure and (iii) is
+  incomplete until the maker reads it. A keep-awake request covers their duration (two earlier
+  long runs were lost to host shutdowns).
+- *(iv).* Option-off replays throw in 1.05 to 1.56 s (diagnosis `replayWallSeconds`); option-on
+  replays are two N64 cycles each, estimated under a minute. The 34 lattice rows cost 4.69
+  core-hours in all (the sum of the rows' `run.wallSeconds`; `roster.log` covers 32 of them, 4.68
+  h, at concurrency 8), longest row 3,560 s (`evidence/phase10-known-answer-v1/roster.log`); no
+  reference is rerun. Its static rows restart from their saved field, a restart proof the maker
+  accepted on 2026-11-30 as meeting decision 0064 item 8's one-hour rule for static rows (plan,
+  Open questions), and item 8's option is not one of item 7's two modes.
+- *Suite.* The last recorded exact `npm.cmd test` took 1,119.5 s (275 files, `df4b3df`;
+  `evidence/phase10-axisymmetric-v1b/verification.json`); the new files' time is measured on their
+  first focused run, before the full suite. Rule 6: the maker is told before each full run starts.
+- *Concurrency.* At most 12 WP3 processes at once (another session works on this host; the
+  capacity ladder recommends 16 for N64, [new-host acceptance](new-host-acceptance-and-capacity-2026-10-07.md)).
+  Actual concurrency and the exact commands go in the results page. Total estimate: about 12 to 35
+  core-hours (the cost map's roll-up with the 4.7 core-hour rerun), against WP3's 100.
+- *Outputs.* The bulk run records and fields that `compare.ts` reads to rederive every verdict
+  (Rule 9) form one provisional collection, `phase10-oracle-modes-runs@2026-12-<publication day>`,
+  class external-evidence, not served, retained permanently; its provisional `docs/nas-assets.json`
+  entry precedes placement, and it is published and its fresh restore verified under ADR 0061 and
+  [local assets](../local-assets.md#standard-procedure-for-a-new-retained-collection) before this
+  worktree closes (Rule 16). Declared scratch, discarded at closeout: the mutant copies, the
+  restored collections and extracted inputs (exact copies of immutable collections; WP2
+  precedent) and the 34 rows' stage files. Tracked in `evidence/phase10-oracle-modes-v1/` and
+  pinned in `evidence/MANIFEST.json`: this protocol's `challenge/` folder; the table, per-run
+  summaries, per-cell attachment times, the input, mutation and 34-row receipts, the suite
+  receipt, the review record, the results page, and the collection's ID, locator and catalogue
+  binding. Every artifact is labelled numerics verification and development evidence; the 34
+  rerun rows also record their hooks (decision 0063 item 4). The results page states operating
+  rule 8 beside any v6 growth number it quotes.
+
+**10. Execution order, commands and dates.** From the repository root, Node per `.nvmrc`.
+
+1. *Inputs* (Dec 2). Restore both collections to `out/restores/hil-front-forecast-2026-11-26` and
+   `out/restores/hil-exploration-2026-11-18` (absent targets below this worktree's
+   `out/restores/`, by the commands below), then extract and check only the named members. Only
+   the restore and its verification need the NAS; `assets:audit` is not used as a mount check (it
+   exits 1 today for three unclassified share entries unrelated to WP3). The archive member paths
+   are derived from committed recipes, not read
+   (`hil-front-forecast-nov26/rows/<row>/{events.jsonl,spec.json,captures/generations/tick-<S>/{manifest.json,solver.bin}}`;
+   `hil-exploration-nov18/rows/<row>/resume/generation-<tick>-<uuid>/{manifest.json,solver.bin}`
+   with the diagnosis's three UUIDs); `inputs` confirms each in the member index before extracting
+   it with GNU tar 1.35 and refuses on any absence. It checks every extracted file against the
+   member index, and each failure checkpoint against the diagnosis's bytes, SHA-256 and manifest
+   SHA-256, which name the witnesses futureCheck 3 replays. Rule 14A: a wrong pause state or
+   checkpoint is caught downstream (R-ii1's bit-for-bit reproduction; the option-off replay's
+   named throw), so `inputs` adds no receipt cross-checks. It writes U₁ (checked equal to S plus
+   `additionalUpdates`) and U₂ for each (ii) row, the c00625 batch check and F31's hole-fill
+   mapping (item 8). These go into the plan before any (ii) or (iii) run.
+
+   ```text
+   npm.cmd run assets:verify -- --collection hil-front-forecast@2026-11-26 --full
+   npm.cmd run assets:restore -- --collection hil-front-forecast@2026-11-26 --to out/restores/hil-front-forecast-2026-11-26
+   npm.cmd run assets:verify-restored -- --collection hil-front-forecast@2026-11-26 --from out/restores/hil-front-forecast-2026-11-26
+   npm.cmd run assets:verify -- --collection hil-exploration@2026-11-18 --full
+   npm.cmd run assets:restore -- --collection hil-exploration@2026-11-18 --to out/restores/hil-exploration-2026-11-18
+   npm.cmd run assets:verify-restored -- --collection hil-exploration@2026-11-18 --from out/restores/hil-exploration-2026-11-18
+   node verification/oracle-modes/main.ts inputs --fw26 out/restores/hil-front-forecast-2026-11-26 --ex18 out/restores/hil-exploration-2026-11-18 --tar "C:/Program Files/Git/usr/bin/tar.exe" --out out/phase10-oracle-modes/inputs
+   ```
+
+   The tar path is GNU tar 1.35 (Git for Windows), not `C:\Windows\System32\tar.exe`. The
+   whole-archive member verifiers (`archives.py ... verify`, `2026-11-18-verify-archives.py`) are
+   not rerun: each collection's recorded fresh restore reopened every member
+   (`docs/nas-assets/manifests/hil-front-forecast/2026-11-26-verification.json`,
+   `docs/nas-assets/manifests/hil-exploration/2026-11-18-verification.json`), and the needed
+   members are checked one by one here (Rule 14).
+2. *Code* (Dec 2 to 6), each step with its tests, in this order: options, refusals, records and the
+   route test; the relaxation-does-not-read-`f` test (if it fails, stop and record it); the
+   completion and `lk-zero-crossing.test.ts`; event stepping and `lk-event-stepping.test.ts`;
+   accelerated relaxation; `lk-oracle-modes-suites.test.ts`; the harness and its tests; the
+   known-answer flag. Before step 3 the author checks the code and harness against this protocol
+   item by item and records the result in the plan (not a review engagement).
+
+   ```text
+   npx.cmd vitest run solver-cpu/test/lk-oracle-modes.test.ts solver-cpu/test/lk-event-stepping.test.ts solver-cpu/test/lk-oracle-modes-suites.test.ts solver-cpu/test/lk-zero-crossing.test.ts solver-cpu/test/oracle-modes-harness.test.ts solver-cpu/test/known-answer-zero-crossing.test.ts runner/test/oracle-modes-route.test.ts runner/test/phase10-c0v-moving-static-reference.test.ts
+   npm.cmd run lint:rule7
+   npm.cmd test
+   ```
+
+   The last line, at the implementation commit as R-iv2 says, is futureCheck 4 and the record's
+   "every existing test unmodified under exact `npm test`".
+3. *Evidence runs* (Dec 7 to 12), in this order: (iv), the (ii) timing runs alone, (i) costing then
+   roster, (iii) construction check, costing and runs, then the mutation runs.
+
+   ```text
+   node verification/oracle-modes/main.ts mutant step-x1p1 --out out/phase10-oracle-modes/mutants
+   node verification/oracle-modes/main.ts mutant far-field-off --out out/phase10-oracle-modes/mutants
+   node verification/oracle-modes/main.ts mutant stop-1e-6 --out out/phase10-oracle-modes/mutants
+   node verification/oracle-modes/run-roster.ts --set iv --inputs out/phase10-oracle-modes/inputs --out out/phase10-oracle-modes/runs --concurrency 6
+   node verification/known-answer/run-roster.ts --out out/phase10-oracle-modes/k-zero-crossing --concurrency 8 --zero-crossing complete
+   node verification/known-answer/main.ts table --in out/phase10-oracle-modes/k-zero-crossing --references evidence/phase10-known-answer-v1/rows --out out/phase10-oracle-modes/k-zero-crossing/table.json
+   node verification/oracle-modes/run-roster.ts --set ii --inputs out/phase10-oracle-modes/inputs --out out/phase10-oracle-modes/runs --concurrency 6
+   node verification/oracle-modes/main.ts cost i-v6-m15-event --groups 2 --out out/phase10-oracle-modes/cost
+   node verification/oracle-modes/main.ts cost i-v6-m15-c0p0125 --groups 2 --out out/phase10-oracle-modes/cost
+   node verification/oracle-modes/run-roster.ts --set i --n 10 --out out/phase10-oracle-modes/runs --concurrency 12
+   node verification/oracle-modes/main.ts check-construction --inputs out/phase10-oracle-modes/inputs --out out/phase10-oracle-modes/check
+   node verification/oracle-modes/main.ts cost iii-4p375 --groups 3 --out out/phase10-oracle-modes/cost
+   node verification/oracle-modes/run-roster.ts --set iii --inputs out/phase10-oracle-modes/inputs --out out/phase10-oracle-modes/runs --concurrency 4 --wall-cap-hours 12
+   node verification/oracle-modes/run-roster.ts --set mutations --inputs out/phase10-oracle-modes/inputs --out out/phase10-oracle-modes/runs --concurrency 8
+   node verification/oracle-modes/main.ts table --runs out/phase10-oracle-modes/runs --inputs out/phase10-oracle-modes/inputs --k-table out/phase10-oracle-modes/k-zero-crossing --out out/phase10-oracle-modes/table.json
+   ```
+
+   `run-roster.ts` runs a case's event run before its defaults (they need T_N), never overwrites a
+   finished record, and restarts an interrupted run from its start. The `table` step reads records
+   only, launches nothing, recomputes every criterion, mark, ratio and acting check, and refuses to
+   assemble while any registered run, mutation run or input check is missing (lessons B1, B2).
+4. *Review* (Dec 13 to 14): one non-author review, Rule 14B's one engagement and operating rule 6's
+   review for G3, after the evidence runs and before the results commit, of the implementation, the
+   harness, the records, the table and the draft results page, with its provenance (model,
+   shared-context status, what it re-executed, what it did not check; Rule 10) on the results page.
+   Its fixes are tested; runs a code fix affects are repeated, with exact `npm.cmd test` at the new
+   implementation commit; a second blocker-bearing verdict goes to the maker (Rule 14B).
+5. *Results* (Dec 15 to 17): the table and results page committed after the author's skeptical pass
+   (Rule 13); F7, F30 to F33, F37 and F38 marked.
+6. *G3* is reported on 2026-12-18 from the committed table, or with a dated record of why it has
+   none. If (i) passes and (iii) matches, K5's entry follows and K5 reports with G4 on 2026-12-24;
+   otherwise K5 waits for the maker.
+
+Traps for whoever implements it (Rule 2):
+
+| Risk | Known failure | Reread | Check |
+|---|---|---|---|
+| A reshaped default path | A live test parses `relaxField`, `sweep`, `sweepAggregate` and `boundaryState` and expects exactly five errors; another replaces `sweepAggregate` on the instance; a new report key moves the discovery runner's output bytes | WP1b traps table; this protocol, item 1 | `phase10-c0v-moving-static-reference.test.ts` and `lk-solver.test.ts:677-692` unmodified; report key test (item 5) |
+| Pinned source bytes | `core/src/libbrecht.ts` is an entry artifact of the frozen Phase 9 protocol | WP1b protocol, item 0 | Not edited; the completion lives in `lk-solver.ts`; exact `npm.cmd test` |
+| Symmetry lost in evaluated arithmetic | Decision 0024's erratum: a ulp shell asymmetry visible only at `cflFill` 0.2 | Decisions 0023, 0024; AGENTS.md D6h warning | D6h cases at 0.2 and 0.9 and in the event mode; scalar coefficients only in the accelerator, invariance claimed for invariant states only |
+| Residual-only convergence, unmetered drift | AGENTS.md convergence and drift warnings | Decisions 0013, 0014 | Every sweep keeps its checks; the drift-stub case under accelerated relaxation; R-ii5 |
+| Accelerated inputs outside the plain path's range | An extrapolated input can be negative or subnormal near the crystal; at `dx/X_0` of 3 or more a rough pixel can then meet today's zero-crossing throw (decision 0065, Context) | Decision 0065 item 8; the diagnosis | (ii)'s rows sit at `dx/X_0` 2.4548 (asset map), below the throwing range; a throw there fails (ii) by name and is reported, never retried with a looser tolerance |
+| A negative control that cannot fail | A looser residual stop is a no-op where the divergence test decides acceptance (tracked N64 rows stop near residual 6e-12) | This protocol, R-M; AGENTS.md Rule 9 | Each mutation run must show its mutation acting, or it is a failed execution |
+| A reachable state a design forbids | Lesson E4: an unattached `f = 1` cell | [phase6 lessons](../phase6-lessons.md) E4 | Zero-rate `f = 1` and rounding-witness cases |
+| Test hooks on an evidence path | Lesson D3, R26 | Decision 0063 item 4 | The named harness never sets `testMode`; R26 tests unmodified; route test |
+| A check that passes because its input is missing | Restored bytes are absent on a fresh checkout, and a skipping test passes vacuously | Lessons B1, B2 | Replays run only through `main.ts`; the table refuses missing runs; no unit test reads `out/` |
+| Relaxing a tolerance to make a failure go away | "Do not relax convergence or retry unchanged" | [Diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json); PROGRESS | The completion keeps the residual check; the residual-too-large control |
+| A multi-hour run lost to an interruption | AGENTS.md execution traps | Decision 0065 item 7 | (iii) costed first, 12-hour cap, keep-awake, restart from the start |
+| Mixing modes silently | Charter Phase 10 clause | Decision 0063 item 5 | Records carry modes; tables refuse unnamed mixes |
+| Other work in this worktree | WP4 commits `solver-axi/` and `verification/axisymmetric/` work in this worktree | Rule 16 | WP3 commits stage named paths only; futureCheck 4 on a clean tree or in one recorded detached worktree (R-iv2) |
 
 ### WP4 — Axisymmetric reference solver (Nov 30 to Dec 24; code needs 0063)
 
@@ -1438,6 +2315,24 @@ experiment did. A comparison that fails is dropped by name, not approximated.
   the first is registered as check 3's control instead
   ([probe](../../evidence/phase10-axisymmetric-v1b/probe/),
   [challenge](../../evidence/phase10-axisymmetric-v1b/challenge/)).
+
+- **Other accelerators for decision 0065 item 2, an inner stop, and two choices the probe measured
+  (WP3 protocol, 2026-12-01, before any code).** Chebyshev iteration needs the sweep's spectral
+  radius in every relaxation: carried across relaxations it is history the record restarts,
+  re-measured it costs sweeps, and the boundary update makes the sweep non-symmetric, where its
+  bound does not hold. Over-relaxed or Gauss-Seidel sweeps change the sweep and its order, so D6h
+  and the drift metering would need new derivations. Conjugate gradients and multigrid replace the
+  sweep, which the record wraps. A separate inner stop before a final plain sweep adds a tolerance
+  and a sweep; testing every sweep's own dual criterion lets the final plain sweep decide without
+  one. No measurement exists for these. Two choices were measured in the numerics challenge's
+  scratch probe under (ii)'s c025 conditions from the seed
+  ([challenge](../../evidence/phase10-oracle-modes-v1/challenge/)): recomputing the whole
+  normal-equation matrix every iteration (on one relaxation 9.63 against 5.88 ms per
+  extrapolation, wall ratio 2.70 against 4.01, across G3's floor; replaced by the incremental
+  form), and, as (ii)'s mutation, a 1e-6 stop that keeps the divergence test (it accepted the same
+  sweep as the unmutated arm in all three states, because the divergence criterion decides every
+  acceptance at these tolerances; replaced by R-M's `stop-1e-6`). Chebyshev iteration is the
+  candidate a later entry may register if Anderson acceleration misses G3's floor.
 Append as work proceeds.
 
 ## Plan changes
@@ -1906,6 +2801,74 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   `6c2ad4f` met V1b with F34 to F36 hit; one non-author review on Claude Sonnet 5.5 found no
   blocker, and its four should-fix findings, all on the results page, are applied; the exact suite
   passed at `df4b3df`.
+- **2026-12-01, WP3 protocol registered (the agent's).** The
+  [protocol](#wp3-protocol-registered-2026-12-01-before-any-wp3-code) was drafted from three
+  read-only maps of the solver, the archived assets and the costs, then checked by three read-only
+  challenges: numerics on Claude Opus 5.5, the drafter's model, and rules and facts on Claude
+  Sonnet 5.5, each without the session's conversation. Their 32 findings, one a blocker (the 1e-6
+  stop as first drafted could not fail (ii)), were applied except where the change log in
+  [`evidence/phase10-oracle-modes-v1/challenge/`](../../evidence/phase10-oracle-modes-v1/challenge/)
+  says why not; the maps, the numerics challenge's scratch probe and the findings are committed
+  there. It commits what decision 0065 item 9 requires and settles what the record leaves open:
+  - *Accelerator.* Anderson acceleration of the existing sweep, depth 10, on the free cells, with
+    the normal equations kept incrementally (the probe found the recomputed form could cross G3's
+    floor), every sweep tested by the unchanged dual criterion, so the final plain sweep decides
+    convergence without a separate inner stop (item 2). If G3's wall ratio is under 3,
+    optimization stops.
+  - *Test (i).* Phase 2b's frozen controls (CAK_A1, `sigmaInfinity` 0.002) on a 64³ domain under
+    v6 and v7, N = 10 groups, fixed, lowered to 8 or 6 only by a dated wall-time entry if the
+    costing step projects a run or case over the record's hour; per-cell and per-pair readings of
+    the fourfold, order and monopole clauses (R-i1 to R-i4).
+  - *Test (ii).* A fixed window from each pause state to the relaxation after the second batch,
+    U₂ read from the restored archive before any run; "reproduces" read as bit for bit on every
+    archived field; each relaxation's convergence recomputed from its report.
+  - *Test (iii).* Post-switch groups strictly after the cutoff; a construction check that the
+    harness's default build reproduces the archived c00625 prefix before any event run.
+  - *Test (iv).* The 34 v6 known-answer rows rerun with the option through one new flag of the
+    known-answer harness; their constant test coefficient keeps the completion from acting, so
+    the rerun checks only the plumbing; "the table stays bit-identical" read as every field outside
+    each row's `run` block at the committed chunk size, and "existing suites with it on" as an
+    identity test on the scenarios they pin (R-iv4, R-iv5).
+  - *Mutations.* Executed on patched copies of `solver-cpu/src` under `out/`, never on the tracked
+    source, because WP4 work shares this worktree. The 1e-6 stop also drops the divergence test in
+    the accelerated arm, because at (ii)'s tolerances that test decides every acceptance; every
+    mutation run must show its mutation acting; a mutation is met when its test fails as a whole,
+    as the record says, and an insensitive case alone rejects nothing.
+  - *Forecasts.* F37 (G3's wall ratio, 70%) and F38 ((iii)'s c00625 match, 75%) added. Marking
+    rules fixed 2026-12-01 before any WP3 code: F37 and F38 with inclusive bounds, F37 on R-ii4's
+    G3 ratio and F38 on R-iii2's c00625 pass rule; F31 by (iii)'s own pass rule applied to its
+    words against the c00625 archive, hole-filled cells moved to the batch whose attachment made
+    them eligible and ties within one archived default step excused, the literal reading reported
+    beside it (item 8).
+  - *Review.* One non-author review engagement, after the evidence runs and before the results
+    commit, which is also G3's review (Rule 14B; operating rule 6).
+  - *Readings for the maker to overrule:* R-iv4 and R-iv5; the refusal of an explicit `cflFill` in
+    the event mode; "each under an hour" for (i); the window of (ii); the `stop-1e-6` definition;
+    F31's marking reading, which one challenge would have left to the literal wording; and three
+    record clauses that cannot be met literally ("existing suites ... stay bit-identical" with the
+    option on, since no unmodified test file can take a non-default option; "the v6 34-row table
+    stay bit-identical", since each row's `run` block holds times no rerun reproduces; and "no
+    version-2 final snapshot is written under them", which callers keep, since the solver has no
+    seam).
+  - *Records and routes.* Mode values and counts through a read-only accessor, no new report key in
+    any mode; the restore argument only on `restoreDiscovery`; a new runner test that scans
+    `runner/src` and both verification harnesses (Rule 14A answered in item 1).
+  - *Open conditions.* The NAS was mounted and both collections passed `assets:verify --full` on
+    2026-12-01 (asset map). The pause states and the failure checkpoints are not yet confirmed:
+    their member paths come from committed recipes, and if `inputs` finds any missing or with a
+    wrong digest, the affected test returns to the maker. (ii) needs the default path to reproduce
+    the archive, although `lk-solver.ts` has changed by 196 lines since the fw26 producer
+    `efd5904`; if it does not, WP3 stops for the maker (R-ii1).
+  - *K5* is registered separately after its trigger, with the constraints item 6 lists.
+  - *WP3's protocol step* is checked by this commit; the code steps below it follow item 10.
+  - Not changed: the record's criteria and forecasts, every default, registered protocol,
+    checkpoint meaning, archived artifact, `runner/test/suite-integrity.test.ts` and the GPU path.
+    WP3's core-hour estimate stays 100; the protocol expects about 12 to 35. `solver-cpu/src`,
+    `core/src`, `runner/src`, `verification/known-answer/`, `vitest.config.ts` and
+    `tsconfig.json` are unchanged from `3fc5a80`, which the maps read, to this commit's parent.
+  - The protocol is long, about 870 lines, because the record requires its criteria verbatim and
+    the maps found traps in the default path that the implementer needs named (item 1, the traps
+    table); it was registered as revised rather than shortened further.
 
 ## Open questions
 
