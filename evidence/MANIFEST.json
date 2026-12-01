@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1814,
- "totalBytes": 336521958,
+ "fileCount": 1839,
+ "totalBytes": 340034519,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -7261,6 +7261,106 @@
   "phase10-axisymmetric-v1b/challenge/second-start.mts": {
    "bytes": 4330,
    "sha256": "987b425201518a5104076e517bada8e502157d2270c1b1cee23b3ef3c864fb1a"
+  },
+  "phase10-axisymmetric-v1b/README.md": {
+   "bytes": 7453,
+   "sha256": "b94634c09154ff8ed58a22d73ec2b35de455933cd5568b952359f59062ef47bf"
+  },
+  "phase10-axisymmetric-v1b/table.json": {
+   "bytes": 154156,
+   "sha256": "39f0fea002cb24459de4798f043b67f6633d78e52b742c13bc3d44c3fd68d160"
+  },
+  "phase10-axisymmetric-v1b/rows.log": {
+   "bytes": 5760,
+   "sha256": "c9842937513d26a47d87c662dd40ff563036c215e34c419aa08cf8740548915f"
+  },
+  "phase10-axisymmetric-v1b/regression.log": {
+   "bytes": 10706,
+   "sha256": "bad481a75f96b82ee764e3a1143cfd89ed84c90e224ea13b314cf9fd982409fd"
+  },
+  "phase10-axisymmetric-v1b/table.log": {
+   "bytes": 977,
+   "sha256": "e920e9cbc47b508d7cef002d595ca9007a5d0521cf38e33c12a448494dd04c49"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bc-sinf-32-basal.row.json": {
+   "bytes": 15939,
+   "sha256": "de3de182b462a3fd9aa170f8978a3a23f1e5fa05a9b53e135d4ca79cbb33e56b"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bc-sinf-32-prism.row.json": {
+   "bytes": 15934,
+   "sha256": "ade7d16054597e247df46927a7f36a250b99da5616c264a4bb98fad27babd36e"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bg-16-basal.row.json": {
+   "bytes": 213342,
+   "sha256": "5162f4ad806e039fbb26603948ba207eb3f489cd2807da299a536c087b21dc66"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bg-16-prism.row.json": {
+   "bytes": 209556,
+   "sha256": "4c46de29e17bc47b51c27af632326e96ba6c70d2f54bb705463a48ed8d404177"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bg-32-basal.row.json": {
+   "bytes": 826264,
+   "sha256": "f719cc708e5876ff62785d077f56d8b437e39b084b6ed7fc032e567800876cc6"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bg-32-prism.row.json": {
+   "bytes": 823906,
+   "sha256": "65a273490bb032e703f1e3ebdeab5fb080a1afbc382a41f626fe547a2a383acd"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bg-8-basal.row.json": {
+   "bytes": 56026,
+   "sha256": "93e375eb497a21f0aaebcdec4b0dc098b0a42ae775bc3651bd1dadc661f8e1f0"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bg-8-prism.row.json": {
+   "bytes": 56745,
+   "sha256": "8142d8181c70b90fa6bb2923814559e44f9141cb9aee9dab682273c2b8005f68"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bhg-24-basal.row.json": {
+   "bytes": 459236,
+   "sha256": "02c0bb8da08dae86a35f335c45cc2952497cfc97b2a42d2b1f78836e7f2615fe"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bhg-24-prism.row.json": {
+   "bytes": 460467,
+   "sha256": "ef06bc806d60c4403d0d659eb2f6a60356cf9928fdb45562a42fdae64782284d"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bhs-24-basal.row.json": {
+   "bytes": 18253,
+   "sha256": "a5c1874ec68e4a5c3d97f3fd8567abcd28eecc32fb139cd57e81ca087ecb560b"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bhs-24-prism.row.json": {
+   "bytes": 17887,
+   "sha256": "bd732d5e5f6266aa75ef1dbb6d6e4adfd314a3eec7e6a2cce6f8a81b5f98e6ca"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bhs-48-basal.row.json": {
+   "bytes": 31229,
+   "sha256": "e1f40704735204032fca8a4aff87d6b7cc328641201adc788b888645c0155c5f"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bhs-48-prism.row.json": {
+   "bytes": 31227,
+   "sha256": "cc6a4c816c861172eb08ed43da1884589296a5c8d35efd27d710dae2b369857c"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bs-16-basal.row.json": {
+   "bytes": 15175,
+   "sha256": "89b4dcdf941b411b54e07b8f39a91a7b50a7ec2879f7c5ecb7895f7b266296e4"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bs-16-prism.row.json": {
+   "bytes": 14847,
+   "sha256": "c5a8ccdc1a84190bfb79d4165ccffa8a08fde82ee240b1c091e0fd0023c8c3a4"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bs-32-basal.row.json": {
+   "bytes": 21162,
+   "sha256": "bba29285113614b6cc15711368592951664e4011bfb3b177c134afd2d339613f"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bs-32-prism.row.json": {
+   "bytes": 20815,
+   "sha256": "4fbf63a90d29538ceea94f71e451bdacbd57d095a4425e827bfd38feff28e822"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bs-8-basal.row.json": {
+   "bytes": 13266,
+   "sha256": "c43ab8f4c14b961d248b36e8bfd8eb36174fcf0299373fdfdbfae94cc354429d"
+  },
+  "phase10-axisymmetric-v1b/rows/v1bs-8-prism.row.json": {
+   "bytes": 12233,
+   "sha256": "1504ac8c80f3cb9391ff995c2a35b1e63b42e74f8a6e067a57e1c816164eb080"
   }
  }
 }

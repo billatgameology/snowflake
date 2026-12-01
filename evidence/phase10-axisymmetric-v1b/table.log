@@ -1,0 +1,8 @@
+V1b table: 20 rows; V1b met (4 of 4 marked rows met; 0 row(s) failing a check; 0 row(s) not scored; 2 of 2 control rows fail as required; the module-replacement controls are executed by the suite and read from its receipt); probe agreement all within; check 11 46 of 46 equal
+  v1bs-32-basal: met (-0.0423%)
+  v1bs-32-prism: met (-0.0519%)
+  v1bg-32-basal: met (1.2549%)
+  v1bg-32-prism: met (0.9273%)
+  F34: hit (4 of 4 inside: v1bhs-24-basal -0.1073% (scored); v1bhs-24-prism -0.0571% (scored); v1bhs-48-basal -0.0823% (scored); v1bhs-48-prism -0.0830% (scored))
+  F35: hit (2 of 2 inside: v1bhg-24-basal 1.6862% (scored) against 1.55% to 1.85%; v1bhg-24-prism 1.1865% (scored) against 1.10% to 1.40%)
+  F36: hit (6 of 6 inside: v1bhs-24-basal largest 7 steps (scored); v1bhs-24-prism largest 6 steps (scored); v1bhs-48-basal largest 7 steps (scored); v1bhs-48-prism largest 7 steps (scored); v1bhg-24-basal largest 6 steps (scored); v1bhg-24-prism largest 6 steps (scored))
