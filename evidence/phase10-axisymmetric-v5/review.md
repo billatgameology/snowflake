@@ -1,0 +1,65 @@
+# WP4 V5: non-author review (decision 0063 item 7; Rules 9, 10, 13, 14B)
+
+Date: 2026-12-01. Reviewed: the draft `README.md` (sha256 `b25207ec0e590d0a20acc876c98fdbfdc8869873c38e868a5436106f80617f46`, 394 lines), `table.json`, the 42 row records, their events and field files in `out/phase10-axisymmetric-v5/` (read by sha256), the logs, the receipt, and the harness code at HEAD `4cd936c` (rows ran at `2ea9558`; `git diff --stat 8a27652 2ea9558` touches only the plan, `MANIFEST.json` and WP3's receipt, so no code differs).
+
+## Provenance of this review (Rule 10)
+
+- **Model:** Claude Sonnet 5.5. I wrote none of the code, the protocol or the page. A Claude Sonnet 5.5 instance was the protocol's rules-and-facts challenger (plan, Plan changes 2026-12-01), so this review shares a model with that earlier read, not with the author (Opus 5.5).
+- **Shared context:** the registered protocol (item text), the harness and solver code, the published records and the draft page. Not shared: the author's session conversation and the uncommitted build notes. I opened `probe/`, `challenge/` and `drafter/` only to check numbers the page cites (`constants.log`, `derived.log`, `arith.log`, `regime-audit.log`, `domain.log`, `summary.txt`, `runs-extract.json`, `cmp/*.json`).
+- **Re-executed (all from the published bytes; my scripts are mine, not the harness's):**
+  1. Oracle intervals, `G`, `D`, `P`, `t1`, `t2`, `m1`, `m2`, box fill at `t1`, compactness range, class demand and pixel shares for `v5o-c7`, `v5o-c6`, `v5o-a7`, `v5o-a6` from their events files: every value equals `table.json` (the only difference is a 1-ulp reordering of `G` times the site volume).
+  2. O1, O2 and the layer and contact limits on all five oracle rows: O1 worst 1.146e-13 (`v5s-c7`), residual 1.618e-10, divergence 9.999983e-8, no unconverged relaxation, no stall, at most 15 layers, no contact. O3 on `v5o-c7`: 0.537931295557488 to 0.7891094518108812 over records 122 to 258, none outside [0.5, 2]; the other ranges on the page also match.
+  3. All 37 `solver-axi` ratios from the field files alone: I summed `final.volume` times (filled or fill) for the start and end states, doubled, took the growth over my own `G`. Worst relative difference from the recorded ratio 4.4e-16. The two marked rows read 1.0241889795860488 and 1.0154291294952875. I also rebuilt the start from the oracle record (cylinder, floor cell counts, `f0`) for all 33 top-up rows: cell counts equal, `f0` agrees to 1e-14, start volume over `m1` within 6.6e-16. The grid (core cells, extent `200 g max(R, c_cyl)`, monopole on both outer faces) and the field's cell volumes from `re` and `ze` equal the records on all 37 rows.
+  4. The verdict in float64 (`0.9 <= r <= 1.1`, and that `|1.1 - 1| <= 0.1` is false), the literal rows, the v6 rows at 0.04375 um, control (b); F46 to F50 by their marking rules; grid increments, orders, geometric tails, the estimate `1/ratio - 1`, ratios over `D` and `P`: all equal the page.
+  5. `v5s-c7`: stop at record index 505 (the first start at or after 14.648307646109096 s), the equal start `t1'` = 5.5646926195084285 s, `x_G` 0.02887999533887231, `x_D` 0.005339814455411984, the fixed-time values and the 13 ratios over its growth (all within 1 ulp).
+  6. Item 6: the 781 oracle records against `probe/runs-extract.json` (`tBefore`, `massBeforeSites`, `zLayers`, `rCentral`): 0 differ. The 30 `solver-axi` probe agreements and their 24 bit-equal rows are as the table says.
+  7. Check 11 independently: the 46 V1-V3 and 20 V1b rerun field digests and V4's 9 field and 9 events digests equal the committed records.
+  8. The full table: `table --set v5` rerun into scratch gives a byte-identical `table.json` except `commit` and `clean`, which record the table-run tree (4cd936c, dirty by the untracked README here). Four mutated copies in scratch all refused or went unmet: a recorded ratio raised by 0.01 (refused, V5 unmet, F47 and F50 miss), an altered oracle record (stale-digest refusal naming every dependent row), one row from another commit (refusal), one registered row missing (refusal).
+  9. Control (c): `npx vitest run solver-axi/test/negative-controls.test.ts -t "V5 control"` passed, unmutated O1 2.63485670374077e-16, mutated 0.6777298262738816, as the receipt's line 613 has it.
+  10. The receipt: `npm-test-2ea9558.log` sha256 and byte length match `verification.json`; the log shows 284 of 284 files passed; `lint-rule7.mjs --file README.md` clean; run blocks of all 42 rows: one commit `2ea9558`, clean at start and end, Node v24.13.1 (equals `.nvmrc`), maximum four concurrent V5 processes by their spans.
+- **Not checked:** see the last section.
+
+## Verdict on the numbers
+
+No disagreement with any number that decides V5 or any forecast. `V5 met` (0.9 <= 1.0241889795860486 and 1.0154291294952873 <= 1.1), the literal reading met, the v6 reason holds, F46 to F50 hit. No blocker.
+
+## Findings
+
+Severity: a blocker could change a scientific claim or number or silently corrupt evidence. None found.
+
+### Should-fix (wording that the records do not support as written)
+
+1. **S1. The case A bracketing sentence is true for `a7` only.** README, "The arms": "they ... bracket the oracle from 0.175 um on, not at 0.35 um". From the table: `a7` brackets 1 at 0.175, 0.0875 and 0.04375 um and not at 0.35 um (0.990, 0.806 are both below 1). `a6` is the reverse: it brackets at 0.35 um (0.9799 and 1.2106) and not at 0.175, 0.0875 or 0.04375 um (both arms above 1; 1.0696 and 1.3150, 1.1170 and 1.3710, 1.1447 and 1.4058). Fix: "On `a7` the arms bracket the oracle from 0.175 um on and not at 0.35 um; on `a6` they bracket it at 0.35 um only." The registered text (item 2, "from 0.175 um") carries the same imprecision; the page should not repeat it.
+2. **S2. "The table reads this control from the receipt" is not what happened.** README, Controls (c), and the Result's "control (c) in the exact suite run (`verdict.controls`)". `table.ts` line 6645 writes a fixed pointer string for control (c) and never opens a receipt (grep: no read of `verification.json`). The table ran at 22:32:24Z, the exact suite from 22:32:43Z, so it could not have read it; item 9's order puts the suite after the table. `allFailAsRequired` covers controls (a) and (b) only. The values of (c) appear only in `npm-test-2ea9558.log` line 613 (the receipt's JSON has no field for them). Fix: say the table names control (c) and points to the receipt, that the suite run is its executed evidence, and that the line-613 values are the record; optionally add them to `verification.json`.
+3. **S3. "`table --set v5` recomputes every number below" overclaims.** README, second paragraph. Numbers that are not table outputs: 10.95% and the +1.18 and -1.75 points (`drafter/derived.log`), the 2.93 and 2.89 tails (`challenge/numerics/arith.log`), the 21,956 and 24,953 solve sums, the 90,236,458 and 77,121,376 byte sums, line 613, the check 11 end times and the wall-time sums. I re-derived each and they are right (21,956, 24,953, both byte sums, 10.95%, 1.18, -1.75, 2.93, 2.89 all reproduce), so the fix is the sentence: "recomputes the table's numbers; the items cited to `drafter/` and `challenge/` logs and the sums are the author's arithmetic".
+4. **S4. "reading H1" and "reading H2" cannot be resolved by a reader.** README, Probe agreement and Checks. The labels exist only in uncommitted build notes; I found neither in committed code or the plan. Cite `crosscheck.ts` lines 36 to 42 (and the `oracle.ts` header's "Readings of this module", `checkV5O2`) without the labels, or commit the note.
+5. **S5. "at the finest grid most of solver-axi's own grid error is gone" is conditional.** README, Result (the reasons paragraph). It rests on the geometric-tail arithmetic (a tail of 2.93 points after 11.21 points of measured increments is about a fifth of 14.1), while the page itself says the order is not established and the remaining error exceeds the last increment. Say it as that arithmetic and name the assumption; at an order near 0.3 the remainder would be near 44%.
+
+### Notes (non-blocking)
+
+6. **N1. "matched in ... far field".** Registered wording, repeated on the page. Both solvers use a monopole closure, but the extents differ: the oracle's N48 `hexPrism` domain is 8.4 um from centre to wall; solver-axi's outer extent is 485.5 to 678.5 um. The page already says the domain at -8 C is unmeasured; consider "same far-field kind (monopole), not the same extent".
+7. **N2. F47's "the literal reading's pass depends on the oracle's fill-CFL".** It is arithmetic: the cfl-0.1 start and the 0.35 um solver-axi ratio re-read against the cfl-0.05 oracle's equal-start growth (0.8865, 0.8788). It is a sensitivity of the ratio, not a rerun of solver-axi against a finer-step oracle. The page's own basis wording is fine; keep it conditional.
+8. **N3. "(0.5894 and 0.5888)".** The basal last-increment ratio is 0.589462, which rounds to 0.5895; prism 0.588847 is 0.5888. The tails (2.93, 2.89) are right.
+9. **N4. Check 11's end times.** "21:45:04Z (V1-V3), 21:47:36Z (V1b) and 21:48:12Z (V4)" are file modification times in `out/` (13:45:04, 13:47:36, 13:48:13 local, so V4 ended 21:48:13Z), not `driver.log` lines, which hold only 21:48:13Z. State the source or use 21:48:13Z.
+10. **N5. Host load.** `driver.log` counts four `node.exe` processes at the start and end. Today's process list shows four long-resident node processes created 2026-11-24 to 11-26 (a Vite preview and Codex runtimes), which explains the count, and WP3's current `iii` runs (concurrency 4) were created at 23:24Z, after V5 ended. Whether any WP3 run overlapped 21:41Z to 22:32Z I could not establish without opening the detached worktree, which I did not touch. V5 wall times show no sign of contention (`v5o-c7` 786 s against the probe's 877 s), and no V5 number except F50's cost depends on wall time, which hit with a large margin. The converse risk is WP3's: PROGRESS says WP3 (ii) timing runs must not run beside V5 rows; the owner should confirm none did.
+11. **N6. `G` includes hole-fill deficit.** On `v5o-c7`, `G` (3002.309 sites) exceeds `P` (2995.390) by 6.919 sites, the probe's `hole12` (0.23% of `G`). The page reports `G`, `D` and `P` but not that this difference is geometric hole filling; one clause would close it.
+12. **N7. Pinning.** `README.md` and this `review.md` need `evidence/MANIFEST.json` entries or the evidence-integrity test fails.
+13. **N8. Regenerability.** The events and field files exist only in the ignored `out/`. The table and my recomputation read them there. The page says so; the NAS closeout (Rules 15 and 16) is what makes `table --set v5` rerunnable from retained evidence.
+
+## Claim-by-claim reading of the page
+
+- Result and verdict: correct. The agent's reading of the step, the marked case, the compactness bound and the denominator are stated as the agent's, with the maker's overrule path and the table numbers under an overrule (case A basal 1.1380586872638219, prism 0.9295950492459243; over `D` 0.9907201186447687 and 0.9822465264716359: all reproduce).
+- "Matched cross-check" is stated as the agent's, for this case only, with the kinetic-rule difference a stated term. It does not claim physical validation anywhere I read; the Limits section covers the one case, N48 at 0.35 um, fill-CFL 0.1 (x_G 2.888% measured), the rule difference (26.74% of demand from rough pixels, 10.59% `[10]` pixels with none), the mark's reach (e beyond about -20% to -26% or +38% to +46%; I re-derived 1/(1 + s e) at the marked ratios), grid order and start and shape.
+- Class-share table, oracle-interval table, ratios-and-grid table, checks table, stepping table, forecast table, cost table and the run times: every cell I tested equals the records.
+- Missing or thin limits: only S1, S5, N1, N6 above.
+
+## What I did not check
+
+- The solver-axi numerics beyond the published values: I recomputed volumes, ratios, starts and grids, not the operator, the Newton solves, check 2's operator residual or check 3's scaled residual; I trusted those recorded values (their limits and worst cases match the table).
+- The oracle's physics, the choice of 0.04375 um as the mark, M1's constants, and whether `uniform-facet` is a good stand-in at -8 C.
+- The exact `npm.cmd test` (not rerun; I verified the log's digest, size and totals against the receipt, and reran control (c) alone).
+- The probe, challenge and drafter folders beyond the cited lines; the probe's `cmp/*.json` internals beyond `dmOracle` and the top-terrace value 1.125073 (cited, scratch, not rerun).
+- Whether the V1-V3, V1b and V4 committed records themselves were right (check 11 shows the rerun equals them).
+- The `crosscheck.test.ts`, `harness.test.ts` and other suite files beyond their presence and counts in the receipt.
+- Any WP3 run or the detached worktree; the NAS; hostile-actor scenarios (outside the threat model, ADR 0042).
+- Whether "agent reads a met as decision 0063's matched cross-check" is the right reading: that is the maker's call, correctly left open.

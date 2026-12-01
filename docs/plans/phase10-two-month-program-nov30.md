@@ -3,7 +3,7 @@
 - **Phase:** Phase 10 — Continuing exploration toward multiple promising leads (decision 0062), with the scope added by decision 0063
 - **Status:** in progress
 - **Started:** 2026-11-29 (session 1 began the evening before the dated schedule, which still counts from Monday 2026-11-30)
-- **Last touched:** 2026-11-30 by Claude Opus 5.5 (local session 1)
+- **Last touched:** 2026-12-01 by Claude Opus 5.5 (local session 1)
 
 Decision [0063](../decisions/0063-adopt-phase10-instrument-and-measurement-program.md) carries the
 charter amendment this plan depends on. The maker accepted it on 2026-11-29 and the charter is at
@@ -155,11 +155,11 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F43 | `v4d-0p1` reads within 0.1% of `v4t-0p1` in `L`, `R0` and `V`, and within 0.5% in `D` | 75% | WP4 | **Hit**: 0.0023%, 0.0030%, 0.0084% and 0.0079% |
 | F44 | The rim top's width at 0.05 µm, time-weighted over 4 to 8 s, lies in 3.0 to 5.0 cells | 80% | WP4 | **Hit**: 3.85 cells |
 | F45 | Every V4 row takes under one hour, and the thirteen take under 2.5 core-hours | 85% | WP4 | **Hit**: longest 1,879.9 s; 1.422 core-hours |
-| F46 | Read from an equal start, the cfl 0.05 oracle row's growth over case C v7's interval differs from the cfl 0.1 row's by +1.0% to +3.5% (geometric) and -0.5% to +1.0% (kinetic demand) | 70% | WP4 | open |
-| F47 | Against that growth, both case C v7 uniform arms read below 0.90 at 0.35 µm and 0.95 to 1.02 at 0.04375 µm | 65% | WP4 | open |
-| F48 | The case C v6 uniform arms at 0.04375 µm each read 1.15 to 1.20 | 80% | WP4 | open |
-| F49 | The case A v6 uniform arms at 0.04375 µm read 1.38 to 1.44 (basal) and 1.12 to 1.17 (prism) | 75% | WP4 | open |
-| F50 | Every V5 row takes under one hour, and the 42 take under 4 core-hours | 80% | WP4 | open |
+| F46 | Read from an equal start, the cfl 0.05 oracle row's growth over case C v7's interval differs from the cfl 0.1 row's by +1.0% to +3.5% (geometric) and -0.5% to +1.0% (kinetic demand) | 70% | WP4 | **Hit**, 2026-12-01: +2.888% and +0.534% ([V5 results](../../evidence/phase10-axisymmetric-v5/README.md)) |
+| F47 | Against that growth, both case C v7 uniform arms read below 0.90 at 0.35 µm and 0.95 to 1.02 at 0.04375 µm | 65% | WP4 | **Hit**: 0.8865 and 0.8788; 0.9954 and 0.9869 |
+| F48 | The case C v6 uniform arms at 0.04375 µm each read 1.15 to 1.20 | 80% | WP4 | **Hit**: 1.1756 and 1.1654 |
+| F49 | The case A v6 uniform arms at 0.04375 µm read 1.38 to 1.44 (basal) and 1.12 to 1.17 (prism) | 75% | WP4 | **Hit**: 1.4058 and 1.1447 |
+| F50 | Every V5 row takes under one hour, and the 42 take under 4 core-hours | 80% | WP4 | **Hit**: longest 1,264.4 s; 2.566 core-hours |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -285,7 +285,9 @@ clause holds on every row it names, counting a row only when every solve it repo
 for an oracle row, every relaxation. Otherwise it misses, and the count of clauses inside is
 recorded. Ranges are inclusive, "below" and "under" strict, and values unrounded. F46 and F47 read
 the cfl 0.05 row from an equal start by the protocol's item 3; F50's core-hours are the sum of the
-rows' wall times. If V5 does not run, F46–F50 close as not tested.
+rows' wall times. If V5 does not run, F46–F50 close as not tested. Marked 2026-12-01 from the V5
+table ([V5 results](../../evidence/phase10-axisymmetric-v5/README.md)): all 42 rows count, every
+solve and relaxation they report converged, and F46 to F50 hit.
 
 ### Budget and limits
 
@@ -1936,12 +1938,19 @@ Traps for whoever implements it (Rule 2):
       while `L` (4.80%) and `R0` (0.44%) are under 5%. The control passes. F9 misses and F39 to
       F45 hit. One non-author review on Claude Sonnet 5.5 found no blocker, and exact
       `npm.cmd test` at `f6842e5` passed (283 files, 3,695 tests, 23 skipped).
-- [ ] V5 compact prism at the oracle's cell size against the 3D oracle. Check: mass growth within
+- [x] V5 compact prism at the oracle's cell size against the 3D oracle. Check: mass growth within
       10%. The V1 and V5 comparisons live in a verification harness or test that may import
       `solver-cpu`; `solver-axi` source imports only `core`. Status 2026-12-01: the
       [V5 protocol](#wp4-v5-protocol-registered-2026-12-01-before-any-v5-code) is registered below
       the V4 protocol, before any V5 code. Plan changes lists where it reads or changes this step
       and V1–V3 item 1, and its reading of "matched cross-check", which the maker may overrule.
+      Done 2026-12-01 (code `8a27652`, rows and table at `2ea9558`;
+      [V5 results](../../evidence/phase10-axisymmetric-v5/README.md)): V5 is met. On case C v7 at
+      0.04375 µm the `uniform-facet` arms read 1.0241889795860486 (basal) and 1.0154291294952873
+      (prism) of the oracle's geometric growth, O3 holds and every control fails as required; the
+      literal 0.35 µm reading, 0.9121 and 0.9042, is met as well. F46 to F50 hit. One non-author
+      review on Claude Sonnet 5.5 found no blocker, and exact `npm.cmd test` at `2ea9558` passed
+      (284 files, 3,736 tests, 23 skipped).
 - [ ] Options in trimming order if the build overruns: needle shaft and source plate go first, then
       heat. Mirror plane, ball seed and time-varying conditions are protected.
 - [x] If V4 does not converge with cells below the kinetic length, record it as a finding about
@@ -3408,6 +3417,38 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   are applied on the page. Exact `npm.cmd test` at `f6842e5` passed. The detached worktree now
   carries WP3's evidence runs (above), and V4's field and events files stay in its `out/` until
   they are preserved (Rule 15).
+- **2026-12-01, WP4 V5 built, run, read and reviewed (the agent's).**
+  - *Code, `8a27652`.* `solver-axi`'s end-time growth takes an opt-in start fill (absent: every
+    byte as before). The harness gains `oracle.ts`, its only constructor of `LKSolver`
+    (production options, no hook, no mode option), `oracle-mass.ts`, `crosscheck.ts`, the table's
+    own copy of item 3 with checks S, O1 to O4 and R, and `--set v5`; the `solver-axi` suite floor
+    goes from 9 to 10. A conformance check on Claude Sonnet 5.5 found no blocker. Two builders'
+    readings are stated in the code and on the results page: item 3's arithmetic is evaluated in
+    the text's written order, which puts case A v7's outer extent one ulp from the probe's (inside
+    item 6's 1e-6), and O2 counts the stop's own record as before the stop, which no record
+    reaches.
+  - *Run.* Check 11, the 42 rows and the table ran in this worktree on a clean tree at `2ea9558`,
+    at most four processes at once, from 21:41:47Z to 22:32:24Z, because the detached worktree
+    carried WP3 (entry above). WP3's stage logs show none of its steps in that window: its stage 3
+    ended at 21:41:21Z and its stage 4 began at 22:55:41Z. Exact `npm.cmd test` at `2ea9558`
+    then passed (284 files, 3,736 tests, 23 skipped).
+  - *Result.* V5 is met: 1.0241889795860486 and 1.0154291294952873 at 0.04375 µm, the literal
+    reading met as well, the v6 rows outside the mark, every control failing as required, and
+    F46 to F50 hit ([V5 results](../../evidence/phase10-axisymmetric-v5/README.md)). The readings
+    the maker may overrule are stated there with the numbers an overrule would read.
+  - *Review.* One non-author review on Claude Sonnet 5.5 found no blocker; its five should-fix
+    findings and notes N1 to N6 are applied on the page, N7 is this commit's pinning, and N8, a
+    rerun of the table from retained bytes, waits on the NAS closeout below.
+  - *Corrections to registered text, which stays as written.* Item 2's "the two arms bracket the
+    oracle there from 0.175 µm, not at 0.35 µm" and the registration entry's "At -6 C the uniform
+    arms bracket the oracle from 0.175 µm only" hold on `a7` only; on `a6` the arms bracket the
+    oracle at 0.35 µm only. Item 7 (c)'s
+    "The table reads its outcome from the exact `npm.cmd test` receipt" is not what the table
+    does: it names control (c) and points to the receipt, since item 9 runs the suite after the
+    table, and the suite run is the control's executed evidence.
+  - *Owed.* The rows' events and field files (90,236,458 and 77,121,376 bytes) and the probe runs'
+    files stay in `out/phase10-axisymmetric-v5/` until the worktree's NAS closeout (Rules 15 and
+    16).
 
 ## Open questions
 
