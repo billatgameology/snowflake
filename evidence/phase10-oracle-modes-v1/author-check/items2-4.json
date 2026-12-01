@@ -1,0 +1,368 @@
+{
+  "slice": "items 2 to 4 (accelerated relaxation, event stepping, zero-crossing completion) of the WP3 protocol, docs/plans/phase10-two-month-program-nov30.md lines 1105-1229, against solver-cpu/src/lk-solver.ts at 0404235 (diff from 1fa4b6b) and the tests that exercise them: lk-event-stepping.test.ts, lk-oracle-modes-suites.test.ts, lk-zero-crossing.test.ts, lk-oracle-modes.test.ts case 5. Author-side check for item 10 step 2, run on Claude Opus 5.5 from the brief, the protocol, decision 0065, the code and the builders' notes, without the session's conversation; conformance.md was read only to see what it skipped, and no verdict here is taken from it. Result: no blocker and no should-fix; three notes.",
+  "clauses": [
+    {
+      "item": "2",
+      "clause": "Method: Anderson acceleration of one sweep G (Walker and Ni form), depth 10. After a sweep that fails the dual criterion, the next input is g less the combination of output differences whose coefficients minimize the 2-norm of r less the same combination of residual differences (consecutive differences over the last up to ten sweeps).",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:610-818 (AcceleratedRelaxation; step 667-758), 2916-2920, 2974-2987",
+      "note": "With no difference yet (the first sweep of a relaxation), the sweep output becomes the next input (682-694). That is the method with an empty history. lk-oracle-modes.test.ts case 5 recomputes every next input by QR at depth 10 to within 1e-12 of sigmaInfinity; depths 9 and 11 miss by more than 1e-9. It also replays the rule bit for bit. My probe ran the cold N64 state under (ii)'s c025 conditions: 499 sweeps, 497 extrapolations, residual 2.0533600540049322e-10, divergence 4.851179850509651e-8, field 3.0795516599753846e-8 of sigmaInfinity from plain. Those are exactly the numerics challenge's scratch accelerator's numbers (evidence/phase10-oracle-modes-v1/challenge/cold.log)."
+    },
+    {
+      "item": "2",
+      "clause": "Mixing weight one, no damping.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:742-749",
+      "note": "next = g less the coefficient-weighted output differences, with no relaxation factor."
+    },
+    {
+      "item": "2",
+      "clause": "Cells: the accelerator acts on the free cells, active vapor cells that are not shell, attached, wall or blocked. They are listed by increasing index once per relaxation. Every other cell keeps what the sweep wrote: shell cells their target, attached and wall cells zero.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:760-769, 636-642, 675, 756",
+      "note": "The list is made at the first accelerated step of each relaxation, not before its first sweep. This is equivalent: topology is fixed inside a relaxation, and a relaxation whose first sweep passes needs no list. The shell mask comes from dirichletCells only when a shell is clamped, so under reflecting the shell cells are free. Only free cells are written (756). Case 5 checks the shell targets and the zeros at attached and wall cells bit for bit."
+    },
+    {
+      "item": "2",
+      "clause": "Least squares: normal equations from inner products summed over the free cells in index order, kept incrementally. Each step computes one new row and every right-hand side. Other entries are reused while both of their differences remain and are dropped with them.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:697-734, 771-774",
+      "note": "A ring of ten slots: the newest difference takes a freed slot, and its row and every right-hand side are recomputed. Older pairs are read only while both are retained. Case 5's replay recomputes every entry each step and matches the incremental bits exactly."
+    },
+    {
+      "item": "2",
+      "clause": "Solved by Cholesky. While a pivot is not above 1e-8 of its diagonal entry, the oldest difference is dropped and the factorization repeated. With none left, the step is plain.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:736-737, 777-800 (test at 790), 803-818",
+      "note": "The pivot is compared before its square root, against the stored diagonal entry, as the registered probe did (evidence/phase10-oracle-modes-v1/challenge/exp-anderson.mjs:126). Drops are permanent. Case 5's float64 fixed-point replays require pivot drops and still match bit for bit."
+    },
+    {
+      "item": "2",
+      "clause": "D6h: each coefficient is one scalar, applied identically at every cell in a fixed order of accumulation. The restart and pivot decisions are global.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:680, 736, 744-749",
+      "note": "The oldest difference comes first at every free cell, and the decisions read only global scalars. lk-oracle-modes-suites.test.ts case 1 passed in my run, 12 of 12: v6 and v7, -5 C and -15 C, 32 cubed, accelerated at fill-CFL 0.2 and 0.9 and in the event mode."
+    },
+    {
+      "item": "2",
+      "clause": "Restart: the history is empty at the start of every relaxation.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2851, 2959-2964, 654-661, 2976-2982",
+      "note": "beginRelaxation clears the base, the retained count, the smallest residual and the free list, and the lazily built object starts empty. Case 5 relaxes one state fresh and after an unrelated relaxation and gets the same field, bitwise."
+    },
+    {
+      "item": "2",
+      "clause": "Inside a relaxation, the history is cleared and the next input is that sweep's output when an extrapolated input holds a non-finite value or a sweep's residual (maxAbs/sigmaInfinity) exceeds 100 times the relaxation's smallest.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:680-694, 750-755, 2867, 2919",
+      "note": "On either restart, the restart sweep's residual and output become the base of the next difference. The protocol is silent on the base, and the code matches the registered probe. A non-finite input is never written: the check precedes line 756. Both restarts are pinned in case 5: the residual multiplied by 1e6 at sweep 6; NaN at the first and Infinity at the last free cell (added in 0404235)."
+    },
+    {
+      "item": "2",
+      "clause": "Convergence: every sweep is the existing this.sweep(src, dst) with its drift finiteness and bound checks and the unchanged dual criterion. There is no separate inner stop.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2864-2915 (unchanged), 2918-2920",
+      "note": "The accelerator runs after the unchanged break, never between a sweep and its checks. Case 5's drift stub on the third call throws the existing message after one extrapolation."
+    },
+    {
+      "item": "2",
+      "clause": "No extrapolation follows the sweep that passes or the sweep that reaches relaxMaxSweeps. The accepted field is a sweep's output, its cache holds the pair the update reads, and the field equals the cached sigma_b at every boundary pixel.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2915, 2918, 2922, 2757",
+      "note": "Guarded by sweeps < relaxMaxSweeps; the installed array is the last sweep's output. Case 5 checks the installed field against the last recorded output, the cached sigma_b, the shell targets and zero at attached and wall cells, under v6 and v7 with Dirichlet and monopole shells. With relaxMaxSweeps 5, the fifth output stays installed and the state is incomplete."
+    },
+    {
+      "item": "2",
+      "clause": "Counts: every sweep counts against relaxMaxSweeps and in RelaxationReport.sweeps. Each relaxation records its extrapolations, restarts and extrapolation wall time (performance.now, accelerated mode only).",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2864-2866, 2926-2928, 2959-2964, 2974-2987",
+      "note": "A plain outcome counts as neither an extrapolation nor a restart. The time covers the whole accelerator step, and no criterion in this slice reads it (see the note on lk-event-stepping.test.ts below). Case 5 checks extrapolations = sweeps - 2 and the restart counts."
+    },
+    {
+      "item": "2",
+      "clause": "A relaxation whose first sweep passes costs one sweep and equals plain relaxation bit for bit.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2915 (break before 2918)",
+      "note": "Case 5 compares the report, the field, the cached pairs and the following update with a plain solver."
+    },
+    {
+      "item": "2",
+      "clause": "Depth, thresholds and the incremental form are fixed and are not tuned after any (ii) run.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:574-578",
+      "note": "Module constants 10, 1e-8 and 100; no option reaches them."
+    },
+    {
+      "item": "2",
+      "clause": "Cost description: about 30 to 40 arrays per extrapolation; the probe's 5.2 to 6.0 ms per extrapolation against about 2.2 ms per plain sweep.",
+      "verdict": "not checked",
+      "locator": "plan lines 1126-1129 and 1149-1161",
+      "note": "Descriptive, not a code requirement. One non-transferable measurement on the cold N64 state, on a host other sessions share: 1439.6 ms over 498 accelerator steps (about 2.9 ms each) against 2.24 ms per sweep, a sweep ratio of 14.3 and a wall ratio of 6.04. The probe's figures on that state were 5.18 ms per extrapolation and about 4.3, so the committed step is cheaper than the probe the protocol cites."
+    },
+    {
+      "item": "2",
+      "clause": "If it does not help: G3 under 3 stops optimizing; an accelerated relaxation in (ii) that does not converge or throws fails (ii).",
+      "verdict": "not checked",
+      "locator": "plan lines 1162-1168",
+      "note": "Procedure and compare.ts (R-ii5), outside this slice's code."
+    },
+    {
+      "item": "2 (tests)",
+      "clause": "lk-oracle-modes.test.ts case 5 as registered. Accelerated relaxation on Dirichlet and monopole shells under v6 and v7: both criteria; the installed field equals the cached sigma_b and the shell targets, with zero at attached and wall cells; a first-sweep pass equals plain; the history restarts; a drift stub on the third call throws; relaxMaxSweeps 5 leaves the state incomplete.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/test/lk-oracle-modes.test.ts:681-1040 (helpers 433-679)",
+      "note": "Every registered check is present. The added depth-10 QR check, bitwise replay and two restart cases split the case further. No test hook is used; the sweep is reached through the existing instance-replacement pattern. 53 of 53 passed in my run."
+    },
+    {
+      "item": "2 (tests)",
+      "clause": "lk-oracle-modes-suites.test.ts: case 1 (D6h) and the accelerated (A) named cases of case 2.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/test/lk-oracle-modes-suites.test.ts:215-272, 276-656, 744-776, 878-1076, 1129-1222",
+      "note": "Case 1 checks each update's new attachments with isD6hInvariantSet, and at the end symmetryError(a) and fieldBreaks of sigma and f. With an invariant seed, that equals the registered invariance of the whole attached set after every update. Each A case asserts extrapolations > 0 where acceleration can act. The planar fixed points and the Robin zero-coefficient case are one-sweep controls, as their originals are. 71 of 71 passed in my run (174.66 s)."
+    },
+    {
+      "item": "3",
+      "clause": "After an accepted relaxation, advanceSurface in the event mode makes exactly one update, tested in the order (a), (b), (c); each advances tick.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3007-3009, 3175-3379",
+      "note": "tick advances after a completed update of any kind, and a failed update throws before it. lk-event-stepping.test.ts case 11 checks the precedence, tick and the counts over 30 updates."
+    },
+    {
+      "item": "3",
+      "clause": "(a) At start of step, every unattached boundary cell with f === 1 and every cell the unchanged hole-fill rule fills attach together. No time and no kinetic fill. Hole-fill deficit 1 - f and count are kept as today; an f = 1 cell adds neither. Counted in zeroTimeTopologyUpdates.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3202-3235 (rule at 3210, identical to the default's 3111)",
+      "note": "Both loops read start-of-step f and counts, and attachCell runs after both. experimentalHoleFilling is refused in the mode, so the rule always applies. Covered by cases 2 and 4 (two levels at one time; deficits 0.75, then 1.25)."
+    },
+    {
+      "item": "3",
+      "clause": "(b) Monopole-matched only: the staged rate is computed as today. The update fires when the largest shell-target difference between the staged rate and the rate the relaxation used, both by the clamp's own expression, exceeds 1e-6 of sigmaInfinity.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3191-3197, 3237-3241, 3386-3399 (clamp 2766-2778)",
+      "note": "The scale and target expressions are the clamp's, in the same order and with the same blocked-cell skip, so the used target is bitwise the installed one. Case 5 recomputes the difference outside the solver from integer coordinates and matches the record bitwise."
+    },
+    {
+      "item": "3",
+      "clause": "(b) No time, no fill, nothing attached. It publishes the staged rate at the first such update since the run's start or the last attachment or time advance. From the second it publishes the secant u2 - d2 (u2 - u1)/(d2 - d1), or the staged rate on a zero denominator or a non-finite or negative result. Counted in farFieldUpdates.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3252-3281",
+      "note": "Case 5 checks the staged and secant rates bitwise and the zero-denominator fallback. The negative and non-finite fallbacks have no unit case; my probe forced each through the stored pair, and both published the staged rate."
+    },
+    {
+      "item": "3",
+      "clause": "(b) The eighth consecutive far-field update fails the run by name before it publishes.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3243-3250",
+      "note": "The throw comes before every write in the update; neither the rate loop nor (a) writes anything unless (a) fires. Case 6 ends with tick 7 and farFieldUpdates 7, with fields, ledgers, rate and record unchanged and the state incomplete."
+    },
+    {
+      "item": "3",
+      "clause": "(b)'s count and secant pairs reset at any attachment or time advance, a cutoff landing included, and not at a stall.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3225, 3369, 3402-3406 (the stall path 3319-3336 does not reset)",
+      "note": "The reset at a time advance is pinned (case 5 sees two sequences). The reset at an attachment is not; my probe showed the first far-field update after a topology update publishing the staged rate, 4.3840530671982935e-19, where the stale secant would give 4.599437934656762e-19."
+    },
+    {
+      "item": "3",
+      "clause": "(c) step = (1 + 4*Number.EPSILON) times the smallest (1 - f)/rate over boundary cells with rate > 0, with rates from the cached pair as today.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3180-3189, 3287-3296",
+      "note": "The rate expressions equal the default's v6 and v7 branches (3035-3039)."
+    },
+    {
+      "item": "3",
+      "clause": "Ties: no snap. Each quotient comes from the cell's own rate and fill and the minimum is exact, so an orbit with bitwise-equal rates and fills completes together.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3287-3296, 3338-3360",
+      "note": "There is no snap code; each cell's completion is decided from its own raw and room. In case 1 the minimizers are more than one cell and form a D6h-invariant set, and every completion clips at most 8*EPSILON."
+    },
+    {
+      "item": "3",
+      "clause": "(c) When any rate is positive, a step that is not finite or not above 2^53*Number.MIN_VALUE fails by name before any fill.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3297-3308",
+      "note": "Both checks sit inside maxRate > 0, before the landing and the fill. Case 7 covers a subnormal rate and a rate near 1e298 with room 2^-53; f, ledgers, time and attachment stay unchanged and the state is incomplete."
+    },
+    {
+      "item": "3",
+      "clause": "(c) Landing: if cutoffSeconds > simTimeSeconds and simTimeSeconds + step >= cutoffSeconds in binary64, the fill step is min(step, cutoff - time) and the time becomes the cutoff exactly; otherwise time += step.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3309-3318, 3362-3363",
+      "note": "Case 8: one ULP below the cutoff, with a step between half and one ULP, the time becomes the cutoff and deltaTimeSeconds = step. Case 9: the landing fills for the time to the cutoff with the pre-switch pair."
+    },
+    {
+      "item": "3",
+      "clause": "(c) With no positive rate, the fill step is the time to a cutoff ahead, landing the same way. With neither, the update stalls (stalled true; only tick advances).",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3319-3336",
+      "note": "The stall is pinned (case 2). The no-positive-rate landing is not; my probe (M1 width history, field zeroed, every cached rate 0) gave kind step, deltaTimeSeconds = cutoff, time = cutoff exactly and no fill, then a stall."
+    },
+    {
+      "item": "3",
+      "clause": "(d) raw = rate * fill step. If raw >= 1 - f, place 1 - f, clip raw - (1 - f) and complete; else if f + raw === 1, place raw and complete; else f += raw. Decided from start-of-step state; completions attach together; no hole fill in this update.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3338-3364",
+      "note": "Cases 1, 3 and 10 rebuild the completions and ledgers bitwise from the cached pairs. In case 3, E4's witness completes through f + raw === 1 with no clipping."
+    },
+    {
+      "item": "3",
+      "clause": "Rate published: every event update publishes its staged volume rate, except (b), which publishes the rate it selects. A topology update leaves the pre-attachment field's rate.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3229, 3270, 3330, 3368",
+      "note": "Case 11 checks every update but the far-field ones bitwise against the staged rate recomputed outside the solver."
+    },
+    {
+      "item": "3",
+      "clause": "Width window: decision 0059's window stays chosen once per relaxation. An update landing on the cutoff fills with the pre-switch pair, and the next relaxation switches.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2853 (unchanged), 3183 (cached pair only)",
+      "note": "The event update calls no cellAlphaHK. Covered by cases 8 and 9; in case 9 the next relaxation selects no basal cell."
+    },
+    {
+      "item": "3",
+      "clause": "Ledger: placed fill plus clipping equals the sum of rate * fill step over the boundary cells of each time-advancing update; hole-fill deficit and count stay separate.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3344-3359, 3210-3216",
+      "note": "Case 10, under v6 and v7: 60 updates, at least 40 of them time-advancing, with saturation and hole fills seen. It matches the demand rebuilt from the public field and core's alphaHK to 1e-8 relative, with at most 8*EPSILON per completion. The suites' A_b ledger case covers the event mode under v7."
+    },
+    {
+      "item": "3",
+      "clause": "deltaTimeSeconds is the fill step: 0 for a zero-time update or a stall. The fill-CFL is never read in the event update.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3230-3235, 3274-3280, 3330-3336, 3371-3378",
+      "note": "No reference to cflFill between lines 3175 and 3410."
+    },
+    {
+      "item": "3 (tests)",
+      "clause": "lk-event-stepping.test.ts cases 1 to 11 as registered.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/test/lk-event-stepping.test.ts:301-1021",
+      "note": "Each registered case is present with its named construction and non-vacuity checks: a tied minimizer set larger than one, saturation and hole fills seen, a secant that differs from the staged rate, the default-stepping control of case 2. 17 of 17 passed in my run. Two wording-level notes on this file are listed under deviations."
+    },
+    {
+      "item": "3 (tests)",
+      "clause": "lk-oracle-modes-suites.test.ts: the event-mode (E) named cases and the event-mode D6h runs.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/test/lk-oracle-modes-suites.test.ts:215-272, 489-548, 591-742, 1078-1222",
+      "note": "Where the event mode must act, the E cases assert simTimeSeconds > 0 and farFieldUpdates > 0."
+    },
+    {
+      "item": "4",
+      "clause": "In solveAggregateBoundary only, at today's throw, and only with boundaryZeroCrossing complete, sigmaBoundary === 0 and sigmaOpp > 0.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2377-2390",
+      "note": "A line-order comparison with 1fa4b6b keeps every old line of the function in order. The only insertion is this block, inside the failing branch."
+    },
+    {
+      "item": "4",
+      "clause": "The coefficient c = cellAlphaHK(index, Number.MIN_VALUE) and the map m = sigmaOpp/(1 + c*ratio) are evaluated.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2383-2384 (ratio at 2362)",
+      "note": "The same map expression as the iteration (2367) and the residual check (2375)."
+    },
+    {
+      "item": "4",
+      "clause": "If |m - Number.MIN_VALUE| is within the unchanged residual tolerance, the solve returns { alphaHKBoundary: c, sigmaBoundary: m, sigmaOpp } and counts one completion.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2376, 2385-2388",
+      "note": "<= matches the protocol's 'within' (at most). Case 1 gets coefficient 1, sigma_b +0 and sigmaOpp 1e-323 at both diagnosed ratios."
+    },
+    {
+      "item": "4",
+      "clause": "Otherwise the solve throws today's error with today's values (solved and the iterate 0), byte for byte.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2391-2393 (the unchanged statement)",
+      "note": "Case 2's control: input 4*MIN_VALUE at dx/X_0 7.364509142620175, coefficient calls [4m, 2m, m, 0, m]. The option-on message equals the option-off message byte for byte, and the monotone control completes."
+    },
+    {
+      "item": "4",
+      "clause": "Counts: per relaxation, the completions in its final sweep and over all its sweeps. zeroCrossingCompletions sums the final-sweep counts.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2746, 2847-2850, 2939-2942, 2386-2387",
+      "note": "The total adds only converged relaxations. relaxField refuses to start from ready, so in the default stepping every counted pair is read by the next update, as the protocol's gloss says. In the admitted but unregistered combination with event stepping, a zero-time update would read such a pair without filling. Case 3: 1 in the final sweep, all sweeps equal to the sweep count, total 1."
+    },
+    {
+      "item": "4",
+      "clause": "The balance solve is untouched.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2416-2453, equal to 1fa4b6b:1790-1827",
+      "note": "Byte-identical by my scratch comparison."
+    },
+    {
+      "item": "4",
+      "clause": "Where the solve succeeds today, the executed statements are today's.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2377-2390",
+      "note": "Case 4 compares option on and off bitwise after every update in the four named scenarios, with zero completions."
+    },
+    {
+      "item": "4",
+      "clause": "At the diagnosed maps the candidate gives coefficient 1 and sigma_b = 0, so that pixel's fill rate is 0.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/test/lk-zero-crossing.test.ts:129-156, 237-306",
+      "note": "The constructed dx/X_0 values equal failure-diagnosis-nov22.json lines 22 and 40 bit for bit. Case 3 shows rate 0 with f and the ledger unchanged."
+    },
+    {
+      "item": "4 (tests)",
+      "clause": "lk-zero-crossing.test.ts cases 1 to 5 as registered.",
+      "verdict": "conforms",
+      "locator": "solver-cpu/test/lk-zero-crossing.test.ts:129-564",
+      "note": "Case 1 uses no coefficient override, and hooks appear only where named. 14 of 14 passed in my run."
+    },
+    {
+      "item": "5 (this slice's files)",
+      "clause": "No case compares modeRecord()'s extrapolation time.",
+      "verdict": "deviates",
+      "locator": "solver-cpu/test/lk-event-stepping.test.ts:251-290 (snapshot and expectUnchanged; cases 6 and 7)",
+      "note": "toEqual on the whole record includes lastRelaxationExtrapolationMilliseconds. Under plain relaxation that field is never written and stays 0, so no number or verdict can move. The suites file excludes it (lk-oracle-modes-suites.test.ts:541-542)."
+    },
+    {
+      "item": "5 (this slice's files)",
+      "clause": "lk-event-stepping.test.ts uses production CAK_A1 unless a hook is named.",
+      "verdict": "deviates",
+      "locator": "solver-cpu/test/lk-event-stepping.test.ts:63-73, 768-821",
+      "note": "Case 8 runs M1. Its cutoff needs decision 0059's history, which needs the width option, and the solver refuses that for any param set but M1. Case 9 names M1; case 8 does not. Production kinetics either way."
+    },
+    {
+      "item": "5 (this slice's files)",
+      "clause": "Unit tests have no Node import, and hooks appear only where named.",
+      "verdict": "conforms",
+      "locator": "the import blocks of the four files",
+      "note": "Imports are vitest, @vcc/core and @vcc/solver-cpu only. The private-state casts follow the existing pattern the protocol names for event case 7. Event case 5's zero-denominator cast is not named in its case text, but it is a cast, not a decision 0063 test hook."
+    }
+  ],
+  "deviations": [
+    {
+      "severity": "note",
+      "item": "5 (lk-event-stepping.test.ts)",
+      "file": "solver-cpu/test/lk-event-stepping.test.ts",
+      "problem": "snapshot() (line 266) puts the whole modeRecord() into the record that expectUnchanged compares with toEqual (lines 286-288, used by cases 6 and 7). Those cases therefore compare lastRelaxationExtrapolationMilliseconds, though item 5 says no case does. Under plain relaxation the value is never written and is 0 in both snapshots, so the comparison cannot be flaky and cannot change a number, a verdict or evidence bytes.",
+      "fix": "Drop the key in snapshot() as lk-oracle-modes-suites.test.ts:541-542 does, or record in the plan that a constant 0 under plain relaxation is compared."
+    },
+    {
+      "severity": "note",
+      "item": "5 (lk-event-stepping.test.ts)",
+      "file": "solver-cpu/test/lk-event-stepping.test.ts",
+      "problem": "The file is registered as production CAK_A1 unless a hook is named, but case 8 (lines 768-821) runs M1 through widthDirichlet (63-73). Its registered cutoff needs decision 0059's history, which needs decision 0058's width option, and the solver refuses that for any param set but M1. Case 9's text names M1; case 8's does not. The kinetics are production either way, and nothing a criterion reads moves.",
+      "fix": "In the plan's item 10 record, note that case 8 runs M1 because its cutoff requires the width option."
+    },
+    {
+      "severity": "note",
+      "item": "3",
+      "file": "solver-cpu/test/lk-event-stepping.test.ts",
+      "problem": "Three registered item 3 branches have no unit case: the no-positive-rate landing on a cutoff ahead (lk-solver.ts:3319-3321), the far-field sequence reset at an attachment (3225), and the staged-rate fallback for a negative or non-finite secant (3261). Item 5 lists no such case, so this is not a protocol omission. The code is right by reading and by my scratch probe (21 of 21 checks), but a later edit could break these branches without any test failing.",
+      "fix": "Optional, before step 3: turn the three checks of wp3-author-check/items2-4/probe-untested-branches.mjs into unit cases. The protocol does not require them."
+    }
+  ],
+  "executed": [
+    "Read protocol items 2 to 4 (plan lines 1105-1229) and item 5's case lists for this slice's files (1253-1377), and decision 0065 items 1 to 4, 8 and 9 and its specification changes. The WP3 protocol text is unchanged from 1fa4b6b to 0404235 (scratch extracts compared equal).",
+    "Read git diff 1fa4b6b 0404235 -- solver-cpu/src/lk-solver.ts in full (1170 lines), and at 0404235: AcceleratedRelaxation, relaxField, sweepAggregate, solveAggregateBoundary, advanceSurfaceUpdate, advanceEventUpdate, largestShellTargetDifference, boundaryState and the shell-radius construction.",
+    "Scratch script wp3-author-check/items2-4/compare-methods2.mjs, 1fa4b6b against 0404235. Byte-identical: solveBalanceBoundary, opposingSigma, sweep, cellAlphaHK, attachCell, rebuildBoundaryList, basalWidthHistoryActive, refreshBasalWidthCache, step, boundaryState, balanceBoundaryState, ledger. solveAggregateBoundary, sweepAggregate, relaxField and advanceSurfaceUpdate keep every old line in order, with only the item 2 to 4 insertions.",
+    "Read the four test files at 0404235 in full: lk-event-stepping.test.ts, lk-oracle-modes-suites.test.ts and lk-zero-crossing.test.ts, plus lk-oracle-modes.test.ts lines 1-130 and 430-1040 (helpers and case 5). Checked the cited existing cases (lk-solver.test.ts:1120-1138 and 1220-1231, monopole-far-field.test.ts:17-33 and 108-150), the diagnosis ratios (failure-diagnosis-nov22.json lines 22 and 40), the challenge probe's pivot rule (exp-anderson.mjs:126) and cold.log.",
+    "Focused vitest at 0404235, one file at a time (solver-cpu and core clean in the working tree): lk-zero-crossing 14 of 14 (18.64 s), lk-event-stepping 17 of 17 (9.32 s), lk-oracle-modes 53 of 53 (1.74 s), lk-oracle-modes-suites 71 of 71 (174.66 s). Logs are under wp3-author-check/items2-4/vitest-*.log.",
+    "Scratch probe wp3-author-check/items2-4/probe-untested-branches.mjs: 21 of 21 checks pass (the no-positive-rate cutoff landing then a stall; the far-field reset at an attachment; the negative and non-finite secant fallbacks).",
+    "Scratch probe wp3-author-check/items2-4/probe-extrapolation-cost.mjs on the cold N64 state under (ii)'s c025 conditions, non-transferable. Plain: 7139 sweeps in 15442.7 ms. Accelerated: 499 sweeps, 497 extrapolations, 0 restarts, residual 2.0533600540049322e-10, divergence 4.851179850509651e-8, field 3.0795516599753846e-8 of sigmaInfinity from plain, identical to the challenge's cold.log. Accelerator 1439.6 ms over 498 steps; wall ratio 6.04.",
+    "Rule 7 scan of the diff's added solver lines: no Greek letter and no bare name."
+  ],
+  "notChecked": "Items 1 and 5 to 10 outside this slice: options, refusals, the mode record's other fields, restore and export refusals, the route test, the harness (cases.ts, trajectory.ts, inputs.ts, mutations.ts and its search texts, compare.ts, run-roster.ts, main.ts), the known-answer flag, the R-i, R-ii, R-iii, R-iv and R-M readings, rosters and costs. lk-oracle-modes.test.ts cases 1 to 4, 6 and 7 assertion bodies. The descriptive cost figures of item 2, measured only once on the cold state (non-transferable). D6h for non-invariant states, which the protocol does not claim. The admitted but unregistered combination of the completion with either mode. No exact npm test, typecheck, lint:rule7, evidence run, roster, mutation run or inputs command was run; Rule 7 was checked only by scanning the added solver lines. Provenance: an author-side check on Claude Opus 5.5, the author's model, not an independent review."
+}

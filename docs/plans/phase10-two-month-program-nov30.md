@@ -967,8 +967,10 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       Check: the protocol commit precedes the first WP3 code commit. Done 2026-12-01: the
       [WP3 protocol](#wp3-protocol-registered-2026-12-01-before-any-wp3-code) is registered below
       the step list, before any WP3 code (Plan changes).
-- [ ] Confirm by test that the relaxation does not read the per-cell fill array, so the field is
-      unchanged between attachments. Check: test committed. If false, stop and record it.
+- [x] Confirm by test that the relaxation does not read the per-cell fill array, so the field is
+      unchanged between attachments. Check: test committed. If false, stop and record it. Done
+      2026-12-01: case 4 of `solver-cpu/test/lk-oracle-modes.test.ts` passes under v6 and v7,
+      plain and accelerated, so there was no stop (Plan changes).
 - [ ] Opt-in accelerated relaxation (decision 0065 item 2): the accelerator, named in the
       protocol, wraps the existing sweep, restarts its history in each relaxation, keeps every
       sweep's drift check and decides convergence on a final plain sweep applying the current
@@ -986,8 +988,11 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       16), the first four of the November 22 diagnosis's `futureChecks`, a replay of the three
       retained failure checkpoints among them; convergence tolerances are not relaxed, and the
       failed rows are not continued (item 6).
-- [ ] Record the stepping and relaxation mode in every output. Check: a test fails when the
+- [x] Record the stepping and relaxation mode in every output. Check: a test fails when the
       field is missing, and a comparison across different modes is refused unless it is named.
+      Done 2026-12-01: `modeRecord()` carries the modes, `validateRecord` refuses a record that
+      lacks any mode field, and the table refuses a mix of modes outside the named comparisons
+      (`solver-cpu/test/oracle-modes-harness.test.ts`; Plan changes).
 - [ ] Acceptance by decision 0065's tests (ii) and (iii) (spec §4.4 tests 14 and 15). (ii), G3,
       with the old stepping: three archived N64 rows, each run plain and accelerated from its pause
       state through the second attachment batch after it, so that relaxations after attachments
@@ -3228,6 +3233,75 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     5,600 words, about twice V1b's words, mostly from the blocker's correction and the stepping
     reading (Rule 14B). The committed folders omit committed-source copies, the run event and
     snapshot files, two lint helpers and 22 empty output files ([challenge README](../../evidence/phase10-axisymmetric-v5/challenge/README.md)).
+- **2026-12-01, WP3 code built, its inputs checked, and the author's check (item 10, steps 1 and
+  2).**
+  - *Code.* One workflow's lanes committed it in item 10's order: `218f0e0` (options, refusals,
+    mode record, the zero-crossing completion), `1e8e876` (event stepping), `a59f362`
+    (accelerated relaxation), `89fe9b8` (the harness), `02f1cf1` (the known-answer flag) and
+    `0404235` (a unit case for item 2's non-finite restart). A conformance check on Claude Sonnet
+    5.5, not the builders' model, found no blocker; its should-fix test gap is that unit case.
+  - *Inputs (step 1).* `inputs` ran at `02f1cf1` and passed. Its receipt is
+    `out/phase10-oracle-modes/inputs/inputs.json` (21,076 bytes, sha256
+    `f3be38607945644ed5d35543d610f5fe41e53a5a4453b9f7adb344ad3d9bb3a8`). For c025, S is 218, U₁
+    234 (S + 16) and U₂ 240, with the switch at cycle 113, 4.405660600214821 s. For c0125, S is
+    434, U₁ 478 (S + 44) and U₂ 481, with the switch at cycle 224, 4.380642722495915 s. For c00625,
+    S is 868, U₁ 951 (S + 83) and U₂ 953, with the switch at cycle 448, 4.382359983941278 s. Each
+    switch equals the registered one, and each `spec.json` row its restatement. The c00625 batch
+    check passed: the first nine post-switch batches are the tracked nine (6, 24, 12, 12, 6, 12,
+    12, 12 and 24 sites), and the tenth is `lateral24`. F31's hole-fill mapping is empty: the
+    c00625 archive hole-fills no cell from its first post-switch batch through cycle 952, so the
+    ten batches stand. Their union is 144 cells, at cycles 473, 558, 566, 719, 750, 780, 798, 847,
+    856 and 951. The three ex18 checkpoints match the diagnosis in bytes, sha256 and manifest
+    sha256.
+  - *The author's check (step 2).* Four read-only slices on Claude Opus 5.5, the author's model,
+    checked 223 clauses of items 1 to 10 against the code at `0404235`, each from the protocol's
+    text and not from the code's comments. 204 conform, 11 deviate, and 8 could not be checked
+    before this suite or the evidence runs
+    ([records](../../evidence/phase10-oracle-modes-v1/author-check/)). No solver deviation can
+    change a number. Four harness defects could, each only in a failure the protocol foresees:
+    - (D1) G3, F7, F37 and F32 were computed over incomplete (ii) windows, and an unconverged
+      final record stopped the table.
+    - (D2) Nothing enforced "(iii) does not start" without a passing construction check.
+    - (D3) That check passed on a matching prefix.
+    - (D4) The table's mutation outcomes and F30 and F32 had no passing and failing case.
+
+    `8aa9d7a` fixes all four and eight smaller items. Among these: the route test's floor, an
+    event record's fill-CFL field written as not applicable, a stale-mutant refusal, one N across
+    the (i) event runs, and roster summary files. Ten new cases fail on the unfixed modules. A
+    check on Claude Sonnet 5.5 confirmed each fix and found no registered tolerance, roster,
+    criterion, mark rule or mutation text changed.
+  - *Readings recorded* (the agent's; the maker may overrule any):
+    - "Default bytes" is read as the same numerical statements in the same order. The default
+      path also evaluates the mode guards (the constructor's refusal call, both exports, the
+      timeline refusal, the checks in `sweepAggregate`, `relaxField` and `advanceSurface`).
+      It writes two private record fields at the end of `advanceSurfaceUpdate`, which item 1's
+      Records bullet requires. None of these touches a field, fill, ledger or time.
+    - An explicit `null` mode reads as absent, as every other constructor option does, and
+      `modeRecord()` reports the default the solver runs. The extrapolation time feeds only
+      R-ii4's reported load check, never a verdict, a mark or a bitwise comparison.
+    - F31 and F38 close as not tested if (iii) does not start because the construction check
+      failed; the harness labels them not evaluated. The table would then refuse on the missing
+      (iii) runs, and a dated entry decides how G3 is reported before any table is assembled.
+    - In the mutation substitution a not-evaluated (i) case counts as failing, as an unmutated
+      case failing for another reason already does. D1 can label `stop-1e-6` detected when the
+      plain arm's window is incomplete; (ii) then fails unmutated, so no adoption reading changes.
+    - A (iii) run ended by the wall cap reads not matched, and F38 a miss by F38's rule. The
+      results page states item 9's "incomplete until the maker reads it" beside it.
+      `testIV.passed` covers futureCheck 3 and the 34-row rerun; futureChecks 1, 2 and 4 come
+      from the suite receipt.
+    - Case 8 of `lk-event-stepping.test.ts` runs M1, because its cutoff needs decision 0058's
+      width option, which the solver admits only under M1. Cited cases carry their own hooks,
+      and guard-order checks pass refused hooks; no production-designated case runs under a
+      hook. `verification/known-answer/run-roster.ts` was restructured beyond the one flag, so
+      that the flag can be tested without a Node import. Its default plan is unchanged and
+      pinned by `known-answer-zero-crossing.test.ts`.
+  - *futureCheck 4 (R-iv2).* V4's build has uncommitted files in this worktree, so the full
+    suite runs in one temporary detached worktree:
+    - path: `.claude/worktrees/phase10-detached-runs`, beside this one;
+    - commit `8aa9d7a`, tree `53a7b43e27cb2287f33f32cfd5575b414b85115b`, with its own
+      `npm.cmd ci`;
+    - purpose: WP3's futureCheck 4;
+    - removed once the receipt is committed to `evidence/phase10-oracle-modes-v1/`.
 
 ## Open questions
 

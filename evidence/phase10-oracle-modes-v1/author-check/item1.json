@@ -1,0 +1,399 @@
+{
+  "slice": "item 1: WP3 protocol item 1 (Package and repository), every bullet, plus the traps-table rows 'A reshaped default path', 'Pinned source bytes' and 'Test hooks on an evidence path'; code at 0404235 compared with 1fa4b6b. Line numbers are at 0404235.",
+  "provenance": "Claude Opus 5.5 subagent acting for the WP3 author (item 10 step 2, not a review engagement); read-only in the repository; scratch under scratchpad/wp3-author-check/item1/. Verdicts were derived from the protocol text and the code; the earlier conformance.md was opened only after the verdicts, for leads.",
+  "clauses": [
+    {
+      "item": "1 Options",
+      "clause": "LKSolverOptions gains steppingMode \"fill-cfl\"|\"event\", relaxationMode \"plain\"|\"accelerated\" and boundaryZeroCrossing \"throw\"|\"complete\", the record's provisional names kept as final",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:103-107, 184-188",
+      "note": "Names and values match decision 0065 items 1 and 8. Exported through solver-cpu/src/index.ts:3 (export *), which is unchanged."
+    },
+    {
+      "item": "1 Options",
+      "clause": "Each defaults to its first value",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:1240-1242 (options branch), 1108-1110 (adoption branch); solver-cpu/test/lk-oracle-modes.test.ts:113-154",
+      "note": "Defaults by ??, so an explicit null also reads as the default (see the unknown-value note)."
+    },
+    {
+      "item": "1 Options",
+      "clause": "Each becomes a readonly field assigned in both constructor branches (the adoption branch returns early)",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:836-838, 1108-1110 (before the adoption branch's return at 1196), 1240-1242",
+      "note": "Both branches assign all three before any refusal reads them."
+    },
+    {
+      "item": "1 Options",
+      "clause": "No setter exists",
+      "verdict": "conforms",
+      "locator": "git grep at 0404235 over solver-cpu, verification, runner, app: the only assignments are solver-cpu/src/lk-solver.ts:1108-1110 and 1240-1242",
+      "note": "No set accessor, no defineProperty, no method writes them."
+    },
+    {
+      "item": "1 Admitted",
+      "clause": "Either mode under aggregate-hv-g1h1-v6 or balance-hv-facet-v7, any far field, and under v6 with the width options of decisions 0058 and 0059",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:439-442, 451-502; solver-cpu/test/lk-oracle-modes.test.ts:113-154",
+      "note": "The refusal has no far-field or width condition; the existing width checks (1375-1395) still require M1 and v6. Case 1 constructs each mode under v6 and v7, with the width options, and under dirichlet, reflecting and monopole-matched."
+    },
+    {
+      "item": "1 Admitted",
+      "clause": "The completion under v6 only, width options allowed; it may combine with either mode",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:443, 464-477; solver-cpu/test/lk-oracle-modes.test.ts:124-128",
+      "note": "Case 1 constructs all three together under v6 with the width options. No registered run combines them: the harness mode tuples change one field each (verification/oracle-modes/cases.ts:39-45)."
+    },
+    {
+      "item": "1 Refused by name",
+      "clause": "Each refusal is placed after the R26 hook guard, which stays the first validation (pinned at lk-solver.test.ts:1282-1293)",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:1251-1261 (guard), 1333-1343 (refusal call, after the ordinary checks and before any kinetics preparation); solver-cpu/test/lk-oracle-modes.test.ts:263-279",
+      "note": "Before the guard only plain assignments run. lk-solver.test.ts is unmodified. Case 2 shows the hook error winning over four refused selections, and the mode refusal naming itself once testMode is set."
+    },
+    {
+      "item": "1 Refused by name",
+      "clause": "Either mode, or the completion, under legacy-v3, aggregate-hv-g1h1-v4 or -v5",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:464-477; solver-cpu/test/lk-oracle-modes.test.ts:169-186",
+      "note": "Message '<option> <value> requires <policies>, got <policy> (decision 0065)'. Controls: each policy constructs without the option, and the admitted policies construct with it."
+    },
+    {
+      "item": "1 Refused by name",
+      "clause": "Either mode, or the completion, with experimentalFacetDips set or experimentalHoleFilling \"enabled\" or \"disabled\"; mode cases leave both unset so the unchanged hole-fill rule stays active",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:478-487; solver-cpu/test/lk-oracle-modes.test.ts:30-48, 188-203",
+      "note": "Checked as !== undefined, ahead of the existing experimental checks. Controls: the experiment alone and the selection alone both construct. The test file's production options set neither; only refusal cases and the case-6 facet control set them. The discovery format cannot carry hole filling (exportDiscoveryResumeState refuses it at 1641)."
+    },
+    {
+      "item": "1 Refused by name",
+      "clause": "The completion under balance-hv-facet-v7",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:443, 472-477; solver-cpu/test/lk-oracle-modes.test.ts:169-186",
+      "note": "Controls: v7 constructs without it, and the completion constructs under v6."
+    },
+    {
+      "item": "1 Refused by name",
+      "clause": "In the event mode: noiseEpsilon above 0",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:488-494; solver-cpu/test/lk-oracle-modes.test.ts:205-214",
+      "note": "Only the event mode refuses noise. Controls: the event mode at noise 0, and noise under the default, accelerated relaxation and the completion."
+    },
+    {
+      "item": "1 Refused by name",
+      "clause": "In the event mode: an explicit cflFill; the field keeps its default, is never read, and every record says not applicable",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:495-500, 1342, 1589; this.cflFill is read only at 1291, 1663, 1776 and 3083; solver-cpu/test/lk-oracle-modes.test.ts:216-230",
+      "note": "Refused at 0.1 and 0.05 alike. In the event mode the field stays 0.1 and no executed statement reads it (both exports refuse first; 3083 is the default update). modeRecord() and the harness record's cflFill say not-applicable; the harness also stores the unread field as conditions.cflFillField (deviation note)."
+    },
+    {
+      "item": "1 Refused by name",
+      "clause": "In the event mode: a timeline event, refused in applyTimelineEnvironment beside the existing refusals and before beginMutation, so the mutation epoch, cycle phase and field stay unchanged",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:1867-1874 (after the experimental and v7 refusals at 1855-1866, before the cycle check at 1875 and beginMutation at 1880); solver-cpu/test/lk-oracle-modes.test.ts:1220-1277",
+      "note": "applyTimelineEnvironment is the only timeline entry point. Case 7 refuses at the boundary, after a relaxation and after an update, with epoch, accepted-event count, phase, tempC, sigmaInfinity, sigma, f and a unchanged; control: the default stepping, with and without the completion, accepts the event."
+    },
+    {
+      "item": "1 Refused by name",
+      "clause": "An unknown value of any of the three fields",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:453-463; solver-cpu/test/lk-oracle-modes.test.ts:232-261",
+      "note": "String and non-string values are refused by name; controls construct every registered value. An explicit null reads as absent (deviation note)."
+    },
+    {
+      "item": "1 Refused by name",
+      "clause": "Each refusal has a test and a control that the admitted configuration constructs",
+      "verdict": "conforms",
+      "locator": "solver-cpu/test/lk-oracle-modes.test.ts:162-280 (case 2), 1133-1217 (case 6), 1220-1277 (case 7)",
+      "note": "Read assertion by assertion: every refusal is paired with a constructing, exporting or event-accepting control."
+    },
+    {
+      "item": "1 Refused by name",
+      "clause": "Timeline events under v7 stay refused exactly as decision 0064 left them",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:1859-1866; solver-cpu/test/lk-oracle-modes.test.ts:1264-1268",
+      "note": "Unchanged and ahead of the event refusal, so v7 with the event mode throws the decision 0064 message; lk-balance-policy.test.ts is unmodified."
+    },
+    {
+      "item": "1 Records",
+      "clause": "tick counts every update, zero-time ones included",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3007-3009",
+      "note": "advanceSurface increments tick after either update kind, as before."
+    },
+    {
+      "item": "1 Records",
+      "clause": "A read-only modeRecord() returns the three selections, cflFill (the number, or \"not-applicable\" in the event mode) and the run counts zeroTimeTopologyUpdates, farFieldUpdates and zeroCrossingCompletions",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:126-157, 1584-1603; solver-cpu/test/lk-oracle-modes.test.ts:146-152",
+      "note": "Returns a fresh frozen object and writes nothing; case 1 checks the 15 keys, their values, frozenness and an equal second read."
+    },
+    {
+      "item": "1 Records",
+      "clause": "For the last update: its kind (fill-cfl, topology, far-field, step or stalled), its fill step and, in the event mode under monopole-matched, the largest shell-target difference item 3 (b) tested",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3129-3130 (default), 3226, 3271, 3327, 3370 and 3409-3418 (event)",
+      "note": "A default update records kind fill-cfl with its deltaTime, a default stall included (its report's stalled flag carries the stall; a harmless reading). The difference is null for a topology update, a non-monopole run and the default stepping. Case 3 reaches all four event kinds."
+    },
+    {
+      "item": "1 Records",
+      "clause": "For the last relaxation: its extrapolations, its restarts, its wall time in extrapolation, and its zero-crossing completions in its final sweep and over all its sweeps",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2959-2964, 2974-2987, 2746, 2847-2850, 2386-2387, 1596-1600",
+      "note": "Reset per relaxation under the accelerated mode or the completion; otherwise they stay 0. The time spans the whole accelerated step (the base copy after a relaxation's first sweep, restarts and the one-time allocation included), the accelerator's overhead, which only R-ii4's reported load check reads."
+    },
+    {
+      "item": "1 Records",
+      "clause": "The extrapolation time is read from performance.now() in the accelerated mode only; no result, criterion or bitwise comparison reads it",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2975, 2986; verification/oracle-modes/compare.ts:880-883",
+      "note": "performance.now() is called only in accelerateNextSweepInput. No test compares it after an accelerated relaxation (lk-oracle-modes.test.ts compares only the never-run 0; lk-oracle-modes-suites.test.ts:541-542 strips it). compare.ts reads it only for R-ii4's reported load check (deviation note on the protocol's wording)."
+    },
+    {
+      "item": "1 Records",
+      "clause": "RelaxationReport and SurfaceReport gain no key in any mode",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2926-2938, 3132-3139, 3227, 3272, 3328, 3371; solver-cpu/test/lk-oracle-modes.test.ts:282-363",
+      "note": "operator.ts is unchanged; the event returns use the default's six keys in the default's order. Case 3 checks 8 and 6 keys under the default, the event mode (all four kinds) and accelerated relaxation, v6 and v7."
+    },
+    {
+      "item": "1 Records",
+      "clause": "In the event mode deltaTimeSeconds is the fill step (0 for a zero-time update or a stall); trajectories record both it and the change of simTimeSeconds; ledger recomputations use the fill step",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3227-3234, 3272-3279, 3328-3335, 3371-3378; verification/oracle-modes/trajectory.ts:150-153, 480, 559, 571-572",
+      "note": "fillStepSeconds and simTimeAdvanceSeconds are separate record fields; demandOver uses the report's deltaTimeSeconds."
+    },
+    {
+      "item": "1 Records",
+      "clause": "Every harness record and table carries the three mode values and the three counts; a record missing one is refused by name (tested, item 5); a table refuses mixed modes outside item 7's comparisons",
+      "verdict": "conforms",
+      "locator": "verification/oracle-modes/trajectory.ts:176-182, 612-626; verification/oracle-modes/compare.ts:73-104, 117-135, 1398-1410, 1429, 1444, 1626-1637; solver-cpu/test/oracle-modes-harness.test.ts:897-924",
+      "note": "Reading: the known-answer rows record only boundaryZeroCrossing and its count in their run block, as item 5 registers for decision 0063's harness. refuseUnnamedMix is called at compare.ts:439, 804, 938, 1022, 1120 and 1445; whether each role tuple is right belongs to item 7's slice."
+    },
+    {
+      "item": "1 Resume, restore and snapshots",
+      "clause": "exportDiscoveryResumeState and resumeStateV3 refuse, by name and before their other checks, a solver whose mode or option is not the default",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:1609-1628, 1632, 1692; solver-cpu/test/lk-oracle-modes.test.ts:1088-1131, 1186-1217",
+      "note": "First statement of each export. Case 6 shows the mode message ahead of resumeStateV3's experimental refusal and, mid-cycle, ahead of the cycle-boundary check, with default-mode controls that export."
+    },
+    {
+      "item": "1 Resume, restore and snapshots",
+      "clause": "restoreDiscovery(decoded, modes?) admits exactly { relaxationMode: \"accelerated\" } and { boundaryZeroCrossing: \"complete\" } and refuses any other key or value by name, event stepping included",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:117-119, 510-545, 1038-1054; solver-cpu/test/lk-oracle-modes.test.ts:1088-1162",
+      "note": "Non-objects, arrays, zero or two keys, other keys and other values (event, fill-cfl, plain, throw, cflFill) are refused by name before the decoded state is taken; case 6 restores the same decoded value after twelve refusals."
+    },
+    {
+      "item": "1 Resume, restore and snapshots",
+      "clause": "The argument travels inside the one-shot LK_RESUME_ADOPTIONS value, never as a public constructor parameter, and the restored solver applies the refusals above",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:551-559, 568-571, 1045-1048, 1056-1067, 1106-1120; solver-cpu/test/lk-oracle-modes.test.ts:1164-1184",
+      "note": "A module-private wrapper class; the public constructor signature is unchanged. A restored state with facet dips is refused under either argument; the ordinary restore of the same bytes is admitted and re-exports byte for byte."
+    },
+    {
+      "item": "1 Resume, restore and snapshots",
+      "clause": "fromResumeStateV3 is unchanged; the (ii) and (iv) checkpoints use decision 0060's discovery format",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:1011-1027; verification/oracle-modes/main.ts:425, 454",
+      "note": "Not in the diff. Its states reach the shared adoption branch unwrapped and take the defaults, so the added refusal passes and nothing else changes. The harness restores (ii) and (iv) through restoreDiscovery."
+    },
+    {
+      "item": "1 Resume, restore and snapshots",
+      "clause": "Restored runs claim no resumed equality and extend no row's evidence",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:111-116, 1029-1037; verification/oracle-modes/cases.ts:18-22",
+      "note": "The solver documentation states it; harness records carry the generic claim boundary and no field asserting resumed equality (git grep). The results page that must also say it is not written yet."
+    },
+    {
+      "item": "1 Resume, restore and snapshots",
+      "clause": "No version-2 final snapshot under a mode: no WP3 file calls encodeLKCheckpoint, and the route test checks that",
+      "verdict": "conforms",
+      "locator": "runner/test/oracle-modes-route.test.ts:21, 52-57",
+      "note": "git grep at 0404235: no WP3 harness or test file calls encodeLKCheckpoint (the route test only lists the name). The route test scans the two harness directories, as registered; the new solver-cpu test files are not scanned but contain no call."
+    },
+    {
+      "item": "1 No runner route",
+      "clause": "Nothing under runner/src names the three fields or passes the restore argument",
+      "verdict": "conforms",
+      "locator": "runner/src (git grep at 0404235); runner/src/post-phase10-discovery.ts:861; runner/src/hil-central-filling-nov11-readout.ts:84",
+      "note": "No runner file names a mode; both runner calls of restoreDiscovery pass one argument; runner/src has no diff from 1fa4b6b."
+    },
+    {
+      "item": "1 No runner route",
+      "clause": "runner/test/oracle-modes-route.test.ts fails if a runner/src .ts file names a mode field, or a file of verification/oracle-modes/ or verification/known-answer/ names encodeLKCheckpoint, resumeStateV3 or exportDiscoveryResumeState; Rule 14A answered",
+      "verdict": "conforms",
+      "locator": "runner/test/oracle-modes-route.test.ts:1-12, 44-68",
+      "note": "Recursive scans, a floor of more than 200 runner files (234 at 0404235) and positive controls that find each name where it occurs. Executed: 3/3 pass. The oracle-modes scan has no non-vacuity floor (deviation note)."
+    },
+    {
+      "item": "1 Files",
+      "clause": "In the solver only solver-cpu/src/lk-solver.ts changes, in the listed parts",
+      "verdict": "conforms",
+      "locator": "git diff 1fa4b6b 0404235 -- solver-cpu/src",
+      "note": "Only lk-solver.ts. Its hunks are the options, the refusals (applyTimelineEnvironment's included), the accessor and its record writes, the accelerated branch and its class, the event update and its dispatch, the completion with its per-sweep count reset, the export refusals and the restore argument."
+    },
+    {
+      "item": "1 Files",
+      "clause": "operator.ts, index.ts and gg-solver.ts stay unchanged",
+      "verdict": "conforms",
+      "locator": "git diff 1fa4b6b 0404235 -- solver-cpu/src/operator.ts solver-cpu/src/index.ts solver-cpu/src/gg-solver.ts (empty)",
+      "note": "No diff."
+    },
+    {
+      "item": "1 Files",
+      "clause": "Not touched: core/ (libbrecht.ts stays d18d3086...), solver-gpu/, runner/src, vitest.config.ts, tsconfig.json, runner/test/suite-integrity.test.ts, every existing test file, every registered protocol and archived artifact",
+      "verdict": "conforms",
+      "locator": "git diff 1fa4b6b 0404235 over those paths (empty); sha256 of core/src/libbrecht.ts = d18d30868a20424cacc49f89e8a417583e2aa60e876c9bc775db66529bdacb38",
+      "note": "Every WP3 test file is new (lk-oracle-modes.test.ts was added in 218f0e0 and edited only by later WP3 commits). The registered WP3 protocol section hashes the same at 1fa4b6b and 0404235. WP3 commits touch no docs/ or evidence/ path; the uncommitted suite-integrity.test.ts edit in the tree is WP4's."
+    },
+    {
+      "item": "1 Files",
+      "clause": "WP3 commits stage named paths only",
+      "verdict": "conforms",
+      "locator": "git show --name-status 218f0e0 1e8e876 a59f362 89fe9b8 02f1cf1 0404235",
+      "note": "Each commit touches only WP3 solver, test and harness paths."
+    },
+    {
+      "item": "1 Default bytes",
+      "clause": "The default path runs the same statements in the same order",
+      "verdict": "deviates",
+      "locator": "solver-cpu/src/lk-solver.ts:3129-3130, 2746, 2847-2851, 2918, 3007-3008, 1333-1343, 1632, 1692, 1867",
+      "note": "Literal reading not met, numerical reading met: the default path adds mode guards and two private record writes; no numerical statement or order changed (the diff removes nine lines, none numerical). The Records bullet requires the two writes. Cannot change a number, verdict or evidence bytes."
+    },
+    {
+      "item": "1 Default bytes",
+      "clause": "relaxField keeps its loop on relaxMaxSweeps, let src = this.sigma, this.sweep(src, dst), the swap and this.sigma.set(src), which phase10-c0v-moving-static-reference.test.ts:679-695 parses in the live file",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2855-2922; runner/test/phase10-c0v-moving-static-reference.test.ts:679-695",
+      "note": "Executed against the committed solver: 10/10 pass, including the case that expects exactly the five boundaryState errors; its checker (runner/src/phase10-c0v-static-refusal-check.ts:485-591) finds the guard, the loop, src, the sweep, the swap, the install and the sweepAggregate dispatch."
+    },
+    {
+      "item": "1 Default bytes",
+      "clause": "The accelerated step is a private method called inside that loop that writes into the array src holds and never rebinds src or dst",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2902-2904, 2916-2920, 2974-2987, 756",
+      "note": "Called after the swap, so output is src (the sweep's output) and input is dst; it writes only the free cells of output and rebinds nothing; it never follows the passing sweep or the cap sweep."
+    },
+    {
+      "item": "1 Default bytes",
+      "clause": "boundaryState's return statements do not change",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:3514-3556",
+      "note": "Not in the diff; it reads cached arrays and calls no solve, so a read cannot move the completion counts."
+    },
+    {
+      "item": "1 Default bytes",
+      "clause": "The dispatch to a private sweepAggregate and its six-tuple stay (lk-solver.test.ts:677-692 replaces it on the instance)",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:2615-2618, 2794-2801, 2804-2813",
+      "note": "sweep is not in the diff; sweepAggregate's only change is the guarded count reset at 2746. lk-solver.test.ts is unmodified, and case 5 of the new file reaches the same seam under accelerated relaxation."
+    },
+    {
+      "item": "1 Default bytes",
+      "clause": "No private member a test reads is renamed",
+      "verdict": "conforms",
+      "locator": "evidence/phase10-oracle-modes-v1/challenge/maps/map-code.md:484-494; solver-cpu/src/lk-solver.ts",
+      "note": "Every member of the code map's list is still declared under its name (scripted check of both versions); the diff removes no declaration."
+    },
+    {
+      "item": "1 Default bytes",
+      "clause": "History arrays are allocated only in the accelerated mode",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:1003, 2918, 2976-2982",
+      "note": "The accelerator and its arrays are built lazily in accelerateNextSweepInput, which only the accelerated branch calls. Its capacity, activeCellCount, bounds the free cells, which are all unblocked."
+    },
+    {
+      "item": "1 Default bytes",
+      "clause": "Rule 7: no identifier or comment carries a bare Greek letter; the accelerator's quantities are named in words",
+      "verdict": "conforms",
+      "locator": "solver-cpu/src/lk-solver.ts:574-819; node scripts/lint-rule7.mjs --file on the three slice files: clean",
+      "note": "The accelerator names its quantities coefficients, residualDifferences, outputDifferences, normalMatrix, rightHandSide and factor. One comment outside the accelerator writes 'four EPSILON' (deviation note)."
+    },
+    {
+      "item": "Traps: a reshaped default path",
+      "clause": "phase10-c0v-moving-static-reference.test.ts and lk-solver.test.ts:677-692 unmodified; report key test (item 5)",
+      "verdict": "conforms",
+      "locator": "git diff 1fa4b6b 0404235 (neither file changed); solver-cpu/test/lk-oracle-modes.test.ts:282-363",
+      "note": "Both files unmodified; the live-parse file was executed and passes; the report-key test is case 3 and no report key was added."
+    },
+    {
+      "item": "Traps: pinned source bytes",
+      "clause": "core/src/libbrecht.ts not edited; the completion lives in lk-solver.ts",
+      "verdict": "conforms",
+      "locator": "core/src/libbrecht.ts sha256 d18d30868a20424cacc49f89e8a417583e2aa60e876c9bc775db66529bdacb38 at 1fa4b6b, at 0404235 and in the tree; solver-cpu/src/lk-solver.ts:2378-2390",
+      "note": "core/ has no diff in the range."
+    },
+    {
+      "item": "Traps: pinned source bytes",
+      "clause": "Exact npm.cmd test",
+      "verdict": "not checked",
+      "locator": "protocol item 10 step 2, last command; R-iv2",
+      "note": "Not run, by this task's instruction; it is futureCheck 4 at the stable implementation commit."
+    },
+    {
+      "item": "Traps: test hooks on an evidence path",
+      "clause": "The named harness never sets testMode; R26 tests unmodified; route test",
+      "verdict": "conforms",
+      "locator": "verification/oracle-modes (git grep: testMode only in comments at cases.ts:6 and main.ts:4); solver-cpu/test/lk-solver.test.ts:1282-1293; runner/test/suite-integrity.test.ts:85-98; runner/test/oracle-modes-route.test.ts",
+      "note": "No hook name in the harness code; both R26 tests are unmodified; the route test passes (executed)."
+    }
+  ],
+  "deviations": [
+    {
+      "severity": "note",
+      "item": "1 Default bytes",
+      "file": "solver-cpu/src/lk-solver.ts",
+      "problem": "The protocol says the default path runs the same statements in the same order. Literally it does not: it now also evaluates mode guards (refusal call 1333-1343; relaxField 2847-2851 and once per sweep at 2918; sweepAggregate 2746; advanceSurface 3007-3008; exports 1632 and 1692; timeline 1867) and writes two private record fields at the end of advanceSurfaceUpdate (3129-3130). No numerical statement or its order changed: the diff removes only nine lines (comments, the WeakMap's type, restoreDiscovery's signature and set, the adoption unwrap, and the advanceSurface call the dispatch replaces). The Records bullet requires the default update's kind and fill step, so the literal reading cannot hold. Cannot change a number, verdict or evidence bytes.",
+      "fix": "Record in the plan's author-check entry that 'Default bytes' is read as 'the same numerical statements in the same order', as the solver header (lk-solver.ts:23-29) already says. No code change."
+    },
+    {
+      "severity": "note",
+      "item": "1 No runner route (route test)",
+      "file": "runner/test/oracle-modes-route.test.ts",
+      "problem": "Lines 52-57 assert that verification/known-answer holds files but not verification/oracle-modes; filesUnder returns [] for an absent directory, so a moved or renamed harness would be scanned blind and pass (lessons B1, B2). The test predates 89fe9b8, which created the directory. Today it holds seven files and the scan is live; no number or verdict can move.",
+      "fix": "Add expect(oracleModes.length).toBeGreaterThan(0) beside the known-answer floor."
+    },
+    {
+      "severity": "note",
+      "item": "1 Refused by name (explicit cflFill: every record says not applicable)",
+      "file": "verification/oracle-modes/trajectory.ts",
+      "problem": "Event-mode trajectory records carry cflFill \"not-applicable\" at the top level but also conditions.cflFillField = solver.cflFill (lines 87-88, 228), the unread constructor default 0.1. No criterion reads cflFillField and the table copies only record.cflFill, so no verdict can move, but a bulk event record shows a fill-CFL number that item 1's 'every record says not applicable' does not foresee.",
+      "fix": "Write \"not-applicable\" (or omit the field) for event runs, or record in the plan that cflFillField is the unread constructor value."
+    },
+    {
+      "severity": "note",
+      "item": "1 Records (extrapolation time)",
+      "file": "verification/oracle-modes/compare.ts",
+      "problem": "Protocol wording: item 1 says no result, criterion or bitwise comparison reads the extrapolation time, while R-ii4 registers a load check from each arm's mean per-extrapolation time. compare.ts:880-883 implements that load check as a reported diagnostic only; G3's reading, F7 and F37 use the wall and sweep ratios. The code follows R-ii4.",
+      "fix": "Record the reading: the time feeds only R-ii4's reported load check, never a verdict, a mark or a bitwise comparison."
+    },
+    {
+      "severity": "note",
+      "item": "1 Refused by name (unknown value)",
+      "file": "solver-cpu/src/lk-solver.ts",
+      "problem": "An explicit null for steppingMode, relaxationMode or boundaryZeroCrossing reads as absent and gives the default (1240-1242), as every other constructor option does with ??; lk-oracle-modes.test.ts:255-260 pins it. The protocol refuses 'an unknown value' without saying whether null is one. modeRecord() then reports the default the solver runs, so no record can disagree with the run.",
+      "fix": "Record the reading (null reads as absent) in the plan, or refuse null by name if the stricter reading is wanted."
+    },
+    {
+      "severity": "note",
+      "item": "1 Default bytes (Rule 7)",
+      "file": "solver-cpu/src/lk-solver.ts",
+      "problem": "The event update's doc comment at 3157 writes 'One plus four EPSILON', a Greek letter name standing alone in a comment where the code means Number.EPSILON. lint:rule7 passes (prose is reviewer territory), and the pre-existing comment at 347 uses the same shorthand. Harmless.",
+      "fix": "Write 'one plus four Number.EPSILON' when the file is next touched."
+    }
+  ],
+  "executed": [
+    "git -C <worktree> diff --stat / --name-status 1fa4b6b 0404235 over solver-cpu/src, core, solver-gpu, runner/src, vitest.config.ts, tsconfig.json, runner/test/suite-integrity.test.ts, operator.ts, index.ts, gg-solver.ts, solver-cpu/test, runner/test and verification; git show --name-status of 218f0e0, 1e8e876, a59f362, 89fe9b8, 02f1cf1 and 0404235",
+    "Read the whole lk-solver.ts diff 1fa4b6b..0404235 (all nine removed lines accounted for) and, in the new file, the constructor's two branches, the refusal helper, the restore path, modeRecord, both exports, applyTimelineEnvironment, relaxField, sweep and sweepAggregate, advanceSurface, advanceSurfaceUpdate, advanceEventUpdate's returns and boundaryState",
+    "Read runner/test/oracle-modes-route.test.ts whole and solver-cpu/test/lk-oracle-modes.test.ts cases 1, 2, 3, 6 and 7 assertion by assertion, plus case 4 and case 5's restart cases",
+    "sha256 of core/src/libbrecht.ts at 1fa4b6b, at 0404235 and in the tree: d18d30868a20424cacc49f89e8a417583e2aa60e876c9bc775db66529bdacb38 each time",
+    "sha256 of the registered WP3 protocol section (from its heading to the WP4 heading) at 1fa4b6b and 0404235: 52f7051fc0fd83f58535002d89da0e3d1af0a84a1b7f4f667b8f9f0db222ea9b both",
+    "git grep at 0404235: the three mode names in runner/src (none); the three snapshot names in verification/known-answer and verification/oracle-modes (none); encodeLKCheckpoint in the WP3 test files (only the route test's name list); restoreDiscovery callers; assignments to the three fields; hook names in the harness; readers of cflFillField and of the extrapolation time",
+    "Scripted check that every private member in map-code.md section 15.3 is still declared in the new solver",
+    "node scripts/lint-rule7.mjs --file solver-cpu/src/lk-solver.ts solver-cpu/test/lk-oracle-modes.test.ts runner/test/oracle-modes-route.test.ts: rule7 clean (3 files scanned)",
+    "npx vitest run runner/test/phase10-c0v-moving-static-reference.test.ts at HEAD 0404235 with the solver and runner inputs clean: 10/10 passed (scratchpad/wp3-author-check/item1/c0v-run.log)",
+    "npx vitest run runner/test/oracle-modes-route.test.ts at 0404235 with runner/src and both harness directories clean: 3/3 passed (scratchpad/wp3-author-check/item1/route-run.log)"
+  ],
+  "notChecked": "Exact npm test and npm run typecheck were not run, by instruction; the builders' logs report typecheck exit 0, not reproduced here. solver-cpu/test/lk-oracle-modes.test.ts was read, not executed; the builders' 09:30 focused run of the eight files reports 221/221, not reproduced. lk-solver.test.ts:677-692 and the R26 tests were not executed; they are unmodified, and guard order and dispatch were checked by reading. Outside this slice or not yet producible: case 5's Anderson replay and item 2's numerics, the role tuple of each refuseUnnamedMix call (item 7), the known-answer harness changes beyond the fields they record (item 5), and the results page that must say restored runs claim no resumed equality."
+}
