@@ -1,0 +1,16 @@
+8 basal | perfect-absorber field (draft): closest of its iterates 1-2 to any zero-start iterate 6.71e-5 sigma_inf (cand 1 ~ zero 0); converged in 7 steps; agreement with u = 0 1.03e-13
+8 basal | constant arm at alphaHK(sigma_inf): closest of its iterates 1-2 to any zero-start iterate 9.81e-3 sigma_inf (cand 2 ~ zero 1); converged in 7 steps; agreement with u = 0 3.45e-13
+8 basal | u = -sigma_inf/2: closest of its iterates 1-2 to any zero-start iterate 2.12e-3 sigma_inf (cand 2 ~ zero 3); converged in 6 steps; agreement with u = 0 1.65e-12
+8 basal | u = +sigma_inf: closest of its iterates 1-2 to any zero-start iterate 1.71e-2 sigma_inf (cand 2 ~ zero 1); converged in 7 steps; agreement with u = 0 6.73e-14
+8 prism | perfect-absorber field (draft): closest of its iterates 1-2 to any zero-start iterate 9.21e-3 sigma_inf (cand 2 ~ zero 2); converged in 6 steps; agreement with u = 0 1.08e-11
+8 prism | constant arm at alphaHK(sigma_inf): closest of its iterates 1-2 to any zero-start iterate 4.59e-4 sigma_inf (cand 2 ~ zero 2); converged in 5 steps; agreement with u = 0 1.94e-11
+8 prism | u = -sigma_inf/2: closest of its iterates 1-2 to any zero-start iterate 4.73e-4 sigma_inf (cand 2 ~ zero 3); converged in 5 steps; agreement with u = 0 1.55e-11
+8 prism | u = +sigma_inf: closest of its iterates 1-2 to any zero-start iterate 1.13e-3 sigma_inf (cand 2 ~ zero 2); converged in 5 steps; agreement with u = 0 2.88e-13
+32 basal | perfect-absorber field (draft): closest of its iterates 1-2 to any zero-start iterate 1.96e-4 sigma_inf (cand 1 ~ zero 0); converged in 7 steps; agreement with u = 0 2.14e-12
+32 basal | constant arm at alphaHK(sigma_inf): closest of its iterates 1-2 to any zero-start iterate 6.11e-3 sigma_inf (cand 2 ~ zero 1); converged in 7 steps; agreement with u = 0 2.18e-12
+32 basal | u = -sigma_inf/2: closest of its iterates 1-2 to any zero-start iterate 2.13e-3 sigma_inf (cand 2 ~ zero 3); converged in 6 steps; agreement with u = 0 5.56e-12
+32 basal | u = +sigma_inf: closest of its iterates 1-2 to any zero-start iterate 2.02e-2 sigma_inf (cand 2 ~ zero 1); converged in 7 steps; agreement with u = 0 2.54e-12
+32 prism | perfect-absorber field (draft): closest of its iterates 1-2 to any zero-start iterate 8.31e-4 sigma_inf (cand 2 ~ zero 1); converged in 7 steps; agreement with u = 0 9.40e-12
+32 prism | constant arm at alphaHK(sigma_inf): closest of its iterates 1-2 to any zero-start iterate 1.87e-2 sigma_inf (cand 2 ~ zero 2); converged in 6 steps; agreement with u = 0 6.02e-12
+32 prism | u = -sigma_inf/2: closest of its iterates 1-2 to any zero-start iterate 2.28e-3 sigma_inf (cand 2 ~ zero 3); converged in 6 steps; agreement with u = 0 1.14e-11
+32 prism | u = +sigma_inf: closest of its iterates 1-2 to any zero-start iterate 1.98e-3 sigma_inf (cand 2 ~ zero 2); converged in 6 steps; agreement with u = 0 5.86e-13

@@ -1,0 +1,43 @@
+STATIC (5.6 um sphere, -15 C, 101325 Pa, sigma_inf 0.01, monopole at 200 R; error = solver total / reference - 1)
+n  facet | ref s        alphaHK(s)  kin.share | NONLINEAR err   x n     | CONST@ref err  | NL-CONST | s_f spread  aHK max/min | solves PCG its wall s | ctl sigma_P  ctl F=1   ctl sigma_inf  absorber
+ 8 basal | 0.006145766  0.016002  0.6146    |  -0.1960%  -0.0157 |  -0.0471%      | -0.1489% |   +3.43%   1.1525      |  6    298  0.04 |  +2.933%   +5.067%   +95.533%  +159.737%
+ 8 prism | 0.001164051  0.19368  0.1164    |  -0.0632%  -0.0051 |  -0.1935%      | +0.1304% |  +17.96%   1.3440      |  6    234  0.02 |  +2.655%   +0.946%    +9.744%   +13.297%
+16 basal | 0.006157522  0.016129  0.6158    |  -0.1381%  -0.0221 |  -0.0360%      | -0.1021% |   +2.83%   1.1241      |  6    372  0.04 |  +1.397%   +5.460%   +95.653%  +160.578%
+16 prism | 0.001169468  0.19516  0.1169    |  -0.0496%  -0.0079 |  -0.1407%      | +0.0912% |  +18.39%   1.3536      |  6    321  0.04 |  +1.375%   +1.022%    +9.780%   +13.387%
+20 basal | 0.006159110  0.016146  0.6159    |  -0.0604%  -0.0121 |  +0.0945%      | -0.1549% |   +2.66%   1.1164      |  7    401  0.06 |  +1.164%   +5.537%   +95.810%  +160.761%
+20 prism | 0.001170202  0.19536  0.1170    |  -0.0148%  -0.0030 |  -0.0840%      | +0.0693% |  +17.80%   1.3445      |  6    342  0.05 |  +1.137%   +1.048%    +9.817%   +13.429%
+32 basal | 0.006160467  0.016160  0.6160    |  -0.0423%  -0.0135 |  +0.1204%      | -0.1627% |   +1.88%   1.0805      |  7    517  0.11 |  +0.719%   +5.602%   +95.856%  +160.683%
+32 prism | 0.001170830  0.19553  0.1171    |  -0.0519%  -0.0166 |  -0.0808%      | +0.0289% |  +15.41%   1.2807      |  6    429  0.09 |  +0.671%   +1.020%    +9.769%   +13.363%
+40 basal | 0.006162272  0.016180  0.6162    |  -0.0610%  -0.0244 |  +0.0540%      | -0.1150% |   +1.59%   1.0680      |  7    550  0.16 |  +0.546%   +5.661%   +95.818%  +160.693%
+40 prism | 0.001171665  0.19576  0.1172    |  -0.0710%  -0.0284 |  -0.0892%      | +0.0182% |  +13.32%   1.2425      |  6    473  0.13 |  +0.507%   +1.011%    +9.749%   +13.325%
+
+STATIC convergence: final scaled (outer test 1e-12), 1-norm uptake bound, balance; second start (absorber field) uptake agreement; loose design (1e-11) and exact-inner variants
+ 8 basal | scaled 3.06e-13  bound 5.90e-11  balance 1.57e-12 | 2nd start 7 solves 351 its agree 6.44e-15 | loose 6 solves 296 its agree 4.55e-14 | exact-inner 5 solves 437 its
+ 8 prism | scaled 4.53e-13  bound 1.82e-10  balance 1.25e-11 | 2nd start 6 solves 276 its agree 1.10e-12 | loose 5 solves 228 its agree 1.18e-11 | exact-inner 5 solves 351 its
+16 basal | scaled 9.28e-13  bound 1.59e-10  balance 4.34e-12 | 2nd start 8 solves 441 its agree 6.06e-14 | loose 6 solves 372 its agree 0.00e+0 | exact-inner 5 solves 552 its
+16 prism | scaled 4.63e-13  bound 1.96e-10  balance 2.11e-11 | 2nd start 7 solves 370 its agree 1.85e-12 | loose 6 solves 298 its agree 1.32e-11 | exact-inner 5 solves 490 its
+20 basal | scaled 4.39e-13  bound 9.62e-11  balance 2.08e-12 | 2nd start 8 solves 471 its agree 3.93e-14 | loose 6 solves 390 its agree 6.45e-13 | exact-inner 5 solves 602 its
+20 prism | scaled 4.78e-13  bound 2.18e-10  balance 2.37e-11 | 2nd start 7 solves 409 its agree 4.35e-13 | loose 6 solves 333 its agree 1.80e-12 | exact-inner 5 solves 535 its
+32 basal | scaled 3.61e-13  bound 2.54e-10  balance 1.23e-11 | 2nd start 8 solves 604 its agree 9.55e-13 | loose 6 solves 469 its agree 6.01e-12 | exact-inner 6 solves 746 its
+32 prism | scaled 4.42e-13  bound 3.64e-10  balance 1.38e-11 | 2nd start 7 solves 511 its agree 5.05e-13 | loose 6 solves 414 its agree 1.68e-13 | exact-inner 5 solves 664 its
+40 basal | scaled 4.68e-13  bound 4.15e-10  balance 1.20e-11 | 2nd start 8 solves 664 its agree 1.53e-13 | loose 6 solves 493 its agree 9.11e-12 | exact-inner 6 solves 873 its
+40 prism | scaled 4.63e-13  bound 5.46e-10  balance 1.59e-11 | 2nd start 7 solves 581 its agree 2.47e-13 | loose 6 solves 462 its agree 1.25e-12 | exact-inner 5 solves 759 its
+
+GROWTH to 1.5 R0 (time-to-size error = solver / reference - 1)
+n  facet | NONLINEAR err  x n     events solves PCG its  max/event  maxScaled  maxBound   ledger     partial  compact  uptake ratio mean (min..max) wall s | CONST(alphaHK at 1.25 R0) err  x n    | NL-CONST
+ 8 basal |  +5.1968%  0.4157     58    237    12602  6/336  8.93e-13  1.64e-10  0.0e+0  0.413  true (12/12, 0)  1.000560 (0.9978..1.0075)  1.3 | +6.4454% a 0.013921  0.5156  (0.7 s) | -1.2486%
+          reference t 165.924697664 s, s(R0) 0.006145766, s(1.5 R0) 0.005787034; GL64 vs substitution 2.00e-15, GL32 vs GL64 4.44e-16; restarts 0, damped steps 0
+ 8 prism |  +4.0102%  0.3208     59    254    11924  6/279  5.00e-13  8.30e-10  5.1e-16  0.295  true (11/11, 0)  1.007663 (0.9999..1.0201)  1.4 | +4.7317% a 0.16931  0.3785  (0.6 s) | -0.7215%
+          reference t 75.4225012419 s, s(R0) 0.001164051, s(1.5 R0) 0.001011397; GL64 vs substitution -1.33e-15, GL32 vs GL64 2.22e-16; restarts 0, damped steps 0
+16 basal |  +2.5615%  0.4098    243    983    62109  7/435  6.05e-13  2.42e-10  -2.6e-15  0.339  true (24/24, 0)  1.000213 (0.9986..1.0179)  12.3 | +3.1524% a 0.014034  0.5044  (5.8 s) | -0.5910%
+          reference t 162.165331186 s, s(R0) 0.006157522, s(1.5 R0) 0.005798048; GL64 vs substitution 1.11e-15, GL32 vs GL64 6.66e-16; restarts 7, damped steps 0
+16 prism |  +1.9400%  0.3104    238    987    57421  6/366  8.15e-13  6.02e-10  -3.2e-15  0.440  true (22/22, 0)  1.004134 (0.9999..1.0118)  10.7 | +2.3787% a 0.17065  0.3806  (5.6 s) | -0.4386%
+          reference t 73.5467474359 s, s(R0) 0.001169468, s(1.5 R0) 0.001015745; GL64 vs substitution -3.33e-16, GL32 vs GL64 6.66e-16; restarts 0, damped steps 0
+32 basal |  +1.2549%  0.4016    985   3957   338465  7/614  9.69e-13  7.76e-10  4.8e-15  0.345  true (48/48, 0)  1.000075 (0.9991..1.0091)  122.3 | +1.5293% a 0.014063  0.4894  (66.0 s) | -0.2744%
+          reference t 161.238321430 s, s(R0) 0.006160467, s(1.5 R0) 0.005800808; GL64 vs substitution 1.11e-15, GL32 vs GL64 4.44e-16; restarts 278, damped steps 0
+32 prism |  +0.9273%  0.2967    976   3924   297843  6/518  9.99e-13  1.12e-9  5.3e-15  0.462  true (44/45, 0)  1.002018 (0.9996..1.0069)  109.8 | +1.1532% a 0.17099  0.3690  (62.1 s) | -0.2259%
+          reference t 73.0847417429 s, s(R0) 0.001170830, s(1.5 R0) 0.001016838; GL64 vs substitution 1.55e-15, GL32 vs GL64 6.66e-16; restarts 22, damped steps 0
+32 basal design D (outer 1e-12, inner 0.5x) vs loose (outer 1e-11, inner 0.1x): time rel diff 7.90e-14; solves 3957 vs 3695; PCG its 338465 vs 323920; restarts 278 vs 51; max outer measure 9.69e-13 vs 1.00e-11; max 1-norm bound 7.76e-10 vs 1.73e-9; wall 122.3 vs 110.7 s
+32 prism design D (outer 1e-12, inner 0.5x) vs loose (outer 1e-11, inner 0.1x): time rel diff -1.82e-12; solves 3924 vs 3880; PCG its 297843 vs 284578; restarts 22 vs 1; max outer measure 9.99e-13 vs 8.54e-12; max 1-norm bound 1.12e-9 vs 3.83e-9; wall 109.8 vs 98.4 s
+implementation check growth-8-0.0161-fixed.json: this loop vs growCrystal, constant alphaHK 0.0161: time 162.32706676269984 vs 162.3270667627203 (rel -1.26e-13), events 58 vs 58
+implementation check growth-16-0.1957-fixed.json: this loop vs growCrystal, constant alphaHK 0.1957: time 74.24315131711884 vs 74.2431513172182 (rel -1.34e-12), events 243 vs 243

@@ -1,0 +1,18 @@
+{
+ "kind": "constant",
+ "n": 32,
+ "facet": "basal",
+ "alphaHK": 0.014063103467040677,
+ "status": "reached",
+ "timeToTargetS": 163.80036837089818,
+ "reference": {
+  "tRefS": 161.3331591344453,
+  "quadratureRelDiff": -3.3306690738754696e-16
+ },
+ "error": 0.015292635746361638,
+ "errorTimesN": 0.4893643438835724,
+ "events": 983,
+ "itsTotal": 184566,
+ "ledgerImbalanceOverStart": 7.4691471875067e-15,
+ "wallS": 66.0153321
+}

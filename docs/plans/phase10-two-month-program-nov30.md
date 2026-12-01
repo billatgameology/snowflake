@@ -143,6 +143,9 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F31 | In that record's test (iii) the exact-4.375 s event-stepping run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth | 70% | WP3 | open |
 | F32 | In G3 accelerated and plain fields agree within 1e-6 of `sigmaInfinity` at every matched tick | 85% | WP3, G3 | open |
 | F33 | With that record's zero-crossing completion on, all three retained failure checkpoints complete the failing relaxation and the next cycle, every check passing | 85% | WP3 | open |
+| F34 | The four held-out static V1b spheres, `v1bhs-24` and `v1bhs-48` at both facets, are each within 0.25% of their reference | 85% | WP4 | open |
+| F35 | `v1bhg-24-basal` reads +1.55% to +1.85% and `v1bhg-24-prism` +1.10% to +1.40% | 70% | WP4 | open |
+| F36 | Every Newton solve of the six held-out V1b rows meets the outer test within 10 Newton steps | 85% | WP4 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -224,6 +227,15 @@ is marked on the record's test named in the table above, by that test's own pass
 protocol the record requires is committed. F32's basis is an estimate, not a measurement. If
 decision 0065 is rejected, F30–F33 close as not tested; if only its item 8 is declined, F33 closes
 as not tested.
+
+**Marking rules for F34–F36, fixed 2026-12-01 with the
+[WP4 V1b protocol](#wp4-v1b-protocol-registered-2026-12-01-before-any-v1b-code), before any V1b
+code.** The design probe ran every V1b row but the six held-out ones (four static, two growing),
+and the challengers reran some of the probed rows; F34 and F35 cover the held-out rows' errors and
+F36 their Newton step counts. A forecast hits only when every clause holds on every row it names,
+counting a row only when every solve it reports converged; otherwise it misses, with the count of
+clauses inside. Bounds are inclusive and errors unrounded. If the maker holds the 32-cell reading or
+the item 3 amendment, F34–F36 close as not tested.
 
 ### Budget and limits
 
@@ -949,7 +961,9 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       its own registration; exact `npm.cmd test` at `b473de1` passed (274 files, 3,375 tests, 23
       skipped), the receipt for the module-replacement controls. One non-author review on Claude
       Sonnet 5.5 found no blocker; its corrections are applied on the results page and here. V1b
-      and the table's row for it remain to do.
+      and the table's row for it remain to do. The
+      [V1b protocol](#wp4-v1b-protocol-registered-2026-12-01-before-any-v1b-code) is registered
+      (2026-12-01) below the V1–V3 protocol, before any V1b code.
 - [ ] V4 faceted column at -5 C with M1 at cells of 0.4, 0.2, 0.1 and 0.05 µm. Check: length,
       radius and hollow depth at a fixed time; converged if the two finest differ by under 5%.
 - [ ] V5 compact prism at the oracle's cell size against the 3D oracle. Check: mass growth within
@@ -1149,6 +1163,98 @@ npm.cmd test
 
 `rows` and `walks` never overwrite a finished file. Rows, references and table are separate steps, so none supplies both sides of its comparison (Rule 9, as in WP1); the table recomputes every reference, error, mark, forecast and agreement. Exact `npm.cmd test` runs at the stable checkpoint before the results commit (Rule 6); one non-author review follows before G4. The probe folder holds byte for byte, as labelled scratch prototypes, the author's eight scripts and reader 3's three boundary-element scripts (`reader3-*`) with `probe-output.txt` (sha256 `c83b37fa…`; its line 143, a timing line, comes from a command not kept, and its numbers repeat line 142), and the reviews' four with `review-reruns-output.txt` (`9f08cd8b…`). None uses `Math.random` or a Rule 7 name: checked on all seventeen with the lint's matcher, since `lint:rule7` itself skips `.mts` and `.txt`. They are pinned in the protocol commit, which runs `lint:rule7` and evidence integrity.
 
+#### WP4 V1b protocol (registered 2026-12-01, before any V1b code)
+
+V1b runs under item 6's 32-cell reading of the V1–V3 protocol, the agent's reading of decision 0063 item 3's "closed-form transport checks pass before any Libbrecht kinetics run in it"; the maker has not confirmed it. It rests on two readings the maker can hold: the 32-cell reading itself, and the 2026-12-01 amendment of item 3, without which V1 and V2 are unmet and the reading fails ([results](../../evidence/phase10-axisymmetric-v1/README.md)). V1 growing at 16 cells stays unmet, F8 stays a miss and G4's V1–V3 reading is unchanged: V1b is not V1–V3 evidence, and no V1b result alters either. If the maker holds either reading, no V1b row is run or cited, the `uniform-facet` path is removed or left unreachable from `steady.ts` and `growth.ts`, and F34–F36 close as not tested; the agent takes that risk by building before the answer.
+
+A scratch design probe ran every row below except the six held-out ones, and three read-only challengers reran parts of it under this design. Both are committed with this registration in [`evidence/phase10-axisymmetric-v1b/`](../../evidence/phase10-axisymmetric-v1b/) (`probe/`, start with `summary.txt`; `challenge/`); their numbers are probe values, not solver results. Everything here is numerics verification and development evidence. The solver and the reference share the surface balance and core's identity `D c_sat = C_ICE vKin X0`, so agreement tests the solver's discretization of that balance, not the balance, the identity, the M1 law, ice growth or any measurement. No validation claim, no test hook.
+
+**1. Package and repository.**
+
+- A third named arm, `uniform-facet` (`facet` `basal` or `prism`, `set` `M1`), recorded in every result: every crystal face takes core's `alphaHK(facet, T, s, set)` at its own surface value `s`. Kinetics come from `core/src/libbrecht.ts` unchanged (`d18d3086…`). M1 is core's frozen set; its source-currency check is in [`research/phase10-wp2-source-currency.md`](../../research/phase10-wp2-source-currency.md) (arXiv 2306.13087v1 read whole, nothing superseding found as of 2026-11-29; Rule 12), and V1b freezes no new parameter.
+- `solver-axi/src`: the closure and its Jacobian coefficient in `kinetics.ts`; an operator built from per-cell crystal conductances in `operator.ts`; a new `newton.ts` with the outer iteration; a second conjugate-gradient entry in `pcg.ts` that stops on the targets of item 3 below (`solvePcg` and its tests unchanged); `steady.ts` and `growth.ts` send `uniform-facet` to the Newton path and every other arm down today's path. The source still imports only `@vcc/core` and its own files.
+- Harness `verification/axisymmetric/`: the V1b roster in `cases.ts`, its references in `references.ts`, the harness's own copy of the closure in `checks.ts` (core's `alphaHK`, its own bisection, the solver's order of arithmetic), a V1b table in `table.ts`, and `--set v1b` for `rows` and `table` in `main.ts`. Under it `rows` writes the V1b roster to its own directory, and `table` takes `--regression <dir>` (check 11) and no `--references`, since V1b has no walks. The V1–V3 commands and their flags are unchanged.
+- Tests in `solver-axi/test/`: a new `newton.test.ts`; two controls added to `negative-controls.test.ts` (item 8); harness tests, among them that with `alphaHK` held constant the V1b static reference equals the harness's `sphericalAnalytic`-based capacitance and the V1b growth quadrature equals item 5's closed form, each within 1e-12. The one root change is `runner/test/suite-integrity.test.ts`'s `solver-axi` floor, 7 to 8.
+- Nothing else in the repository changes. The existing arms keep their bytes (check 11).
+- Rows go to the ignored `out/phase10-axisymmetric-v1b/`; table, row records, logs, receipt, review and results page to `evidence/phase10-axisymmetric-v1b/`, pinned in `evidence/MANIFEST.json`. The fields stay in `out/` with their digests in the row records.
+
+**2. Discretization.** Item 2 unchanged except the crystal faces under `uniform-facet`. A boundary cell `P` with value `sigma_P` has surface value `s_P` solving
+
+`(sigma_P - s)/(h/2) = alphaHK(facet, T, s) s / (F X0)`
+
+on `[0, sigma_P]`: continuity of the diffusive flux over the half cell and the kinetic flux per exposed face area, `C_ICE vKin alphaHK s / F`, using `D c_sat = C_ICE vKin X0`. The left side falls and the right side rises in `s`, so bisection finds the root, to adjacent doubles, keeping the end with the smaller residual. Every crystal face of `P` shares `s_P` (same `sigma_P`, `h/2` and `F`) and has `G = D A / (h/2 + F X0 / alphaHK(facet, T, s_P))`; uptake is `c_sat G sigma_P`, as in item 2. With `sigma_P <= 0`, `s_P = 0` and the face carries nothing. For a constant coefficient this is item 2's closure bit for bit (probe: 0 differing operator entries at 8, 16 and 32 cells).
+
+**3. Solver.** Newton on `u` with the closure eliminated. Per boundary cell, `Q_P(u) = (u_P + sigma_inf) sum_f G_f(s_P)` and `J_P = sum_f D A / (h/2 + F X0 / phi'(s_P))`, with `phi'(s) = alphaHK(s) (1 + sigma0/s)` the derivative of `s alphaHK(s)`, `sigma0` the facet's M1 value at T, and `J_P = 0` wherever `alphaHK(facet, T, s_P) = 0` (including `sigma_P <= 0`).
+
+- *Outer test.* At the current field, rebuild the operator `A_G`, `b_G` from the closure. Converged when `||D_G^-1 (b_G - A_G u)||_2 <= 1e-11 ||D_G^-1 b_G||_2`, `D_G` the diagonal of `A_G`, and `|inflow - uptake| <= 1e-9 uptake`. That residual is the nonlinear residual itself.
+- *Newton step.* Solve `(T + diag J) u_new = J u - Q(u)` on boundary cells (the rest of the right side as in `b_G`), `T` the transport and outer part of `A_G`, by IC(0) conjugate gradients from `u`. Stop when `||D_G^-1 (b_J - A_J x)||_2 <= max(1e-12, 1e-3 m) ||D_G^-1 b_G||_2` and `|sum(b_J - A_J x)| <= max(1e-9, 1e-3 beta) U`, where `m` and `beta` are the current outer measure and balance and `U` the uptake at `u` in the matrix's units (the second is the linearized balance). Both are recomputed from the matrix, and as `solvePcg` does the solve restarts from the recomputed residual when the recurrence meets the targets and the recomputed test does not. At `x = u` the two quantities are the outer residual's own, so the solve returns at once only when `m <= 1e-12` and `beta <= 1e-9`, where the outer test already holds; without the balance clause an iterate with `m <= 1e-12` and `beta` above 1e-9 would repeat itself. The relative terms keep early steps from demanding the final balance.
+- *Full steps, no damping.* `s alphaHK(s)` is convex for M1's `exp(-sigma0/s)`, so each `Q_P` is nondecreasing and convex in `sigma_P` and `T u + Q(u)` is a convex M-function; undamped Newton then converges from any start, from above after the first step (Ortega and Rheinboldt 1970, §13.3, for exact steps). No probe or challenger run needed damping.
+- *Failures.* An inner solve at 20,000 iterations ends in `pcg-iteration-limit`; 50 Newton steps without the outer test, in `newton-step-limit`. A `uniform-facet` solve whose vapor region has a cell or pocket with no path to an outer face is refused as `enclosed-vapor` before it starts, because there `J` and `G` vanish as the vapor depletes and the matrix turns singular. Tolerances never change.
+- *Starts.* Static rows from `u = 0` and, for check 5, from the converged field of the constant arm at `alphaHK(facet, T, sigma_inf)` on the same body, which lies below the solution with coefficients that are not negligible. From `u = -sigma_inf` every coefficient is zero and Newton's first step returns exactly to `u = 0`. From the perfect-absorber field the basal coefficients are 9e-153 to 3e-16 at 8 to 32 cells, and the first step lands within 2e-4 `sigma_inf` of `u = 0` (prism at 32 cells: 4.3e-3), so it repeats that start. A growing row solves its first event from `u = 0` and every later one warm from the previous event's field.
+- *Reported.* Newton steps, inner iterations and restarts, the final outer measure and balance, uptake, and `||b_G - A_G u||_1` over the uptake. That ratio bounds the uptake's relative error from the exact discrete solution, up to the rounding of its float64 evaluation: the residual is `-J-bar (u - u*)` with `J-bar = T + diag j`, `j` the per-cell secant slopes of `Q`, a symmetric nonsingular M-matrix; the uptake error is `-w^T` times the residual with `w = J-bar^-1 j = 1 - J-bar^-1 g_out`, `g_out` the outer conductances, so `0 <= w <= 1`.
+- *Growth* is item 3's event stepping unchanged, with each event's field from this solver.
+
+**4. Roster.** -15 C, 101325 Pa, `sigma_inf` 0.01, the 5.6 µm sphere of V1, M1, monopole at `200 R_c`, item 2's grid (sized for the end radius in growth). Facets `basal` and `prism`.
+
+- *Static* (`v1bs-<n>-<facet>`): 8, 16 and 32 cells per radius.
+- *Held out, static* (`v1bhs-<n>-<facet>`): 24 and 48 cells.
+- *Growing* (`v1bg-<n>-<facet>`): 8, 16 and 32 cells, to 1.5 times the start radius.
+- *Held out, growing* (`v1bhg-24-<facet>`): 24 cells.
+- *Controls* (`v1bc-sinf-32-<facet>`): the 32-cell static sphere with the constant arm at `alphaHK(facet, T, sigma_inf)`, read against the V1b reference.
+
+Twenty rows. Admitted pairing as item 4: the monopole at `200 R_c` with free space, exact for a centred sphere.
+
+**5. References.**
+
+- *Static.* The sphere of the filled volume, `R_eq`; `s*` solves `s (1 + (R_eq/X0) alphaHK(facet, T, s)) = sigma_inf` by bisection on `[0, sigma_inf]` to adjacent doubles; the total in item 5's capacitance unit is `R_eq (sigma_inf - s*) / sigma_inf`. For a constant coefficient this equals `R/(1 + X0/(alphaHK R))`, which the harness's `sphereFreeSpaceCapacitance` gets from `sphericalAnalytic`'s velocity.
+- *Growing.* `t(1.5 R0) = integral from R0 to 1.5 R0 of dR / v(R)`, `v = vKin alphaHK(s(R)) s(R)` with `s(R)` from the same equation, by 64-point Gauss–Legendre in `R`; a second quadrature by substitution in `s` must agree within 1e-12 (check 10). `R0` and the solver's mass-equivalent radius as item 5.
+
+**6. Marks.** Error = solver total / reference - 1, unrounded; bounds inclusive.
+
+- `v1bs-32-basal`, `v1bs-32-prism`, `v1bg-32-basal`, `v1bg-32-prism`: |error| <= 0.02, the growing spheres compact by item 6's rule. Other rows are reported only.
+- V1b is met when the four marked rows are, every check passes on every row and every control fails; a row that does not converge or is refused leaves it unmet. A miss is recorded with its number and cause; nothing is tuned. An implementation error is fixed and re-run, both runs reported.
+- The probe already reads the four marked rows inside 2% (static -0.0423% and -0.0519%, growing +1.2549% and +0.9273%), so the marks check the committed solver against the probe's expectation; they are not a new measurement.
+- At -15 C, 5.6 µm and `sigma_inf` 0.01 kinetics carry 62% of the basal resistance and 12% of the prism's (probe kinetic share 0.616 and 0.117 at 32 cells). The prism arm is nearly diffusion-limited: its marks see an error in the kinetic resistance only above about 17% of it, its `sigma_inf` control (+9.769%) and its closure control (item 8) are its sensitivity witnesses, and the basal arm carries the weight of the kinetic coupling.
+
+**7. Probe agreement and forecasts.** The probe ran every row but the six held-out ones. There the solver must match it within 0.1 percentage points, an implementation check; a larger difference is diagnosed before the table is read, both values reported. Forecasts cover only the held-out rows. One hits only when every clause holds on every row it names, counting a row only when every solve it reports converged; otherwise it misses, with the count of clauses inside.
+
+| # | Forecast | Conf. | Basis |
+|---|---|---|---|
+| F34 | `v1bhs-24` and `v1bhs-48`, both facets, each within 0.25% | 85% | probe static rows at 8 to 40 cells: -0.0148% to -0.1960% |
+| F35 | `v1bhg-24-basal` +1.55% to +1.85% and `v1bhg-24-prism` +1.10% to +1.40% | 70% | probe error times cells per radius 0.416, 0.410, 0.402 (basal) and 0.321, 0.310, 0.297 (prism) at 8, 16, 32 |
+| F36 | Every Newton solve of the six held-out rows (both starts of `v1bhs-24` and `v1bhs-48`, every event of `v1bhg-24`; both facets) meets the outer test within 10 Newton steps | 85% | challenger reruns under this design without the inner balance clause, on the probed rows: at most 6 steps from `u = 0`, 7 from the constant-arm start, 6 per growth event |
+
+**8. Checks and controls.** Recomputed from public state; the V1b table refuses to assemble while any registered row or check result is missing. Checks keep item 8's numbers; check 6 is V3's and does not apply.
+
+1. Volumes and face areas as item 8.
+2. The operator at the converged field is symmetric with item 2's signs; row sums equal the crystal plus outer conductances.
+3. The outer test holds, recomputed with the harness's copy (its closure from core's `alphaHK` and its own bisection, in the solver's order of arithmetic as item 8's copy keeps it, so that a measure near 1e-11 reads what the solver read); reported and recomputed uptake agree to 1e-10 relative; the one-norm bound is recomputed and reported. A growing row's earlier solves are read from its record.
+4. *Independent.* On static rows the far-field fit of item 8, within 1%.
+5. The two starts agree in uptake to 1e-9 relative.
+7. Area factor as item 8.
+8. The growth ledger as item 8.
+9. The import-boundary test, unchanged.
+10. The two growth-time quadratures agree within 1e-12 relative, and the reference `s*` changes sign of its equation's residual across adjacent doubles.
+11. After the V1b code, `rows` without `--set` writes the 46 V1–V3 rows to `out/phase10-axisymmetric-v1b/v1v3-regression`; the V1b table reads that directory and refuses to assemble unless all 46 are present and each `field.sha256` equals the one in `evidence/phase10-axisymmetric-v1/rows/`.
+
+Controls, each executed (lesson B1; AGENTS.md Rules 6 and 9), with Rule 14A's case:
+
+- The two `v1bc-sinf-32` rows must fail beyond 2% against the V1b reference (probe +95.856% basal, +9.769% prism). They show the mark sees a closure that reads the far-field value instead of the surface value, which V1's constant-coefficient controls cannot; one row each.
+- The area factor fixed at one under `uniform-facet` basal at 32 cells, by module replacement in `negative-controls.test.ts`, must fail beyond 2% (probe +5.602%): the area factor dropped from the nonlinear closure; one test.
+- A closure that reads `alphaHK` at the cell value `sigma_P` in place of `s_P`, by module replacement of `kinetics.ts` in `negative-controls.test.ts`, at 32 cells and both facets, must fail check 3 though its error is inside the mark (challenger: +0.719% and +0.671%; check 3's recomputed outer measure 1.88e-2 and 1.55e-2 against 1e-11). Check 3 is the only check that compares the new closure with an independent copy, and this control shows it can catch an error the mark misses; one test.
+
+**9. Costs.** Probe, not transferable (Rule 11): static rows 0.02 to 0.16 s; growing rows at 32 cells 98 to 122 s, four to twelve probe processes running at once at their start (the 98 and 111 s figures are the reruns under this outer tolerance, with two). Run one after another, the twenty rows are expected to take about six minutes, none near the one-hour rule, so no resume code. The results page records host, Node version, actual concurrency, each row's wall time and the exact commands.
+
+**10. Execution.** The probe and challenge directories are committed and pinned with this registration, before any V1b code. Order: the closure, Newton and their tests; check 11; static rows; growing rows; the table; the results page; one non-author review; exact `npm.cmd test`. The V1b table is committed by Dec 18, WP4's check date.
+
+```text
+npx.cmd vitest run solver-axi/test
+node verification/axisymmetric/main.ts rows --out out/phase10-axisymmetric-v1b/v1v3-regression
+node verification/axisymmetric/main.ts rows --set v1b --out out/phase10-axisymmetric-v1b/rows
+node verification/axisymmetric/main.ts table --set v1b --in out/phase10-axisymmetric-v1b/rows --regression out/phase10-axisymmetric-v1b/v1v3-regression --out out/phase10-axisymmetric-v1b/table.json
+npm.cmd test
+```
+
 ### WP5 — Resolved science on the axisymmetric solver (Dec 28 to Jan 22)
 
 Each comparison starts with a one-page fairness check: does the solver represent what the
@@ -1268,6 +1374,27 @@ experiment did. A comparison that fails is dropped by name, not approximated.
   reported bound. The diagonally scaled residual is registered instead (Plan changes,
   [measurements](../../evidence/phase10-axisymmetric-v1/item3-amendment/)).
 
+- **Four ways to solve V1b's nonlinear closure, two second starts and two controls (WP4 V1b
+  probe and challenge, 2026-12-01, before registration).** Plain Picard, freezing each face's
+  coefficient from the last field, does not converge: on the scalar sphere its map has derivative
+  -1.58 (basal) and -1.44 (prism); on the grid basal falls into a two-cycle at every resolution,
+  and prism creeps down at 8 cells and oscillates or plateaus near 0.5 to 0.6 of its start
+  residual at 16 to 40. Under-relaxed Picard converges, but slowly: 27 to 28 solves at half
+  weight. Newton whose inner solve uses item 3's own relative test stalls at 1.25e-12 to 2.25e-12
+  of the outer measure on the eight static rows it ran (8, 16, 32 and 40 cells): above the 1e-12
+  outer test then probed, though below the registered 1e-11, and a mismatch of scales, not a
+  float64 floor. The registered `solvePcg` cannot be Newton's inner solver, because its balance
+  test reads the Jacobian's diagonal as a crystal conductance. An absolute inner target is
+  unattainable where the coefficients vanish: from the perfect-absorber field basal `alphaHK`
+  spans 9e-153 to 2e-55 at 32 cells. Newton with the inner target on the outer scale is
+  registered. As second starts, `u = -sigma_inf` and the perfect-absorber field both fall back
+  onto the start from `u = 0` after one Newton step; the constant arm's field at
+  `alphaHK(sigma_inf)` is registered. As controls on the mark, the coefficient read at the cell
+  value instead of the surface value is a first-order error (+0.719% and +0.671% at 32 cells,
+  beyond 2% only at 8 cells), and the area factor fixed at one moves the prism arm only +1.020%;
+  the first is registered as check 3's control instead
+  ([probe](../../evidence/phase10-axisymmetric-v1b/probe/),
+  [challenge](../../evidence/phase10-axisymmetric-v1b/challenge/)).
 Append as work proceeds.
 
 ## Plan changes
@@ -1631,6 +1758,39 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     lines 33 to 35). And check 3 on a growing row recomputes only the final solve, since earlier
     events' fields are not published; the text says so and the results page states the limit.
 
+- **2026-12-01, WP4 V1b protocol registered (the agent's).** The
+  [protocol](#wp4-v1b-protocol-registered-2026-12-01-before-any-v1b-code) was drafted by the
+  agent (Claude Opus 5.5) from a scratch design probe by one agent on the same model, which built
+  the nonlinear closure, compared Picard and Newton and ran every row but the held-out ones. Three
+  read-only challengers then worked in one workflow, each given the draft, the probe and the
+  repository but not the author's reasoning. The numerics challenger (Claude Opus 5.5, the
+  author's model) reran this design on the probed static rows from both starts and on the growing
+  rows at 8 to 32 cells, tried four second starts, checked the closure's convexity and the
+  references against an independent integration, and ran both closure controls with check 3
+  recomputed. The rules challenger (Claude Sonnet 5.5) checked authority, the repository rules and
+  consistency with WP4. The fact checker (Claude Sonnet 5.5) traced every number to the probe and
+  every repository statement. All three found no blocker. Their should-fix findings and notes were
+  all applied: a balance clause in the inner stop, so Newton cannot repeat an iterate; a second
+  start that does not fall back onto the first; a control that must fail check 3; a named
+  comparator for check 11; F36 restricted to the held-out rows; the authority statement, the
+  prism arm's diffusion limit and the Rule 12 line; and several counts and wordings. Not run by
+  anyone: the held-out rows, deliberately, and the inner balance clause, added after the
+  challenge. No second pass ran (Rule 14B). Where the protocol reads or changes WP4's text:
+  - *Resolution.* V1b's marks are read at 32 cells per radius under item 6's 32-cell reading; the
+    WP4 line names 16 cells for V1 and none for V1b.
+  - *Reference.* The heat-free kinetic-sphere equation, as recorded with the V1–V3 protocol.
+  - *Closure.* One coefficient per boundary cell at its own surface value, a choice the WP4 line
+    leaves open; the top-terrace rule waits for V4.
+  - *Outer tolerance.* 1e-11 on the nonlinear residual, where item 3 has 1e-12 on the linear one,
+    so that the inner solve sits below it with a margin. The inner solve's attainable scaled
+    residual is 1.30e-13 at worst (the 32-cell basal growth grid), so inner targets of
+    0.5 × 1e-12 and 0.1 × 1e-11 leave margins of 3.8 and 7.7 times, and the nearest-doubles floor
+    of the outer measure is at most 3.2e-14 (margins derived from the probe's `floor-growth.log`).
+    The probe's growth rows ran with a line search that never damped a step.
+  - *Second start.* The constant arm's field at `alphaHK(sigma_inf)`, for the reason item 3 gives.
+  - *Controls.* Two rows and two module replacements, one of them on check 3.
+  - *Held-out rows* at 24 and 48 cells, with forecasts F34–F36.
+  - *Checks.* Item 8's numbers are kept, check 6 does not apply, and checks 10 and 11 are added.
 ## Open questions
 
 For the maker:
@@ -1676,6 +1836,9 @@ For the maker:
   of the 46 rows, so the agent replaced it with the diagonally scaled residual before any
   evidence run (Plan changes). Keep the amendment, or read V1–V3 under the test as first
   registered, where V1 and V2 are unmet and the 32-cell reading fails?
+- WP4 V1b (registered 2026-12-01) runs under the 32-cell reading and the item 3 amendment. If the
+  maker holds either, V1b is not run or cited, its code path is removed or left unreachable, and
+  F34–F36 close as not tested.
 
 For the next session:
 

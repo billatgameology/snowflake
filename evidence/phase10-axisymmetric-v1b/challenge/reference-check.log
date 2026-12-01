@@ -1,0 +1,9 @@
+identity D c_sat / (C_ICE vKin X0) - 1 = 0
+basal R 5.600 um: s* bisection 0.0061619954917340449, Newton 0.0061619954917340449, rel diff 0.00e+0; f(s*) 0.00e+0, f(s*(1-eps)) -1.04e-17, f(s*(1+eps)) 5.20e-18
+basal R 7.000 um: s* bisection 0.0059611093924821536, Newton 0.0059611093924821536, rel diff 0.00e+0; f(s*) 0.00e+0, f(s*(1-eps)) -5.20e-18, f(s*(1+eps)) 1.04e-17
+basal R 8.400 um: s* bisection 0.0058022398955997496, Newton 0.0058022398955997496, rel diff 0.00e+0; f(s*) 1.73e-18, f(s*(1-eps)) -3.47e-18, f(s*(1+eps)) 6.94e-18
+basal growth 5.600 -> 8.400 um: GL64 160.759664969272 s; substitution -1.55e-15; RK4 in time 2000 steps 1.42e-14, 4000 steps -6.24e-14, Richardson -6.75e-14
+prism R 5.600 um: s* bisection 0.0011715371097266540, Newton 0.0011715371097266540, rel diff 0.00e+0; f(s*) -1.73e-18, f(s*(1-eps)) -6.94e-18, f(s*(1+eps)) 5.20e-18
+prism R 7.000 um: s* bisection 0.0010825340372891689, Newton 0.0010825340372891689, rel diff 0.00e+0; f(s*) -1.73e-18, f(s*(1-eps)) -6.94e-18, f(s*(1+eps)) 3.47e-18
+prism R 8.400 um: s* bisection 0.0010174052306282078, Newton 0.0010174052306282076, rel diff -2.22e-16; f(s*) 3.47e-18, f(s*(1-eps)) -5.20e-18, f(s*(1+eps)) 8.67e-18
+prism growth 5.600 -> 8.400 um: GL64 72.8462707117763 s; substitution -1.22e-15; RK4 in time 2000 steps -2.79e-14, 4000 steps 2.66e-14, Richardson 3.04e-14

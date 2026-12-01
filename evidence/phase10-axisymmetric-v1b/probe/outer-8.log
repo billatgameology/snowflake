@@ -1,0 +1,178 @@
+
+=== 8 cells per radius, uniform-facet basal (grid 65 x 65, 12 boundary cells)
+  plain Picard (w = 1), 0.11 s:
+  Picard w 1: converged false, linear solves 12, inner PCG iterations 1224
+    k  0  scaled 1.00e+0  1-norm bound 1.00e+0  balance 1.00e+0  U_half 697654697535.135  dAlpha -  dS -  dU -  inner 98
+    k  1  scaled 3.69e+1  1-norm bound 9.65e+1  balance 9.65e+1  U_half 2393697448.32293  dAlpha 2.21e+2  dS 1.92e+0  dU 2.90e+2  inner 106
+    k  2  scaled 9.72e-1  1-norm bound 9.90e-1  balance 9.90e-1  U_half 657992827982.811  dAlpha 9.95e-1  dS 6.52e-1  dU 9.96e-1  inner 98
+    k  3  scaled 3.02e+1  1-norm bound 7.71e+1  balance 7.71e+1  U_half 2948310360.01447  dAlpha 1.68e+2  dS 1.79e+0  dU 2.22e+2  inner 106
+    k  4  scaled 9.67e-1  1-norm bound 9.87e-1  balance 9.87e-1  U_half 650226066878.475  dAlpha 9.94e-1  dS 6.41e-1  dU 9.95e-1  inner 98
+    k  5  scaled 2.90e+1  1-norm bound 7.37e+1  balance 7.37e+1  U_half 3073385501.99261  dAlpha 1.59e+2  dS 1.77e+0  dU 2.11e+2  inner 106
+    k  6  scaled 9.65e-1  1-norm bound 9.87e-1  balance 9.87e-1  U_half 648514133815.755  dAlpha 9.94e-1  dS 6.39e-1  dU 9.95e-1  inner 98
+    k  7  scaled 2.87e+1  1-norm bound 7.30e+1  balance 7.30e+1  U_half 3101764995.70034  dAlpha 1.57e+2  dS 1.76e+0  dU 2.08e+2  inner 106
+    k  8  scaled 9.65e-1  1-norm bound 9.87e-1  balance 9.87e-1  U_half 648127593031.786  dAlpha 9.94e-1  dS 6.38e-1  dU 9.95e-1  inner 98
+    k  9  scaled 2.87e+1  1-norm bound 7.28e+1  balance 7.28e+1  U_half 3108214301.66724  dAlpha 1.56e+2  dS 1.76e+0  dU 2.08e+2  inner 106
+    k 10  scaled 9.65e-1  1-norm bound 9.87e-1  balance 9.87e-1  U_half 648039847069.942  dAlpha 9.94e-1  dS 6.38e-1  dU 9.95e-1  inner 98
+    k 11  scaled 2.87e+1  1-norm bound 7.28e+1  balance 7.28e+1  U_half 3109680449.86523  dAlpha 1.56e+2  dS 1.76e+0  dU 2.07e+2  inner 106
+    k 12  scaled 9.65e-1  1-norm bound 9.87e-1  balance 9.87e-1  U_half 648019904361.846  dAlpha 9.94e-1  dS 6.38e-1  dU 9.95e-1  inner 0
+  under-relaxed Picard w 0.3: converged true after 56 solves, 3202 PCG iterations, 0.23 s; final scaled 7.30e-12
+    k   0  scaled 1.00e+0  dAlpha -  dU -  inner 98
+    k   1  scaled 6.34e-1  dAlpha 7.91e-1  dU 1.08e+0  inner 99
+    k   2  scaled 3.17e-1  dAlpha 5.71e-1  dU 7.12e-1  inner 98
+    k   3  scaled 1.21e-1  dAlpha 2.62e-1  dU 3.10e-1  inner 96
+    k   4  scaled 3.95e-2  dAlpha 9.14e-2  dU 1.07e-1  inner 95
+    k   5  scaled 1.24e-2  dAlpha 2.85e-2  dU 3.38e-2  inner 93
+    k  10  scaled 6.90e-4  dAlpha 2.43e-4  dU 9.82e-5  inner 85
+    k  20  scaled 1.05e-5  dAlpha 1.75e-6  dU 4.87e-8  inner 69
+    k  30  scaled 1.94e-7  dAlpha 2.32e-8  dU 5.64e-10  inner 58
+    k  40  scaled 3.81e-9  dAlpha 4.14e-10  dU 8.73e-12  inner 46
+    k  50  scaled 7.62e-11  dAlpha 8.57e-12  dU 4.40e-13  inner 5
+    k  56  scaled 7.30e-12  dAlpha 1.36e-12  dU 4.10e-13  inner 0
+  under-relaxed Picard w 0.4: converged true after 38 solves, 2199 PCG iterations, 0.15 s; final scaled 9.98e-12
+    k   0  scaled 1.00e+0  dAlpha -  dU -  inner 98
+    k   1  scaled 4.50e-1  dAlpha 1.35e+0  dU 1.89e+0  inner 98
+    k   2  scaled 7.89e-2  dAlpha 5.79e-1  dU 7.02e-1  inner 96
+    k   3  scaled 9.11e-3  dAlpha 7.90e-2  dU 9.30e-2  inner 92
+    k   4  scaled 4.21e-3  dAlpha 8.53e-3  dU 7.66e-3  inner 90
+    k   5  scaled 2.19e-3  dAlpha 1.61e-3  dU 6.09e-4  inner 85
+    k  10  scaled 9.04e-5  dAlpha 2.99e-5  dU 9.08e-7  inner 75
+    k  20  scaled 2.68e-7  dAlpha 5.05e-8  dU 1.18e-9  inner 59
+    k  30  scaled 9.33e-10  dAlpha 1.69e-10  dU 3.08e-12  inner 38
+    k  38  scaled 9.98e-12  dAlpha 1.80e-12  dU 2.11e-13  inner 0
+  under-relaxed Picard w 0.5: converged true after 28 solves, 1611 PCG iterations, 0.12 s; final scaled 6.87e-12
+    k   0  scaled 1.00e+0  dAlpha -  dU -  inner 98
+    k   1  scaled 1.87e-1  dAlpha 2.30e+0  dU 3.28e+0  inner 97
+    k   2  scaled 3.44e-2  dAlpha 2.63e-1  dU 3.09e-1  inner 94
+    k   3  scaled 4.76e-3  dAlpha 3.53e-2  dU 3.73e-2  inner 91
+    k   4  scaled 1.68e-3  dAlpha 5.89e-3  dU 6.08e-3  inner 88
+    k   5  scaled 4.84e-4  dAlpha 1.15e-3  dU 9.30e-4  inner 84
+    k  10  scaled 7.83e-6  dAlpha 3.28e-6  dU 1.64e-7  inner 69
+    k  20  scaled 3.22e-9  dAlpha 8.62e-10  dU 1.58e-11  inner 46
+    k  28  scaled 6.87e-12  dAlpha 3.10e-12  dU 1.53e-12  inner 0
+  Newton, inner item 3 (1e-12 of its own scaled right side), outer test 1e-12 then 6 more steps, 0.04 s:
+  Newton own: converged false, linear solves 20, inner PCG iterations 425
+    k  0  scaled 1.00e+0  1-norm bound 1.00e+0  balance 1.00e+0  U_half 697654697535.135  dAlpha -  dS -  dU -  inner 97
+    k  1  scaled 3.92e-1  1-norm bound 5.29e-1  balance 5.29e-1  U_half 214792784790.750  dAlpha 1.56e+0  dS 3.34e-1  dU 2.25e+0  inner 95
+    k  2  scaled 4.90e-2  1-norm bound 7.05e-2  balance 7.05e-2  U_half 135859215447.596  dAlpha 4.98e-1  dS 1.08e-1  dU 5.81e-1  inner 91
+    k  3  scaled 5.65e-4  1-norm bound 8.00e-4  balance 8.00e-4  U_half 128925264361.817  dAlpha 4.96e-2  dS 1.17e-2  dU 5.38e-2  inner 84
+    k  4  scaled 7.10e-8  1-norm bound 9.79e-8  balance 9.77e-8  U_half 128850135043.964  dAlpha 5.58e-4  dS 1.33e-4  dU 5.83e-4  inner 58
+    k  5  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 7.06e-8  dS 1.68e-8  dU 7.13e-8  inner 0
+    k  6  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  7  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  8  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  9  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 10  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 11  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 12  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 13  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 14  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 15  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 16  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 17  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 18  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 19  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 20  scaled 2.00e-12  1-norm bound 2.04e-10  balance 1.63e-12  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+  Newton, inner target 0.1 x 1e-12 x ||D_G^-1 b_G|| (outer scale), 0.04 s:
+  Newton outer-scale: converged true, linear solves 11, inner PCG iterations 452
+    k  0  scaled 1.00e+0  1-norm bound 1.00e+0  balance 1.00e+0  U_half 697654697535.135  dAlpha -  dS -  dU -  inner 100
+    k  1  scaled 3.92e-1  1-norm bound 5.29e-1  balance 5.29e-1  U_half 214792784790.750  dAlpha 1.56e+0  dS 3.34e-1  dU 2.25e+0  inner 99
+    k  2  scaled 4.90e-2  1-norm bound 7.05e-2  balance 7.05e-2  U_half 135859215447.597  dAlpha 4.98e-1  dS 1.08e-1  dU 5.81e-1  inner 96
+    k  3  scaled 5.65e-4  1-norm bound 8.00e-4  balance 8.00e-4  U_half 128925264361.814  dAlpha 4.96e-2  dS 1.17e-2  dU 5.38e-2  inner 89
+    k  4  scaled 7.10e-8  1-norm bound 9.78e-8  balance 9.77e-8  U_half 128850135043.969  dAlpha 5.58e-4  dS 1.33e-4  dU 5.83e-4  inner 68
+    k  5  scaled 6.76e-14  1-norm bound 3.36e-11  balance 3.29e-13  U_half 128850125858.934  dAlpha 7.06e-8  dS 1.68e-8  dU 7.13e-8  inner 0
+    k  6  scaled 6.76e-14  1-norm bound 3.36e-11  balance 3.29e-13  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  7  scaled 6.76e-14  1-norm bound 3.36e-11  balance 3.29e-13  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  8  scaled 6.76e-14  1-norm bound 3.36e-11  balance 3.29e-13  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  9  scaled 6.76e-14  1-norm bound 3.36e-11  balance 3.29e-13  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 10  scaled 6.76e-14  1-norm bound 3.36e-11  balance 3.29e-13  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 11  scaled 6.76e-14  1-norm bound 3.36e-11  balance 3.29e-13  U_half 128850125858.934  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+  FLOOR (nearest doubles, dd-Newton residual 2-norms 1.36e-23 -> 3.67e-28 -> 2.87e-28 -> 2.27e-28 -> 2.17e-28, 0.04 s): scaled 3.34e-15, plain 5.59e-13, 1-norm bound 5.67e-12, balance 1.48e-13; max |u_nd - u_newton|/sigma_inf 1.05e-13; uptake rel diff 2.22e-16
+
+=== 8 cells per radius, uniform-facet prism (grid 65 x 65, 12 boundary cells)
+  plain Picard (w = 1), 0.08 s:
+  Picard w 1: converged false, linear solves 12, inner PCG iterations 1107
+    k  0  scaled 1.00e+0  1-norm bound 1.00e+0  balance 1.00e+0  U_half 3814812550202.91  dAlpha -  dS -  dU -  inner 96
+    k  1  scaled 3.13e-1  1-norm bound 3.18e+0  balance 3.18e+0  U_half 76969645478.2525  dAlpha 1.63e+1  dS 6.81e+0  dU 4.86e+1  inner 96
+    k  2  scaled 2.13e-1  1-norm bound 6.86e-1  balance 6.86e-1  U_half 796478201966.154  dAlpha 8.89e-1  dS 6.73e-1  dU 9.03e-1  inner 94
+    k  3  scaled 1.29e-1  1-norm bound 9.96e-1  balance 9.96e-1  U_half 155895307202.369  dAlpha 2.96e+0  dS 1.29e+0  dU 4.11e+0  inner 94
+    k  4  scaled 9.41e-2  1-norm bound 4.14e-1  balance 4.14e-1  U_half 475715647803.529  dAlpha 6.46e-1  dS 4.26e-1  dU 6.72e-1  inner 93
+    k  5  scaled 6.36e-2  1-norm bound 4.23e-1  balance 4.23e-1  U_half 213971869507.961  dAlpha 1.03e+0  dS 5.07e-1  dU 1.22e+0  inner 93
+    k  6  scaled 4.64e-2  1-norm bound 2.32e-1  balance 2.32e-1  U_half 375019944671.517  dAlpha 4.08e-1  dS 2.49e-1  dU 4.29e-1  inner 92
+    k  7  scaled 3.24e-2  1-norm bound 1.99e-1  balance 1.99e-1  U_half 250626277342.653  dAlpha 4.45e-1  dS 2.33e-1  dU 4.96e-1  inner 91
+    k  8  scaled 2.35e-2  1-norm bound 1.24e-1  balance 1.24e-1  U_half 333554617283.247  dAlpha 2.36e-1  dS 1.38e-1  dU 2.49e-1  inner 90
+    k  9  scaled 1.66e-2  1-norm bound 9.76e-2  balance 9.76e-2  U_half 271711572474.311  dAlpha 2.10e-1  dS 1.13e-1  dU 2.28e-1  inner 90
+    k 10  scaled 1.20e-2  1-norm bound 6.53e-2  balance 6.53e-2  U_half 314446460733.881  dAlpha 1.29e-1  dS 7.36e-2  dU 1.36e-1  inner 89
+    k 11  scaled 8.51e-3  1-norm bound 4.89e-2  balance 4.89e-2  U_half 283200760707.955  dAlpha 1.03e-1  dS 5.65e-2  dU 1.10e-1  inner 89
+    k 12  scaled 6.11e-3  1-norm bound 3.38e-2  balance 3.38e-2  U_half 305165849587.167  dAlpha 6.81e-2  dS 3.85e-2  dU 7.20e-2  inner 0
+  under-relaxed Picard w 0.3: converged true after 56 solves, 3313 PCG iterations, 0.24 s; final scaled 6.67e-12
+    k   0  scaled 1.00e+0  dAlpha -  dU -  inner 96
+    k   1  scaled 6.99e-1  dAlpha 1.41e-1  dU 4.60e-1  inner 96
+    k   2  scaled 4.86e-1  dAlpha 1.63e-1  dU 4.58e-1  inner 95
+    k   3  scaled 3.35e-1  dAlpha 1.88e-1  dU 4.47e-1  inner 95
+    k   4  scaled 2.26e-1  dAlpha 2.06e-1  dU 4.20e-1  inner 94
+    k   5  scaled 1.49e-1  dAlpha 2.10e-1  dU 3.72e-1  inner 94
+    k  10  scaled 7.99e-3  dAlpha 3.51e-2  dU 4.51e-2  inner 89
+    k  20  scaled 2.39e-5  dAlpha 4.79e-5  dU 4.38e-5  inner 73
+    k  30  scaled 3.36e-7  dAlpha 3.45e-7  dU 8.07e-8  inner 60
+    k  40  scaled 5.11e-9  dAlpha 4.85e-9  dU 5.42e-10  inner 46
+    k  50  scaled 8.03e-11  dAlpha 7.98e-11  dU 6.47e-12  inner 5
+    k  56  scaled 6.67e-12  dAlpha 5.72e-12  dU 1.00e-12  inner 0
+  under-relaxed Picard w 0.4: converged true after 38 solves, 2269 PCG iterations, 0.16 s; final scaled 9.16e-12
+    k   0  scaled 1.00e+0  dAlpha -  dU -  inner 96
+    k   1  scaled 5.97e-1  dAlpha 2.15e-1  dU 7.20e-1  inner 96
+    k   2  scaled 3.51e-1  dAlpha 2.67e-1  dU 7.08e-1  inner 95
+    k   3  scaled 1.99e-1  dAlpha 3.12e-1  dU 6.52e-1  inner 94
+    k   4  scaled 1.04e-1  dAlpha 3.10e-1  dU 5.26e-1  inner 93
+    k   5  scaled 4.68e-2  dAlpha 2.37e-1  dU 3.42e-1  inner 92
+    k  10  scaled 2.97e-4  dAlpha 2.11e-3  dU 2.60e-3  inner 83
+    k  20  scaled 4.78e-7  dAlpha 7.59e-7  dU 1.38e-7  inner 60
+    k  30  scaled 1.11e-9  dAlpha 1.76e-9  dU 1.51e-10  inner 36
+    k  38  scaled 9.16e-12  dAlpha 1.31e-11  dU 8.86e-13  inner 0
+  under-relaxed Picard w 0.5: converged true after 28 solves, 1636 PCG iterations, 0.11 s; final scaled 5.84e-12
+    k   0  scaled 1.00e+0  dAlpha -  dU -  inner 96
+    k   1  scaled 4.95e-1  dAlpha 3.16e-1  dU 1.09e+0  inner 96
+    k   2  scaled 2.34e-1  dAlpha 4.22e-1  dU 1.04e+0  inner 94
+    k   3  scaled 9.52e-2  dAlpha 4.55e-1  dU 8.15e-1  inner 93
+    k   4  scaled 2.74e-2  dAlpha 3.05e-1  dU 4.30e-1  inner 91
+    k   5  scaled 5.20e-3  dAlpha 1.04e-1  dU 1.33e-1  inner 89
+    k  10  scaled 2.04e-5  dAlpha 7.24e-5  dU 2.51e-5  inner 71
+    k  20  scaled 4.31e-9  dAlpha 1.06e-8  dU 8.86e-10  inner 46
+    k  28  scaled 5.84e-12  dAlpha 1.24e-11  dU 8.82e-13  inner 0
+  Newton, inner item 3 (1e-12 of its own scaled right side), outer test 1e-12 then 6 more steps, 0.03 s:
+  Newton own: converged false, linear solves 20, inner PCG iterations 341
+    k  0  scaled 1.00e+0  1-norm bound 1.00e+0  balance 1.00e+0  U_half 3814812550202.91  dAlpha -  dS -  dU -  inner 96
+    k  1  scaled 7.20e-2  1-norm bound 3.47e-1  balance 3.47e-1  U_half 432301849518.921  dAlpha 1.92e+0  dS 2.56e+0  dU 7.82e+0  inner 91
+    k  2  scaled 2.70e-3  1-norm bound 1.42e-2  balance 1.42e-2  U_half 299660083234.575  dAlpha 3.44e-1  dS 1.98e-1  dU 4.43e-1  inner 85
+    k  3  scaled 4.26e-6  1-norm bound 1.97e-5  balance 1.97e-5  U_half 295791367217.844  dAlpha 1.33e-2  dS 7.39e-3  dU 1.31e-2  inner 68
+    k  4  scaled 1.06e-11  1-norm bound 5.42e-10  balance 4.44e-11  U_half 295786041343.316  dAlpha 2.17e-5  dS 1.21e-5  dU 1.80e-5  inner 1
+    k  5  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 5.21e-11  dS 2.90e-11  dU 3.09e-11  inner 0
+    k  6  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  7  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  8  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  9  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 10  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 11  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 12  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 13  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 14  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 15  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 16  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 17  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 18  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 19  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 20  scaled 1.25e-12  1-norm bound 2.84e-10  balance 1.28e-11  U_half 295786041334.180  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+  Newton, inner target 0.1 x 1e-12 x ||D_G^-1 b_G|| (outer scale), 0.03 s:
+  Newton outer-scale: converged true, linear solves 11, inner PCG iterations 379
+    k  0  scaled 1.00e+0  1-norm bound 1.00e+0  balance 1.00e+0  U_half 3814812550202.91  dAlpha -  dS -  dU -  inner 100
+    k  1  scaled 7.20e-2  1-norm bound 3.47e-1  balance 3.47e-1  U_half 432301849518.920  dAlpha 1.92e+0  dS 2.56e+0  dU 7.82e+0  inner 96
+    k  2  scaled 2.70e-3  1-norm bound 1.42e-2  balance 1.42e-2  U_half 299660083234.563  dAlpha 3.44e-1  dS 1.98e-1  dU 4.43e-1  inner 90
+    k  3  scaled 4.26e-6  1-norm bound 1.97e-5  balance 1.97e-5  U_half 295791367217.908  dAlpha 1.33e-2  dS 7.39e-3  dU 1.31e-2  inner 76
+    k  4  scaled 1.05e-11  1-norm bound 9.58e-11  balance 4.34e-11  U_half 295786041343.272  dAlpha 2.17e-5  dS 1.21e-5  dU 1.80e-5  inner 17
+    k  5  scaled 8.18e-14  1-norm bound 3.75e-11  balance 3.75e-12  U_half 295786041331.601  dAlpha 5.53e-11  dS 3.08e-11  dU 3.95e-11  inner 0
+    k  6  scaled 8.18e-14  1-norm bound 3.75e-11  balance 3.75e-12  U_half 295786041331.601  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  7  scaled 8.18e-14  1-norm bound 3.75e-11  balance 3.75e-12  U_half 295786041331.601  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  8  scaled 8.18e-14  1-norm bound 3.75e-11  balance 3.75e-12  U_half 295786041331.601  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k  9  scaled 8.18e-14  1-norm bound 3.75e-11  balance 3.75e-12  U_half 295786041331.601  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 10  scaled 8.18e-14  1-norm bound 3.75e-11  balance 3.75e-12  U_half 295786041331.601  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+    k 11  scaled 8.18e-14  1-norm bound 3.75e-11  balance 3.75e-12  U_half 295786041331.601  dAlpha 0.00e+0  dS 0.00e+0  dU 0.00e+0  inner 0
+  FLOOR (nearest doubles, dd-Newton residual 2-norms 4.62e-23 -> 4.23e-28 -> 3.17e-28 -> 3.02e-28 -> 2.88e-28, 0.04 s): scaled 1.17e-15, plain 1.48e-13, 1-norm bound 5.65e-12, balance 1.49e-13; max |u_nd - u_newton|/sigma_inf 2.30e-12; uptake rel diff 9.02e-12

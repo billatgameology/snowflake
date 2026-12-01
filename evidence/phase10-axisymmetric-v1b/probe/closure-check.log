@@ -1,0 +1,36 @@
+physics: D 0.00002 m2/s, c_sat 4.676200991293731e+22 /m3, X0 1.4544635808573214e-7 m, vKin 0.0002074238162479466 m/s, C_ICE 3.1e+28
+identity D c_sat / (C_ICE vKin X0) = 1 (so C_ICE vKin alphaHK s = D c_sat alphaHK s / X0)
+M1 at -15 C: sigma0 basal 0.025413071516999678, prism 0.0019108359135759855; prefactors 1, 1
+alphaHKFromPrepared vs alphaHK, 8002 values incl. negative s: 0 mismatches
+constant coefficient: face-closure flux vs registered D A sigmaP/(h/2 + F X0/alphaHK): worst relative difference 4.441e-16 over 300 cases
+nonlinear root: G_eff sigmaP vs kinetic-side flux worst 3.331e-16; diffusive vs kinetic side worst 2.805e-5; bisection steps at most 54
+g(s) = (sigmaP - s)/(h/2) - alphaHK(s) s/(F X0) strictly decreasing on 20000-point sweeps: 0 violations
+n 8 alphaHK 0.1: probe operator vs assembleOperator constant arm, entries differing bitwise: 0 (boundary cells 12, kink cells 4)
+n 8 alphaHK 0.0161770351: probe operator vs assembleOperator constant arm, entries differing bitwise: 0 (boundary cells 12, kink cells 4)
+n 8 alphaHK 0.19572: probe operator vs assembleOperator constant arm, entries differing bitwise: 0 (boundary cells 12, kink cells 4)
+n 16 alphaHK 0.1: probe operator vs assembleOperator constant arm, entries differing bitwise: 0 (boundary cells 23, kink cells 9)
+n 16 alphaHK 0.0161770351: probe operator vs assembleOperator constant arm, entries differing bitwise: 0 (boundary cells 23, kink cells 9)
+n 16 alphaHK 0.19572: probe operator vs assembleOperator constant arm, entries differing bitwise: 0 (boundary cells 23, kink cells 9)
+n 32 alphaHK 0.1: probe operator vs assembleOperator constant arm, entries differing bitwise: 0 (boundary cells 46, kink cells 18)
+n 32 alphaHK 0.0161770351: probe operator vs assembleOperator constant arm, entries differing bitwise: 0 (boundary cells 46, kink cells 18)
+n 32 alphaHK 0.19572: probe operator vs assembleOperator constant arm, entries differing bitwise: 0 (boundary cells 46, kink cells 18)
+Jacobian basal face: analytic dQ/dsigma vs central difference, worst relative 4.95e-11
+Jacobian basal faceNoF: analytic dQ/dsigma vs central difference, worst relative 4.95e-11
+Jacobian basal cell: analytic dQ/dsigma vs central difference, worst relative 9.63e-11
+Jacobian prism face: analytic dQ/dsigma vs central difference, worst relative 1.76e-10
+Jacobian prism faceNoF: analytic dQ/dsigma vs central difference, worst relative 1.70e-10
+Jacobian prism cell: analytic dQ/dsigma vs central difference, worst relative 1.84e-10
+basal at R 5.6 um: s 0.006161995491734045, alphaHK(s) 0.016177035124670038, B 0.6228509114319236, sigma0/s 4.1241626273647585; scalar Picard map derivative -1.5829 (plain Picard DIVERGES); best fixed under-relaxation 1/(1+lambda) = 0.3872
+   n 8 F 1.0000: s_f/sigma_P 0.96605, kinetic share of the face's own resistance 0.96605, alphaHK(sigma_P)/alphaHK(s_f) 1.15430
+   n 8 F 1.4142: s_f/sigma_P 0.97483, kinetic share of the face's own resistance 0.97483, alphaHK(sigma_P)/alphaHK(s_f) 1.11116
+   n 16 F 1.0000: s_f/sigma_P 0.98156, kinetic share of the face's own resistance 0.98156, alphaHK(sigma_P)/alphaHK(s_f) 1.07972
+   n 16 F 1.4142: s_f/sigma_P 0.98661, kinetic share of the face's own resistance 0.98661, alphaHK(sigma_P)/alphaHK(s_f) 1.05697
+   n 32 F 1.0000: s_f/sigma_P 0.99035, kinetic share of the face's own resistance 0.99035, alphaHK(sigma_P)/alphaHK(s_f) 1.04060
+   n 32 F 1.4142: s_f/sigma_P 0.99308, kinetic share of the face's own resistance 0.99308, alphaHK(sigma_P)/alphaHK(s_f) 1.02887
+prism at R 5.6 um: s 0.001171537109726654, alphaHK(s) 0.1957239041256687, B 7.535794484848392, sigma0/s 1.6310502652552137; scalar Picard map derivative -1.4400 (plain Picard DIVERGES); best fixed under-relaxation 1/(1+lambda) = 0.4098
+   n 8 F 1.0000: s_f/sigma_P 0.77127, kinetic share of the face's own resistance 0.77127, alphaHK(sigma_P)/alphaHK(s_f) 1.61426
+   n 8 F 1.4142: s_f/sigma_P 0.81133, kinetic share of the face's own resistance 0.81133, alphaHK(sigma_P)/alphaHK(s_f) 1.45571
+   n 16 F 1.0000: s_f/sigma_P 0.84802, kinetic share of the face's own resistance 0.84802, alphaHK(sigma_P)/alphaHK(s_f) 1.33561
+   n 16 F 1.4142: s_f/sigma_P 0.88035, kinetic share of the face's own resistance 0.88035, alphaHK(sigma_P)/alphaHK(s_f) 1.24540
+   n 32 F 1.0000: s_f/sigma_P 0.90779, kinetic share of the face's own resistance 0.90779, alphaHK(sigma_P)/alphaHK(s_f) 1.17824
+   n 32 F 1.4142: s_f/sigma_P 0.93025, kinetic share of the face's own resistance 0.93025, alphaHK(sigma_P)/alphaHK(s_f) 1.12870

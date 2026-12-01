@@ -1,0 +1,10 @@
+basal n 8 F 1.0000: dq/dsigma decreasing at 0 of 20000 steps (convexity), q decreasing at 0
+basal n 8 F 1.4142: dq/dsigma decreasing at 0 of 20000 steps (convexity), q decreasing at 0
+basal n 32 F 1.0000: dq/dsigma decreasing at 0 of 20000 steps (convexity), q decreasing at 0
+basal n 32 F 1.4142: dq/dsigma decreasing at 0 of 20000 steps (convexity), q decreasing at 0
+prism n 8 F 1.0000: dq/dsigma decreasing at 0 of 20000 steps (convexity), q decreasing at 0
+prism n 8 F 1.4142: dq/dsigma decreasing at 0 of 20000 steps (convexity), q decreasing at 0
+prism n 32 F 1.0000: dq/dsigma decreasing at 0 of 20000 steps (convexity), q decreasing at 0
+prism n 32 F 1.4142: dq/dsigma decreasing at 0 of 20000 steps (convexity), q decreasing at 0
+probe dphi at s = 0: 0; formula alphaHK(s)(1 + sigma0/s) at s = 0: NaN; at s = 5e-324: NaN; at s = 1e-311: NaN
+faceValue at sigma_P = 5e-324: s = 5e-324; J there = NaN

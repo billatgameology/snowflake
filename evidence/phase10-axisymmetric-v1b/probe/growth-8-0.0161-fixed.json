@@ -1,0 +1,13 @@
+{
+ "kind": "fixed",
+ "n": 8,
+ "alphaHK": 0.0161,
+ "mineTime": 162.32706676269984,
+ "registeredTime": 162.3270667627203,
+ "relDiff": -1.2601031329495527e-13,
+ "mineEvents": 58,
+ "registeredEvents": 58,
+ "mineImbalance": 0,
+ "registeredImbalance": -5.083864288867477e-16,
+ "wallS": 1.7537672
+}

@@ -1,0 +1,2 @@
+32 basal: error 1.2549% (probe design D value in summary.txt), 985 events, Newton steps per event 3:247 4:737 6:1; final outer measure max 9.9953e-12, events with m >= 9e-12: 39, >= 9.9e-12: 5, >= 9.99e-12: 1; max balance 1.91e-10, max 1-norm bound 1.73e-9; 108.5 s
+exit 0

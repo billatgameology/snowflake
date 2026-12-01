@@ -1,0 +1,8 @@
+n 8 basal: ref s 0.00614577 | pole half (j>i) -0.14%, equator half (i>j) -0.09%, diagonal - | axis cell -0.60%, mirror-plane cell -0.41% | kink cells mean -1.03% (4), single-face cells mean 0.72% (8)
+n 8 prism: ref s 0.00116405 | pole half (j>i) -0.39%, equator half (i>j) -0.28%, diagonal - | axis cell -4.07%, mirror-plane cell -2.67% | kink cells mean -5.07% (4), single-face cells mean 3.80% (8)
+n 16 basal: ref s 0.00615752 | pole half (j>i) -0.00%, equator half (i>j) -0.04%, diagonal -0.56% | axis cell -0.12%, mirror-plane cell -0.14% | kink cells mean -0.61% (9), single-face cells mean 0.65% (14)
+n 16 prism: ref s 0.00116947 | pole half (j>i) 0.09%, equator half (i>j) -0.11%, diagonal -2.65% | axis cell -2.02%, mirror-plane cell -1.48% | kink cells mean -3.77% (9), single-face cells mean 4.16% (14)
+n 32 basal: ref s 0.00616047 | pole half (j>i) -0.07%, equator half (i>j) -0.07%, diagonal - | axis cell -0.04%, mirror-plane cell -0.09% | kink cells mean -0.41% (18), single-face cells mean 0.38% (28)
+n 32 prism: ref s 0.00117083 | pole half (j>i) -0.21%, equator half (i>j) -0.23%, diagonal - | axis cell -1.28%, mirror-plane cell -1.02% | kink cells mean -2.93% (18), single-face cells mean 3.21% (28)
+n 40 basal: ref s 0.00616227 | pole half (j>i) -0.05%, equator half (i>j) -0.05%, diagonal -0.16% | axis cell 0.09%, mirror-plane cell 0.02% | kink cells mean -0.33% (23), single-face cells mean 0.34% (34)
+n 40 prism: ref s 0.00117167 | pole half (j>i) -0.13%, equator half (i>j) -0.14%, diagonal -0.88% | axis cell -0.41%, mirror-plane cell -0.44% | kink cells mean -2.46% (23), single-face cells mean 2.96% (34)

@@ -1,0 +1,216 @@
+
+===== NUMERICS | no blocker: the closure, Jacobian, Newton right side, one-norm bound, references and quadratures all re-derive and recompute correctly. Seven should-fix items remain. The inner stop ignores the balance, which leaves a path to stall. The second start collapses onto the u = 0 start. No control pins check 3. Check 12 names no comparator. F36's basis is the wrong design and mostly seen. Two count and wording errors.
+
+[numerics 1] SHOULD-FIX
+DRAFT: *Newton step.* Solve `(T + diag J) u_new = J u - Q(u)` on boundary cells (the rest of the right side as in `b_G`), `T` the transport and outer part of `A_G`, by IC(0) conjugate gradients from `u`, stopping when `||D_G^-1 (b_J - A_J x)||_2 <= max(1e-12, 1e-3 m) ||D_G^-1 b_G||_2`, `m` the current oute
+PROBLEM: The inner stop does not test the balance, but the outer test requires it. At x = u the inner residual b_J - A_J u = -Q(u) - T u is exactly the outer residual b_G - A_G u. Take an iterate with m <= 1e-12 whose balance is above 1e-9. Its inner target is already met at the start, so the inner solve returns with zero iterations and u_new = u. The outer test then fails again on the balance, and the iteration repeats until newton-step-limit, a deterministic stall that would leave V1b unmet. Item 3's solvePcg avoids this by testing the balance inside the solve.
+EVIDENCE: Logic as stated; the probe's lib.mts pcgTo returns at once when the starting true residual meets the target. The V1-V3 README says that from the -sigma_inf start 'the balance is often the test that binds, after the scaled residual has passed'. Reruns under the registered design (challenge/numerics/registered-growth*.mts and .log): the largest growth balances were 4.33e-10 (8 prism) and 3.82e-10 (16 prism), and the probe's loose 32-prism run reached 5.34e-10. The ratio balance/m reached 180. On events that ended with m <= 1e-12 the balance reached 1.57e-10 (8 prism) and 1.39e-10 (16 prism). The stall was not hit on any seen row, but the margin is only about 6x.
+PROPOSED: *Newton step.* Solve `(T + diag J) u_new = J u - Q(u)` on boundary cells (the rest of the right side as in `b_G`), `T` the transport and outer part of `A_G`, by IC(0) conjugate gradients from `u`. Stop when `||D_G^-1 (b_J - A_J x)||_2 <= max(1e-12, 1e-3 m) ||D_G^-1 b_G||_2` and `|sum(b_J - A_J x)| <= 1e-9` times the uptake at `u` in the matrix's units (the linearized balance), both recomputed from the matrix with item 3's restart rule. At `x = u` both quantities equal the outer residual's. Without the second test, an iterate with `m <= 1e-12` and its balance above 1e-9 would meet the inner target at its start and repeat itself until `newton-step-limit`. Full steps, no damping.
+
+[numerics 2] SHOULD-FIX
+DRAFT: *Starts.* Static rows from `u = 0` and, for check 5, from the converged perfect-absorber field of the same body (from `u = -sigma_inf` every coefficient is zero, so Newton's first step returns to `u = 0`). Growth re-solves warm from the previous event's field.
+PROBLEM: The reason given for rejecting u = -sigma_inf applies almost as much to the perfect-absorber field. At that field the basal coefficients are 1e-16 to 1e-153, so Newton's first step returns to within 2e-4 sigma_inf of u = 0. The second start then repeats the u = 0 path one step later, for basal at every resolution and nearly so for prism at 32 cells. Check 5 therefore re-tests the first start on the marked rows. Convexity (see the note on full steps) maps any start below the solution to above it in one step, so a second start differs from the first only through that first iterate. The draft also never states the start of a growth row's first event; growth.ts uses u = 0.
+EVIDENCE: challenge/numerics/second-start.log, alt-starts.log and registered-static.log, all under the registered design. Basal coefficients at the absorber field: 4.5e-36 to 2.7e-16 at 8 cells, 5.4e-76 to 9.8e-30 at 16, and 9.3e-153 to 1.5e-55 at 32. Prism at 32: 3.7e-12 to 7.6e-5. After one step the iterate lies 6.7e-5, 1.3e-4 and 2.0e-4 sigma_inf from u = 0 (basal at 8, 16, 32) and 4.3e-3 sigma_inf (prism at 32). The 32-basal outer-measure trajectories coincide. From u = 0: 1.0, 0.49, 0.11, 3.5e-3, 4.2e-6, 3.3e-9, 3.2e-12. From the absorber: 1.4e54, 1.0, 0.49, 0.11, 3.5e-3, 4.8e-6, 4.2e-9, 2.8e-12. Check 5 is attainable either way: agreement 1.0e-13 to 1.1e-11 against 1e-9. Alternative start, the constant arm's field at alphaHK(facet, T, sigma_inf): coefficients there are 3.2e-5 to 8.2e-5 (basal 32) and 3.1e-3 to 2.9e-2 (prism 32). Its first iterate lies 1.6e-2 and 0.69 sigma_inf from u = 0. It
+PROPOSED: *Starts.* Static rows start from `u = 0`, and for check 5 from the converged field of the constant arm at `alphaHK(facet, T, sigma_inf)` on the same body. That field lies below the solution, and its coefficients are not negligible: 3e-5 to 3e-4 basal and 3e-3 to 1e-1 prism in the probe. From `u = -sigma_inf` every coefficient is zero. From the perfect-absorber field the basal coefficients are 1e-16 to 1e-153. Newton's first step from either returns to within 2e-4 `sigma_inf` of `u = 0` and repeats that start. A growth row solves its first event from `u = 0` and every later one warm from the previous event's field. (Change Plan changes' 'the second start' item to match.)
+
+[numerics 3] SHOULD-FIX
+DRAFT: Controls, each executed and required to fail beyond 2% against the V1b reference (lesson B1; AGENTS.md Rules 6 and 9): the two `v1bc-sinf-32` rows (probe +95.856% basal, +9.769% prism), and the area factor fixed at one under `uniform-facet` basal at 32 cells, by module replacement in `negative-contr
+PROBLEM: All three controls pin the 2% mark, and none pins check 3. Check 3 is the only check that compares the solver's new nonlinear closure with an independent copy. The draft's own Tried and rejected entry shows that a closure error, reading alphaHK at the cell value instead of the surface value, gives +0.72% and +0.67% at 32 cells. That is inside the mark, so only check 3 can catch it, and nothing shows that it can. The prism arm without F (+1.02%) is the same case. V1-V3 pinned check 3 with its kink-face control. Each control does fail beyond 2% at its stated row: I reproduced F = 1 at +5.602%, and an analytic check of the sigma_inf controls gives about +95% and +9.8%.
+EVIDENCE: challenge/numerics/registered-static.log. I solved with the wrong closure, then recomputed the outer measure with the true closure, as check 3 would. Cell-value closure at 32 cells: error +0.719% basal and +0.671% prism; recomputed m 1.88e-2 and 1.55e-2 against 1e-11; balance 3.1e-2 and 1.3e-1; uptake disagreement 3.0e-2 and 1.2e-1. F = 1 for prism at 32: error +1.020%, recomputed m 2.87e-2.
+PROPOSED: Append: 'One control must fail check 3 instead of the mark: a solver whose closure reads `alphaHK` at the cell value `sigma_P` in place of `s_P`, by module replacement of `kinetics.ts` in `negative-controls.test.ts`, at 32 cells, both facets. Probe: error +0.719% and +0.671%, inside the mark; check 3's recomputed outer measure 1.9e-2 and 1.6e-2 against 1e-11.'
+
+[numerics 4] SHOULD-FIX
+DRAFT: 12. After the V1b code, `rows` reproduces the 46 V1–V3 field digests of `evidence/phase10-axisymmetric-v1/rows/` bit for bit.
+PROBLEM: No producer of check 12's verdict is named. main.ts `rows` only writes row files, and `table` takes `--in`, `--references` and `--out`; nothing compares digests. The registered V1b table command reads only the V1b rows directory. So 'the V1b table refuses to assemble while any registered row or check result is missing' cannot include check 12 as written, and its pass would be asserted rather than computed from the artifacts (Rule 9).
+EVIDENCE: verification/axisymmetric/main.ts: runRows writes `<id>.row.json` with `field.sha256` and compares nothing. runTable reads one rows directory and one walks directory. Draft item 10 lists `rows --out out/phase10-axisymmetric-v1b/v1v3-regression` but no comparison step, and the table line has no input for it.
+PROPOSED: 12. After the V1b code, `rows` (no `--set`) writes the 46 V1–V3 rows to `out/phase10-axisymmetric-v1b/v1v3-regression`. The V1b table reads that directory (`--v1v3 <dir>`) and refuses to assemble unless all 46 row files are present and each `field.sha256` equals the one in `evidence/phase10-axisymmetric-v1/rows/`. Item 10's table line becomes `node verification/axisymmetric/main.ts table --set v1b --in out/phase10-axisymmetric-v1b/rows --v1v3 out/phase10-axisymmetric-v1b/v1v3-regression --out out/phase10-axisymmetric-v1b/table.json`.
+
+[numerics 5] SHOULD-FIX
+DRAFT: | F36 | Every V1b solve meets the outer test within 10 Newton steps: both starts of every static row and every growth event | 85% | probe at most 8 (perfect-absorber start) and 7 per event |
+PROBLEM: The basis quotes design D's counts (outer test 1e-12, inner 5e-13), not the registered design's. The probe ran the same Newton algorithm on 14 of the 20 rows: the registered design on every static row from u = 0 and on the 32-cell growth rows, and design D on the rest. F36's outcome on those rows is therefore known before the solver runs, and only the six held-out rows are unseen. A hit would credit 85% calibration for content already observed. 'Every V1b solve' also takes in the two constant-arm control rows, which have no Newton steps.
+EVIDENCE: summary.txt: the 8 and 7 are design D's second start and its per-event maximum. Under the registered design (challenge/numerics/registered-static.log and registered-growth.log, plus the probe's loose 32-cell JSON): from u = 0 at most 6 steps; from the absorber field at most 7; growth at most 6 per event at 8, 16 and 32 cells (32 basal: 247 events at 3 steps, 737 at 4, 1 at 6). The held-out rows were deliberately not run here.
+PROPOSED: | F36 | Every Newton solve of the six held-out rows (`v1bhs-24` and `v1bhs-48`, both starts; `v1bhg-24`, every event; both facets) meets the outer test within 10 Newton steps | 85% | probe under the registered design on the other rows: at most 6 steps from `u = 0`, 7 from the second start, 6 per growth event | (Change the forecast table row and the marking rule's 'F36 the solver's own iteration counts' to 'F36 the held-out rows' Newton step counts'.)
+
+[numerics 6] SHOULD-FIX
+DRAFT: The design probe ran every V1b row but the five... [four static and two growing] held-out ones;
+PROBLEM: Wrong count, and a drafting placeholder left in. The held-out rows are v1bhs-24 and v1bhs-48 at two facets each (four) plus v1bhg-24 at two facets (two): six in all.
+EVIDENCE: Draft item 4 roster: 'Held out, static (`v1bhs-<n>-<facet>`): 24 and 48 cells' and 'Held out, growing (`v1bhg-24-<facet>`): 24 cells'.
+PROPOSED: The design probe ran every V1b row but the six held-out ones (four static, two growing);
+
+[numerics 7] SHOULD-FIX
+DRAFT: Newton whose inner solve uses item 3's own relative test stalls at 1.25e-12 to 2.25e-12 of the outer measure on all ten static rows, a mismatch of scales, not a float64 floor;
+PROBLEM: outer.mts ran this variant on eight static rows, not ten (8, 16, 32 and 40 cells; there is no 20-cell run). The stall levels are below the registered 1e-11 outer test, so the stall rejects this variant only against the 1e-12 test probed then. The entry should say so, because under the registered tolerance the reason that remains is solvePcg's balance test. The same entry's '(from the perfect-absorber field basal `alphaHK` is about `exp(-159)`)' is not the value at any registered row.
+EVIDENCE: outer-8.log and outer-16-32-40.log, 'Newton own' trajectories, stalled at 2.00e-12, 1.25e-12, 2.25e-12, 1.60e-12, 1.72e-12, 1.73e-12, 1.82e-12 and 1.96e-12. No 20-cell outer log exists. Basal coefficients at the absorber field (challenge/numerics/second-start.log): 4.5e-36 to 2.7e-16 at 8 cells, 5.4e-76 to 9.8e-30 at 16, and 9.3e-153 to 1.5e-55 at 32.
+PROPOSED: Newton whose inner solve uses item 3's own relative test stalls at 1.25e-12 to 2.25e-12 of the outer measure on the eight static rows it ran (8, 16, 32 and 40 cells). That is above the 1e-12 outer test then probed, though below the registered 1e-11, and it is a mismatch of scales, not a float64 floor. ... (from the perfect-absorber field, basal `alphaHK` spans 9e-153 to 2e-55 at 32 cells).
+
+[numerics 8] NOTE
+DRAFT: Full steps, no damping.
+PROBLEM: This is correct but rests only on the probe, and it can be proven. s alphaHK(s) = s exp(-sigma0/s) is convex. Each face uptake q(sigma_P) is therefore nondecreasing and convex, with J_P rising in sigma_P and zero for sigma_P <= 0. F(u) = T u + Q(u) is then a convex M-function with T + diag J a nonsingular M-matrix for every u. The global Newton theorem for such functions (Ortega and Rheinboldt 1970, section 13.3) gives undamped convergence from any start, from above after the first step. That justifies full steps and the 50-step cap, and it explains why plain Picard cycles while Newton does not.
+EVIDENCE: Derivation: phi'' = exp(-sigma0/s) sigma0^2/s^3 > 0, and dq/dsigma = D A/(h/2 + F X0/phi'(s(sigma))) rises with sigma. challenge/numerics/convexity.log: J is nondecreasing at all 20,000 sigma values in [0, 2 sigma_inf], both facets, F 1 and sqrt(2), h at 8 and 32 cells. From u = 0 the uptake falls monotonically between Newton iterates; the largest rise is 1.3e-8 (8 basal, from inexact inner solves) and the other rows show none. The probe's growth runs never damped a step.
+PROPOSED: Full steps, no damping. Each `Q_P` is nondecreasing and convex in `sigma_P` (`s alphaHK(s)` is convex for M1's `exp(-sigma0/s)`), so `T u + Q(u)` is a convex M-function, and undamped Newton converges from any start, from above after the first step (Ortega and Rheinboldt 1970, §13.3). The probe's uptakes fall monotonically from `u = 0`.
+
+[numerics 9] NOTE
+DRAFT: `J_P = sum_f D A / (h/2 + F X0 / phi'(s_P))`, `phi'(s) = alphaHK(s) (1 + sigma0/s)` the derivative of `s alphaHK(s)`, `sigma0` the facet's M1 value at T.
+PROBLEM: Taken literally, the formula gives NaN (0 times Infinity) at s_P = 0, which is the draft's own sigma_P <= 0 case. It also gives NaN for a positive subnormal s_P, where alphaHK underflows to 0 while sigma0/s overflows. A NaN J would poison the Newton matrix. The probe guards only s <= 0.
+EVIDENCE: challenge/numerics/convexity.log: the formula at s = 0 gives NaN; the probe's dphi at 5e-324 and at 1e-311 gives NaN; faceValue at sigma_P = 5e-324 returns s = 5e-324 with J = NaN. This is not reachable on the registered rows, where Newton iterates stay near or above s*.
+PROPOSED: ..., `sigma0` the facet's M1 value at T, with `J_P = 0` wherever `alphaHK(facet, T, s_P) = 0` (including `sigma_P <= 0`).
+
+[numerics 10] NOTE
+DRAFT: 3. The outer test holds, recomputed with the harness's copy (its closure from core's `alphaHK` and its own bisection);
+PROBLEM: The forcing max(1e-12, 1e-3 m) leaves many final outer measures just under 1e-11 whenever the previous m was 1e-9 to 1e-8. Check 3's independent recomputation then has almost no margin. If the copy's bisection or residual differs from the solver's in order of arithmetic, it can read just above 1e-11 where the solver read just below. Residual-order noise reaches about 3e-14, which is 0.3% of the bound.
+EVIDENCE: challenge/numerics/growth-32-basal.out, 32-basal growth under the registered design: 39 of 985 events end with m >= 9e-12, 5 with m >= 9.9e-12, and the largest is 9.9953e-12. The probe's loose 32-basal run maxed at 9.995e-12. The float64 floor of the residual evaluation is up to 3.2e-14 (floor-growth.log).
+PROPOSED: 3. The outer test holds, recomputed with the harness's copy (its closure from core's `alphaHK` and its own bisection, in the solver's order of arithmetic as item 8's copy keeps it, so that a recomputed measure near 1e-11 reads what the solver read);
+
+[numerics 11] NOTE
+DRAFT: with `J-bar` the mean-value Jacobian, an M-matrix because `Q_P` rises in `sigma_P`, the residual is `-J-bar (u - u*)` and the uptake error `w^T` times it with `0 <= w <= 1`.
+PROBLEM: The argument is correct, but w is never defined, and the reason it lies in [0, 1] is left unstated. Q is diagonal, so the per-cell secant slopes j are exact and nonnegative. J-bar = T + diag j is a symmetric nonsingular M-matrix with J-bar 1 = j + g_out, where g_out are the outer conductances. So w = J-bar^-1 j = 1 - J-bar^-1 g_out lies in [0, 1], and the uptake error is -w^T r.
+EVIDENCE: challenge/numerics/registered-static.log, all six rows at Newton iterate 2: U - U* = -w^T r to 3.8e-13 through 1.0e-9 relative; w lies in [2.8e-3, 0.95]; |U - U*|/U <= ||r||_1/U.
+PROPOSED: ... the residual is `-J-bar (u - u*)`, `J-bar = T + diag j` with `j` the per-cell secant slopes of `Q`, and the uptake error is `-w^T` times it with `w = J-bar^-1 j = 1 - J-bar^-1 g_out` (`J-bar` symmetric, `g_out` the outer conductances), so `0 <= w <= 1`.
+
+[numerics 12] NOTE
+DRAFT: the total in item 5's capacitance unit is `R_eq (sigma_inf - s*) / sigma_inf` (for a constant coefficient, `sphericalAnalytic`'s `R/(1 + X0/(alphaHK R))`).
+PROBLEM: The reduction to the constant-coefficient references is correct, but nothing executes it. Check 11 tests only internal consistency: two quadratures and the bisection invariant. A harness test of the reduction would tie the new reference code to the already-tested sphericalAnalytic and item 5's closed form.
+EVIDENCE: Derived by hand: the heat-free sphere gives s (1 + (R/X0) alphaHK(s)) = sigma_inf, and with constant alphaHK it reduces to sphericalAnalytic's sigmaSurface and to item 5's t(R). challenge/numerics/reference-check.log: bisection s* equals scalar Newton s* within 1 ulp, with a sign change at adjacent doubles; GL64 matches an independent RK4-in-time integration to 7e-14 and the substitution quadrature to 1.6e-15. The probe's constant runs show quadrature against closed form at 0 to 4.4e-16.
+PROPOSED: Add to the harness tests: with `alphaHK` held constant, the V1b static reference equals `sphericalAnalytic`'s total, and the V1b growth quadrature equals item 5's closed form, each within 1e-12.
+
+[numerics 13] NOTE
+DRAFT: *Failures.* An inner solve at 20,000 iterations ends in `pcg-iteration-limit`; 50 Newton steps without the outer test, in `newton-step-limit`. Tolerances never change.
+PROBLEM: Under the facet law, G and J tend to zero as sigma tends to zero. A vapor cell or pocket enclosed by crystal, with no path to the outer faces, therefore makes the Newton matrix singular as it depletes. The constant arm stays nonsingular there. IC(0) would throw 'non-positive pivot', which is not a named failure, or Newton would crawl to the step limit. This is not expected on compact spheres, but the case is unnamed.
+EVIDENCE: operator.ts/pcg.ts: a row with no couplings, no outer conductance and G = 0 has a zero diagonal, and incompleteCholesky throws. The V1-V3 and probe growth rows ended with zero enclosed vapor cells.
+PROPOSED: ... in `newton-step-limit`. A `uniform-facet` solve whose vapor region includes a cell or pocket with no path to an outer face is refused as `enclosed-vapor` before it starts. Tolerances never change.
+
+===== RULES | no blocker. The draft is authorized at plan level only as an agent-registered reading that the maker has not confirmed, and it has several wrong or missing statements (a wrong row count, a requirement of V1-V3 item 9 left out, F36 on probe-seen rows, an unrecorded dependence on the item 3 amendment, no Rule 12 line, a placeholder, a check with no tool) that should be fixed before it is committed.
+
+[rules 1] SHOULD-FIX
+DRAFT: V1b runs under item 6's 32-cell reading of the V1–V3 protocol: V1 growing missed its mark at 16 cells, both 32-cell growing rows met it on compact spheres, and every other V1–V3 mark, check and control was met ... That reading takes decision 0063 item 3's "closed-form transport checks pass before an
+PROBLEM: Authority is stated incompletely. (a) The 32-cell reading is the agent's own plan-level reading of an accepted ADR guardrail (0063 item 3; charter 'Never physics ahead of the machinery'), registered 2026-11-30 and 'applied' 2026-12-01. The maker has not confirmed it. AGENTS.md says an artifact existing does not establish authorization. The draft's 'the maker may hold it' is accurate but does not say that G4's V1–V3 reading and F8 stay unmet, or that V1b is not G4 evidence. (b) 'every other V1–V3 mark, check and control was met' holds only under item 3 as amended 2026-12-01. Under item 3 as first registered, 11 of 46 rows fail the residual test, V1 and V2 are unmet and the 32-cell reading fails. The plan's second open question says so, and PROGRESS says the maker may overrule the reading or the amendment. The draft names only one of the two holds. (c) 'No V1b row is run' leaves open that the kinetics code (closure, Newton, newton.test.ts) is built and its tests run inside solver-axi before the maker answers. That is Libbrecht kinetics running in the package.
+EVIDENCE: ADR 0063 item 3 lines 63-65; plan WP4 V1–V3 item 6 last bullet (line 1103); Plan changes 2026-11-30 (lines 1548-1557: 'The maker may overrule it'); Open questions lines 1665-1678; PROGRESS Next step; evidence/phase10-axisymmetric-v1/README.md line 38 and line 32; plan row F8 'Miss'. No ADR amendment is needed for a plan-level reading that the maker can overrule, but the draft must not read as maker-granted.
+PROPOSED: V1b runs under item 6's 32-cell reading, the agent's reading of decision 0063 item 3's "closed-form transport checks pass before any Libbrecht kinetics run in it"; the maker has not confirmed it. It rests on two readings the maker can hold: the 32-cell reading itself and the 2026-12-01 amendment of item 3 (under item 3 as first registered V1 and V2 are unmet and the reading fails). V1 growing at 16 cells stays unmet, F8 stays a miss and G4's V1–V3 reading is unchanged: V1b is not G4 evidence and no V1b result alters either. If the maker holds either reading, no V1b row is run or cited, the `uniform-facet` code is removed or left unreachable from `steady.ts` and `growth.ts`, and F34–F36 close as not tested. The author takes that risk by building before the answer.
+
+[rules 2] SHOULD-FIX
+DRAFT: The design probe ran every V1b row but the five... [four static and two growing] held-out ones
+PROBLEM: Wrong count and unfinished text. Held-out rows are 24 and 48 cells static at two facets (4) plus 24 cells growing at two facets (2) = 6. 'five' is wrong and the bracketed note is a drafting artifact.
+EVIDENCE: Draft item 4 roster (v1bhs 4 rows, v1bhg 2 rows); 20-row total = 6 + 4 + 6 + 2 + 2.
+PROPOSED: The design probe ran every V1b row but the six held-out ones (four static, two growing); F34 and F35 cover only those, F36 the solver's own iteration counts.
+
+[rules 3] SHOULD-FIX
+DRAFT: F36 | Every V1b solve meets the outer test within 10 Newton steps: both starts of every static row and every growth event | 85% | probe at most 8 (perfect-absorber start) and 7 per event
+PROBLEM: The plan's rule is 'Forecasts cover only what no scratch run has seen'. F36 names the same rows the probe ran, with the same counts as basis (max 8 and 7), so it predicts a replication, not unseen data. Item 7 and the marking paragraph say forecasts 'cover only the held-out rows and the solver's own behaviour', which hides that F36 includes seen rows. The probe's main runs used outer 1e-12 and inner 0.5x. Only a 'loose' variant (outer 1e-11, inner 0.1x) matches the registered tolerance, and the registered inner rule max(1e-12, 1e-3 m) was not itself probed. Plan precedent (F29, a timing forecast on probe-seen rows) allows a solver-behaviour forecast, so this is not a blocker, but its basis must be labelled honestly.
+EVIDENCE: summary.txt: 2nd start 6 to 8 solves at outer 1e-12; loose variant 5 to 6 solves; growth max/event 6 to 7. Plan lines 1107 and 208-217 (F27–F29 convention).
+PROPOSED: F36 | On every V1b row, including those the probe ran, each solve meets the outer test within 10 Newton steps: both starts of every static row and every growth event | 85% | replication of probe counts (at most 8 for the perfect-absorber start and 7 per event at outer 1e-12; at outer 1e-11 the loose variant needed at most 6 on static rows); the registered inner rule max(1e-12, 1e-3 m) was not run in the probe. [Marking paragraph: 'F34 and F35 cover only held-out rows; F36 is a prediction about the solver's own behaviour on all rows, with the probe's counts as basis, not an out-of-sample test.']
+
+[rules 4] SHOULD-FIX
+DRAFT: (whole draft; item 9 of the V1–V3 protocol)
+PROBLEM: V1–V3 item 9 requires the V1b registration to state that the prism arm is nearly diffusion-limited (kinetics carry 62% of basal resistance and 12% of prism's). The draft never says it. Consequence for the marks: the prism rows resolve a coefficient error only above roughly 2%/0.12, about 17%, of the kinetic resistance. The area-factor control already moves prism only +1.02%.
+EVIDENCE: Plan line 1137 ('the prism arm is nearly diffusion-limited, as its registration must say'); summary.txt kin.share 0.6160 and 0.1171 at 32 cells; draft Tried and rejected (+1.02%).
+PROPOSED: Add to item 4 or 6: "At -15 C, 5.6 µm and sigma_inf 0.01, kinetics carry 62% of the basal resistance and 12% of the prism's (probe kinetic share 0.616 and 0.117 at 32 cells). The prism arm is nearly diffusion-limited, so its marks test the kinetic coupling only for errors above about 17% of the kinetic resistance; the sigma_inf control (+9.769%) is its sensitivity witness, and the basal arm carries the weight of the kinetic coupling."
+
+[rules 5] SHOULD-FIX
+DRAFT: Kinetics come from `core/src/libbrecht.ts` unchanged (`d18d3086…`). [and no Rule 12 statement anywhere]
+PROBLEM: Rule 12 and the plan's own rule row ('WP2 and WP4 source use ... source-currency check ... recorded with each note') ask that a frozen parameter set carry a source-currency check. M1 is frozen as the V1b law here and the draft is silent. The check exists in research/phase10-wp2-source-currency.md; the draft should cite it, or say that V1b adds no new freeze. The hash is correct: sha256 of core/src/libbrecht.ts starts d18d30868a20424c, and PROGRESS says the file must stay byte-identical.
+EVIDENCE: Plan line 279; PROGRESS trap about libbrecht.ts bytes; research/phase10-wp2-source-currency.md named at plan line 866.
+PROPOSED: Add to item 1: "M1 is core's frozen set, used unchanged; its source-currency check is recorded in research/phase10-wp2-source-currency.md (Rule 12), and V1b freezes no new parameter. The numerics verification does not test M1's physical content."
+
+[rules 6] SHOULD-FIX
+DRAFT: The V1b table is committed by Dec 18, WP4's check date. ... check 12. After the V1b code, `rows` reproduces the 46 V1–V3 field digests of `evidence/phase10-axisymmetric-v1/rows/` bit for bit.
+PROBLEM: Check 12 has no named comparer. The command list reruns the 46 rows to v1v3-regression and stops; no step compares the digests, and nothing says the table refuses without the comparison. Rule 9: the check must be recomputed from the artifact, not asserted. The row records do carry field sha256 (e.g. v1g-16-a0p1.row.json line 277), so the comparison is easy to add.
+EVIDENCE: Draft command block; evidence/phase10-axisymmetric-v1/rows/*.row.json (46 files with sha256).
+PROPOSED: Check 12. After the V1b code, the regression rows' field sha256 equal those recorded in the 46 committed row files; the V1b table command performs the comparison from the two directories and refuses to assemble on any difference. [Add `--regression out/phase10-axisymmetric-v1b/v1v3-regression` to the `table --set v1b` command line.]
+
+[rules 7] SHOULD-FIX
+DRAFT: - **2026-12-01, WP4 V1b protocol registered (the agent's).** [drafting/challenge provenance].
+PROBLEM: The provenance is a placeholder. Rule 10 and every earlier Plan changes entry give reviewer model, shared-context status, what was re-executed and what was not. It must be filled before commit. The entry should also list the changes it makes to the V1–V3 text (item 9's 'M1 basal, then prism' order is kept; check numbering skips 10).
+EVIDENCE: Plan Plan changes entries 2026-11-29 to 2026-11-30 (e.g. lines 1525-1532).
+PROPOSED: Replace the bracket with: the drafting model, each challenger's model and whether context was shared, what each re-executed (probe logs, repository facts), and what was not checked.
+
+[rules 8] SHOULD-FIX
+DRAFT: it is committed in [`evidence/phase10-axisymmetric-v1b/probe/`](../../evidence/phase10-axisymmetric-v1b/probe/) (start with `summary.txt`)
+PROBLEM: The probe is untracked and not in evidence/MANIFEST.json today (git status shows `?? evidence/phase10-axisymmetric-v1b/`). AGENTS.md: every artifact under evidence/ except the two control manifests must be tracked and pinned. The sentence is true only after the registration commit pins it. The V1–V3 probe is pinned under its own entries (MANIFEST line 6609 on).
+EVIDENCE: git status; grep of MANIFEST.json finds no phase10-axisymmetric-v1b entry.
+PROPOSED: State it in Execution: 'the probe directory is committed and pinned in evidence/MANIFEST.json with this registration, before any V1b code.'
+
+[rules 9] NOTE
+DRAFT: Check numbering: 9. The import-boundary test, unchanged. / 11. The two growth-time quadratures ... / 12. ...
+PROBLEM: Check 10 is skipped (V1–V3 item 8 has 1 to 9 only), and checks 6 and 8 mix 'as item 8' with new content. Renumber or state that 10 is intentionally absent, to avoid a table that refuses on a missing check.
+EVIDENCE: Draft item 8; plan item 8 list 1-9.
+PROPOSED: Renumber the new checks 10 and 11, or add: '(Check 10 is not used.)' Also state that checks 6 (V3 only) and 10 do not apply.
+
+[rules 10] NOTE
+DRAFT: Controls, each executed and required to fail beyond 2% against the V1b reference ... the two `v1bc-sinf-32` rows (probe +95.856% basal, +9.769% prism), and the area factor fixed at one ... (probe +5.602%).
+PROBLEM: Rule 14A answers (plausible failure, why existing checks miss it, cost) are not given for these three controls, only the probe numbers. The controls are cheap and relevant (the first tests that the surface value is used; the second reuses an existing control form). The 14A paragraph is short to write. The numbers match summary.txt at 32 cells (+95.856, +9.769, +5.602).
+EVIDENCE: summary.txt rows 32 basal and 32 prism; AGENTS.md Rule 14A.
+PROPOSED: Add one sentence per control: sinf rows fail if the closure reads the far-field value instead of the surface value (existing V1 controls use a constant coefficient and cannot see it); the F=1 module replacement fails if the area factor is dropped under the nonlinear closure; each costs one row or one test.
+
+[rules 11] NOTE
+DRAFT: Probe, not transferable (Rule 11): ... 98 to 122 s ... twenty rows are expected under twenty minutes
+PROBLEM: Check of the cost figure and the margins quoted in Plan changes: 98.4 to 122.3 s matches summary.txt (loose and design variants at 32 cells). The margins '3.8 times' and '7.7 times' are not in any log. They are derived from floor-growth.log (inner floor 1.30e-13 at 32 basal: 1e-12/1.3e-13 = 7.7; 0.5x gives 3.8), and '3.2e-14' matches the nearest-doubles outer measure 3.17e-14 (that is the outer measure floor, not an inner one). Say 'derived' so the number is traceable (Rule 6). Twenty rows in twenty minutes is plausible but the 32-cell growth rows alone are ~2 minutes each; 8 growth rows plus held-out 24-cell total well under 20 min only if run in parallel, as the probe did with twelve processes. Record the actual concurrency at run time.
+EVIDENCE: floor-growth.log; summary.txt wall column.
+PROPOSED: Write 'derived from floor-growth.log (inner floor 1.3e-13, outer-measure floor at most 3.2e-14)' and 'expected under twenty minutes if run in parallel as the probe was (twelve processes); the actual concurrency goes on the results page'.
+
+[rules 12] NOTE
+DRAFT: Everything here is numerics verification and development evidence: ... No validation claim, no test hook.
+PROBLEM: No overclaim found. The draft limits itself to numerics verification and says it tests the coupling and not the law. The reference and the solver closure derive from the same equation (the identity D c_sat = C_ICE vKin X0 and the surface balance), so agreement does not test the equation or the identity, only the discretization of it. The draft should say that to meet Rule 9's 'no component supplies both sides'. The marking is also not blind: the four marked 32-cell rows are probe-seen (+1.25% and +0.93% growth, -0.04% and -0.05% static), so 'met' is expected before the solver runs.
+EVIDENCE: summary.txt 32-cell rows; draft items 2 and 5.
+PROPOSED: Add to item 6: 'Agreement tests the discretization of the surface balance, not the balance or core's identity D c_sat = C_ICE vKin X0, which the solver and the reference share. The probe already reads the four marked rows inside 2%; the marks are an implementation check of the committed solver, not a new measurement.'
+
+===== FACTS | no blocker: every number I traced to the probe or the repository is confirmed except seven should-fix items (a wrong count, a wrong row count, an untraceable exponent, a misleading cost clause, a rule cited that item 3 does not state, a forecast basis taken from a different tolerance than the one registered, and two smaller wording gaps). None changes a mark, forecast bound or verdict.
+
+[facts 1] SHOULD-FIX
+DRAFT: MARKING RULES PARAGRAPH: "The design probe ran every V1b row but the five... [four static and two growing] held-out ones"
+PROBLEM: The count is wrong and the sentence is garbled (an unfinished edit). Held-out rows are v1bhs-24 and v1bhs-48 at two facets (4) plus v1bhg-24 at two facets (2), which is six, not five.
+EVIDENCE: Draft roster item 4. Static held-out 2 sizes x 2 facets = 4. Growing held-out 1 size x 2 facets = 2. Total 6. The 20-row total also recomputes: static 6, held static 4, growing 6, held growing 2, controls 2.
+PROPOSED: The design probe ran every V1b row but the six held-out ones (four static, two growing); F34 and F35 cover only those, F36 the solver's own iteration counts.
+
+[facts 2] SHOULD-FIX
+DRAFT: TRIED AND REJECTED: "Newton whose inner solve uses item 3's own relative test stalls at 1.25e-12 to 2.25e-12 of the outer measure on all ten static rows"
+PROBLEM: The probe ran that variant ("Newton own") on eight static rows, not ten: 8, 16, 32 and 40 cells at both facets. The 20-cell rows exist only in static-*.log and have no "Newton own" run. The range 1.25e-12 to 2.25e-12 is correct for those eight.
+EVIDENCE: outer-8.log and outer-16-32-40.log, final "k 20 scaled" line of each "Newton own" block: prism 8 1.25e-12, basal 8 2.00e-12, prism 16 1.60e-12, basal 16 2.25e-12, prism 32 1.73e-12, basal 32 1.72e-12, prism 40 1.96e-12, basal 40 1.82e-12. outer.mts covers n = 8, 16, 32, 40 only.
+PROPOSED: ... stalls at 1.25e-12 to 2.25e-12 of the outer measure on all eight static rows it was run on (8, 16, 32 and 40 cells, both facets) ...
+
+[facts 3] SHOULD-FIX
+DRAFT: TRIED AND REJECTED: "from the perfect-absorber field basal `alphaHK` is about `exp(-159)`"
+PROBLEM: No file in the probe states exp(-159). The value depends on the grid and the cell, so a single figure cannot be traced. The only probe statement is a code comment in lib.mts line 397 that ||D_G^-1 b_G|| is about 1e-58.
+EVIDENCE: I recomputed sigma0/sigma_P over the boundary cells of the perfect-absorber field, with sigma_P as a proxy for s_P (a lower bound on how negative the exponent is). The exponent -sigma0/s ranges over -36 to -81 at 8 cells, -67 to -173 at 16 and -126 to -350 at 32. The scratch script is facts/absorber.mts.
+PROPOSED: ... from the perfect-absorber field basal `alphaHK` is already about `exp(-36)` to `exp(-81)` at 8 cells and `exp(-126)` to `exp(-350)` at 32 (the surface value taken as the cell value; probe lib.mts, comment at line 397: right-side norm about 1e-58), so an absolute inner target is unattainable.
+
+[facts 4] SHOULD-FIX
+DRAFT: COSTS item 9: "growing rows at 32 cells 98 to 122 s while twelve probe processes ran at once"
+PROBLEM: Misleading. The 98 s and 111 s figures belong to the two "loose" reruns, not to the twelve-process batch. Twelve processes ran together only at the start. The 8- and 16-cell rows finished within 15 s, so the 122 s and 110 s rows had about four 32-cell processes running. The loose reruns started at about 01:50:20 with two processes (floor-growth also ran).
+EVIDENCE: growth-32-*.json wallS and mtimes. nonlinear: basal 122.3 s, prism 109.8 s, both started about 01:47:05 together with the 8-, 16- and 32-cell constant runs (12 processes at launch). nonlinear-loose: basal 110.7 s, prism 98.4 s, started about 01:50:20, two processes. The 98 and 122 figures therefore come from different concurrency. The twelve-process count is not stated in any probe file.
+PROPOSED: Probe, not transferable (Rule 11): static rows 0.02 to 0.16 s; growing rows at 32 cells 98 to 122 s (four to twelve probe processes ran at once at the start; the 98 and 111 s figures are the 1e-11 reruns with two processes).
+
+[facts 5] SHOULD-FIX
+DRAFT: Item 3, Newton step: "`m` the current outer measure, recomputed from the matrix with item 3's restart rule"
+PROBLEM: V1-V3 item 3, as amended, states no restart rule. The restart behaviour (recompute the true residual and restart CG when the recurrence meets the bound and the recomputed test does not) lives only in solvePcg's code and doc comment. A registered protocol should not cite a rule its parent text does not contain.
+EVIDENCE: Plan lines 1069 and 1071 (item 3 text) contain the 20,000-iteration failure and the scaled test but no "restart". solver-axi/src/pcg.ts lines 27 and 210-218 hold the restart, and the results README mentions restarts only as counts.
+PROPOSED: `m` the current outer measure, the scaled residual recomputed from the matrix at each restart. As `solvePcg` does, the second entry restarts CG from the recomputed residual when the recurrence meets the target and the recomputed test does not.
+
+[facts 6] SHOULD-FIX
+DRAFT: F36: "probe at most 8 (perfect-absorber start) and 7 per event" (and Plan changes: "probe: at 1e-12 ... 3.8 times ... at 1e-11 ... 7.7 times")
+PROBLEM: The basis counts come from design D (outer 1e-12, inner factor 0.5), not the registered design (outer 1e-11, inner max(1e-12, 1e-3 m)). The registered design is the probe's "loose" variant. Under loose the static first start needs 5 to 6 solves and growth at most 6 per event at 32 cells. The perfect-absorber second start was not run under loose at all. The margins 3.8 and 7.7 are 0.5e-12/1.30e-13 and 1.0e-12/1.30e-13, with 1.30e-13 the PCG exit residual (from zero, 3000 iterations) on the 32-cell basal growth grid. The draft states neither the inner factors nor that source. Probe growth also ran with a line search switched on (0 damped steps), while the draft registers full steps.
+EVIDENCE: summary.txt lines 15-24 and 40-41; static.mts lines 19-21; growth.mts lines 16-17 (lineSearch true); floor-growth.log (32 basal exit 1.30e-13; outer-measure floor 3.17e-14); recomputed margins 3.846 and 7.692 in facts/check.mts.
+PROPOSED: F36 basis: "probe, design D (outer 1e-12, inner 0.5x): at most 8 solves (perfect-absorber start) and 7 per event; the registered 1e-11 design needed 6 or fewer in the probe where run". Plan changes: "(probe: the inner solve's attainable scaled residual is 1.30e-13 at worst, on the 32-cell basal growth grid, so inner targets of 0.5 x 1e-12 and 0.1 x 1e-11 leave margins of 3.8 and 7.7 times; the nearest-doubles floor is at most 3.2e-14)". Item 3 should add that the probe's growth rows ran a line search that never damped.
+
+[facts 7] NOTE
+DRAFT: Execution block: "node verification/axisymmetric/main.ts table --set v1b --in out/phase10-axisymmetric-v1b/rows --out out/phase10-axisymmetric-v1b/table.json"
+PROBLEM: The existing `table` command requires `--references <dir>` (requiredOption in main.ts). The draft's command omits it. This is fine only if `--set v1b` makes it optional, which item 1 does not say.
+EVIDENCE: verification/axisymmetric/main.ts usage line: "table --in <dir> --references <dir> --out <file>". Item 1 says only "`--set v1b` for `rows` and `table` in `main.ts`".
+PROPOSED: In item 1: "`--set v1b` for `rows` and `table`; under it `table` takes no `--references` (V1b has no walks), and the V1-V3 `table` command and its required flags are unchanged."
+
+[facts 8] NOTE
+DRAFT: Tried and rejected: "on the grid basal falls into a two-cycle at every resolution while prism stalls or cycles"
+PROBLEM: Basal is correct at all six probed sizes. Prism differs by size. At 8 cells the 12-solve plain Picard falls monotonically (1.0, 0.31, ... 6.1e-3) and is slow, neither stalled nor cycling. Prism at 16 oscillates while it falls. Prism at 32 and 40 plateaus near 0.5 and 0.6.
+EVIDENCE: outer-8.log and outer-16-32-40.log, the "Picard w 1" blocks, scaled column.
+PROPOSED: ... basal falls into a two-cycle at every resolution; prism creeps down at 8 cells and oscillates or plateaus (0.5 to 0.6 of the start residual) at 16 to 40.
+
+[facts 9] NOTE
+DRAFT: Item 5: "(for a constant coefficient, `sphericalAnalytic`'s `R/(1 + X0/(alphaHK R))`)"
+PROBLEM: sphericalAnalytic does not contain that expression. It returns sigmaSurface and growthVelocityMS, and the harness (references.ts) derives the capacitance as C_ICE 4 pi R^2 v / (4 pi D c_sat sigma_inf). The two are algebraically equal; I checked this.
+EVIDENCE: solver-cpu/src/spherical-reference.ts lines 138-150 and verification/axisymmetric/references.ts lines 62-78.
+PROPOSED: (for a constant coefficient this equals `R/(1 + X0/(alphaHK R))`, which is what the harness's `sphereFreeSpaceCapacitance` gets from `sphericalAnalytic`'s velocity)
+
+[facts 10] NOTE
+DRAFT: Item 8: checks numbered "1. ... 9.", then "11." and "12."
+PROBLEM: The sequence skips 10 and the V1-V3 checks 6 and 10 are absent without saying why. Check 6 is V3-only.
+EVIDENCE: V1-V3 item 8 has checks 1-9 with 6 = V3. The draft has 1, 2, 3, 4, 5, 7, 8, 9, 11, 12.
+PROPOSED: Add "(check 6 is V3's and does not apply; numbering continues the V1-V3 list, so a V1b check 10 is not used)".

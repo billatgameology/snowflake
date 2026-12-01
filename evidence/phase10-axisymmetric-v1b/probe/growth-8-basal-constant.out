@@ -1,0 +1,1 @@
+{"kind":"constant","n":8,"facet":"basal","alphaHK":0.013920599330673088,"status":"reached","timeToTargetS":176.72291343756555,"reference":{"tRefS":166.02211676755502,"quadratureRelDiff":2.220446049250313e-16},"error":0.06445404310193537,"errorTimesN":0.5156323448154829,"events":58,"itsTotal":6080,"ledgerImbalanceOverStart":0,"wallS":0.6640227999999999}
