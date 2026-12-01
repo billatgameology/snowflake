@@ -72,6 +72,29 @@ export type KnownAnswerConditions = Omit<typeof KNOWN_ANSWER_CONDITIONS, "surfac
 };
 
 /**
+ * The one thing WP3 adds to this harness, for decision 0065's test (iv) (WP3 protocol item 5):
+ * `--zero-crossing complete` passes the opt-in zero-crossing completion of decision 0065 item 8 to
+ * the solver. Without it every command means what it meant ("throw", the solver's default). The
+ * constant test coefficient never falls to zero at zero, so the completion cannot act on these rows:
+ * a rerun with it shows only that the option leaves the static path bit-identical (R-iv5).
+ */
+export const KNOWN_ANSWER_ZERO_CROSSING_VALUES = ["throw", "complete"] as const;
+export type KnownAnswerZeroCrossing = (typeof KNOWN_ANSWER_ZERO_CROSSING_VALUES)[number];
+export const KNOWN_ANSWER_DEFAULT_ZERO_CROSSING = "throw" as const;
+
+/** The completion is admitted under aggregate-hv-g1h1-v6 only (decision 0065 item 8); refused by name otherwise. */
+export function assertZeroCrossingAdmitted(policy: KnownAnswerPolicy, zeroCrossing: KnownAnswerZeroCrossing): void {
+  if (zeroCrossing !== "throw" && zeroCrossing !== "complete") {
+    throw new Error(`--zero-crossing must be complete; got ${String(zeroCrossing)}`);
+  }
+  if (zeroCrossing === "complete" && policy !== KNOWN_ANSWER_DEFAULT_POLICY) {
+    throw new Error(
+      `--zero-crossing complete is admitted under ${KNOWN_ANSWER_DEFAULT_POLICY} only (decision 0065 item 8), not ${policy}`,
+    );
+  }
+}
+
+/**
  * Registered conditions of one admitted policy: the WP1 conditions with the surface policy
  * replaced and nothing else (WP1b protocol, item 3). The key order is the registered one, which
  * the table step compares by its JSON form. For v6 this is the registered object itself.
@@ -115,6 +138,8 @@ export interface BuiltCase {
   /** Hooks actually passed. `testMode: true` is the opt-in that every case needs. */
   readonly hooks: readonly KnownAnswerHook[];
   readonly chunkSweeps: number;
+  /** The boundary solve's zero-crossing setting the solver was built with ("throw" by default). */
+  readonly zeroCrossing: KnownAnswerZeroCrossing;
 }
 
 export function caseDims(staticCase: StaticCase): Dims {
@@ -128,17 +153,21 @@ export function caseDims(staticCase: StaticCase): Dims {
 
 /**
  * Build the solver for one case. `chunkSweeps` is the most sweeps one relaxField call may take.
- * The policy defaults to the registered WP1 policy, so every existing call builds what it built.
+ * The policy defaults to the registered WP1 policy and the zero-crossing setting to the solver's
+ * default, so every existing call builds what it built: with "throw" the solver options are the
+ * same object as before, with no boundaryZeroCrossing key.
  */
 export function buildCase(
   staticCase: StaticCase,
   chunkSweeps: number,
   policy: KnownAnswerPolicy = KNOWN_ANSWER_DEFAULT_POLICY,
+  zeroCrossing: KnownAnswerZeroCrossing = KNOWN_ANSWER_DEFAULT_ZERO_CROSSING,
 ): BuiltCase {
   if (!Number.isSafeInteger(chunkSweeps) || chunkSweeps <= 0) {
     throw new Error("chunk size must be a positive integer");
   }
   const conditions = knownAnswerConditions(policy);
+  assertZeroCrossingAdmitted(policy, zeroCrossing);
   const alphaHKConstant = staticCase.alphaHKConstant;
   if (!(alphaHKConstant > 0 && alphaHKConstant <= 1)) {
     throw new Error("constant alphaHK must lie in (0, 1]");
@@ -168,12 +197,25 @@ export function buildCase(
     rngSeed: KNOWN_ANSWER_CONDITIONS.rngSeed,
     noiseEpsilon: KNOWN_ANSWER_CONDITIONS.noiseEpsilon,
     ...seed,
+    ...(zeroCrossing === "complete" ? { boundaryZeroCrossing: "complete" as const } : {}),
     testMode: true,
     // A true constant: it must not fall to zero at zero supersaturation, which is the
     // discontinuity behind the rough-site failures diagnosed on 2026-11-22.
     testAlphaOverride: () => alphaHKConstant,
   });
-  return { solver, dims, center, hooks, chunkSweeps };
+  return { solver, dims, center, hooks, chunkSweeps, zeroCrossing };
+}
+
+/**
+ * What a row records of the zero-crossing setting in its `run` section (WP3 protocol item 5):
+ * nothing without the flag, so a row means what it meant; with it, the setting and the solver's
+ * own count of completions. An absent setting reads "throw".
+ */
+export function zeroCrossingRunFields(
+  built: BuiltCase,
+): { readonly boundaryZeroCrossing?: "complete"; readonly zeroCrossingCompletions?: number } {
+  if (built.zeroCrossing !== "complete") return {};
+  return { boundaryZeroCrossing: "complete", zeroCrossingCompletions: built.solver.modeRecord().zeroCrossingCompletions };
 }
 
 export interface RelaxationOutcome {

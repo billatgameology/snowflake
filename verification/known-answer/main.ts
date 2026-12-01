@@ -3,7 +3,7 @@
 // Node import in its source or tests.
 //
 //   node verification/known-answer/main.ts list
-//   node verification/known-answer/main.ts lattice <row> --out <dir> [--policy <name>] [--chunk <sweeps>] [--stage-seconds <s>]
+//   node verification/known-answer/main.ts lattice <row> --out <dir> [--policy <name>] [--chunk <sweeps>] [--stage-seconds <s>] [--zero-crossing complete]
 //   node verification/known-answer/main.ts reference <row> --out <dir> [--walkers <n>]
 //   node verification/known-answer/main.ts table --in <dir> --out <file> [--policy <name>] [--references <dir>]
 //   node verification/known-answer/main.ts acceptance --table <file> --control <file> --out <file> [--probe <file>]
@@ -17,6 +17,13 @@
 // mean what they meant. Rows of the two policies go to different directories: a row will not
 // resume from a stage of another policy, and a table refuses a directory that holds a lattice
 // row of any policy but its own.
+//
+// --zero-crossing complete (WP3 protocol item 5, decision 0065's test (iv)) builds the solver with
+// the opt-in zero-crossing completion, under aggregate-hv-g1h1-v6 only, and records the setting and
+// the row's count of completions in its `run` section. Absent means "throw", so every command
+// recorded for WP1 and WP1b means what it meant. As with policies, rows of the two settings go to
+// different directories, a row does not resume from a stage of the other setting, and a table
+// refuses a directory that mixes them and copies the setting nowhere.
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -26,20 +33,26 @@ import { assessAcceptance, CONTROL_TABLE_SHA256, probeSingleTotalsFromSummary } 
 import { KNOWN_ANSWER_CASES, knownAnswerCase } from "./cases.ts";
 import { computeReference, DEFAULT_REFERENCE_OPTIONS, type ReferenceRow } from "./reference.ts";
 import {
+  assertZeroCrossingAdmitted,
   buildCase,
   fieldSnapshot,
   isKnownAnswerPolicy,
   readStaticTotals,
   relaxInChunks,
   restoreField,
+  zeroCrossingRunFields,
   KNOWN_ANSWER_DEFAULT_POLICY,
+  KNOWN_ANSWER_DEFAULT_ZERO_CROSSING,
   KNOWN_ANSWER_POLICIES,
   type KnownAnswerPolicy,
+  type KnownAnswerZeroCrossing,
 } from "./static-solve.ts";
 import {
   assembleLatticeRow,
   assembleTable,
   assertSinglePolicy,
+  assertSingleZeroCrossing,
+  rowZeroCrossing,
   type KnownAnswerTable,
   type LatticeRow,
 } from "./table.ts";
@@ -57,6 +70,16 @@ interface Stage {
    * harness took a policy, which can only be the registered v6.
    */
   readonly surfacePolicy?: string;
+  /** "complete" when the field was relaxed with --zero-crossing complete; absent means "throw". */
+  readonly boundaryZeroCrossing?: "complete";
+}
+
+/** The --zero-crossing option: only "complete" is a value; absent means the solver's "throw". */
+function zeroCrossingOption(args: readonly string[]): KnownAnswerZeroCrossing {
+  const text = option(args, "--zero-crossing");
+  if (text === undefined) return KNOWN_ANSWER_DEFAULT_ZERO_CROSSING;
+  if (text !== "complete") throw new Error(`--zero-crossing must be complete; got ${text}`);
+  return text;
 }
 
 /** The --policy option, checked against the harness's two admitted policies; v6 when absent. */
@@ -148,6 +171,8 @@ function runLatticeLocked(args: readonly string[]): void {
   const stageSeconds = positiveInteger(option(args, "--stage-seconds") ?? "300", "--stage-seconds");
   const maxSweeps = positiveInteger(option(args, "--max-sweeps") ?? "2000000", "--max-sweeps");
   const policy = policyOption(args);
+  const zeroCrossing = zeroCrossingOption(args);
+  assertZeroCrossingAdmitted(policy, zeroCrossing);
   mkdirSync(directory, { recursive: true });
   const finalPath = join(directory, `${id}.lattice.json`);
   const stagePath = join(directory, `${id}.stage.json`);
@@ -163,9 +188,15 @@ function runLatticeLocked(args: readonly string[]): void {
         `${directory} holds ${name} of surface policy ${String(otherPolicy)}; rows of ${policy} go to their own directory`,
       );
     }
+    // And one zero-crossing setting (WP3 protocol item 5).
+    if (rowZeroCrossing(other) !== zeroCrossing) {
+      throw new Error(
+        `${directory} holds ${name} of zero-crossing setting ${rowZeroCrossing(other)}; rows of ${zeroCrossing} go to their own directory`,
+      );
+    }
   }
 
-  const built = buildCase(row, chunkSweeps, policy);
+  const built = buildCase(row, chunkSweeps, policy, zeroCrossing);
   let sweepsDone = 0;
   let wallSecondsBefore = 0;
   let startedAt = new Date().toISOString();
@@ -179,6 +210,13 @@ function runLatticeLocked(args: readonly string[]): void {
       throw new Error(
         `stage file ${stagePath} was saved under surface policy ${stagePolicy}; this run is ${policy}. ` +
           "A row does not resume from a field of another policy.",
+      );
+    }
+    const stageZeroCrossing = stage.boundaryZeroCrossing ?? KNOWN_ANSWER_DEFAULT_ZERO_CROSSING;
+    if (stageZeroCrossing !== zeroCrossing) {
+      throw new Error(
+        `stage file ${stagePath} was saved with zero-crossing setting ${stageZeroCrossing}; this run is ${zeroCrossing}. ` +
+          "A row does not resume from a field of the other setting.",
       );
     }
     const bytes = readFileSync(join(directory, stage.fieldFile));
@@ -216,6 +254,7 @@ function runLatticeLocked(args: readonly string[]): void {
         startedAt,
         resumedAtSweeps,
         surfacePolicy: policy,
+        ...(zeroCrossing === "complete" ? { boundaryZeroCrossing: "complete" as const } : {}),
       };
       writeJsonAtomic(stagePath, stage);
       if (currentFieldFile !== null && currentFieldFile !== fieldFile) {
@@ -236,6 +275,7 @@ function runLatticeLocked(args: readonly string[]): void {
     finishedAt: new Date().toISOString(),
     wallSeconds: elapsed(),
     resumedAtSweeps,
+    ...zeroCrossingRunFields(built),
   });
   writeNew(finalPath, `${JSON.stringify(latticeRow, null, 1)}\n`);
   rmSync(stagePath, { force: true });
@@ -309,8 +349,10 @@ function runTable(args: readonly string[]): void {
       referenceRows.set(row.id, row);
     }
   }
-  // A directory that holds a lattice row of any other policy gets no table at all.
+  // A directory that holds a lattice row of any other policy gets no table at all, and neither
+  // does one whose rows mix the two zero-crossing settings (WP3 protocol item 5).
   assertSinglePolicy(latticeRows, policy);
+  assertSingleZeroCrossing(latticeRows);
   const table = assembleTable(latticeRows, referenceRows, policy);
   writeNew(outputPath, `${JSON.stringify(table, null, 1)}\n`);
   process.stdout.write(
@@ -400,7 +442,8 @@ export function knownAnswerCli(argv: readonly string[]): void {
       return;
     default:
       throw new Error(
-        "usage: main.ts list | lattice <row> --out <dir> [--policy <name>] | reference <row> --out <dir> | " +
+        "usage: main.ts list | lattice <row> --out <dir> [--policy <name>] [--zero-crossing complete] | " +
+          "reference <row> --out <dir> | " +
           "table --in <dir> --out <file> [--policy <name>] [--references <dir>] | " +
           "acceptance --table <file> --control <file> --out <file> [--probe <file>]",
       );

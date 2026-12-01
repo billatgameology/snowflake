@@ -45,6 +45,40 @@ export interface LatticeRunRecord {
   readonly wallSeconds: number;
   /** Sweep counts at which this row was restarted from a saved field; empty when it ran through. */
   readonly resumedAtSweeps: readonly number[];
+  /**
+   * WP3 protocol item 5: present only on a row run with `--zero-crossing complete`, with the row's
+   * count of completions; absent reads "throw", so every row written before means what it meant.
+   * Listed, never compared, and copied into no table (R-iv5).
+   */
+  readonly boundaryZeroCrossing?: "complete";
+  readonly zeroCrossingCompletions?: number;
+}
+
+/** A row's zero-crossing setting: absent means "throw"; any other value is refused by name. */
+export function rowZeroCrossing(lattice: LatticeRow): "throw" | "complete" {
+  const setting: unknown = lattice.run?.boundaryZeroCrossing;
+  if (setting === undefined || setting === "throw") return "throw";
+  if (setting === "complete") return "complete";
+  throw new Error(`lattice row ${lattice.id} records an unknown zero-crossing setting ${String(setting)}`);
+}
+
+/**
+ * Refuse, by name, a set of lattice rows that mixes the two zero-crossing settings (WP3 protocol
+ * item 5): a table is built over rows of one setting, and the setting is copied nowhere.
+ */
+export function assertSingleZeroCrossing(latticeRows: ReadonlyMap<string, LatticeRow>): "throw" | "complete" | null {
+  const settings = new Map<string, string[]>();
+  for (const [id, row] of latticeRows) {
+    const setting = rowZeroCrossing(row);
+    settings.set(setting, [...(settings.get(setting) ?? []), id]);
+  }
+  if (settings.size > 1) {
+    throw new Error(
+      "refusing a table over rows that mix zero-crossing settings: " +
+        [...settings.entries()].map(([setting, ids]) => `${setting} (${ids.join(", ")})`).join("; "),
+    );
+  }
+  return settings.size === 0 ? null : ([...settings.keys()][0] as "throw" | "complete");
 }
 
 export interface LatticeRow {
