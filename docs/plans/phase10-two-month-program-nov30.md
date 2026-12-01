@@ -56,7 +56,7 @@ silently.
 |---|---|---|---|
 | G1 | 2026-12-04 | Equal-history MSE of the M1 kinetic sphere on the six registered levitation histories | No threshold; this measures the model. Both facet scores are read. From 20 to 50 the cold regime becomes a named lead. Under 5 the forecast below is wrong and the Phase 9 reading of this family is revised. At 87 or above, check the comparator before concluding anything. **Reported 2026-11-29: 43.61 and 29.55; the cold regime is a named lead** ([results page](../../evidence/phase10-kinetic-sphere-v1/README.md)). |
 | G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% at the marked resolutions of the diffusion-limited cases (K1 at 12 cells, K2 at 8 cells on the short axis, K3) and under 1% domain change in K4. Above 10% at a marked resolution, stop 3D science for a repair of at most one week. From 5% to 10%, no stop: the error is recorded and every later 3D result carries it. Read on both totals of the [WP1 protocol](#wp1-protocol-registered-2026-11-30-before-any-harness-code-or-solve); the verdict at each mark is the worse of the two. **Reported 2026-11-30: at the six marks the transport total is +4.3% to +8.2% and the growth total -31.6% to -18.2%; by the registered rule G2 reads stop for repair. The decision is the maker's** ([results page](../../evidence/phase10-known-answer-v1/README.md)). **Decided 2026-11-30 on the WP1b table: G2 does not pass.** Under `balance-hv-facet-v7` the six marks read +4.3% to +8.2% on its single total, so the band is recorded and nothing stops, and two K4 pairs change by more than one point. The maker took the reading as computed; every later 3D result carries its policy's recorded error, and WP8 stays closed ([results](../../evidence/phase10-known-answer-balance-v1/README.md); Plan changes). |
-| G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows | Field difference at most 1e-6 of the far-field value. A ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. |
+| G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows; the ratio is the one decision 0065's test (ii) defines, total plain over total accelerated wall time | Field difference at most 1e-6 of the far-field value. The ratio opens nothing while G2 has not passed (test (ii)); with G2 passed, a ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. |
 | G5 | 2027-01-15 | Each WP5 comparison | Fair and run with its score and grid error, or dropped by name. Unfinished comparisons are cut, not extended. 5d, which may run to Jan 22, is admitted or dropped by name at G5 and its score goes to G6. |
 | G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. |
@@ -228,6 +228,12 @@ protocol the record requires is committed. F32's basis is an estimate, not a mea
 decision 0065 is rejected, F30–F33 close as not tested; if only its item 8 is declined, F33 closes
 as not tested.
 
+**Marking rule for F7, fixed 2026-12-01 at the acceptance of decision 0065, before any WP3 code.**
+F7 had none. As that record's test (ii) says, it is marked on G3's ratio in sweeps: total plain
+sweeps over total accelerated sweeps on that test's three rows, the accelerated runs' final plain
+sweeps counted, with 10 to 30 a hit. As in the F27–F29 rules, bounds are inclusive and anything
+else is a miss.
+
 **Marking rules for F34–F36, fixed 2026-12-01 with the
 [WP4 V1b protocol](#wp4-v1b-protocol-registered-2026-12-01-before-any-v1b-code), before any V1b
 code.** The design probe ran every V1b row but the six held-out ones (four static, two growing),
@@ -284,9 +290,9 @@ needs its own decision record (Rule 5).
 | Action | Known failure | Reread | Check (existing unless marked to be built) |
 |---|---|---|---|
 | WP1 constant-kinetics and custom-seed cases | Test-only hooks were reachable from the evidence path: an executed mutation that set `testAlphaOverride` in the runner scored plate/AGREE with every hash unmoved | [phase6-lessons D3](../phase6-lessons.md) and decision 0063 item 4 | The R26 suite in `solver-cpu/test/lk-solver.test.ts` stays unchanged; `runner/test/suite-integrity.test.ts` asserts that `runner/src/main.ts` names none of the three hook identifiers. It does not scan the rest of `runner/src`, so the harness's place outside `runner/` is kept by review |
-| WP3 stepping change | Endpoint classes held in all 72 timestep pairs, but the tenth post-switch attachment group (the first after nine shared ones) at the 4.375 s preparation changed at the largest timestep, and facet occupancy has been timestep-sensitive | [November 26 terminal readout](hil-front-forecast-nov26.md#terminal-scientific-readout), [review](phase10-review-nov26.md) and [Next step](../PROGRESS.md#next-step) | To be built: the old stepping must converge toward event stepping as its fill-CFL is halved |
-| WP3 boundary repair | Aggregate boundary-solve nonconvergence at subnormal operands (`sigma_b 1e-323` against iterate 0): one unchanged retry on October 15 reproduced an earlier cooling-row failure without a diagnosis; on November 22 three later double-pressure failures were replayed and diagnosed as a rough-site zero-crossing iteration failure, a diagnosis that did not replay the October case. "Do not relax convergence or retry unchanged" | [failure diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json), [October 15 retry](../../evidence/hil-reboot-recovery-2026-10-15/retry-outcome.json) and [Next step](../PROGRESS.md#next-step), which holds the quoted sentence | None yet. The nearest test, "accepts a one-ULP positive-subnormal aggregate boundary update" in `solver-cpu/test/lk-solver.test.ts`, does not cover this case by the diagnosis's own statement. WP3 adds a replay of the three retained checkpoints |
-| WP3 accelerated relaxation and event stepping | D6h symmetry lost through evaluated arithmetic, residual-only convergence, unmetered smoother drift | AGENTS.md numerical warnings (convergence, drift, D6h); decisions 0013, 0014 and 0023; [attachment kinetics §4.4](../attachment-kinetics.md) | Existing LK and monopole suites, run again in each new mode at the largest admissible step |
+| WP3 stepping change | Endpoint classes held in all 72 timestep pairs, but the tenth post-switch attachment group (the first after nine shared ones) at the 4.375 s preparation changed at the largest timestep, and facet occupancy has been timestep-sensitive | [November 26 terminal readout](hil-front-forecast-nov26.md#terminal-scientific-readout), [review](phase10-review-nov26.md) and [Next step](../PROGRESS.md#next-step) | To be built: decision 0065's test (i), spec §4.4 test 13, in which the old stepping's attachment times must converge toward event stepping's as its fill-CFL is halved from 0.1 to 0.0125 |
+| WP3 boundary repair | Aggregate boundary-solve nonconvergence at subnormal operands (`sigma_b 1e-323` against iterate 0): one unchanged retry on October 15 reproduced an earlier cooling-row failure without a diagnosis; on November 22 three later double-pressure failures were replayed and diagnosed as a rough-site zero-crossing iteration failure, a diagnosis that did not replay the October case. "Do not relax convergence or retry unchanged" | [failure diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json), [October 15 retry](../../evidence/hil-reboot-recovery-2026-10-15/retry-outcome.json) and [Next step](../PROGRESS.md#next-step), which holds the quoted sentence | None yet. The nearest test, "accepts a one-ULP positive-subnormal aggregate boundary update" in `solver-cpu/test/lk-solver.test.ts`, does not cover this case by the diagnosis's own statement. To be built: decision 0065's test (iv), spec §4.4 test 16, the first four of the diagnosis's `futureChecks`, a replay of the three retained checkpoints among them |
+| WP3 accelerated relaxation and event stepping | D6h symmetry lost through evaluated arithmetic, residual-only convergence, unmetered smoother drift | AGENTS.md numerical warnings (convergence, drift, D6h); decisions 0013, 0014 and 0023; [attachment kinetics §4.4](../attachment-kinetics.md) | Existing LK and monopole suites, run again in each new mode at the largest admissible step: decision 0065's checks, spec §4.4 test 12 (exact D6h invariance on the canonical seed in the event mode and under accelerated relaxation at the largest admissible fill-CFL; the named LK, monopole, hole-filling and balance-policy cases in each mode) |
 | WP2 and WP5 comparisons | Phase 9 found the operator could not represent the measured geometry | [Phase 9 guide](../phase9-model-development-guide.md) | To be built: a recorded fairness check before each comparison, the levitation one included (charter §3.2 as amended); drop by name on failure |
 | WP2 and WP4 source use | Freezing a comparison before checking later source output | Rule 12 | To be built: literature and source-currency check started before the comparison is scored and recorded with each note |
 | Any run over an hour | Multi-day non-resumable campaigns | AGENTS.md, Execution and common traps | Plan rule: 72-hour limit; staged or resumable runs only |
@@ -376,7 +382,8 @@ largest ratio of cell size to kinetic length that converges.
       registered. Both totals change by under one point in 6 of 12 pairs. With each row's own
       cavity term removed, the transport error changes by at most 0.19 points, which is consistent
       with a fixed offset reading larger in a smaller cavity.
-- [ ] K5, after WP3's event-stepping step passes its convergence check: a ball growing from 6 to
+- [ ] K5, after decision 0065's test (i) passes and its test (iii) matches (the c00625 row in
+      its matched run's order, apart from ties, or K5 waits for the maker): a ball growing from 6 to
       18 cells at constant `alphaHK`. Check: time to size within 10% of the radius history
       integrated from the sphere reference's growth velocity, with shape drift reported.
 - [ ] Commit the error table and one results page (K1–K4 by Dec 11; K5 with the G4 table on
@@ -895,37 +902,54 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
 
 ### WP3 — Faster oracle with exact stepping (Dec 7 to Dec 18; needs 0063 and a further record)
 
-- [ ] Before any stepping code: a further decision record for the event-limited mode. Decision
+- [x] Before any stepping code: a further decision record for the event-limited mode. Decision
       0063 names the mode but does not quote charter §2.4 or the Phase 2b fill-CFL clause, and
       the solver spec says adopting such a step "requires a later amending ADR, a committed new
       protocol before its first run, and a full two-temperature rerun"
       ([attachment kinetics §4.4](../attachment-kinetics.md)). The record quotes those clauses,
-      amends the spec, commits the protocol, follows the spec's rules for tied cells and an
-      unattached `f = 1` cell, and says how the rerun requirement is met for an opt-in mode. The
+      amends the spec, requires the protocol, follows the spec's rule for an unattached `f = 1`
+      cell and replaces the spec's snap of tied cells with its item 3's margin of
+      `4·Number.EPSILON` on the step, and says how the rerun requirement is met for an opt-in mode. The
       same record, or another, decides whether the rough-site repair is an explicit opt-in or a
       new named surface-policy version; the default path does not change. Check: record accepted
-      by the maker before the first stepping commit. Status 2026-11-30:
+      by the maker before the first stepping commit. Done 2026-12-01:
       [decision 0065](../decisions/0065-add-event-stepping-accelerated-relaxation-and-rough-site-completion.md)
-      is proposed and awaits the maker (Plan changes; Open questions). On acceptance its item 9
-      corrects this step and the four below, K5's trigger, the G3 row, F7 and the WP3 lessons rows.
+      was accepted as written, with item 8, the repair as an explicit opt-in on v6; the charter is
+      at v1.34 and spec §4.4 holds the modes and tests 12 to 16 (Plan changes). Its item 9's
+      corrections are applied to this step, to the accelerated-relaxation, event-stepping, repair
+      and acceptance steps below, to K5's trigger, the G3 row, F7 and the WP3 lessons rows.
+- [ ] Commit the protocol here before any WP3 code, as decision 0065 item 9 requires: rosters,
+      harness path, commands, test files and cases, and the record's criteria copied verbatim.
+      Check: the protocol commit precedes the first WP3 code commit.
 - [ ] Confirm by test that the relaxation does not read the per-cell fill array, so the field is
       unchanged between attachments. Check: test committed. If false, stop and record it.
-- [ ] Opt-in accelerated relaxation (Anderson or Chebyshev) wrapped around the existing sweep, with
-      a final plain sweep applying the current convergence tests. Try conjugate gradients only if
-      the gain is under five times. Check: default-path golden tests unchanged.
-- [ ] Opt-in event stepping: advance exactly to the next attachment or to the next scheduled
-      environment event, whichever comes first; apply completion at the event; leave the decision
-      0011 event transform and trigger ordering unchanged;
-      end a step early when a time-varying far-field value has moved by 1%. Check: on a short case
-      the existing stepping converges toward it as fill-CFL is halved three times.
-- [ ] Register, then repair, the rough-site zero-crossing failure. Check: a replay of the three
-      retained failure checkpoints bound in the November 22 diagnosis passes, with the other checks
-      that diagnosis lists under `futureChecks`; convergence tolerances are not relaxed.
+- [ ] Opt-in accelerated relaxation (decision 0065 item 2): the accelerator, named in the
+      protocol, wraps the existing sweep, restarts its history in each relaxation, keeps every
+      sweep's drift check and decides convergence on a final plain sweep applying the current
+      convergence tests. Conjugate gradients, which would replace the sweep rather than wrap it,
+      are not part of that record. Check: default-path golden tests unchanged.
+- [ ] Opt-in event stepping (decision 0065 items 1 and 3): an update that advances time ends at
+      the next cell completion or an earlier cutoff of decision 0059, and attachments and
+      monopole-shell refreshes that need no time get updates of their own. No scheduled
+      environment events, since the mode refuses timeline events, and no 1% rule, since item 3 (b)
+      keeps the monopole shell self-consistent. Check: decision 0065's test (i) (spec §4.4 test
+      13): on short cases the existing stepping converges toward it as fill-CFL is halved three
+      times, from 0.1 to 0.0125.
+- [ ] The rough-site repair, decision 0065 item 8: the opt-in `boundaryZeroCrossing: "complete"`
+      under v6 only, acting only where the existing solve fails. Check: test (iv) (spec §4.4 test
+      16), the first four of the November 22 diagnosis's `futureChecks`, a replay of the three
+      retained failure checkpoints among them; convergence tolerances are not relaxed, and the
+      failed rows are not continued (item 6).
 - [ ] Record the stepping and relaxation mode in every output. Check: a test fails when the
       field is missing, and a comparison across different modes is refused unless it is named.
-- [ ] Acceptance on three archived N64 rows with the old stepping: field within 1e-6 of the
-      far-field value at matched states, same attachment order apart from ties, sweep counts and
-      wall-time ratio recorded. Check: G3 table committed by Dec 18.
+- [ ] Acceptance by decision 0065's tests (ii) and (iii) (spec §4.4 tests 14 and 15). (ii), G3,
+      with the old stepping: three archived N64 rows, each run plain and accelerated from its pause
+      state through the second attachment batch after it, so that relaxations after attachments
+      are measured; the plain run reproduces the archived batches, fields agree within 1e-6 of the
+      far-field value at every matched tick, the attachment order matches apart from ties, and
+      sweeps and wall time are recorded per relaxation. (iii): event stepping from the seed, once
+      switching exactly at 4.375 s and once per archived row at its recorded switch time, which
+      separates stepping from the late switch. Check: G3 table committed by Dec 18.
 
 ### WP4 — Axisymmetric reference solver (Nov 30 to Dec 24; code needs 0063)
 
@@ -1637,6 +1661,11 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     re-run needs a further record first. The WP3 record says whether event stepping and timeline
     events run under the policy; if they do, the matched pair is registered with it. Until then
     the portfolio carries the warm lead's dependence on v6 as a recorded unresolved check.
+    *Corrected 2026-12-01, at the acceptance of decision 0065:* the premise is wrong. The warm
+    rows use decision 0059's early-only width option at constant environment, not a
+    `timelineEvent`. Event stepping runs under the policy and timeline events do not; the warm
+    rows need neither, but v7 refuses their width option, so the warm lead stays a recorded
+    unresolved v6 dependence.
   - *Completed v4 to v6 evidence.* No note is added to it; it stays byte-stable. The bias is
     stated in the charter (v1.33), the specification (§4.4) and both WP1 pages, and operating
     rule 8 covers new pages.
@@ -1791,6 +1820,51 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   - *Controls.* Two rows and two module replacements, one of them on check 3.
   - *Held-out rows* at 24 and 48 cells, with forecasts F34–F36.
   - *Checks.* Item 8's numbers are kept, check 6 does not apply, and checks 10 and 11 are added.
+
+- **2026-12-01, decision 0065 accepted (the maker's).** Asked "Decision 0065, the optional solver
+  modes WP3 needs before any of its code: accept it as written (my recommendation), accept it
+  without item 8 (the fix for the one case where today's boundary solve stops with an error), or
+  reject it?", and in the same message "Keep both calls above (my recommendation), or hold V1b?"
+  about the WP4 item 3 amendment and item 6's 32-cell reading, the maker answered "Hello, follow
+  your recommendation".
+  [Decision 0065](../decisions/0065-add-event-stepping-accelerated-relaxation-and-rough-site-completion.md)
+  is therefore accepted as written, item 8 included, and both WP4 calls are kept, so V1b is not
+  held (Open questions). The charter is at v1.34 in the record's exact wording, item 8's sentence
+  included. The specification holds the record's items 1, 3, 4 and 5 under component 4, item 2
+  in §4.3, the zero-crossing completion under component 3 and tests 12 to 16 under component 6,
+  with the scoped sentences of §4.1, §4.3 and components 1, 3 and 4; AGENTS.md's ledger warning
+  gains one line. Nothing in the record's decision, criteria or forecasts changed at acceptance.
+  Item 9's corrections to this plan:
+  - *The warm lead.* The "Warm lead" bullet of "the maker's decisions after WP1b" and the open
+    question after the WP1b results page assumed the warm rows change conditions with a
+    `timelineEvent`. They use decision 0059's early-only width option at constant environment.
+    Asked whether event stepping and timeline events run under the balance policy, the record
+    answers that event stepping does and timeline events do not. The warm rows need neither, but
+    v7 refuses their width option, so the warm lead stays a recorded unresolved v6 dependence.
+    Both places carry the correction.
+  - *WP3's steps.* The first is done; it follows the spec's rule for the unattached `f = 1` cell
+    and replaces the spec's snap of tied cells with item 3's margin, and since the record requires
+    the protocol rather than committing it, a step for the protocol follows it. Accelerated
+    relaxation is the accelerator named in the protocol, wrapping the existing sweep (item 2);
+    the conjugate-gradient fallback, which would replace the sweep, is dropped. Event stepping
+    has no scheduled environment events and no 1% rule (items 1 and 3): the mode refuses
+    timeline events, and item 3 (b) keeps the monopole shell self-consistent. The repair is item
+    8, checked by the first four `futureChecks` of the November 22 diagnosis (test (iv)).
+    Acceptance is by tests (ii) and (iii): (ii) runs from each row's pause state through the
+    second attachment batch after it so that relaxations after attachments are measured, and
+    (iii) runs once at exactly 4.375 s and once at each row's recorded switch time, which
+    separates stepping from the late switch.
+  - *K5's trigger* is test (i) passing and test (iii) matching, in place of "WP3's event-stepping
+    step passes its convergence check".
+  - *The G3 row* reads the ratio test (ii) defines, total plain over total accelerated wall time,
+    which opens nothing while G2 has not passed.
+  - *F7* had no marking rule; it now has test (ii)'s (marking rules).
+  - *The three WP3 lessons rows* point to their tests: the stepping change to test (i), the
+    boundary repair to test (iv), and accelerated relaxation and event stepping to the record's
+    checks (spec tests 13, 16 and 12).
+  Next, before any WP3 code: the protocol, committed here with rosters, harness path, commands,
+  test files and cases, and the record's criteria verbatim. K5 waits for WP3.
+
 ## Open questions
 
 For the maker:
@@ -1812,7 +1886,10 @@ For the maker:
   Answered 2026-11-30: no; see Plan changes and operating rule 8.
 - After the WP1b results page: which policy do K5, V5 and WP8 run under, and does a matched
   re-run of one warm-lead case under both policies get a roster? Answered 2026-11-30: the
-  balance policy with a v6 control; no warm-lead roster before the WP3 record.
+  balance policy with a v6 control; no warm-lead roster before the WP3 record. Corrected
+  2026-12-01 by decision 0065 (Plan changes): event stepping runs under the balance policy and
+  timeline events do not; the warm rows need neither but use decision 0059's width option, which
+  v7 refuses, so the warm lead stays a recorded unresolved v6 dependence.
 - G2 under the balance policy (reported 2026-11-30): accept `domain-change-above-one-point` as
   G2's result, or amend the condition? Answered 2026-11-30: the reading stands, G2 does not
   pass and WP8 stays closed.
@@ -1827,18 +1904,22 @@ For the maker:
   axisymmetric solver (Plan changes). Keep that reading, or hold all kinetics there for the maker
   after such a miss? Applied 2026-12-01: V1 growing missed at 16 cells and both 32-cell rows met
   the mark on compact spheres, so by this reading V1b may proceed at 32 cells per radius, under
-  its own registration; the maker can still hold it.
+  its own registration; the maker can still hold it. Answered 2026-12-01 with "Hello, follow
+  your recommendation": keep both calls, this reading and the item 3 amendment (below).
 - [Decision 0065](../decisions/0065-add-event-stepping-accelerated-relaxation-and-rough-site-completion.md)
   (proposed 2026-11-30): accept it as written, accept it without item 8 (the rough-site
   completion, which no planned run needs), or reject it? No WP3 stepping code starts before the
-  answer.
+  answer. Answered 2026-12-01 with "Hello, follow your recommendation": accepted as written,
+  item 8 included (Plan changes).
 - WP4 item 3 (amended 2026-12-01): the registered residual test cannot be met in float64 on 11
   of the 46 rows, so the agent replaced it with the diagonally scaled residual before any
   evidence run (Plan changes). Keep the amendment, or read V1–V3 under the test as first
-  registered, where V1 and V2 are unmet and the 32-cell reading fails?
+  registered, where V1 and V2 are unmet and the 32-cell reading fails? Answered 2026-12-01 with
+  "Hello, follow your recommendation": keep both calls, the amendment and the 32-cell reading.
 - WP4 V1b (registered 2026-12-01) runs under the 32-cell reading and the item 3 amendment. If the
   maker holds either, V1b is not run or cited, its code path is removed or left unreachable, and
-  F34–F36 close as not tested.
+  F34–F36 close as not tested. Answered 2026-12-01 with the same words: keep both calls, so V1b
+  is not held.
 
 For the next session:
 

@@ -201,7 +201,8 @@ The model acquires real dimensions:
 | `v_kin(T)` | m/s | same |
 
 The charter previously waved at "run many diffusion iterations per growth step." Units instead
-make the **interface timestep** a derived quantity through the fill-CFL; the number of elliptic
+make the **interface timestep** a derived quantity through the fill-CFL (under the event stepping
+of decision 0065, through the next cell completion or an earlier cutoff); the number of elliptic
 relaxation sweeps is a convergence output, never a physical-time derivation (§4.3).
 
 ### 4.2 Velocity → attachment: the conversion
@@ -295,7 +296,10 @@ The formulation, per rule:
 - **`LibbrechtKinetics`:** the field is quasi-static. For either maintained Dirichlet-shell
   condition—fixed-σ or monopole-matched—
   between growth steps iterate the smoother
-  (Jacobi is the baseline; accelerated elliptic solvers are permitted later) until a stated
+  (Jacobi is the baseline; accelerated elliptic solvers are permitted later) *(decision 0065,
+  item 2: **Accelerated relaxation** wraps the existing sweep, restarts its history in each
+  relaxation, keeps every sweep's drift check, and decides convergence on a final plain sweep
+  under the unchanged dual criterion; that sweep caches the `(alphaHK, sigma_b)` pair.)* until a stated
   **residual norm** (e.g. relative max-residual of the discrete Laplacian with the surface
   condition applied) falls below a stated **tolerance** AND the **policy-versioned divergence identity** of the
   solve is under its own stated tolerance — convergence is DUAL *(decision 0006, synced here
@@ -317,7 +321,8 @@ Physical time enters only through the interface update, with its own bounds:
   below 1 *(aggregate boundary-pixel geometry, decision 0009; the per-contact v3 form is
   historical)* — and small enough
   that per-step shape change is sub-cell. This, not the diffusion sweep count, is where `Δt`
-  lives.
+  lives. *(Under the event stepping of decision 0065, `Δt` is set by the next cell completion or
+  an earlier cutoff of decision 0059, and clipping is rounding only.)*
 - **Quasi-static validity check** (kept from the old text — it was the one right part): the
   field must relax much faster than the surface moves. Relaxation `~L²/D` against growth `~L/v_n`
   gives the Péclet-like condition `v_n·L/D ≪ 1`. Evaluate it with the extracted `v_kin`, the
@@ -343,7 +348,9 @@ reflecting smoother and replace each boundary-pixel value with the self-consiste
 condition `sigma_b = sigma_opp/(1 + alphaHK·G_b·Δx/X_0)`, iterating until BOTH the field
 residual and the divergence identity are under their stated tolerances, then clamp the far shell
 to its named policy target: flat `sigma_infinity` under fixed-σ or the registered per-pixel,
-lagged monopole target under monopole-matched; (2) classify the boundary pixel from raw
+lagged monopole target under monopole-matched (under the event stepping of decision 0065,
+far-field updates refresh the target until it is self-consistent; item 3 (b)); (2) classify
+the boundary pixel from raw
 `(n_T,n_Z)` under the checkpointed surface policy—`[01]` basal, `[20]` prism, `[10]` inhibited
 in aggregate v4/v5/v6; (3) use the same
 converged `(alphaHK,sigma_b)` pair to advance the
@@ -387,7 +394,9 @@ Consequences, each deliberate:
 - **Initialization:** `sigma = sigma_infinity` uniformly. A fixed-σ Dirichlet shell continues to
   hold `sigma_infinity`; a monopole-matched shell begins there because its lagged volume rate is
   exactly zero before the first interface update, then holds the registered per-pixel monopole
-  target on later solves (charter §2.4 and decision 0024). Both are *maintained* far fields. The
+  target on later solves (charter §2.4 and decision 0024) (under the event stepping of
+  decision 0065, far-field updates refresh the target until it is self-consistent; item 3 (b)).
+  Both are *maintained* far fields. The
   runtime requires a finite positive `sigma_infinity`. Table 2.1's
   supersaturation relative to liquid water is a useful source-side plausibility reference,
   **not a normative runtime ceiling in v1**: the available fit-difference expression becomes
@@ -582,6 +591,19 @@ zero. It does not claim that one transient v4 sweep on a nonuniform field is bit
 to GG's reflecting pass. The permanent `GGThreshold` control remains bit-identical; the v4
 limit is tested directly against the aggregate equation and a uniform zero-sink fixed point.
 
+**Zero-crossing completion, an explicit option on v6 (decision 0065).**
+`boundaryZeroCrossing: "complete"` (default `"throw"`) under `aggregate-hv-g1h1-v6` only, the width
+options allowed; v7 refuses it until a run needs it. Where the boundary solve would throw with its
+accepted iterate exactly 0 and a positive input, it tests the candidate `Number.MIN_VALUE` with the
+unchanged residual check; if that passes it returns the coefficient there and the map's value (the
+existing convention) and counts the event per relaxation, otherwise it throws as today. At the
+diagnosed maps that gives coefficient 1 and `sigma_b = 0`, the correctly rounded root: for inputs
+from 2 ULP up to the largest integer not above `(1 + dx/X_0)/2` the real root lies in (0,
+`Number.MIN_VALUE`/2]. A coefficient that depends only on the value passes the check here, because
+the iterate before an accepted 0 was `Number.MIN_VALUE` (for `dx/X_0` below 1e13); only a test
+coefficient that changes between calls reaches the throw. Where the solve succeeds today nothing
+changes, so completed trajectories reproduce bit for bit.
+
 **Boundary-pixel balance scheme (`balance-hv-facet-v7`, decision 0064; opt-in, first used for
 numerics verification).** The aggregate scheme above sets a boundary pixel from its
 neighbours' values and credits growth once, so the vapor its field removes and the kinetic demand
@@ -599,7 +621,8 @@ candidate and from no other cell, the residual-verified solution of
 sigma_b = sigma_cand / (1 + (3/14) · A_b · alphaHK(class, sigma_b) · Δx/X_0)
 ```
 
-with the damped fixed point, tolerances and failure behaviour of the aggregate solve; then the
+with the damped fixed point, tolerances and failure behaviour of the aggregate solve (the
+zero-crossing completion of decision 0065 is v6 only); then the
 maintained shell is clamped. A candidate at or below zero gets `alphaHK = 0` and is kept as it
 is, never clamped. `A_b` is the facet area the pixel stands for, in units of the basal face:
 
@@ -788,8 +811,8 @@ and reproducing its named policy. Under `balance-hv-facet-v7` (decision 0064) th
 `Δf = min(A_b·alphaHK·v_kin·sigma_b·Δt/Δx, 1 − f)`, that is `H_b = 1/A_b` with component 3's
 `A_b`: a flat basal facet fills a cell in `Δx/v_n` and advances `Δx`, a flat prism facet fills
 a row in `(sqrt(3)/2)·Δx/v_n` and advances `(sqrt(3)/2)·Δx`, so both move at
-`v_n = alphaHK·v_kin·sigma_b`. The fill-CFL keeps its form on that increment and the monopole
-shell keeps its input, the sum of the fill rates times the site volume.
+`v_n = alphaHK·v_kin·sigma_b`. The fill-CFL keeps its form on that increment under the default
+stepping and the monopole shell keeps its input, the sum of the fill rates times the site volume.
 The active rule is truncated at saturation so the ledger
 never overdraws; the truncated excess is **recorded** in `saturationClippedFill`
 (round-3 blocker 2), so the kinetic-demand bookkeeping identity below stays exact. The kinetic rate is clamped at 0
@@ -815,8 +838,8 @@ The corrected claims, each measurable:
   deficit on an ordinary saturating step — a historical audit probe whose script/config was
   not retained; see ADR 0006's evidence-status note). The clipped term is unapplied numerical excess,
   not deposited fill, ice, or physical uptake. Clipping per cell per step is bounded by the
-  fill-CFL and reported in the ledger; ice-cell units convert by
-  `M_ice(T) = c_ice/c_sat(T)` (≈ 6.7×10⁵ at −15 °C).
+  fill-CFL (under event stepping, by rounding; decision 0065) and reported in the ledger; ice-cell
+  units convert by `M_ice(T) = c_ice/c_sat(T)` (≈ 6.7×10⁵ at −15 °C).
   There is no second uptake channel. The **non-tautological test** recomputes the integral
   outside the solver—from the converged public field, public neighbor topology, core's
   `alphaHK`, and the recorded aggregate geometry—across many steps *including saturating ones*, and
@@ -833,7 +856,82 @@ The corrected claims, each measurable:
   committed new protocol before its first run, and a full two-temperature rerun. Implementation must
   retain and snap all minimizing/tied event cells (rather than trust rounded
   `rate·[(1-f)/rate] ≥ 1-f`) and process an unattached `f = 1` cell as a zero-time topology
-  event, including when its rate is zero.
+  event, including when its rate is zero. (Decision 0065 adopts the zero-time topology event and
+  replaces the explicit snap with a margin of `4·Number.EPSILON` on the step; see the paragraph
+  below.)
+
+  **Event stepping, an explicit option (decision 0065).** The candidate above is adopted as an
+  option without its `cfl/max(rate)` term, because relaxation never reads `f` and the far-field
+  rule keeps the monopole shell self-consistent. Items 1, 3, 4 and 5 of the decision follow
+  verbatim; their item and test numbers are the record's, and its tests (i) to (iv) are tests 13
+  to 16 of component 6.
+
+  > 1. **Two opt-in modes.** `steppingMode: "event"` (default `"fill-cfl"`) and
+  >    `relaxationMode: "accelerated"` (default `"plain"`), names provisional, on the float64 CPU
+  >    oracle under `aggregate-hv-g1h1-v6` and `balance-hv-facet-v7`, any far field, and under v6
+  >    with the width options of decisions 0058 and 0059. Test hooks may be used with them only in
+  >    unit tests under `solver-cpu/test/` and in decision 0063 item 4's harness for K5; (i) to
+  >    (iii) use production kinetics. Refused: `legacy-v3`, v4, v5 and the options of decisions
+  >    0055 to 0057; in the event mode, noise (keyed to the update counter) and timeline events (no
+  >    roster needs them; `tick` triggers would change meaning); under v7, timeline events, which
+  >    Phase 2b refuses there "until separately decided". Neither mode is a resume format or an
+  >    option of decisions 0055 to 0059, which decision 0064 item 5 refuses under v7, so this
+  >    record authorizes both there. Laws, rates, convergence tests and drift metering are
+  >    unchanged.
+
+  > 3. **The event update**, after an accepted relaxation, is one of:
+  >    - (a) *Topology at zero time.* If the start-of-step state has an unattached boundary cell at
+  >      `f = 1`, whatever its rate, or a cell the unchanged hole-fill rule fills, they attach
+  >      together and no time advances; each hole-fill level is thus its own update.
+  >    - (b) *Far field.* Under monopole-matched, if a shell target from this update's volume rate
+  >      differs from the relaxation's by more than 1e-6 of `sigmaInfinity` (decision 0063's
+  >      tolerance), no time advances, and the next relaxation uses that rate or, from the second
+  >      such update at one topology, a secant step on it (that rate again if the secant
+  >      denominator is zero or its result is not finite or is negative). Eight such updates
+  >      without an attachment or time advance fail the run by name; the secant should settle in
+  >      two or three. The shell is thus the self-consistent one the default approaches as fill-CFL
+  >      shrinks; this amends decision 0024's lag in the event mode only.
+  >    - (c) *Step:* the completion step
+  >      `(1 + 4·Number.EPSILON)·min over rate > 0 of (1 − f)/rate`. If a decision 0059 cutoff lies
+  >      ahead and time plus that step reaches it in binary64, fill uses the smaller of the step
+  >      and the time to the cutoff, and time is set to the cutoff exactly. With no positive rate
+  >      the step is the time to a cutoff ahead; with neither, the update stalls, as now. A
+  >      completion step that is not finite (a lone subnormal rate can overflow it), or not above
+  >      `2^53·Number.MIN_VALUE` (below it the quotient can be subnormal and the margin fail),
+  >      fails the update by name before any fill is placed.
+  >    - (d) *Completion.* Each boundary cell gains `raw = rate·step` and completes when
+  >      `raw ≥ 1 − f` (placed `1 − f`, excess recorded as clipping) or when `f + raw` rounds to
+  >      one (placed `raw`), decided from start-of-step state; completions attach together.
+  >
+  >    *Ties.* Three roundings move a minimizer's demand by at most 1.5 units of `Number.EPSILON`,
+  >    so the factor completes every cell whose computed completion time is the minimum, clipping
+  >    at most 5.5 units. Cells whose computed times exceed the minimum by up to about
+  >    `4·Number.EPSILON` relative also complete, so a group may merge such near-ties. This margin
+  >    replaces the spec's explicit snap, which would place fill beyond computed demand, outside
+  >    the ledger's two terms. D6h orbits tie exactly under v6 (sorted operands) and v7 (one-cell
+  >    update).
+
+  > 4. **Records and checkpoints.** `tick` counts every update, zero-time ones included. Placed
+  >    fill plus clipping equals demand recomputed outside the solver; hole-fill deficit and count
+  >    stay separate. Outputs record `steppingMode`, `relaxationMode`, `boundaryZeroCrossing` and
+  >    counts of zero-time topology updates, far-field updates and zero-crossing completions, with
+  >    the fill-CFL as not applicable in the event mode. A missing field fails a test; tables
+  >    refuse mixed modes unless the plan names the comparison. No checkpoint format records a
+  >    mode, so both resume exports refuse non-default modes and item 8's option by name, no
+  >    version-2 final snapshot is written under them, and `runner/` has no route to them. Only
+  >    item 9 (ii) and (iv) may restore a default-mode checkpoint with a new mode or item 8's
+  >    option, through a construction-time argument of the resume restore passed only by item 9's
+  >    harness and tests; no setter exists, and `runner/` never passes it. Those runs claim no
+  >    resumed equality and extend no row's evidence.
+
+  > 5. **The rerun requirement**, read here for the maker to accept: the spec's "full
+  >    two-temperature rerun" protects registered habit evidence from a silent change of event
+  >    timing, as the Phase 6 freeze does. No registered protocol adopts the mode; `gate2b`,
+  >    Phase 6 and every executed row keep the default stepping. A habit, size-conditioned or gate
+  >    claim made with the mode needs its own protocol run in full under it, as K5 has. Test (i)
+  >    covers −5 °C and −15 °C, the pair of the Phase 2b protocols
+  >    (`docs/plans/phase-2b-v4-convergence-failure-and-v5.md`).
+
   **Observed v3 magnitude (2026-07-16):** from log totals rounded to 0.001, the completed warm
   run recorded approximately 118.059 clipped units out of 3256.413 placed + 118.059 clipped
   (3.50%); the cold run recorded 151.133 out of 2145.874 + 151.133 (6.58%). Those nonzero fractions justify a controlled event-limited
@@ -945,6 +1043,8 @@ habit claim:
    same day, round-2 review blocker 6: hole-filling jumps `f → 1` are geometric events
    OUTSIDE the CFL claim and must never be absorbed into — or censored out of — the kinetic
    maximum; they are counted and deficit-ledgered separately, and the gate reads both.)*
+   *(Under the event stepping of decision 0065, `Δt` is set by the next cell completion or an
+   earlier cutoff of decision 0059, and clipping is rounding only.)*
 6. **Quasi-static validity (Péclet):** `v_n·L/D ≪ 1` evaluated with extracted numbers per run
    regime; where it fails, the run is labeled invalid-as-physics. Worked arithmetic in the
    Phase 2 plan (Stage 2b steps).
@@ -990,6 +1090,61 @@ could reject the rule.
 Every existing test and pin of `legacy-v3` and aggregate v4/v5/v6 passes unmodified beside
 these; tests that enumerate the recognised policies gain the new name and no assertion about
 the earlier policies is edited.
+
+Tests for the options of decision 0065, committed to by its item 9 before any code. Test 12 checks
+that the code is the rule; tests 13 to 16 are the record's tests (i) to (iv), which could reject a
+mode.
+
+12. **Checks that the code is the rule.** Relaxation does not read `f` (if it does, stop); unit
+    cases for a tied orbit, a zero-rate unattached `f = 1` cell, E4's rounding witness, a two-level
+    hole fill, the far-field rule firing and failing by name under a test coefficient that keeps it
+    from settling, a non-finite or too-small completion step, and a cutoff reached by rounding; the
+    ledger identity recomputed outside the solver, clipping at most `8·Number.EPSILON` per
+    completion; exact D6h invariance on the canonical seed with production kinetics under both
+    policies, in the event mode and under accelerated relaxation at the largest admissible
+    fill-CFL; a width-history run switching exactly at its cutoff; the named LK, monopole,
+    hole-filling and balance-policy cases in each mode; every existing test unmodified under exact
+    `npm test`.
+13. **(i) Event stepping.** Short cases on the canonical seed, production kinetics, both policies,
+    each under an hour: fixed-sigma at −5 °C and −15 °C, monopole-matched at −15 °C. The mode runs
+    to its Nth group (N fixed in the protocol; a group is the cells attached at one simulated
+    time), the default at fill-CFL 0.1, 0.05, 0.025 and 0.0125 to 1.5 times that time; a cell of
+    those groups left unattached fails the test. A cell's attachment time is `simTimeSeconds` after
+    the update that attached it; one default step is that update's `cflFill/max(rate)`. Pass: the
+    largest per-cell attachment-time difference falls at least fourfold from 0.1 to 0.0125, each
+    halving reported, and at 0.0125 the default attaches the mode's groups in order, apart from
+    groups the mode completes within one default step of each other. In the monopole case also, at
+    the last topology up to the Nth group that both runs reach and the default at 0.0125 holds for
+    ten updates or more, the default's field at its last update there and the mode's last field
+    there agree within 1e-6 of `sigmaInfinity` at every cell (the default's lag has settled).
+    Otherwise the mode is not adopted as specified and K5 waits.
+14. **(ii) G3: accelerated relaxation, default stepping.** Rows `fw26-hil-a-s4p375-c025`, `-c0125`
+    and `-c00625`, restored from `hil-front-forecast@2026-11-26`, each run plain and accelerated
+    from its pause state through the second attachment batch after it, so that relaxations after
+    attachments are measured. Pass: the plain run reproduces the archived batches, fields agree
+    within 1e-6 of `sigmaInfinity` at every tick with matching topology, and the attachment order
+    matches apart from cells attached within one update of each other. Sweeps and wall time are
+    recorded per relaxation. G3's ratio, total plain over total accelerated wall time, opens
+    nothing while G2 has not passed; F7 is marked on the same ratio in sweeps, final plain sweeps
+    counted, with 10 to 30 a hit.
+15. **(iii) Stepping comparison** on G3's configuration: the event mode, plain relaxation, from the
+    seed to the tenth post-switch group, once switching exactly at 4.375 s (the intended protocol)
+    and once per archived row with the cutoff at that row's recorded `switchSeconds`, which
+    separates stepping from the late switch. Each row's batches are compared with its matched run's
+    groups and times. The c00625 row must match its matched run's order, apart from ties as in (i),
+    or K5 waits for the maker; the rest is reported.
+16. **(iv) The completion:** the first four of the
+    [diagnosis's](../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json)
+    `futureChecks`. Its regression at `dx/X_0` 4.9097 and 4.9051 gives, option on, coefficient 1
+    and `sigma_b = 0`. Its residual-too-large control must still throw with the existing message,
+    option on: input `4·Number.MIN_VALUE` at `dx/X_0` 7 or more, under a test coefficient that is 1
+    at positive values and 0 at zero and at the candidate call (at 2 ULP, the regression's input,
+    the check cannot fail). With the option off each retained checkpoint still throws; with it on,
+    existing suites and the v6 34-row table stay bit-identical.
+
+The protocol names executed mutations that must fail their tests, or the mode is not adopted on
+that test: step × 1.1 for (i), item 3 (b) disabled for (i)'s monopole case, and a 1e-6 stop for
+(ii); (iv) has its own control.
 
 ## 5. What this rule does *not* model
 

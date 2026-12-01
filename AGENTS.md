@@ -111,8 +111,9 @@ opt-ins have their own identity, limits and active plan and do not silently amen
 - **Keep ledger meanings honest.** Placed fill plus recorded unapplied saturation excess equals
   computed geometry-adjusted kinetic demand. Excess is not deposited ice or physical uptake;
   signed relaxation exchange and shell-clamp totals are numerical diagnostics. Fill-CFL bounds the
-  per-cell kinetic increment; hole-fill events are outside it and reported separately. Never hide
-  loss with clipping or replace this contract with vapor-loss/ice-gain equality.
+  per-cell kinetic increment; hole-fill events are outside it and reported separately. Under the
+  opt-in event stepping of decision 0065 the remaining fill bounds that increment, to rounding.
+  Never hide loss with clipping or replace this contract with vapor-loss/ice-gain equality.
   Under `balance-hv-facet-v7` per-pixel exchange equals kinetic demand by construction: a
   field-solve property, still no vapor-loss/ice-gain claim.
 - **Ordinary final snapshots stay strict.** LK checkpoints carry far field, convergence controls
