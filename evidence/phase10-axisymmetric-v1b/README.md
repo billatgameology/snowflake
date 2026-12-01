@@ -43,15 +43,19 @@ reading is unchanged. V1b is not V1–V3 evidence.
 1. **The static spheres are within 0.2% at every resolution, for both laws.** They read -0.1960%,
    -0.1381%, -0.1073%, -0.0423% and -0.0823% (basal, 8, 16, 24, 32 and 48 cells) and -0.0632%,
    -0.0496%, -0.0571%, -0.0519% and -0.0830% (prism). These errors do not fall steadily with
-   resolution. They sit at the level of V1's constant-coefficient spheres, whose staircase and
-   transport errors partly cancel.
+   resolution. They sit at the level of V1's constant-coefficient spheres, where a staircase error
+   and a transport error of opposite sign net to a small total
+   ([V1 results](../phase10-axisymmetric-v1/README.md), "What the rows show", item 2).
 2. **The growing spheres lag at first order.** Error times cells per radius is 0.4157, 0.4098,
    0.4047 and 0.4016 for basal at 8, 16, 24 and 32 cells. For prism it is 0.3208, 0.3104, 0.2848
-   and 0.2967. That matches V1's constant-coefficient lag (0.40 at `alphaHK` 0.1, 0.52 at 0.01),
-   and it does not transfer beyond a compact sphere (Rule 11). The prism coefficient at 24 cells
-   sits below its neighbours. It is reported, not explained.
+   and 0.2967. That is of the same order as V1's constant-coefficient lag (0.40 at `alphaHK` 0.1,
+   0.52 at 0.01), and smaller than V1's at a comparable coefficient: the surface `alphaHK` here is
+   about 0.016 (basal) and 0.20 (prism), as the design probe also found. It does not transfer
+   beyond a compact sphere (Rule 11). The prism coefficient at 24 cells sits below its neighbours.
+   It is reported, not explained.
 3. **The nonlinear closure behaves as the probe found.** Every static solve took 5 to 7 Newton
-   steps, and every growth event took at most 6. The two starts agree within 1.3e-11. The growth
+   steps, and every growth event took at most 6. The two Newton starts agree in uptake within
+   1.03e-11; check 5's largest value, 1.26e-11, is a control row's two linear starts. The growth
    ledgers close within 8.0e-15 of the start volume, and every grown sphere is compact. The event-
    averaged uptake over the kinetic sphere of the completed volume is 1.0001 to 1.0077.
 4. **The controls show the checks can fail.** The constant coefficient at the far-field value
@@ -115,4 +119,22 @@ sha256 in the row file.
 - The reference is the equation the solver discretizes. Agreement checks the discretization, not
   whether a sphere grows this way, and nothing here checks the facet rules of V4.
 - The prism arm sees an error in its kinetic resistance only above about 17% of it.
-- The receipt for the exact suite and the review are recorded below.
+
+## Verification
+
+Exact `npm.cmd test` at `df4b3df`, the commit holding this package's code and evidence before the
+review corrections, passed: Rule 7 lint, both typechecks, and 275 test files with 3,407 tests, 23
+skipped, in 1,120 s ([receipt](verification.json), [log](npm-test-df4b3df.log)). The eight
+`solver-axi` files passed, among them `negative-controls.test.ts` (11 tests), the receipt the
+table names for the two module-replacement controls, and `newton.test.ts` (12 tests). The review
+corrections, the review record and this section came after that run and change no code; the
+focused metadata checks cover them.
+
+## Review
+
+One non-author review on Claude Sonnet 5.5 found no blocker ([`review.md`](review.md)). It
+re-executed the table byte for byte. With its own script, importing only core and the row files,
+it recomputed the references and errors of all twenty rows and hashed the 46 check 11 fields
+against the committed digests. It also confirmed the verdict and the three forecast marks. Its four
+should-fix findings were two records not yet written and two statements on this page, one
+unsourced and one overstated; all four are corrected. It did not rerun the rows.

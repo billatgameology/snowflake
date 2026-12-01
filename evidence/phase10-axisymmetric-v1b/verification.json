@@ -1,0 +1,46 @@
+{
+ "schema": "phase10-axisymmetric-verification-v1",
+ "scope": "exact full repository check of the WP4 V1b package (the uniform-facet arm, Newton and its harness, and the evidence run): Rule 7 lint, both typechecks and every Vitest suite. It is the receipt the V1b table names for the two module-replacement controls in solver-axi/test/negative-controls.test.ts (the area factor fixed at one; the closure read at the cell value). It is not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "on the code of 6c2ad4f and the committed V1b evidence and results page (df4b3df), before the review corrections",
+   "command": "npm.cmd test",
+   "head": "df4b3df6933e3ba9fece7195dae6a9f35e0165bf",
+   "node": "v24.13.1",
+   "started": "2026-12-01T13:06:24Z",
+   "finished": "2026-12-01T13:25:17Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 275,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 275,
+   "testsFailed": 0,
+   "testsPassed": 3407,
+   "testsSkipped": 23,
+   "testsTotal": 3430,
+   "durationSeconds": 1119.5,
+   "wallSeconds": 1133,
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "solverAxiFiles": {
+    "solver-axi/test/grid.test.ts": 5,
+    "solver-axi/test/operator.test.ts": 9,
+    "solver-axi/test/steady.test.ts": 8,
+    "solver-axi/test/growth.test.ts": 6,
+    "solver-axi/test/harness.test.ts": 36,
+    "solver-axi/test/negative-controls.test.ts": 11,
+    "solver-axi/test/import-boundary.test.ts": 1,
+    "solver-axi/test/newton.test.ts": 12
+   },
+   "log": "npm-test-df4b3df.log",
+   "logSha256": "ba34bd347953fb0aef4ab45542cb743821673602b0802903fa154ca3b5b57e8f",
+   "logByteLength": 150967
+  }
+ ],
+ "limits": [
+  "The suite runs the solver and the harness on small cases; the twenty registered rows, the check 11 regression and the table ran through the harness command line and are checked by the table and the review.",
+  "A receipt cannot cover itself: this file, the review record and the corrections committed after df4b3df (the results page, the program plan, progress) were checked by the focused metadata tests only. They change no code.",
+  "No tracked file was edited while the run was in progress."
+ ]
+}

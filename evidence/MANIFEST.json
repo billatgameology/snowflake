@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1839,
- "totalBytes": 340034519,
+ "fileCount": 1842,
+ "totalBytes": 340193923,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -7263,8 +7263,8 @@
    "sha256": "987b425201518a5104076e517bada8e502157d2270c1b1cee23b3ef3c864fb1a"
   },
   "phase10-axisymmetric-v1b/README.md": {
-   "bytes": 7453,
-   "sha256": "b94634c09154ff8ed58a22d73ec2b35de455933cd5568b952359f59062ef47bf"
+   "bytes": 8954,
+   "sha256": "5125e7988cf23a3e5bb5c6861739cedc77342841550ff73ba86fa6b20367a498"
   },
   "phase10-axisymmetric-v1b/table.json": {
    "bytes": 154156,
@@ -7361,6 +7361,18 @@
   "phase10-axisymmetric-v1b/rows/v1bs-8-prism.row.json": {
    "bytes": 12233,
    "sha256": "1504ac8c80f3cb9391ff995c2a35b1e63b42e74f8a6e067a57e1c816164eb080"
+  },
+  "phase10-axisymmetric-v1b/review.md": {
+   "bytes": 4735,
+   "sha256": "0b8c3927629499c2b56f3d8a5f6f5336e97d95eead71bd4bf7a49e682a93464e"
+  },
+  "phase10-axisymmetric-v1b/verification.json": {
+   "bytes": 2201,
+   "sha256": "644cc58974d48a0bf2b5ef950c32600f41d229890af30632b936f97c22d70663"
+  },
+  "phase10-axisymmetric-v1b/npm-test-df4b3df.log": {
+   "bytes": 150967,
+   "sha256": "ba34bd347953fb0aef4ab45542cb743821673602b0802903fa154ca3b5b57e8f"
   }
  }
 }

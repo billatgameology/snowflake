@@ -143,9 +143,9 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F31 | In that record's test (iii) the exact-4.375 s event-stepping run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth | 70% | WP3 | open |
 | F32 | In G3 accelerated and plain fields agree within 1e-6 of `sigmaInfinity` at every matched tick | 85% | WP3, G3 | open |
 | F33 | With that record's zero-crossing completion on, all three retained failure checkpoints complete the failing relaxation and the next cycle, every check passing | 85% | WP3 | open |
-| F34 | The four held-out static V1b spheres, `v1bhs-24` and `v1bhs-48` at both facets, are each within 0.25% of their reference | 85% | WP4 | open |
-| F35 | `v1bhg-24-basal` reads +1.55% to +1.85% and `v1bhg-24-prism` +1.10% to +1.40% | 70% | WP4 | open |
-| F36 | Every Newton solve of the six held-out V1b rows meets the outer test within 10 Newton steps | 85% | WP4 | open |
+| F34 | The four held-out static V1b spheres, `v1bhs-24` and `v1bhs-48` at both facets, are each within 0.25% of their reference | 85% | WP4 | **Hit**, 2026-12-01: -0.1073%, -0.0571%, -0.0823% and -0.0830% ([results](../../evidence/phase10-axisymmetric-v1b/README.md)) |
+| F35 | `v1bhg-24-basal` reads +1.55% to +1.85% and `v1bhg-24-prism` +1.10% to +1.40% | 70% | WP4 | **Hit**: +1.6862% and +1.1865% |
+| F36 | Every Newton solve of the six held-out V1b rows meets the outer test within 10 Newton steps | 85% | WP4 | **Hit**: at most 7 steps |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -989,7 +989,13 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       Sonnet 5.5 found no blocker; its corrections are applied on the results page and here. V1b
       and the table's row for it remain to do. The
       [V1b protocol](#wp4-v1b-protocol-registered-2026-12-01-before-any-v1b-code) is registered
-      (2026-12-01) below the V1–V3 protocol, before any V1b code.
+      (2026-12-01) below the V1–V3 protocol, before any V1b code. V1b is met
+      ([results](../../evidence/phase10-axisymmetric-v1b/README.md)): at 32 cells per radius
+      the static spheres read -0.0423% (basal) and -0.0519% (prism) and the growing spheres
+      +1.2549% and +0.9273%, every check passes on all twenty rows, both control rows fail, and the
+      46 V1–V3 rows reproduce bit for bit; F34 to F36 hit. One non-author review on Claude Sonnet
+      5.5 found no blocker, and exact `npm.cmd test` at `df4b3df` passed (275 files, 3,407
+      tests, 23 skipped). This step's V1–V3 marks at 16 cells stay unmet (V1 growing).
 - [ ] V4 faceted column at -5 C with M1 at cells of 0.4, 0.2, 0.1 and 0.05 µm. Check: length,
       radius and hollow depth at a fixed time; converged if the two finest differ by under 5%.
 - [ ] V5 compact prism at the oracle's cell size against the 3D oracle. Check: mass growth within
@@ -1890,6 +1896,16 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   features without surface energy, which the 2013 paper shows on a capped column at -15 C. No
   registered protocol, mark or forecast changes. The PDF joins the four sources owed to the NAS
   before this worktree closes.
+- **2026-12-01, WP4 V1b built and run (the agent's).** The build ran as a solver part and a
+  harness part on Claude Opus 5.5 (a first attempt, cut off by an API connection error, left a
+  draft that was reviewed and kept), a conformance check on Claude Sonnet 5.5 and a fix lane. The
+  conformance check raised five notes. One was fixed: check 3 on a growing row now also tests
+  every earlier event against its own record. Four were answered without code changes, and one of
+  those corrects the protocol's wording (item 8 now says check 2 also sees the closure; the
+  requirement is unchanged). No held-out row ran before the evidence run. The evidence run from
+  `6c2ad4f` met V1b with F34 to F36 hit; one non-author review on Claude Sonnet 5.5 found no
+  blocker, and its four should-fix findings, all on the results page, are applied; the exact suite
+  passed at `df4b3df`.
 
 ## Open questions
 
