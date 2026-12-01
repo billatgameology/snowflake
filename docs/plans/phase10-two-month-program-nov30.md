@@ -3381,6 +3381,12 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     34-row known-answer rerun ran at `f6842e5`, where the known-answer harness and `solver-cpu`
     are identical to `3759550`'s, so it stands. Because the harness changed, futureCheck 4
     reruns exact `npm.cmd test` at `3759550` (R-iv2), and its receipt joins the first.
+  - *Done 2026-12-01.* At `3759550` the (iv) set reran: the three option-off runs throw the
+    archived message at the diagnosed ticks and cells, and the three option-on runs reach their
+    stop rule, the table to score them. The 34-row rerun and its table scored 34 of 34 rows.
+    futureCheck 4 passed there: exit 0, 283 test files and 3,700 tests passed, 23 skipped, Rule 7
+    clean on 4,338 files, the tree clean before and after
+    ([receipt](../../evidence/phase10-oracle-modes-v1/verification.json)).
 - **2026-12-01, WP4 V4 run, read and reviewed.** The thirteen rows, check 11 and the table ran at
   `f6842e5` in the recorded detached worktree. G4's V4 reading is "not converged": hollow depth
   differs by 18.69% between 0.1 and 0.05 µm at 8 s, `L` and `R0` pass, and the control passes

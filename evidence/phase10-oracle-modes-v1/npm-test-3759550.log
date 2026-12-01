@@ -1,0 +1,1156 @@
+
+> virtual-cloud-chamber@0.0.0 test
+> npm run lint:rule7 && npm run typecheck && vitest run
+
+
+> virtual-cloud-chamber@0.0.0 lint:rule7
+> node scripts/lint-rule7.mjs
+
+rule7: clean (4338 files scanned)
+
+> virtual-cloud-chamber@0.0.0 typecheck
+> tsc --noEmit && tsc -p app --noEmit
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-detached-runs[39m
+
+ [32m✓[39m solver-cpu/test/lk-oracle-modes-suites.test.ts [2m([22m[2m71 tests[22m[2m)[22m[33m 176784[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -5 C, the event mode: 40 updates, every attachment and the end state invariant [33m 12301[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -5 C, accelerated relaxation at fill-CFL 0.2: 40 updates, every attachment and the end state invariant [33m 1808[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -5 C, accelerated relaxation at fill-CFL 0.9: 40 updates, every attachment and the end state invariant [33m 2978[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -5 C, the event mode: 40 updates, every attachment and the end state invariant [33m 15423[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -5 C, accelerated relaxation at fill-CFL 0.2: 40 updates, every attachment and the end state invariant [33m 2055[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -5 C, accelerated relaxation at fill-CFL 0.9: 40 updates, every attachment and the end state invariant [33m 3791[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -15 C, the event mode: 40 updates, every attachment and the end state invariant [33m 16688[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -15 C, accelerated relaxation at fill-CFL 0.2: 40 updates, every attachment and the end state invariant [33m 1898[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -15 C, accelerated relaxation at fill-CFL 0.9: 40 updates, every attachment and the end state invariant [33m 3626[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -15 C, the event mode: 40 updates, every attachment and the end state invariant [33m 16638[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -15 C, accelerated relaxation at fill-CFL 0.2: 40 updates, every attachment and the end state invariant [33m 2143[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -15 C, accelerated relaxation at fill-CFL 0.9: 40 updates, every attachment and the end state invariant [33m 4385[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: two identical runs are bit-identical (lk-solver.test.ts:1074-1092)[2m > [22mE, aggregate-hv-g1h1-v6: two runs with the same options agree bit for bit over 60 updates [33m 6077[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: two identical runs are bit-identical (lk-solver.test.ts:1074-1092)[2m > [22mE, balance-hv-facet-v7: two runs with the same options agree bit for bit over 60 updates [33m 7970[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: two identical runs are bit-identical (lk-solver.test.ts:1074-1092)[2m > [22mA, aggregate-hv-g1h1-v6: two runs with the same options agree bit for bit over 60 updates [33m 688[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: two identical runs are bit-identical (lk-solver.test.ts:1074-1092)[2m > [22mA, balance-hv-facet-v7: two runs with the same options agree bit for bit over 60 updates [33m 661[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: the monopole shell in each mode (monopole-far-field.test.ts:111-124, 168-177)[2m > [22mE: the first relaxation's shell is exactly sigma_infinity; after 60 updates it lies below, deeper at 28 cubed than at 40 [33m 65001[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: the monopole shell in each mode (monopole-far-field.test.ts:111-124, 168-177)[2m > [22mA: the first relaxation's shell is exactly sigma_infinity; after 60 updates it lies below, deeper at 28 cubed than at 40 [33m 5344[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: the ledger with the facet area in the event mode (lk-balance-policy.test.ts:833-880)[2m > [22mplaced fill plus clipping equals the demand recomputed with the area, over every time-advancing update [33m 4093[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-authority.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 123937[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mbinds recovery-v6 to the accepted A-P checkpoint and authorizes only moving-produce v2 [33m 325[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mbinds recovery-v7 to the exact recovery-v6 stop and authorizes only moving-produce v3 [33m 339[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mbinds recovery-v8 to the exact recovery-v7 stop and authorizes only moving-produce v4 [33m 335[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mbinds recovery-v9 to the exact recovery-v8 stop and authorizes only moving-produce v5 [33m 333[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mindependently closes all ten supplemental A-P graph checks [33m 112934[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mexecutes the split missing-producer and uncalled-check mutations non-vacuously [33m 593[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mstrict-parses the canonical graph and registers every successor output schema once [33m 2834[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mkeeps every authority path unignored and byte-stable on checkout [33m 5000[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/monopole-far-field.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 91961[2mms[22m[39m
+   [33m[2m✓[22m[39m monopole-matched far field[2m > [22mholds symmetry at the LARGEST fill-CFL, which is what amplifies a ulp shell error [33m 14126[2mms[22m[39m
+   [33m[2m✓[22m[39m monopole-matched far field — construction[2m > [22mholds the shell at exactly sigma_infinity until growth has been measured [33m 370[2mms[22m[39m
+   [33m[2m✓[22m[39m monopole-matched far field — its validity limit[2m > [22mstops being domain-independent below a limit that has to be measured per configuration [33m 9641[2mms[22m[39m
+ [32m✓[39m runner/test/gate4a.test.ts [2m([22m[2m89 tests[22m[2m)[22m[33m 81042[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mpasses the complete synthetic 13-run evidence matrix [33m 5530[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-PROVENANCE trips alone [33m 2393[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-CONFIG trips alone [33m 2787[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-SYMMETRY trips alone on an internally consistent asymmetric delta [33m 2483[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-SYMMETRY trips alone on asymmetric boundary/vapor bits with symmetric occupancy [33m 2470[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NOISE trips alone [33m 2218[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NOISE alone owns representative run-disconnected evidence [33m 2597[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-MASS trips alone [33m 2786[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-DOMAIN trips alone [33m 2771[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-DOMAIN trips alone on a reconstructed contacting crystal [33m 2968[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION trips alone [33m 2618[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION trips alone on shifted threshold [33m 2206[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION trips alone on shifted cycle-0 mean [33m 2191[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION trips alone on far-field run carrying extent witness [33m 2653[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION rejects a size run carrying a far-field witness [33m 1153[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION alone owns a forged transition report and equal fabricated masses [33m 2675[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NUMERIC trips alone on a reopened artifact byte mismatch [33m 1132[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NUMERIC reconstruction rejects multi-witness mutation: orphan witness on an empty-delta row [33m 309[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NUMERIC alone owns a representative malformed delta chain [33m 740[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NUMERIC owns a checkpoint/scenario metric mismatch [33m 1277[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a branch morphology is nonvacuous against raw attachment chains[2m > [22ma coherent seed-only comparator changes only A-BRANCH from true to false [33m 7867[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a branch morphology is nonvacuous against raw attachment chains[2m > [22mrejects a grown final comparator whose attachment deltas are missing before morphology [33m 1729[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mreopens and cross-links the complete exact payload set [33m 1203[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects Pass-A v1 manifest and scenario identities [33m 1188[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects byte mutations in every Pass-A artifact family [33m 2025[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects missing scenario farFieldWitness metadata keys or types [33m 1097[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects extra scenario farFieldWitness metadata keys or types [33m 1106[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects renamed scenario farFieldWitness metadata keys or types [33m 1127[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects mistyped scenario farFieldWitness metadata keys or types [33m 1149[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mA-EXEC-CONFIG owns corrupt manifest bytes: invalid UTF-8 [33m 1638[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mA-EXEC-CONFIG owns corrupt manifest bytes: invalid JSON [33m 1328[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mA-EXEC-CONFIG owns corrupt manifest bytes: noncanonical whitespace [33m 1580[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mA-EXEC-CONFIG owns corrupt manifest bytes: BOM-prefixed canonical bytes [33m 1529[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mA-EXEC-CONFIG owns corrupt manifest bytes: canonical bytes off the freeze [33m 1370[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects a canonically re-encoded noise header mutation with unchanged field bytes [33m 1749[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a serial orchestration seams[2m > [22mexecutes the frozen matrix serially without a cross-run resolver [33m 5024[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-intake.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 65465[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I synthetic lifecycle[2m > [22mruns exact produce, safely resumes a partial candidate, verifies, and publishes beside unchanged A-S bytes [33m 14068[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I synthetic lifecycle[2m > [22mrefuses duplicate artifacts, wrong dependency, and wrong evaluator provenance before any new write [33m 9680[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I synthetic lifecycle[2m > [22mrejects a producer-only shared currency-derivation bug [33m 8501[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I synthetic lifecycle[2m > [22mrejects an implementation that omits a registered check-caller invocation [33m 8803[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I synthetic lifecycle[2m > [22mrefuses a committed post-freeze support-module drift [33m 8269[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I freeze-before-input ordering[2m > [22mrefuses observation from a descendant HEAD before any endpoint or NAS operation [33m 6117[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-executor.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 53693[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mlosing concurrent run acquires no authorization observation before the writer lock [33m 1752[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mruns a read-only preflight against a clean committed synthetic code freeze without opening rows [33m 4039[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mrejects stage-set, command, path, and resource mutations in retained preflight bytes [33m 3605[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mrejects dependency schema substitution and callable, preflight, and eager-worker transitive drift [33m 15119[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22maccepts the registered c0-publish dependency schema and rejects a generic-schema substitution [33m 11982[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mvalidates the distinct c0-publish independent-verification dependency shape and six-artifact roster [33m 16875[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mCLI no-args exits nonzero before any execution or scientific input access [33m 305[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-scope-overlay.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 54012[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S scope overlay[2m > [22mrejects a coordinated zero-blocker validation-credit upgrade even with repaired report and index [33m 744[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S scope overlay[2m > [22mrejects a coordinated producer-provenance rewrite even with a repaired artifact index [33m 709[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S scope overlay[2m > [22mrequires the exact candidate-local receipt path at the CLI boundary [33m 926[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mrejects a structurally valid committed post-freeze classification-protocol drift [33m 1687[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mrequires an exact passing A-P dependency lifecycle before A-S preflight [33m 14079[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mexecutes the exact clean-head produce, verify, publish sequence and resumes exact publication [33m 6674[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mrefuses a dirty preflight and a tampered retained observed runtime [33m 4125[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mrejects terminal obligation-set drift and malformed mutation witnesses [33m 6301[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mprevalidates a conflicting receipt destination and safely retries after its removal [33m 6065[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mresumes either exact scope-only or receipt-only partial publication orientation [33m 11100[2mms[22m[39m
+From C:\Users\biao3\AppData\Local\Temp\phase10-retired-history-nQVoeS
+ * branch            e092259b8d4c3099b569febc08944bf99bfef31a -> FETCH_HEAD
+Switched to a new branch 'phase10/evidence-verification'
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate2b-validation.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate3.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate4-aggregate.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate4-protocol.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate4a-reference.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate4a.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate4b.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate5-aggregate.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate5-comparison.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate5-evidence.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate5-lane.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate5-negative-controls.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate5-protocol.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate5-readback-attribution.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate6-aggregate.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/grow-lk-defaults.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/main.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/pgm.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase5-lk-reduction-shadow.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase5-protocol.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase5-shadow.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase6-arm2-protocol.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase6-arm3-protocol.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase6-crossplatform.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase6-diagram.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase6-heldout-source-lock.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase6-protocol.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase6-sdak-m1.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase6-size-strata.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase6-sweep.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase8-corpus-local.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase8-focused-discovery.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase8-search-protocol-successor-verify.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase8-search-protocol-successor.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase8-search-protocol-verify.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/phase8-search-protocol.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-cpu/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-cpu/src/operator.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/device.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/diffusion-shaders.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/diffusion.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/gg-solver.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/gg-surface-shaders.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/gg-surface.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/layout.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/lk-conversion.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/lk-shaders.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/lk-solver.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/readback.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/resources.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/shaders.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-gpu/src/submission.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'node_modules/typescript/lib/typescript.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'node_modules/typescript/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/locks/a-p-c0v-s6.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/locks/package.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v1/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v2/exit-status.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v1/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v2/freeze-evaluation.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v1/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v2/stderr.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v1/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v2/worker-invocations.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v1/locks/a-p-c0v-s6.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v1/locks/package.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v2/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v3/candidate/artifact-index.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v2/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v3/candidate/missing-producer.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v2/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v3/candidate/uncalled-check.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v2/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v3/exit-status.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v2/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v3/freeze-evaluation.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v2/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v3/stdout.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v2/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v3/worker-invocations.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v2/locks/a-p-c0v-s6.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v2/locks/package.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v3/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v4/candidate/artifact-index.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v3/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v4/candidate/missing-producer.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v3/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v4/candidate/uncalled-check.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v3/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v4/exit-status.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v3/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v4/freeze-evaluation.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v3/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v4/stdout.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v3/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v4/worker-invocations.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v3/locks/a-p-c0v-s6.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v3/locks/package.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v4/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v5/candidate/artifact-index.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v4/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v5/candidate/missing-producer.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v4/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v5/candidate/uncalled-check.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v4/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v5/exit-status.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v4/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v5/freeze-evaluation.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v4/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v5/stdout.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v4/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v5/worker-invocations.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v4/locks/a-p-c0v-s6.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v4/locks/package.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v5/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v6/candidate/artifact-index.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v5/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v6/candidate/missing-producer.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v5/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v6/candidate/uncalled-check.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v5/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v6/exit-status.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v5/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v6/freeze-evaluation.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v5/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v6/stdout.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v5/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v6/terminal-success-candidate.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v5/attempts/a-p-c0v-s6/a-p-c0v-s6-20260822-v6/worker-invocations.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v5/locks/c0v-moving-produce.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v5/locks/package.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v6/locks/c0v-moving-produce.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v6/locks/package.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v7/locks/c0v-moving-produce.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v7/locks/package.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v8/attempts/c0v-moving-produce/c0v-moving-produce-20260822-v4/cause-evaluation.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v8/attempts/c0v-moving-produce/c0v-moving-produce-20260822-v4/exit-status.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v8/attempts/c0v-moving-produce/c0v-moving-produce-20260822-v4/freeze-evaluation.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v8/attempts/c0v-moving-produce/c0v-moving-produce-20260822-v4/stdout.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v8/attempts/c0v-moving-produce/c0v-moving-produce-20260822-v4/worker-invocations.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v8/locks/c0v-moving-produce.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'out/phase10-execution-v2/recovery-v8/locks/package.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/gate10.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-adaptive.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-basal-history.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-basal-width.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-cavity-analysis.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-cavity-geometry.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-cavity-spatial.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-cavity.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-confirm.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-discovery-analysis.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-discovery-main.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-discovery.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-facet-factorial.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-followup.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-holefill.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/src/post-phase10-long.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-cpu/src/gg-plus-solver.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-cpu/src/lk-facet-dips.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'baseline.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evidence/MANIFEST.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evidence/item.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evidence/MANIFEST.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evidence/first.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evidence/MANIFEST.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evidence/second.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evidence/MANIFEST.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pkg/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runner/root.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.base.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-cpu/src/spherical-reference.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'solver-cpu/src/spherical-reference.ts', LF will be replaced by CRLF the next time Git touches it
+ [32m✓[39m runner/test/phase10-c0v-s6-executor.test.ts [2m([22m[2m67 tests[22m[2m)[22m[33m 53602[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mreopens the exact nine-generation stop before recovery-v9 lock acquisition [33m 566[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mreopens the accepted V5 A-P freeze from Git after the V8 source successor [33m 14697[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrequires the live run-lock token before any current A-P candidate write [33m 5042[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mraw-projects all seven produce cap prefixes with a strict equality boundary [33m 996[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mraw-projects moving and static semantic refusals and rejects a wrong exit class [33m 405[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22madmits only exact freeze lifecycle dirt and a normal launch-HEAD index [33m 1066[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mserializes distinct packets under the catalogue-bound package lock [33m 535[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects materialized successor runs before locking and admits verify-existing [33m 1468[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mbinds resolution metadata to the exact HEAD blob while accepting only Git-equivalent EOLs [33m 664[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects hard-linked source closure bytes and alternate loaders [33m 8340[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects a coherently changed assume-unchanged manifest and dependency [33m 414[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mreopens a historical launch manifest after a later evidence-manifest commit [33m 504[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mbinds the retained preflight manifest identity to the recorded launch HEAD bytes [33m 375[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22madmits only exact direct prototype inspections in trusted strict parsers [33m 3923[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects node:fs from the radial producer builtin closure [33m 851[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects node:child_process from the radial producer builtin closure [33m 852[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mresolves the live publish producer, verifier, and check-caller closures under exact builtin rosters [33m 11697[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects tuning a producer dependency that existed at the science freeze [33m 690[2mms[22m[39m
+ [32m✓[39m runner/test/gate5-runner.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 43402[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane runner[2m > [22mpublishes only after stable clean provenance and source snapshots [33m 2347[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane runner[2m > [22mremoves the canonical lane when source identity drifts after rename [33m 1403[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane runner[2m > [22mruns the probe from the snapshot root, never the live working tree [33m 2172[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mexports a detached commit-bound worktree that live edits cannot change [33m 969[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mderives the registered inventory from the commit, not from the checkout [33m 1237[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mreleases the snapshot when the inventory read fails [33m 638[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mrefuses a snapshot request without a full commit id [33m 385[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mremoves the snapshot without descending into the installed dependencies [33m 639[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mquarantines the snapshot before any recursive removal [33m 606[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mrefuses to delete a replacement that appears at the private snapshot path [33m 614[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mreopens the lane, re-derives all criteria, and commits the index last [33m 3156[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mre-derives the lane's commit inventory with no seams at all [33m 5633[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrejects a lane from another commit [33m 2121[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrejects source drift before aggregate publication [33m 1854[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mdetects post-publication lane mutation and removes only its aggregate files [33m 2157[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrefuses to delete a replacement aggregate report during failed cleanup [33m 2762[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrecovers an authenticated orphan report after an interrupted publication [33m 3512[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrejects aggregate report mutation against its commit marker [33m 3112[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrejects hard-linked aggregate artifacts [33m 3066[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mnever overwrites completed aggregate evidence [33m 2766[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrejects unindexed aggregate-directory entries [33m 1785[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mmakes both public commands flagless at the CLI boundary [33m 331[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-reference-lifecycle.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 44891[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22msupplies frozen static source bytes to the independent refusal checker [33m 2773[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mderives, independently checks, publishes, and retries exact synthetic bytes [33m 9497[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mpublishes a registered discrepancy refusal instead of silently dropping the artifact [33m 7176[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mreexecutes the independent check and rejects a post-check receipt mutation [33m 4856[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrejects an unknown field in a scientific candidate before independent checking [33m 2589[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrejects tracked code drift and untracked static source locators [33m 732[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22maccepts Git-equivalent CRLF only for package metadata and keeps protocol bytes exact [33m 3655[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrecursively detects a forbidden dynamic local import [33m 816[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrejects an aliased staging parent before writing an attempt [33m 1459[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrejects a retained publication timestamp that predates its independent check [33m 4927[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrejects future timestamps at the derive and check command boundaries [33m 6410[2mms[22m[39m
+ [32m✓[39m app/test/phase4-verify.test.ts [2m([22m[2m59 tests[22m[2m)[22m[33m 43923[2mms[22m[39m
+   [33m[2m✓[22m[39m frozen run completeness and provenance[2m > [22mthe visual harness rejects a Pass-A v1 bundle before capture output exists [33m 350[2mms[22m[39m
+   [33m[2m✓[22m[39m real publication provenance is derived from recorded Git objects[2m > [22maccepts immutable recorded commits without requiring recorded HEAD == current HEAD [33m 559[2mms[22m[39m
+   [33m[2m✓[22m[39m real publication provenance is derived from recorded Git objects[2m > [22mrejects both false and true ancestry rewrites against independently recomputed facts [33m 439[2mms[22m[39m
+   [33m[2m✓[22m[39m real publication provenance is derived from recorded Git objects[2m > [22mrejects solver source rewrites at an otherwise descendant recorded commit [33m 3537[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness test-hook isolation[2m > [22man ordinary harness without IPC never activates or waits for a test hook [33m 355[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness output-parent swap hooks[2m > [22mfails closed when the absent output parent becomes a Pass A junction after the verifying log [33m 365[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness output-parent swap hooks[2m > [22mcleans trusted staging when the output parent becomes a Pass A junction after staging [33m 367[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness staged-file hard-link attacks[2m > [22mrejects a first-PNG destination precreated as a hard link to the Pass A manifest [33m 4602[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness staged-file hard-link attacks[2m > [22mrejects a staged manifest precreated as a hard link to the Pass A report [33m 10378[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness staged-file hard-link attacks[2m > [22mrejects a post-create external hard link before publication [33m 10643[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness staged-file hard-link attacks[2m > [22mrolls back and rejects a post-rename external hard link before publication verification [33m 10382[2mms[22m[39m
+ [32m✓[39m runner/test/gate4b.test.ts [2m([22m[2m78 tests[22m[2m)[22m[33m 40207[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mpasses the complete synthetic 11-run evidence matrix [33m 1405[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mrecords all eight diagnostic morphology verdicts on the same matrix [33m 410[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-PROVENANCE trips alone [33m 851[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-CONFIG trips alone [33m 1139[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-TERMINATION trips alone [33m 1141[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-SYMMETRY trips alone on an internally consistent asymmetric delta [33m 1133[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-NOISE trips alone on a shifted witness stream [33m 981[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-CONVERGENCE trips alone [33m 1124[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-SURFACE trips alone [33m 1127[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-LEDGER trips alone [33m 1191[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-PECLET trips alone [33m 1209[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-CHECKPOINT trips alone [33m 644[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-NUMERIC trips alone on a reopened artifact byte mismatch [33m 418[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-COMPLETE trips alone on a missing registered sweep point [33m 1027[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-COMPLETE trips alone on a duplicated registered record [33m 929[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22mwrong surface policy fails B-EXEC-CONFIG [33m 320[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22mreflecting far field fails B-EXEC-CONFIG [33m 309[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22ma legacy-v3 checkpoint artifact fails B-EXEC-CHECKPOINT [33m 630[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22ma checkpoint policy shift fails B-EXEC-CHECKPOINT [33m 627[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22mresidual-only convergence claims fail B-EXEC-CONVERGENCE [33m 1171[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22ma forged divergence report that disagrees with shell/exchange fails B-EXEC-CONVERGENCE [33m 1153[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22mclipped-demand omission fails B-EXEC-LEDGER [33m 1125[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22man incomplete temperature sweep fails B-EXEC-COMPLETE [33m 1023[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b noise witnesses are independently recomputed[2m > [22ma divergent same-seed replay fails B-EXEC-NOISE alone [33m 1173[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b noise witnesses are independently recomputed[2m > [22ma witness cell set detached from the reconstructed boundary fails B-EXEC-NOISE [33m 1128[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b noise witnesses are independently recomputed[2m > [22mepsilon/seed round-trip through the frozen LK v2 checkpoint is enforced [33m 951[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b timeline evidence is independently recomputed[2m > [22mclamping the transformed negatives to zero fails the bitwise density transform [33m 1142[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b timeline evidence is independently recomputed[2m > [22mthe cross-temperature vapor ledger catches final-temperature multiplication by name [33m 1162[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mreopens and cross-links the complete exact payload set [33m 470[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mrejects byte mutations in every Pass-B artifact family [33m 1283[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mB-EXEC-CONFIG owns corrupt manifest bytes: invalid UTF-8 [33m 399[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mB-EXEC-CONFIG owns corrupt manifest bytes: invalid JSON [33m 411[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mB-EXEC-CONFIG owns corrupt manifest bytes: noncanonical whitespace [33m 393[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mB-EXEC-CONFIG owns corrupt manifest bytes: BOM-prefixed canonical bytes [33m 398[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mB-EXEC-CONFIG owns corrupt manifest bytes: canonical bytes off the freeze [33m 395[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b serial orchestration seams[2m > [22mexecutes the frozen matrix serially and publishes a verifiable bundle on validity [33m 1788[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b serial orchestration seams[2m > [22mrecords diagnostic morphology misses without blocking exit 0 or publication [33m 1784[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b serial orchestration seams[2m > [22man execution-integrity failure publishes nothing and exits 1 by name [33m 1532[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b serial orchestration seams[2m > [22mrefuses to present an execution-valid verdict without a verified publication [33m 1188[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b serial orchestration seams[2m > [22mrefuses to present an execution-invalid verdict that carries a publication [33m 1571[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b real solver integration (tiny dims)[2m > [22mcaptures a validated dual-outcome noise witness and replays bit-identically [33m 802[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-hole-filling.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 31001[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22m-4.5 M1: enabled preserves ordinary evolution including geometric completion [33m 4724[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22m-4.5 M1_NO_DIP_ABLATION: enabled preserves ordinary evolution including geometric completion [33m 10072[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22m-5 M1: enabled preserves ordinary evolution including geometric completion [33m 4620[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22m-5 M1_NO_DIP_ABLATION: enabled preserves ordinary evolution including geometric completion [33m 10137[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22mM1 still grows kinetically with exact attached symmetry at fill-CFL 0.2 [33m 532[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22mM1_NO_DIP_ABLATION still grows kinetically with exact attached symmetry at fill-CFL 0.2 [33m 609[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/prepared-kinetics.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 16528[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 legacy-v3 noise=0 [33m 528[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 legacy-v3 noise=0.375 [33m 515[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v4 noise=0 [33m 517[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v4 noise=0.375 [33m 511[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v5 noise=0 [33m 493[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v5 noise=0.375 [33m 495[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v6 noise=0 [33m 517[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v6 noise=0.375 [33m 503[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK legacy-v3 noise=0 [33m 493[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK legacy-v3 noise=0.375 [33m 498[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v4 noise=0 [33m 497[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v4 noise=0.375 [33m 493[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v5 noise=0 [33m 488[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v5 noise=0.375 [33m 507[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v6 noise=0 [33m 489[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v6 noise=0.375 [33m 488[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 legacy-v3 noise=0 [33m 491[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 legacy-v3 noise=0.375 [33m 492[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v4 noise=0 [33m 489[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v4 noise=0.375 [33m 494[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v5 noise=0 [33m 491[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v5 noise=0.375 [33m 490[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v6 noise=0 [33m 490[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v6 noise=0.375 [33m 488[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION legacy-v3 noise=0 [33m 491[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION legacy-v3 noise=0.375 [33m 489[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v4 noise=0 [33m 487[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v4 noise=0.375 [33m 522[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v5 noise=0 [33m 527[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v5 noise=0.375 [33m 501[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v6 noise=0 [33m 488[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v6 noise=0.375 [33m 490[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-balance-policy.test.ts [2m([22m[2m60 tests[22m[2m)[22m[33m 26822[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — converged maintained-shell solves[2m > [22mleaves no dead pixel and no negative exchange in a one-layer groove, where v6 has both [33m 1131[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — exact D6h symmetry[2m > [22mholds field, fills and attached set invariant on the fixed-sigma shell [33m 328[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — exact D6h symmetry[2m > [22mholds at the LARGEST registered fill-CFL on the monopole-matched shell [33m 17552[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — exact D6h symmetry[2m > [22mis bit-identical between two runs with the same options [33m 1913[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — ledger identity with the facet area[2m > [22mNON-TAUTOLOGICAL: placed fill plus clipping equals independently recomputed demand [33m 3154[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — final snapshots, and every refusal by name[2m > [22mround-trips a version-2 final snapshot of a grown state with its policy name [33m 462[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-solver.test.ts [2m([22m[2m41 tests[22m[2m)[22m[33m 24771[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — divergence identity (§4.4 test 3)[2m > [22mat convergence, Dirichlet injection equals signed net boundary exchange [33m 424[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — ledger identity (§4.4 test 4)[2m > [22mfill ledger + hole-fill deficit account for every attached cell and every partial fill [33m 3353[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — ledger identity (§4.4 test 4)[2m > [22mNON-TAUTOLOGICAL: the ledger delta equals independently recomputed kinetic demand [33m 1081[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — legacy-v3 sink-vs-demand regression[2m > [22mCOMPUTED: legacy Robin absorption vs converged-field per-sweep demand [33m 2028[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — fill-CFL (§4.4 test 5, kinetic-only per the round-2 correction)[2m > [22mno growth step's KINETIC fill ever exceeds the bound [33m 3083[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — growth, determinism, symmetry[2m > [22ma crystal grows at all (plan, Stage 2b check) [33m 4685[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — growth, determinism, symmetry[2m > [22mtwo runs with the same options are bit-identical (pinned-oracle scope) [33m 3942[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — growth, determinism, symmetry[2m > [22mnoise off, hexPrism: every attachment delta is D6h-invariant and the full metric reads 0 [33m 4730[2mms[22m[39m
+   [33m[2m✓[22m[39m opposing-vapor mean, D6h equivariance[2m > [22mv6 is an ordering change only: it reaches the same state v5 does at this scale [33m 564[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-zero-crossing.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 17616[2mms[22m[39m
+   [33m[2m✓[22m[39m zero-crossing completion — case 4: option-on identity where the solve succeeds today (R-iv4)[2m > [22mthe v6 run of lk-solver.test.ts:1220-1231 [33m 491[2mms[22m[39m
+   [33m[2m✓[22m[39m zero-crossing completion — case 4: option-on identity where the solve succeeds today (R-iv4)[2m > [22mthe 28-cube monopole run of monopole-far-field.test.ts:79-90 [33m 16341[2mms[22m[39m
+   [33m[2m✓[22m[39m zero-crossing completion — case 4: option-on identity where the solve succeeds today (R-iv4)[2m > [22mthe [6,1] hole-fill geometry of lk-hole-filling.test.ts:42-95, with the unchanged rule [33m 415[2mms[22m[39m
+ [32m✓[39m runner/test/gate5-evidence.test.ts [2m([22m[2m51 tests[22m[2m)[22m[33m 15708[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mpublishes and independently reopens the complete indexed graph [33m 2363[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mreconstructs an interleaved global readback audit from per-fixture artifacts [33m 1570[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22muses the real core decoders when no test-only checkpoint seam is supplied [33m 422[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects UTF-8 BOMs in terminal evidence [33m 428[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects an indexed artifact byte mutation after publication [33m 1576[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects noncanonical JSON even if a caller edits a JSON artifact directly [33m 1576[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects unindexed extra files [33m 1576[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects a coherent index kind shift against the frozen artifact graph [33m 1568[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects hard-linked artifacts and removes its private failed attempt [33m 403[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mdetects a staging mutation before rename and leaves no canonical lane [33m 802[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrefuses to delete a replacement that appears at the private staging path [33m 792[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR-0019 G-G Dirichlet corrected-mass ledger[2m > [22mpublishes the complete registered chronology and both device witnesses [33m 1946[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR-0019 G-G Dirichlet corrected-mass ledger[2m > [22mrejects a negative-control roster the runner's own replay does not observe [33m 357[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-facet-dips.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 14717[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0055 finite facet preparation[2m > [22m-4.5 both preserves ordinary evolution through attachment [33m 3534[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0055 finite facet preparation[2m > [22m-4.5 neither preserves ordinary evolution through attachment [33m 3416[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0055 finite facet preparation[2m > [22m-5 both preserves ordinary evolution through attachment [33m 3537[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0055 finite facet preparation[2m > [22m-5 neither preserves ordinary evolution through attachment [33m 3402[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-lifecycle.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 14687[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 lifecycle whole-file publication overlay[2m > [22mreopens the accepted A-P lifecycle through its retained recovery-v5 protocol only [33m 14502[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-historical-ap.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 14978[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 accepted historical A-P reopen[2m > [22mreopens the complete accepted prefix through its retained V5 protocol and exact 15 paths [33m 14800[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-resume.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 13761[2mms[22m[39m
+   [33m[2m✓[22m[39m LK v3 field-adopting restore[2m > [22mCAK: direct, checkpoint-every-cycle, and multiply resumed evolution are exact [33m 5743[2mms[22m[39m
+   [33m[2m✓[22m[39m LK v3 field-adopting restore[2m > [22mM1: direct, checkpoint-every-cycle, and multiply resumed evolution are exact [33m 5682[2mms[22m[39m
+   [33m[2m✓[22m[39m LK v3 field-adopting restore[2m > [22mCAK: converged multi-sweep continuation remains exact after nonlinear events [33m 1159[2mms[22m[39m
+   [33m[2m✓[22m[39m LK v3 field-adopting restore[2m > [22mM1: converged multi-sweep continuation remains exact after nonlinear events [33m 1159[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-ap-lifecycle.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 12659[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P retained lifecycle[2m > [22mruns the exact produce/verify/publish commands and republishes only identical bytes [33m 5753[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P retained lifecycle[2m > [22mrefuses CLI omission and a receipt path outside the candidate [33m 1450[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P retained lifecycle[2m > [22mrejects verification-path, duplicate-attempt-root, and packet-path catalogue mutations [33m 1012[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P retained lifecycle[2m > [22mrejects checkout-unstable callable bytes [33m 1016[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P retained lifecycle[2m > [22mrejects post-verification control tampering and handcrafted execution provenance [33m 3429[2mms[22m[39m
+ [32m✓[39m runner/test/gate4-protocol.test.ts [2m([22m[2m90 tests[22m[2m)[22m[33m 14014[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrecomputes real open-tube geometry and passes distinct streams plus a full-state replay [33m 436[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'missing canonical seed site' [33m 324[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'extra canonical seed site' [33m 318[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'shifted canonical seed' [33m 489[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'wrong dimensions' [33m 505[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'wrong target' [33m 311[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'nonconsecutive crossing' [33m 309[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'initial occupancy not subset of previ…' [33m 313[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'wrong previous raw extent' [33m 303[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'wrong final raw extent' [33m 304[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects a reused ensemble execution identity through A-HOLLOW-NONVACUOUS [33m 363[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects independent replay divergence in 'previous occupancy' [33m 361[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects independent replay divergence in 'final occupancy' [33m 358[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects independent replay divergence in 'surface field' [33m 365[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects independent replay divergence in 'vapor field' [33m 384[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw solid, sealed, pre-hollowed, and domain-contact geometry by A-HOLLOW-EACH [33m 1507[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mignores fabricated metric claims and independently derives a solid failure [33m 366[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects seed-vacuous occupancy, replay divergence, identity reuse, and overlapping buffers [33m 1523[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mkeeps structural inspection independent from raw morphology checks [33m 392[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mkeeps B hollowing diagnostic while recomputing the registered B-domain geometry [33m 320[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22menforces the 12,000-cycle cap on every Pass A hollow primary and replay [33m 2090[2mms[22m[39m
+ [32m✓[39m runner/test/discovery-resume.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 10767[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mserializes stale-owner replacement and admits only one of two real worker contenders [33m 627[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: ordinary [33m 654[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: no-dip [33m 580[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: both [33m 594[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: neither [33m 571[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: basal-only [33m 582[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: prism-only [33m 549[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: width [33m 583[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: early width [33m 630[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: warm to cold [33m 606[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: cold to warm no-dip [33m 1992[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mpreserves and removes uncommitted event/snapshot tails, ignoring an incomplete generation [33m 417[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mcontinues an actually killed worker in a fresh process with identical scientific output [33m 1334[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/known-answer.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 9523[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer walk on spheres[2m > [22mreturns the radius of a spherical cavity and brackets a hexagonal prism [33m 505[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer walk on spheres[2m > [22mrecovers the exact capacitance of a sphere inside a concentric sphere [33m 1008[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer walk on spheres[2m > [22mrecovers the unit cube's published 0.6607 and a 4:1 prolate spheroid in free space [33m 3091[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer walk on spheres[2m > [22mgives a sphere in a hexagonal-prism cavity the leading-order value from the cavity radius [33m 1612[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer static solve[2m > [22mfinds the same transport total in the far field as in the surface exchange [33m 1919[2mms[22m[39m
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22m[2mFAILS checks 3 and 12, and check 2 sees it, with a classifier that makes every terrace a top terrace
+[22m[39mV4 control, every terrace a top terrace: boundary cells changed at the readout and final states [2,0]
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.5769156802662722); 3 FAILS (0.04701230278818764); 5 passes (5.020650561959883e-12); 7 FAILS (0.23116177341603517); 8 passes (7.356510496750263e-16); 12 FAILS (63); 13 passes (0.0000032)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22m[2mFAILS checks 3 and 12, and the down-step shape, with a classifier that reads a down-step as a step
+[22m[39mV4 control, a down-step read as a step: boundary cells changed at the readout and final states [13,5]
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.9937262070933661); 3 FAILS (0.100902029253695); 5 passes (5.020650561959883e-12); 7 FAILS (0.27807830859299365); 8 passes (9.808680662333685e-16); 12 FAILS (61); 13 FAILS (0.0000028)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22m[2mFAILS checks 3 and 7, and check 2 sees it, with an area factor not reset to one on top terraces
+[22m[39mV4 control, F not reset on top terraces: top-terrace cells with a window F other than one at the readout and final states [{"topTerraceCells":15,"windowNotOne":5,"largest":1.3416407864998736},{"topTerraceCells":18,"windowNotOne":6,"largest":1.3416407864998736}]
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.172704678755139); 3 FAILS (0.019008061011502562); 5 passes (3.772537837676282e-12); 7 FAILS (0.3416407864998736); 8 passes (4.9043403311668425e-16); 12 passes (0); 13 passes (0.0000032)
+
+ [32m✓[39m solver-axi/test/negative-controls.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 8890[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V1b negative controls (WP4 V1b protocol item 8)[2m > [22mthe registered solver reads inside the mark at 32 cells and passes every check, check 3 recomputed by the harness [33m 527[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V1b negative controls (WP4 V1b protocol item 8)[2m > [22mFAILS with the area factor fixed at one under uniform-facet basal at 32 cells: beyond 2% (probe +5.602%) [33m 311[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V1b negative controls (WP4 V1b protocol item 8)[2m > [22mFAILS check 3 with a closure that reads alphaHK at the cell value, though its error is inside the mark [33m 689[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mthe registered solver passes every check on v4t-0p4 at 8 s, equal to the probe, its final state stepped [33m 1401[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mFAILS checks 3 and 12, and check 2 sees it, with a classifier that makes every terrace a top terrace [33m 1415[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mFAILS checks 3 and 12, and the down-step shape, with a classifier that reads a down-step as a step [33m 1304[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mFAILS checks 3 and 7, and check 2 sees it, with an area factor not reset to one on top terraces [33m 1405[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mrestores the registered V4 solver after the mutations [33m 1479[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-event-stepping.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 8870[2mms[22m[39m
+   [33m[2m✓[22m[39m event stepping — case 10: the ledger identity, recomputed outside the solver[2m > [22maggregate-hv-g1h1-v6: placed fill plus clipping equals the summed demand over 60 updates [33m 3083[2mms[22m[39m
+   [33m[2m✓[22m[39m event stepping — case 10: the ledger identity, recomputed outside the solver[2m > [22mbalance-hv-facet-v7: placed fill plus clipping equals the summed demand over 60 updates [33m 3774[2mms[22m[39m
+   [33m[2m✓[22m[39m event stepping — case 11: order and counts[2m > [22m(a) before (b) before (c); tick counts every update; each count equals its kind's updates [33m 574[2mms[22m[39m
+ [32m✓[39m runner/test/gate5-protocol.test.ts [2m([22m[2m47 tests[22m[2m)[22m[33m 7082[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mre-derives the unmutated capture's raw evidence from its own payload [33m 390[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mreturns the frozen control inventory in registered order [33m 356[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mobserves an owner-independent failing set for the tolerance bypass [33m 360[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-WINDOWS-BACKEND-RELABEL corrupts its named evidence and is refused by the evaluator [33m 368[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-PROTOCOL-HASH-SHIFT corrupts its named evidence and is refused by the evaluator [33m 367[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-REQUIRED-LIMIT-DOWNGRADE corrupts its named evidence and is refused by the evaluator [33m 364[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-AXIS-SWAP corrupts its named evidence and is refused by the evaluator [33m 364[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-WRONG-BOUNDARY-CLAMP corrupts its named evidence and is refused by the evaluator [33m 364[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-STALE-PING-PONG corrupts its named evidence and is refused by the evaluator [33m 365[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-LK-RESIDUAL-ONLY corrupts its named evidence and is refused by the evaluator [33m 367[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-SYMMETRY-BIT corrupts its named evidence and is refused by the evaluator [33m 367[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-DOMAIN-CONTACT corrupts its named evidence and is refused by the evaluator [33m 365[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-EXCESSIVE-DISPATCH corrupts its named evidence and is refused by the evaluator [33m 369[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-LATE-EDIT-ACK corrupts its named evidence and is refused by the evaluator [33m 366[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-LATE-FIRST-FRAME corrupts its named evidence and is refused by the evaluator [33m 363[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-FULL-FIELD-PER-FRAME corrupts its named evidence and is refused by the evaluator [33m 367[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-CHECKPOINT-DTYPE-SHIFT corrupts its named evidence and is refused by the evaluator [33m 364[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-TOLERANCE-BYPASS corrupts its named evidence and is refused by the evaluator [33m 370[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-ARTIFACT-BYTE-MUTATION corrupts its named evidence and is refused by the evaluator [33m 368[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/discovery-resume.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 5785[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mround-trips the registered N126 early-width state and continues its complete fields [33m 716[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mordinary M1: repeated resumes preserve fields, order, diagnostics and evolution [33m 454[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mordinary no-dip: repeated resumes preserve fields, order, diagnostics and evolution [33m 421[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mboth: repeated resumes preserve fields, order, diagnostics and evolution [33m 428[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mneither: repeated resumes preserve fields, order, diagnostics and evolution [33m 428[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mbasal-only: repeated resumes preserve fields, order, diagnostics and evolution [33m 421[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mprism-only: repeated resumes preserve fields, order, diagnostics and evolution [33m 427[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mfull width: repeated resumes preserve fields, order, diagnostics and evolution [33m 436[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mearly-only: resumes on both sides of the physical-time cutoff retain the switch [33m 413[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mlate-only: resumes on both sides of the physical-time cutoff retain the switch [33m 422[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-comparison-publisher.test.ts [2m([22m[2m33 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m[33m 5884[2mms[22m[39m
+   [33m[2m✓[22m[39m Run B comparison NAS publisher[2m > [22mpublishes the exact 17-file bundle by one verified same-share rename [33m 413[2mms[22m[39m
+   [33m[2m✓[22m[39m Run B comparison NAS publisher[2m > [22mallows a source hard link because staged files are exclusive fresh copies [33m 394[2mms[22m[39m
+   [33m[2m✓[22m[39m Run B comparison NAS publisher[2m > [22mrejects forged browser witnesses even when the top-level status remains pass [33m 1770[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-basal-width.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 5454[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0058 exposed-support basal width experiment[2m > [22mmatches the broad control from nonuniform vapor with nonzero fill [33m 635[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0058 exposed-support basal width experiment[2m > [22mmatches the dipped control from nonuniform vapor with nonzero fill [33m 1135[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0059 early/late basal-width history[2m > [22mpreserves the nonuniform early-only numerical prefix and accumulated fill [33m 1134[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0059 early/late basal-width history[2m > [22mcrosses the early-only cutoff without splitting and changes both coupled kinetics without attachment [33m 313[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0059 early/late basal-width history[2m > [22mpreserves the nonuniform late-only numerical prefix and accumulated fill [33m 1203[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0059 early/late basal-width history[2m > [22mcrosses the late-only cutoff without splitting and changes both coupled kinetics without attachment [33m 317[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/known-answer-balance.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 5097[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer static solve under balance-hv-facet-v7[2m > [22mfinds its growth total in the far field too, where v6's is not [33m 3795[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-radial.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 4863[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 radial production and independent evaluation[2m > [22mencodes the exact 5,891-byte witness and binds the S5 science protocol [33m 3787[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-aggregate.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4100[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 aggregate[2m > [22mkeeps aggregate producers outside the independent evaluator closure [33m 4093[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/gg-solver.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 3488[2mms[22m[39m
+   [33m[2m✓[22m[39m GGSolver — mass conservation (gate at full size runs via runner; this is the dev-grid version)[2m > [22mcrystal-free control run characterizes the float floor [33m 316[2mms[22m[39m
+   [33m[2m✓[22m[39m GGSolver — mass conservation (gate at full size runs via runner; this is the dev-grid version)[2m > [22mconserves total mass to < 1e-10 relative over 10 000 ticks GROWN, noise OFF, reflecting [33m 1957[2mms[22m[39m
+   [33m[2m✓[22m[39m GGSolver — mass conservation (gate at full size runs via runner; this is the dev-grid version)[2m > [22mconserves total mass with noise ON (the §6 form conserves by construction) [33m 547[2mms[22m[39m
+[90mstderr[2m | runner/test/gutcheck-hardening.test.ts[2m > [22m[2mevidence manifest pinning[2m > [22m[2mrecovers a lock owned by a process that has exited
+[22m[39mevidence-pin: recovering lock C:\Users\biao3\AppData\Local\Temp\gutcheck-manifest-88D41d\MANIFEST.json.lock left by dead pid 24496
+
+[90mstderr[2m | runner/test/gutcheck-hardening.test.ts[2m > [22m[2mevidence manifest pinning[2m > [22m[2mrecovers an ownerless lock only after its grace period
+[22m[39mevidence-pin: recovering an ownerless lock at C:\Users\biao3\AppData\Local\Temp\gutcheck-manifest-lnEy33\MANIFEST.json.lock
+
+ [32m✓[39m runner/test/gutcheck-hardening.test.ts [2m([22m[2m57 tests[22m[2m | [22m[33m15 skipped[39m[2m)[22m[33m 3891[2mms[22m[39m
+   [33m[2m✓[22m[39m evidence manifest pinning[2m > [22mdoes not mistake an eval import with the library at argv[1] for direct CLI execution [33m 339[2mms[22m[39m
+   [33m[2m✓[22m[39m evidence manifest pinning[2m > [22mmakes a live manifest update wait until the current lock holder exits its action [33m 478[2mms[22m[39m
+   [33m[2m✓[22m[39m workpack is self-contained[2m > [22mbuilds a pack whose grow-batch resolves and dry-runs from inside the pack [33m 309[2mms[22m[39m
+   [33m[2m✓[22m[39m archive-pack ledger semantics[2m > [22mfails closed on malformed, wrong-format, and absent priors (round-2) [33m 320[2mms[22m[39m
+   [33m[2m✓[22m[39m grow-batch frame-enabled resume[2m > [22mdoes not skip wrong spec, dimensions, domain, ticks, seed, noise, extraction, cadence, or final tick [33m 667[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-permanent-control-readiness.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3477[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 9 S2 permanent-control readiness[2m > [22mrejects shifted frozen inputs instead of accepting caller-attested availability [33m 1844[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 9 S2 permanent-control readiness[2m > [22mrefuses present-day source drift rather than re-pinning the historical protocol [33m 1045[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 9 S2 permanent-control readiness[2m > [22mbinds the bounded protocol and every named input and implementation artifact [33m 302[2mms[22m[39m
+ [32m✓[39m runner/test/gate-enforce.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 3508[2mms[22m[39m
+ [32m✓[39m runner/test/discovery-retained-observations.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 3065[2mms[22m[39m
+   [33m[2m✓[22m[39m permanent discovery observations[2m > [22mretains real switch states and accepted boundaries beyond rotation without changing science [33m 563[2mms[22m[39m
+   [33m[2m✓[22m[39m permanent discovery observations[2m > [22mresumes through switch capture and repairs an interrupted committed copy before rotation [33m 505[2mms[22m[39m
+   [33m[2m✓[22m[39m permanent discovery observations[2m > [22mcaptures central attachment batches with their requested boundary setting (false) [33m 832[2mms[22m[39m
+   [33m[2m✓[22m[39m permanent discovery observations[2m > [22mcaptures central attachment batches with their requested boundary setting (true) [33m 850[2mms[22m[39m
+ [32m✓[39m runner/test/discovery-resume-publication.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2944[2mms[22m[39m
+   [33m[2m✓[22m[39m bounded checkpoint publication retries[2m > [22mgeneration: transient EPERM publishes the exact new state once [33m 328[2mms[22m[39m
+ [32m✓[39m runner/test/gate6-aggregate.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 2891[2mms[22m[39m
+ [32m✓[39m solver-axi/test/growth.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2827[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi growth by event stepping (protocol item 3)[2m > [22mgrows the 8-cell sphere at alphaHK 0.1 to the probe's time to size within 0.1 points (item 7) [33m 511[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi growth to an end time with readouts (V4 item 3)[2m > [22mequals a radius-rule run event for event before the cut, bit for bit, on the constant and uniform-facet arms [33m 1881[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-kinetic-sphere.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 2142[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 kinetic-sphere comparator[2m > [22mrecovers a planted constant coefficient and holds one history out correctly [33m 791[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 kinetic-sphere comparator[2m > [22mrecovers a planted barrier and holds one history out [33m 549[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 kinetic-sphere comparator[2m > [22mreproduces the Phase 9 rescale fit and its leave-one-history-out folds exactly [33m 573[2mms[22m[39m
+ [32m✓[39m runner/test/phase5-wp0.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2090[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 criteria freeze[2m > [22mruns the pre-GPU binary32 shadow inside the frozen envelope [33m 2083[2mms[22m[39m
+ [32m✓[39m runner/test/phase5-lk-reduction-shadow.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2040[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 LK f32 reduction shadow[2m > [22mmeasures every frozen blocking LK topology before production WGSL exists [33m 2035[2mms[22m[39m
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mlaunch row=fixture-0 active=1 remaining=4
+launch row=fixture-1 active=2 remaining=3
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mfinish row=fixture-1 code=0 signal=null active=1 completed=1/5
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mlaunch row=fixture-2 active=2 remaining=2
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mfinish row=fixture-0 code=0 signal=null active=1 completed=2/5
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mlaunch row=fixture-3 active=2 remaining=1
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mfinish row=fixture-2 code=0 signal=null active=1 completed=3/5
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mlaunch row=fixture-4 active=2 remaining=0
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mfinish row=fixture-3 code=0 signal=null active=1 completed=4/5
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mfinish row=fixture-4 code=0 signal=null active=0 completed=5/5
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mkills its active workers and leaves queued work unstarted when memory falls
+[22m[39mlaunch row=slow-0 active=1 remaining=2
+launch row=slow-1 active=2 remaining=1
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mkills its active workers and leaves queued work unstarted when memory falls
+[22m[39mfinish row=slow-0 code=null signal=SIGTERM active=1 completed=1/3
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mkills its active workers and leaves queued work unstarted when memory falls
+[22m[39mfinish row=slow-1 code=null signal=SIGTERM active=0 completed=2/3
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2menforces a hard wall budget and stops a failing probe queue
+[22m[39mlaunch row=slow-first active=1 remaining=1
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2menforces a hard wall budget and stops a failing probe queue
+[22m[39mfinish row=slow-first code=null signal=SIGTERM active=0 completed=1/2
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mretains a crashed worker while allowing independent science rows to continue
+[22m[39mlaunch row=fail-first active=1 remaining=1
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mretains a crashed worker while allowing independent science rows to continue
+[22m[39mfinish row=fail-first code=7 signal=null active=0 completed=1/2
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mretains a crashed worker while allowing independent science rows to continue
+[22m[39mlaunch row=surviving active=1 remaining=0
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mretains a crashed worker while allowing independent science rows to continue
+[22m[39mfinish row=surviving code=0 signal=null active=0 completed=2/2
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mcheckpointed attempt records[2m > [22m[2mpreserves each resumed process attempt and refuses accidental reuse of its logs
+[22m[39mlaunch row=checkpointed active=1 remaining=0
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mcheckpointed attempt records[2m > [22m[2mpreserves each resumed process attempt and refuses accidental reuse of its logs
+[22m[39mfinish row=checkpointed code=0 signal=null active=0 completed=1/1
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mcheckpointed attempt records[2m > [22m[2mpreserves each resumed process attempt and refuses accidental reuse of its logs
+[22m[39mlaunch row=checkpointed active=1 remaining=0
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mcheckpointed attempt records[2m > [22m[2mpreserves each resumed process attempt and refuses accidental reuse of its logs
+[22m[39mfinish row=checkpointed code=0 signal=null active=0 completed=1/1
+
+ [32m✓[39m runner/test/hil-bld-batch-execution.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2521[2mms[22m[39m
+   [33m[2m✓[22m[39m named batch execution[2m > [22mexecutes independent processes at the requested overlap and retains each exact command/log/exit [33m 787[2mms[22m[39m
+   [33m[2m✓[22m[39m named batch execution[2m > [22mretains a crashed worker while allowing independent science rows to continue [33m 529[2mms[22m[39m
+   [33m[2m✓[22m[39m checkpointed attempt records[2m > [22mpreserves each resumed process attempt and refuses accidental reuse of its logs [33m 550[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-transaction-lib.test.ts [2m([22m[2m43 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 1900[2mms[22m[39m
+ [32m✓[39m runner/test/hil-exploration-oct10.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1585[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 10 HIL exploration[2m > [22mpreserves the original supplement binding and refuses cross-batch or changed resume identity [33m 490[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 10 HIL exploration[2m > [22mroutes the executable list and checkpointed workers to this roster without a probe route [33m 1091[2mms[22m[39m
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mlaunch row=gd21-bld-f0-basal-only active=1 remaining=2
+launch row=gd21-bld-f0-neither active=2 remaining=1
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-f0-basal-only code=0 signal=null active=1 completed=1/3
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mlaunch row=gd21-bld-c0-neither active=2 remaining=0
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-f0-neither code=0 signal=null active=1 completed=2/3
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-c0-neither code=0 signal=null active=0 completed=3/3
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mlaunch row=gd21-bld-f0-basal-only active=1 remaining=2
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-f0-basal-only code=0 signal=null active=0 completed=1/3
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mlaunch row=gd21-bld-f0-neither active=1 remaining=1
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-f0-neither code=0 signal=null active=0 completed=2/3
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mlaunch row=gd21-bld-c0-neither active=1 remaining=0
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-c0-neither code=0 signal=null active=0 completed=3/3
+
+ [32m✓[39m runner/test/bld-growth-dynamics-oct21.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2277[2mms[22m[39m
+   [33m[2m✓[22m[39m BLD growth dynamics dispatch and recovery[2m > [22mbinds BLD, all scientific rows and producer/runtime while recording workers per attempt [33m 323[2mms[22m[39m
+   [33m[2m✓[22m[39m BLD growth dynamics dispatch and recovery[2m > [22mlists only BLD and rejects HIL/probe/invalid worker routes before output creation [33m 903[2mms[22m[39m
+   [33m[2m✓[22m[39m BLD growth dynamics dispatch and recovery[2m > [22mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline [33m 1050[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0-lifecycle.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 2157[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0 frozen existing-byte lifecycle[2m > [22minstalls derive and publish artifacts idempotently at only the registered destination [33m 1062[2mms[22m[39m
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mlaunch row=gd21-hil-w4-h1-broad active=1 remaining=2
+launch row=gd21-hil-w4-h1-early20-w6 active=2 remaining=1
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h1-broad code=0 signal=null active=1 completed=1/3
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mlaunch row=gd21-hil-w4-h3-broad active=2 remaining=0
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h1-early20-w6 code=0 signal=null active=1 completed=2/3
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h3-broad code=0 signal=null active=0 completed=3/3
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mlaunch row=gd21-hil-w4-h1-broad active=1 remaining=2
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h1-broad code=0 signal=null active=0 completed=1/3
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mlaunch row=gd21-hil-w4-h1-early20-w6 active=1 remaining=1
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h1-early20-w6 code=0 signal=null active=0 completed=2/3
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mlaunch row=gd21-hil-w4-h3-broad active=1 remaining=0
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h3-broad code=0 signal=null active=0 completed=3/3
+
+ [32m✓[39m runner/test/hil-growth-dynamics-oct21.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2011[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL October21 long growth dynamics queue[2m > [22mroutes real list and rejects wrong-host/invalid-worker launches before touching output [33m 646[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL October21 long growth dynamics queue[2m > [22mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer [33m 1067[2mms[22m[39m
+ [32m✓[39m solver-axi/test/newton.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1862[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi growth with the uniform-facet arm (V1b item 3, Growth)[2m > [22mgrows the 8-cell basal sphere to the probe's time to size, every event's Newton solve converged [33m 1151[2mms[22m[39m
+ [32m✓[39m solver-axi/test/terrace.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1774[2mms[22m[39m
+   [33m[2m✓[22m[39m the sibling Newton entry (V4 item 3: V1b item 3's tests and limits unchanged)[2m > [22mis reached from index.ts by the import audit (check 9) [33m 1249[2mms[22m[39m
+ [32m✓[39m runner/test/hil-large-batch-oct11.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1667[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 11 HIL queue[2m > [22mrefuses a changed campaign binding and either earlier batch's resume identity [33m 545[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 11 HIL queue[2m > [22mroutes the executable list and checkpointed workers to this roster without a probe route [33m 1115[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/surface-cycle-hardening.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 1364[2mms[22m[39m
+   [33m[2m✓[22m[39m SurfaceOperator cycle ownership hardening[2m > [22mmakes direct and wrapper G-G cycles bit-identical with noise enabled [33m 469[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-hard-form-probes.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1319[2mms[22m[39m
+   [33m[2m✓[22m[39m named-crystal hard-form probe tranche[2m > [22mmaterializes every custom seed as a fitting connected GG+ initial condition [33m 1283[2mms[22m[39m
+ [32m✓[39m runner/test/hil-supplement.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1499[2mms[22m[39m
+   [33m[2m✓[22m[39m registered HIL history and pressure supplement[2m > [22mrefuses changed source, runtime, host, row and operational budget before resume [33m 406[2mms[22m[39m
+   [33m[2m✓[22m[39m registered HIL history and pressure supplement[2m > [22mroutes the executable list and both checkpointed worker commands through the registered batch [33m 1090[2mms[22m[39m
+ [32m✓[39m runner/test/nas-assets-catalog.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1286[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked NAS asset catalogue[2m > [22mre-derives every machine-readable tracked owner selection [33m 473[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked NAS asset catalogue[2m > [22massigns every live ledger row to exactly one collection owner [33m 756[2mms[22m[39m
+ [32m✓[39m runner/test/hil-two-day-oct12.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1347[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 12 HIL wave[2m > [22mbinds continuation to this roster and refuses changed source, row, runtime or concurrency [33m 381[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 12 HIL wave[2m > [22mroutes the actual CLI to this roster and its existing checkpointed worker [33m 956[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-oracle-modes.test.ts [2m([22m[2m53 tests[22m[2m)[22m[33m 1428[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-search-protocol-successor.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 933[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-obligation-preflight.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 1369[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P strict contracts[2m > [22mkeeps every registered research output trackable with raw-byte-stable attributes [33m 1136[2mms[22m[39m
+ [32m✓[39m runner/test/hil-facet-pressure-oct19.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1351[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 19 HIL facet and pressure comparison[2m > [22mbinds resume to the exact roster, source, runtime, host and worker count [33m 377[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 19 HIL facet and pressure comparison[2m > [22mroutes the real CLI without starting a scientific case [33m 970[2mms[22m[39m
+ [32m✓[39m runner/test/hil-domain-seed-oct19.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1347[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 19 HIL domain and seed comparison[2m > [22mbinds resume to this roster, source, runtime, host and worker count [33m 376[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 19 HIL domain and seed comparison[2m > [22mroutes the real CLI to the finite roster and existing checkpointed worker [33m 967[2mms[22m[39m
+ [32m✓[39m runner/test/hil-bld-batch-resume.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1224[2mms[22m[39m
+   [33m[2m✓[22m[39m explicit first-batch resume[2m > [22mbinds resume to the original checkpointed campaign, exact probe, host, source, runtime and rows [33m 749[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-compose-accept.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 924[2mms[22m[39m
+ [32m✓[39m runner/test/grow-lk.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1313[2mms[22m[39m
+   [33m[2m✓[22m[39m grow-lk policy/checkpoint evidence path[2m > [22mproduces bit-identical compact checkpoints sequentially and in concurrent processes [33m 497[2mms[22m[39m
+ [32m✓[39m solver-axi/test/import-boundary.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1262[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi import boundary (protocol item 8, check 9)[2m > [22mcloses over solver-axi/src and core/src only, with no package, builtin or test hook [33m 1261[2mms[22m[39m
+ [32m✓[39m core/test/lk-resume-checkpoint.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1280[2mms[22m[39m
+   [33m[2m✓[22m[39m streamed LK resume checkpoint v3[2m > [22msplits f64 fields exactly at the fixed chunk boundary without crossing field/alignment seams [33m 1241[2mms[22m[39m
+ [32m✓[39m runner/test/hil-central-filling-nov11-readout.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1002[2mms[22m[39m
+   [33m[2m✓[22m[39m central-filling retained observation readout[2m > [22mreads real retained solver arrays and accepted maps without advancing them; unachieved ages remain missing [33m 759[2mms[22m[39m
+ [32m✓[39m runner/test/hil-transfer-nov22.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1212[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November22 finite transfer queue[2m > [22mbinds all 180 cases while limiting simultaneous workers to sixteen [33m 380[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November22 finite transfer queue[2m > [22mlists the finite queue and refuses other hosts, old rows, extra arguments and probes [33m 803[2mms[22m[39m
+ [32m✓[39m solver-axi/test/harness.test.ts [2m([22m[2m60 tests[22m[2m)[22m[33m 1207[2mms[22m[39m
+ [32m✓[39m runner/test/hil-exploration-nov18.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1157[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November18 finite exploration queue[2m > [22mbinds all 192 cases while limiting simultaneous workers to sixteen [33m 353[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November18 finite exploration queue[2m > [22mlists the finite queue and refuses other hosts, old rows, extra arguments and probes [33m 775[2mms[22m[39m
+ [32m✓[39m runner/test/hil-pressure-check-nov17.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1073[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November17 pressure check[2m > [22mexercises the list CLI and rejects other hosts, old rows, extra arguments and probes [33m 773[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-independent-evidence-scripts.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1031[2mms[22m[39m
+ [32m✓[39m runner/test/hil-onset-followup-nov13.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1004[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November13 registered follow-up[2m > [22mexercises the list CLI and rejects other hosts, old rows, extra arguments and probes [33m 790[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-wp2-ladder-eval.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 1094[2mms[22m[39m
+ [32m✓[39m runner/test/hil-onset-pressure-nov16.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1036[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November16 onset pressure[2m > [22mexercises the list CLI and rejects other hosts, old rows, extra arguments and probes [33m 794[2mms[22m[39m
+ [32m✓[39m runner/test/hil-supply-onset-nov13.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1055[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November13 supply onset[2m > [22mexercises the list CLI and rejects other hosts, old rows, extra arguments and probes [33m 813[2mms[22m[39m
+ [32m✓[39m runner/test/evidence-integrity.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 998[2mms[22m[39m
+   [33m[2m✓[22m[39m evidence integrity (Phase 6 lessons, enforced)[2m > [22mevery file in the manifest exists and matches its digest [33m 850[2mms[22m[39m
+ [32m✓[39m runner/test/hil-adventures-nov12.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 978[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November12 registered adventures[2m > [22mexercises the real list CLI and refuses invalid host, row, argument and probe routes [33m 763[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-baseline-probes.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 946[2mms[22m[39m
+   [33m[2m✓[22m[39m named-crystal baseline probe tranche[2m > [22mmaterializes every custom profile as a fitting, connected GG+ seed [33m 915[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-legacy-restore.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 945[2mms[22m[39m
+   [33m[2m✓[22m[39m legacy NAS restore and restored-tree verifier[2m > [22mscans alias namespaces by directory rather than once per flat file [33m 587[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-holefill.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 881[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-spatial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 839[2mms[22m[39m
+   [33m[2m✓[22m[39m optional spatial boundary observations[2m > [22mrecords the converged pre-update boundary without changing numerical trajectories [33m 838[2mms[22m[39m
+ [32m✓[39m runner/test/hil-front-forecast-nov26.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 920[2mms[22m[39m
+   [33m[2m✓[22m[39m registered HIL attachment forecast[2m > [22mresumes a real row across both sides of forecast publication, validating before any further update [33m 717[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-schema-promotion.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 746[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V schema promotion[2m > [22mkeeps every new research contract pretty-2 LF, trackable, and byte-stable [33m 656[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-target-book.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 862[2mms[22m[39m
+   [33m[2m✓[22m[39m published Phase 8 freeze[2m > [22mre-derives the book, pins, and split from published bytes [33m 806[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mgt-analytic.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 834[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/timeline-environment.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 745[2mms[22m[39m
+ [32m✓[39m runner/test/hil-central-filling-nov11.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 817[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL central filling registered wave[2m > [22mroutes the real HIL-only entry and rejects wrong rows before creating output [33m 636[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-followup.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 463[2mms[22m[39m
+   [33m[2m✓[22m[39m post-Phase-10 follow-up wave 2[2m > [22mruns one abrupt event at its exact first extent crossing [33m 460[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-facet-factorial.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 712[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-final-package.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 711[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 final package[2m > [22mmatches the published report to its bound producer commit [33m 696[2mms[22m[39m
+ [32m✓[39m runner/test/hil-batch2.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 662[2mms[22m[39m
+   [33m[2m✓[22m[39m registered HIL second batch[2m > [22mroutes the real entry point to its own roster and refuses old worker IDs [33m 394[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-b-branches.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 789[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-direct-accept.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 567[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-dbt-publication.test.ts [2m([22m[2m67 tests[22m[2m)[22m[33m 633[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-search-protocol.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 352[2mms[22m[39m
+ [32m✓[39m runner/test/cli-entry.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 537[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-baker.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 496[2mms[22m[39m
+ [32m✓[39m runner/test/discovery-budget.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 493[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-cavity-analysis.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 458[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-out.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 447[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-preflight-observer.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 481[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/oracle-modes-harness.test.ts [2m([22m[2m67 tests[22m[2m)[22m[33m 474[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-basal-history.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 374[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-build-index-catalog.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 414[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-restore-cli.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 308[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-semantic-fingerprint.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 273[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-balance-policy-negative-controls.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 288[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-ladder-reader.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 351[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-animation-queue-cli.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 369[2mms[22m[39m
+   [33m[2m✓[22m[39m gut-check animation queue CLI[2m > [22mplans portable A/B manifests and dry-runs both workers [33m 368[2mms[22m[39m
+ [32m✓[39m runner/test/gate4-aggregate.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 394[2mms[22m[39m
+ [32m✓[39m runner/test/depletion-metric.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 337[2mms[22m[39m
+ [32m✓[39m runner/test/hil-bld-batch-summary.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 419[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/known-answer-zero-crossing.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 353[2mms[22m[39m
+ [32m✓[39m runner/test/hil-growth-dynamics-oct21-readout.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 285[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-measurement-adapters-row-parsers.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 241[2mms[22m[39m
+ [32m✓[39m runner/test/grow-lk-balance-policy.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 315[2mms[22m[39m
+   [33m[2m✓[22m[39m grow-lk and balance-hv-facet-v7 (ADR 0064)[2m > [22mrefuses the policy by name, as a recognised policy without a runner protocol, and writes nothing [33m 315[2mms[22m[39m
+ [32m✓[39m runner/test/progress-index.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 319[2mms[22m[39m
+ [32m✓[39m runner/test/bld-growth-dynamics-oct21-readout.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 310[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-resolution-production.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 315[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-wp2-ladder-independent.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 263[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/diffusion.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 234[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-executor-dispatch.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 289[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-b-acquisition.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 286[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-resolution-production-c.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 169[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-cavity.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 262[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-basal-width.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 318[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-direct-production-2.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 151[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/phase6-ablation-arm.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 267[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-focused-discovery.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 213[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-provenance.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 192[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-direct-production.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 185[2mms[22m[39m
+ [32m✓[39m runner/test/vite-nas-serving.test.ts [2m([22m[2m23 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m[32m 214[2mms[22m[39m
+ [32m✓[39m solver-axi/test/operator.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mf-mk2-publication.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 154[2mms[22m[39m
+ [32m✓[39m runner/test/hil-warm-refinement.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 198[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-protocol.test.ts [2m([22m[2m50 tests[22m[2m)[22m[32m 181[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-heldout-source-lock.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 154[2mms[22m[39m
+ [32m✓[39m runner/test/gate3.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-arm2.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 155[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-arm3.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 145[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-moving-static-reference.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+ [32m✓[39m runner/test/nas-assets.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-bootstrap.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m runner/test/gate4-evidence.test.ts [2m([22m[2m44 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-selection-lib.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 117[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-source-overlay.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 112[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-measurement-adapters.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 120[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-dbt-model.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 113[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mgp-intake.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 129[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-sweep.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 124[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-comparison-builder.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+ [32m✓[39m solver-axi/test/steady.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m runner/test/rule7-lint.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 115[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-discovery.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-fleet.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 94[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-executor-worker.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/gg-plus-solver.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/operator.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 90[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-photo-match-cli.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-knowledge-source.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [32m✓[39m app/test/gpuengine.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-compose.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/dirichlet.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-worker-progress.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+ [32m✓[39m runner/test/growth-study-assets.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/layout.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mpk-residual-foundation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-plot-extraction-v3.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-resolution-c-cadence-repair.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m app/test/dendrite-data.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-cycle-phase.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-direct-production-review.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-lib.test.ts [2m([22m[2m52 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-publication-finalization-paths.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-plot-extraction.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-early-stop-probes.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-bacon-successor.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m runner/test/render-worktrees-closeout-nas-publication.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m runner/test/gate4a-reference.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m core/test/libbrecht.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mv-preflight.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-corpus-local.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m core/test/metrics.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-benchmark-selection.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m app/test/inspect.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m app/test/stoprule.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m runner/test/oracle-modes-route.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-native-history.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-benchmark-final.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-radial-reference.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m core/test/lattice.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-aggregate-parent.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m runner/test/nas-mount-identity.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-crossplatform.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m app/test/gutcheck-growth-format.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m app/test/ggtimeline.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-contracts.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/gg-surface.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m runner/test/bld-growth-dynamics-oct21-roster.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m core/test/timeline.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m app/test/slice.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m core/test/prng.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m core/test/checkpoint.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m app/test/gpu-instrument.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-ms-categorical.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-nas.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-dbt-preflight.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/lk-applied-noise.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mf-mk2-model.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m runner/test/suite-integrity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m runner/test/hil-bld-batch-roster.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m runner/test/growth-gallery-restore.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-transport-analytic.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/diffusion.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mh-msr-foundation.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m app/test/gpuview.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m app/test/snapshot.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m app/test/gutcheck-scene-motion.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-long.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/transport.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-hollowing-rivals.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-size-strata.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m runner/test/gate5-readback-attribution.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-sdak.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m runner/test/pgm.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m app/test/gutcheck-growth-comparison-record.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-catalog.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m app/test/named-crystal-catalog-service.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-scientific-nas-publication.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m app/test/display.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m app/test/protocol.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m runner/test/gate2b-v4-artifact.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-cavity-geometry.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-diagram.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-watchdog-transition.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m solver-axi/test/grid.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mv-eligibility.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m app/test/growth-statistics.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m app/test/gutcheck-growth-framing.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-kinetic-sphere-main.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m core/test/target-observables.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m core/test/surface-policy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m app/test/colormap.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m app/test/gpudevice.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/hexgeom.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/overlays.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/scenarios.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m app/test/surface.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/growth-study-data.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/lk-conversion.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m app/test/lkoverlays.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-radial-publish-parent.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/growth-scene.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-publication.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-radial-parent.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m core/test/params.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/spherical-reference.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-current-audit.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-static-parent.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-cavity-spatial.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/gutcheck-animation-queue.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/lk-input.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-confirm.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-adaptive.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/growth-comparison-contract.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-moving-locked-dispatch.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/readout.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/lk-conversion-balance-policy.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/hud.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/catalog-volume.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/three-views.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-baseline-probe-review.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/growth-study-library.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/lk-cycle.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/growth-scene-review-camera.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/growth-asset.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/gg-surface-numerical.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/spike-gg-realism-frame.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m283 passed[39m[22m[90m (283)[39m
+[2m      Tests [22m [1m[32m3700 passed[39m[22m[2m | [22m[33m23 skipped[39m[90m (3723)[39m
+[2m   Start at [22m 13:12:38
+[2m   Duration [22m 1359.45s[2m (transform 3.73s, setup 0ms, collect 46.37s, tests 1279.42s, environment 26ms, prepare 13.81s)[22m
+

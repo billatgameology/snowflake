@@ -40,6 +40,45 @@
    "log": "npm-test-8aa9d7a.log",
    "logSha256": "bd483a5cbed83412d88e50d2bc8302806c604e63d45adffda5f791594680083b",
    "logByteLength": 159738
+  },
+  {
+   "purpose": "at the new stable WP3 implementation commit 3759550, after the (iv) restored-control fix (plan, Plan changes 2026-12-01), as R-iv2 requires when the implementation changes",
+   "command": "npm.cmd test",
+   "checkout": "the recorded temporary detached worktree .claude/worktrees/phase10-detached-runs at 3759550 with its own npm.cmd ci, after the (iv) set reran there",
+   "head": "3759550246868e8e6b67b4929b201b51799e9226",
+   "tree": "ad45b2c09eeb518debd0d0613cebc4c2e08cb575",
+   "node": "v24.13.1",
+   "started": "2026-12-01T21:12:24Z",
+   "finished": "2026-12-01T21:35:17Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 283,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 283,
+   "testsFailed": 0,
+   "testsPassed": 3700,
+   "testsSkipped": 23,
+   "testsTotal": 3723,
+   "durationSeconds": 1359.45,
+   "wallSeconds": 1373,
+   "lintRule7": "clean (4338 files scanned)",
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "log": "npm-test-3759550.log",
+   "logSha256": "75ff26bfa1a84274c2d9929f89d481dcf850f6a178ad876199696cc8feeaf7d9",
+   "logByteLength": 162929,
+   "wp3TestFiles": {
+    "solver-cpu/test/lk-oracle-modes.test.ts": 53,
+    "solver-cpu/test/lk-oracle-modes-suites.test.ts": 71,
+    "solver-cpu/test/lk-event-stepping.test.ts": 20,
+    "solver-cpu/test/lk-zero-crossing.test.ts": 14,
+    "solver-cpu/test/oracle-modes-harness.test.ts": 67,
+    "solver-cpu/test/known-answer-zero-crossing.test.ts": 6,
+    "runner/test/oracle-modes-route.test.ts": 3,
+    "runner/test/phase10-c0v-moving-static-reference.test.ts": 10,
+    "solver-cpu/test/lk-solver.test.ts": 41
+   }
   }
  ]
 }

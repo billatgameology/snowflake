@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 2597,
- "totalBytes": 355609189,
+ "fileCount": 2598,
+ "totalBytes": 355773780,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -10195,8 +10195,8 @@
    "sha256": "4b20a7e045d244974332cdb7b4f4f978c3c4fc208e70439ad5e99e4ccc8819c3"
   },
   "phase10-oracle-modes-v1/verification.json": {
-   "bytes": 2217,
-   "sha256": "24e05fee30f51be94c78aa3d0ccebc098eb7ccba7c70bc6bed449ae563bd3f18"
+   "bytes": 3879,
+   "sha256": "db154f93047832d37c37de8e4a1ae658cb8e027ceb928af2df5f7ed097c57e90"
   },
   "phase10-oracle-modes-v1/npm-test-8aa9d7a.log": {
    "bytes": 159738,
@@ -10393,6 +10393,10 @@
   "phase10-axisymmetric-v4/review-blind/occupancy.json": {
    "bytes": 1363,
    "sha256": "a75e3de82cf2a9b7cca3e32f04ec3ce24c5cddfd5adaaf46be2544bc723e7ec7"
+  },
+  "phase10-oracle-modes-v1/npm-test-3759550.log": {
+   "bytes": 162929,
+   "sha256": "75ff26bfa1a84274c2d9929f89d481dcf850f6a178ad876199696cc8feeaf7d9"
   }
  }
 }
