@@ -953,7 +953,7 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
 
 ### WP4 — Axisymmetric reference solver (Nov 30 to Dec 24; code needs 0063)
 
-- [ ] Read Libbrecht's cellular-automaton papers ("Quantitative Modeling of Faceted Ice Crystal
+- [x] Read Libbrecht's cellular-automaton papers ("Quantitative Modeling of Faceted Ice Crystal
       Growth from Water Vapor Using Cellular Automata", 2013, and "Incorporating Surface Diffusion
       into a Cellular Automata Model of Ice Growth from Water Vapor", arXiv 1509.08543) and write a
       one-page design note inside this plan: grid, surface classes, the rule for stepped surfaces,
@@ -961,7 +961,9 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       note is below, written from the 2015 paper and the 2008 arXiv precursor of the method. The
       2013 journal paper (DOI 10.1155/2013/174806) was refused to automated download and is still
       to be read; this box closes when it has been read and the note revised if needed. The shelf
-      file `1211.5555v1.pdf` is a different paper, not this one.
+      file `1211.5555v1.pdf` is a different paper, not this one. Done 2026-12-01: the 2013 paper
+      is read ([record](../../research/libbrecht-2013-174806.md)) and the note below revised
+      (Plan changes).
 - [ ] New package `solver-axi/`: float64, radius-and-height finite volumes with exact ring volumes
       and face areas, kinetics imported unchanged from `core/src/libbrecht.ts`, uniform fine cells
       around the crystal and a stretched grid to at least 200 crystal radii ending in a monopole condition (design note), warm-started sparse
@@ -1003,13 +1005,20 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
 
 Sources: the 2008 arXiv precursor of the cellular-automaton method
 ([record](../../research/0807.2616v1.md)) and the 2015 surface-diffusion paper
-([record](../../research/1509.08543v1.md)). The 2013 journal paper between them is unread. Items
-marked *design* are this plan's choices, not the papers'.
+([record](../../research/1509.08543v1.md)), and, read 2026-12-01, the 2013 journal paper between
+them ([record](../../research/libbrecht-2013-174806.md)). Items marked *design* are this plan's
+choices, not the papers'.
 
-**What the reading settled.** Neither paper tests grid convergence. Each gives one cell size,
-about 0.15 µm, the kinetic length in air. The 2008 method gives every one-neighbour cell the slow
+**What the reading settled.** None of the three papers tests grid convergence; the 2013 paper says
+its author has not yet explored in detail how grid size affects the results. Each uses one cell
+size, about 0.15 µm, the kinetic length in air, and the 2013 paper bounds the cell at `X0/alphaHK`
+for the stability of its update. The 2008 method gives every one-neighbour cell the slow
 facet coefficient, kink cells a constant (0.7, or the facet value over `sqrt(2)`) and deeper
-concave cells one. Its constant-coefficient sphere grows a few percent fast and its (12) surface
+concave cells one. The 2013 paper is the same automaton on a radius-height grid, the geometry of
+this program's solver, with the same classes and the kink value set to the facet value over
+`sqrt(2)` for a constant coefficient. Its sphere and cylinder approach their exact growth only as
+its time-step speedup falls, and slowly; for comparison with data it instead lowers the far-field
+supersaturation by 30% to offset the method's own error (its Fig. 2). Its constant-coefficient sphere grows a few percent fast and its (12) surface
 about 8% faster than the facets, which the author calls an intrinsic anisotropy of the grid. The
 2015 paper says such purely local rules are wrong for stepped surfaces: by its tilt argument every
 terrace below a resolved step should take a coefficient near one, and the slow facet law survives
@@ -1060,13 +1069,17 @@ is measured against exact stepping on the next coarser grid.
 one cell each time its fastest top-terrace cell fills and the rest of the layer follows at
 coefficient one. Both times scale with the cell height, so the facet velocity is the facet law at
 the point of highest surface supersaturation and does not depend on the cell size. A hollow starts
-where the supply at coefficient one cannot keep the layer up with that velocity. Five things can
+where the supply at coefficient one cannot keep the layer up with that velocity. Six things can
 break this: the corner cell samples a field that still changes with the grid; the top-terrace test
 flips on single-cell noise; relief under one cell is invisible, so a slightly tilted surface is
 treated as a perfect facet (the 2015 paper states this limit); the area factor is wrong near
-corners; and the rule gives the floor of a hollow a coefficient of one however wide it is, as the
+corners; the rule gives the floor of a hollow a coefficient of one however wide it is, as the
 source's does, where a physical reach (the surface diffusion length) would restore the facet law
-on a wide floor. V4 therefore reports length, radius and hollow depth on four grids, and hollow
+on a wide floor; and without surface energy, strongly anisotropic kinetics grow features one cell
+wide. The 2013 paper shows the last: at -15 C and `sigma_inf` 0.01, with a basal law of
+`exp(-0.03/s)` and prism `alphaHK` 1, a column grows capping plates one cell thick within six
+seconds, which its curvature term (0.3 to 1 nm) suppresses (its Fig. 5); V4 has no such term, so a
+one-cell plate or rim there is read as this failure, not as growth. V4 therefore reports length, radius and hollow depth on four grids, and hollow
 depth both with the reach unlimited and with a stated physical reach. If the two finest grids
 differ by more than 5%, the first suspect is the top-terrace test, and the fallback is the January
 narrowing in the list above.
@@ -1864,6 +1877,19 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     checks (spec tests 13, 16 and 12).
   Next, before any WP3 code: the protocol, committed here with rosters, harness path, commands,
   test files and cases, and the record's criteria verbatim. K5 waits for WP3.
+- **2026-12-01, the 2013 cellular-automaton paper read (the agent's).** The maker asked the agent
+  to download it itself ("You have to use the computer for download, I am not available"). The
+  publisher's file, the only open-access copy Semantic Scholar and OpenAlex list (CC BY), sits
+  behind Cloudflare's interactive human check, which the agent may not complete, so the copy came
+  from the Internet Archive's captures of that same file; the 2015 and 2020 captures differ in
+  bytes and match word for word in text ([record](../../research/libbrecht-2013-174806.md)). The
+  WP4 reading step closes and the design note changes in three places: its sources; what the
+  reading settled (no paper of the three tests grid convergence, the 2013 kink value is the facet
+  value over `sqrt(2)`, the 2013 cell bound is `X0/alphaHK`, and its validation lowers the far-field
+  supersaturation by 30% to offset its own error); and a sixth failure mode for V4, one-cell-wide
+  features without surface energy, which the 2013 paper shows on a capped column at -15 C. No
+  registered protocol, mark or forecast changes. The PDF joins the four sources owed to the NAS
+  before this worktree closes.
 
 ## Open questions
 
