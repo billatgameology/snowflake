@@ -1,0 +1,44 @@
+{
+ "schema": "phase10-axisymmetric-row-v1",
+ "label": "numerics verification: WP4 axisymmetric reference solver, V1-V3",
+ "claimBoundary": "Numerics verification and development evidence of the axisymmetric reference solver (decision 0063 item 3; WP4 V1-V3 protocol). No validation claim and no test hook. Each error is against a reference under the same far-field condition; prototype values are probe values, not solver results.",
+ "id": "v3p-160-a0p01",
+ "case": {"id":"v3p-160-a0p01","vcase":"V3","family":"v3p","kind":"steady","armTag":"a0p01","arm":{"kind":"constant","alphaHK":0.01},"cellSizeM":3.5e-7,"idNumber":160,"rcM":null,"body":{"kind":"plates","iceCells":4},"grid":{"coreCellsR":4,"coreCellsZ":12,"extentRM":0.0000014,"extentZM":0.0000574},"outer":{"side":"noflux","top":"dirichlet"},"farField":{"kind":"source-plane","gapCells":160},"reference":{"kind":"plates-gap","gapCells":160},"total":"per-area","mark":{"bound":0.01},"control":null,"walk":null,"probe":{"percent":0,"toleranceFraction":0.000001,"source":"exact by item 2's arithmetic (protocol item 7)"},"checks":[1,2,3,5,6,7],"description":"parallel plates, ice below 4 cells, source plane at gap 160 cells, alphaHK 0.01"},
+ "kind": "steady",
+ "arm": {"kind":"constant","alphaHK":0.01},
+ "conditions": {"tempC":-15,"pressurePa":101325,"sigmaInfinity":0.01},
+ "physics": {"diffusivityM2S":0.00002,"cSatPerM3":4.676200991293731e+22,"kineticLengthM":1.4544635808573214e-7,"vKinMS":0.0002074238162479466,"cIcePerM3":3.1e+28},
+ "outer": {"side":"noflux","top":"dirichlet"},
+ "grid": {"cellSizeM":3.5e-7,"nr":4,"nz":41,"coreCellsR":4,"coreCellsZ":12,"extentRM":0.0000014,"extentZM":0.0000574,"stretchedCellsR":0,"stretchedCellsZ":29,"ratioR":null,"ratioZ":1.0961634259654744,"re":[0,3.5e-7,7e-7,0.00000105,0.0000014],"ze":[0,3.5e-7,7e-7,0.00000105,0.0000014,0.00000175,0.0000021,0.00000245,0.0000028,0.00000315,0.0000035,0.0000038499999999999996,0.0000042,0.000004583657199087916,0.000005004208188836444,0.000005465200802552362,0.00000597052404534798,0.00000652444090239081,0.000007131624302106906,0.000007797196537729064,0.00000852677247975615,0.000009326506943870549,0.00001020314661391685,0.00001116408695797205,0.000012217434617660036,0.000013372075797036335,0.000014637751227982274,0.0000160251383445283,0.000017545941359341757,0.000019212990002278298,0.00002104034775397071,0.000023043430487530432,0.000025239136519241543,0.000027645989165375054,0.000030284293007754832,0.00003317630518635572,0.00003634642316398475,0.000039821390547057324,0.00004363052269880444,0.0000478059540482188,0.00005238290918107648,0.0000574]},
+ "filledCells": [[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2],[0,3],[1,3],[2,3],[3,3]],
+ "boundaryCells": 4,
+ "kinkCells": 0,
+ "areaFactors": [[0,4,1],[1,4,1],[2,4,1],[3,4,1]],
+ "solves": [
+  {"start":"zero","converged":true,"failure":null,"iterations":33,"restarts":0,"relativeScaledResidual":2.3538965444079583e-13,"residualNorm":1.393498362785965e-26,"rhsNorm":4.792460424468927e-14,"relativeResidual":2.9076888265392083e-13,"uptakeErrorBound":7.2181096953254e-12,"uptakeHalf":816328790.5493487,"inflowHalf":816328790.5493474,"balance":1.6063407296662324e-15},
+  {"start":"minus-sigma-infinity","converged":true,"failure":null,"iterations":36,"restarts":0,"relativeScaledResidual":8.210940389782355e-13,"residualNorm":6.906877888307367e-26,"rhsNorm":4.792460424468927e-14,"relativeResidual":1.4411966456817947e-12,"uptakeErrorBound":3.4345699605262855e-11,"uptakeHalf":816328790.5495353,"inflowHalf":816328790.5489348,"balance":7.355580232115421e-13}
+ ],
+ "totals": {"uptakeHalf":816328790.5493487,"inflowHalf":816328790.5493474,"totalKind":"per-area","total":132574247147099340000},
+ "field": {
+  "file": "v3p-160-a0p01.field.f64",
+  "bytes": 17416,
+  "sha256": "07c19009ab4ab03c6132e788b9664cbad6b64f3d9e1bb2026be3b11016867ccb",
+  "layout": [
+   {"name":"uFromZero","length":164},
+   {"name":"uFromMinusSigma","length":164},
+   {"name":"volume","length":164},
+   {"name":"areaR","length":205},
+   {"name":"areaZ","length":4},
+   {"name":"diag","length":164},
+   {"name":"offW","length":164},
+   {"name":"offE","length":164},
+   {"name":"offS","length":164},
+   {"name":"offN","length":164},
+   {"name":"crystalG","length":164},
+   {"name":"outerG","length":164},
+   {"name":"rhs","length":164},
+   {"name":"areaFactor","length":164}
+  ]
+ },
+ "run": {"command":"node verification/axisymmetric/main.ts rows --out out/phase10-axisymmetric/rows","node":"v24.13.1","host":{"platform":"win32","arch":"x64","cpuModel":"Intel(R) Core(TM) Ultra 9 285K"},"startedAt":"2026-12-01T08:57:37.188Z","finishedAt":"2026-12-01T08:57:37.189Z","wallSeconds":0.00018929999999818393}
+}

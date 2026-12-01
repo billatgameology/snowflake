@@ -1,0 +1,44 @@
+{
+ "schema": "phase10-axisymmetric-row-v1",
+ "label": "numerics verification: WP4 axisymmetric reference solver, V1-V3",
+ "claimBoundary": "Numerics verification and development evidence of the axisymmetric reference solver (decision 0063 item 3; WP4 V1-V3 protocol). No validation claim and no test hook. Each error is against a reference under the same far-field condition; prototype values are probe values, not solver results.",
+ "id": "v3c-10-a1",
+ "case": {"id":"v3c-10-a1","vcase":"V3","family":"v3c","kind":"steady","armTag":"a1","arm":{"kind":"constant","alphaHK":1},"cellSizeM":3.5e-7,"idNumber":10,"rcM":null,"body":{"kind":"cylinder","radiusCells":16},"grid":{"coreCellsR":24,"coreCellsZ":4,"extentRM":0.000056,"extentZM":0.0000014},"outer":{"side":"dirichlet","top":"noflux"},"farField":{"kind":"dirichlet-shell","shellCells":160},"reference":{"kind":"cylinder-shell","radiusCells":16,"shellCells":160},"total":"per-length","mark":{"bound":0.01},"control":null,"walk":null,"probe":{"percent":-0.0758,"toleranceFraction":0.001,"source":"evidence/phase10-axisymmetric-v1/probe/review-reruns-output.txt line 18"},"checks":[1,2,3,5,6,7],"description":"infinite cylinder a 16 cells in a Dirichlet shell at b/a 10, alphaHK 1"},
+ "kind": "steady",
+ "arm": {"kind":"constant","alphaHK":1},
+ "conditions": {"tempC":-15,"pressurePa":101325,"sigmaInfinity":0.01},
+ "physics": {"diffusivityM2S":0.00002,"cSatPerM3":4.676200991293731e+22,"kineticLengthM":1.4544635808573214e-7,"vKinMS":0.0002074238162479466,"cIcePerM3":3.1e+28},
+ "outer": {"side":"dirichlet","top":"noflux"},
+ "grid": {"cellSizeM":3.5e-7,"nr":52,"nz":4,"coreCellsR":24,"coreCellsZ":4,"extentRM":0.000056,"extentZM":0.0000014,"stretchedCellsR":28,"stretchedCellsZ":0,"ratioR":1.095493333602356,"ratioZ":null,"re":[0,3.5e-7,7e-7,0.00000105,0.0000014,0.00000175,0.0000021,0.00000245,0.0000028,0.00000315,0.0000035,0.0000038499999999999996,0.0000042,0.00000455,0.0000049,0.00000525,0.0000056,0.00000595,0.0000063,0.00000665,0.000007,0.00000735,0.000007699999999999999,0.00000805,0.0000084,0.000008783422666760824,0.000009203459642149345,0.000009663607348553967,0.000010167696093392643,0.000010719921952907393,0.000011324881700648634,0.000011987611071396926,0.000012713626679034163,0.000013508971937292022,0.000014380267365625748,0.000015334765698963557,0.000016380412260069682,0.000017525911097065674,0.000018780797436644034,0.000020155517056080788,0.000021661513234746123,0.000023311322008904622,0.000025118676522713927,0.00002709862134404815,0.0000292676376967203,0.00003164378065154713,0.00003424682941824614,0.00003709845198920673,0.000040222385505644065,0.000043644633847518144,0.00004739368409197291,0.00005150074364211338,0.000056],"ze":[0,3.5e-7,7e-7,0.00000105,0.0000014]},
+ "filledCells": [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0],[12,0],[13,0],[14,0],[15,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1],[12,1],[13,1],[14,1],[15,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[11,2],[12,2],[13,2],[14,2],[15,2],[0,3],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,3],[9,3],[10,3],[11,3],[12,3],[13,3],[14,3],[15,3]],
+ "boundaryCells": 4,
+ "kinkCells": 0,
+ "areaFactors": [[16,0,1],[16,1,1],[16,2,1],[16,3,1]],
+ "solves": [
+  {"start":"zero","converged":true,"failure":null,"iterations":33,"restarts":0,"relativeScaledResidual":7.628939644913686e-13,"residualNorm":1.8832392999376797e-23,"rhsNorm":1.5372361571701467e-11,"relativeResidual":1.2250813195836351e-12,"uptakeErrorBound":2.2851077765869855e-10,"uptakeHalf":35303268688.39843,"inflowHalf":35303268688.47351,"balance":2.126739941412416e-12},
+  {"start":"minus-sigma-infinity","converged":true,"failure":null,"iterations":36,"restarts":0,"relativeScaledResidual":3.2866092446281184e-13,"residualNorm":1.6297206524933742e-23,"rhsNorm":1.5372361571701467e-11,"relativeResidual":1.0601628415333917e-12,"uptakeErrorBound":1.7947967749459496e-10,"uptakeHalf":35303268688.411705,"inflowHalf":35303268688.43991,"balance":7.98959207742988e-13}
+ ],
+ "totals": {"uptakeHalf":35303268688.39843,"inflowHalf":35303268688.47351,"totalKind":"per-length","total":25216620491713164},
+ "field": {
+  "file": "v3c-10-a1.field.f64",
+  "bytes": 22080,
+  "sha256": "a39d42911316310f1efa4b70085684f34b97a52577b251c8a24d2796ae0fb642",
+  "layout": [
+   {"name":"uFromZero","length":208},
+   {"name":"uFromMinusSigma","length":208},
+   {"name":"volume","length":208},
+   {"name":"areaR","length":212},
+   {"name":"areaZ","length":52},
+   {"name":"diag","length":208},
+   {"name":"offW","length":208},
+   {"name":"offE","length":208},
+   {"name":"offS","length":208},
+   {"name":"offN","length":208},
+   {"name":"crystalG","length":208},
+   {"name":"outerG","length":208},
+   {"name":"rhs","length":208},
+   {"name":"areaFactor","length":208}
+  ]
+ },
+ "run": {"command":"node verification/axisymmetric/main.ts rows --out out/phase10-axisymmetric/rows","node":"v24.13.1","host":{"platform":"win32","arch":"x64","cpuModel":"Intel(R) Core(TM) Ultra 9 285K"},"startedAt":"2026-12-01T08:57:37.175Z","finishedAt":"2026-12-01T08:57:37.176Z","wallSeconds":0.00027650000000721775}
+}

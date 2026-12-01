@@ -1,0 +1,5 @@
+table: 46 rows; V1 unmet, V2 met, V3 met; probe agreement all within; F8 miss
+  growth at 32 cells (item 6): V1 growing missed at 16 cells; both 32-cell rows meet the mark and compactness rule and every other mark, check and control on this table is met, so V1b may proceed with its marks read at 32 cells per radius (the suite's executed controls are read from its receipt). G4's reading and F8 are unchanged.
+  F27: hit (2 of 2 inside: v1h-20-a0p01 0.1489% (scored); v1h-40-a0p01 0.0895% (scored); without the convergence condition (refused rows still outside) 2 of 2 inside)
+  F28: hit (2 of 2 inside: v1g-16-a0p1 1.000039 (scored); v1g-16-a0p01 1.002396 (scored))
+  F29: hit (2 of 2 clauses: total 148.3 s over 46 rows, longest 62.3 s)

@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1687,
- "totalBytes": 333704393,
+ "fileCount": 1749,
+ "totalBytes": 336024587,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -6753,6 +6753,254 @@
   "phase10-axisymmetric-v1/item3-amendment/summarize.mjs": {
    "bytes": 1789,
    "sha256": "f901a6eaadfd52716fe210267f89bd16414930c2ea23ca9995d6d3eaef6bd3af"
+  },
+  "phase10-axisymmetric-v1/README.md": {
+   "bytes": 13309,
+   "sha256": "1b307e82f8161bbba4cdc8abb084469f9295be80458cc714f5cecaae1a4e3e3b"
+  },
+  "phase10-axisymmetric-v1/table.json": {
+   "bytes": 206717,
+   "sha256": "84daa29de24ea58e6d1c844a49e03fbfa641169f31499ee1680245e99bb24845"
+  },
+  "phase10-axisymmetric-v1/rows.log": {
+   "bytes": 10706,
+   "sha256": "e7d7a66c51dfd540f981729084adc5d572808b67c3cafcf7719ba15366c141bb"
+  },
+  "phase10-axisymmetric-v1/walks.log": {
+   "bytes": 1106,
+   "sha256": "98564154a72a82220007b4fbaa36d566999c5d44d91428a6d109737d67b1a629"
+  },
+  "phase10-axisymmetric-v1/table.log": {
+   "bytes": 740,
+   "sha256": "7ef564f336b6657c40c753d8733256eaaf570088c675280483ddcc549bcb945f"
+  },
+  "phase10-axisymmetric-v1/rows/v1c-box20.row.json": {
+   "bytes": 7849,
+   "sha256": "47db5e8b307bce6c48202a897d5fdef633abe89569baf9c927b9ede59c7ad43a"
+  },
+  "phase10-axisymmetric-v1/rows/v1g-16-a0p01.row.json": {
+   "bytes": 143248,
+   "sha256": "cdd767ba19e22f1421c607e7c7609511ab4c5fa04aa0b376b1ce709f18df386c"
+  },
+  "phase10-axisymmetric-v1/rows/v1g-16-a0p1.row.json": {
+   "bytes": 143948,
+   "sha256": "17a649e94b663213373925a315bf8ba13254b0d8ea0e656315bdf11f44da9f68"
+  },
+  "phase10-axisymmetric-v1/rows/v1g-16-a1.row.json": {
+   "bytes": 135676,
+   "sha256": "f8a8085f971cbc6499d652f97a9e6fee34347c8cf46bc89939c1cdd5bb342874"
+  },
+  "phase10-axisymmetric-v1/rows/v1g-32-a0p01.row.json": {
+   "bytes": 562891,
+   "sha256": "8078faab42b48362cff867d2eceda24ed5a38e07879a036d523c7d24c6d4b0f5"
+  },
+  "phase10-axisymmetric-v1/rows/v1g-32-a0p1.row.json": {
+   "bytes": 561781,
+   "sha256": "6e8472426da3d631d63b432f8ec2d3fa80436336b907f4e1566a54b5d765c1f0"
+  },
+  "phase10-axisymmetric-v1/rows/v1g-8-a0p01.row.json": {
+   "bytes": 39009,
+   "sha256": "78a14894137d632122255a01eaac5adbdd2565c699e0ffbbc313052a3dd66057"
+  },
+  "phase10-axisymmetric-v1/rows/v1g-8-a0p1.row.json": {
+   "bytes": 38943,
+   "sha256": "e0c83f95af7b9c31f46473af96b7464a2af2eac573a882bb811f97469ddceb19"
+  },
+  "phase10-axisymmetric-v1/rows/v1h-20-a0p01.row.json": {
+   "bytes": 10620,
+   "sha256": "7c9b54048b804ada8d58e50114106940ec8ec81d165e29d709b2167ac8010980"
+  },
+  "phase10-axisymmetric-v1/rows/v1h-40-a0p01.row.json": {
+   "bytes": 20082,
+   "sha256": "45a9f8472c68a63a61a6506d7365df5422d54e502a5e0019957211dd9d8aa5ca"
+  },
+  "phase10-axisymmetric-v1/rows/v1r-2.row.json": {
+   "bytes": 15065,
+   "sha256": "714816c1d16f246afaf6916721147e5200932c2d87163a6a3e78c8ca0f08dcee"
+  },
+  "phase10-axisymmetric-v1/rows/v1r-4.row.json": {
+   "bytes": 36857,
+   "sha256": "f725a7f1964c2b686188a71ceaa95405283b280c41b0dba69ceee6e41866ed88"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-16-a0p01.row.json": {
+   "bytes": 8894,
+   "sha256": "0d679e41daf7391a82ec995794d6d5322fda48448d7bead0f8f77deedddd314f"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-16-a0p1.row.json": {
+   "bytes": 8896,
+   "sha256": "e253f5597eaf689bd049e8a58c9f085732b5927a75fa26cae269588709137987"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-16-a1.row.json": {
+   "bytes": 8878,
+   "sha256": "8dd68e8ce43f5b4d1fe0eb942d9aec1cbe7ab3a00360a75aa78267e6eff9efcc"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-16-pa.row.json": {
+   "bytes": 8882,
+   "sha256": "2176cdadbf8846cf9629e884ee54a37f4844dca6ec9934b5fe0b15591cdcad27"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-32-a0p01.row.json": {
+   "bytes": 14866,
+   "sha256": "92af5bfca63ea93506d573d57e7bec910ab02933305c1ef4625a03ff57c8731f"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-32-a0p1.row.json": {
+   "bytes": 14868,
+   "sha256": "537af041aa35776971fe69a41ada2446849acd8c1b4fe6e1885bdac98f5755fe"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-32-a1.row.json": {
+   "bytes": 14853,
+   "sha256": "ff4f09e3e73793537a2f4daed6b6f02a77dec74b485edbd04e43750c0a24aa77"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-32-pa.row.json": {
+   "bytes": 14852,
+   "sha256": "950a10e5110c475eb888791bbe354574a8414eda55ed5159fb17074c4abd436c"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-8-a0p01.row.json": {
+   "bytes": 6981,
+   "sha256": "32f864664a5a64176726a649da77dbdd4bd34ec71edbf84bb13010d684328983"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-8-a0p1.row.json": {
+   "bytes": 6977,
+   "sha256": "4f6a4d8a6bbb864d74506de58a85692a0ef59975b26433d758e5974778c00b86"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-8-a1.row.json": {
+   "bytes": 6961,
+   "sha256": "70a260a9449865020da995872926e9a76dca1daf572ff84a5b6ed58dee095081"
+  },
+  "phase10-axisymmetric-v1/rows/v1s-8-pa.row.json": {
+   "bytes": 6981,
+   "sha256": "4c8eb17bdd9b61e13ac9309ef3d6bf01c95e2a3b4ef250d4eb46be8f917040eb"
+  },
+  "phase10-axisymmetric-v1/rows/v2d-0p01-200.row.json": {
+   "bytes": 16593,
+   "sha256": "d381c4eaae50a71a33e9f6241d95c62447ae5943291147873e3da740a66dc42c"
+  },
+  "phase10-axisymmetric-v1/rows/v2d-0p1-20.row.json": {
+   "bytes": 7464,
+   "sha256": "ea78ff7b6f07f89c43303822b5c33e7a0f259783479fbffc9e9d23698d33fde4"
+  },
+  "phase10-axisymmetric-v1/rows/v2d-0p1-40.row.json": {
+   "bytes": 8880,
+   "sha256": "c93c43f6eae50a7c8cefedb4871671c086d5134dc2fd7f46f778ca4b7b84f4f3"
+  },
+  "phase10-axisymmetric-v1/rows/v2d-0p1-80.row.json": {
+   "bytes": 12340,
+   "sha256": "586495d8af4216a10b0c91888eb90ed5cbd2f42f6fe41365e158720beb0feb10"
+  },
+  "phase10-axisymmetric-v1/rows/v2o-16.row.json": {
+   "bytes": 15961,
+   "sha256": "3b775421e2e0827d807c4650e36830a5d0b13a42a6aa6a41a7f56aff625f88ef"
+  },
+  "phase10-axisymmetric-v1/rows/v2o-32.row.json": {
+   "bytes": 38612,
+   "sha256": "5157f3721d0199f8e5163880ae9ce3a818b315ffb09908398ec47d3ce13120b5"
+  },
+  "phase10-axisymmetric-v1/rows/v2o-8.row.json": {
+   "bytes": 9644,
+   "sha256": "96f551cce7a9a12325f9065b55c034ec7a6f304f4bd235172c1ddb00b9aa7280"
+  },
+  "phase10-axisymmetric-v1/rows/v2p-16.row.json": {
+   "bytes": 15964,
+   "sha256": "4fb457f6e5caae3a602762bb8031b3f0632640d7fbb392d1645ce0ed8251f874"
+  },
+  "phase10-axisymmetric-v1/rows/v2p-32.row.json": {
+   "bytes": 38620,
+   "sha256": "2cbc7983240b428d86ad006944e82964a892ef1f84490a6fc7431ca2e4aaad01"
+  },
+  "phase10-axisymmetric-v1/rows/v2p-8.row.json": {
+   "bytes": 9641,
+   "sha256": "fb2fd1461d667611e9906cfb740603f2f6c36a54ae0c9d95fcdeaff4c54ebeae"
+  },
+  "phase10-axisymmetric-v1/rows/v3c-10-a0p01.row.json": {
+   "bytes": 5181,
+   "sha256": "65b1955870790531ab755dfa03da71d32270def71c1f2b784e72ba3c120347bd"
+  },
+  "phase10-axisymmetric-v1/rows/v3c-10-a1.row.json": {
+   "bytes": 5160,
+   "sha256": "2cce7250839d13d2be7bdd0b6a13da0bf62a049682ad372b2dfd30859c6ac055"
+  },
+  "phase10-axisymmetric-v1/rows/v3c-10-pa.row.json": {
+   "bytes": 5156,
+   "sha256": "9102f01d0afb30b347c99d727f202096aa7516f2c787b680760896e1af0ceb21"
+  },
+  "phase10-axisymmetric-v1/rows/v3c-2-a0p01.row.json": {
+   "bytes": 4646,
+   "sha256": "db3558aed271e82d7757209af584a329d2c73b506bd99605484ff08c8fecf160"
+  },
+  "phase10-axisymmetric-v1/rows/v3c-2-a1.row.json": {
+   "bytes": 4636,
+   "sha256": "745b1b7beb364e4a05d9c91c524d4d54f984fda92f4d65aa331763263d35ca7c"
+  },
+  "phase10-axisymmetric-v1/rows/v3c-2-pa.row.json": {
+   "bytes": 4631,
+   "sha256": "90a8b94f798d071fb23b6100c7dec754003c2eedb9cd29b4e388a0e1d6d4f16f"
+  },
+  "phase10-axisymmetric-v1/rows/v3p-16-a0p01.row.json": {
+   "bytes": 4129,
+   "sha256": "979a1082dfa44e24c8f14f0bb65131c0e8ab6d9f9bf8f1f4d7f00fa5d5e33a55"
+  },
+  "phase10-axisymmetric-v1/rows/v3p-16-a1.row.json": {
+   "bytes": 4109,
+   "sha256": "a50f0eae723b3549d8ad70bf05a41fdaf5b2567219ed044d66475a61f9705d8b"
+  },
+  "phase10-axisymmetric-v1/rows/v3p-16-pa.row.json": {
+   "bytes": 4107,
+   "sha256": "8a2208b0eb729f1bc14568a741a9432ff83c76ada2cb79cb6ef39dfa4b8db02a"
+  },
+  "phase10-axisymmetric-v1/rows/v3p-160-a0p01.row.json": {
+   "bytes": 4689,
+   "sha256": "66eda41ede9fbf6a1729cc36930fee294ccbeca41f479bcaf2884f7564d671ad"
+  },
+  "phase10-axisymmetric-v1/rows/v3p-160-a1.row.json": {
+   "bytes": 4674,
+   "sha256": "55d7d564336942a674c822b5b81b72fb1f21fee13bca9a13231ea92d12b5ee3f"
+  },
+  "phase10-axisymmetric-v1/rows/v3p-160-pa.row.json": {
+   "bytes": 4672,
+   "sha256": "ea47a73c7feb05e85210f960d90c87fd1151dc3f9f8ab76d6d75e2fe7b76714a"
+  },
+  "phase10-axisymmetric-v1/references/walk-disc-0p01.walk.json": {
+   "bytes": 1297,
+   "sha256": "2af63ae101e6a38da576f1b419f78015c8638a0c92d88217063523a22dca417f"
+  },
+  "phase10-axisymmetric-v1/references/walk-disc-0p1.walk.json": {
+   "bytes": 1294,
+   "sha256": "c127f352300c37823e2f987dcbb961e6ac96157beddbdc3f7d40ad7efb6ad4ca"
+  },
+  "phase10-axisymmetric-v1/references/walk-v1-staircase-16.walk.json": {
+   "bytes": 1620,
+   "sha256": "56fdc1f57bc65585285c1ed338825e1c6ebe4e1a020db37c1dbe35eb840c47b0"
+  },
+  "phase10-axisymmetric-v1/references/walk-v1-staircase-32.walk.json": {
+   "bytes": 1984,
+   "sha256": "b23dd33eecde0debae4a23de5e58a3ef9093baa1398bbd3780017e90ce44b343"
+  },
+  "phase10-axisymmetric-v1/references/walk-v1-staircase-8.walk.json": {
+   "bytes": 1411,
+   "sha256": "07e73269017b0d032486370bdc937ebe64313539fb26cbfb17fa8fa0a3a77293"
+  },
+  "phase10-axisymmetric-v1/references/walk-v2o-16-staircase.walk.json": {
+   "bytes": 1835,
+   "sha256": "08c02212e79d1a2a4c0fba7179942b48c88c95ba4a3b4b7b78386d32d2b6f6e5"
+  },
+  "phase10-axisymmetric-v1/references/walk-v2o-32-staircase.walk.json": {
+   "bytes": 2403,
+   "sha256": "ffa85b92e0b4da41e4f2b142978b3130470dae75cf7a36d7a9883c46bf6fd943"
+  },
+  "phase10-axisymmetric-v1/references/walk-v2o-8-staircase.walk.json": {
+   "bytes": 1562,
+   "sha256": "3bbe3b1bb8af37f4cd1355e0bee12ac04d866e160c0f5ff04e52fcd0c29c954b"
+  },
+  "phase10-axisymmetric-v1/references/walk-v2p-16-staircase.walk.json": {
+   "bytes": 1842,
+   "sha256": "12e8bc7e1fffeca1d8cf8d4694c89cc23294a3570693e937ce4f6284943b6bd0"
+  },
+  "phase10-axisymmetric-v1/references/walk-v2p-32-staircase.walk.json": {
+   "bytes": 2427,
+   "sha256": "6234ea9488bfb88396828df50be71f2f4c63b9f85e63bbbafff789722aec3442"
+  },
+  "phase10-axisymmetric-v1/references/walk-v2p-8-staircase.walk.json": {
+   "bytes": 1574,
+   "sha256": "0345716a6f093f6678e3f04e94d350e7e7a6c59675e25add5ba5dffed3d63b53"
   }
  }
 }

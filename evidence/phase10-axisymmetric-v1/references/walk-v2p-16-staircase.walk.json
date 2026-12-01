@@ -1,0 +1,34 @@
+{
+ "schema": "phase10-axisymmetric-walk-v1",
+ "label": "numerics verification: WP4 axisymmetric reference solver, V1-V3",
+ "id": "walk-v2p-16-staircase",
+ "body": {"kind":"spheroid","equatorialCells":16,"polarCells":64},
+ "settings": {"walkers":4000000,"seed":20261130,"epsilonCells":0.001,"enclosureFactor":40},
+ "capacitanceCells": {"value":30.13345579595698,"standardError":0.01638793265866675,"walkers":8000000},
+ "staircase": {
+  "filledCellCount": 803,
+  "cylinders": [
+   {"radius":16,"zMin":-16,"zMax":16},
+   {"radius":15,"zMin":-27,"zMax":27},
+   {"radius":14,"zMin":-34,"zMax":34},
+   {"radius":13,"zMin":-40,"zMax":40},
+   {"radius":12,"zMin":-44,"zMax":44},
+   {"radius":11,"zMin":-48,"zMax":48},
+   {"radius":10,"zMin":-51,"zMax":51},
+   {"radius":9,"zMin":-54,"zMax":54},
+   {"radius":8,"zMin":-57,"zMax":57},
+   {"radius":7,"zMin":-58,"zMax":58},
+   {"radius":6,"zMin":-60,"zMax":60},
+   {"radius":5,"zMin":-61,"zMax":61},
+   {"radius":4,"zMin":-62,"zMax":62},
+   {"radius":3,"zMin":-63,"zMax":63},
+   {"radius":2,"zMin":-64,"zMax":64}
+  ],
+  "circumscribedRadiusCells": 64.03124237432849,
+  "enclosureRadiusCells": 2561.2496949731394,
+  "launchRadiiCells": [65.31186722181505,2305.1247254758255]
+ },
+ "inEnclosureCells": {"value":30.492200741824053,"standardError":0.016780458754999485,"walkers":8000000},
+ "hitProbabilities": {"inner":{"value":0.45496975,"standardError":0.0002489841052045402,"walkers":4000000},"outer":{"value":0.001327,"standardError":0.000018201918870752684,"walkers":4000000}},
+ "run": {"command":"node verification/axisymmetric/main.ts walks --out out/phase10-axisymmetric/references","node":"v24.13.1","host":{"platform":"win32","arch":"x64","cpuModel":"Intel(R) Core(TM) Ultra 9 285K"},"startedAt":"2026-12-01T08:58:31.744Z","finishedAt":"2026-12-01T08:59:18.750Z","wallSeconds":47.00616099999999}
+}

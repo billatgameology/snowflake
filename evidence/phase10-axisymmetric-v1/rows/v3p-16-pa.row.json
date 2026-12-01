@@ -1,0 +1,44 @@
+{
+ "schema": "phase10-axisymmetric-row-v1",
+ "label": "numerics verification: WP4 axisymmetric reference solver, V1-V3",
+ "claimBoundary": "Numerics verification and development evidence of the axisymmetric reference solver (decision 0063 item 3; WP4 V1-V3 protocol). No validation claim and no test hook. Each error is against a reference under the same far-field condition; prototype values are probe values, not solver results.",
+ "id": "v3p-16-pa",
+ "case": {"id":"v3p-16-pa","vcase":"V3","family":"v3p","kind":"steady","armTag":"pa","arm":{"kind":"perfect-absorber"},"cellSizeM":3.5e-7,"idNumber":16,"rcM":null,"body":{"kind":"plates","iceCells":4},"grid":{"coreCellsR":4,"coreCellsZ":12,"extentRM":0.0000014,"extentZM":0.000007},"outer":{"side":"noflux","top":"dirichlet"},"farField":{"kind":"source-plane","gapCells":16},"reference":{"kind":"plates-gap","gapCells":16},"total":"per-area","mark":{"bound":0.01},"control":null,"walk":null,"probe":{"percent":0,"toleranceFraction":0.000001,"source":"exact by item 2's arithmetic (protocol item 7)"},"checks":[1,2,3,5,6,7],"description":"parallel plates, ice below 4 cells, source plane at gap 16 cells, perfect absorber"},
+ "kind": "steady",
+ "arm": {"kind":"perfect-absorber"},
+ "conditions": {"tempC":-15,"pressurePa":101325,"sigmaInfinity":0.01},
+ "physics": {"diffusivityM2S":0.00002,"cSatPerM3":4.676200991293731e+22,"kineticLengthM":1.4544635808573214e-7,"vKinMS":0.0002074238162479466,"cIcePerM3":3.1e+28},
+ "outer": {"side":"noflux","top":"dirichlet"},
+ "grid": {"cellSizeM":3.5e-7,"nr":4,"nz":18,"coreCellsR":4,"coreCellsZ":12,"extentRM":0.0000014,"extentZM":0.000007,"stretchedCellsR":0,"stretchedCellsZ":6,"ratioR":null,"ratioZ":1.082813159688832,"re":[0,3.5e-7,7e-7,0.00000105,0.0000014],"ze":[0,3.5e-7,7e-7,0.00000105,0.0000014,0.00000175,0.0000021,0.00000245,0.0000028,0.00000315,0.0000035,0.0000038499999999999996,0.0000042,0.000004578984605891091,0.00000498935412446945,0.000005433707639521269,0.000005914859473173367,0.00000643585701046027,0.000007]},
+ "filledCells": [[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2],[0,3],[1,3],[2,3],[3,3]],
+ "boundaryCells": 4,
+ "kinkCells": 0,
+ "areaFactors": [[0,4,1],[1,4,1],[2,4,1],[3,4,1]],
+ "solves": [
+  {"start":"zero","converged":true,"failure":null,"iterations":17,"restarts":0,"relativeScaledResidual":6.814193113466132e-13,"residualNorm":1.1062414225913367e-24,"rhsNorm":4.031044118581875e-12,"relativeResidual":2.744304924602298e-13,"uptakeErrorBound":2.985304132053847e-11,"uptakeHalf":10283503076.670326,"inflowHalf":10283503076.677414,"balance":6.89230845431532e-13},
+  {"start":"minus-sigma-infinity","converged":true,"failure":null,"iterations":17,"restarts":0,"relativeScaledResidual":2.5988978605094445e-13,"residualNorm":5.624728068887718e-25,"rhsNorm":4.031044118581875e-12,"relativeResidual":1.3953526439860707e-13,"uptakeErrorBound":1.4603746685952933e-11,"uptakeHalf":10283503076.676596,"inflowHalf":10283503076.670277,"balance":6.14483797339417e-13}
+ ],
+ "totals": {"uptakeHalf":10283503076.670326,"inflowHalf":10283503076.677414,"totalKind":"per-area","total":1.6700717826048944e+21},
+ "field": {
+  "file": "v3p-16-pa.field.f64",
+  "bytes": 7664,
+  "sha256": "5f63425b4eb4eb029b48f8b5e5e23321cba2a7a1331e3f93688297c4b0e795d5",
+  "layout": [
+   {"name":"uFromZero","length":72},
+   {"name":"uFromMinusSigma","length":72},
+   {"name":"volume","length":72},
+   {"name":"areaR","length":90},
+   {"name":"areaZ","length":4},
+   {"name":"diag","length":72},
+   {"name":"offW","length":72},
+   {"name":"offE","length":72},
+   {"name":"offS","length":72},
+   {"name":"offN","length":72},
+   {"name":"crystalG","length":72},
+   {"name":"outerG","length":72},
+   {"name":"rhs","length":72},
+   {"name":"areaFactor","length":72}
+  ]
+ },
+ "run": {"command":"node verification/axisymmetric/main.ts rows --out out/phase10-axisymmetric/rows","node":"v24.13.1","host":{"platform":"win32","arch":"x64","cpuModel":"Intel(R) Core(TM) Ultra 9 285K"},"startedAt":"2026-12-01T08:57:37.181Z","finishedAt":"2026-12-01T08:57:37.182Z","wallSeconds":0.00011890000000130385}
+}

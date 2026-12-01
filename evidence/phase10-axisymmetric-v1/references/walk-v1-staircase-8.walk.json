@@ -1,0 +1,24 @@
+{
+ "schema": "phase10-axisymmetric-walk-v1",
+ "label": "numerics verification: WP4 axisymmetric reference solver, V1-V3",
+ "id": "walk-v1-staircase-8",
+ "body": {"kind":"sphere","radiusCells":8},
+ "settings": {"walkers":4000000,"seed":20261130,"epsilonCells":0.001,"enclosureFactor":40},
+ "capacitanceCells": {"value":8.270444472206355,"standardError":0.0010367601800254814,"walkers":8000000},
+ "staircase": {
+  "filledCellCount": 52,
+  "cylinders": [
+   {"radius":8,"zMin":-3,"zMax":3},
+   {"radius":7,"zMin":-5,"zMax":5},
+   {"radius":6,"zMin":-6,"zMax":6},
+   {"radius":5,"zMin":-7,"zMax":7},
+   {"radius":3,"zMin":-8,"zMax":8}
+  ],
+  "circumscribedRadiusCells": 8.602325267042627,
+  "enclosureRadiusCells": 344.0930106817051,
+  "launchRadiiCells": [8.77437177238348,309.6837096135346]
+ },
+ "inEnclosureCells": {"value":8.474124208621621,"standardError":0.0010884544489244761,"walkers":8000000},
+ "hitProbabilities": {"inner":{"value":0.941173,"standardError":0.00011765032714850333,"walkers":4000000},"outer":{"value":0.0027555,"standardError":0.000026210245643292706,"walkers":4000000}},
+ "run": {"command":"node verification/axisymmetric/main.ts walks --out out/phase10-axisymmetric/references","node":"v24.13.1","host":{"platform":"win32","arch":"x64","cpuModel":"Intel(R) Core(TM) Ultra 9 285K"},"startedAt":"2026-12-01T08:55:10.385Z","finishedAt":"2026-12-01T08:55:33.703Z","wallSeconds":23.3172418}
+}
