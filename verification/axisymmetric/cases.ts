@@ -836,3 +836,470 @@ export function v1bCase(id: string, roster: V1bRoster = V1B_ROSTER): V1bCase {
   if (found === undefined) throw new Error(`no registered V1b row ${id}`);
   return found;
 }
+
+// ---------------------------------------------------------------------------------------------
+// The WP4 V4 roster (V4 protocol, registered 2026-12-01 before any V4 code; items 2, 4, 6 and 7,
+// with the plan's "Marking rules for F9 and F39-F45"). A faceted column at -5 C, 101325 Pa and
+// sigma_inf 0.01: the start cylinder of radius 2 um and half-length 4 um by cell-centre fill, on
+// item 2's grid (a uniform core of 6.4 x 10.4 um, stretched at ratio 1.1 lowered to land, to
+// 1,200 um in r and z, the monopole on both outer faces), grown to 8 s with a readout at 4 s, at
+// cells of 0.4, 0.2, 0.1 and 0.05 um. Thirteen rows: the verdict arm `top-terrace` (v4t-<h>), the
+// diagnostic `uniform-facet` basal (v4u-<h>), the control `constant` at alphaHK 0.1 (v4k-<h>), and
+// the domain row v4d-0p1 (top-terrace at 0.1 um, a core of 8.0 x 12.0 um, extent 2,400 um).
+
+export const V4_LABEL = "numerics verification: WP4 axisymmetric reference solver, V4" as const;
+export const V4_CLAIM_BOUNDARY =
+  "Numerics and development evidence about one lattice rule for stepped surfaces on one case (decision 0063 item 3; " +
+  "WP4 V4 protocol, registered 2026-12-01): grid agreement of this solver's rule at one temperature and one far field, " +
+  "not an error against a reference. No physical claim, no validation claim, no test hook; probe and extension values " +
+  "are scratch values, not solver results.";
+
+/** Item 4: -5 C, 101325 Pa, sigma_inf 0.01; M1 from core. */
+export const V4_TEMP_C = -5;
+export const V4_PRESSURE_PA = 101325;
+export const V4_SIGMA_INFINITY = 0.01;
+/** Item 4: every row grows to 8 s, with a readout at 4 s. */
+export const V4_END_TIME_S = 8;
+export const V4_READOUT_TIMES_S: readonly number[] = [4];
+/** Item 2, "Start": a cylinder of radius 2 um and half-length 4 um, by cell-centre fill (strict <). */
+export const V4_START_RADIUS_M = 2e-6;
+export const V4_START_HALF_LENGTH_M = 4e-6;
+/** Item 2, "Grid": the uniform core and the outer extent in r and z; v4d-0p1's larger ones. */
+export const V4_CORE_R_M = 6.4e-6;
+export const V4_CORE_Z_M = 10.4e-6;
+export const V4_EXTENT_M = 1.2e-3;
+export const V4_DOMAIN_CORE_R_M = 8e-6;
+export const V4_DOMAIN_CORE_Z_M = 12e-6;
+export const V4_DOMAIN_EXTENT_M = 2.4e-3;
+/** Item 6: "under 5% of its 0.05 um value", strict. */
+export const V4_CONVERGENCE_FRACTION = 0.05;
+/** Check 13: at 8 s every filled or partly filled cell lies 3 um inside the uniform core (2 um on uniform-facet rows). */
+export const V4_CORE_MARGIN_M = 3e-6;
+export const V4_UNIFORM_FACET_CORE_MARGIN_M = 2e-6;
+/** Item 5, "Fixed shape": each v4t row's 4 s crystal with its cells split 2 x 2 and 4 x 4. */
+export const V4_FIXED_SHAPE_SPLITS: readonly number[] = [2, 4];
+/** Item 7: a difference above 1e-6 relative is diagnosed before the table is read. */
+export const V4_PROBE_DIAGNOSE_RELATIVE = 1e-6;
+
+export type V4Family = "v4t" | "v4u" | "v4k" | "v4d";
+export type V4CellTag = "0p4" | "0p2" | "0p1" | "0p05";
+
+/** The four registered cell sizes, coarse to fine (item 4); the literals equal the probe's doubles. */
+export const V4_CELL_SIZES: ReadonlyArray<{ readonly tag: V4CellTag; readonly cellSizeM: number }> = [
+  { tag: "0p4", cellSizeM: 4e-7 },
+  { tag: "0p2", cellSizeM: 2e-7 },
+  { tag: "0p1", cellSizeM: 1e-7 },
+  { tag: "0p05", cellSizeM: 5e-8 },
+];
+
+/** A scratch value of item 7 at one (grid, time): the probe's or the extension's L, R0, D and V. */
+export interface V4ProbeValue {
+  readonly timeS: number;
+  /** Repository-relative path of the committed scratch record. */
+  readonly file: string;
+  /** The JSON path of the shape object inside it. */
+  readonly path: readonly string[];
+  readonly halfLengthM: number;
+  readonly equatorRadiusM: number;
+  readonly hollowDepthM: number;
+  readonly volumeM3: number;
+  /** File and path as one locator, for the table and the results page. */
+  readonly source: string;
+}
+
+/**
+ * A committed scratch run the table compares with solve for solve (item 7, "whether each row equals
+ * its scratch run solve for solve, in times and measures"): its per-solve samples (every
+ * `sampleEvery` solves, from the first) and, for the probe's top-terrace runs, one terrace-history
+ * entry per solve (the solve's time and its top-terrace runs).
+ */
+export interface V4ScratchRun {
+  readonly file: string;
+  readonly kind: "probe" | "extension";
+  readonly endTimeS: number;
+  readonly solves: number;
+  readonly sampleEvery: number;
+  readonly samples: number;
+  readonly terraceHistory: boolean;
+}
+
+export interface V4Case {
+  readonly id: string;
+  readonly set: "v4";
+  readonly family: V4Family;
+  /** Item 4: the verdict arm, the diagnostic, the control, the domain row. */
+  readonly role: "verdict" | "diagnostic" | "control" | "domain";
+  readonly cellTag: V4CellTag;
+  /** Uniform core cell size h, metres. */
+  readonly cellSizeM: number;
+  readonly arm: AxiArm;
+  /** Item 2's grid: the core in cells (the core in metres over h) and the outer extent. */
+  readonly grid: {
+    readonly coreCellsR: number;
+    readonly coreCellsZ: number;
+    readonly extentRM: number;
+    readonly extentZM: number;
+  };
+  readonly coreRM: number;
+  readonly coreZM: number;
+  /** Item 2, "Start": the cylinder, in core cells (the harness's disc body, strict <). */
+  readonly body: Extract<AxiNominalBody, { readonly kind: "disc" }>;
+  readonly outer: AxiOuter;
+  readonly endTimeS: number;
+  readonly readoutTimesS: readonly number[];
+  /** Item 5: the fixed-shape splits of the 4 s crystal (v4t rows), empty elsewhere. */
+  readonly fixedShapeSplits: readonly number[];
+  /** Check 13's margin, metres. */
+  readonly coreMarginM: number;
+  /** Item 8's checks for this row (9 and 11 are checks of the package and of the table). */
+  readonly checks: readonly number[];
+  /** Times at which a scratch run already read this row (item 7); the rest is held out. */
+  readonly probeKnownTimesS: readonly number[];
+  readonly heldOut: boolean;
+  readonly probe: readonly V4ProbeValue[];
+  readonly scratchRuns: readonly V4ScratchRun[];
+  readonly description: string;
+}
+
+export type V4Measure = "L" | "R0" | "D" | "V" | "Rmax" | "H0" | "L-4um" | "R0-2um";
+
+export type V4ForecastRule =
+  /** F39: the measure's pair between two rows differs by the fraction or more (inclusive). */
+  | { readonly kind: "pair-at-least"; readonly fine: string; readonly coarse: string; readonly measure: V4Measure; readonly fraction: number }
+  /** F40: each measure of one row in an inclusive range, metres. */
+  | { readonly kind: "ranges"; readonly row: string; readonly ranges: ReadonlyArray<{ readonly measure: V4Measure; readonly low: number; readonly high: number }> }
+  /** F41, F42: each measure's pair between two rows under its fraction (strict). */
+  | { readonly kind: "pairs-under"; readonly fine: string; readonly coarse: string; readonly clauses: ReadonlyArray<{ readonly measure: V4Measure; readonly fraction: number }> }
+  /** F43: |(row - against) / against| within each fraction (inclusive), measure by measure. */
+  | { readonly kind: "relative-within"; readonly row: string; readonly against: string; readonly clauses: ReadonlyArray<{ readonly measure: V4Measure; readonly fraction: number }> }
+  /** F44: the rim top's width, time-weighted over the window, in an inclusive range of cells. */
+  | { readonly kind: "rim-width"; readonly row: string; readonly fromS: number; readonly toS: number; readonly low: number; readonly high: number }
+  /** F45: every row under the per-row wall time (strict) and the rows' sum under the total (strict). */
+  | { readonly kind: "wall-time"; readonly perRowSeconds: number; readonly totalSeconds: number };
+
+export interface V4Forecast {
+  readonly id: string;
+  readonly statement: string;
+  readonly rule: V4ForecastRule;
+}
+
+/** Item 6, "F9": a hit when D's pair is under 5% between the two finest and 5% or more between the next two. */
+export interface V4F9Rule {
+  readonly statement: string;
+  readonly measure: "D";
+  readonly fine: string;
+  readonly middle: string;
+  readonly coarse: string;
+  readonly fraction: number;
+}
+
+/** Item 6: the verdict's rows (top-terrace at the two finest grids), its control rows, and F9. */
+export interface V4VerdictRule {
+  readonly fine: string;
+  readonly coarse: string;
+  readonly measures: readonly V4Measure[];
+  readonly fraction: number;
+  /** "D at 8 s is positive on v4t-0p1 and v4t-0p05". */
+  readonly preconditionRows: readonly string[];
+  readonly control: { readonly fine: string; readonly coarse: string; readonly measures: readonly V4Measure[]; readonly fraction: number };
+  /** The domain row and the row it is read against (item 6, "Scope"; F43). */
+  readonly domain: { readonly row: string; readonly against: string };
+}
+
+export interface V4Roster {
+  readonly cases: readonly V4Case[];
+  readonly verdict: V4VerdictRule;
+  readonly f9: V4F9Rule;
+  readonly forecasts: readonly V4Forecast[];
+}
+
+const V4_PROBE_RUNS = "evidence/phase10-axisymmetric-v4/probe/runs";
+const V4_EXT_RUNS = "evidence/phase10-axisymmetric-v4/probe/ext/runs";
+
+/**
+ * Item 7's scratch values, as the committed records hold them (doubles written out in full): the
+ * probe's v4t shapes at 4 s and 8 s (`shape` of h<h>-s1-t<4|8>-K1.json; 0.05 um at 4 s only) and the
+ * extension's v4u and v4k shapes (`readout.shape` at 4 s, `shape` at 8 s of <arm>-<tag>.json).
+ * [halfLengthM, equatorRadiusM, hollowDepthM, volumeM3]; a test re-reads every file.
+ */
+const V4_PROBE_VALUES: Readonly<Record<string, ReadonlyArray<readonly [number, string, readonly string[], readonly [number, number, number, number]]>>> = {
+  "v4t-0p4": [
+    [4, `${V4_PROBE_RUNS}/h0.4-s1-t4-K1.json`, ["shape"], [5.1316083933343235e-6, 2.5099830335485617e-6, 5.164606996481673e-7, 1.99061539773824e-16]],
+    [8, `${V4_PROBE_RUNS}/h0.4-s1-t8-K1.json`, ["shape"], [5.9435950757330225e-6, 2.951378230607899e-6, 1.02355641290628e-6, 3.209200275806453e-16]],
+  ],
+  "v4t-0p2": [
+    [4, `${V4_PROBE_RUNS}/h0.2-s1-t4-K1.json`, ["shape"], [5.2185124900392366e-6, 2.523290633767478e-6, 6.375578891025745e-7, 2.0329567694182267e-16]],
+    [8, `${V4_PROBE_RUNS}/h0.2-s1-t8-K1.json`, ["shape"], [6.223604948438646e-6, 2.993022855315694e-6, 1.384573588558933e-6, 3.3361762796188153e-16]],
+  ],
+  "v4t-0p1": [
+    [4, `${V4_PROBE_RUNS}/h0.1-s1-t4-K1.json`, ["shape"], [5.388692811102602e-6, 2.5440262015994806e-6, 8.447305492475813e-7, 2.0698106877550448e-16]],
+    [8, `${V4_PROBE_RUNS}/h0.1-s1-t8-K1.json`, ["shape"], [6.587991875518454e-6, 3.016596225299059e-6, 1.8461360481147013e-6, 3.4331854261992943e-16]],
+  ],
+  "v4t-0p05": [
+    [4, `${V4_PROBE_RUNS}/h0.05-s1-t4-K1.json`, ["shape"], [5.549351086897242e-6, 2.5599116666875007e-6, 1.036200330291871e-6, 2.097934440326908e-16]],
+  ],
+  "v4u-0p4": [
+    [4, `${V4_EXT_RUNS}/v4u-0p4.json`, ["readout", "shape"], [4.929860859234652e-6, 2.557561038041025e-6, 3.8439334607323053e-7, 2.069994271405991e-16]],
+    [8, `${V4_EXT_RUNS}/v4u-0p4.json`, ["shape"], [5.664959356678797e-6, 3.0079714272856873e-6, 8.359105290204214e-7, 3.387651235211867e-16]],
+  ],
+  "v4u-0p2": [
+    [4, `${V4_EXT_RUNS}/v4u-0p2.json`, ["readout", "shape"], [4.961953211058135e-6, 2.561601059509726e-6, 4.6061326960903706e-7, 2.1169034654226422e-16]],
+    [8, `${V4_EXT_RUNS}/v4u-0p2.json`, ["shape"], [5.680551410186528e-6, 3.0038822450096765e-6, 9.006030830753933e-7, 3.503702686566773e-16]],
+  ],
+  "v4u-0p1": [
+    [4, `${V4_EXT_RUNS}/v4u-0p1.json`, ["readout", "shape"], [4.976652014168846e-6, 2.561294508164692e-6, 4.95814849040968e-7, 2.1446150216667786e-16]],
+    [8, `${V4_EXT_RUNS}/v4u-0p1.json`, ["shape"], [5.69354456370605e-6, 2.9999276093859704e-6, 9.440567452830573e-7, 3.572365295825743e-16]],
+  ],
+  "v4k-0p4": [
+    [4, `${V4_EXT_RUNS}/v4k-0p4.json`, ["readout", "shape"], [4.626466516834886e-6, 2.495007116294258e-6, 2.976325519545489e-8, 1.7866233783345942e-16]],
+    [8, `${V4_EXT_RUNS}/v4k-0p4.json`, ["shape"], [5.172983503191559e-6, 2.9363026388870627e-6, 4.718268756412112e-8, 2.7460410989572764e-16]],
+  ],
+  "v4k-0p2": [
+    [4, `${V4_EXT_RUNS}/v4k-0p2.json`, ["readout", "shape"], [4.634646594962942e-6, 2.503757152233521e-6, 8.215246247223565e-8, 1.8295153033488377e-16]],
+    [8, `${V4_EXT_RUNS}/v4k-0p2.json`, ["shape"], [5.179777969772389e-6, 2.9460979047769677e-6, 1.6265131373229645e-7, 2.847649515191629e-16]],
+  ],
+  "v4k-0p1": [
+    [4, `${V4_EXT_RUNS}/v4k-0p1.json`, ["readout", "shape"], [4.644708894905746e-6, 2.506198922118173e-6, 1.082998169703555e-7, 1.854183788496263e-16]],
+    [8, `${V4_EXT_RUNS}/v4k-0p1.json`, ["shape"], [5.195974420796009e-6, 2.9485959674828913e-6, 2.0849612943338317e-7, 2.9030042728376783e-16]],
+  ],
+};
+
+/** The committed scratch runs of each probe-known row: [file, kind, end time, solves, sample every, samples, terrace history]. */
+const V4_SCRATCH_RUNS: Readonly<Record<string, ReadonlyArray<readonly [string, "probe" | "extension", number, number, number, number, boolean]>>> = {
+  "v4t-0p4": [
+    [`${V4_PROBE_RUNS}/h0.4-s1-t4-K1.json`, "probe", 4, 20, 1, 20, true],
+    [`${V4_PROBE_RUNS}/h0.4-s1-t8-K1.json`, "probe", 8, 44, 1, 44, true],
+  ],
+  "v4t-0p2": [
+    [`${V4_PROBE_RUNS}/h0.2-s1-t4-K1.json`, "probe", 4, 84, 4, 21, true],
+    [`${V4_PROBE_RUNS}/h0.2-s1-t8-K1.json`, "probe", 8, 202, 4, 51, true],
+  ],
+  "v4t-0p1": [
+    [`${V4_PROBE_RUNS}/h0.1-s1-t4-K1.json`, "probe", 4, 396, 8, 50, true],
+    [`${V4_PROBE_RUNS}/h0.1-s1-t8-K1.json`, "probe", 8, 837, 8, 105, true],
+  ],
+  "v4t-0p05": [[`${V4_PROBE_RUNS}/h0.05-s1-t4-K1.json`, "probe", 4, 1716, 16, 108, true]],
+  "v4u-0p4": [[`${V4_EXT_RUNS}/v4u-0p4.json`, "extension", 8, 46, 1, 46, false]],
+  "v4u-0p2": [[`${V4_EXT_RUNS}/v4u-0p2.json`, "extension", 8, 202, 1, 202, false]],
+  "v4u-0p1": [[`${V4_EXT_RUNS}/v4u-0p1.json`, "extension", 8, 847, 1, 847, false]],
+  "v4k-0p4": [[`${V4_EXT_RUNS}/v4k-0p4.json`, "extension", 8, 34, 1, 34, false]],
+  "v4k-0p2": [[`${V4_EXT_RUNS}/v4k-0p2.json`, "extension", 8, 159, 1, 159, false]],
+  "v4k-0p1": [[`${V4_EXT_RUNS}/v4k-0p1.json`, "extension", 8, 687, 1, 687, false]],
+};
+
+function v4ProbeValues(id: string): V4ProbeValue[] {
+  return (V4_PROBE_VALUES[id] ?? []).map(([timeS, file, path, [halfLengthM, equatorRadiusM, hollowDepthM, volumeM3]]) => ({
+    timeS,
+    file,
+    path,
+    halfLengthM,
+    equatorRadiusM,
+    hollowDepthM,
+    volumeM3,
+    source: `${file}, ${path.join(".")}`,
+  }));
+}
+
+function v4ScratchRuns(id: string): V4ScratchRun[] {
+  return (V4_SCRATCH_RUNS[id] ?? []).map(([file, kind, endTimeS, solves, sampleEvery, samples, terraceHistory]) => ({
+    file,
+    kind,
+    endTimeS,
+    solves,
+    sampleEvery,
+    samples,
+    terraceHistory,
+  }));
+}
+
+/** Whole cells of a length in cells of h; refused when the length is not a whole number of cells (item 2: exact on every grid). */
+export function v4WholeCells(lengthM: number, cellSizeM: number): number {
+  const cells = Math.round(lengthM / cellSizeM);
+  if (!(cells > 0) || Math.abs(cells * cellSizeM - lengthM) > 1e-9 * lengthM) {
+    throw new Error(`V4 roster: ${String(lengthM)} m is not a whole number of cells of ${String(cellSizeM)} m`);
+  }
+  return cells;
+}
+
+export const V4_TOP_TERRACE_ARM: AxiArm = { kind: "top-terrace", set: "M1" };
+export const V4_UNIFORM_FACET_ARM: AxiArm = { kind: "uniform-facet", facet: "basal", set: "M1" };
+export const V4_CONSTANT_ARM: AxiArm = { kind: "constant", alphaHK: 0.1 };
+
+const V4_FAMILY: Readonly<Record<V4Family, { readonly role: V4Case["role"]; readonly arm: AxiArm; readonly checks: readonly number[]; readonly margin: number }>> = {
+  v4t: { role: "verdict", arm: V4_TOP_TERRACE_ARM, checks: [1, 2, 3, 5, 7, 8, 12, 13], margin: V4_CORE_MARGIN_M },
+  v4u: { role: "diagnostic", arm: V4_UNIFORM_FACET_ARM, checks: [1, 2, 3, 7, 8, 13], margin: V4_UNIFORM_FACET_CORE_MARGIN_M },
+  v4k: { role: "control", arm: V4_CONSTANT_ARM, checks: [1, 2, 3, 7, 8, 13], margin: V4_CORE_MARGIN_M },
+  v4d: { role: "domain", arm: V4_TOP_TERRACE_ARM, checks: [1, 2, 3, 5, 7, 8, 12, 13], margin: V4_CORE_MARGIN_M },
+};
+
+const V4_DESCRIPTION: Readonly<Record<V4Family, string>> = {
+  v4t: "top-terrace (the verdict arm): M1 on top terraces with F = 1, coefficient one elsewhere",
+  v4u: "uniform-facet basal (diagnostic): V1b's arm, one M1 basal law on every crystal face with the window F",
+  v4k: "constant alphaHK 0.1 (control): V1's arm",
+  v4d: "top-terrace with a core of 8.0 x 12.0 um and an extent of 2,400 um (domain row, read against v4t-0p1)",
+};
+
+function buildV4Case(family: V4Family, cell: { readonly tag: V4CellTag; readonly cellSizeM: number }): V4Case {
+  const id = `${family}-${cell.tag}`;
+  const domain = family === "v4d";
+  const coreRM = domain ? V4_DOMAIN_CORE_R_M : V4_CORE_R_M;
+  const coreZM = domain ? V4_DOMAIN_CORE_Z_M : V4_CORE_Z_M;
+  const extent = domain ? V4_DOMAIN_EXTENT_M : V4_EXTENT_M;
+  const h = cell.cellSizeM;
+  const spec = V4_FAMILY[family];
+  const probe = v4ProbeValues(id);
+  const probeKnownTimesS = probe.map((value) => value.timeS);
+  const registeredTimes = [...V4_READOUT_TIMES_S, V4_END_TIME_S];
+  return {
+    id,
+    set: "v4",
+    family,
+    role: spec.role,
+    cellTag: cell.tag,
+    cellSizeM: h,
+    arm: spec.arm,
+    grid: { coreCellsR: v4WholeCells(coreRM, h), coreCellsZ: v4WholeCells(coreZM, h), extentRM: extent, extentZM: extent },
+    coreRM,
+    coreZM,
+    body: { kind: "disc", radiusCells: v4WholeCells(V4_START_RADIUS_M, h), halfThicknessCells: v4WholeCells(V4_START_HALF_LENGTH_M, h) },
+    outer: MONOPOLE,
+    endTimeS: V4_END_TIME_S,
+    readoutTimesS: V4_READOUT_TIMES_S,
+    fixedShapeSplits: family === "v4t" ? V4_FIXED_SHAPE_SPLITS : [],
+    coreMarginM: spec.margin,
+    checks: spec.checks,
+    probeKnownTimesS,
+    heldOut: registeredTimes.some((t) => !probeKnownTimesS.includes(t)),
+    probe,
+    scratchRuns: v4ScratchRuns(id),
+    description: `${V4_DESCRIPTION[family]}; h ${cell.tag.replace("p", ".")} um; start cylinder r 2 um, half-length 4 um; to 8 s with a 4 s readout`,
+  };
+}
+
+function buildV4(): V4Roster {
+  const cases: V4Case[] = [];
+  for (const family of ["v4t", "v4u", "v4k"] as const) for (const cell of V4_CELL_SIZES) cases.push(buildV4Case(family, cell));
+  cases.push(buildV4Case("v4d", { tag: "0p1", cellSizeM: 1e-7 }));
+  const forecasts: V4Forecast[] = [
+    {
+      id: "F39",
+      statement: "v4t's D differs between 0.1 and 0.05 um by 5% or more, so V4 reads not converged",
+      rule: { kind: "pair-at-least", fine: "v4t-0p05", coarse: "v4t-0p1", measure: "D", fraction: 0.05 },
+    },
+    {
+      id: "F40",
+      statement: "v4t-0p05: L 6.80 to 7.00 um, D 2.10 to 2.45 um, R0 3.00 to 3.06 um",
+      rule: {
+        kind: "ranges",
+        row: "v4t-0p05",
+        ranges: [
+          { measure: "L", low: 6.8e-6, high: 7e-6 },
+          { measure: "D", low: 2.1e-6, high: 2.45e-6 },
+          { measure: "R0", low: 3e-6, high: 3.06e-6 },
+        ],
+      },
+    },
+    {
+      id: "F41",
+      statement: "v4k: L - 4 um differs between 0.1 and 0.05 um by under 5% and R0 - 2 um by under 1%; L by under 1.5% and R0 by under 0.5%",
+      rule: {
+        kind: "pairs-under",
+        fine: "v4k-0p05",
+        coarse: "v4k-0p1",
+        clauses: [
+          { measure: "L-4um", fraction: 0.05 },
+          { measure: "R0-2um", fraction: 0.01 },
+          { measure: "L", fraction: 0.015 },
+          { measure: "R0", fraction: 0.005 },
+        ],
+      },
+    },
+    {
+      id: "F42",
+      statement: "v4u converges by item 6's rule: L, R0 and D each differ by under 5% between 0.1 and 0.05 um",
+      rule: {
+        kind: "pairs-under",
+        fine: "v4u-0p05",
+        coarse: "v4u-0p1",
+        clauses: [
+          { measure: "L", fraction: 0.05 },
+          { measure: "R0", fraction: 0.05 },
+          { measure: "D", fraction: 0.05 },
+        ],
+      },
+    },
+    {
+      id: "F43",
+      statement: "v4d-0p1 reads within 0.1% of v4t-0p1 in L, R0 and V, and within 0.5% in D, each as |(v4d - v4t)/v4t|",
+      rule: {
+        kind: "relative-within",
+        row: "v4d-0p1",
+        against: "v4t-0p1",
+        clauses: [
+          { measure: "L", fraction: 0.001 },
+          { measure: "R0", fraction: 0.001 },
+          { measure: "V", fraction: 0.001 },
+          { measure: "D", fraction: 0.005 },
+        ],
+      },
+    },
+    {
+      id: "F44",
+      statement: "The rim top's width at 0.05 um, time-weighted over 4 to 8 s, lies in 3.0 to 5.0 cells",
+      rule: { kind: "rim-width", row: "v4t-0p05", fromS: 4, toS: 8, low: 3, high: 5 },
+    },
+    {
+      id: "F45",
+      statement: "Every row takes under one hour of wall time, and the thirteen take under 2.5 core-hours",
+      rule: { kind: "wall-time", perRowSeconds: 3600, totalSeconds: 2.5 * 3600 },
+    },
+  ];
+  return {
+    cases,
+    verdict: {
+      fine: "v4t-0p05",
+      coarse: "v4t-0p1",
+      measures: ["L", "R0", "D"],
+      fraction: V4_CONVERGENCE_FRACTION,
+      preconditionRows: ["v4t-0p1", "v4t-0p05"],
+      control: { fine: "v4k-0p05", coarse: "v4k-0p1", measures: ["L", "R0", "L-4um", "R0-2um"], fraction: V4_CONVERGENCE_FRACTION },
+      domain: { row: "v4d-0p1", against: "v4t-0p1" },
+    },
+    f9: {
+      statement: "Hollow depth converges only at cells of 0.1 um or smaller",
+      measure: "D",
+      fine: "v4t-0p05",
+      middle: "v4t-0p1",
+      coarse: "v4t-0p2",
+      fraction: V4_CONVERGENCE_FRACTION,
+    },
+    forecasts,
+  };
+}
+
+/** The registered V4 roster: thirteen rows, the verdict's rule, F9 and F39-F45. */
+export const V4_ROSTER: V4Roster = buildV4();
+export const V4_CASES: readonly V4Case[] = V4_ROSTER.cases;
+
+export function v4Case(id: string, roster: V4Roster = V4_ROSTER): V4Case {
+  const found = roster.cases.find((row) => row.id === id);
+  if (found === undefined) throw new Error(`no registered V4 row ${id}`);
+  return found;
+}
+
+/**
+ * V4's `rows --only` (item 1): a comma-separated list of prefixes, run in the list's order (item 9 runs
+ * v4t-0p1 first); each prefix must name at least one registered row, and a row named twice runs once.
+ * Without --only, the roster's order.
+ */
+export function v4Selection(only: string | undefined, cases: readonly V4Case[] = V4_CASES): V4Case[] {
+  if (only === undefined) return [...cases];
+  const selected: V4Case[] = [];
+  for (const prefix of only.split(",")) {
+    if (prefix === "") throw new Error("--only takes a comma-separated list of non-empty prefixes");
+    const matched = cases.filter((row) => row.id.startsWith(prefix));
+    if (matched.length === 0) throw new Error(`no registered V4 row starts with "${prefix}"`);
+    for (const row of matched) if (!selected.includes(row)) selected.push(row);
+  }
+  return selected;
+}

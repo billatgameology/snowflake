@@ -1,7 +1,9 @@
 // solver-axi: the axisymmetric float64 reference solver of decision 0063 item 3, built to the WP4
 // V1-V3 protocol of docs/plans/phase10-two-month-program-nov30.md, with the uniform-facet arm and its
-// Newton solver of the WP4 V1b protocol (registered 2026-12-01). It imports only @vcc/core and its
-// own files, uses no Node API, and never replaces the CPU oracle.
+// Newton solver of the WP4 V1b protocol (registered 2026-12-01), and the top-terrace arm, its
+// classification, sibling Newton entry and end-time growth of the WP4 V4 protocol (registered
+// 2026-12-01). It imports only @vcc/core and its own files, uses no Node API, and never replaces
+// the CPU oracle.
 
 export { axialFaceArea, radialFaceArea, ringVolume } from "./rings.ts";
 export {
@@ -34,24 +36,59 @@ export {
 export {
   AXI_ARM_KINDS,
   AXI_FACETS,
+  AXI_TOP_TERRACE_SET,
   AXI_UNIFORM_FACET_SET,
   axiPhysics,
+  cellClosure,
   crystalFaceConductance,
   crystalFaceConductanceAt,
   facetCoefficient,
   facetLaw,
   jacobianCoefficient,
+  linearSurfaceValue,
   surfaceValue,
+  topTerraceLaws,
   validateArm,
   validateConditions,
   type AxiArm,
+  type AxiCellClosure,
   type AxiConditions,
   type AxiFacet,
   type AxiFacetLaw,
   type AxiLinearArm,
   type AxiPhysics,
+  type AxiTopTerraceArm,
+  type AxiTopTerraceLaws,
   type AxiUniformFacetArm,
 } from "./kinetics.ts";
+export {
+  TERRACE_BASAL_DOWN,
+  TERRACE_BASAL_UP,
+  TERRACE_CONCAVE,
+  TERRACE_END_AXIS,
+  TERRACE_END_EDGE,
+  TERRACE_END_MIRROR,
+  TERRACE_END_STEP,
+  TERRACE_KINK,
+  TERRACE_LAW_BASAL,
+  TERRACE_LAW_ONE,
+  TERRACE_LAW_PRISM,
+  TERRACE_NONE,
+  TERRACE_PRISM_IN,
+  TERRACE_PRISM_OUT,
+  classifyTerraces,
+  isBasalClass,
+  isPrismClass,
+  rimTopRun,
+  runCells,
+  terraceAreaFactors,
+  terraceCellClasses,
+  terraceLaws,
+  terraceRuns,
+  topTerraceRuns,
+  type TerraceClassification,
+  type TerraceRun,
+} from "./terrace.ts";
 export {
   OUTER_FACE_KINDS,
   applyOperator,
@@ -91,6 +128,7 @@ export {
   AXI_NEWTON_MAX_STEPS,
   AXI_NEWTON_OUTER_LIMIT,
   AXI_NEWTON_STEP_LIMIT_FAILURE,
+  AXI_TOP_TERRACE_REMEDY_BALANCE_FLOOR,
   facetClosure,
   innerTargets,
   matrixUptake,
@@ -99,12 +137,22 @@ export {
   outerTestHolds,
   picardOperator,
   solveNewton,
+  solveTopTerrace,
+  topTerraceBalanceFloor,
+  topTerraceClosure,
+  topTerraceInnerTargets,
+  topTerraceNewtonSystem,
+  topTerracePicardOperator,
+  topTerraceProblem,
   type AxiNewtonFailure,
   type FacetClosure,
   type NewtonOptions,
   type NewtonProblem,
   type NewtonResult,
   type NewtonStepRecord,
+  type TopTerraceNewtonOptions,
+  type TopTerraceNewtonResult,
+  type TopTerraceProblem,
 } from "./newton.ts";
 export {
   STEADY_STARTS,
@@ -122,6 +170,8 @@ export {
 export {
   AXI_COMPLETION_FILL,
   growCrystal,
+  growToTime,
+  topTerraceStartCheck,
   type GrowthEvent,
   type GrowthFailure,
   type GrowthLedger,
@@ -130,4 +180,11 @@ export {
   type GrowthResult,
   type GrowthSolveRecord,
   type GrowthStatus,
+  type TimedGrowthEvent,
+  type TimedGrowthProblem,
+  type TimedGrowthResult,
+  type TimedGrowthState,
+  type TimedRimTop,
+  type TimedStartCheck,
+  type TopTerraceStartCheck,
 } from "./growth.ts";

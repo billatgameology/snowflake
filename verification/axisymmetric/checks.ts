@@ -1153,3 +1153,597 @@ export function check11Regression(registeredIds: readonly string[], input: Regre
     problems,
   };
 }
+
+// ---------------------------------------------------------------------------------------------
+// The V4 checks (WP4 V4 protocol, registered 2026-12-01, items 2, 3 and 8). Checks 1, 2, 3 and 5
+// reuse the functions above with the copy each arm needs: on top-terrace rows the copy below, with
+// its own classification (check 12) and its own closure, core's alphaHK, its own bisection, F = 1 on
+// its own top terraces and the window F elsewhere, in the solver's order of arithmetic; on v4u and
+// v4k rows V1b's and V1-V3's copies unchanged. New here: the harness's own classifier, check 7 on
+// top-terrace rows, check 8 with the end-time cut and the readout, check 12 and check 13.
+
+/**
+ * The numeric codes of the V4 field and events files (item 1, "coded as numbers"), restated from
+ * the solver's record format so that this module imports nothing from solver-axi at run time; a
+ * test compares them with the solver's constants.
+ */
+export const HARNESS_TERRACE_CODES = {
+  classes: { none: 0, basalUp: 1, basalDown: 2, prismOut: 3, prismIn: 4, kink: 5, concave: 6 },
+  ends: { axis: 0, mirror: 1, edge: 2, step: 3 },
+  laws: { one: 0, basal: 1, prism: 2 },
+} as const;
+
+/** One run as check 12 compares it: class, line, first and last cell, the two end kinds, top. */
+export interface HarnessTerraceRun {
+  readonly kind: number;
+  readonly line: number;
+  readonly first: number;
+  readonly last: number;
+  readonly firstEnd: number;
+  readonly lastEnd: number;
+  readonly top: boolean;
+}
+
+export interface HarnessTerraceClassification {
+  readonly nr: number;
+  readonly nz: number;
+  /** 1 on boundary cells: empty cells with a filled face neighbour (clause 1). */
+  readonly boundary: Uint8Array;
+  readonly cellClass: Uint8Array;
+  /** Basal runs row by row from the mirror plane up, each from the axis out; then prism runs column by column. */
+  readonly runs: readonly HarnessTerraceRun[];
+  readonly topTerrace: Uint8Array;
+  readonly law: Uint8Array;
+}
+
+/**
+ * The harness's own classification (check 12), written from item 2's text with no runtime import
+ * from solver-axi:
+ *  1. A boundary cell is an empty cell with a filled face neighbour. The axis and the mirror plane
+ *     are not faces.
+ *  2. Exactly one filled face neighbour, in z: basal-facing, up if the ice is below, down if above.
+ *     Exactly one, in r: prism-facing, out if the ice is at smaller r, in if larger. Filled
+ *     neighbours in both r and z: a kink cell. Two along one direction only: a concave cell.
+ *  3. A run is a maximal set of adjacent cells of the same facing and sense: along r in one row
+ *     (basal), along z in one column (prism).
+ *  4. A basal run that reaches i = 0 ends at the axis, a prism run that reaches j = 0 at the mirror
+ *     plane. Any other end depends on the cell diagonally beyond it in the supporting row or column,
+ *     the filled layer the run sits on: empty, an outside edge; filled, a step. A cell beyond the
+ *     grid holds no ice.
+ *  5. A top terrace is a run whose two ends are each the axis, the mirror plane or an outside edge.
+ * A top-terrace run's cells take its facet's law (basal on basal-facing runs, prism on prism-facing
+ * runs); every other boundary cell coefficient one.
+ */
+export function harnessClassifyTerraces(nr: number, nz: number, occupancy: ArrayLike<number>): HarnessTerraceClassification {
+  if (occupancy.length !== nr * nz) throw new Error("harness classification: occupancy does not match the grid");
+  const { classes, ends, laws } = HARNESS_TERRACE_CODES;
+  const ice = (i: number, j: number): boolean => i >= 0 && j >= 0 && i < nr && j < nz && occupancy[i + nr * j] === 1;
+  const n = nr * nz;
+  const boundary = new Uint8Array(n);
+  const cellClass = new Uint8Array(n);
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nr; i++) {
+      if (ice(i, j)) continue;
+      // ice(-1, j) and ice(i, -1) are false: nothing lies beyond the axis or the mirror plane.
+      const inR = (ice(i - 1, j) ? 1 : 0) + (ice(i + 1, j) ? 1 : 0);
+      const inZ = (ice(i, j - 1) ? 1 : 0) + (ice(i, j + 1) ? 1 : 0);
+      if (inR + inZ === 0) continue;
+      const p = i + nr * j;
+      boundary[p] = 1;
+      if (inR > 0 && inZ > 0) cellClass[p] = classes.kink;
+      else if (inR === 2 || inZ === 2) cellClass[p] = classes.concave;
+      else if (inZ === 1) cellClass[p] = ice(i, j - 1) ? classes.basalUp : classes.basalDown;
+      else cellClass[p] = ice(i - 1, j) ? classes.prismOut : classes.prismIn;
+    }
+  }
+  const beyond = (i: number, j: number): number => (ice(i, j) ? ends.step : ends.edge);
+  const isTop = (end: number): boolean => end !== ends.step;
+  const runs: HarnessTerraceRun[] = [];
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nr; i++) {
+      const kind = cellClass[i + nr * j] as number;
+      if (kind !== classes.basalUp && kind !== classes.basalDown) continue;
+      if (i > 0 && cellClass[i - 1 + nr * j] === kind) continue;
+      let last = i;
+      while (last + 1 < nr && cellClass[last + 1 + nr * j] === kind) last++;
+      const support = kind === classes.basalUp ? j - 1 : j + 1;
+      const firstEnd = i === 0 ? ends.axis : beyond(i - 1, support);
+      const lastEnd = beyond(last + 1, support);
+      runs.push({ kind, line: j, first: i, last, firstEnd, lastEnd, top: isTop(firstEnd) && isTop(lastEnd) });
+    }
+  }
+  for (let i = 0; i < nr; i++) {
+    for (let j = 0; j < nz; j++) {
+      const kind = cellClass[i + nr * j] as number;
+      if (kind !== classes.prismOut && kind !== classes.prismIn) continue;
+      if (j > 0 && cellClass[i + nr * (j - 1)] === kind) continue;
+      let last = j;
+      while (last + 1 < nz && cellClass[i + nr * (last + 1)] === kind) last++;
+      const support = kind === classes.prismOut ? i - 1 : i + 1;
+      const firstEnd = j === 0 ? ends.mirror : beyond(support, j - 1);
+      const lastEnd = beyond(support, last + 1);
+      runs.push({ kind, line: i, first: j, last, firstEnd, lastEnd, top: isTop(firstEnd) && isTop(lastEnd) });
+    }
+  }
+  const topTerrace = new Uint8Array(n);
+  const law = new Uint8Array(n);
+  for (const run of runs) {
+    if (!run.top) continue;
+    const basal = run.kind === classes.basalUp || run.kind === classes.basalDown;
+    for (let k = run.first; k <= run.last; k++) {
+      const p = basal ? k + nr * run.line : run.line + nr * k;
+      topTerrace[p] = 1;
+      law[p] = basal ? laws.basal : laws.prism;
+    }
+  }
+  return { nr, nz, boundary, cellClass, runs, topTerrace, law };
+}
+
+/** The top-terrace runs of a classification as check 12 compares them: [kind, line, first, last, firstEnd, lastEnd]. */
+export function harnessTopRunCodes(classification: HarnessTerraceClassification): Array<[number, number, number, number, number, number]> {
+  return classification.runs.filter((run) => run.top).map((run) => [run.kind, run.line, run.first, run.last, run.firstEnd, run.lastEnd]);
+}
+
+/** The rim top (item 5): the basal-up top-terrace run in the highest row, ties to the larger r; null when none. */
+export function harnessRimTop(classification: HarnessTerraceClassification): HarnessTerraceRun | null {
+  let best: HarnessTerraceRun | null = null;
+  for (const run of classification.runs) {
+    if (!run.top || run.kind !== HARNESS_TERRACE_CODES.classes.basalUp) continue;
+    if (best === null || run.line > best.line || (run.line === best.line && run.last > best.last)) best = run;
+  }
+  return best;
+}
+
+/** A top-terrace copy: the operator, its own classification, the rule's F and the window F, s_P and the coefficients. */
+export interface HarnessTopTerraceOperator extends HarnessOperator {
+  readonly classification: HarnessTerraceClassification;
+  /** The window F of each boundary cell before the top-terrace reset; areaFactor is the rule's F. */
+  readonly windowAreaFactor: Float64Array;
+  readonly surface: Float64Array;
+  readonly coefficient: Float64Array;
+}
+
+/**
+ * The copy of V4 item 2's closure at a field, with the harness's own classification: a top-terrace
+ * cell takes core's alphaHK of its run's facet at its own surface value (the copy's bisection of V1b
+ * item 2) with F = 1; every other boundary cell coefficient one, G = D A / (h/2 + F X0) with the
+ * window F, its surface value the linear closure's s = sigma_P F X0 / (F X0 + h/2) (reported only).
+ * Faces, signs, sums and order are harnessOperator's, so the entries read what the solver read.
+ */
+export function harnessTopTerraceOperator(
+  grid: HarnessGrid,
+  occupancy: Uint8Array,
+  physics: HarnessPhysics,
+  outer: AxiOuter,
+  sigmaInfinity: number,
+  closure: HarnessClosureField,
+): HarnessTopTerraceOperator {
+  const { nr, nz, re, ze, rc, zc } = grid;
+  const n = nr * nz;
+  if (closure.u.length !== n) throw new Error("harness top-terrace operator: the closure's field does not match the grid");
+  const classification = harnessClassifyTerraces(nr, nz, occupancy);
+  const { laws } = HARNESS_TERRACE_CODES;
+  const D = physics.diffusivityM2S;
+  const half = 0.5 * grid.cellSizeM;
+  const kineticLength = physics.kineticLengthM;
+  const volume = new Float64Array(n);
+  const areaR = new Float64Array((nr + 1) * nz);
+  const areaZ = new Float64Array(nr);
+  for (let i = 0; i < nr; i++) {
+    const r0 = re[i] as number;
+    const r1 = re[i + 1] as number;
+    areaZ[i] = Math.PI * (r1 * r1 - r0 * r0);
+  }
+  for (let j = 0; j < nz; j++) {
+    const dz = (ze[j + 1] as number) - (ze[j] as number);
+    for (let i = 0; i <= nr; i++) areaR[i + (nr + 1) * j] = 2 * Math.PI * (re[i] as number) * dz;
+    for (let i = 0; i < nr; i++) {
+      const r0 = re[i] as number;
+      const r1 = re[i + 1] as number;
+      volume[i + nr * j] = Math.PI * (r1 * r1 - r0 * r0) * dz;
+    }
+  }
+  const crystalFace = (area: number, factor: number, coefficient: number): number => (D * area) / (half + (factor * kineticLength) / coefficient);
+  const monopole = (area: number, halfCell: number, rhoSquared: number, extent: number): number => (D * area) / (halfCell + rhoSquared / extent);
+  const basalArm = { kind: "uniform-facet", facet: "basal", set: "M1" } as const;
+  const prismArm = { kind: "uniform-facet", facet: "prism", set: "M1" } as const;
+
+  const active = new Uint8Array(n);
+  const crystalFaces = new Uint8Array(n);
+  const areaFactor = new Float64Array(n).fill(1);
+  const windowAreaFactor = new Float64Array(n).fill(1);
+  const surface = new Float64Array(n);
+  const coefficients = new Float64Array(n);
+  const diag = new Float64Array(n);
+  const offW = new Float64Array(n);
+  const offE = new Float64Array(n);
+  const offS = new Float64Array(n);
+  const offN = new Float64Array(n);
+  const crystalG = new Float64Array(n);
+  const outerG = new Float64Array(n);
+  const rhs = new Float64Array(n);
+  const rOut = re[nr] as number;
+  const zOut = ze[nz] as number;
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nr; i++) {
+      const p = i + nr * j;
+      if (occupancy[p] === 1) {
+        diag[p] = 1;
+        continue;
+      }
+      active[p] = 1;
+      const faces = harnessCrystalFaces(grid, occupancy, i, j);
+      crystalFaces[p] = faces;
+      const window = faces === 0 ? 1 : harnessAreaFactor(grid, occupancy, outer, i, j);
+      windowAreaFactor[p] = window;
+      const law = classification.law[p] as number;
+      // F = 1 on the copy's own top terraces (the design note's facet clause); the window F elsewhere.
+      const factor = faces !== 0 && law !== laws.one ? 1 : window;
+      areaFactor[p] = factor;
+      let coefficient = 1;
+      if (faces !== 0) {
+        const sigmaP = (closure.u[p] as number) + sigmaInfinity;
+        if (law === laws.one) {
+          surface[p] = (sigmaP * (factor * kineticLength)) / (factor * kineticLength + 1 * half);
+        } else {
+          const arm = law === laws.basal ? basalArm : prismArm;
+          const s = harnessSurfaceValue(arm, closure.tempC, sigmaP, factor, half, kineticLength);
+          coefficient = alphaHK(arm.facet, closure.tempC, s, arm.set);
+          surface[p] = s;
+        }
+        coefficients[p] = coefficient;
+      }
+      let coupling = 0;
+      let crystal = 0;
+      let outerSum = 0;
+      if (i > 0) {
+        const area = areaR[i + (nr + 1) * j] as number;
+        if (occupancy[p - 1] === 1) crystal += crystalFace(area, factor, coefficient);
+        else {
+          const g = (D * area) / ((rc[i] as number) - (rc[i - 1] as number));
+          offW[p] = -g;
+          coupling += g;
+        }
+      }
+      if (i + 1 < nr) {
+        const area = areaR[i + 1 + (nr + 1) * j] as number;
+        if (occupancy[p + 1] === 1) crystal += crystalFace(area, factor, coefficient);
+        else {
+          const g = (D * area) / ((rc[i + 1] as number) - (rc[i] as number));
+          offE[p] = -g;
+          coupling += g;
+        }
+      } else if (outer.side !== "noflux") {
+        const area = areaR[nr + (nr + 1) * j] as number;
+        const halfCell = rOut - (rc[i] as number);
+        const z = zc[j] as number;
+        outerSum += outer.side === "dirichlet" ? (D * area) / halfCell : monopole(area, halfCell, rOut * rOut + z * z, rOut);
+      }
+      if (j > 0) {
+        const area = areaZ[i] as number;
+        if (occupancy[p - nr] === 1) crystal += crystalFace(area, factor, coefficient);
+        else {
+          const g = (D * area) / ((zc[j] as number) - (zc[j - 1] as number));
+          offS[p] = -g;
+          coupling += g;
+        }
+      }
+      if (j + 1 < nz) {
+        const area = areaZ[i] as number;
+        if (occupancy[p + nr] === 1) crystal += crystalFace(area, factor, coefficient);
+        else {
+          const g = (D * area) / ((zc[j + 1] as number) - (zc[j] as number));
+          offN[p] = -g;
+          coupling += g;
+        }
+      } else if (outer.top !== "noflux") {
+        const area = areaZ[i] as number;
+        const halfCell = zOut - (zc[j] as number);
+        const r = rc[i] as number;
+        outerSum += outer.top === "dirichlet" ? (D * area) / halfCell : monopole(area, halfCell, r * r + zOut * zOut, zOut);
+      }
+      crystalG[p] = crystal;
+      outerG[p] = outerSum;
+      diag[p] = coupling + crystal + outerSum;
+      rhs[p] = -crystal * sigmaInfinity;
+    }
+  }
+  return {
+    nr,
+    nz,
+    n,
+    sigmaInfinity,
+    cSatPerM3: physics.cSatPerM3,
+    active,
+    crystalFaces,
+    diag,
+    offW,
+    offE,
+    offS,
+    offN,
+    crystalG,
+    outerG,
+    rhs,
+    areaFactor,
+    volume,
+    areaR,
+    areaZ,
+    classification,
+    windowAreaFactor,
+    surface,
+    coefficient: coefficients,
+  };
+}
+
+/**
+ * V4 check 7 on a top-terrace state: 1 <= F <= sqrt(2) on coefficient-one cells, F = 1 on the copy's
+ * top-terrace cells, and the solver's F equals the copy's on every cell (V1-V3 check 7's 1e-12).
+ */
+export function check7TopTerraceAreaFactor(copy: HarnessTopTerraceOperator, solverFactors: Float64Array): CheckResult {
+  let worst = 0;
+  const problems: string[] = [];
+  let coefficientOne = 0;
+  let topTerrace = 0;
+  let topWindowNotOne = 0;
+  const flag = (message: string): void => {
+    if (problems.length < 5) problems.push(message);
+  };
+  for (let p = 0; p < copy.n; p++) {
+    if (copy.active[p] !== 1) continue;
+    const mine = solverFactors[p] as number;
+    const theirs = copy.areaFactor[p] as number;
+    worst = Math.max(worst, Math.abs(mine - theirs));
+    if (copy.crystalFaces[p] === 0) continue;
+    if (copy.classification.topTerrace[p] === 1) {
+      topTerrace++;
+      if ((copy.windowAreaFactor[p] as number) !== 1) topWindowNotOne++;
+      if (!(Math.abs(mine - 1) <= AREA_FACTOR_LIMIT)) flag(`F ${String(mine)} is not 1 on the copy's top-terrace cell ${p}`);
+      continue;
+    }
+    coefficientOne++;
+    if (!(mine >= 1 - AREA_FACTOR_LIMIT && mine <= Math.SQRT2 + AREA_FACTOR_LIMIT)) flag(`F ${String(mine)} outside [1, sqrt(2)] on coefficient-one cell ${p}`);
+  }
+  return result(
+    7,
+    worst,
+    AREA_FACTOR_LIMIT,
+    (problems.length === 0 ? "" : `${problems.join("; ")}; `) +
+      `${coefficientOne} coefficient-one cells, ${topTerrace} top-terrace cells (${topWindowNotOne} with a window F other than one); largest |F - copy| ${String(worst)}`,
+    problems.length === 0 && coefficientOne + topTerrace > 0,
+  );
+}
+
+/** One V4 growth event as check 8 reads it from the events file. */
+export interface TimedLedgerEvent {
+  readonly index: number;
+  readonly timeS: number;
+  readonly stepS: number;
+  readonly uptakeHalf: number;
+  readonly converged: boolean;
+  readonly end: "completion" | "cut" | "not-converged";
+  readonly completed: ReadonlyArray<readonly [number, number, number]>;
+  /** The fills at the solve, before the step: cell indices and values. */
+  readonly fills: { readonly cells: readonly number[]; readonly values: readonly number[] };
+}
+
+/** A published V4 state as check 8 reads it: time, the event whose solve it holds, occupancy and fills. */
+export interface TimedLedgerState {
+  readonly label: string;
+  readonly timeS: number;
+  readonly eventIndex: number;
+  readonly occupancy: Uint8Array;
+  readonly fill: Float64Array;
+  /** The copy's crystal faces at this state's occupancy (a fill belongs on a boundary cell). */
+  readonly crystalFaces: Uint8Array;
+}
+
+/**
+ * The ice ledger of V4 check 8 at a published state, recomputed with the copy's volumes: the start
+ * and completed volumes from the cells, sum(f V) from the published fills, the credits (1 - f) V of
+ * every completion before the state's event, and sum(U dt) / C_ICE from each earlier step's reported
+ * uptake plus the state's own event's uptake over (t_state - t_event): the cut's supply at the end
+ * time, the readout's partial step at a readout time.
+ */
+export function harnessTimedLedger(
+  volume: Float64Array,
+  nr: number,
+  startCells: ReadonlyArray<readonly [number, number]>,
+  state: TimedLedgerState,
+  events: readonly TimedLedgerEvent[],
+  cIcePerM3: number,
+): LedgerReading {
+  let start = 0;
+  for (const [i, j] of startCells) start += volume[i + nr * j] as number;
+  let completed = 0;
+  let partial = 0;
+  for (let p = 0; p < volume.length; p++) {
+    if (state.occupancy[p] === 1) completed += volume[p] as number;
+    const f = state.fill[p] as number;
+    if (f !== 0) partial += f * (volume[p] as number);
+  }
+  let credits = 0;
+  let supplied = 0;
+  for (const event of events) {
+    if (event.index > state.eventIndex) break;
+    if (event.index < state.eventIndex) {
+      for (const [i, j, f] of event.completed) credits += (1 - f) * (volume[i + nr * j] as number);
+      supplied += (event.uptakeHalf * event.stepS) / cIcePerM3;
+    } else {
+      supplied += (event.uptakeHalf * (state.timeS - event.timeS)) / cIcePerM3;
+    }
+  }
+  return {
+    startVolumeHalfM3: start,
+    completedVolumeHalfM3: completed,
+    partialVolumeHalfM3: partial,
+    creditsHalfM3: credits,
+    suppliedHalfM3: supplied,
+    imbalanceOverStart: (completed + partial - credits - (start + supplied)) / start,
+  };
+}
+
+/**
+ * V4 check 8: the growth ledger at each published state, with the cut's supply (or the readout's
+ * partial step) included, to 1e-12 of the start volume; no fill exceeds one and fills lie only on
+ * boundary cells; at 4 s and 8 s a fill at or above 1 - 1e-12 stays partial and is reported; at every
+ * earlier event the completion rule holds (each completion's f in [1 - 1e-12, 1], every fill recorded
+ * at a later solve below 1 - 1e-12, a completion event completes a cell over a positive step), and
+ * event times follow one another from t = 0 to the cut at the end time.
+ */
+export function check8TimedGrowth(
+  states: ReadonlyArray<{ readonly state: TimedLedgerState; readonly ledger: LedgerReading }>,
+  events: readonly TimedLedgerEvent[],
+  endTimeS: number,
+): CheckResult {
+  const problems: string[] = [];
+  const flag = (message: string): void => {
+    if (problems.length < 6) problems.push(message);
+  };
+  const atOne: string[] = [];
+  for (const { state } of states) {
+    let partialAtOne = 0;
+    for (let p = 0; p < state.fill.length; p++) {
+      const f = state.fill[p] as number;
+      if (!(f >= 0 && f <= 1)) flag(`${state.label}: fill ${String(f)} outside [0, 1] at ${p}`);
+      if (f !== 0 && (state.occupancy[p] === 1 || state.crystalFaces[p] === 0)) flag(`${state.label}: a fill on a cell that is not a boundary cell at ${p}`);
+      if (f >= HARNESS_COMPLETION_FILL) partialAtOne++;
+    }
+    atOne.push(`${state.label} ${partialAtOne}`);
+    if (!(state.eventIndex >= 0 && state.eventIndex < events.length)) flag(`${state.label}: event ${String(state.eventIndex)} is not an event of the row`);
+    else if (!((events[state.eventIndex] as TimedLedgerEvent).timeS <= state.timeS)) flag(`${state.label}: its event starts after the state's time`);
+  }
+  if (events.length === 0) flag("no growth event");
+  else if ((events[0] as TimedLedgerEvent).timeS !== 0) flag("the first event does not start at t = 0");
+  events.forEach((event, index) => {
+    if (event.index !== index) flag(`event ${index} is out of order`);
+    for (const [, , f] of event.completed) if (!(f >= HARNESS_COMPLETION_FILL && f <= 1)) flag(`completion fill ${String(f)} at event ${index}`);
+    if (index > 0) {
+      for (const f of event.fills.values) if (!(f > 0 && f < HARNESS_COMPLETION_FILL)) flag(`fill ${String(f)} recorded at solve ${index} breaks the completion rule`);
+    } else if (event.fills.values.length !== 0) {
+      flag("the first solve records a fill");
+    }
+    const last = index === events.length - 1;
+    if (!last) {
+      if (event.end !== "completion") flag(`event ${index} ends by ${event.end} before the last event`);
+      if (!(event.stepS > 0)) flag(`step ${String(event.stepS)} at event ${index} is not positive`);
+      if (event.completed.length === 0) flag(`event ${index} completes no cell`);
+      if ((events[index + 1] as TimedLedgerEvent).timeS !== event.timeS + event.stepS) flag(`event ${index + 1} does not start where event ${index} ends`);
+    } else if (event.end === "cut") {
+      if (event.completed.length !== 0) flag("the cut completes a cell");
+      if (!(event.stepS >= 0) || event.stepS !== endTimeS - event.timeS) flag(`the cut's step ${String(event.stepS)} does not reach the end time`);
+    } else {
+      flag(`the last event ends by ${event.end}, not by the cut at the end time`);
+    }
+  });
+  let worst = 0;
+  const ledgers: string[] = [];
+  for (const { state, ledger } of states) {
+    worst = Math.max(worst, Math.abs(ledger.imbalanceOverStart));
+    ledgers.push(
+      `${state.label} (t ${String(state.timeS)} s): |completed + sum(f V) - credits - start - supplied| / start ${String(Math.abs(ledger.imbalanceOverStart))}, ` +
+        `credits ${String(ledger.creditsHalfM3)} m^3 (half plane)`,
+    );
+  }
+  return result(
+    8,
+    worst,
+    LEDGER_LIMIT,
+    `${ledgers.join("; ")}; fills at or above 1 - 1e-12 kept partial: ${atOne.join(", ")}` + (problems.length === 0 ? "" : `; ${problems.join("; ")}`),
+    problems.length === 0 && states.length > 0,
+  );
+}
+
+/**
+ * V4 check 12 at a published state or fixed-shape solve: the harness's classification against the
+ * solver's class and law, on every cell where either calls it a boundary cell (and every other cell
+ * must be class none and law one on both). Returns the cells compared and the disagreements.
+ */
+export function harnessClassAgreement(
+  classification: HarnessTerraceClassification,
+  solverClass: Float64Array,
+  solverLaw: Float64Array,
+): { readonly boundaryCells: number; readonly classDisagreements: number; readonly lawDisagreements: number; readonly first: string | null } {
+  let boundaryCells = 0;
+  let classDisagreements = 0;
+  let lawDisagreements = 0;
+  let first: string | null = null;
+  for (let p = 0; p < classification.cellClass.length; p++) {
+    const mineClass = classification.cellClass[p] as number;
+    const mineLaw = classification.law[p] as number;
+    const theirClass = solverClass[p] as number;
+    const theirLaw = solverLaw[p] as number;
+    if (mineClass !== 0 || theirClass !== 0) boundaryCells++;
+    if (mineClass !== theirClass) {
+      classDisagreements++;
+      first ??= `cell ${p}: class ${theirClass} (solver) against ${mineClass} (harness)`;
+    }
+    if (mineLaw !== theirLaw) {
+      lawDisagreements++;
+      first ??= `cell ${p}: law ${theirLaw} (solver) against ${mineLaw} (harness)`;
+    }
+  }
+  return { boundaryCells, classDisagreements, lawDisagreements, first };
+}
+
+/** V4 check 12's result from its parts: published states and fixed-shape solves, and every solve's runs. */
+export function check12Terraces(
+  states: ReadonlyArray<{ readonly label: string; readonly agreement: ReturnType<typeof harnessClassAgreement> }>,
+  solves: { readonly compared: number; readonly disagreeing: number; readonly first: string | null },
+): CheckResult {
+  let disagreements = solves.disagreeing;
+  const parts: string[] = [];
+  for (const { label, agreement } of states) {
+    disagreements += agreement.classDisagreements + agreement.lawDisagreements;
+    parts.push(
+      `${label}: ${agreement.boundaryCells} boundary cells, ${agreement.classDisagreements} class and ${agreement.lawDisagreements} law disagreements` +
+        (agreement.first === null ? "" : ` (first ${agreement.first})`),
+    );
+  }
+  parts.push(
+    `top-terrace runs at ${solves.compared} solves (occupancy rebuilt from the recorded completions): ${solves.disagreeing} disagree` +
+      (solves.first === null ? "" : ` (first ${solves.first})`),
+  );
+  return result(12, disagreements, 0, parts.join("; "), states.length > 0 && solves.compared > 0);
+}
+
+/**
+ * Check 13's bound in whole cells of h: the fewest core cells whose width reaches `requiredM`. A bound
+ * within 1e-9 of a whole number of cells is that number (cases.ts's v4WholeCells reading of "exact on
+ * every grid"); otherwise the next whole number above it (3 um is 7.5 cells of 0.4 um: 8 cells).
+ */
+export function v4MarginCellsRequired(requiredM: number, cellSizeM: number): number {
+  if (!(Number.isFinite(requiredM) && requiredM > 0 && Number.isFinite(cellSizeM) && cellSizeM > 0)) {
+    throw new Error(`check 13: bound ${String(requiredM)} m and cell size ${String(cellSizeM)} m must be positive and finite`);
+  }
+  const ratio = requiredM / cellSizeM;
+  const whole = Math.round(ratio);
+  return Math.abs(whole * cellSizeM - requiredM) <= 1e-9 * requiredM ? whole : Math.ceil(ratio);
+}
+
+/**
+ * V4 check 13: at the end time every filled or partly filled cell lies at least `requiredM` inside the
+ * uniform core, in r and in z (3 um; 2 um on uniform-facet rows); otherwise the row is invalid. The
+ * core's cells are exactly h wide, so the margin is compared in whole cells (v4MarginCellsRequired):
+ * the edges' differences round, and re[core] - re[k] reads 1.9999999999999995e-6 m for 5 cells of
+ * 0.4 um and 2.9999999999999992e-6 m for 15 cells of 0.2 um, below a bound the margin meets exactly.
+ * The margins in metres are reported beside the cells.
+ */
+export function check13CoreMargin(
+  margin: { readonly marginRM: number; readonly marginZM: number; readonly marginRCells: number; readonly marginZCells: number },
+  requiredM: number,
+  cellSizeM: number,
+): CheckResult {
+  const least = Math.min(margin.marginRM, margin.marginZM);
+  const requiredCells = v4MarginCellsRequired(requiredM, cellSizeM);
+  const wholeCells = Number.isInteger(margin.marginRCells) && Number.isInteger(margin.marginZCells);
+  return {
+    check: 13,
+    passed: Number.isFinite(least) && wholeCells && margin.marginRCells >= requiredCells && margin.marginZCells >= requiredCells,
+    value: least,
+    limit: requiredM,
+    detail:
+      `margin inside the uniform core at the end time: r ${margin.marginRCells} cells (${String(margin.marginRM)} m), ` +
+      `z ${margin.marginZCells} cells (${String(margin.marginZM)} m), against at least ${String(requiredM)} m, ` +
+      `${requiredCells} whole cells of ${String(cellSizeM)} m (compared in whole cells)`,
+  };
+}

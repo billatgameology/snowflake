@@ -18,6 +18,8 @@
 // conductance and right side, with the diagonal formed in assembleOperator's order. That builds
 // the Picard form A_G, b_G = -G sigma_inf, and the Jacobian form T + diag J with a given right
 // side; with one constant coefficient on every cell it reproduces the constant arm bit for bit.
+// The V4 arm, top-terrace, is refused by assembleOperator for the same reason: its operators are
+// built the same way, from a geometry whose area factor is the rule's (newton.ts, topTerraceProblem).
 // Pure module: no Node APIs.
 
 import { areaFactors, crystalFaceMask, FACE_EAST, FACE_NORTH, FACE_SOUTH, FACE_WEST } from "./body.ts";
@@ -108,6 +110,12 @@ export function assembleOperator(
   validateArm(arm);
   if (arm.kind === "uniform-facet") {
     throw new Error("solver-axi operator: a uniform-facet operator depends on the field; build it with operatorFromCrystal");
+  }
+  if (arm.kind === "top-terrace") {
+    throw new Error(
+      "solver-axi operator: a top-terrace operator depends on the field and on terrace.ts's classification; " +
+        "build it with topTerraceProblem and operatorFromCrystal",
+    );
   }
   validateOuter(outer);
   const { nr, nz, re, ze, rc, zc } = grid;

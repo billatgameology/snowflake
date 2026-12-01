@@ -112,6 +112,79 @@ import {
   type V1bRowInput,
   type V1bSteadyRow,
 } from "../../verification/axisymmetric/table.ts";
+// The WP4 V4 protocol (registered 2026-12-01): its roster, measures, checks and table.
+import {
+  TERRACE_BASAL_DOWN,
+  TERRACE_BASAL_UP,
+  TERRACE_CONCAVE,
+  TERRACE_END_AXIS,
+  TERRACE_END_EDGE,
+  TERRACE_END_MIRROR,
+  TERRACE_END_STEP,
+  TERRACE_KINK,
+  TERRACE_LAW_BASAL,
+  TERRACE_LAW_ONE,
+  TERRACE_LAW_PRISM,
+  TERRACE_NONE,
+  TERRACE_PRISM_IN,
+  TERRACE_PRISM_OUT,
+  classifyTerraces,
+  fillByCentre,
+  fillFromCells,
+  makeAxiGrid,
+  solveTopTerrace,
+  topTerraceProblem,
+} from "../src/index.ts";
+import {
+  V4_CASES,
+  V4_LABEL,
+  V4_ROSTER,
+  v4Selection,
+  type V4Case,
+  type V4Roster,
+} from "../../verification/axisymmetric/cases.ts";
+import {
+  HARNESS_TERRACE_CODES,
+  check13CoreMargin,
+  check3FacetConvergence,
+  check7TopTerraceAreaFactor,
+  harnessClassifyTerraces,
+  harnessRimTop,
+  harnessTopRunCodes,
+  harnessTopTerraceOperator,
+  v4MarginCellsRequired,
+} from "../../verification/axisymmetric/checks.ts";
+import {
+  V4LawSwitchCounter,
+  v4CoreMargin,
+  v4DiffersAtLeast,
+  v4DiffersUnder,
+  v4ObservedOrder,
+  v4Pair,
+  v4RimTopWindow,
+  v4Shape,
+} from "../../verification/axisymmetric/measures.ts";
+import {
+  assembleV4Row,
+  assembleV4Table,
+  scoreV4Row,
+  solveV4Case,
+  v4EventsFile,
+  v4FieldArrays,
+  v4InputProblems,
+  v4MarkF9,
+  v4MarkForecast,
+  v4PairsAndOrders,
+  v4ScratchFiles,
+  v4ScratchProblems,
+  v4StallSignature,
+  v4Verdict,
+  type V4EventsFile,
+  type V4RowInput,
+  type V4RowRecord,
+  type V4TableRow,
+} from "../../verification/axisymmetric/table.ts";
+import { SHAPES, expectedClasses, expectedLaws, occupancyOf, runOf } from "./terrace-shapes.ts";
 
 const REPO_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const T = -15;
@@ -1814,5 +1887,825 @@ describe("V1b table over a synthetic roster (V1b protocol items 5 to 8)", () => 
     expect(table.forecasts.find((mark) => mark.id === "S7")!.outcome).toBe("miss");
     expect(table.forecasts.find((mark) => mark.id === "S7")!.detail).toMatch(new RegExp(`largest ${steps} steps`));
     expect(table.forecasts.find((mark) => mark.id === "S8")!.outcome).toBe("miss");
+  });
+});
+
+// =============================================================================================
+// WP4 V4 protocol (registered 2026-12-01): the roster and its scratch values re-read from the
+// committed probe and extension records, item 5's measures (reproducing the probe's own records of
+// its crystals), the harness's classifier and closure copies (checks 3, 7 and 12), check 13, the
+// verdict, F9 and the forecasts on constructed records, the table's refusals (item 10), and the
+// pipeline over a cheap synthetic roster. No held-out row runs here.
+
+/** The thirteen ids of V4 item 4, transcribed here independently of cases.ts. */
+const V4_REGISTERED_IDS = [
+  ...["0p4", "0p2", "0p1", "0p05"].map((tag) => `v4t-${tag}`),
+  ...["0p4", "0p2", "0p1", "0p05"].map((tag) => `v4u-${tag}`),
+  ...["0p4", "0p2", "0p1", "0p05"].map((tag) => `v4k-${tag}`),
+  "v4d-0p1",
+];
+const V4_T = -5;
+const V4_P = 101325;
+const V4_SIGMA = 0.01;
+
+/** The committed scratch records, read once. */
+const v4Records = new Map<string, Record<string, unknown>>();
+function v4Record(file: string): Record<string, unknown> {
+  let record = v4Records.get(file);
+  if (record === undefined) {
+    record = JSON.parse(readFileSync(`${REPO_ROOT}${file}`, "utf8")) as Record<string, unknown>;
+    v4Records.set(file, record);
+  }
+  return record;
+}
+
+function v4ScratchMap(): Map<string, unknown> {
+  return new Map(v4ScratchFiles().map((file) => [file, v4Record(file)]));
+}
+
+describe("V4 roster (V4 protocol items 2 and 4, item 6's rules, item 7's forecasts)", () => {
+  it("registers exactly the thirteen rows with item 2's grids, start cylinder, arms, checks and held-out rows", () => {
+    expect(V4_CASES.map((row) => row.id)).toEqual(V4_REGISTERED_IDS);
+    const cores: Record<string, readonly [number, number, number, number]> = {
+      "0p4": [4e-7, 16, 26, 6375],
+      "0p2": [2e-7, 32, 52, 11781],
+      "0p1": [1e-7, 64, 104, 24564],
+      "0p05": [5e-8, 128, 208, 60401],
+    };
+    for (const row of V4_CASES) {
+      const domain = row.family === "v4d";
+      const [h, coreR, coreZ, n] = domain ? [1e-7, 80, 120, 32361] : (cores[row.cellTag] as readonly [number, number, number, number]);
+      expect(row.cellSizeM, row.id).toBe(h);
+      expect(row.grid, row.id).toEqual({ coreCellsR: coreR, coreCellsZ: coreZ, extentRM: domain ? 2.4e-3 : 1.2e-3, extentZM: domain ? 2.4e-3 : 1.2e-3 });
+      // Item 2: n is 6,375, 11,781, 24,564 and 60,401; v4d-0p1 32,361.
+      const grid = makeAxiGrid({ cellSizeM: h, ...row.grid });
+      expect(grid.nr * grid.nz, row.id).toBe(n);
+      // The start cylinder of radius 2 um and half-length 4 um: 5 x 10 cells at 0.4 um, 40 x 80 at 0.05 um.
+      expect(row.body, row.id).toEqual({ kind: "disc", radiusCells: Math.round(2e-6 / h), halfThicknessCells: Math.round(4e-6 / h) });
+      const start = fillByCentre(grid, (r, z) => r < 2e-6 / h && z < 4e-6 / h);
+      expect(start.reduce((sum, value) => sum + value, 0), row.id).toBe(Math.round(2e-6 / h) * Math.round(4e-6 / h));
+      expect(nominalCells(row.body, row.grid.coreCellsR, row.grid.coreCellsZ).length, row.id).toBe(Math.round(2e-6 / h) * Math.round(4e-6 / h));
+      expect(row.outer, row.id).toEqual({ side: "monopole", top: "monopole" });
+      expect(row.endTimeS, row.id).toBe(8);
+      expect(row.readoutTimesS, row.id).toEqual([4]);
+      const arms = {
+        v4t: { kind: "top-terrace", set: "M1" },
+        v4d: { kind: "top-terrace", set: "M1" },
+        v4u: { kind: "uniform-facet", facet: "basal", set: "M1" },
+        v4k: { kind: "constant", alphaHK: 0.1 },
+      };
+      expect(row.arm, row.id).toEqual(arms[row.family]);
+      expect(row.checks, row.id).toEqual(row.family === "v4t" || row.family === "v4d" ? [1, 2, 3, 5, 7, 8, 12, 13] : [1, 2, 3, 7, 8, 13]);
+      expect(row.coreMarginM, row.id).toBe(row.family === "v4u" ? 2e-6 : 3e-6);
+      expect(row.fixedShapeSplits, row.id).toEqual(row.family === "v4t" ? [2, 4] : []);
+      // Held out: v4t-0p05 past 4 s, v4u-0p05, v4k-0p05 and v4d-0p1.
+      const heldOut = ["v4t-0p05", "v4u-0p05", "v4k-0p05", "v4d-0p1"].includes(row.id);
+      expect(row.heldOut, row.id).toBe(heldOut);
+      expect(row.probeKnownTimesS, row.id).toEqual(row.id === "v4t-0p05" ? [4] : heldOut ? [] : [4, 8]);
+    }
+    expect(V4_ROSTER.verdict).toMatchObject({ fine: "v4t-0p05", coarse: "v4t-0p1", measures: ["L", "R0", "D"], fraction: 0.05, preconditionRows: ["v4t-0p1", "v4t-0p05"] });
+    expect(V4_ROSTER.verdict.control).toEqual({ fine: "v4k-0p05", coarse: "v4k-0p1", measures: ["L", "R0", "L-4um", "R0-2um"], fraction: 0.05 });
+    expect(V4_ROSTER.verdict.domain).toEqual({ row: "v4d-0p1", against: "v4t-0p1" });
+    expect(V4_ROSTER.f9).toMatchObject({ measure: "D", fine: "v4t-0p05", middle: "v4t-0p1", coarse: "v4t-0p2", fraction: 0.05 });
+    expect(V4_ROSTER.forecasts.map((forecast) => forecast.id)).toEqual(["F39", "F40", "F41", "F42", "F43", "F44", "F45"]);
+  });
+
+  it("selects rows --only by comma-separated prefixes in the list's order, as item 10's four processes name them", () => {
+    const ids = (only?: string) => v4Selection(only).map((row) => row.id);
+    expect(ids()).toEqual(V4_REGISTERED_IDS);
+    expect(ids("v4t-0p05")).toEqual(["v4t-0p05"]);
+    expect(ids("v4k-0p05,v4d-0p1")).toEqual(["v4k-0p05", "v4d-0p1"]);
+    const nine = "v4t-0p1,v4t-0p4,v4t-0p2,v4u-0p4,v4u-0p2,v4u-0p1,v4k-0p4,v4k-0p2,v4k-0p1";
+    expect(ids(nine)).toEqual(nine.split(","));
+    // A prefix naming several rows takes them in the roster's order; a row named twice runs once.
+    expect(ids("v4u,v4u-0p1")).toEqual(["v4u-0p4", "v4u-0p2", "v4u-0p1", "v4u-0p05"]);
+    expect(() => ids("v4x")).toThrow(/no registered V4 row starts with "v4x"/);
+    expect(() => ids("v4t-0p1,")).toThrow(/non-empty prefixes/);
+  });
+
+  it("holds the probe's and the extension's values exactly as the committed records hold them, with the registered scratch runs", () => {
+    let values = 0;
+    for (const row of V4_CASES) {
+      for (const value of row.probe) {
+        const record = v4Record(value.file);
+        let shape: unknown = record;
+        for (const key of value.path) shape = (shape as Record<string, unknown>)[key];
+        const committed = shape as Record<string, number>;
+        for (const key of ["halfLengthM", "equatorRadiusM", "hollowDepthM", "volumeM3"] as const) {
+          expect(Object.is(committed[key], value[key]), `${row.id} ${value.timeS} s ${key}`).toBe(true);
+        }
+        // The record ran this row's case: its cell size, core, extent, start and conditions.
+        const options = record["options"] as Record<string, number>;
+        expect(options["cellSizeM"], row.id).toBe(row.cellSizeM);
+        expect(options["coreRM"], row.id).toBe(row.coreRM);
+        expect(options["coreZM"], row.id).toBe(row.coreZM);
+        expect(options["extentM"], row.id).toBe(row.grid.extentRM);
+        expect([options["radiusM"], options["halfLengthM"], options["tempC"], options["pressurePa"], options["sigmaInf"]], row.id).toEqual([2e-6, 4e-6, V4_T, V4_P, V4_SIGMA]);
+        values++;
+      }
+      for (const run of row.scratchRuns) {
+        const record = v4Record(run.file);
+        expect(record["solves"], run.file).toBe(run.solves);
+        expect((record["options"] as Record<string, number>)["sampleEvery"], run.file).toBe(run.sampleEvery);
+        expect((record["samples"] as unknown[]).length, run.file).toBe(run.samples);
+        expect(Array.isArray(record["terraceHistory"]), run.file).toBe(run.terraceHistory);
+      }
+    }
+    // Item 7: v4t at 0.4, 0.2, 0.1 um at 4 and 8 s and at 0.05 um at 4 s; v4u and v4k at 0.4, 0.2, 0.1 um at 4 and 8 s.
+    expect(values).toBe(7 + 12);
+    expect(v4ScratchFiles()).toHaveLength(13);
+    expect(v4ScratchProblems(v4ScratchMap(), V4_ROSTER)).toEqual([]);
+    // A roster constant one ulp off its record is named.
+    const shifted: V4Roster = {
+      ...V4_ROSTER,
+      cases: V4_CASES.map((row) => (row.id === "v4k-0p1" ? { ...row, probe: row.probe.map((value) => ({ ...value, volumeM3: value.volumeM3 * (1 + 2 ** -52) })) } : row)),
+    };
+    expect(v4ScratchProblems(v4ScratchMap(), shifted)[0]).toMatch(/^v4k-0p1 at 4 s: the roster's volumeM3 .* is not evidence\/phase10-axisymmetric-v4\/probe\/ext\/runs\/v4k-0p1\.json, readout\.shape's/);
+  });
+});
+
+describe("V4 measures (item 5)", () => {
+  it("reproduces the probe's and the extension's own records of their crystals bit for bit", () => {
+    let crystals = 0;
+    for (const file of v4ScratchFiles()) {
+      const record = v4Record(file);
+      const options = record["options"] as Record<string, number>;
+      const h = options["cellSizeM"] as number;
+      const grid = harnessGrid({
+        cellSizeM: h,
+        coreCellsR: Math.round((options["coreRM"] as number) / h),
+        coreCellsZ: Math.round((options["coreZM"] as number) / h),
+        extentRM: options["extentM"] as number,
+        extentZM: options["extentM"] as number,
+      });
+      const readout = record["readout"] as Record<string, unknown> | undefined;
+      const pairs: Array<readonly [Record<string, unknown>, Record<string, number>]> = [[record["finalCrystal"] as Record<string, unknown>, record["shape"] as Record<string, number>]];
+      if (readout !== undefined) pairs.push([readout["crystal"] as Record<string, unknown>, readout["shape"] as Record<string, number>]);
+      for (const [crystal, shape] of pairs) {
+        const occupancy = new Uint8Array(grid.nr * grid.nz);
+        for (const [i, j] of crystal["filledCells"] as Array<[number, number]>) occupancy[i + grid.nr * j] = 1;
+        const fill = new Float64Array(grid.nr * grid.nz);
+        for (const [i, j, f] of crystal["partial"] as Array<[number, number, number]>) fill[i + grid.nr * j] = f;
+        const mine = v4Shape(grid, occupancy, fill);
+        for (const key of ["halfLengthM", "axisHeightM", "hollowDepthM", "rimColumn", "equatorRadiusM", "maxRadiusM", "volumeM3", "oneCellRimCells", "oneCellPlateCells"] as const) {
+          expect(Object.is(mine[key], shape[key]), `${file} ${key}: ${String(mine[key])} against ${String(shape[key])}`).toBe(true);
+        }
+        crystals++;
+      }
+    }
+    expect(crystals).toBe(13 + 6);
+  });
+
+  it("reads H_i, L, H_0, D, R_j, R0, Rmax, V and the one-cell features of a hand-built state", () => {
+    // Uniform cells of 1 um, a 6 x 6 core and no stretched cells. Columns 0..3 filled in rows 0..2,
+    // column 3 also in rows 3 and 4 (a one-cell rim), and (4, 0); fill 0.5 above column 0, 0.25 above
+    // column 3 and 0.75 beyond row 0's outer cell, (5, 0).
+    const grid = harnessGrid({ cellSizeM: 1e-6, coreCellsR: 6, coreCellsZ: 6, extentRM: 6e-6, extentZM: 6e-6 });
+    const cells: Array<[number, number]> = [];
+    for (let i = 0; i <= 3; i++) for (let j = 0; j <= 2; j++) cells.push([i, j]);
+    cells.push([3, 3], [3, 4], [4, 0]);
+    const occupancy = harnessOccupancy(grid, cells);
+    const fill = new Float64Array(36);
+    fill[0 + 6 * 3] = 0.5;
+    fill[3 + 6 * 5] = 0.25;
+    fill[5 + 6 * 0] = 0.75;
+    const shape = v4Shape(grid, occupancy, fill);
+    // H_0 = 3 + 0.5, H_1 = H_2 = 3, H_3 = 5 + 0.25, H_4 = 1; column 5 has no ice: the reading stops there.
+    expect(shape.columns).toBe(5);
+    expect(shape.halfLengthM).toBe(grid.ze[5]! + 0.25 * 1e-6);
+    expect(shape.rimColumn).toBe(3);
+    expect(shape.axisHeightM).toBe(grid.ze[3]! + 0.5 * 1e-6);
+    expect(shape.hollowDepthM).toBe(grid.ze[5]! + 0.25 * 1e-6 - (grid.ze[3]! + 0.5 * 1e-6));
+    // R_0 = 5 + 0.75 (the outermost ice of row 0 is (4, 0)), R_1 = R_2 = 4, R_3 = R_4 = 4; row 5 has no ice.
+    expect(shape.rows).toBe(5);
+    expect(shape.equatorRadiusM).toBe(grid.re[5]! + 0.75 * 1e-6);
+    expect(shape.maxRadiusM).toBe(grid.re[5]! + 0.75 * 1e-6);
+    // V: both halves of the rings of the filled cells plus the fills' share, written out here.
+    const ring = (i: number): number => Math.PI * (((i + 1) * 1e-6) ** 2 - (i * 1e-6) ** 2) * 1e-6;
+    const half = cells.reduce((sum, [i]) => sum + ring(i), 0) + 0.5 * ring(0) + 0.25 * ring(3) + 0.75 * ring(5);
+    expect(Math.abs(shape.volumeM3 / (2 * half) - 1)).toBeLessThan(1e-14);
+    // One-cell rim cells: (3, 3) and (3, 4) have no ice at i = 2 or i = 4; every other filled cell has a radial neighbour.
+    expect(shape.oneCellRimCells).toBe(2);
+    // One-cell plate cells: (4, 0) sits on the mirror plane, which mirrors it onto itself; none.
+    expect(shape.oneCellPlateCells).toBe(0);
+    // Check 13's margin: the fill of (5, 0) reaches the core's edge in r.
+    expect(v4CoreMargin(grid, occupancy, fill)).toMatchObject({ outerEdgeRM: grid.re[6], outerEdgeZM: grid.ze[6], marginRCells: 0, marginZCells: 0 });
+  });
+
+  it("computes pairs relative to the fine value and the observed order, with its undefined cases", () => {
+    expect(v4Pair(20, 19)).toBe(0.05);
+    expect(v4DiffersUnder(20, 19, 0.05)).toBe(false);
+    expect(v4DiffersAtLeast(20, 19, 0.05)).toBe(true);
+    expect(v4DiffersUnder(20, 19.0002, 0.05)).toBe(true);
+    // A fine value below its coarse one reads by magnitude.
+    expect(v4DiffersUnder(20, 21, 0.05)).toBe(false);
+    expect(v4DiffersUnder(20, 20.9998, 0.05)).toBe(true);
+    expect(v4DiffersUnder(Number.NaN, 1, 0.05)).toBe(false);
+    expect(v4DiffersAtLeast(Number.NaN, 1, 0.05)).toBe(false);
+    // The order: log2 of (x_middle - x_coarse) / (x_fine - x_middle).
+    expect(v4ObservedOrder(1, 1.4, 1.6)).toEqual({ increments: [1.4 - 1, 1.6 - 1.4], order: Math.log2((1.4 - 1) / (1.6 - 1.4)), notComputed: null });
+    expect(v4ObservedOrder(1, 1, 1.2)).toEqual({ increments: [0, 1.2 - 1], order: null, notComputed: "an increment is zero" });
+    expect(v4ObservedOrder(1, 1.2, 1.2)).toEqual({ increments: [1.2 - 1, 0], order: null, notComputed: "an increment is zero" });
+    expect(v4ObservedOrder(1, 1.2, 1.1)).toEqual({ increments: [1.2 - 1, 1.1 - 1.2], order: null, notComputed: "the increments differ in sign" });
+    expect(v4ObservedOrder(1, Number.NaN, 1.1).notComputed).toBe("a value is not finite");
+    // Negative increments of one sign: a growing increment gives a negative order.
+    expect(v4ObservedOrder(3, 2, 0).order).toBe(Math.log2(-1 / -2));
+  });
+
+  it("weights the rim top over 4 to 8 s, each solve counting until the next and the last until 8 s, time without one reported", () => {
+    const window = v4RimTopWindow(
+      [
+        { timeS: 0, width: 5, surface: 0.009 },
+        { timeS: 3, width: 2, surface: 0.001 },
+        { timeS: 5, width: null, surface: null },
+        { timeS: 6, width: 4, surface: 0.002 },
+        { timeS: 7.5, width: 1, surface: 0.003 },
+      ],
+      8,
+      4,
+      8,
+    );
+    // 4..5 width 2; 5..6 none; 6..7.5 width 4; 7.5..8 width 1.
+    expect(window.coveredS).toBe(3);
+    expect(window.withoutRimTopS).toBe(1);
+    expect(window.widthMean).toBe((2 * 1 + 4 * 1.5 + 1 * 0.5) / 3);
+    expect(window.surfaceMean).toBe((0.001 * 1 + 0.002 * 1.5 + 0.003 * 0.5) / 3);
+    expect([window.surfaceMin, window.surfaceMax]).toEqual([0.001, 0.003]);
+    expect([window.solves, window.solvesWithoutRimTop]).toEqual([4, 1]);
+    // No rim top in the window: nothing to weight.
+    expect(v4RimTopWindow([{ timeS: 0, width: null, surface: null }], 8, 4, 8)).toMatchObject({ widthMean: null, coveredS: 0, withoutRimTopS: 4 });
+  });
+
+  it("counts law switches between consecutive solves on cells that are boundary cells at both", () => {
+    const counter = new V4LawSwitchCounter();
+    counter.add(Uint8Array.from([1, 1, 2, 0]), Uint8Array.from([1, 1, 1, 1]));
+    counter.add(Uint8Array.from([0, 1, 0, 1]), Uint8Array.from([1, 1, 1, 1]));
+    counter.add(Uint8Array.from([0, 0, 0, 0]), Uint8Array.from([1, 0, 1, 1]));
+    // Pair 1: cells 0 and 2 facet to one, cell 3 one to facet. Pair 2: cell 3 facet to one (cell 1 is no longer a boundary cell).
+    expect(counter.result()).toEqual({ pairs: 2, facetToOne: 3, oneToFacet: 1, pairsWithFacetToOne: 2, largestFacetToOne: 2 });
+  });
+});
+
+describe("V4 classifier and closure copies (checks 3, 7 and 12)", () => {
+  it("states the events file's numeric codes as the solver's", () => {
+    expect(HARNESS_TERRACE_CODES).toEqual({
+      classes: { none: TERRACE_NONE, basalUp: TERRACE_BASAL_UP, basalDown: TERRACE_BASAL_DOWN, prismOut: TERRACE_PRISM_OUT, prismIn: TERRACE_PRISM_IN, kink: TERRACE_KINK, concave: TERRACE_CONCAVE },
+      ends: { axis: TERRACE_END_AXIS, mirror: TERRACE_END_MIRROR, edge: TERRACE_END_EDGE, step: TERRACE_END_STEP },
+      laws: { one: TERRACE_LAW_ONE, basal: TERRACE_LAW_BASAL, prism: TERRACE_LAW_PRISM },
+    });
+  });
+
+  it("classifies every hand-built shape as derived by hand from item 2's text", () => {
+    for (const shape of SHAPES) {
+      const { nr, nz, filled } = occupancyOf(shape);
+      const mine = harnessClassifyTerraces(nr, nz, filled);
+      expect(Array.from(mine.cellClass), shape.name).toEqual(Array.from(expectedClasses(shape, nr, nz)));
+      expect(mine.runs.map((run) => ({ ...run })), shape.name).toEqual(shape.runs.map(runOf));
+      const { law, top } = expectedLaws(shape, nr, nz);
+      expect(Array.from(mine.law), shape.name).toEqual(Array.from(law));
+      expect(Array.from(mine.topTerrace), shape.name).toEqual(Array.from(top));
+      const rim = harnessRimTop(mine);
+      expect(rim === null ? null : [rim.last, rim.line], shape.name).toEqual(shape.rimTopOuter);
+      expect(Array.from(mine.boundary), shape.name).toEqual(Array.from(mine.cellClass).map((value) => (value === 0 ? 0 : 1)));
+    }
+  });
+
+  it("agrees with the solver's classification on every crystal the probe and the extension published", () => {
+    let cells = 0;
+    let runs = 0;
+    for (const file of v4ScratchFiles()) {
+      const record = v4Record(file);
+      const options = record["options"] as Record<string, number>;
+      const h = options["cellSizeM"] as number;
+      const grid = makeAxiGrid({
+        cellSizeM: h,
+        coreCellsR: Math.round((options["coreRM"] as number) / h),
+        coreCellsZ: Math.round((options["coreZM"] as number) / h),
+        extentRM: options["extentM"] as number,
+        extentZM: options["extentM"] as number,
+      });
+      const filled = fillFromCells(grid, (record["finalCrystal"] as Record<string, unknown>)["filledCells"] as Array<[number, number]>);
+      const theirs = classifyTerraces(grid, filled);
+      const mine = harnessClassifyTerraces(grid.nr, grid.nz, filled);
+      expect(Array.from(mine.cellClass), file).toEqual(Array.from(theirs.cellClass));
+      expect(Array.from(mine.law), file).toEqual(Array.from(theirs.law));
+      expect(mine.runs.map((run) => ({ ...run })), file).toEqual(theirs.runs.map((run) => ({ ...run })));
+      cells += grid.nr * grid.nz;
+      runs += mine.runs.length;
+    }
+    // Seven probe grids and six extension grids: 2 x (6,375 + 11,781 + 24,564) + 60,401 + 2 x (6,375 + 11,781 + 24,564).
+    expect(cells).toBe(231_281);
+    expect(runs).toBeGreaterThan(50);
+  });
+
+  it("rebuilds the solver's top-terrace operator bit for bit at its converged field on the start body, and checks 3 and 7 hold", () => {
+    const spec = { cellSizeM: 4e-7, coreCellsR: 16, coreCellsZ: 26, extentRM: 1.2e-3, extentZM: 1.2e-3 };
+    const grid = makeAxiGrid(spec);
+    const filled = fillByCentre(grid, (r, z) => r < 5 && z < 10);
+    const outer = { side: "monopole", top: "monopole" } as const;
+    const problem = topTerraceProblem(grid, filled, axiPhysics({ tempC: V4_T, pressurePa: V4_P, sigmaInfinity: V4_SIGMA }), outer, V4_SIGMA, { kind: "top-terrace", set: "M1" }, V4_T);
+    const result = solveTopTerrace(problem, new Float64Array(grid.nr * grid.nz));
+    expect(result.converged).toBe(true);
+    const copy = harnessTopTerraceOperator(harnessGrid(spec), filled, harnessPhysics(V4_T, V4_P), outer, V4_SIGMA, { tempC: V4_T, u: result.u });
+    for (const name of ["diag", "offW", "offE", "offS", "offN", "crystalG", "outerG", "rhs", "areaFactor"] as const) {
+      expect(Array.from(copy[name]), name).toEqual(Array.from(result.operator[name]));
+    }
+    expect(Array.from(copy.surface)).toEqual(Array.from(result.surface));
+    // F = 1 on the copy's top terraces: on the start cylinder every run is one, with window F up to sqrt(2).
+    let topWindowNotOne = 0;
+    for (let p = 0; p < copy.n; p++) if (copy.classification.topTerrace[p] === 1 && (copy.windowAreaFactor[p] as number) !== 1) topWindowNotOne++;
+    expect(topWindowNotOne).toBeGreaterThan(0);
+    expect(check7TopTerraceAreaFactor(copy, result.operator.areaFactor).passed).toBe(true);
+    const check3 = check3FacetConvergence([{ reported: { start: "zero", converged: true, uptakeHalf: result.uptake }, u: result.u, copy }]);
+    expect(check3.passed, check3.detail).toBe(true);
+    expect(check3.value).toBe(result.relativeScaledResidual);
+    // Check 7 fails on the window F left on the top terraces.
+    expect(check7TopTerraceAreaFactor(copy, copy.windowAreaFactor).passed).toBe(false);
+    // The top-terrace runs as the events file records them: the end face and the side.
+    expect(harnessTopRunCodes(copy.classification)).toEqual([
+      [TERRACE_BASAL_UP, 10, 0, 4, TERRACE_END_AXIS, TERRACE_END_EDGE],
+      [TERRACE_PRISM_OUT, 5, 0, 9, TERRACE_END_MIRROR, TERRACE_END_EDGE],
+    ]);
+  });
+});
+
+describe("item 3's stall signature (V4 item 3, \"Contingency, registered now\")", () => {
+  it("reads a newton-step-limit whose last step took zero inner iterations at m <= 1e-12, sum balance <= 1e-9 and flux balance above it", () => {
+    // V4_STEP_ORDER: outer measure, balance, uptake, scaled target, sum target, inner converged, inner iterations, inner restarts, inner scaled norm, inner sum.
+    // With U = 1e20 and bal 2e-9 the sum target is max(1e-9, 2e-12) U = 1e11; an inner sum of 5e10 is a sum balance of 5e-10.
+    const stall = [9e-13, 2e-9, 0, 0, 1e11, 1, 0, 0, 0, 5e10];
+    expect(v4StallSignature([[1e-6, 1e-3, 0, 0, 1e17, 1, 300, 0, 0, 1e8], stall], 1e-9).signature).toBe(true);
+    expect(v4StallSignature([stall.map((value, k) => (k === 6 ? 3 : value))], 1e-9).signature).toBe(false);
+    expect(v4StallSignature([stall.map((value, k) => (k === 0 ? 2e-12 : value))], 1e-9).signature).toBe(false);
+    expect(v4StallSignature([stall.map((value, k) => (k === 1 ? 0.9e-9 : value))], 1e-9).signature).toBe(false);
+    expect(v4StallSignature([stall.map((value, k) => (k === 9 ? 2e11 : value))], 1e-9).signature).toBe(false);
+    // Under the registered remedy the sum target's floor is 0.5e-9: the same record reads U = 2e20, a sum balance of 2.5e-10.
+    expect(v4StallSignature([stall], 0.5e-9).detail).toMatch(/sum balance 2.5e-10/);
+    expect(v4StallSignature(null, 1e-9).signature).toBe(false);
+  });
+});
+
+describe("check 13 (V4 item 8)", () => {
+  it("passes at a margin of exactly the bound and fails below it, in r or in z, compared in whole cells", () => {
+    // The bound in whole cells: 3 um is 7.5 cells of 0.4 um (8 needed), 15 of 0.2 um and 60 of 0.05 um; 2 um is 5 cells of 0.4 um.
+    expect([v4MarginCellsRequired(3e-6, 4e-7), v4MarginCellsRequired(3e-6, 2e-7), v4MarginCellsRequired(3e-6, 5e-8)]).toEqual([8, 15, 60]);
+    expect([v4MarginCellsRequired(2e-6, 4e-7), v4MarginCellsRequired(2e-6, 1e-7), v4MarginCellsRequired(2e-6, 5e-8)]).toEqual([5, 20, 40]);
+    // Margins as v4CoreMargin computes them on a registered grid: the core's edge minus the crystal's outer edge.
+    const margin = (h: number, coreR: number, coreZ: number, outerI: number, outerJ: number) => {
+      const grid = harnessGrid({ cellSizeM: h, coreCellsR: coreR, coreCellsZ: coreZ, extentRM: 1.2e-3, extentZM: 1.2e-3 });
+      const occupancy = new Uint8Array(grid.nr * grid.nz);
+      occupancy[outerI - 1 + grid.nr * 0] = 1;
+      occupancy[0 + grid.nr * (outerJ - 1)] = 1;
+      return v4CoreMargin(grid, occupancy, new Float64Array(grid.nr * grid.nz));
+    };
+    const at = (h: number, coreR: number, coreZ: number, outerI: number, outerJ: number, required: number) => check13CoreMargin(margin(h, coreR, coreZ, outerI, outerJ), required, h);
+    // 0.2 um (core 32 x 52): ice up to 3.4 um in r and 7.4 um in z leaves exactly 3 um in each; the edges'
+    // difference in z reads 2.9999999999999992e-6 m, below the bound, which the whole cells meet.
+    const exact = margin(2e-7, 32, 52, 17, 37);
+    expect([exact.marginRCells, exact.marginZCells]).toEqual([15, 15]);
+    expect(exact.marginZM).toBeLessThan(3e-6);
+    expect(at(2e-7, 32, 52, 17, 37, 3e-6).passed).toBe(true);
+    expect(at(2e-7, 32, 52, 18, 37, 3e-6).passed).toBe(false);
+    expect(at(2e-7, 32, 52, 17, 38, 3e-6).passed).toBe(false);
+    // 0.4 um (core 16 x 26): 8 cells (3.2 um) pass and 7 (2.8 um) fail at 3 um; 5 cells (2 um, reading 1.9999999999999995e-6 m) pass at 2 um.
+    expect(at(4e-7, 16, 26, 8, 18, 3e-6).passed).toBe(true);
+    expect(at(4e-7, 16, 26, 9, 18, 3e-6).passed).toBe(false);
+    expect(at(4e-7, 16, 26, 11, 21, 2e-6).passed).toBe(true);
+    expect(margin(4e-7, 16, 26, 11, 21).marginRM).toBeLessThan(2e-6);
+    expect(at(4e-7, 16, 26, 12, 21, 2e-6).passed).toBe(false);
+    // A margin that is not a whole number of cells, or not finite in metres, fails.
+    expect(check13CoreMargin({ marginRM: 3e-6, marginZM: 3e-6, marginRCells: 14.5, marginZCells: 20 }, 3e-6, 2e-7).passed).toBe(false);
+    expect(check13CoreMargin({ marginRM: Number.NaN, marginZM: 3e-6, marginRCells: 20, marginZCells: 20 }, 3e-6, 2e-7).passed).toBe(false);
+  });
+});
+
+/** A scored table row with its end-time measures as given: only what the verdict, F9 and the forecasts read. */
+function v4FakeRow(id: string, end: { L: number; R0: number; D: number; V?: number }, extras: Partial<V4TableRow> = {}): V4TableRow {
+  const registered = V4_CASES.find((row) => row.id === id) as V4Case;
+  return {
+    id,
+    family: registered.family,
+    role: registered.role,
+    cellTag: registered.cellTag,
+    cellSizeM: registered.cellSizeM,
+    heldOut: registered.heldOut,
+    description: "constructed",
+    status: "scored",
+    refusal: null,
+    failure: null,
+    source: "constructed",
+    rowSha256: "",
+    states: [
+      {
+        name: "final",
+        timeS: 8,
+        eventIndex: 0,
+        shape: {
+          halfLengthM: end.L,
+          axisHeightM: end.L - end.D,
+          hollowDepthM: end.D,
+          rimColumn: 0,
+          equatorRadiusM: end.R0,
+          maxRadiusM: end.R0,
+          volumeM3: end.V ?? 1,
+          columns: 1,
+          rows: 1,
+          oneCellRimCells: 0,
+          oneCellPlateCells: 0,
+          columnHeightsM: [],
+          rowRadiiM: [],
+        },
+        coreMargin: { outerEdgeRM: 0, outerEdgeZM: 0, marginRM: 3e-6, marginZM: 3e-6, marginRCells: 0, marginZCells: 0 },
+        heldAtOne: 0,
+        partialAtOne: 0,
+        topRuns: "",
+        rimTop: null,
+      },
+    ],
+    checks: [],
+    checksPassed: true,
+    solves: null,
+    startCheck: null,
+    readings: null,
+    probe: null,
+    stall: null,
+    wallSeconds: 60,
+    peakResidentKiB: null,
+    ...extras,
+  };
+}
+
+/** Thirteen constructed rows: v4t's L, R0 and D at the two finest grids as given, every other row inside its rules. */
+function v4FakeRows(fine: { L: number; R0: number; D: number }, coarse: { L: number; R0: number; D: number }): Map<string, V4TableRow> {
+  const rows = new Map<string, V4TableRow>();
+  for (const id of V4_REGISTERED_IDS) rows.set(id, v4FakeRow(id, { L: 6.5e-6, R0: 3e-6, D: 1.5e-6, V: 3.4e-16 }));
+  rows.set("v4t-0p05", v4FakeRow("v4t-0p05", fine));
+  rows.set("v4t-0p1", v4FakeRow("v4t-0p1", coarse));
+  rows.set("v4t-0p2", v4FakeRow("v4t-0p2", { L: 6.2e-6, R0: 3e-6, D: 1.2e-6 }));
+  return rows;
+}
+
+describe("V4 verdict, F9 and forecasts on constructed records (item 6, the plan's marking rules)", () => {
+  // In units of 1: 0.05 x 20 is 1 exactly in float64, so a pair of 20 and 19 is exactly 5%.
+  const verdictOf = (fineD: number, coarseD: number) => v4Verdict(v4FakeRows({ L: 20, R0: 20, D: fineD }, { L: 20, R0: 20, D: coarseD }), V4_ROSTER);
+
+  it("reads a pair of exactly 5% as not converged, 4.999% as converged, and a fine value below its coarse one by magnitude", () => {
+    expect(0.05 * 20).toBe(1);
+    const exactly = verdictOf(20, 19);
+    expect(exactly.read).toBe(true);
+    expect(exactly.clauses.find((clause) => clause.measure === "D")).toMatchObject({ difference: 1, bound: 1, under: false });
+    expect(exactly.converged).toBe(false);
+    expect(exactly.g4Reading).toBe("not converged");
+    const inside = verdictOf(20, 19.0002);
+    expect(inside.clauses.find((clause) => clause.measure === "D")!.pair).toBeCloseTo(0.04999, 12);
+    expect(inside.converged).toBe(true);
+    expect(inside.g4Reading).toBe("converged");
+    // The 0.05 um value below the 0.1 um value: |20 - 21| = 1 is not under 0.05 x 20; |20 - 20.9998| is.
+    expect(verdictOf(20, 21).converged).toBe(false);
+    expect(verdictOf(20, 21).clauses.find((clause) => clause.measure === "D")!.pair).toBe((20 - 21) / 20);
+    expect(verdictOf(20, 20.9998).converged).toBe(true);
+    // L and R0 decide too.
+    expect(v4Verdict(v4FakeRows({ L: 20, R0: 20, D: 20 }, { L: 19, R0: 20, D: 20 }), V4_ROSTER).converged).toBe(false);
+    expect(v4Verdict(v4FakeRows({ L: 20, R0: 20, D: 20 }, { L: 20, R0: 21, D: 20 }), V4_ROSTER).converged).toBe(false);
+  });
+
+  it("is not read when the precondition fails or any row has a failure, a refusal or a failed check, and holds January then", () => {
+    const zeroDepth = verdictOf(0, 0);
+    expect(zeroDepth.read).toBe(false);
+    expect(zeroDepth.g4Reading).toBe("not read");
+    expect(zeroDepth.converged).toBeNull();
+    expect(zeroDepth.january).toBe("held for the maker");
+    expect(zeroDepth.unreadBecause.join("; ")).toMatch(/precondition fails: D at the end time is not positive on v4t-0p1 and v4t-0p05/);
+    const rows = v4FakeRows({ L: 20, R0: 20, D: 20 }, { L: 20, R0: 20, D: 19.5 });
+    rows.set("v4u-0p05", { ...(rows.get("v4u-0p05") as V4TableRow), checksPassed: false, checks: [{ check: 13, passed: false, value: 1e-6, limit: 2e-6, detail: "" }] });
+    rows.set("v4k-0p4", { ...(rows.get("v4k-0p4") as V4TableRow), status: "not-converged", failure: "newton-step-limit" });
+    rows.set("v4d-0p1", { ...(rows.get("v4d-0p1") as V4TableRow), status: "refused", refusal: "events file is not the one its row records" });
+    const unread = v4Verdict(rows, V4_ROSTER);
+    expect(unread.read).toBe(false);
+    expect(unread.unreadBecause).toEqual([
+      "v4u-0p05 fails check(s) 13",
+      "v4k-0p4 has a named failure (newton-step-limit)",
+      "v4d-0p1 is refused (events file is not the one its row records)",
+    ]);
+    expect([unread.g4Reading, unread.january]).toEqual(["not read", "held for the maker"]);
+    const missing = new Map(v4FakeRows({ L: 20, R0: 20, D: 20 }, { L: 20, R0: 20, D: 19.5 }));
+    missing.delete("v4t-0p05");
+    expect(v4Verdict(missing, V4_ROSTER).unreadBecause[0]).toBe("v4t-0p05 is missing");
+  });
+
+  it("reads the control on L, R0, L - 4 um and R0 - 2 um, and G4's reading and January in every branch", () => {
+    const notConverged = v4Verdict(v4FakeRows({ L: 20, R0: 20, D: 20 }, { L: 20, R0: 20, D: 19 }), V4_ROSTER);
+    expect([notConverged.g4Reading, notConverged.control.passes, notConverged.january]).toEqual(["not converged", true, "narrows as the WP4 list states"]);
+    const converged = v4Verdict(v4FakeRows({ L: 20, R0: 20, D: 20 }, { L: 20, R0: 20, D: 19.5 }), V4_ROSTER);
+    expect([converged.g4Reading, converged.control.passes, converged.january]).toEqual(["converged", true, "as planned"]);
+    // The control's growth: at 5.196 against 5.26 um, L differs by 1.2% but L - 4 um (1.196 against
+    // 1.26 um) by 5.35%: the control fails although L alone would pass.
+    const rows = v4FakeRows({ L: 20, R0: 20, D: 20 }, { L: 20, R0: 20, D: 19.5 });
+    rows.set("v4k-0p05", v4FakeRow("v4k-0p05", { L: 5.196e-6, R0: 2.95e-6, D: 0.2e-6 }));
+    rows.set("v4k-0p1", v4FakeRow("v4k-0p1", { L: 5.26e-6, R0: 2.95e-6, D: 0.2e-6 }));
+    const failing = v4Verdict(rows, V4_ROSTER);
+    expect(failing.control.passes).toBe(false);
+    expect(failing.control.clauses.map((clause) => [clause.measure, clause.fractionOrMore])).toEqual([["L", false], ["R0", false], ["L-4um", true], ["R0-2um", false]]);
+    expect([failing.g4Reading, failing.january]).toEqual(["converged", "held for the maker"]);
+    expect(failing.control.statement).toMatch(/cannot be laid on the facet rule/);
+    // A control row not read fails the control.
+    rows.set("v4k-0p05", { ...(rows.get("v4k-0p05") as V4TableRow), status: "not-converged" });
+    expect(v4Verdict(rows, V4_ROSTER).control.passes).toBe(false);
+    // So does a control value that is present but not finite: it cannot be read (v4DiffersAtLeast alone reads it as under 5%).
+    const passing = v4FakeRows({ L: 20, R0: 20, D: 20 }, { L: 20, R0: 20, D: 19.5 });
+    for (const value of [Number.NaN, Number.POSITIVE_INFINITY]) {
+      passing.set("v4k-0p05", v4FakeRow("v4k-0p05", { L: 5.196e-6, R0: value, D: 0.2e-6 }));
+      passing.set("v4k-0p1", v4FakeRow("v4k-0p1", { L: 5.196e-6, R0: value, D: 0.2e-6 }));
+      expect(v4DiffersAtLeast(value, value, 0.05)).toBe(false);
+      const unreadable = v4Verdict(passing, V4_ROSTER);
+      expect(unreadable.control.clauses.map((clause) => [clause.measure, clause.readable, clause.fractionOrMore])).toEqual([
+        ["L", true, false],
+        ["R0", false, true],
+        ["L-4um", true, false],
+        ["R0-2um", false, true],
+      ]);
+      expect([unreadable.control.passes, unreadable.g4Reading, unreadable.january]).toEqual([false, "converged", "held for the maker"]);
+    }
+  });
+
+  it("marks F9 by its words: under 5% between the two finest and 5% or more between the next two", () => {
+    const f9 = (d05: number, d1: number, d2: number, status: V4TableRow["status"] = "scored") => {
+      const rows = v4FakeRows({ L: 20, R0: 20, D: d05 }, { L: 20, R0: 20, D: d1 });
+      rows.set("v4t-0p2", v4FakeRow("v4t-0p2", { L: 20, R0: 20, D: d2 }, { status }));
+      return v4MarkF9(rows, V4_ROSTER).outcome;
+    };
+    expect(f9(20, 19.5, 18)).toBe("hit");
+    expect(f9(20, 19.5, 19.5 * 0.96)).toBe("miss");
+    expect(f9(20, 19, 17)).toBe("miss");
+    // The probe's expectation: 25.00% and 19.53% (D 1.3846, 1.8461, 2.2942 um) -> a miss.
+    expect(f9(2.2942, 1.8461, 1.3846)).toBe("miss");
+    expect(f9(20, 19.5, 18, "not-converged")).toBe("miss");
+  });
+
+  it("marks the observed order over the three finest grids (item 6) beside the coarser triple", () => {
+    const rows = v4FakeRows({ L: 20, R0: 20, D: 2.2942 }, { L: 20, R0: 20, D: 1.8461 });
+    rows.set("v4t-0p2", v4FakeRow("v4t-0p2", { L: 20, R0: 20, D: 1.3846 }));
+    rows.set("v4t-0p4", v4FakeRow("v4t-0p4", { L: 20, R0: 20, D: 1.0236 }));
+    const { orders } = v4PairsAndOrders(rows, V4_ROSTER);
+    const depth = orders.filter((order) => order.family === "v4t" && order.timeS === 8 && order.measure === "D");
+    expect(depth.map((order) => [order.rows, order.threeFinest])).toEqual([
+      [["v4t-0p4", "v4t-0p2", "v4t-0p1"], false],
+      [["v4t-0p2", "v4t-0p1", "v4t-0p05"], true],
+    ]);
+    expect(depth[1]!.order).toEqual({ increments: [1.8461 - 1.3846, 2.2942 - 1.8461], order: Math.log2((1.8461 - 1.3846) / (2.2942 - 1.8461)), notComputed: null });
+    // One marked triple per arm with four grids, time and measure: three arms, two times, eight measures; v4d has one grid.
+    expect(orders).toHaveLength(96);
+    const marked = orders.filter((order) => order.threeFinest);
+    expect(marked).toHaveLength(48);
+    for (const order of marked) expect(order.rows[2], `${order.family} ${order.measure}`).toBe(`${order.family}-0p05`);
+  });
+
+  it("marks F39 to F45 by their rules, with the count of clauses inside", () => {
+    const rows = v4FakeRows({ L: 6.9e-6, R0: 3.03e-6, D: 2.26e-6 }, { L: 6.588e-6, R0: 3.0166e-6, D: 1.8461e-6 });
+    rows.set("v4k-0p05", v4FakeRow("v4k-0p05", { L: 5.21e-6, R0: 2.9493e-6, D: 0.2e-6 }));
+    rows.set("v4k-0p1", v4FakeRow("v4k-0p1", { L: 5.196e-6, R0: 2.9486e-6, D: 0.2e-6 }));
+    rows.set("v4u-0p05", v4FakeRow("v4u-0p05", { L: 5.7e-6, R0: 2.9995e-6, D: 0.98e-6 }));
+    rows.set("v4u-0p1", v4FakeRow("v4u-0p1", { L: 5.6935e-6, R0: 2.9999e-6, D: 0.9441e-6 }));
+    rows.set("v4t-0p1", v4FakeRow("v4t-0p1", { L: 6.588e-6, R0: 3.0166e-6, D: 1.8461e-6, V: 3.4e-16 }));
+    rows.set("v4d-0p1", v4FakeRow("v4d-0p1", { L: 6.5885e-6, R0: 3.0166e-6, D: 1.8461e-6 * 1.006, V: 3.4e-16 }));
+    const rimReadings = (widthMean: number | null): V4TableRow["readings"] => ({
+      rimTop: { fromS: 4, toS: 8, coveredS: widthMean === null ? 0 : 4, withoutRimTopS: widthMean === null ? 4 : 0, solves: 1, solvesWithoutRimTop: 0, widthMean, surfaceMean: null, surfaceMin: null, surfaceMax: null },
+      lawSwitches: { pairs: 0, facetToOne: 0, oneToFacet: 0, pairsWithFacetToOne: 0, largestFacetToOne: 0 },
+      fixedShapes: [],
+    });
+    rows.set("v4t-0p05", { ...(rows.get("v4t-0p05") as V4TableRow), readings: rimReadings(3) });
+    const mark = (id: string) => v4MarkForecast(V4_ROSTER.forecasts.find((forecast) => forecast.id === id)!, rows, V4_ROSTER);
+    // F39: (2.26 - 1.8461) / 2.26 is 18.3%, 5% or more.
+    expect([mark("F39").outcome, mark("F39").clauses, mark("F39").clausesInside]).toEqual(["hit", 1, 1]);
+    expect([mark("F40").outcome, mark("F40").clausesInside]).toEqual(["hit", 3]);
+    // F41: L - 4 um 1.21 against 1.196 um is 1.16% (under 5%), R0 - 2 um 0.074% (under 1%), L 0.27%, R0 0.024%.
+    expect([mark("F41").outcome, mark("F41").clausesInside]).toEqual(["hit", 4]);
+    // F42: D (0.98 - 0.9441) / 0.98 is 3.66%, L 0.11%, R0 0.013%.
+    expect([mark("F42").outcome, mark("F42").clausesInside]).toEqual(["hit", 3]);
+    // F43: L 0.0076%, R0 0, V 0 inside; D 0.6% outside 0.5%.
+    expect([mark("F43").outcome, mark("F43").clauses, mark("F43").clausesInside]).toEqual(["miss", 4, 3]);
+    expect([mark("F44").outcome, mark("F44").clausesInside]).toEqual(["hit", 1]);
+    // F45: thirteen rows of 60 s, each under an hour, 780 s in all under 2.5 core-hours.
+    expect([mark("F45").outcome, mark("F45").clauses, mark("F45").clausesInside]).toEqual(["hit", 14, 14]);
+    rows.set("v4u-0p4", { ...(rows.get("v4u-0p4") as V4TableRow), wallSeconds: 3600 });
+    expect([mark("F45").outcome, mark("F45").clausesInside]).toEqual(["miss", 13]);
+    // F40's ranges are inclusive: L at exactly 7.00 um is inside, one ulp above is not.
+    rows.set("v4t-0p05", { ...(rows.get("v4t-0p05") as V4TableRow), states: v4FakeRow("v4t-0p05", { L: 7e-6, R0: 3.06e-6, D: 2.45e-6 }).states });
+    expect([mark("F40").outcome, mark("F40").clausesInside]).toEqual(["hit", 3]);
+    rows.set("v4t-0p05", { ...(rows.get("v4t-0p05") as V4TableRow), states: v4FakeRow("v4t-0p05", { L: 7e-6 * (1 + 2 ** -52), R0: 3.06e-6, D: 2.45e-6 }).states });
+    expect([mark("F40").outcome, mark("F40").clausesInside]).toEqual(["miss", 2]);
+    // F44 misses without a rim top in the window, and every forecast naming a row not counted misses.
+    rows.set("v4t-0p05", { ...(rows.get("v4t-0p05") as V4TableRow), readings: rimReadings(null) });
+    expect(mark("F44").outcome).toBe("miss");
+    rows.set("v4u-0p05", { ...(rows.get("v4u-0p05") as V4TableRow), status: "not-converged" });
+    expect([mark("F42").outcome, mark("F42").clausesInside]).toEqual(["miss", 0]);
+  });
+});
+
+/** A constructed table input: only what the table's refusals read (id, run block, source). */
+function v4FakeInput(id: string, run: { commit: string; clean: boolean }, source = `rows/x/${id}.row.json`): V4RowInput {
+  return { source, rowSha256: "", row: { id, run } as unknown as V4RowRecord, field: null, events: null };
+}
+
+describe("V4 table refusals (item 10)", () => {
+  const clean = { commit: "a".repeat(40), clean: true };
+  const all = (): V4RowInput[] => V4_REGISTERED_IDS.map((id) => v4FakeInput(id, clean));
+
+  it("refuses a duplicate id, an id outside the roster, a missing one, an unclean tree and mixed commits, naming each", () => {
+    expect(v4InputProblems(all(), V4_ROSTER)).toEqual([]);
+    const duplicate = [...all(), v4FakeInput("v4t-0p1", clean, "rows/y/v4t-0p1.row.json")];
+    expect(v4InputProblems(duplicate, V4_ROSTER)).toEqual(["v4t-0p1 appears 2 times (rows/x/v4t-0p1.row.json, rows/y/v4t-0p1.row.json)"]);
+    const stranger = [...all(), v4FakeInput("v1bs-8-basal", clean)];
+    expect(v4InputProblems(stranger, V4_ROSTER)).toEqual(["v1bs-8-basal is not a registered V4 row (rows/x/v1bs-8-basal.row.json)"]);
+    const missing = all().filter((input) => !input.row.id.endsWith("0p05"));
+    expect(v4InputProblems(missing, V4_ROSTER)).toEqual(["3 registered row(s) missing (v4t-0p05, v4u-0p05, v4k-0p05)"]);
+    const unclean = all().map((input) => (input.row.id === "v4k-0p2" ? v4FakeInput("v4k-0p2", { ...clean, clean: false }) : input));
+    expect(v4InputProblems(unclean, V4_ROSTER)).toEqual(["row(s) whose run block names a tree that was not clean (v4k-0p2)"]);
+    const mixed = all().map((input) => (input.row.id === "v4d-0p1" ? v4FakeInput("v4d-0p1", { commit: "b".repeat(40), clean: true }) : input));
+    expect(v4InputProblems(mixed, V4_ROSTER)).toEqual([
+      `rows ran at different commits (${"a".repeat(40)}: ${V4_REGISTERED_IDS.filter((id) => id !== "v4d-0p1").join(", ")}; ${"b".repeat(40)}: v4d-0p1)`,
+    ]);
+  });
+
+  it("refuses to assemble with every reason at once, without the regression comparison, and while check 11 fails", () => {
+    const own = { commit: "a".repeat(40), clean: true };
+    const nine = V4_REGISTERED_IDS.filter((id) => !["v4t-0p05", "v4u-0p05", "v4k-0p05", "v4d-0p1"].includes(id)).map((id) => v4FakeInput(id, { ...clean, clean: false }));
+    expect(() => assembleV4Table(nine, null, v4ScratchMap(), own)).toThrow(
+      /^refusing to assemble the V4 table: 4 registered row\(s\) missing \(v4t-0p05, v4u-0p05, v4k-0p05, v4d-0p1\); row\(s\) whose run block names a tree that was not clean \(v4t-0p4, .*v4k-0p1\); the regression comparison \(check 11\) is missing$/,
+    );
+    const digest = (id: string) => ({ sha256: createHash("sha256").update(id).digest("hex"), bytes: 64 });
+    const equal = (ids: readonly string[]): RegressionInput => ({ committed: new Map(ids.map((id) => [id, digest(id)])), rerun: new Map(ids.map((id) => [id, { recorded: digest(id), file: digest(id) }])) });
+    const v1bDiffers = equal(V1B_CASES.map((row) => row.id));
+    (v1bDiffers.rerun as Map<string, unknown>).set("v1bhg-24-prism", { recorded: digest("x"), file: digest("x") });
+    expect(() => assembleV4Table(all(), { v1v3: equal(AXI_CASES.map((row) => row.id)), v1b: v1bDiffers }, v4ScratchMap(), own)).toThrow(
+      /check 11 does not hold \(46 of 46 V1-V3 and 19 of 20 V1b rows reproduce their committed fields\): v1bhg-24-prism: re-run field/,
+    );
+  });
+});
+
+// The V4 pipeline over a cheap synthetic roster: thirteen rows of the registered structure at 0.4 um
+// grown to 3 s with a readout at 1.5 s, under ids of their own, through the producer, the files'
+// JSON and bytes, and the table.
+function syntheticV4Roster(): V4Roster {
+  const base = V4_CASES.find((row) => row.id === "v4t-0p4") as V4Case;
+  const make = (family: V4Case["family"], k: number): V4Case => {
+    const registered = V4_CASES.find((row) => row.family === family) as V4Case;
+    const domain = family === "v4d";
+    return {
+      ...registered,
+      id: `syn-${family}-${k}`,
+      cellTag: base.cellTag,
+      cellSizeM: base.cellSizeM,
+      grid: domain ? { coreCellsR: 20, coreCellsZ: 30, extentRM: 2.4e-3, extentZM: 2.4e-3 } : base.grid,
+      coreRM: domain ? 8e-6 : base.coreRM,
+      coreZM: domain ? 12e-6 : base.coreZM,
+      body: base.body,
+      endTimeS: 3,
+      readoutTimesS: [1.5],
+      fixedShapeSplits: family === "v4t" && k === 1 ? [2] : [],
+      probeKnownTimesS: [],
+      heldOut: false,
+      probe: [],
+      scratchRuns: [],
+      description: `synthetic ${family} ${k}`,
+    };
+  };
+  return {
+    cases: [...[1, 2, 3, 4].map((k) => make("v4t", k)), ...[1, 2, 3, 4].map((k) => make("v4u", k)), ...[1, 2, 3, 4].map((k) => make("v4k", k)), make("v4d", 3)],
+    verdict: {
+      ...V4_ROSTER.verdict,
+      fine: "syn-v4t-4",
+      coarse: "syn-v4t-3",
+      preconditionRows: ["syn-v4t-3", "syn-v4t-4"],
+      control: { ...V4_ROSTER.verdict.control, fine: "syn-v4k-4", coarse: "syn-v4k-3" },
+      domain: { row: "syn-v4d-3", against: "syn-v4t-3" },
+    },
+    f9: { ...V4_ROSTER.f9, fine: "syn-v4t-4", middle: "syn-v4t-3", coarse: "syn-v4t-2" },
+    forecasts: [
+      { id: "S39", statement: "D's pair 5% or more", rule: { kind: "pair-at-least", fine: "syn-v4t-4", coarse: "syn-v4t-3", measure: "D", fraction: 0.05 } },
+      { id: "S43", statement: "the domain row within 0.1%", rule: { kind: "relative-within", row: "syn-v4d-3", against: "syn-v4t-3", clauses: [{ measure: "L", fraction: 0.001 }] } },
+      { id: "S45", statement: "every row under an hour", rule: { kind: "wall-time", perRowSeconds: 3600, totalSeconds: 9000 } },
+    ],
+  };
+}
+
+/** The producer path of `main.ts rows --set v4`, without the files: row record, field and events, through JSON and bytes. */
+function produceV4(row: V4Case): V4RowInput {
+  const solved = solveV4Case(row);
+  const arrays = v4FieldArrays(solved);
+  const bytes = encode(arrays);
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const field = { file: `${row.id}.field.f64`, bytes: bytes.length, sha256, layout: arrays.map((array) => ({ name: array.name, length: array.data.length })) };
+  const eventsFile = v4EventsFile(solved);
+  const eventsBytes = Buffer.from(JSON.stringify(eventsFile), "utf8");
+  const events = { file: `${row.id}.events.json`, bytes: eventsBytes.length, sha256: createHash("sha256").update(eventsBytes).digest("hex") };
+  const commit = "c".repeat(40);
+  const record = assembleV4Row(solved, eventsFile, field, events, {
+    ...RUN(solved.growthSeconds),
+    peakResidentKiB: 0,
+    commit,
+    clean: true,
+    treeAtStart: { commit, clean: true },
+    treeAtEnd: { commit, clean: true },
+    growthSeconds: solved.growthSeconds,
+    fixedShapeSeconds: solved.fixedShapeSeconds,
+  });
+  const rowBytes = JSON.stringify(record);
+  return {
+    source: `synthetic/${row.id}.row.json`,
+    rowSha256: createHash("sha256").update(rowBytes).digest("hex"),
+    row: JSON.parse(rowBytes) as V4RowRecord,
+    field: { sha256, bytes: bytes.length, arrays: new Map(arrays.map((array) => [array.name, array.data])) },
+    events: { sha256: events.sha256, bytes: eventsBytes.length, record: JSON.parse(eventsBytes.toString("utf8")) as V4EventsFile },
+  };
+}
+
+describe("V4 table over a synthetic roster (items 5 to 8 and 10)", () => {
+  const roster = syntheticV4Roster();
+  const inputs = roster.cases.map((row) => produceV4(row));
+  const digest = (id: string) => ({ sha256: createHash("sha256").update(id).digest("hex"), bytes: 64 });
+  const equal = (ids: readonly string[]): RegressionInput => ({ committed: new Map(ids.map((id) => [id, digest(id)])), rerun: new Map(ids.map((id) => [id, { recorded: digest(id), file: digest(id) }])) });
+  const regression = { v1v3: equal(AXI_CASES.map((row) => row.id)), v1b: equal(V1B_CASES.map((row) => row.id)) };
+  const own = { commit: "d".repeat(40), clean: true };
+
+  it("assembles, every row scored with every check passing, recomputing measures, pairs and readings from the files", () => {
+    const table = assembleV4Table(inputs, regression, new Map(), own, roster);
+    expect(table.label).toBe(V4_LABEL);
+    expect(table.commit).toBe(own.commit);
+    expect(table.consumed.map((entry) => [entry.id, entry.rowSha256])).toEqual(inputs.map((input) => [input.row.id, input.rowSha256]));
+    for (const row of table.rows) {
+      expect(row.status, row.id).toBe("scored");
+      expect(row.checksPassed, `${row.id}: ${JSON.stringify(row.checks.filter((check) => !check.passed))}`).toBe(true);
+      expect(row.checks.map((check) => check.check), row.id).toEqual(roster.cases.find((entry) => entry.id === row.id)!.checks);
+      expect(row.states.map((state) => [state.name, state.timeS]), row.id).toEqual([["readout", 1.5], ["final", 3]]);
+      expect(row.solves!.completions, row.id).toBeGreaterThan(5);
+    }
+    // The four rows of an arm are one grid: every pair is zero, every order undefined.
+    expect(table.pairs.length).toBeGreaterThan(0);
+    for (const pair of table.pairs) expect(pair.pair, `${pair.family} ${pair.measure}`).toBe(0);
+    for (const order of table.orders) expect(order.order?.notComputed, `${order.family} ${order.measure}`).toBe("an increment is zero");
+    // The end-time volume is recomputed here from the published final state, written out.
+    const input = inputs[0] as V4RowInput;
+    const filled = input.field!.arrays.get("final.filled")!;
+    const fills = input.field!.arrays.get("final.fill")!;
+    const grid = harnessGrid({ cellSizeM: 4e-7, ...roster.cases[0]!.grid });
+    let half = 0;
+    for (let j = 0; j < grid.nz; j++) {
+      for (let i = 0; i < grid.nr; i++) {
+        const p = i + grid.nr * j;
+        const ring = Math.PI * (grid.re[i + 1]! ** 2 - grid.re[i]! ** 2) * (grid.ze[j + 1]! - grid.ze[j]!);
+        half += filled[p] === 1 ? ring : fills[p]! * ring;
+      }
+    }
+    const final = table.rows[0]!.states.find((state) => state.name === "final")!;
+    expect(Math.abs(final.shape.volumeM3 / (2 * half) - 1)).toBeLessThan(1e-13);
+    // D at 3 s is positive (the end face's corner fills first), every pair is zero: read and converged, the
+    // control passes, January as planned; F9 misses (no 5% between the next two), and so does S39.
+    expect(table.verdict.precondition.holds).toBe(true);
+    expect([table.verdict.read, table.verdict.converged, table.verdict.g4Reading, table.verdict.control.passes, table.verdict.january]).toEqual([true, true, "converged", true, "as planned"]);
+    expect(table.f9.outcome).toBe("miss");
+    const domainL = table.domain.measures.find((entry) => entry.timeS === 3 && entry.measure === "L")!;
+    expect(domainL.relative).toBe(Math.abs((domainL.row! - domainL.against!) / domainL.against!));
+    expect(table.forecasts.map((mark) => [mark.id, mark.outcome])).toEqual([["S39", "miss"], ["S43", domainL.relative! <= 0.001 ? "hit" : "miss"], ["S45", "hit"]]);
+    // The first v4t row's fixed-shape solve and its start check (check 5) are read.
+    const first = table.rows[0]!;
+    expect(first.readings!.fixedShapes).toHaveLength(1);
+    expect(first.readings!.fixedShapes[0]!.converged).toBe(true);
+    expect(first.startCheck!.relativeDifference!).toBeLessThan(1e-9);
+    expect(first.startCheck!.corner!.surfaceHarness).toBe(first.startCheck!.corner!.surfaceSolver);
+    expect(table.readings.fixedShape[0]!.sizes.map((size) => size.cellSizeM)).toEqual([4e-7, 2e-7]);
+    expect(table.regression.v1v3.equal + table.regression.v1b.equal).toBe(66);
+    expect(table.controlsExecutedBySuite).toHaveLength(3);
+  });
+
+  it("refuses a row whose files or records do not follow from each other, and fails check 12 on an edited run or class", () => {
+    const input = inputs[0] as V4RowInput;
+    const score = (edited: V4RowInput) => scoreV4Row(roster.cases[0]!, edited, new Map());
+    expect(score(input).status).toBe("scored");
+    // A recorded measure that does not follow from the published state.
+    const states = input.row.states.map((state, k) => (k === 1 ? { ...state, shape: { ...state.shape, halfLengthM: state.shape.halfLengthM * (1 + 2 ** -52) } } : state));
+    expect(score({ ...input, row: { ...input.row, states } }).refusal).toMatch(/final: the recorded measures do not follow from the published state/);
+    // An events file whose digest is not the row's.
+    expect(score({ ...input, events: { ...input.events!, sha256: "0".repeat(64) } }).refusal).toBe("its events file is not the one its row records");
+    // An event's measures edited: refused. An event's top-terrace runs edited: check 12 fails.
+    const events = input.events!.record.events;
+    const editMeasures = events.map((event, k) => (k === 3 ? { ...event, measures: event.measures.map((value, q) => (q === 0 ? value * 2 : value)) } : event));
+    expect(score({ ...input, events: { ...input.events!, record: { ...input.events!.record, events: editMeasures } } }).refusal).toMatch(/events file's measures do not follow/);
+    const editRuns = events.map((event, k) => (k === 1 ? { ...event, topRuns: event.topRuns.map((run) => [run[0]!, run[1]!, run[2]!, run[3]!, run[4]!, TERRACE_END_STEP]) } : event));
+    const runsEdited = score({ ...input, events: { ...input.events!, record: { ...input.events!.record, events: editRuns } } });
+    expect(runsEdited.status).toBe("scored");
+    const check12 = runsEdited.checks.find((check) => check.check === 12)!;
+    expect(check12.passed).toBe(false);
+    expect(check12.detail).toMatch(/top-terrace runs at \d+ solves .*: 1 disagree \(first solve 1:/);
+    // A published class edited at one boundary cell: check 12 fails on that state.
+    const finalClass = Float64Array.from(input.field!.arrays.get("final.class")!);
+    finalClass[finalClass.findIndex((value) => value === TERRACE_BASAL_UP)] = TERRACE_KINK;
+    const arrays = new Map(input.field!.arrays);
+    arrays.set("final.class", finalClass);
+    const classEdited = score({ ...input, field: { ...input.field!, arrays } });
+    expect(classEdited.checks.find((check) => check.check === 12)!.passed).toBe(false);
+    expect(classEdited.checks.find((check) => check.check === 12)!.detail).toMatch(/final: \d+ boundary cells, 1 class and 0 law disagreements/);
+    // A field file that is not the row's refuses the table.
+    expect(() => score({ ...input, field: { ...input.field!, sha256: "0".repeat(64) } })).toThrow(/field file is not the one its row records/);
   });
 });

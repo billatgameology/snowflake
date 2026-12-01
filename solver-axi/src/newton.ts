@@ -36,25 +36,45 @@
 //  - An iterate at which every crystal coefficient is zero (no uptake) has no relative measure: it is
 //    refused with an error, not a named failure. The registered starts never reach it.
 //
+// The top-terrace arm (WP4 V4 protocol, registered 2026-12-01, items 2 and 3) has a sibling entry
+// at the end of this module, solveTopTerrace, built from the pieces above (matrixUptake,
+// innerTargets, outerTestHolds, operatorFromCrystal, residualMeasures, solvePcgToTargets,
+// enclosedVaporCells) with V1b item 3's tests and limits unchanged; solveNewton is not changed.
+//
 // Pure module: no Node APIs.
 
 import {
+  cellClosure,
   facetCoefficient,
   facetLaw,
   jacobianCoefficient,
   surfaceValue,
+  topTerraceLaws,
   validateArm,
   type AxiFacetLaw,
   type AxiPhysics,
+  type AxiTopTerraceArm,
+  type AxiTopTerraceLaws,
   type AxiUniformFacetArm,
 } from "./kinetics.ts";
+import type { AxiGrid } from "./grid.ts";
 import {
+  assembleCrystalGeometry,
   crystalConductances,
   enclosedVaporCells,
   operatorFromCrystal,
   type AxiCrystalGeometry,
   type AxiOperator,
+  type AxiOuter,
 } from "./operator.ts";
+import {
+  TERRACE_LAW_BASAL,
+  TERRACE_LAW_ONE,
+  TERRACE_LAW_PRISM,
+  classifyTerraces,
+  terraceAreaFactors,
+  type TerraceClassification,
+} from "./terrace.ts";
 import {
   AXI_BALANCE_LIMIT,
   AXI_PCG_ITERATION_LIMIT_FAILURE,
@@ -309,6 +329,260 @@ export function solveNewton(problem: NewtonProblem, start: Float64Array, options
     u = inner.x;
     closure = facetClosure(problem, u);
     picard = picardOperator(problem, closure);
+    measures = residualMeasures(picard, u);
+    outerMeasures.push(measures.relativeScaledResidual);
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// The top-terrace arm's sibling entry (WP4 V4 protocol, registered 2026-12-01, items 2 and 3).
+//
+// Each boundary cell has the law of terrace.ts's classification: a top-terrace cell V1b item 2's
+// closure with its facet's M1 law and F = 1, every other boundary cell coefficient one with the
+// window F (kinetics.ts, cellClosure). A coefficient-one cell's Jacobian coefficient is its own
+// conductance (V4 item 3, "Convexity"). V1b item 3 applies with its tests and limits unchanged:
+// the outer test 1e-11 with the flux-form balance 1e-9 (outerTestHolds), the inner targets
+// max(1e-12, 1e-3 m) and max(1e-9, 1e-3 bal) U (innerTargets), full steps, 50 Newton steps, 20,000
+// inner iterations, the named failures and the enclosed-vapor refusal.
+//
+// The inner sum target's floor is this entry's one parameter (V4 item 3, "Contingency, registered
+// now"): V1b's 1e-9 by default, or the registered remedy 0.5e-9, max(0.5e-9, 1e-3 bal) U, which a
+// dated plan entry applies only after a top-terrace failure with the registered signature. No other
+// value is accepted, and the outer test and every limit stay as they are.
+
+/** The registered remedy's inner sum floor (V4 item 3, "Contingency, registered now"). */
+export const AXI_TOP_TERRACE_REMEDY_BALANCE_FLOOR = 0.5e-9;
+
+/** A top-terrace problem: the crystal's geometry under the rule, its classification and the two laws. */
+export interface TopTerraceProblem {
+  /** The crystal's geometry with base.areaFactor the rule's F: one on top terraces, the window F elsewhere. */
+  readonly geometry: AxiCrystalGeometry;
+  /** The window F of every cell before the top-terrace reset (assembleCrystalGeometry's own). */
+  readonly windowAreaFactor: Float64Array;
+  readonly physics: AxiPhysics;
+  readonly arm: AxiTopTerraceArm;
+  readonly laws: AxiTopTerraceLaws;
+  /** terrace.ts's classification of the occupancy; its law per cell is the closure's. */
+  readonly classification: TerraceClassification;
+}
+
+/**
+ * Build the top-terrace problem of an occupancy: the crystal's geometry (faces, areas, the window
+ * F), terrace.ts's classification, F = 1 on its top terraces, and the M1 laws at T. Called before
+ * every solve, so the classes, faces and area factors follow every completion (V4 item 2).
+ */
+export function topTerraceProblem(
+  grid: AxiGrid,
+  filled: Uint8Array,
+  physics: AxiPhysics,
+  outer: AxiOuter,
+  sigmaInfinity: number,
+  arm: AxiTopTerraceArm,
+  tempC: number,
+): TopTerraceProblem {
+  validateArm(arm);
+  if (arm.kind !== "top-terrace") throw new Error("solver-axi Newton: a top-terrace problem needs the top-terrace arm");
+  const geometry = assembleCrystalGeometry(grid, filled, physics, outer, sigmaInfinity);
+  const classification = classifyTerraces(grid, filled);
+  const areaFactor = terraceAreaFactors(classification, geometry.base.areaFactor);
+  return {
+    geometry: { ...geometry, base: { ...geometry.base, areaFactor } },
+    windowAreaFactor: geometry.base.areaFactor,
+    physics,
+    arm,
+    laws: topTerraceLaws(arm, tempC),
+    classification,
+  };
+}
+
+function requireTopTerrace(problem: TopTerraceProblem): void {
+  validateArm(problem.arm);
+  if (problem.arm.kind !== "top-terrace") throw new Error("solver-axi Newton: the sibling entry solves only the top-terrace arm");
+  const { geometry, classification } = problem;
+  if (classification.law.length !== geometry.base.n || problem.windowAreaFactor.length !== geometry.base.n) {
+    throw new Error("solver-axi Newton: the classification does not match the operator");
+  }
+  if (problem.laws.basal.facet !== "basal" || problem.laws.prism.facet !== "prism") {
+    throw new Error("solver-axi Newton: the top-terrace laws are not the basal and prism laws");
+  }
+  if (problem.laws.basal.set !== problem.arm.set || problem.laws.prism.set !== problem.arm.set) {
+    throw new Error("solver-axi Newton: the prepared laws do not match the arm's set");
+  }
+}
+
+/** The top-terrace closure at field `u`, cell by cell over the boundary cells in index order. */
+export function topTerraceClosure(problem: TopTerraceProblem, u: Float64Array): FacetClosure {
+  const { geometry, physics, laws, classification } = problem;
+  const { base, halfWidthM } = geometry;
+  if (u.length !== base.n) throw new Error("solver-axi Newton: field does not match the operator");
+  const surface = new Float64Array(base.n);
+  const coefficient = new Float64Array(base.n);
+  const derivative = new Float64Array(base.n);
+  for (const p of geometry.boundaryCells) {
+    const code = classification.law[p] as number;
+    let law: AxiFacetLaw | null;
+    if (code === TERRACE_LAW_ONE) law = null;
+    else if (code === TERRACE_LAW_BASAL) law = laws.basal;
+    else if (code === TERRACE_LAW_PRISM) law = laws.prism;
+    else throw new Error(`solver-axi Newton: unknown law ${String(code)} at cell ${p}`);
+    const sigmaP = (u[p] as number) + base.sigmaInfinity;
+    const cell = cellClosure(law, sigmaP, base.areaFactor[p] as number, halfWidthM, physics.kineticLengthM);
+    surface[p] = cell.surface;
+    coefficient[p] = cell.coefficient;
+    derivative[p] = cell.derivative;
+  }
+  return {
+    surface,
+    coefficient,
+    derivative,
+    conductance: crystalConductances(geometry, physics, coefficient),
+    jacobian: crystalConductances(geometry, physics, derivative),
+  };
+}
+
+/** A_G, b_G = -G sigma_inf at the top-terrace closure's field. */
+export function topTerracePicardOperator(problem: TopTerraceProblem, closure: FacetClosure): AxiOperator {
+  return operatorFromCrystal(problem.geometry, problem.arm, closure.conductance, null);
+}
+
+/** The Newton system T + diag J, right side J_P u_P - Q_P(u) on boundary cells (as newtonSystem). */
+export function topTerraceNewtonSystem(problem: TopTerraceProblem, closure: FacetClosure, u: Float64Array): AxiOperator {
+  const { geometry } = problem;
+  const sigmaInfinity = geometry.base.sigmaInfinity;
+  const rhs = new Float64Array(geometry.base.n);
+  for (const p of geometry.boundaryCells) {
+    const value = u[p] as number;
+    rhs[p] = (closure.jacobian[p] as number) * value - (closure.conductance[p] as number) * (value + sigmaInfinity);
+  }
+  return operatorFromCrystal(geometry, problem.arm, closure.jacobian, rhs);
+}
+
+/** V1b's floor or the registered remedy; anything else is refused. */
+export function topTerraceBalanceFloor(floor: number | undefined): number {
+  if (floor === undefined || floor === AXI_INNER_BALANCE_FLOOR) return AXI_INNER_BALANCE_FLOOR;
+  if (floor === AXI_TOP_TERRACE_REMEDY_BALANCE_FLOOR) return AXI_TOP_TERRACE_REMEDY_BALANCE_FLOOR;
+  throw new Error(
+    `solver-axi Newton: the inner sum floor is V1b's ${String(AXI_INNER_BALANCE_FLOOR)} or the registered remedy ` +
+      `${String(AXI_TOP_TERRACE_REMEDY_BALANCE_FLOOR)}, not ${String(floor)}`,
+  );
+}
+
+/** The inner targets: innerTargets itself at V1b's floor; at the remedy only the sum target's floor differs. */
+export function topTerraceInnerTargets(
+  picard: AxiOperator,
+  measures: ResidualMeasures,
+  matrixUptakeAtU: number,
+  balanceFloor: number,
+): PcgTargets {
+  const targets = innerTargets(picard, measures, matrixUptakeAtU);
+  if (topTerraceBalanceFloor(balanceFloor) === AXI_INNER_BALANCE_FLOOR) return targets;
+  return { ...targets, sumTarget: Math.max(balanceFloor, AXI_INNER_FORCING * measures.balance) * matrixUptakeAtU };
+}
+
+export interface TopTerraceNewtonOptions extends NewtonOptions {
+  /** V1b's 1e-9 (the default) or the registered remedy 0.5e-9 (V4 item 3); never a command-line flag. */
+  readonly innerBalanceFloor?: number;
+}
+
+export interface TopTerraceNewtonResult extends ResidualMeasures {
+  readonly method: "newton";
+  readonly arm: AxiTopTerraceArm;
+  /** The final field (the converged one, or the last accepted iterate on a failure). */
+  readonly u: Float64Array;
+  readonly converged: boolean;
+  readonly failure: AxiNewtonFailure | null;
+  readonly newtonSteps: number;
+  readonly steps: readonly NewtonStepRecord[];
+  readonly iterations: number;
+  readonly restarts: number;
+  readonly outerMeasures: readonly number[];
+  /** A_G, b_G at the final field; its areaFactor is the rule's F. */
+  readonly operator: AxiOperator;
+  /** s_P, the coefficient and phi' (one on coefficient-one cells) at the final field; zero off the boundary cells. */
+  readonly surface: Float64Array;
+  readonly coefficient: Float64Array;
+  readonly enclosedVaporCells: number;
+  /** The classification the solve used, and the inner sum floor it ran with. */
+  readonly classification: TerraceClassification;
+  readonly innerBalanceFloor: number;
+}
+
+/** Solve the top-terrace steady field from `start` by Newton (V4 item 3). Filled cells must start at zero. */
+export function solveTopTerrace(
+  problem: TopTerraceProblem,
+  start: Float64Array,
+  options: TopTerraceNewtonOptions = {},
+): TopTerraceNewtonResult {
+  requireTopTerrace(problem);
+  const maxSteps = options.maxSteps ?? AXI_NEWTON_MAX_STEPS;
+  const maxInnerIterations = options.maxInnerIterations ?? AXI_PCG_MAX_ITERATIONS;
+  const balanceFloor = topTerraceBalanceFloor(options.innerBalanceFloor);
+  const base = problem.geometry.base;
+  const n = base.n;
+  if (start.length !== n) throw new Error("solver-axi Newton: start field does not match the operator");
+  let u: Float64Array = Float64Array.from(start);
+  for (let p = 0; p < n; p++) {
+    if (!Number.isFinite(u[p] as number)) throw new Error("solver-axi Newton: start field is not finite");
+    if (base.active[p] !== 1 && u[p] !== 0) throw new Error("solver-axi Newton: a filled cell must start at zero");
+  }
+  const enclosed = enclosedVaporCells(base);
+  let closure = topTerraceClosure(problem, u);
+  let picard = topTerracePicardOperator(problem, closure);
+  let measures = residualMeasures(picard, u);
+  const steps: NewtonStepRecord[] = [];
+  const outerMeasures: number[] = [measures.relativeScaledResidual];
+  let iterations = 0;
+  let restarts = 0;
+  const finish = (converged: boolean, failure: AxiNewtonFailure | null): TopTerraceNewtonResult => ({
+    ...measures,
+    method: "newton",
+    arm: problem.arm,
+    u,
+    converged,
+    failure,
+    newtonSteps: steps.length,
+    steps,
+    iterations,
+    restarts,
+    outerMeasures,
+    operator: picard,
+    surface: closure.surface,
+    coefficient: closure.coefficient,
+    enclosedVaporCells: enclosed,
+    classification: problem.classification,
+    innerBalanceFloor: balanceFloor,
+  });
+
+  // Refused before it starts: there J and G vanish as the vapor depletes and the matrix turns singular.
+  if (enclosed > 0) return finish(false, AXI_ENCLOSED_VAPOR_FAILURE);
+  for (;;) {
+    const uptake = matrixUptake(picard, u);
+    if (!(measures.scaledRhsNorm > 0) || !(uptake > 0)) {
+      throw new Error("solver-axi Newton: no crystal face takes up vapor at this iterate (every coefficient is zero)");
+    }
+    if (outerTestHolds(measures)) return finish(true, null);
+    if (steps.length >= maxSteps) return finish(false, AXI_NEWTON_STEP_LIMIT_FAILURE);
+    const system = topTerraceNewtonSystem(problem, closure, u);
+    const targets = topTerraceInnerTargets(picard, measures, uptake, balanceFloor);
+    const inner = solvePcgToTargets(system, u, targets, maxInnerIterations);
+    iterations += inner.iterations;
+    restarts += inner.restarts;
+    steps.push({
+      outerMeasure: measures.relativeScaledResidual,
+      balance: measures.balance,
+      uptakeHalf: measures.uptake,
+      scaledTarget: targets.scaledTarget,
+      sumTarget: targets.sumTarget,
+      innerConverged: inner.converged,
+      innerIterations: inner.iterations,
+      innerRestarts: inner.restarts,
+      innerScaledResidualNorm: inner.scaledResidualNorm,
+      innerResidualSum: inner.residualSum,
+    });
+    if (!inner.converged) return finish(false, AXI_PCG_ITERATION_LIMIT_FAILURE);
+    u = inner.x;
+    closure = topTerraceClosure(problem, u);
+    picard = topTerracePicardOperator(problem, closure);
     measures = residualMeasures(picard, u);
     outerMeasures.push(measures.relativeScaledResidual);
   }

@@ -19,6 +19,17 @@
 // the V1b table's row function: its V1b reference (references.ts) and its check 3, whose closure copy
 // (checks.ts: core's alphaHK, its own bisection) imports only types from solver-axi, so the
 // replacement reaches the solver and not the copy.
+// WP4 V4 protocol (registered 2026-12-01) item 8 adds three, by module replacement of terrace.ts on
+// v4t-0p4 grown to 8 s (its crystal is stepped; on the start cylinder every run is a top terrace, so
+// a control there would show nothing). newton.ts builds every top-terrace problem with terrace.ts's
+// classifyTerraces and terraceAreaFactors, so the replacements reach the solver; the harness's
+// classifier and closure copy (checks.ts) import nothing from solver-axi at run time:
+//   - every terrace a top terrace: must fail checks 3 and 12; check 2 sees it too;
+//   - a down-step read as a step (an end whose supporting layer stops, read as a step when ice lies
+//     one cell lower beyond it): must fail checks 3 and 12 and terrace.test.ts's down-step shape;
+//   - an area factor not reset to one on top terraces: must fail checks 3 and 7; check 2 sees it too.
+// Each first runs unmutated on the same row and passes every check it is then shown to fail, and each
+// reports how many boundary cells its mutation changed at the checked states (void at zero).
 
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
@@ -29,7 +40,55 @@ const mutation = vi.hoisted(() => ({
   dropHalfWidth: false,
   dropKinkFace: false,
   cellValueClosure: false,
+  everyTerraceTop: false,
+  downStepAsStep: false,
+  areaFactorNotReset: false,
 }));
+
+vi.mock("../src/terrace.ts", async (importOriginal) => {
+  const original = await importOriginal<typeof import("../src/terrace.ts")>();
+  return {
+    ...original,
+    classifyTerraces: (...args: Parameters<typeof original.classifyTerraces>): ReturnType<typeof original.classifyTerraces> => {
+      const result = original.classifyTerraces(...args);
+      const [grid, filled] = args;
+      if (mutation.everyTerraceTop) {
+        // Every run a top terrace, whatever its ends.
+        const runs = result.runs.map((run) => ({ ...run, top: true }));
+        return { ...result, runs, ...original.terraceLaws(grid, result.cellClass, runs) };
+      }
+      if (mutation.downStepAsStep) {
+        // An outside edge read as a step when ice lies one cell lower beyond it: one cell further from
+        // the run than its supporting layer (row j - 2 for basal-up, j + 2 for basal-down, column i - 2
+        // for prism-out, i + 2 for prism-in).
+        const { nr, nz } = grid;
+        const ice = (i: number, j: number): boolean => i >= 0 && j >= 0 && i < nr && j < nz && filled[i + nr * j] === 1;
+        const lower = (run: (typeof result.runs)[number], k: number): boolean => {
+          switch (run.kind) {
+            case original.TERRACE_BASAL_UP:
+              return ice(k, run.line - 2);
+            case original.TERRACE_BASAL_DOWN:
+              return ice(k, run.line + 2);
+            case original.TERRACE_PRISM_OUT:
+              return ice(run.line - 2, k);
+            default:
+              return ice(run.line + 2, k);
+          }
+        };
+        const runs = result.runs.map((run) => {
+          const firstEnd = run.firstEnd === original.TERRACE_END_EDGE && lower(run, run.first - 1) ? original.TERRACE_END_STEP : run.firstEnd;
+          const lastEnd = run.lastEnd === original.TERRACE_END_EDGE && lower(run, run.last + 1) ? original.TERRACE_END_STEP : run.lastEnd;
+          return { ...run, firstEnd, lastEnd, top: firstEnd !== original.TERRACE_END_STEP && lastEnd !== original.TERRACE_END_STEP };
+        });
+        return { ...result, runs, ...original.terraceLaws(grid, result.cellClass, runs) };
+      }
+      return result;
+    },
+    // The window F kept on top terraces.
+    terraceAreaFactors: (...args: Parameters<typeof original.terraceAreaFactors>): Float64Array =>
+      mutation.areaFactorNotReset ? Float64Array.from(args[1]) : original.terraceAreaFactors(...args),
+  };
+});
 
 vi.mock("../src/rings.ts", async (importOriginal) => {
   const original = await importOriginal<typeof import("../src/rings.ts")>();
@@ -87,22 +146,32 @@ import {
   harnessPhysics,
   harnessResidual,
 } from "../../verification/axisymmetric/checks.ts";
-import { AXI_LABEL, AXI_ROSTER, axiCase, v1bCase } from "../../verification/axisymmetric/cases.ts";
+import { AXI_LABEL, AXI_ROSTER, axiCase, v1bCase, v4Case } from "../../verification/axisymmetric/cases.ts";
 import {
   assembleSteadyRow,
   assembleV1bSteadyRow,
+  assembleV4Row,
   fieldArrays,
   registeredWalkSettings,
   scoreSteadyRow,
   scoreV1bSteadyRow,
+  scoreV4Row,
   solveSteadyCase,
   solveV1bSteadyCase,
+  solveV4Case,
   v1bFieldArrays,
+  v4EventsFile,
+  v4FieldArrays,
   type AxiTableRow,
   type AxiWalkRecord,
   type V1bSteadyRow,
   type V1bTableRow,
+  type V4EventsFile,
+  type V4RowRecord,
+  type V4TableRow,
 } from "../../verification/axisymmetric/table.ts";
+import { TERRACE_BASAL_UP, TERRACE_END_STEP, TERRACE_NONE, areaFactors, classifyTerraces, type makeAxiGrid } from "../src/index.ts";
+import { SHAPES, occupancyOf, runOf } from "./terrace-shapes.ts";
 
 /** Placeholder walk records: the controls read errors and checks, not the walk. */
 const NO_ESTIMATE = { value: Number.NaN, standardError: Number.NaN, walkers: 0 };
@@ -365,5 +434,221 @@ describe("solver-axi V1b negative controls (WP4 V1b protocol item 8)", () => {
     // Probe summary.txt, static, 8 cells basal: -0.1960%.
     expect(Math.abs(100 * (result.scored.error as number) - -0.196)).toBeLessThan(0.1);
     expect(copyOuterMeasure(result)).toBeLessThanOrEqual(1e-11);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// V4 controls (WP4 V4 protocol, registered 2026-12-01, item 8), on v4t-0p4 grown to 8 s through the
+// harness's V4 producer and scored with the V4 table's row function (checks 2, 3, 7 and 12 with the
+// harness's own classifier and closure copy). v4t-0p4 is probe-known; no held-out row runs here.
+
+interface ScoredV4 {
+  readonly row: V4RowRecord;
+  readonly scored: V4TableRow;
+  readonly arrays: ReadonlyMap<string, Float64Array>;
+  readonly grid: ReturnType<typeof makeAxiGrid>;
+}
+
+/** v4t-0p4 through the V4 producer (solveV4Case, the field and events files, the row record) and the table's scoreV4Row. */
+function scoreV4tRow(): ScoredV4 {
+  const registered = v4Case("v4t-0p4");
+  if (registered.heldOut) throw new Error("v4t-0p4 is held out");
+  const solved = solveV4Case(registered);
+  const arrays = v4FieldArrays(solved);
+  const count = arrays.reduce((sum, array) => sum + array.data.length, 0);
+  const bytes = Buffer.alloc(8 * count);
+  let offset = 0;
+  for (const { data } of arrays) {
+    for (const value of data) {
+      bytes.writeDoubleLE(value, offset);
+      offset += 8;
+    }
+  }
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const eventsFile = v4EventsFile(solved);
+  const eventsBytes = Buffer.from(JSON.stringify(eventsFile), "utf8");
+  const eventsSha256 = createHash("sha256").update(eventsBytes).digest("hex");
+  const commit = "0".repeat(40);
+  const row = assembleV4Row(
+    solved,
+    eventsFile,
+    { file: "v4t-0p4.field.f64", bytes: bytes.length, sha256, layout: arrays.map((array) => ({ name: array.name, length: array.data.length })) },
+    { file: "v4t-0p4.events.json", bytes: eventsBytes.length, sha256: eventsSha256 },
+    {
+      command: "negative-controls.test.ts",
+      node: process.version,
+      host: { platform: process.platform, arch: process.arch, cpuModel: "test" },
+      startedAt: "",
+      finishedAt: "",
+      wallSeconds: solved.growthSeconds,
+      peakResidentKiB: 0,
+      commit,
+      clean: true,
+      treeAtStart: { commit, clean: true },
+      treeAtEnd: { commit, clean: true },
+      growthSeconds: solved.growthSeconds,
+      fixedShapeSeconds: solved.fixedShapeSeconds,
+    },
+  );
+  const recordRow = JSON.parse(JSON.stringify(row)) as V4RowRecord;
+  const fieldMap = new Map(arrays.map((array) => [array.name, array.data]));
+  const scored = scoreV4Row(
+    registered,
+    {
+      source: "negative-controls.test.ts",
+      rowSha256: "",
+      row: recordRow,
+      field: { sha256, bytes: bytes.length, arrays: fieldMap },
+      events: { sha256: eventsSha256, bytes: eventsBytes.length, record: JSON.parse(eventsBytes.toString("utf8")) as V4EventsFile },
+    },
+    new Map(),
+  );
+  return { row: recordRow, scored, arrays: fieldMap, grid: solved.grid };
+}
+
+function v4Check(row: V4TableRow, number: number): { readonly passed: boolean; readonly value: number | null; readonly detail: string } {
+  const found = row.checks.find((entry) => entry.check === number);
+  if (found === undefined) throw new Error(`${row.id} has no check ${number}`);
+  return found;
+}
+
+/** The published states' occupancies: the checked states of item 8. */
+function checkedStates(result: ScoredV4): Array<{ readonly name: string; readonly filled: Uint8Array }> {
+  return result.row.states.map((state) => ({ name: state.name, filled: Uint8Array.from(result.arrays.get(`${state.name}.filled`) as Float64Array) }));
+}
+
+/** Boundary cells whose class or law the active classifier mutation changes, at each checked state. */
+function cellsChangedByClassifier(result: ScoredV4, flag: "everyTerraceTop" | "downStepAsStep"): number[] {
+  return checkedStates(result).map(({ filled }) => {
+    mutation[flag] = false;
+    const registered = classifyTerraces(result.grid, filled);
+    mutation[flag] = true;
+    const mutated = classifyTerraces(result.grid, filled);
+    let changed = 0;
+    for (let p = 0; p < filled.length; p++) {
+      if (registered.cellClass[p] === TERRACE_NONE) continue;
+      if (registered.law[p] !== mutated.law[p] || registered.topTerrace[p] !== mutated.topTerrace[p]) changed++;
+    }
+    return changed;
+  });
+}
+
+/** Top-terrace cells whose window F is not one, at each checked state: the cells the area-factor mutation changes. */
+function cellsChangedByAreaFactor(result: ScoredV4): Array<{ readonly topTerraceCells: number; readonly windowNotOne: number; readonly largest: number }> {
+  return checkedStates(result).map(({ filled }) => {
+    const classification = classifyTerraces(result.grid, filled);
+    const window = areaFactors(result.grid, filled, { side: false, top: false });
+    let topTerraceCells = 0;
+    let windowNotOne = 0;
+    let largest = 1;
+    for (let p = 0; p < filled.length; p++) {
+      if (classification.topTerrace[p] !== 1) continue;
+      topTerraceCells++;
+      if ((window[p] as number) !== 1) {
+        windowNotOne++;
+        largest = Math.max(largest, window[p] as number);
+      }
+    }
+    return { topTerraceCells, windowNotOne, largest };
+  });
+}
+
+describe("solver-axi V4 negative controls (WP4 V4 protocol item 8)", () => {
+  it("the registered solver passes every check on v4t-0p4 at 8 s, equal to the probe, its final state stepped", () => {
+    const result = scoreV4tRow();
+    expect(result.scored.status).toBe("scored");
+    expect(result.scored.checksPassed, JSON.stringify(result.scored.checks.filter((check) => !check.passed))).toBe(true);
+    for (const number of [2, 3, 7, 12]) expect(v4Check(result.scored, number).passed, `check ${number}`).toBe(true);
+    // The probe's v4t at 0.4 um at 8 s (probe/runs/h0.4-s1-t8-K1.json): L, R0, D and V bit for bit.
+    const final = result.scored.states.find((state) => state.name === "final")!;
+    expect([final.shape.halfLengthM, final.shape.equatorRadiusM, final.shape.hollowDepthM, final.shape.volumeM3]).toEqual([
+      5.9435950757330225e-6, 2.951378230607899e-6, 1.02355641290628e-6, 3.209200275806453e-16,
+    ]);
+    // drafter/revise-checks/top-terrace-window-f.log: on the probe's 8 s state 6 of the 18 top-terrace
+    // cells have a window F other than one (largest 1.3416), and a basal-up run's end is a down-step.
+    const finalCells = cellsChangedByAreaFactor(result)[1]!;
+    expect([finalCells.topTerraceCells, finalCells.windowNotOne]).toEqual([18, 6]);
+    expect(finalCells.largest).toBeCloseTo(1.3416, 4);
+    expect(cellsChangedByClassifier(result, "downStepAsStep")[1]).toBeGreaterThan(0);
+    mutation.downStepAsStep = false;
+  });
+
+  it("FAILS checks 3 and 12, and check 2 sees it, with a classifier that makes every terrace a top terrace", () => {
+    mutation.everyTerraceTop = true;
+    try {
+      const result = scoreV4tRow();
+      const changed = cellsChangedByClassifier(result, "everyTerraceTop");
+      // The mutation acts at the checked states (void at zero).
+      console.log(`V4 control, every terrace a top terrace: boundary cells changed at the readout and final states ${JSON.stringify(changed)}`);
+      expect(changed.reduce((sum, count) => sum + count, 0), `cells changed at the readout and final states: ${changed.join(", ")}`).toBeGreaterThan(0);
+      // Counted when this control was written: 2 boundary cells at 4 s, none at 8 s. The mutated run grows
+      // its own crystal, not the probe's stepped one, and every run of its 8 s crystal is a top terrace
+      // under the registered rule too. The control is not void (2 in all); the results page quotes 2 at
+      // 4 s and 0 at 8 s.
+      expect(changed).toEqual([2, 0]);
+      expect(result.scored.status).toBe("scored");
+      console.log(`  checks: ${result.scored.checks.map((check) => `${check.check} ${check.passed ? "passes" : "FAILS"} (${String(check.value)})`).join("; ")}`);
+      expect(v4Check(result.scored, 3).passed).toBe(false);
+      expect(v4Check(result.scored, 12).passed).toBe(false);
+      expect(v4Check(result.scored, 2).passed).toBe(false);
+      expect(result.scored.checksPassed).toBe(false);
+    } finally {
+      mutation.everyTerraceTop = false;
+    }
+  });
+
+  it("FAILS checks 3 and 12, and the down-step shape, with a classifier that reads a down-step as a step", () => {
+    // terrace.test.ts's down-step shape: the upper terrace's last end is an outside edge with ice one cell lower.
+    const shape = SHAPES.find((entry) => entry.name === "down-step")!;
+    const { nr, nz, filled } = occupancyOf(shape);
+    expect(classifyTerraces({ nr, nz }, filled).runs.map((run) => ({ ...run }))).toEqual(shape.runs.map(runOf));
+    mutation.downStepAsStep = true;
+    try {
+      const mutatedShape = classifyTerraces({ nr, nz }, filled);
+      expect(mutatedShape.runs.map((run) => ({ ...run }))).not.toEqual(shape.runs.map(runOf));
+      expect(mutatedShape.runs.find((run) => run.line === 4 && run.kind === TERRACE_BASAL_UP)).toMatchObject({ lastEnd: TERRACE_END_STEP, top: false });
+      const result = scoreV4tRow();
+      const changed = cellsChangedByClassifier(result, "downStepAsStep");
+      console.log(`V4 control, a down-step read as a step: boundary cells changed at the readout and final states ${JSON.stringify(changed)}`);
+      expect(changed.reduce((sum, count) => sum + count, 0), `cells changed at the readout and final states: ${changed.join(", ")}`).toBeGreaterThan(0);
+      // Counted when this control was written: 13 boundary cells at 4 s and 5 at 8 s.
+      expect(changed).toEqual([13, 5]);
+      expect(result.scored.status).toBe("scored");
+      console.log(`  checks: ${result.scored.checks.map((check) => `${check.check} ${check.passed ? "passes" : "FAILS"} (${String(check.value)})`).join("; ")}`);
+      expect(v4Check(result.scored, 3).passed).toBe(false);
+      expect(v4Check(result.scored, 12).passed).toBe(false);
+      expect(result.scored.checksPassed).toBe(false);
+    } finally {
+      mutation.downStepAsStep = false;
+    }
+  });
+
+  it("FAILS checks 3 and 7, and check 2 sees it, with an area factor not reset to one on top terraces", () => {
+    mutation.areaFactorNotReset = true;
+    try {
+      const result = scoreV4tRow();
+      const changed = cellsChangedByAreaFactor(result);
+      console.log(`V4 control, F not reset on top terraces: top-terrace cells with a window F other than one at the readout and final states ${JSON.stringify(changed)}`);
+      expect(changed.reduce((sum, count) => sum + count.windowNotOne, 0), `top-terrace cells with a window F other than one: ${JSON.stringify(changed)}`).toBeGreaterThan(0);
+      // Counted when this control was written: 5 of 15 top-terrace cells at 4 s and 6 of 18 at 8 s (the drafter counted 5 and 6 on the probe's states).
+      expect(changed.map((count) => [count.windowNotOne, count.topTerraceCells])).toEqual([[5, 15], [6, 18]]);
+      expect(result.scored.status).toBe("scored");
+      console.log(`  checks: ${result.scored.checks.map((check) => `${check.check} ${check.passed ? "passes" : "FAILS"} (${String(check.value)})`).join("; ")}`);
+      expect(v4Check(result.scored, 3).passed).toBe(false);
+      expect(v4Check(result.scored, 7).passed).toBe(false);
+      expect(v4Check(result.scored, 2).passed).toBe(false);
+      // The classification is the registered one: check 12 holds.
+      expect(v4Check(result.scored, 12).passed).toBe(true);
+      expect(result.scored.checksPassed).toBe(false);
+    } finally {
+      mutation.areaFactorNotReset = false;
+    }
+  });
+
+  it("restores the registered V4 solver after the mutations", () => {
+    const result = scoreV4tRow();
+    expect(result.scored.checksPassed).toBe(true);
+    // The probe's L, R0, D and V at 4 s and 8 s, bit for bit (the roster's constants).
+    expect(result.scored.probe!.values.map((value) => value.equal)).toEqual(Array.from({ length: 8 }, () => true));
   });
 });

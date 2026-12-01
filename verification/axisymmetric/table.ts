@@ -17,11 +17,15 @@
 // no Node APIs.
 
 import {
+  axiPhysics,
   fillByCentre,
   growCrystal,
+  growToTime,
   isKinkMask,
   makeAxiGrid,
   solveSteady,
+  solveTopTerrace,
+  topTerraceProblem,
   type AxiArm,
   type AxiFacet,
   type AxiGrid,
@@ -33,6 +37,9 @@ import {
   type SteadyResult,
   type SteadySolve,
   type SteadyStart,
+  type TimedGrowthResult,
+  type TimedGrowthState,
+  type TopTerraceNewtonResult,
 } from "@vcc/solver-axi";
 import {
   AXI_CASES,
@@ -45,10 +52,19 @@ import {
   AXI_WALK_ENCLOSURE_FACTOR,
   AXI_WALK_SETTINGS,
   GROWTH_END_FACTOR,
+  V1B_CASES,
   V1B_CLAIM_BOUNDARY,
   V1B_LABEL,
   V1B_ROSTER,
+  V4_CLAIM_BOUNDARY,
+  V4_LABEL,
+  V4_PRESSURE_PA,
+  V4_PROBE_DIAGNOSE_RELATIVE,
+  V4_ROSTER,
+  V4_SIGMA_INFINITY,
+  V4_TEMP_C,
   v1bConstantArm,
+  v4WholeCells,
   type AxiCase,
   type AxiForecast,
   type AxiNominalBody,
@@ -59,14 +75,22 @@ import {
   type V1bFamily,
   type V1bForecast,
   type V1bRoster,
+  type V4Case,
+  type V4Forecast,
+  type V4Measure,
+  type V4Roster,
+  type V4ScratchRun,
 } from "./cases.ts";
 import {
   BALANCE_LIMIT,
   CYLINDER_PROFILE_LIMIT,
   PLATES_PROFILE_LIMIT,
+  SCALED_RESIDUAL_LIMIT,
   V1B_OUTER_LIMIT,
   check10References,
   check11Regression,
+  check12Terraces,
+  check13CoreMargin,
   check1Geometry,
   check2Matrix,
   check3Convergence,
@@ -76,23 +100,57 @@ import {
   check5Starts,
   check6Profile,
   check7AreaFactor,
+  check7TopTerraceAreaFactor,
   check8Growth,
+  check8TimedGrowth,
+  harnessClassAgreement,
+  harnessClassifyTerraces,
   harnessFluxTotals,
   harnessGrid,
   harnessLedger,
   harnessOccupancy,
   harnessOperator,
   harnessPhysics,
+  harnessRimTop,
+  harnessTimedLedger,
+  harnessTopRunCodes,
+  harnessTopTerraceOperator,
   type CheckResult,
   type HarnessGrid,
   type HarnessOperator,
+  type HarnessTerraceClassification,
+  type HarnessTopTerraceOperator,
   type LedgerEvent,
   type LedgerReading,
   type ReferenceRootInput,
   type RegressionInput,
   type RegressionReading,
   type SolverArrays,
+  type TimedLedgerEvent,
+  type TimedLedgerState,
 } from "./checks.ts";
+import {
+  V4LawSwitchCounter,
+  V4_PAIR_MEASURES,
+  v4CoreMargin,
+  v4DiffersAtLeast,
+  v4DiffersUnder,
+  v4Increment,
+  v4MeasureValue,
+  v4ObservedOrder,
+  v4Pair,
+  v4RimTopWindow,
+  v4Shape,
+  v4ShapeProfile,
+  type MeasureGrid,
+  type V4CoreMargin,
+  type V4LawSwitches,
+  type V4ObservedOrder,
+  type V4RimTopSample,
+  type V4RimTopWindow,
+  type V4Shape,
+  type V4ShapeProfile,
+} from "./measures.ts";
 import {
   cylinderPerLength,
   cylinderProfileSigma,
@@ -3314,5 +3372,2109 @@ export function assembleV1bTable(
     },
     firstOrderCoefficients: v1bFirstOrderCoefficients(scored, roster),
     forecasts: roster.forecasts.map((forecast) => markV1bForecast(forecast, scored)),
+  };
+}
+
+// =============================================================================================
+// V4 (WP4 V4 protocol, registered 2026-12-01 before any V4 code; items 1 and 4 to 10). The
+// producer grows a row by solver-axi's growToTime to the end time with its readout, solves the v4t
+// rows' fixed shapes, and writes three files: the field file (the published states, check 5's two
+// start fields and the fixed-shape solves), the events file (every solve's record, completions,
+// fills, measures, top-terrace runs and rim top, coded as numbers) and the row record (identity,
+// counts and solver maxima, the readout measures, item 5's readings, both files' sha256 and bytes,
+// and the run block). The table reads the rows below --in and recomputes every measure, pair,
+// verdict, forecast, check and agreement from the published bytes; it reads the scratch side from
+// the committed probe and extension records. Pure module: no Node APIs.
+
+export const V4_ROW_SCHEMA = "phase10-axisymmetric-v4-row-v1" as const;
+export const V4_EVENTS_SCHEMA = "phase10-axisymmetric-v4-events-v1" as const;
+export const V4_TABLE_SCHEMA = "phase10-axisymmetric-v4-table-v1" as const;
+
+/** The operator arrays of a published state, in the V1-V3 rows' order. */
+export const V4_OPERATOR_ARRAY_NAMES = ["volume", "areaR", "areaZ", "diag", "offW", "offE", "offS", "offN", "crystalG", "outerG", "rhs", "areaFactor"] as const;
+/** The order of an event's measures, of a run's codes and of a Newton step's numbers in the events file. */
+export const V4_MEASURE_ORDER = ["L", "H0", "D", "R0", "Rmax", "V"] as const;
+export const V4_RUN_ORDER = ["kind", "line", "first", "last", "firstEnd", "lastEnd"] as const;
+export const V4_STEP_ORDER = [
+  "outerMeasure",
+  "balance",
+  "uptakeHalf",
+  "scaledTarget",
+  "sumTarget",
+  "innerConverged",
+  "innerIterations",
+  "innerRestarts",
+  "innerScaledResidualNorm",
+  "innerResidualSum",
+] as const;
+
+export interface V4RunRecord extends AxiRunRecord {
+  /** Node's resourceUsage().maxRSS at the row's end: the process's peak resident memory so far, KiB. */
+  readonly peakResidentKiB: number;
+  /** `git rev-parse HEAD` and whether `git status --porcelain` was empty, at the row's start and end. */
+  readonly commit: string;
+  readonly clean: boolean;
+  readonly treeAtStart: { readonly commit: string; readonly clean: boolean };
+  readonly treeAtEnd: { readonly commit: string; readonly clean: boolean };
+  /** Wall time of the growth and of the fixed-shape solves, s (wallSeconds covers the whole row). */
+  readonly growthSeconds: number;
+  readonly fixedShapeSeconds: number;
+}
+
+export interface V4EventSolve {
+  readonly converged: boolean;
+  readonly failure: string | null;
+  readonly iterations: number;
+  readonly restarts: number;
+  /** The outer measure (Newton arms) or item 3's measure (the constant arm), as the solver read it. */
+  readonly relativeScaledResidual: number;
+  readonly relativeResidual: number;
+  readonly uptakeErrorBound: number;
+  readonly balance: number;
+  readonly uptakeHalf: number;
+  readonly inflowHalf: number;
+  readonly newton: null | {
+    readonly steps: number;
+    readonly innerIterations: readonly number[];
+    readonly innerRestarts: readonly number[];
+    readonly outerMeasures: readonly number[];
+    readonly enclosedVaporCells: number;
+  };
+}
+
+/** One solve of a V4 row as the events file records it. */
+export interface V4EventRecord {
+  readonly index: number;
+  readonly timeS: number;
+  readonly stepS: number;
+  readonly end: "completion" | "cut" | "not-converged";
+  readonly heldAtOne: number;
+  readonly solve: V4EventSolve;
+  readonly boundaryCells: number;
+  readonly completedVolumeHalfM3: number;
+  readonly partialVolumeHalfM3: number;
+  readonly creditHalfM3: number;
+  readonly completed: ReadonlyArray<readonly [number, number, number]>;
+  /** The fills at the solve, before the step: cell indices (i + nr j) and values. */
+  readonly fills: { readonly cells: readonly number[]; readonly values: readonly number[] };
+  /** Item 5's measures at the solve, in V4_MEASURE_ORDER, m and m^3. */
+  readonly measures: readonly number[];
+  /** The solver's top-terrace runs at the solve, each in V4_RUN_ORDER. */
+  readonly topRuns: ReadonlyArray<readonly number[]>;
+  /** The solver's rim top: its outer cell and that cell's surface value from the solver's closure. */
+  readonly rimTop: null | readonly [number, number, number];
+  /** Each Newton step, in V4_STEP_ORDER; null for the constant arm. */
+  readonly newtonSteps: null | ReadonlyArray<readonly number[]>;
+}
+
+export interface V4EventsFile {
+  readonly schema: typeof V4_EVENTS_SCHEMA;
+  readonly label: typeof V4_LABEL;
+  readonly id: string;
+  readonly arm: AxiArm;
+  readonly measureOrder: readonly string[];
+  readonly runOrder: readonly string[];
+  readonly stepOrder: readonly string[];
+  readonly events: readonly V4EventRecord[];
+}
+
+/** A solve's summary in the row record. */
+export interface V4SolveSummary {
+  readonly converged: boolean;
+  readonly failure: string | null;
+  readonly newtonSteps: number | null;
+  readonly iterations: number;
+  readonly restarts: number;
+  readonly relativeScaledResidual: number;
+  readonly balance: number;
+  readonly uptakeHalf: number;
+  readonly inflowHalf: number;
+  readonly uptakeErrorBound: number;
+}
+
+export interface V4RimTopRecord {
+  readonly line: number;
+  readonly first: number;
+  readonly last: number;
+  readonly width: number;
+  readonly outerCell: readonly [number, number];
+  /** The outer cell's surface value from the solver's closure at the solve. */
+  readonly surface: number;
+}
+
+/** A published state as the row record summarises it. */
+export interface V4StateRecord {
+  readonly name: string;
+  readonly timeS: number;
+  readonly eventIndex: number;
+  readonly heldAtOne: number;
+  readonly filledCells: number;
+  readonly partialCells: number;
+  /** Fills at or above 1 - 1e-12 kept partial at this state (check 8). */
+  readonly partialAtOne: number;
+  readonly ledger: GrowthResult["ledger"];
+  readonly shape: V4ShapeProfile;
+  readonly coreMargin: V4CoreMargin;
+  readonly rimTop: V4RimTopRecord | null;
+}
+
+export interface V4FixedShapeRecord {
+  readonly split: number;
+  readonly cellSizeM: number;
+  readonly grid: { readonly nr: number; readonly nz: number; readonly coreCellsR: number; readonly coreCellsZ: number };
+  readonly filledCells: number;
+  readonly solve: V4SolveSummary | null;
+  /** A thrown error (a solve that could not run); a named failure is in `solve`. */
+  readonly error: string | null;
+  readonly rimTop: V4RimTopRecord | null;
+  readonly wallSeconds: number;
+}
+
+export interface V4StartCheckRecord {
+  readonly fromZero: V4SolveSummary;
+  readonly constantArm: { readonly arm: { readonly kind: "constant"; readonly alphaHK: number }; readonly solve: V4SolveSummary };
+  readonly fromConstantArm: V4SolveSummary | null;
+  /** The start body's end-face corner (its rim top's outer cell) and its surface value in the solve from u = 0. */
+  readonly corner: null | { readonly cell: readonly [number, number]; readonly surface: number };
+}
+
+/** Item 5's readings over a row's solves (the table recomputes them from the events file). */
+export interface V4Readings {
+  readonly rimTop: V4RimTopWindow;
+  readonly lawSwitches: V4LawSwitches;
+}
+
+export interface V4RowRecord {
+  readonly schema: typeof V4_ROW_SCHEMA;
+  readonly label: typeof V4_LABEL;
+  readonly claimBoundary: string;
+  readonly id: string;
+  readonly case: V4Case;
+  readonly kind: "timed-growth";
+  /** The solver's own record of the arm, conditions, constants and outer faces. */
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditionsRecord;
+  readonly physics: AxiPhysicsRecord;
+  readonly outer: AxiOuter;
+  readonly grid: AxiSteadyRow["grid"];
+  readonly startFilledCells: ReadonlyArray<readonly [number, number]>;
+  readonly growth: {
+    /** "error": growToTime threw (a non-positive uptake), the row's failure. */
+    readonly status: "reached" | "not-converged" | "error";
+    readonly failure: string | null;
+    readonly endTimeS: number;
+    readonly readoutTimesS: readonly number[];
+    readonly innerBalanceFloor: number | null;
+    readonly startRadiusM: number | null;
+    readonly events: number;
+    readonly completions: number;
+    readonly heldAtOne: number;
+    readonly newtonSteps: null | { readonly total: number; readonly largestPerSolve: number };
+    readonly innerIterations: number;
+    readonly restarts: number;
+    /** The largest outer measure, balance and uptake error bound over the converged solves. */
+    readonly largest: { readonly outerMeasure: number; readonly balance: number; readonly uptakeErrorBound: number };
+    readonly ledger: GrowthResult["ledger"] | null;
+  };
+  readonly states: readonly V4StateRecord[];
+  readonly startCheck: V4StartCheckRecord | null;
+  readonly fixedShapes: readonly V4FixedShapeRecord[];
+  readonly readings: V4Readings | null;
+  readonly field: AxiFieldRecord;
+  readonly events: { readonly file: string; readonly bytes: number; readonly sha256: string; readonly count: number };
+  readonly run: V4RunRecord;
+}
+
+// ---------------------------------------------------------------------------------------------
+// V4 producer.
+
+export function v4Conditions(): AxiConditionsRecord {
+  return { tempC: V4_TEMP_C, pressurePa: V4_PRESSURE_PA, sigmaInfinity: V4_SIGMA_INFINITY };
+}
+
+/** Item 2's grid of a row, or at h/split for its fixed-shape solves (the same core in um, the same extent). */
+export function v4GridSpec(row: V4Case, split = 1): { readonly cellSizeM: number; readonly coreCellsR: number; readonly coreCellsZ: number; readonly extentRM: number; readonly extentZM: number } {
+  const cellSizeM = row.cellSizeM / split;
+  return {
+    cellSizeM,
+    coreCellsR: v4WholeCells(row.coreRM, cellSizeM),
+    coreCellsZ: v4WholeCells(row.coreZM, cellSizeM),
+    extentRM: row.grid.extentRM,
+    extentZM: row.grid.extentZM,
+  };
+}
+
+/** Each filled cell of `cells` on the grid of `nr` columns split into split x split cells of the finer grid. */
+export function v4SplitOccupancy(occupancy: ArrayLike<number>, nr: number, nz: number, fineNr: number, fineNz: number, split: number): Uint8Array {
+  const fine = new Uint8Array(fineNr * fineNz);
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nr; i++) {
+      if (occupancy[i + nr * j] !== 1) continue;
+      for (let b = 0; b < split; b++) for (let a = 0; a < split; a++) fine[split * i + a + fineNr * (split * j + b)] = 1;
+    }
+  }
+  return fine;
+}
+
+export interface SolvedV4FixedShape {
+  readonly split: number;
+  readonly grid: AxiGrid;
+  readonly filled: Uint8Array;
+  readonly result: TopTerraceNewtonResult | null;
+  readonly error: string | null;
+  readonly wallSeconds: number;
+}
+
+export interface SolvedV4Case {
+  readonly case: V4Case;
+  readonly grid: AxiGrid;
+  readonly startFilled: Uint8Array;
+  readonly result: TimedGrowthResult | null;
+  /** A thrown error out of growToTime (the solver's non-positive uptake): the row's failure. */
+  readonly error: string | null;
+  readonly growthSeconds: number;
+  readonly fixedShapes: readonly SolvedV4FixedShape[];
+  readonly fixedShapeSeconds: number;
+}
+
+function message(thrown: unknown): string {
+  return thrown instanceof Error ? thrown.message : String(thrown);
+}
+
+/**
+ * Item 5, "Fixed shape": the row's crystal at its readout (4 s), its cells split `split` x `split` on
+ * item 2's grid at h/split, solved once with the rule from u = 0 (the challenger's refine-shape.mts
+ * started there).
+ */
+function solveV4FixedShape(row: V4Case, grid: AxiGrid, crystal: Uint8Array, split: number): SolvedV4FixedShape {
+  const arm = row.arm;
+  if (arm.kind !== "top-terrace") throw new Error(`${row.id}: a fixed-shape solve is the top-terrace arm's`);
+  const began = performance.now();
+  const fine = makeAxiGrid(v4GridSpec(row, split));
+  const filled = v4SplitOccupancy(crystal, grid.nr, grid.nz, fine.nr, fine.nz, split);
+  let result: TopTerraceNewtonResult | null = null;
+  let error: string | null = null;
+  try {
+    const problem = topTerraceProblem(fine, filled, axiPhysics(v4Conditions()), row.outer, V4_SIGMA_INFINITY, arm, V4_TEMP_C);
+    result = solveTopTerrace(problem, new Float64Array(fine.nr * fine.nz));
+  } catch (thrown) {
+    error = message(thrown);
+  }
+  return { split, grid: fine, filled, result, error, wallSeconds: (performance.now() - began) / 1000 };
+}
+
+/** Grow a V4 row to its end time with its readouts (V4 item 3), then solve its fixed shapes (item 5). */
+export function solveV4Case(row: V4Case): SolvedV4Case {
+  const grid = makeAxiGrid(v4GridSpec(row));
+  const startFilled = fillByCentre(grid, (rCells, zCells) => insideNominalBody(row.body, rCells, zCells));
+  const began = performance.now();
+  let result: TimedGrowthResult | null = null;
+  let error: string | null = null;
+  try {
+    result = growToTime({
+      grid,
+      filled: startFilled,
+      arm: row.arm,
+      conditions: v4Conditions(),
+      outer: row.outer,
+      endTimeS: row.endTimeS,
+      readoutTimesS: row.readoutTimesS,
+    });
+  } catch (thrown) {
+    error = message(thrown);
+  }
+  const growthSeconds = (performance.now() - began) / 1000;
+  const fixedShapes: SolvedV4FixedShape[] = [];
+  const crystal = result?.readouts[0]?.filled;
+  // After the end-time state, and only for a growth that reached it (a failed row stops the reading).
+  if (result !== null && result.status === "reached" && crystal !== undefined) {
+    for (const split of row.fixedShapeSplits) fixedShapes.push(solveV4FixedShape(row, grid, crystal, split));
+  }
+  const fixedShapeSeconds = fixedShapes.reduce((sum, shape) => sum + shape.wallSeconds, 0);
+  return { case: row, grid, startFilled, result, error, growthSeconds, fixedShapes, fixedShapeSeconds };
+}
+
+/** The published states of a growth: each readout ("readout", then "readout2", ...) and the final state. */
+function v4States(result: TimedGrowthResult): Array<{ readonly name: string; readonly state: TimedGrowthState }> {
+  return [...result.readouts.map((state, k) => ({ name: k === 0 ? "readout" : `readout${k + 1}`, state })), { name: "final", state: result.final }];
+}
+
+function fromBytes(values: Uint8Array): Float64Array {
+  return Float64Array.from(values);
+}
+
+/**
+ * The field file's arrays: each published state's filled cells, fills, field and operator (and,
+ * under top-terrace, every cell's class and law), check 5's two start fields, and each fixed-shape
+ * solve's filled cells, field, classes and laws. A failed row publishes none.
+ */
+export function v4FieldArrays(solved: SolvedV4Case): Array<{ readonly name: string; readonly data: Float64Array }> {
+  const arrays: Array<{ readonly name: string; readonly data: Float64Array }> = [];
+  const result = solved.result;
+  if (result === null) return arrays;
+  const terrace = solved.case.arm.kind === "top-terrace";
+  for (const { name, state } of v4States(result)) {
+    arrays.push({ name: `${name}.filled`, data: fromBytes(state.filled) });
+    arrays.push({ name: `${name}.fill`, data: state.fill });
+    arrays.push({ name: `${name}.u`, data: state.u });
+    for (const array of V4_OPERATOR_ARRAY_NAMES) arrays.push({ name: `${name}.${array}`, data: state.operator[array] });
+    if (terrace) {
+      arrays.push({ name: `${name}.class`, data: fromBytes(state.classification.cellClass) });
+      arrays.push({ name: `${name}.law`, data: fromBytes(state.classification.law) });
+    }
+  }
+  const start = result.startCheck;
+  if (start !== null) {
+    arrays.push({ name: "start.uFromZero", data: start.fromZero.u });
+    if (start.fromConstantArm !== null) arrays.push({ name: "start.uFromConstantArm", data: start.fromConstantArm.u });
+  }
+  for (const shape of solved.fixedShapes) {
+    arrays.push({ name: `fixed${shape.split}.filled`, data: fromBytes(shape.filled) });
+    if (shape.result !== null) {
+      arrays.push({ name: `fixed${shape.split}.u`, data: shape.result.u });
+      arrays.push({ name: `fixed${shape.split}.class`, data: fromBytes(shape.result.classification.cellClass) });
+      arrays.push({ name: `fixed${shape.split}.law`, data: fromBytes(shape.result.classification.law) });
+    }
+  }
+  return arrays;
+}
+
+function eventSolveRecord(solve: TimedGrowthResult["events"][number]["solve"]): V4EventSolve {
+  const newton = solve.newton;
+  return {
+    converged: solve.converged,
+    failure: solve.failure,
+    iterations: solve.iterations,
+    restarts: solve.restarts,
+    relativeScaledResidual: solve.relativeScaledResidual,
+    relativeResidual: solve.relativeResidual,
+    uptakeErrorBound: solve.uptakeErrorBound,
+    balance: solve.balance,
+    uptakeHalf: solve.uptakeHalf,
+    inflowHalf: solve.inflowHalf,
+    newton:
+      newton === undefined
+        ? null
+        : {
+            steps: newton.steps,
+            innerIterations: [...newton.innerIterations],
+            innerRestarts: [...newton.innerRestarts],
+            outerMeasures: [...newton.outerMeasures],
+            enclosedVaporCells: newton.enclosedVaporCells,
+          },
+  };
+}
+
+function shapeCodes(shape: V4Shape): number[] {
+  return [shape.halfLengthM, shape.axisHeightM, shape.hollowDepthM, shape.equatorRadiusM, shape.maxRadiusM, shape.volumeM3];
+}
+
+/** The events file of a grown row: every solve, with the measures at the solve from the rebuilt occupancy and its fills. */
+export function v4EventsFile(solved: SolvedV4Case): V4EventsFile {
+  const { grid } = solved;
+  const result = solved.result;
+  const events: V4EventRecord[] = [];
+  if (result !== null) {
+    const occupancy = Uint8Array.from(solved.startFilled);
+    const fill = new Float64Array(grid.nr * grid.nz);
+    for (const event of result.events) {
+      const cells = Array.from(event.fills.cells);
+      const values = Array.from(event.fills.values);
+      cells.forEach((p, k) => {
+        fill[p] = values[k] as number;
+      });
+      const measures = shapeCodes(v4Shape(grid, occupancy, fill));
+      for (const p of cells) fill[p] = 0;
+      events.push({
+        index: event.index,
+        timeS: event.timeS,
+        stepS: event.stepS,
+        end: event.end,
+        heldAtOne: event.heldAtOne,
+        solve: eventSolveRecord(event.solve),
+        boundaryCells: event.boundaryCells,
+        completedVolumeHalfM3: event.completedVolumeHalfM3,
+        partialVolumeHalfM3: event.partialVolumeHalfM3,
+        creditHalfM3: event.creditHalfM3,
+        completed: event.completed.map(([i, j, f]) => [i, j, f] as const),
+        fills: { cells, values },
+        measures,
+        topRuns: event.topRuns.map((run) => [run.kind, run.line, run.first, run.last, run.firstEnd, run.lastEnd]),
+        rimTop: event.rimTop === null ? null : [event.rimTop.outerCell[0], event.rimTop.outerCell[1], event.rimTop.surface],
+        newtonSteps:
+          event.newtonSteps === null
+            ? null
+            : event.newtonSteps.map((step) => [
+                step.outerMeasure,
+                step.balance,
+                step.uptakeHalf,
+                step.scaledTarget,
+                step.sumTarget,
+                step.innerConverged ? 1 : 0,
+                step.innerIterations,
+                step.innerRestarts,
+                step.innerScaledResidualNorm,
+                step.innerResidualSum,
+              ]),
+      });
+      for (const [i, j] of event.completed) occupancy[i + grid.nr * j] = 1;
+    }
+  }
+  return {
+    schema: V4_EVENTS_SCHEMA,
+    label: V4_LABEL,
+    id: solved.case.id,
+    arm: solved.case.arm,
+    measureOrder: [...V4_MEASURE_ORDER],
+    runOrder: [...V4_RUN_ORDER],
+    stepOrder: [...V4_STEP_ORDER],
+    events,
+  };
+}
+
+function solveSummary(result: PcgResult | NewtonResult | TopTerraceNewtonResult): V4SolveSummary {
+  const newton = (result as { readonly method?: unknown }).method === "newton" ? (result as TopTerraceNewtonResult) : null;
+  return {
+    converged: result.converged,
+    failure: result.failure,
+    newtonSteps: newton === null ? null : newton.newtonSteps,
+    iterations: result.iterations,
+    restarts: result.restarts,
+    relativeScaledResidual: result.relativeScaledResidual,
+    balance: result.balance,
+    uptakeHalf: result.uptake,
+    inflowHalf: result.inflow,
+    uptakeErrorBound: result.uptakeErrorBound,
+  };
+}
+
+/** The rim top of a classification with its outer cell's surface value read from `surface`. */
+function rimTopRecord(classification: HarnessTerraceClassification, surface: ArrayLike<number> | null): V4RimTopRecord | null {
+  const run = harnessRimTop(classification);
+  if (run === null) return null;
+  return {
+    line: run.line,
+    first: run.first,
+    last: run.last,
+    width: run.last - run.first + 1,
+    outerCell: [run.last, run.line],
+    surface: surface === null ? Number.NaN : (surface[run.last + classification.nr * run.line] as number),
+  };
+}
+
+/** One solve of a row's trajectory as the readings use it. */
+export interface V4SolveReading {
+  readonly timeS: number;
+  /** Item 5's measures at the solve, recomputed from the rebuilt occupancy and the recorded fills, V4_MEASURE_ORDER. */
+  readonly measures: readonly number[];
+  /** The harness's top-terrace runs at the solve, [kind, line, first, last] each. */
+  readonly topRuns: string;
+  /** The harness's rim top: width in cells, outer cell, and its surface value from the solver's record (null when they disagree). */
+  readonly rimTop: null | { readonly width: number; readonly outerCell: readonly [number, number]; readonly surface: number | null };
+}
+
+export interface V4Trajectory {
+  readonly solves: readonly V4SolveReading[];
+  /** Check 12 over the solves: the harness's top-terrace runs against the solver's recorded ones. */
+  readonly runs: { readonly compared: number; readonly disagreeing: number; readonly first: string | null };
+  /** The events file's measures against the recomputed ones. */
+  readonly measures: { readonly compared: number; readonly disagreeing: number; readonly first: string | null };
+  /** Solves whose recorded rim top is not the harness's (its surface value is then not read). */
+  readonly rimTopDisagreements: number;
+  readonly lawSwitches: V4LawSwitches;
+  /** The occupancy at each solve asked for, and after every completion. */
+  readonly occupancyAt: ReadonlyMap<number, Uint8Array>;
+  readonly finalOccupancy: Uint8Array;
+  /** A completion that is not an empty cell of the grid, which stops the reading. */
+  readonly problem: string | null;
+}
+
+/**
+ * Replays a row's events: the occupancy rebuilt from the start cells and the recorded completions,
+ * each solve classified by the harness (its runs, rim top and laws), and item 5's measures recomputed
+ * from the occupancy and the recorded fills.
+ */
+export function v4Trajectory(
+  grid: MeasureGrid,
+  startCells: ReadonlyArray<readonly [number, number]>,
+  events: readonly V4EventRecord[],
+  wantOccupancyAt: readonly number[],
+): V4Trajectory {
+  const { nr, nz } = grid;
+  const n = nr * nz;
+  const occupancy = new Uint8Array(n);
+  for (const [i, j] of startCells) occupancy[i + nr * j] = 1;
+  const fill = new Float64Array(n);
+  const solves: V4SolveReading[] = [];
+  const occupancyAt = new Map<number, Uint8Array>();
+  const switches = new V4LawSwitchCounter();
+  let runsDisagreeing = 0;
+  let firstRun: string | null = null;
+  let measuresDisagreeing = 0;
+  let firstMeasure: string | null = null;
+  let rimTopDisagreements = 0;
+  let problem: string | null = null;
+  for (const event of events) {
+    if (wantOccupancyAt.includes(event.index)) occupancyAt.set(event.index, Uint8Array.from(occupancy));
+    const { cells, values } = event.fills;
+    cells.forEach((p, k) => {
+      fill[p] = values[k] as number;
+    });
+    const measures = shapeCodes(v4Shape(grid, occupancy, fill));
+    for (const p of cells) fill[p] = 0;
+    if (measures.some((value, k) => !Object.is(value, event.measures[k]))) {
+      measuresDisagreeing++;
+      firstMeasure ??= `solve ${event.index}: recorded ${JSON.stringify(event.measures)}, recomputed ${JSON.stringify(measures)}`;
+    }
+    const classification = harnessClassifyTerraces(nr, nz, occupancy);
+    const mine = harnessTopRunCodes(classification);
+    const theirs = event.topRuns.map((run) => [...run]);
+    if (JSON.stringify(mine) !== JSON.stringify(theirs)) {
+      runsDisagreeing++;
+      firstRun ??= `solve ${event.index}: recorded ${JSON.stringify(theirs)}, harness ${JSON.stringify(mine)}`;
+    }
+    const rim = harnessRimTop(classification);
+    let rimTop: V4SolveReading["rimTop"] = null;
+    if (rim !== null) {
+      const recorded = event.rimTop;
+      const same = recorded !== null && recorded[0] === rim.last && recorded[1] === rim.line;
+      if (!same) rimTopDisagreements++;
+      rimTop = { width: rim.last - rim.first + 1, outerCell: [rim.last, rim.line], surface: same ? (recorded as readonly [number, number, number])[2] : null };
+    } else if (event.rimTop !== null) {
+      rimTopDisagreements++;
+    }
+    switches.add(classification.law, classification.boundary);
+    solves.push({ timeS: event.timeS, measures, topRuns: mine.map((run) => run.slice(0, 4).join(",")).join(";"), rimTop });
+    for (const [i, j] of event.completed) {
+      const p = i + nr * j;
+      if (!Number.isSafeInteger(i) || !Number.isSafeInteger(j) || i < 0 || j < 0 || i >= nr || j >= nz || occupancy[p] === 1) {
+        problem ??= `completion (${String(i)}, ${String(j)}) at event ${event.index} is not an empty cell`;
+        continue;
+      }
+      occupancy[p] = 1;
+    }
+  }
+  return {
+    solves,
+    runs: { compared: events.length, disagreeing: runsDisagreeing, first: firstRun },
+    measures: { compared: events.length, disagreeing: measuresDisagreeing, first: firstMeasure },
+    rimTopDisagreements,
+    lawSwitches: switches.result(),
+    occupancyAt,
+    finalOccupancy: occupancy,
+    problem,
+  };
+}
+
+/** Item 5's rim-top window of a row: over the readout to the end time (4 to 8 s). */
+export function v4RimWindow(row: Pick<V4Case, "readoutTimesS" | "endTimeS">, trajectory: V4Trajectory): V4RimTopWindow {
+  const samples: V4RimTopSample[] = trajectory.solves.map((solve) => ({
+    timeS: solve.timeS,
+    width: solve.rimTop === null ? null : solve.rimTop.width,
+    surface: solve.rimTop === null ? null : solve.rimTop.surface,
+  }));
+  return v4RimTopWindow(samples, row.endTimeS, row.readoutTimesS[0] ?? 0, row.endTimeS);
+}
+
+function v4ArmCopy(
+  row: V4Case,
+  grid: HarnessGrid,
+  occupancy: Uint8Array,
+  u: Float64Array,
+): HarnessOperator | HarnessTopTerraceOperator {
+  const physics = harnessPhysics(V4_TEMP_C, V4_PRESSURE_PA);
+  if (row.arm.kind === "top-terrace") return harnessTopTerraceOperator(grid, occupancy, physics, row.outer, V4_SIGMA_INFINITY, { tempC: V4_TEMP_C, u });
+  if (row.arm.kind === "uniform-facet") return harnessOperator(grid, occupancy, physics, row.arm, row.outer, V4_SIGMA_INFINITY, { tempC: V4_TEMP_C, u });
+  return harnessOperator(grid, occupancy, physics, row.arm, row.outer, V4_SIGMA_INFINITY);
+}
+
+/** The surface values of a state's boundary cells under the arm's closure, from the harness's copy (the constant arm's linear s). */
+function v4CopySurface(row: V4Case, copy: HarnessOperator, u: Float64Array, cellSizeM: number): Float64Array {
+  if (copy.surface !== undefined) return copy.surface;
+  const surface = new Float64Array(copy.n);
+  if (row.arm.kind !== "constant") return surface;
+  const X0 = harnessPhysics(V4_TEMP_C, V4_PRESSURE_PA).kineticLengthM;
+  const half = 0.5 * cellSizeM;
+  for (let p = 0; p < copy.n; p++) {
+    if (copy.active[p] !== 1 || copy.crystalFaces[p] === 0) continue;
+    const sigmaP = (u[p] as number) + V4_SIGMA_INFINITY;
+    const factor = copy.areaFactor[p] as number;
+    surface[p] = (sigmaP * (factor * X0)) / (factor * X0 + row.arm.alphaHK * half);
+  }
+  return surface;
+}
+
+/** Assemble a V4 row record from a solved row, its events file and the two files' digests. */
+export function assembleV4Row(
+  solved: SolvedV4Case,
+  eventsFile: V4EventsFile,
+  field: AxiFieldRecord,
+  events: { readonly file: string; readonly bytes: number; readonly sha256: string },
+  run: V4RunRecord,
+): V4RowRecord {
+  const { grid, result } = solved;
+  const row = solved.case;
+  const records = eventsFile.events;
+  const harness = harnessGrid(v4GridSpec(row));
+  const startCells = cellList(grid, solved.startFilled);
+  const states: V4StateRecord[] = [];
+  let readings: V4Readings | null = null;
+  if (result !== null) {
+    const trajectory = v4Trajectory(harness, startCells, records, []);
+    readings = { rimTop: v4RimWindow(row, trajectory), lawSwitches: trajectory.lawSwitches };
+    for (const { name, state } of v4States(result)) {
+      let filledCells = 0;
+      let partialCells = 0;
+      let partialAtOne = 0;
+      for (let p = 0; p < state.fill.length; p++) {
+        if (state.filled[p] === 1) filledCells++;
+        const f = state.fill[p] as number;
+        if (f !== 0) partialCells++;
+        if (f >= 1 - 1e-12) partialAtOne++;
+      }
+      states.push({
+        name,
+        timeS: state.timeS,
+        eventIndex: state.eventIndex,
+        heldAtOne: state.heldAtOne,
+        filledCells,
+        partialCells,
+        partialAtOne,
+        ledger: { ...state.ledger },
+        shape: v4ShapeProfile(grid, state.filled, state.fill),
+        coreMargin: v4CoreMargin(grid, state.filled, state.fill),
+        rimTop: rimTopRecord(harnessClassifyTerraces(grid.nr, grid.nz, state.filled), state.surface),
+      });
+    }
+  }
+  const largest = { outerMeasure: 0, balance: 0, uptakeErrorBound: 0 };
+  let newtonTotal = 0;
+  let newtonLargest = 0;
+  let anyNewton = false;
+  for (const event of records) {
+    if (event.solve.newton !== null) {
+      anyNewton = true;
+      newtonTotal += event.solve.newton.steps;
+      newtonLargest = Math.max(newtonLargest, event.solve.newton.steps);
+    }
+    if (!event.solve.converged) continue;
+    largest.outerMeasure = Math.max(largest.outerMeasure, event.solve.relativeScaledResidual);
+    largest.balance = Math.max(largest.balance, event.solve.balance);
+    largest.uptakeErrorBound = Math.max(largest.uptakeErrorBound, event.solve.uptakeErrorBound);
+  }
+  const start = result?.startCheck ?? null;
+  let startCheck: V4StartCheckRecord | null = null;
+  if (start !== null) {
+    const corner = rimTopRecord(harnessClassifyTerraces(grid.nr, grid.nz, solved.startFilled), start.fromZero.surface);
+    startCheck = {
+      fromZero: solveSummary(start.fromZero),
+      constantArm: { arm: { kind: "constant", alphaHK: start.constantArm.arm.alphaHK }, solve: solveSummary(start.constantArm.result) },
+      fromConstantArm: start.fromConstantArm === null ? null : solveSummary(start.fromConstantArm),
+      corner: corner === null ? null : { cell: corner.outerCell, surface: corner.surface },
+    };
+  }
+  const fixedShapes: V4FixedShapeRecord[] = solved.fixedShapes.map((shape) => ({
+    split: shape.split,
+    cellSizeM: shape.grid.cellSizeM,
+    grid: { nr: shape.grid.nr, nz: shape.grid.nz, coreCellsR: shape.grid.coreCellsR, coreCellsZ: shape.grid.coreCellsZ },
+    filledCells: shape.filled.reduce((sum, value) => sum + value, 0),
+    solve: shape.result === null ? null : solveSummary(shape.result),
+    error: shape.error,
+    rimTop: shape.result === null ? null : rimTopRecord(harnessClassifyTerraces(shape.grid.nr, shape.grid.nz, shape.filled), shape.result.surface),
+    wallSeconds: shape.wallSeconds,
+  }));
+  return {
+    schema: V4_ROW_SCHEMA,
+    label: V4_LABEL,
+    claimBoundary: V4_CLAIM_BOUNDARY,
+    id: row.id,
+    case: row,
+    kind: "timed-growth",
+    arm: result === null ? row.arm : result.arm,
+    conditions: result === null ? v4Conditions() : result.conditions,
+    physics: result === null ? axiPhysics(v4Conditions()) : result.physics,
+    outer: result === null ? row.outer : result.outer,
+    grid: gridRecord(grid),
+    startFilledCells: startCells,
+    growth: {
+      status: result === null ? "error" : result.status,
+      failure: result === null ? solved.error : result.failure,
+      endTimeS: result === null ? row.endTimeS : result.endTimeS,
+      readoutTimesS: result === null ? row.readoutTimesS : result.readoutTimesS,
+      innerBalanceFloor: result === null ? null : result.innerBalanceFloor,
+      startRadiusM: result === null ? null : result.startRadiusM,
+      events: records.length,
+      completions: records.reduce((sum, event) => sum + event.completed.length, 0),
+      heldAtOne: records.reduce((sum, event) => sum + event.heldAtOne, 0),
+      newtonSteps: anyNewton ? { total: newtonTotal, largestPerSolve: newtonLargest } : null,
+      innerIterations: records.reduce((sum, event) => sum + event.solve.iterations, 0),
+      restarts: records.reduce((sum, event) => sum + event.solve.restarts, 0),
+      largest,
+      ledger: result === null ? null : { ...result.ledger },
+    },
+    states,
+    startCheck,
+    fixedShapes,
+    readings,
+    field,
+    events: { ...events, count: records.length },
+    run,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// V4 table.
+
+/** A row record as the table reads it from below --in, with its two files as read. */
+export interface V4RowInput {
+  /** Where the record was read, for refusals and the consumed list. */
+  readonly source: string;
+  /** sha256 of the row record's own bytes. */
+  readonly rowSha256: string;
+  readonly row: V4RowRecord;
+  readonly field: AxiRowInput["field"];
+  readonly events: null | { readonly sha256: string; readonly bytes: number; readonly record: V4EventsFile };
+}
+
+export type V4RowStatus = "scored" | "not-converged" | "failed" | "refused";
+
+export interface V4TableState {
+  readonly name: string;
+  readonly timeS: number;
+  readonly eventIndex: number;
+  readonly shape: V4ShapeProfile;
+  readonly coreMargin: V4CoreMargin;
+  readonly heldAtOne: number;
+  readonly partialAtOne: number;
+  readonly topRuns: string;
+  /** The rim top at the state: the harness's, its outer cell's surface value from the harness's closure and from the solver's record. */
+  readonly rimTop: null | {
+    readonly width: number;
+    readonly outerCell: readonly [number, number];
+    readonly surfaceHarness: number;
+    readonly surfaceSolver: number | null;
+  };
+}
+
+export interface V4FixedShapeReading {
+  readonly split: number;
+  readonly cellSizeM: number;
+  readonly converged: boolean;
+  readonly failure: string | null;
+  readonly newtonSteps: number | null;
+  readonly rimTop: null | { readonly width: number; readonly widthM: number; readonly outerCell: readonly [number, number]; readonly surfaceHarness: number; readonly surfaceSolver: number | null };
+  readonly uptakeHalf: number | null;
+}
+
+export interface V4ProbeAgreementRow {
+  readonly id: string;
+  readonly values: ReadonlyArray<{
+    readonly timeS: number;
+    readonly measure: "L" | "R0" | "D" | "V";
+    readonly solver: number | null;
+    readonly scratch: number;
+    readonly relative: number | null;
+    readonly equal: boolean;
+    readonly source: string;
+  }>;
+  readonly solveForSolve: ReadonlyArray<{
+    readonly file: string;
+    readonly solvesExpected: number;
+    readonly solvesCompared: number;
+    readonly countMatches: boolean;
+    readonly timesDiffer: number;
+    readonly samplesCompared: number;
+    readonly samplesDiffer: number;
+    readonly historyCompared: number;
+    readonly historyDiffer: number;
+    readonly equal: boolean;
+  }>;
+  readonly allEqual: boolean;
+  readonly largestRelative: number | null;
+  /** A difference above 1e-6 relative: diagnosed before the table is read, both values reported (item 7). */
+  readonly diagnose: boolean;
+}
+
+export interface V4TableRow {
+  readonly id: string;
+  readonly family: V4Case["family"];
+  readonly role: V4Case["role"];
+  readonly cellTag: string;
+  readonly cellSizeM: number;
+  readonly heldOut: boolean;
+  readonly description: string;
+  readonly status: V4RowStatus;
+  readonly refusal: string | null;
+  readonly failure: string | null;
+  readonly source: string;
+  readonly rowSha256: string;
+  readonly states: readonly V4TableState[];
+  readonly checks: readonly CheckResult[];
+  readonly checksPassed: boolean;
+  readonly solves: null | {
+    readonly count: number;
+    readonly completions: number;
+    readonly newtonStepsTotal: number | null;
+    readonly newtonStepsLargest: number | null;
+    readonly innerIterations: number;
+    readonly restarts: number;
+    readonly largestOuterMeasure: number;
+    readonly largestBalance: number;
+    readonly largestUptakeErrorBound: number;
+    readonly innerBalanceFloor: number | null;
+    readonly heldAtOne: number;
+  };
+  readonly startCheck: null | {
+    readonly uptakeFromZero: number;
+    readonly uptakeFromConstantArm: number | null;
+    readonly relativeDifference: number | null;
+    readonly corner: null | { readonly cell: readonly [number, number]; readonly surfaceHarness: number; readonly surfaceSolver: number };
+  };
+  readonly readings: null | {
+    readonly rimTop: V4RimTopWindow;
+    readonly lawSwitches: V4LawSwitches;
+    readonly fixedShapes: readonly V4FixedShapeReading[];
+  };
+  readonly probe: V4ProbeAgreementRow | null;
+  /**
+   * Item 3's contingency on a row that ended in newton-step-limit: whether its failed solve shows the
+   * registered stall signature (its last step took zero inner iterations at m <= 1e-12, a sum balance
+   * at most 1e-9 and a flux balance above it), read from the events file's Newton steps; null otherwise.
+   */
+  readonly stall: null | { readonly signature: boolean; readonly detail: string };
+  readonly wallSeconds: number;
+  readonly peakResidentKiB: number | null;
+}
+
+/** Item 3's stall signature on a solve's recorded Newton steps (V4_STEP_ORDER), with the row's inner sum floor. */
+export function v4StallSignature(steps: ReadonlyArray<readonly number[]> | null, innerBalanceFloor: number | null): { readonly signature: boolean; readonly detail: string } {
+  const last = steps === null ? undefined : steps[steps.length - 1];
+  if (last === undefined) return { signature: false, detail: "no Newton step recorded" };
+  const [outerMeasure, balance, , , sumTarget, , innerIterations, , , innerResidualSum] = last as [number, number, number, number, number, number, number, number, number, number];
+  // The sum target is max(floor, 1e-3 bal) U, so U and the sum balance |sum(b_J - A_J x)| / U follow from the record.
+  const floor = innerBalanceFloor ?? 1e-9;
+  const uptake = sumTarget / Math.max(floor, 1e-3 * balance);
+  const sumBalance = Math.abs(innerResidualSum) / uptake;
+  const signature = innerIterations === 0 && outerMeasure <= 1e-12 && sumBalance <= 1e-9 && balance > 1e-9;
+  return {
+    signature,
+    detail:
+      `last of ${String(steps?.length ?? 0)} steps: inner iterations ${String(innerIterations)}, outer measure ${String(outerMeasure)}, ` +
+      `sum balance ${String(sumBalance)}, flux balance ${String(balance)}: ${signature ? "the registered stall signature" : "not the registered stall signature"}`,
+  };
+}
+
+export interface V4PairRecord {
+  readonly family: string;
+  readonly timeS: number;
+  readonly measure: V4Measure;
+  readonly coarse: string;
+  readonly fine: string;
+  readonly coarseValue: number | null;
+  readonly fineValue: number | null;
+  /** (fine - coarse) / fine and fine - coarse; null when a row is not scored. */
+  readonly pair: number | null;
+  readonly increment: number | null;
+}
+
+export interface V4OrderRecord {
+  readonly family: string;
+  readonly timeS: number;
+  readonly measure: V4Measure;
+  /** Coarse to fine. */
+  readonly rows: readonly [string, string, string];
+  /**
+   * True on the ladder's three finest grids, the triple item 6 reports ("the increments and observed
+   * orders over the three finest grids"); a coarser triple is reported beside it.
+   */
+  readonly threeFinest: boolean;
+  readonly order: V4ObservedOrder | null;
+}
+
+export interface V4VerdictReading {
+  readonly read: boolean;
+  /** Why the verdict is not read: rows with a named failure, a refusal or a failed check, and the precondition. */
+  readonly unreadBecause: readonly string[];
+  readonly precondition: { readonly holds: boolean; readonly rows: ReadonlyArray<{ readonly id: string; readonly hollowDepthM: number | null; readonly positive: boolean }> };
+  readonly clauses: ReadonlyArray<{
+    readonly measure: V4Measure;
+    readonly fine: number | null;
+    readonly coarse: number | null;
+    readonly difference: number | null;
+    readonly bound: number | null;
+    readonly pair: number | null;
+    readonly under: boolean;
+  }>;
+  /** True or false when read; null when not read. */
+  readonly converged: boolean | null;
+  readonly g4Reading: "converged" | "not converged" | "not read";
+  readonly control: {
+    readonly passes: boolean;
+    /** `readable`: both values present and finite; `fractionOrMore`: 5% or more, or not readable (either fails the control). */
+    readonly clauses: ReadonlyArray<{
+      readonly measure: V4Measure;
+      readonly fine: number | null;
+      readonly coarse: number | null;
+      readonly pair: number | null;
+      readonly readable: boolean;
+      readonly fractionOrMore: boolean;
+    }>;
+    readonly statement: string;
+  };
+  readonly january: "narrows as the WP4 list states" | "as planned" | "held for the maker";
+  readonly detail: string;
+}
+
+export interface V4ForecastMark extends AxiForecastMark {
+  readonly clauses: number;
+  readonly clausesInside: number;
+}
+
+export interface V4Table {
+  readonly schema: typeof V4_TABLE_SCHEMA;
+  readonly label: typeof V4_LABEL;
+  readonly claimBoundary: string;
+  readonly registeredRows: number;
+  /** The table's own commit and tree state (main.ts reads them). */
+  readonly commit: string;
+  readonly clean: boolean;
+  /**
+   * Node versions (check 11 "runs on the pinned Node", .nvmrc): the pinned one, the table's, and the
+   * distinct ones in the consumed rows' and the regression reruns' run blocks; reported, not refused.
+   */
+  readonly node: {
+    readonly pinned: string | null;
+    readonly table: string | null;
+    readonly rows: readonly string[];
+    readonly regression: readonly string[];
+    readonly allOnPinned: boolean;
+  };
+  /** Every consumed record: where it was read, its sha256 and its files' digests. */
+  readonly consumed: ReadonlyArray<{ readonly id: string; readonly source: string; readonly rowSha256: string; readonly fieldSha256: string; readonly eventsSha256: string; readonly commit: string }>;
+  readonly rows: readonly V4TableRow[];
+  readonly pairs: readonly V4PairRecord[];
+  readonly orders: readonly V4OrderRecord[];
+  readonly verdict: V4VerdictReading;
+  readonly f9: { readonly outcome: "hit" | "miss"; readonly statement: string; readonly detail: string };
+  readonly forecasts: readonly V4ForecastMark[];
+  readonly agreement: { readonly rows: readonly V4ProbeAgreementRow[]; readonly allEqual: boolean; readonly diagnose: readonly string[] };
+  readonly domain: { readonly row: string; readonly against: string; readonly measures: ReadonlyArray<{ readonly timeS: number; readonly measure: V4Measure; readonly row: number | null; readonly against: number | null; readonly relative: number | null }> };
+  /** Item 5's readings gathered across the rows (each row's own readings are in `rows`); none decides the verdict. */
+  readonly readings: V4ReadingsSummary;
+  readonly regression: { readonly v1v3: RegressionReading; readonly v1b: RegressionReading };
+  /** Check 9 and item 8's controls run in the suite (solver-axi/test); the exact suite run is their receipt. */
+  readonly checksBySuite: readonly string[];
+  readonly controlsExecutedBySuite: readonly string[];
+}
+
+export interface V4ReadingsSummary {
+  /**
+   * Item 5, "Fixed shape": per v4t row, the rim top's outer cell's surface value at h (the readout's
+   * snapshot, recomputed with the harness's closure), h/2 and h/4, beside the start body's end-face
+   * corner from check 5's solve from u = 0.
+   */
+  readonly fixedShape: ReadonlyArray<{
+    readonly id: string;
+    readonly cellSizeM: number;
+    readonly sizes: ReadonlyArray<{ readonly cellSizeM: number; readonly converged: boolean; readonly width: number | null; readonly surface: number | null }>;
+    readonly startCorner: null | { readonly cell: readonly [number, number]; readonly surface: number };
+  }>;
+  /** Item 5, "Rim top" and its outer cell: the window's time-weighted readings and the snapshots, per row. */
+  readonly rimTop: ReadonlyArray<{
+    readonly id: string;
+    readonly window: V4RimTopWindow | null;
+    readonly snapshots: ReadonlyArray<{ readonly state: string; readonly timeS: number; readonly width: number | null; readonly surfaceHarness: number | null; readonly surfaceSolver: number | null }>;
+  }>;
+  /** Item 5, "One-cell features", at each published state. */
+  readonly oneCell: ReadonlyArray<{ readonly id: string; readonly states: ReadonlyArray<{ readonly state: string; readonly timeS: number; readonly rims: number; readonly plates: number }> }>;
+  /** Item 5, "Runs": law switches between consecutive solves. */
+  readonly lawSwitches: ReadonlyArray<{ readonly id: string; readonly switches: V4LawSwitches | null }>;
+}
+
+function v4ReadingsSummary(rows: readonly V4TableRow[]): V4ReadingsSummary {
+  return {
+    fixedShape: rows
+      .filter((row) => row.family === "v4t")
+      .map((row) => {
+        const readout = row.states.find((state) => state.name === "readout");
+        const corner = row.startCheck === null ? null : row.startCheck.corner;
+        return {
+          id: row.id,
+          cellSizeM: row.cellSizeM,
+          sizes: [
+            {
+              cellSizeM: row.cellSizeM,
+              converged: row.status === "scored",
+              width: readout?.rimTop?.width ?? null,
+              surface: readout?.rimTop?.surfaceHarness ?? null,
+            },
+            ...(row.readings?.fixedShapes ?? []).map((shape) => ({
+              cellSizeM: shape.cellSizeM,
+              converged: shape.converged,
+              width: shape.rimTop?.width ?? null,
+              surface: shape.rimTop?.surfaceHarness ?? null,
+            })),
+          ],
+          startCorner: corner === null ? null : { cell: corner.cell, surface: corner.surfaceHarness },
+        };
+      }),
+    rimTop: rows.map((row) => ({
+      id: row.id,
+      window: row.readings?.rimTop ?? null,
+      snapshots: row.states.map((state) => ({
+        state: state.name,
+        timeS: state.timeS,
+        width: state.rimTop?.width ?? null,
+        surfaceHarness: state.rimTop?.surfaceHarness ?? null,
+        surfaceSolver: state.rimTop?.surfaceSolver ?? null,
+      })),
+    })),
+    oneCell: rows.map((row) => ({
+      id: row.id,
+      states: row.states.map((state) => ({ state: state.name, timeS: state.timeS, rims: state.shape.oneCellRimCells, plates: state.shape.oneCellPlateCells })),
+    })),
+    lawSwitches: rows.map((row) => ({ id: row.id, switches: row.readings?.lawSwitches ?? null })),
+  };
+}
+
+export const V4_CHECKS_BY_SUITE: readonly string[] = [
+  "check 9: the import-boundary test, unchanged (solver-axi/test/import-boundary.test.ts); terrace.ts is reached from index.ts (solver-axi/test/terrace.test.ts)",
+];
+
+export const V4_SUITE_CONTROLS: readonly string[] = [
+  "every terrace a top terrace (module replacement of terrace.ts's classifyTerraces) on v4t-0p4 grown to 8 s: fails checks 3 and 12, check 2 sees it",
+  "a down-step read as a step (module replacement of classifyTerraces) on v4t-0p4 grown to 8 s: fails checks 3 and 12 and the down-step shape of terrace.test.ts",
+  "an area factor not reset to one on top terraces (module replacement of terraceAreaFactors) on v4t-0p4 grown to 8 s: fails checks 3 and 7, check 2 sees it",
+];
+
+function v4Base(registered: V4Case): Pick<V4TableRow, "id" | "family" | "role" | "cellTag" | "cellSizeM" | "heldOut" | "description"> {
+  return {
+    id: registered.id,
+    family: registered.family,
+    role: registered.role,
+    cellTag: registered.cellTag,
+    cellSizeM: registered.cellSizeM,
+    heldOut: registered.heldOut,
+    description: registered.description,
+  };
+}
+
+function v4Unscored(registered: V4Case, input: V4RowInput, status: V4RowStatus, refusal: string | null, failure: string | null): V4TableRow {
+  const run = input.row?.run;
+  return {
+    ...v4Base(registered),
+    status,
+    refusal,
+    failure,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    states: [],
+    checks: [],
+    checksPassed: false,
+    solves: null,
+    startCheck: null,
+    readings: null,
+    probe: null,
+    stall: null,
+    wallSeconds: Number.isFinite(run?.wallSeconds) ? run.wallSeconds : Number.NaN,
+    peakResidentKiB: Number.isFinite(run?.peakResidentKiB) ? run.peakResidentKiB : null,
+  };
+}
+
+/** The arrays the row's field file must hold, in order, with their lengths. */
+function v4ExpectedLayout(registered: V4Case, row: V4RowRecord, grid: HarnessGrid): Array<{ readonly name: string; readonly length: number }> {
+  const n = grid.nr * grid.nz;
+  const layout: Array<{ readonly name: string; readonly length: number }> = [];
+  const terrace = registered.arm.kind === "top-terrace";
+  for (const state of row.states) {
+    for (const name of ["filled", "fill", "u"]) layout.push({ name: `${state.name}.${name}`, length: n });
+    for (const name of V4_OPERATOR_ARRAY_NAMES) {
+      layout.push({ name: `${state.name}.${name}`, length: name === "areaR" ? (grid.nr + 1) * grid.nz : name === "areaZ" ? grid.nr : n });
+    }
+    if (terrace) {
+      layout.push({ name: `${state.name}.class`, length: n });
+      layout.push({ name: `${state.name}.law`, length: n });
+    }
+  }
+  if (row.startCheck !== null) {
+    layout.push({ name: "start.uFromZero", length: n });
+    if (row.startCheck.fromConstantArm !== null) layout.push({ name: "start.uFromConstantArm", length: n });
+  }
+  for (const shape of row.fixedShapes) {
+    const fine = shape.grid.nr * shape.grid.nz;
+    layout.push({ name: `fixed${shape.split}.filled`, length: fine });
+    if (shape.solve !== null) {
+      for (const name of ["u", "class", "law"]) layout.push({ name: `fixed${shape.split}.${name}`, length: fine });
+    }
+  }
+  return layout;
+}
+
+function v4CheckField(input: V4RowInput, layout: ReadonlyArray<{ readonly name: string; readonly length: number }>): void {
+  const { row, field } = input;
+  if (field === null) throw new Error(`refusing to assemble: ${row.id}'s field file is missing, so its checks cannot be computed`);
+  if (field.sha256 !== row.field.sha256 || field.bytes !== row.field.bytes) throw new Error(`refusing to assemble: ${row.id}'s field file is not the one its row records`);
+  const recorded = row.field.layout;
+  if (recorded.length !== layout.length || recorded.some((entry, k) => entry.name !== layout[k]?.name || entry.length !== layout[k]?.length)) {
+    throw new Error(`refusing to assemble: ${row.id}'s field layout is not the registered one`);
+  }
+  for (const entry of layout) {
+    const array = field.arrays.get(entry.name);
+    if (array === undefined || array.length !== entry.length) throw new Error(`refusing to assemble: ${row.id}'s field array ${entry.name} is missing or of the wrong length`);
+  }
+}
+
+function v4Array(input: V4RowInput, name: string): Float64Array {
+  const array = input.field?.arrays.get(name);
+  if (array === undefined) throw new Error(`${input.row.id}: field array ${name} is missing`);
+  return array;
+}
+
+/** A published 0/1 occupancy array as cells; null when it holds anything else. */
+function v4Occupancy(values: Float64Array): Uint8Array | null {
+  const occupancy = new Uint8Array(values.length);
+  for (let p = 0; p < values.length; p++) {
+    const value = values[p] as number;
+    if (value === 1) occupancy[p] = 1;
+    else if (value !== 0) return null;
+  }
+  return occupancy;
+}
+
+function v4SolverArrays(input: V4RowInput, prefix: string): SolverArrays {
+  const of = (name: string): Float64Array => v4Array(input, `${prefix}.${name}`);
+  return {
+    volume: of("volume"),
+    areaR: of("areaR"),
+    areaZ: of("areaZ"),
+    diag: of("diag"),
+    offW: of("offW"),
+    offE: of("offE"),
+    offS: of("offS"),
+    offN: of("offN"),
+    crystalG: of("crystalG"),
+    outerG: of("outerG"),
+    rhs: of("rhs"),
+    areaFactor: of("areaFactor"),
+  };
+}
+
+/** Problems with a V4 row's identity and its own records; a reason refuses the row. */
+function v4IdentityProblem(registered: V4Case, input: V4RowInput, grid: HarnessGrid): string | null {
+  const row = input.row;
+  if (row.schema !== V4_ROW_SCHEMA) return "schema is missing or unknown";
+  if (row.label !== V4_LABEL) return "label is missing";
+  if (row.id !== registered.id) return "row belongs to another id";
+  if (!sameJson(row.case, registered)) return "row's case differs from the registered roster";
+  if (row.kind !== "timed-growth") return "row is not a timed-growth row";
+  if (!sameJson(row.arm, registered.arm)) return "the solver's arm differs from the registered one";
+  if (!sameJson(row.conditions, v4Conditions())) return "conditions differ from the registered ones";
+  if (!sameJson(row.physics, harnessPhysics(V4_TEMP_C, V4_PRESSURE_PA))) return "physics differ from core's";
+  if (!sameJson(row.outer, registered.outer)) return "outer faces differ from the registered ones";
+  if (
+    row.grid === undefined ||
+    row.grid.nr !== grid.nr ||
+    row.grid.nz !== grid.nz ||
+    row.grid.coreCellsR !== grid.coreCellsR ||
+    row.grid.coreCellsZ !== grid.coreCellsZ ||
+    row.grid.cellSizeM !== grid.cellSizeM
+  ) {
+    return "grid dimensions differ from item 2's grid";
+  }
+  if (!sameJson(row.startFilledCells, nominalCells(registered.body, registered.grid.coreCellsR, registered.grid.coreCellsZ))) return "start cells are not the registered cylinder's";
+  const growth = row.growth;
+  if (growth === undefined || growth.endTimeS !== registered.endTimeS || !sameJson(growth.readoutTimesS, registered.readoutTimesS)) return "end or readout times are not the registered ones";
+  if (registered.arm.kind === "top-terrace") {
+    if (growth.status !== "error" && growth.innerBalanceFloor !== 1e-9 && growth.innerBalanceFloor !== 0.5e-9) return "the inner sum floor is neither V1b's 1e-9 nor the registered remedy";
+  } else if (growth.innerBalanceFloor !== null) {
+    return "an arm other than top-terrace records an inner sum floor";
+  }
+  if (growth.status === "error") return null;
+  if (input.events === null) return "its events file is missing";
+  if (input.events.sha256 !== row.events?.sha256 || input.events.bytes !== row.events.bytes) return "its events file is not the one its row records";
+  const file = input.events.record;
+  if (file.schema !== V4_EVENTS_SCHEMA || file.id !== registered.id || !sameJson(file.arm, registered.arm)) return "its events file belongs to another row";
+  if (!Array.isArray(file.events) || file.events.length !== growth.events || file.events.length !== row.events.count) return "its events file does not hold the row's events";
+  const readouts = row.states.filter((state) => state.name !== "final");
+  const final = row.states[row.states.length - 1];
+  if (final === undefined || final.name !== "final") return "the final state is missing";
+  if (growth.status === "reached") {
+    if (final.timeS !== registered.endTimeS) return "the final state is not at the end time";
+    if (readouts.length !== registered.readoutTimesS.length || readouts.some((state, k) => state.timeS !== registered.readoutTimesS[k])) return "the readouts are not at the registered times";
+  }
+  if (registered.arm.kind === "top-terrace" && row.startCheck === null) return "a top-terrace row records no start check (check 5)";
+  if (row.fixedShapes.length !== (growth.status === "reached" ? registered.fixedShapeSplits.length : 0) || row.fixedShapes.some((shape, k) => shape.split !== registered.fixedShapeSplits[k])) {
+    return "the fixed-shape solves are not the registered splits";
+  }
+  return null;
+}
+
+function v4CombineChecks(check: number, parts: ReadonlyArray<{ readonly label: string; readonly result: CheckResult }>, limit: number | null): CheckResult {
+  let worst = 0;
+  let finite = true;
+  for (const { result } of parts) {
+    if (result.value === null) continue;
+    if (!Number.isFinite(result.value)) finite = false;
+    worst = Math.max(worst, result.value);
+  }
+  return {
+    check,
+    passed: parts.length > 0 && parts.every(({ result }) => result.passed) && finite,
+    value: parts.length === 0 ? null : finite ? worst : Number.NaN,
+    limit,
+    detail: parts.map(({ label, result }) => `${label}: ${result.passed ? "passes" : "FAILS"} (${result.detail})`).join(" | "),
+  };
+}
+
+function v4FailedCheck(check: number, detail: string): CheckResult {
+  return { check, passed: false, value: null, limit: null, detail };
+}
+
+/** The value at a JSON path of a parsed record. */
+function jsonAt(record: unknown, path: readonly string[]): unknown {
+  let value: unknown = record;
+  for (const key of path) {
+    if (value === null || typeof value !== "object") return undefined;
+    value = (value as Record<string, unknown>)[key];
+  }
+  return value;
+}
+
+/** Item 7's agreement of one row with its committed scratch records. */
+function v4ProbeAgreement(
+  registered: V4Case,
+  states: readonly V4TableState[],
+  trajectory: V4Trajectory,
+  scratch: ReadonlyMap<string, unknown>,
+): V4ProbeAgreementRow | null {
+  if (registered.probe.length === 0 && registered.scratchRuns.length === 0) return null;
+  const values: Array<V4ProbeAgreementRow["values"][number]> = [];
+  for (const value of registered.probe) {
+    const state = states.find((entry) => entry.timeS === value.timeS);
+    const pairs: Array<readonly ["L" | "R0" | "D" | "V", number | null, number]> = [
+      ["L", state === undefined ? null : state.shape.halfLengthM, value.halfLengthM],
+      ["R0", state === undefined ? null : state.shape.equatorRadiusM, value.equatorRadiusM],
+      ["D", state === undefined ? null : state.shape.hollowDepthM, value.hollowDepthM],
+      ["V", state === undefined ? null : state.shape.volumeM3, value.volumeM3],
+    ];
+    for (const [measure, solver, theirs] of pairs) {
+      values.push({
+        timeS: value.timeS,
+        measure,
+        solver,
+        scratch: theirs,
+        relative: solver === null ? null : solver === theirs ? 0 : Math.abs(solver - theirs) / Math.abs(theirs),
+        equal: solver !== null && solver === theirs,
+        source: value.source,
+      });
+    }
+  }
+  const readout = states.find((state) => state.name === "readout");
+  const solveForSolve = registered.scratchRuns.map((scratchRun: V4ScratchRun) => {
+    const record = scratch.get(scratchRun.file) as Record<string, unknown> | undefined;
+    const samples = (record?.["samples"] ?? []) as ReadonlyArray<Record<string, number>>;
+    const history = (record?.["terraceHistory"] ?? []) as ReadonlyArray<{ readonly t: number; readonly top: ReadonlyArray<readonly number[]> }>;
+    // A run to the end time covers every solve; a run to the readout time those up to the readout's solve.
+    const solvesExpected = scratchRun.endTimeS === registered.endTimeS ? trajectory.solves.length : readout === undefined ? 0 : readout.eventIndex + 1;
+    const countMatches = solvesExpected === scratchRun.solves;
+    const compared = Math.min(solvesExpected, scratchRun.solves);
+    let timesDiffer = 0;
+    let samplesCompared = 0;
+    let samplesDiffer = 0;
+    for (let q = 0; q < samples.length; q++) {
+      const k = q * scratchRun.sampleEvery;
+      if (k >= compared) break;
+      const sample = samples[q] as Record<string, number>;
+      const solve = trajectory.solves[k] as V4SolveReading;
+      samplesCompared++;
+      if (sample["t"] !== solve.timeS) timesDiffer++;
+      const [L, , D, R0, , V] = solve.measures as [number, number, number, number, number, number];
+      if (sample["L"] !== L || sample["R"] !== R0 || sample["D"] !== D || sample["V"] !== V) samplesDiffer++;
+    }
+    let historyCompared = 0;
+    let historyDiffer = 0;
+    if (scratchRun.terraceHistory) {
+      for (let k = 0; k < Math.min(history.length, compared); k++) {
+        const entry = history[k] as { readonly t: number; readonly top: ReadonlyArray<readonly number[]> };
+        const solve = trajectory.solves[k] as V4SolveReading;
+        historyCompared++;
+        if (entry.t !== solve.timeS) timesDiffer++;
+        if (entry.top.map((run) => run.join(",")).join(";") !== solve.topRuns) historyDiffer++;
+      }
+    }
+    const complete = samplesCompared === Math.min(samples.length, Math.ceil(compared / scratchRun.sampleEvery)) && (!scratchRun.terraceHistory || historyCompared === compared);
+    return {
+      file: scratchRun.file,
+      solvesExpected,
+      solvesCompared: compared,
+      countMatches,
+      timesDiffer,
+      samplesCompared,
+      samplesDiffer,
+      historyCompared,
+      historyDiffer,
+      equal: countMatches && complete && timesDiffer === 0 && samplesDiffer === 0 && historyDiffer === 0,
+    };
+  });
+  const relatives = values.map((value) => value.relative).filter((value): value is number => value !== null);
+  const largestRelative = relatives.length === 0 ? null : relatives.reduce((most, value) => Math.max(most, value), 0);
+  return {
+    id: registered.id,
+    values,
+    solveForSolve,
+    allEqual: values.every((value) => value.equal) && solveForSolve.every((entry) => entry.equal),
+    largestRelative,
+    diagnose: values.some((value) => value.relative === null || value.relative > V4_PROBE_DIAGNOSE_RELATIVE),
+  };
+}
+
+/** Score one V4 row: identity, the published states, checks, item 5's readings and the probe agreement. */
+export function scoreV4Row(registered: V4Case, input: V4RowInput, scratch: ReadonlyMap<string, unknown>): V4TableRow {
+  const grid = harnessGrid(v4GridSpec(registered));
+  const problem = v4IdentityProblem(registered, input, grid);
+  if (problem !== null) return v4Unscored(registered, input, "refused", problem, null);
+  const row = input.row;
+  const growth = row.growth;
+  if (growth.status === "error") return v4Unscored(registered, input, "failed", null, growth.failure ?? "the growth threw");
+  v4CheckField(input, v4ExpectedLayout(registered, row, grid));
+  const events = (input.events as NonNullable<V4RowInput["events"]>).record.events;
+  const terrace = registered.arm.kind === "top-terrace";
+  const physics = harnessPhysics(V4_TEMP_C, V4_PRESSURE_PA);
+  const allConverged = events.every((event) => event.solve.converged);
+  const stateIndices = row.states.map((state) => state.eventIndex);
+  const trajectory = v4Trajectory(grid, row.startFilledCells, events, stateIndices);
+  if (trajectory.problem !== null) return v4Unscored(registered, input, "refused", trajectory.problem, null);
+  if (trajectory.measures.disagreeing > 0) {
+    return v4Unscored(registered, input, "refused", `the events file's measures do not follow from its fills and completions (${trajectory.measures.first ?? ""})`, null);
+  }
+
+  // The published states, read from the field file.
+  interface StateInput {
+    readonly record: V4StateRecord;
+    readonly occupancy: Uint8Array;
+    readonly fill: Float64Array;
+    readonly u: Float64Array;
+    readonly copy: HarnessOperator | HarnessTopTerraceOperator;
+    readonly solver: SolverArrays;
+    readonly classification: HarnessTerraceClassification;
+  }
+  const stateInputs: StateInput[] = [];
+  for (const record of row.states) {
+    const occupancy = v4Occupancy(v4Array(input, `${record.name}.filled`));
+    if (occupancy === null) return v4Unscored(registered, input, "refused", `${record.name}: the published filled cells are not 0/1`, null);
+    const rebuilt = record.name === "final" && growth.status === "reached" ? trajectory.finalOccupancy : trajectory.occupancyAt.get(record.eventIndex);
+    if (rebuilt === undefined || !occupancy.every((value, p) => value === rebuilt[p])) {
+      return v4Unscored(registered, input, "refused", `${record.name}: the published crystal is not the start cells plus the recorded completions`, null);
+    }
+    const u = v4Array(input, `${record.name}.u`);
+    stateInputs.push({
+      record,
+      occupancy,
+      fill: v4Array(input, `${record.name}.fill`),
+      u,
+      copy: v4ArmCopy(registered, grid, occupancy, u),
+      solver: v4SolverArrays(input, record.name),
+      classification: harnessClassifyTerraces(grid.nr, grid.nz, occupancy),
+    });
+  }
+  const states: V4TableState[] = stateInputs.map(({ record, occupancy, fill, u, copy, classification }) => {
+    const shape = v4ShapeProfile(grid, occupancy, fill);
+    const rim = harnessRimTop(classification);
+    const event = events[record.eventIndex];
+    const surface = v4CopySurface(registered, copy, u, registered.cellSizeM);
+    let partialAtOne = 0;
+    for (const f of fill) if (f >= 1 - 1e-12) partialAtOne++;
+    return {
+      name: record.name,
+      timeS: record.timeS,
+      eventIndex: record.eventIndex,
+      shape,
+      coreMargin: v4CoreMargin(grid, occupancy, fill),
+      heldAtOne: record.heldAtOne,
+      partialAtOne,
+      topRuns: harnessTopRunCodes(classification)
+        .map((run) => run.join(","))
+        .join(";"),
+      rimTop:
+        rim === null
+          ? null
+          : {
+              width: rim.last - rim.first + 1,
+              outerCell: [rim.last, rim.line],
+              surfaceHarness: surface[rim.last + grid.nr * rim.line] as number,
+              surfaceSolver: event?.rimTop !== null && event?.rimTop?.[0] === rim.last && event.rimTop[1] === rim.line ? event.rimTop[2] : null,
+            },
+    };
+  });
+  // The row record's readout measures follow from the published state (Rule 9).
+  for (const [k, state] of states.entries()) {
+    if (!sameJson(state.shape, row.states[k]?.shape)) {
+      return v4Unscored(registered, input, "refused", `${state.name}: the recorded measures do not follow from the published state`, null);
+    }
+  }
+
+  const ledgerEvents: TimedLedgerEvent[] = events.map((event) => ({
+    index: event.index,
+    timeS: event.timeS,
+    stepS: event.stepS,
+    uptakeHalf: event.solve.uptakeHalf,
+    converged: event.solve.converged,
+    end: event.end,
+    completed: event.completed,
+    fills: event.fills,
+  }));
+
+  // Start fields (check 5) and fixed-shape solves (item 5) of top-terrace rows.
+  const startOccupancy = harnessOccupancy(grid, row.startFilledCells);
+  const startCopies: Array<{ readonly label: string; readonly u: Float64Array; readonly copy: HarnessTopTerraceOperator; readonly reported: V4SolveSummary }> = [];
+  if (terrace && row.startCheck !== null) {
+    const fromZero = v4Array(input, "start.uFromZero");
+    startCopies.push({
+      label: "start from u = 0",
+      u: fromZero,
+      copy: harnessTopTerraceOperator(grid, startOccupancy, physics, registered.outer, V4_SIGMA_INFINITY, { tempC: V4_TEMP_C, u: fromZero }),
+      reported: row.startCheck.fromZero,
+    });
+    if (row.startCheck.fromConstantArm !== null) {
+      const second = v4Array(input, "start.uFromConstantArm");
+      startCopies.push({
+        label: "start from the constant arm at coefficient one",
+        u: second,
+        copy: harnessTopTerraceOperator(grid, startOccupancy, physics, registered.outer, V4_SIGMA_INFINITY, { tempC: V4_TEMP_C, u: second }),
+        reported: row.startCheck.fromConstantArm,
+      });
+    }
+  }
+  const fixedInputs: Array<{ readonly record: V4FixedShapeRecord; readonly grid: HarnessGrid; readonly occupancy: Uint8Array; readonly u: Float64Array | null; readonly copy: HarnessTopTerraceOperator | null }> = [];
+  for (const record of row.fixedShapes) {
+    const fineGrid = harnessGrid(v4GridSpec(registered, record.split));
+    const occupancy = v4Occupancy(v4Array(input, `fixed${record.split}.filled`));
+    const readout = stateInputs.find((state) => state.record.name === "readout");
+    const expected = readout === undefined ? null : v4SplitOccupancy(readout.occupancy, grid.nr, grid.nz, fineGrid.nr, fineGrid.nz, record.split);
+    if (occupancy === null || expected === null || !occupancy.every((value, p) => value === expected[p])) {
+      return v4Unscored(registered, input, "refused", `fixed shape ${record.split}: its cells are not the readout crystal's split ${record.split} x ${record.split}`, null);
+    }
+    const u = record.solve === null ? null : v4Array(input, `fixed${record.split}.u`);
+    fixedInputs.push({
+      record,
+      grid: fineGrid,
+      occupancy,
+      u,
+      copy: u === null ? null : harnessTopTerraceOperator(fineGrid, occupancy, physics, registered.outer, V4_SIGMA_INFINITY, { tempC: V4_TEMP_C, u }),
+    });
+  }
+
+  const checks: CheckResult[] = [];
+  for (const check of registered.checks) {
+    switch (check) {
+      case 1:
+        checks.push(v4CombineChecks(1, stateInputs.map((state) => ({ label: state.record.name, result: check1Geometry(grid, { re: row.grid.re, ze: row.grid.ze }, state.solver, state.copy) })), stateInputs[0] === undefined ? null : 1e-12));
+        break;
+      case 2:
+        checks.push(v4CombineChecks(2, stateInputs.map((state) => ({ label: state.record.name, result: check2Matrix(grid, state.occupancy, state.solver, state.copy) })), 1e-12));
+        break;
+      case 3: {
+        // Every solve's own record (V1b check 3's reading, item 8: "Every other solve is tested from
+        // its record in the events file"): reported converged, its measure within the arm's limit,
+        // the balance within 1e-9 and a finite one-norm bound.
+        const measureLimit = registered.arm.kind === "constant" ? SCALED_RESIDUAL_LIMIT : V1B_OUTER_LIMIT;
+        let recordFailures = 0;
+        const recordProblems: string[] = [];
+        for (const event of events) {
+          const solve = event.solve;
+          const holds = solve.converged === true && solve.relativeScaledResidual <= measureLimit && solve.balance <= BALANCE_LIMIT && Number.isFinite(solve.uptakeErrorBound) && solve.uptakeErrorBound >= 0;
+          if (holds) continue;
+          recordFailures++;
+          if (recordProblems.length < 5) {
+            recordProblems.push(`solve ${event.index}: reported converged ${String(solve.converged)}, measure ${String(solve.relativeScaledResidual)}, balance ${String(solve.balance)}`);
+          }
+        }
+        const parts: Array<{ readonly label: string; readonly result: CheckResult }> = [];
+        for (const state of stateInputs) {
+          const event = events[state.record.eventIndex] as V4EventRecord;
+          const reported = { start: state.record.name, converged: event.solve.converged, uptakeHalf: event.solve.uptakeHalf };
+          parts.push({
+            label: state.record.name,
+            result:
+              registered.arm.kind === "constant"
+                ? check3Convergence(state.copy, [{ reported, u: state.u }])
+                : check3FacetConvergence([{ reported, u: state.u, copy: state.copy }]),
+          });
+        }
+        for (const start of startCopies) {
+          parts.push({ label: start.label, result: check3FacetConvergence([{ reported: { start: start.label, converged: start.reported.converged, uptakeHalf: start.reported.uptakeHalf }, u: start.u, copy: start.copy }]) });
+        }
+        for (const fixed of fixedInputs) {
+          if (fixed.copy === null || fixed.u === null || fixed.record.solve === null || !fixed.record.solve.converged) continue;
+          parts.push({
+            label: `fixed shape ${fixed.record.split}`,
+            result: check3FacetConvergence([{ reported: { start: `fixed shape ${fixed.record.split}`, converged: true, uptakeHalf: fixed.record.solve.uptakeHalf }, u: fixed.u, copy: fixed.copy }]),
+          });
+        }
+        const combined = v4CombineChecks(3, parts, measureLimit);
+        checks.push({
+          ...combined,
+          passed: combined.passed && recordFailures === 0,
+          detail:
+            `${combined.detail} | every solve's record tested (${events.length} solves: reported converged, measure <= ${String(measureLimit)}, balance <= ${String(BALANCE_LIMIT)}, ` +
+            `finite uptake error bound): ${recordFailures === 0 ? "all hold" : `${recordFailures} FAIL (${recordProblems.join("; ")})`}`,
+        });
+        break;
+      }
+      case 5: {
+        const [zero, second] = startCopies;
+        checks.push(
+          zero === undefined || second === undefined
+            ? v4FailedCheck(5, "the start body's second start (the constant arm at coefficient one) did not converge or is missing")
+            : check5FacetStarts({ copy: zero.copy, u: zero.u }, { copy: second.copy, u: second.u }),
+        );
+        break;
+      }
+      case 7:
+        checks.push(
+          v4CombineChecks(
+            7,
+            stateInputs.map((state) => ({
+              label: state.record.name,
+              result: terrace ? check7TopTerraceAreaFactor(state.copy as HarnessTopTerraceOperator, state.solver.areaFactor) : check7AreaFactor(state.copy, state.solver.areaFactor, false),
+            })),
+            1e-12,
+          ),
+        );
+        break;
+      case 8: {
+        const parts = stateInputs.map((state) => {
+          const ledgerState: TimedLedgerState = {
+            label: state.record.name,
+            timeS: state.record.timeS,
+            eventIndex: state.record.eventIndex,
+            occupancy: state.occupancy,
+            fill: state.fill,
+            crystalFaces: state.copy.crystalFaces,
+          };
+          return { state: ledgerState, ledger: harnessTimedLedger(state.copy.volume, grid.nr, row.startFilledCells, ledgerState, ledgerEvents, physics.cIcePerM3) };
+        });
+        checks.push(check8TimedGrowth(parts, ledgerEvents, registered.endTimeS));
+        break;
+      }
+      case 12: {
+        const agreements = stateInputs.map((state) => ({
+          label: state.record.name,
+          agreement: harnessClassAgreement(state.classification, v4Array(input, `${state.record.name}.class`), v4Array(input, `${state.record.name}.law`)),
+        }));
+        for (const fixed of fixedInputs) {
+          if (fixed.u === null) continue;
+          agreements.push({
+            label: `fixed shape ${fixed.record.split}`,
+            agreement: harnessClassAgreement(
+              harnessClassifyTerraces(fixed.grid.nr, fixed.grid.nz, fixed.occupancy),
+              v4Array(input, `fixed${fixed.record.split}.class`),
+              v4Array(input, `fixed${fixed.record.split}.law`),
+            ),
+          });
+        }
+        checks.push(check12Terraces(agreements, trajectory.runs));
+        break;
+      }
+      case 13: {
+        const final = stateInputs.find((state) => state.record.name === "final");
+        checks.push(
+          final === undefined ? v4FailedCheck(13, "no final state") : check13CoreMargin(v4CoreMargin(grid, final.occupancy, final.fill), registered.coreMarginM, grid.cellSizeM),
+        );
+        break;
+      }
+      default:
+        throw new Error(`refusing to assemble: ${registered.id} names check ${String(check)}, which a V4 row cannot compute`);
+    }
+  }
+  finiteChecks(registered.id, checks);
+  const checksPassed = checks.length === registered.checks.length && checks.every((entry) => entry.passed);
+  const status: V4RowStatus = growth.status === "reached" && allConverged ? "scored" : "not-converged";
+
+  let startCheck: V4TableRow["startCheck"] = null;
+  if (startCopies.length > 0 && row.startCheck !== null) {
+    const zero = startCopies[0] as (typeof startCopies)[number];
+    const uptakeFromZero = harnessFluxTotals(zero.copy, zero.u).uptake;
+    const second = startCopies[1];
+    const uptakeFromConstantArm = second === undefined ? null : harnessFluxTotals(second.copy, second.u).uptake;
+    const rim = harnessRimTop(zero.copy.classification);
+    startCheck = {
+      uptakeFromZero,
+      uptakeFromConstantArm,
+      relativeDifference: uptakeFromConstantArm === null ? null : Math.abs(uptakeFromConstantArm / uptakeFromZero - 1),
+      corner:
+        rim === null || row.startCheck.corner === null
+          ? null
+          : { cell: [rim.last, rim.line], surfaceHarness: zero.copy.surface[rim.last + grid.nr * rim.line] as number, surfaceSolver: row.startCheck.corner.surface },
+    };
+  }
+  const fixedShapes: V4FixedShapeReading[] = fixedInputs.map((fixed) => {
+    const rim = fixed.copy === null ? null : harnessRimTop(fixed.copy.classification);
+    const solve = fixed.record.solve;
+    return {
+      split: fixed.record.split,
+      cellSizeM: fixed.grid.cellSizeM,
+      converged: solve !== null && solve.converged,
+      failure: solve === null ? fixed.record.error : solve.failure,
+      newtonSteps: solve === null ? null : solve.newtonSteps,
+      rimTop:
+        rim === null || fixed.copy === null
+          ? null
+          : {
+              width: rim.last - rim.first + 1,
+              widthM: (rim.last - rim.first + 1) * fixed.grid.cellSizeM,
+              outerCell: [rim.last, rim.line],
+              surfaceHarness: fixed.copy.surface[rim.last + fixed.grid.nr * rim.line] as number,
+              surfaceSolver:
+                fixed.record.rimTop !== null && fixed.record.rimTop.outerCell[0] === rim.last && fixed.record.rimTop.outerCell[1] === rim.line ? fixed.record.rimTop.surface : null,
+            },
+      uptakeHalf: solve === null ? null : solve.uptakeHalf,
+    };
+  });
+  const newtonEvents = events.filter((event) => event.solve.newton !== null);
+  const largest = { outerMeasure: 0, balance: 0, uptakeErrorBound: 0 };
+  for (const event of events) {
+    if (!event.solve.converged) continue;
+    largest.outerMeasure = Math.max(largest.outerMeasure, event.solve.relativeScaledResidual);
+    largest.balance = Math.max(largest.balance, event.solve.balance);
+    largest.uptakeErrorBound = Math.max(largest.uptakeErrorBound, event.solve.uptakeErrorBound);
+  }
+  return {
+    ...v4Base(registered),
+    status,
+    refusal: null,
+    failure: growth.failure,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    states,
+    checks,
+    checksPassed,
+    solves: {
+      count: events.length,
+      completions: events.reduce((sum, event) => sum + event.completed.length, 0),
+      newtonStepsTotal: newtonEvents.length === 0 ? null : newtonEvents.reduce((sum, event) => sum + (event.solve.newton?.steps ?? 0), 0),
+      newtonStepsLargest: newtonEvents.length === 0 ? null : newtonEvents.reduce((most, event) => Math.max(most, event.solve.newton?.steps ?? 0), 0),
+      innerIterations: events.reduce((sum, event) => sum + event.solve.iterations, 0),
+      restarts: events.reduce((sum, event) => sum + event.solve.restarts, 0),
+      largestOuterMeasure: largest.outerMeasure,
+      largestBalance: largest.balance,
+      largestUptakeErrorBound: largest.uptakeErrorBound,
+      innerBalanceFloor: growth.innerBalanceFloor,
+      heldAtOne: events.reduce((sum, event) => sum + event.heldAtOne, 0),
+    },
+    startCheck,
+    readings: { rimTop: v4RimWindow(registered, trajectory), lawSwitches: trajectory.lawSwitches, fixedShapes },
+    probe: v4ProbeAgreement(registered, states, trajectory, scratch),
+    stall: growth.failure === "newton-step-limit" ? v4StallSignature(events[events.length - 1]?.newtonSteps ?? null, growth.innerBalanceFloor) : null,
+    wallSeconds: row.run.wallSeconds,
+    peakResidentKiB: Number.isFinite(row.run.peakResidentKiB) ? row.run.peakResidentKiB : null,
+  };
+}
+
+/** A state's measure on a scored row; null when the row is not scored or has no state at that time. */
+function v4MeasureAt(rows: ReadonlyMap<string, V4TableRow>, id: string, timeS: number, measure: V4Measure): number | null {
+  const row = rows.get(id);
+  if (row === undefined || row.status !== "scored") return null;
+  const state = row.states.find((entry) => entry.timeS === timeS);
+  return state === undefined ? null : v4MeasureValue(state.shape, measure);
+}
+
+/** The roster's arms and their rows coarse to fine (families with more than one grid). */
+function v4Ladders(roster: V4Roster): Array<{ readonly family: string; readonly ids: readonly string[] }> {
+  const families = [...new Set(roster.cases.map((row) => row.family))];
+  return families
+    .map((family) => ({
+      family,
+      ids: roster.cases
+        .filter((row) => row.family === family)
+        .sort((left, right) => right.cellSizeM - left.cellSizeM)
+        .map((row) => row.id),
+    }))
+    .filter((ladder) => ladder.ids.length > 1);
+}
+
+/** Item 6, "Reported, not deciding": every pair of consecutive grids per arm, time and measure, and the observed orders. */
+export function v4PairsAndOrders(rows: ReadonlyMap<string, V4TableRow>, roster: V4Roster): { readonly pairs: V4PairRecord[]; readonly orders: V4OrderRecord[] } {
+  const pairs: V4PairRecord[] = [];
+  const orders: V4OrderRecord[] = [];
+  const times = [...new Set(roster.cases.flatMap((row) => [...row.readoutTimesS, row.endTimeS]))].sort((left, right) => left - right);
+  for (const { family, ids } of v4Ladders(roster)) {
+    for (const timeS of times) {
+      for (const measure of V4_PAIR_MEASURES) {
+        for (let k = 1; k < ids.length; k++) {
+          const coarse = ids[k - 1] as string;
+          const fine = ids[k] as string;
+          const coarseValue = v4MeasureAt(rows, coarse, timeS, measure);
+          const fineValue = v4MeasureAt(rows, fine, timeS, measure);
+          const both = coarseValue !== null && fineValue !== null;
+          pairs.push({
+            family,
+            timeS,
+            measure,
+            coarse,
+            fine,
+            coarseValue,
+            fineValue,
+            pair: both ? v4Pair(fineValue, coarseValue) : null,
+            increment: both ? v4Increment(fineValue, coarseValue) : null,
+          });
+        }
+        for (let k = 2; k < ids.length; k++) {
+          const triple = [ids[k - 2], ids[k - 1], ids[k]] as [string, string, string];
+          const values = triple.map((id) => v4MeasureAt(rows, id, timeS, measure));
+          orders.push({
+            family,
+            timeS,
+            measure,
+            rows: triple,
+            threeFinest: k === ids.length - 1,
+            order: values.every((value) => value !== null) ? v4ObservedOrder(values[0] as number, values[1] as number, values[2] as number) : null,
+          });
+        }
+      }
+    }
+  }
+  return { pairs, orders };
+}
+
+/** Item 6: the precondition, the verdict, the control, G4's reading in every branch, and January. */
+export function v4Verdict(rows: ReadonlyMap<string, V4TableRow>, roster: V4Roster): V4VerdictReading {
+  const rule = roster.verdict;
+  const endTime = (id: string): number => roster.cases.find((row) => row.id === id)?.endTimeS ?? Number.NaN;
+  const unread: string[] = [];
+  for (const registered of roster.cases) {
+    const row = rows.get(registered.id);
+    if (row === undefined) unread.push(`${registered.id} is missing`);
+    else if (row.status === "refused") unread.push(`${registered.id} is refused (${row.refusal ?? ""})`);
+    else if (row.status === "failed" || row.status === "not-converged") unread.push(`${registered.id} has a named failure (${row.failure ?? row.status})`);
+    else if (!row.checksPassed) unread.push(`${registered.id} fails check(s) ${row.checks.filter((check) => !check.passed).map((check) => check.check).join(", ")}`);
+  }
+  const preconditionRows = rule.preconditionRows.map((id) => {
+    const depth = v4MeasureAt(rows, id, endTime(id), "D");
+    return { id, hollowDepthM: depth, positive: depth !== null && depth > 0 };
+  });
+  const preconditionHolds = preconditionRows.every((entry) => entry.positive);
+  if (!preconditionHolds) unread.push(`the precondition fails: D at the end time is not positive on ${preconditionRows.filter((entry) => !entry.positive).map((entry) => entry.id).join(" and ")}`);
+  const fineTime = endTime(rule.fine);
+  const clauses = rule.measures.map((measure) => {
+    const fine = v4MeasureAt(rows, rule.fine, fineTime, measure);
+    const coarse = v4MeasureAt(rows, rule.coarse, fineTime, measure);
+    const both = fine !== null && coarse !== null;
+    return {
+      measure,
+      fine,
+      coarse,
+      difference: both ? Math.abs(fine - coarse) : null,
+      bound: fine === null ? null : rule.fraction * Math.abs(fine),
+      pair: both ? v4Pair(fine, coarse) : null,
+      under: both && v4DiffersUnder(fine, coarse, rule.fraction),
+    };
+  });
+  const read = unread.length === 0;
+  const converged = read ? clauses.every((clause) => clause.under) : null;
+  const controlTime = endTime(rule.control.fine);
+  const controlClauses = rule.control.measures.map((measure) => {
+    const fine = v4MeasureAt(rows, rule.control.fine, controlTime, measure);
+    const coarse = v4MeasureAt(rows, rule.control.coarse, controlTime, measure);
+    const both = fine !== null && coarse !== null;
+    // A value that is missing or not finite cannot be read, and a control measure that cannot be read fails the control.
+    const readable = both && Number.isFinite(fine) && Number.isFinite(coarse);
+    return { measure, fine, coarse, pair: both ? v4Pair(fine, coarse) : null, readable, fractionOrMore: !readable || v4DiffersAtLeast(fine, coarse, rule.control.fraction) };
+  });
+  const controlPasses = controlClauses.every((clause) => !clause.fractionOrMore);
+  const g4Reading: V4VerdictReading["g4Reading"] = !read ? "not read" : converged ? "converged" : "not converged";
+  const january: V4VerdictReading["january"] =
+    !read || !controlPasses ? "held for the maker" : converged ? "as planned" : "narrows as the WP4 list states";
+  return {
+    read,
+    unreadBecause: unread,
+    precondition: { holds: preconditionHolds, rows: preconditionRows },
+    clauses,
+    converged,
+    g4Reading,
+    control: {
+      passes: controlPasses,
+      clauses: controlClauses,
+      statement: controlPasses
+        ? `each of the control's ${rule.control.measures.join(", ")} differs by under ${String(100 * rule.control.fraction)}% between ${rule.control.coarse} and ${rule.control.fine}`
+        : "the V4 verdict cannot be laid on the facet rule: a control measure differs by 5% or more between the two finest grids, or cannot be read",
+    },
+    january,
+    detail:
+      (read ? `read: ${converged ? "converged" : "not converged"}` : `not read (${unread.join("; ")})`) +
+      `; control ${controlPasses ? "passes" : "fails"}; G4's V4 reading "${g4Reading}"; January ${january}`,
+  };
+}
+
+/** F9 (the plan's marking rule): a hit when D's pair is under 5% between the two finest and 5% or more between the next two. */
+export function v4MarkF9(rows: ReadonlyMap<string, V4TableRow>, roster: V4Roster): V4Table["f9"] {
+  const rule = roster.f9;
+  const timeOf = (id: string): number => roster.cases.find((row) => row.id === id)?.endTimeS ?? Number.NaN;
+  const fine = v4MeasureAt(rows, rule.fine, timeOf(rule.fine), rule.measure);
+  const middle = v4MeasureAt(rows, rule.middle, timeOf(rule.middle), rule.measure);
+  const coarse = v4MeasureAt(rows, rule.coarse, timeOf(rule.coarse), rule.measure);
+  const counted = fine !== null && middle !== null && coarse !== null;
+  const finestUnder = counted && v4DiffersUnder(fine, middle, rule.fraction);
+  const nextAtLeast = counted && v4DiffersAtLeast(middle, coarse, rule.fraction);
+  return {
+    outcome: finestUnder && nextAtLeast ? "hit" : "miss",
+    statement: rule.statement,
+    detail: counted
+      ? `D pair ${rule.middle} -> ${rule.fine} ${String(v4Pair(fine, middle))} (under ${String(rule.fraction)}: ${String(finestUnder)}); ` +
+        `${rule.coarse} -> ${rule.middle} ${String(v4Pair(middle, coarse))} (${String(rule.fraction)} or more: ${String(nextAtLeast)})`
+      : "a named row is not scored (a row counts only when every solve it reports converged): miss",
+  };
+}
+
+const V4_FORECAST_READING =
+  "a forecast hits only when every clause holds on every row it names, counting a row only when every solve it reports converged " +
+  "(and it is not refused); ranges inclusive, \"under\" strict, \"or more\" inclusive, \"within\" inclusive; values unrounded, read at the end time except F44's";
+
+/** Item 7's forecasts, marked by the plan's rules (F39-F45). */
+export function v4MarkForecast(forecast: V4Forecast, rows: ReadonlyMap<string, V4TableRow>, roster: V4Roster): V4ForecastMark {
+  const rule = forecast.rule;
+  const timeOf = (id: string): number => roster.cases.find((row) => row.id === id)?.endTimeS ?? Number.NaN;
+  const at = (id: string, measure: V4Measure): number | null => v4MeasureAt(rows, id, timeOf(id), measure);
+  const mark = (clauses: number, inside: number, detail: string): V4ForecastMark => ({
+    id: forecast.id,
+    statement: forecast.statement,
+    outcome: inside === clauses ? "hit" : "miss",
+    reading: V4_FORECAST_READING,
+    detail: `${inside} of ${clauses} clause(s) inside: ${detail}`,
+    clauses,
+    clausesInside: inside,
+  });
+  const show = (value: number | null): string => (value === null ? "not counted" : String(value));
+  switch (rule.kind) {
+    case "pair-at-least": {
+      const fine = at(rule.fine, rule.measure);
+      const coarse = at(rule.coarse, rule.measure);
+      const inside = fine !== null && coarse !== null && v4DiffersAtLeast(fine, coarse, rule.fraction) ? 1 : 0;
+      return mark(1, inside, `${rule.measure} pair ${fine === null || coarse === null ? "not counted" : String(v4Pair(fine, coarse))}`);
+    }
+    case "ranges": {
+      const parts = rule.ranges.map(({ measure, low, high }) => {
+        const value = at(rule.row, measure);
+        return { inside: value !== null && value >= low && value <= high, text: `${measure} ${show(value)} in [${String(low)}, ${String(high)}]` };
+      });
+      return mark(parts.length, parts.filter((part) => part.inside).length, parts.map((part) => part.text).join("; "));
+    }
+    case "pairs-under": {
+      const parts = rule.clauses.map(({ measure, fraction }) => {
+        const fine = at(rule.fine, measure);
+        const coarse = at(rule.coarse, measure);
+        const both = fine !== null && coarse !== null;
+        return { inside: both && v4DiffersUnder(fine, coarse, fraction), text: `${measure} pair ${both ? String(v4Pair(fine, coarse)) : "not counted"} under ${String(fraction)}` };
+      });
+      return mark(parts.length, parts.filter((part) => part.inside).length, parts.map((part) => part.text).join("; "));
+    }
+    case "relative-within": {
+      const parts = rule.clauses.map(({ measure, fraction }) => {
+        const value = at(rule.row, measure);
+        const against = at(rule.against, measure);
+        const relative = value === null || against === null ? null : Math.abs((value - against) / against);
+        return { inside: relative !== null && relative <= fraction, text: `${measure} |(row - against)/against| ${show(relative)} within ${String(fraction)}` };
+      });
+      return mark(parts.length, parts.filter((part) => part.inside).length, parts.map((part) => part.text).join("; "));
+    }
+    case "rim-width": {
+      const row = rows.get(rule.row);
+      const counted = row !== undefined && row.status === "scored" && row.readings !== null;
+      const width = counted ? row.readings.rimTop.widthMean : null;
+      const windowMatches = counted && row.readings.rimTop.fromS === rule.fromS && row.readings.rimTop.toS === rule.toS;
+      const inside = windowMatches && width !== null && width >= rule.low && width <= rule.high ? 1 : 0;
+      return mark(1, inside, `time-weighted width ${show(width)} cells over ${String(rule.fromS)} to ${String(rule.toS)} s (a row with no rim top in that time misses)`);
+    }
+    case "wall-time": {
+      let total = 0;
+      const parts = roster.cases.map((registered) => {
+        const row = rows.get(registered.id);
+        const counted = row !== undefined && row.status === "scored" && Number.isFinite(row.wallSeconds);
+        if (counted) total += row.wallSeconds;
+        return { inside: counted && row.wallSeconds < rule.perRowSeconds, text: `${registered.id} ${counted ? `${row.wallSeconds.toFixed(1)} s` : "not counted"}` };
+      });
+      const everyCounted = roster.cases.every((registered) => rows.get(registered.id)?.status === "scored");
+      const totalInside = everyCounted && total < rule.totalSeconds;
+      return mark(
+        parts.length + 1,
+        parts.filter((part) => part.inside).length + (totalInside ? 1 : 0),
+        `${parts.map((part) => part.text).join("; ")}; sum ${total.toFixed(1)} s (${(total / 3600).toFixed(3)} core-hours) under ${String(rule.totalSeconds)} s: ${String(totalInside)}`,
+      );
+    }
+  }
+}
+
+/** The table's refusals of its input (item 10): duplicates, unknown and missing ids, unclean trees, mixed commits. */
+export function v4InputProblems(inputs: readonly V4RowInput[], roster: V4Roster): string[] {
+  const problems: string[] = [];
+  const registered = new Set(roster.cases.map((row) => row.id));
+  const byId = new Map<string, V4RowInput[]>();
+  for (const input of inputs) {
+    const id = String(input.row?.id);
+    const list = byId.get(id) ?? [];
+    list.push(input);
+    byId.set(id, list);
+  }
+  for (const [id, list] of byId) {
+    if (!registered.has(id)) problems.push(`${id} is not a registered V4 row (${list.map((input) => input.source).join(", ")})`);
+    else if (list.length > 1) problems.push(`${id} appears ${list.length} times (${list.map((input) => input.source).join(", ")})`);
+  }
+  const missing = roster.cases.filter((row) => !byId.has(row.id)).map((row) => row.id);
+  if (missing.length > 0) problems.push(`${missing.length} registered row(s) missing (${missing.join(", ")})`);
+  const unclean = inputs.filter((input) => input.row?.run?.clean !== true).map((input) => String(input.row?.id));
+  if (unclean.length > 0) problems.push(`row(s) whose run block names a tree that was not clean (${unclean.join(", ")})`);
+  const commits = new Map<string, string[]>();
+  for (const input of inputs) {
+    const commit = String(input.row?.run?.commit);
+    commits.set(commit, [...(commits.get(commit) ?? []), String(input.row?.id)]);
+  }
+  if (commits.size > 1) {
+    problems.push(`rows ran at different commits (${[...commits].map(([commit, ids]) => `${commit}: ${ids.join(", ")}`).join("; ")})`);
+  }
+  return problems;
+}
+
+/** The scratch side's consistency with the roster: every probe constant equals its committed record, and every scratch run is the one registered. */
+export function v4ScratchProblems(scratch: ReadonlyMap<string, unknown>, roster: V4Roster): string[] {
+  const problems: string[] = [];
+  for (const row of roster.cases) {
+    for (const value of row.probe) {
+      const record = scratch.get(value.file);
+      if (record === undefined) {
+        problems.push(`${row.id}: the committed record ${value.file} was not read`);
+        continue;
+      }
+      const shape = jsonAt(record, value.path) as Record<string, unknown> | undefined;
+      for (const key of ["halfLengthM", "equatorRadiusM", "hollowDepthM", "volumeM3"] as const) {
+        if (shape?.[key] !== value[key]) problems.push(`${row.id} at ${String(value.timeS)} s: the roster's ${key} ${String(value[key])} is not ${value.source}'s ${String(shape?.[key])}`);
+      }
+    }
+    for (const run of row.scratchRuns) {
+      const record = scratch.get(run.file) as Record<string, unknown> | undefined;
+      if (record === undefined) {
+        problems.push(`${row.id}: the committed record ${run.file} was not read`);
+        continue;
+      }
+      const samples = record["samples"];
+      const history = record["terraceHistory"];
+      if (
+        record["solves"] !== run.solves ||
+        jsonAt(record, ["options", "sampleEvery"]) !== run.sampleEvery ||
+        jsonAt(record, ["options", "tEndS"]) !== run.endTimeS ||
+        !Array.isArray(samples) ||
+        samples.length !== run.samples ||
+        Array.isArray(history) !== run.terraceHistory ||
+        (run.terraceHistory && (history as unknown[]).length !== run.solves)
+      ) {
+        problems.push(`${row.id}: ${run.file} is not the registered scratch run (solves, sampling, end time or history)`);
+      }
+    }
+  }
+  return problems;
+}
+
+/** The files of the committed scratch records the table reads (probe and extension). */
+export function v4ScratchFiles(roster: V4Roster = V4_ROSTER): string[] {
+  return [...new Set(roster.cases.flatMap((row) => [...row.probe.map((value) => value.file), ...row.scratchRuns.map((run) => run.file)]))].sort();
+}
+
+/**
+ * The V4 table (item 10). `inputs` are every row record below --in with its two files as read;
+ * `regression` check 11's two inputs (V1-V3 and V1b); `scratch` the committed probe and extension
+ * records by repository path; `own` the table's own commit and tree state. A unit test may pass a
+ * synthetic roster; the command line has no option to change it.
+ */
+export function assembleV4Table(
+  inputs: readonly V4RowInput[],
+  regression: null | { readonly v1v3: RegressionInput; readonly v1b: RegressionInput },
+  scratch: ReadonlyMap<string, unknown>,
+  own: {
+    readonly commit: string;
+    readonly clean: boolean;
+    readonly node?: string;
+    /** .nvmrc's version, as written there. */
+    readonly pinnedNode?: string;
+    /** The distinct Node versions in the regression reruns' run blocks. */
+    readonly regressionNodes?: readonly string[];
+  },
+  roster: V4Roster = V4_ROSTER,
+): V4Table {
+  const problems = v4InputProblems(inputs, roster);
+  if (regression === null) problems.push("the regression comparison (check 11) is missing");
+  if (problems.length > 0) throw new Error(`refusing to assemble the V4 table: ${problems.join("; ")}`);
+  const v1v3 = check11Regression(
+    AXI_CASES.map((row) => row.id),
+    (regression as NonNullable<typeof regression>).v1v3,
+  );
+  const v1b = check11Regression(
+    V1B_CASES.map((row) => row.id),
+    (regression as NonNullable<typeof regression>).v1b,
+  );
+  if (!v1v3.passed || !v1b.passed) {
+    throw new Error(
+      `refusing to assemble the V4 table: check 11 does not hold (${v1v3.equal} of ${v1v3.registeredRows} V1-V3 and ${v1b.equal} of ${v1b.registeredRows} ` +
+        `V1b rows reproduce their committed fields): ${[...v1v3.problems, ...v1b.problems].slice(0, 5).join("; ")}`,
+    );
+  }
+  const scratchProblems = v4ScratchProblems(scratch, roster);
+  if (scratchProblems.length > 0) throw new Error(`refusing to assemble the V4 table: ${scratchProblems.slice(0, 5).join("; ")}`);
+
+  const scored = roster.cases.map((registered) => scoreV4Row(registered, inputs.find((input) => input.row.id === registered.id) as V4RowInput, scratch));
+  const byId = new Map(scored.map((row) => [row.id, row]));
+  const { pairs, orders } = v4PairsAndOrders(byId, roster);
+  const agreementRows = scored.map((row) => row.probe).filter((row): row is V4ProbeAgreementRow => row !== null);
+  const domainRow = roster.cases.find((row) => row.id === roster.verdict.domain.row);
+  const domainTimes = domainRow === undefined ? [] : [...domainRow.readoutTimesS, domainRow.endTimeS];
+  const domainMeasures = domainTimes.flatMap((timeS) =>
+    (["L", "R0", "D", "V", "Rmax", "H0"] as const).map((measure) => {
+      const value = v4MeasureAt(byId, roster.verdict.domain.row, timeS, measure);
+      const against = v4MeasureAt(byId, roster.verdict.domain.against, timeS, measure);
+      return { timeS, measure, row: value, against, relative: value === null || against === null ? null : Math.abs((value - against) / against) };
+    }),
+  );
+  const pinned = own.pinnedNode === undefined ? null : own.pinnedNode.trim().replace(/^v?/, "v");
+  const rowNodes = [...new Set(inputs.map((input) => String(input.row.run?.node)))].sort();
+  const regressionNodes = [...new Set(own.regressionNodes ?? [])].sort();
+  return {
+    schema: V4_TABLE_SCHEMA,
+    label: V4_LABEL,
+    claimBoundary: V4_CLAIM_BOUNDARY,
+    registeredRows: roster.cases.length,
+    commit: own.commit,
+    clean: own.clean,
+    node: {
+      pinned,
+      table: own.node ?? null,
+      rows: rowNodes,
+      regression: regressionNodes,
+      allOnPinned: pinned !== null && own.node === pinned && rowNodes.every((node) => node === pinned) && regressionNodes.length > 0 && regressionNodes.every((node) => node === pinned),
+    },
+    consumed: roster.cases.map((registered) => {
+      const input = inputs.find((entry) => entry.row.id === registered.id) as V4RowInput;
+      return {
+        id: registered.id,
+        source: input.source,
+        rowSha256: input.rowSha256,
+        fieldSha256: input.field?.sha256 ?? "",
+        eventsSha256: input.events?.sha256 ?? "",
+        commit: input.row.run.commit,
+      };
+    }),
+    rows: scored,
+    pairs,
+    orders,
+    verdict: v4Verdict(byId, roster),
+    f9: v4MarkF9(byId, roster),
+    forecasts: roster.forecasts.map((forecast) => v4MarkForecast(forecast, byId, roster)),
+    agreement: {
+      rows: agreementRows,
+      allEqual: agreementRows.every((row) => row.allEqual),
+      diagnose: agreementRows.filter((row) => row.diagnose).map((row) => row.id),
+    },
+    domain: { row: roster.verdict.domain.row, against: roster.verdict.domain.against, measures: domainMeasures },
+    readings: v4ReadingsSummary(scored),
+    regression: { v1v3, v1b },
+    checksBySuite: V4_CHECKS_BY_SUITE,
+    controlsExecutedBySuite: V4_SUITE_CONTROLS,
   };
 }

@@ -8,11 +8,24 @@
 //   node verification/axisymmetric/main.ts table --in <rows dir> --references <walks dir> --out <file>
 //   node verification/axisymmetric/main.ts rows --set v1b --out <dir> [--only <prefix>]
 //   node verification/axisymmetric/main.ts table --set v1b --in <rows dir> --regression <dir> --out <file>
+//   node verification/axisymmetric/main.ts list --set v4
+//   node verification/axisymmetric/main.ts rows --set v4 --out <dir> [--only <prefix>,<prefix>,...]
+//   node verification/axisymmetric/main.ts table --set v4 --in <dir> --regression <dir> --regression-v1b <dir> --out <file>
 //
 // Without --set the commands are the V1-V3 ones, unchanged. Under --set v1b, `rows` writes the V1b
 // roster, and `table` reads the V1b rows and, for check 11, the --regression directory where `rows`
 // without --set wrote the 46 V1-V3 rows after the V1b code, with the committed V1-V3 row records of
 // evidence/phase10-axisymmetric-v1/rows/; V1b has no walks, so it takes no --references.
+//
+// Under --set v4 (WP4 V4 protocol, registered 2026-12-01, items 1 and 10), `rows --only` takes a
+// comma-separated list of prefixes and runs the rows in the list's order; each row writes its field
+// file <id>.field.f64, its events file <id>.events.json and, last, its row record <id>.row.json, whose
+// run block names the command, Node version, host, start and end times, peak resident memory, the
+// commit and whether the tree was clean. `table --set v4` reads every row record in the directory
+// tree below --in, refuses a duplicate id, an id outside the roster, a missing one, a row run on a
+// tree that was not clean and rows run at different commits, reads check 11 from --regression (the 46
+// V1-V3 rows) and --regression-v1b (the 20 V1b rows), reads the committed probe and extension records,
+// records each consumed record's sha256 and its own commit, and writes the table.
 //
 // `rows` and `walks` never overwrite a finished file: a row whose <id>.row.json (a walk whose
 // <id>.walk.json) exists is skipped, so the same command re-runs only what a killed process left
@@ -20,13 +33,14 @@
 // walks run one after another in this process, with the registered settings only. Rows,
 // references and table are separate steps, so none supplies both sides of its comparison (Rule 9).
 
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isCliEntry } from "../../scripts/cli-entry.ts";
-import { AXI_CASES, AXI_ROSTER, AXI_WALK_SETTINGS, V1B_CASES, V1B_ROSTER } from "./cases.ts";
+import { AXI_CASES, AXI_ROSTER, AXI_WALK_SETTINGS, V1B_CASES, V1B_ROSTER, V4_CASES, V4_ROSTER, v4Selection } from "./cases.ts";
 import type { RegressionDigest, RegressionInput, RegressionRerun } from "./checks.ts";
 import { freeSpaceWalk } from "./references.ts";
 import {
@@ -36,6 +50,8 @@ import {
   assembleV1bGrowthRow,
   assembleV1bSteadyRow,
   assembleV1bTable,
+  assembleV4Row,
+  assembleV4Table,
   assembleWalkRecord,
   fieldArrays,
   growthFieldArrays,
@@ -43,8 +59,12 @@ import {
   solveSteadyCase,
   solveV1bGrowthCase,
   solveV1bSteadyCase,
+  solveV4Case,
   v1bFieldArrays,
   v1bGrowthFieldArrays,
+  v4EventsFile,
+  v4FieldArrays,
+  v4ScratchFiles,
   type AxiFieldRecord,
   type AxiRowInput,
   type AxiRowRecord,
@@ -52,10 +72,18 @@ import {
   type AxiWalkRecord,
   type V1bRowInput,
   type V1bRowRecord,
+  type V4EventsFile,
+  type V4RowInput,
+  type V4RowRecord,
+  type V4RunRecord,
 } from "./table.ts";
 
 /** The committed V1-V3 row records check 11 compares with (V1b item 8, check 11). */
 const COMMITTED_V1V3_ROWS = fileURLToPath(new URL("../../evidence/phase10-axisymmetric-v1/rows/", import.meta.url));
+/** The committed V1b row records V4's check 11 compares with (V4 item 8, check 11). */
+const COMMITTED_V1B_ROWS = fileURLToPath(new URL("../../evidence/phase10-axisymmetric-v1b/rows/", import.meta.url));
+/** The repository root, where the committed probe and extension records are read (V4 item 7). */
+const REPOSITORY_ROOT = fileURLToPath(new URL("../../", import.meta.url));
 
 function option(args: readonly string[], name: string): string | undefined {
   const position = args.indexOf(name);
@@ -277,12 +305,174 @@ function runWalks(args: readonly string[]): void {
   }
 }
 
-/** `--set`: absent for the V1-V3 roster; `v1b` for the V1b roster. */
-function rosterSet(args: readonly string[]): "v1v3" | "v1b" {
+/** `--set`: absent for the V1-V3 roster; `v1b` for the V1b roster; `v4` for the V4 roster. */
+function rosterSet(args: readonly string[]): "v1v3" | "v1b" | "v4" {
   const value = option(args, "--set");
   if (value === undefined) return "v1v3";
   if (value === "v1b") return "v1b";
-  throw new Error(`--set takes v1b (without --set the V1-V3 roster runs), got ${value}`);
+  if (value === "v4") return "v4";
+  throw new Error(`--set takes v1b or v4 (without --set the V1-V3 roster runs), got ${value}`);
+}
+
+/** `git rev-parse HEAD` and whether `git status --porcelain` is empty, in the repository root. */
+function treeState(): { readonly commit: string; readonly clean: boolean } {
+  const git = (args: readonly string[]): string => execFileSync("git", [...args], { cwd: REPOSITORY_ROOT, encoding: "utf8" });
+  return { commit: git(["rev-parse", "HEAD"]).trim(), clean: git(["status", "--porcelain"]).trim() === "" };
+}
+
+/** An events file as one JSON object with one event per line. */
+function eventsJson(file: V4EventsFile): string {
+  const { events, ...head } = file;
+  const fields = Object.entries(head).map(([key, value]) => `${JSON.stringify(key)}:${JSON.stringify(value)}`);
+  return `{${fields.join(",")},"events":[\n${events.map((event) => JSON.stringify(event)).join(",\n")}\n]}\n`;
+}
+
+/** The V4 rows (V4 item 4) with the registered settings only, in the order --only names them. */
+function runV4Rows(args: readonly string[]): void {
+  const directory = resolve(requiredOption(args, "--out"));
+  const selected = v4Selection(option(args, "--only"));
+  mkdirSync(directory, { recursive: true });
+  const release = acquireLock(join(directory, "rows.lock"));
+  const command = `node verification/axisymmetric/main.ts rows ${args.join(" ")}`;
+  try {
+    for (const registered of selected) {
+      const rowPath = join(directory, `${registered.id}.row.json`);
+      if (existsSync(rowPath)) {
+        process.stdout.write(`${registered.id}: finished, not overwritten\n`);
+        continue;
+      }
+      const startedAt = new Date().toISOString();
+      const treeAtStart = treeState();
+      const began = performance.now();
+      const solved = solveV4Case(registered);
+      const arrays = v4FieldArrays(solved);
+      const field = writeField(directory, registered.id, arrays);
+      const eventsFile = v4EventsFile(solved);
+      const eventsName = `${registered.id}.events.json`;
+      const eventsPath = join(directory, eventsName);
+      const eventsBytes = Buffer.from(eventsJson(eventsFile), "utf8");
+      rmSync(eventsPath, { force: true });
+      writeNew(eventsPath, eventsBytes);
+      const events = { file: eventsName, bytes: eventsBytes.length, sha256: createHash("sha256").update(eventsBytes).digest("hex") };
+      const treeAtEnd = treeState();
+      const wallSeconds = (performance.now() - began) / 1000;
+      const run: V4RunRecord = {
+        ...runRecord(command, startedAt, wallSeconds),
+        peakResidentKiB: process.resourceUsage().maxRSS,
+        commit: treeAtStart.commit,
+        clean: treeAtStart.clean && treeAtEnd.clean && treeAtStart.commit === treeAtEnd.commit,
+        treeAtStart,
+        treeAtEnd,
+        growthSeconds: solved.growthSeconds,
+        fixedShapeSeconds: solved.fixedShapeSeconds,
+      };
+      const row = assembleV4Row(solved, eventsFile, field, events, run);
+      writeNew(rowPath, `${formatJson(row)}\n`);
+      const growth = row.growth;
+      const at = (name: string): string => {
+        const state = row.states.find((entry) => entry.name === name);
+        return state === undefined
+          ? `${name} none`
+          : `${name} ${String(state.timeS)} s: L ${(1e6 * state.shape.halfLengthM).toFixed(4)} R0 ${(1e6 * state.shape.equatorRadiusM).toFixed(4)} ` +
+              `D ${(1e6 * state.shape.hollowDepthM).toFixed(4)} um, V ${(1e18 * state.shape.volumeM3).toFixed(2)} um3`;
+      };
+      process.stdout.write(
+        `${registered.id}: ${growth.status}${growth.failure === null ? "" : ` (${growth.failure})`}; ${growth.events} solves, ${growth.completions} completions, ` +
+          `${growth.newtonSteps === null ? "PCG" : `${growth.newtonSteps.total} Newton steps (largest ${growth.newtonSteps.largestPerSolve})`}, ${growth.innerIterations} inner iterations, ` +
+          `${growth.restarts} restarts; largest measure ${growth.largest.outerMeasure.toExponential(3)}, balance ${growth.largest.balance.toExponential(3)}; ` +
+          `${at("readout")}; ${at("final")}; fixed shapes ${row.fixedShapes.map((shape) => `${shape.split}: ${shape.solve?.converged === true ? "converged" : `NOT CONVERGED (${String(shape.solve?.failure ?? shape.error)})`}`).join(", ") || "none"}; ` +
+          `${wallSeconds.toFixed(2)} s (growth ${solved.growthSeconds.toFixed(2)} s), peak ${(run.peakResidentKiB / 1024).toFixed(0)} MiB; tree ${run.clean ? "clean" : "NOT CLEAN"} at ${run.commit.slice(0, 12)}\n`,
+      );
+    }
+  } finally {
+    release();
+  }
+}
+
+/** Every directory at or below `directory`, the directory itself first, children in name order. */
+function directoriesBelow(directory: string): string[] {
+  const found = [directory];
+  for (const name of readdirSync(directory).sort()) {
+    const path = join(directory, name);
+    if (statSync(path).isDirectory()) found.push(...directoriesBelow(path));
+  }
+  return found;
+}
+
+/** Every V4 row record in the tree below `directory`, with its field and events files as read. */
+export function readV4RowInputs(directory: string): V4RowInput[] {
+  if (!existsSync(directory)) throw new Error(`refusing to assemble: the row directory ${directory} does not exist`);
+  const inputs: V4RowInput[] = [];
+  for (const folder of directoriesBelow(directory)) {
+    for (const name of readdirSync(folder).sort()) {
+      if (!name.endsWith(".row.json")) continue;
+      const bytes = readFileSync(join(folder, name));
+      const row = JSON.parse(bytes.toString("utf8")) as V4RowRecord;
+      if (`${String(row.id)}.row.json` !== name) throw new Error(`${join(folder, name)} holds another row's id`);
+      let field: AxiRowInput["field"] = null;
+      const fieldPath = join(folder, `${row.id}.field.f64`);
+      if (row.field?.file === `${row.id}.field.f64` && existsSync(fieldPath)) {
+        const fieldBytes = readFileSync(fieldPath);
+        field = { sha256: createHash("sha256").update(fieldBytes).digest("hex"), bytes: fieldBytes.length, arrays: decodeLayout(fieldBytes, row.field) };
+      }
+      let events: V4RowInput["events"] = null;
+      const eventsPath = join(folder, `${row.id}.events.json`);
+      if (row.events?.file === `${row.id}.events.json` && existsSync(eventsPath)) {
+        const eventsBytes = readFileSync(eventsPath);
+        events = {
+          sha256: createHash("sha256").update(eventsBytes).digest("hex"),
+          bytes: eventsBytes.length,
+          record: JSON.parse(eventsBytes.toString("utf8")) as V4EventsFile,
+        };
+      }
+      inputs.push({
+        source: relative(REPOSITORY_ROOT, join(folder, name)).split("\\").join("/"),
+        rowSha256: createHash("sha256").update(bytes).digest("hex"),
+        row,
+        field,
+        events,
+      });
+    }
+  }
+  return inputs;
+}
+
+function runV4Table(args: readonly string[]): void {
+  if (option(args, "--references") !== undefined) throw new Error("table --set v4 takes no --references: V4 has no walks");
+  const rowsDirectory = resolve(requiredOption(args, "--in"));
+  const regressionDirectory = resolve(requiredOption(args, "--regression"));
+  const regressionV1bDirectory = resolve(requiredOption(args, "--regression-v1b"));
+  const outputPath = resolve(requiredOption(args, "--out"));
+  if (existsSync(outputPath)) throw new Error(`refusing to overwrite ${outputPath}`);
+  const scratch = new Map<string, unknown>();
+  for (const file of v4ScratchFiles()) scratch.set(file, JSON.parse(readFileSync(join(REPOSITORY_ROOT, file), "utf8")));
+  // Check 11 runs on the pinned Node (.nvmrc): the regression reruns' Node versions, for the table to report.
+  const regressionNodes: string[] = [];
+  for (const directory of [regressionDirectory, regressionV1bDirectory]) {
+    if (!existsSync(directory)) continue;
+    for (const name of readdirSync(directory)) {
+      if (!name.endsWith(".row.json")) continue;
+      const node = (JSON.parse(readFileSync(join(directory, name), "utf8")) as { run?: { node?: unknown } }).run?.node;
+      regressionNodes.push(String(node));
+    }
+  }
+  const nvmrc = join(REPOSITORY_ROOT, ".nvmrc");
+  const table = assembleV4Table(
+    readV4RowInputs(rowsDirectory),
+    { v1v3: readRegressionInput(regressionDirectory), v1b: readRegressionInput(regressionV1bDirectory, COMMITTED_V1B_ROWS) },
+    scratch,
+    { ...treeState(), node: process.version, pinnedNode: existsSync(nvmrc) ? readFileSync(nvmrc, "utf8") : undefined, regressionNodes },
+    V4_ROSTER,
+  );
+  writeNew(outputPath, `${formatJson(table)}\n`);
+  const verdict = table.verdict;
+  process.stdout.write(
+    `V4 table: ${table.rows.length} rows; G4's V4 reading "${verdict.g4Reading}" (${verdict.detail}); control ${verdict.control.passes ? "passes" : "FAILS"}; ` +
+      `probe agreement ${table.agreement.allEqual ? "all equal" : `NOT all equal (diagnose: ${table.agreement.diagnose.join(", ") || "none above 1e-6"})`}; ` +
+      `check 11 ${table.regression.v1v3.equal} of ${table.regression.v1v3.registeredRows} V1-V3 and ${table.regression.v1b.equal} of ${table.regression.v1b.registeredRows} V1b equal\n` +
+      `  F9: ${table.f9.outcome} (${table.f9.detail})\n` +
+      table.forecasts.map((mark) => `  ${mark.id}: ${mark.outcome} (${mark.detail})\n`).join(""),
+  );
 }
 
 /** The V1b rows (V1b item 4) with the registered settings only, as runRows writes the V1-V3 rows. */
@@ -503,6 +693,14 @@ export function axisymmetricCli(argv: readonly string[]): void {
   const set = rosterSet(rest);
   switch (command) {
     case "list":
+      if (set === "v4") {
+        for (const row of V4_CASES) {
+          process.stdout.write(
+            `${row.id}\tV4\t${row.role}\t${!row.heldOut ? "scratch-known" : row.probeKnownTimesS.length === 0 ? "held out" : `held out past ${row.probeKnownTimesS.join(", ")} s`}\t${row.description}\n`,
+          );
+        }
+        return;
+      }
       if (set === "v1b") {
         for (const row of V1B_CASES) {
           process.stdout.write(
@@ -516,21 +714,25 @@ export function axisymmetricCli(argv: readonly string[]): void {
       }
       return;
     case "rows":
-      if (set === "v1b") runV1bRows(rest);
+      if (set === "v4") runV4Rows(rest);
+      else if (set === "v1b") runV1bRows(rest);
       else runRows(rest);
       return;
     case "walks":
       if (set === "v1b") throw new Error("V1b has no walks (V1b item 1)");
+      if (set === "v4") throw new Error("V4 has no walks (V4 item 1)");
       runWalks(rest);
       return;
     case "table":
-      if (set === "v1b") runV1bTable(rest);
+      if (set === "v4") runV4Table(rest);
+      else if (set === "v1b") runV1bTable(rest);
       else runTable(rest);
       return;
     default:
       throw new Error(
-        "usage: main.ts list [--set v1b] | rows [--set v1b] --out <dir> [--only <prefix>] | walks --out <dir> [--only <prefix>] | " +
-          "table --in <dir> --references <dir> --out <file> | table --set v1b --in <dir> --regression <dir> --out <file>",
+        "usage: main.ts list [--set v1b|v4] | rows [--set v1b] --out <dir> [--only <prefix>] | rows --set v4 --out <dir> [--only <prefix>,...] | " +
+          "walks --out <dir> [--only <prefix>] | table --in <dir> --references <dir> --out <file> | " +
+          "table --set v1b --in <dir> --regression <dir> --out <file> | table --set v4 --in <dir> --regression <dir> --regression-v1b <dir> --out <file>",
       );
   }
 }

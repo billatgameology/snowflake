@@ -27,21 +27,60 @@
 // event's operator is A_G there. A Newton failure (any of its three names) ends the growth as a
 // failed PCG solve does. Every other arm runs the code below exactly as before.
 //
+// The top-terrace arm and the end time (WP4 V4 protocol, registered 2026-12-01, items 2 and 3).
+// The stepping above is one engine, `stepGrowth`, shared by two exports: growCrystal, whose
+// signature and results are unchanged (its radius rule; it refuses the top-terrace arm by name),
+// and growToTime, which grows any arm to an end time with readouts:
+//  - Top-terrace: before every solve the occupancy is reclassified (terrace.ts), with the faces and
+//    area factors (newton.ts, topTerraceProblem), so the classes follow every completion event; the
+//    field comes from the sibling Newton entry, solveTopTerrace. Every other arm takes its existing
+//    path unchanged: V1b's Newton for uniform-facet, solvePcg for the V1-V3 arms.
+//  - End time: the step whose earliest completion would reach or pass t_end
+//    (`earliest >= t_end - time`, the probe's test) is cut at t_end. Every boundary cell's fill
+//    advances by its rate over the remaining time in the step's own arithmetic, no cell completes,
+//    and the cut's supply enters the ledger; a fill that rounding would take above one is held at
+//    one and counted.
+//  - Readout: in the step for which the same test would cut at a readout time, the fills are
+//    advanced to that time on a copy, with no completion, beside the last solve's field and
+//    operator. The trajectory does not change, so the state at t_end equals an uninterrupted run's
+//    and a readout equals a run ended at its time.
+//  - Records: each event keeps, beside growCrystal's record, the fills at its solve (the measures'
+//    inputs, with the occupancy rebuilt from the completions), the top-terrace runs of its
+//    occupancy, the rim top with its outer cell's surface value from the solver's closure, and each
+//    Newton step. Under the uniform-facet and V1-V3 arms the occupancy is classified by terrace.ts
+//    for these records only; their laws do not use it.
+//  - Check 5 (V4 item 3, "Starts"): a top-terrace growth also solves its start body from the
+//    converged field of the constant arm at coefficient one, beside the first event's solve from
+//    u = 0.
+//
 // Pure module: no Node APIs.
 
 import {
   axiPhysics,
   facetLaw,
+  linearSurfaceValue,
   validateArm,
   type AxiArm,
   type AxiConditions,
   type AxiPhysics,
+  type AxiTopTerraceArm,
   type AxiUniformFacetArm,
 } from "./kinetics.ts";
 import type { AxiGrid } from "./grid.ts";
-import { solveNewton, type AxiNewtonFailure, type NewtonResult } from "./newton.ts";
+import {
+  solveNewton,
+  solveTopTerrace,
+  topTerraceBalanceFloor,
+  topTerraceProblem,
+  type AxiNewtonFailure,
+  type NewtonResult,
+  type NewtonStepRecord,
+  type TopTerraceNewtonResult,
+  type TopTerraceProblem,
+} from "./newton.ts";
 import { assembleCrystalGeometry, assembleOperator, type AxiOperator, type AxiOuter } from "./operator.ts";
 import { AXI_PCG_ITERATION_LIMIT_FAILURE, solvePcg, type PcgResult } from "./pcg.ts";
+import { classifyTerraces, rimTopRun, topTerraceRuns, type TerraceClassification, type TerraceRun } from "./terrace.ts";
 
 /** A cell completes when its fill reaches 1 - 1e-12 (protocol item 3). */
 export const AXI_COMPLETION_FILL = 1 - 1e-12;
@@ -171,7 +210,7 @@ function solveRecord(result: PcgResult): GrowthSolveRecord {
   };
 }
 
-function newtonSolveRecord(result: NewtonResult): GrowthSolveRecord {
+function newtonSolveRecord(result: NewtonResult | TopTerraceNewtonResult): GrowthSolveRecord {
   return {
     converged: result.converged,
     failure: result.failure,
@@ -203,53 +242,289 @@ function partialVolume(operator: AxiOperator, fill: Float64Array): number {
   return sum;
 }
 
-/** Grow the crystal by event stepping until its mass-equivalent radius reaches the target. */
-export function growCrystal(problem: GrowthProblem): GrowthResult {
-  validateArm(problem.arm);
-  const { grid, arm, conditions, outer } = problem;
-  if (!Number.isFinite(problem.endRadiusFactor) || problem.endRadiusFactor <= 1) {
-    throw new Error("solver-axi growth: the end radius factor must be finite and above one");
+// ---------------------------------------------------------------------------------------------
+// The end-time records (WP4 V4 protocol, items 1 and 3).
+
+/** The rim top at a solve (V4 item 5): its row and cells, and its outer cell's surface value. */
+export interface TimedRimTop {
+  /** Row j of the run and its first and last cell i. */
+  readonly line: number;
+  readonly first: number;
+  readonly last: number;
+  /** The outer cell (its largest r), (i, j). */
+  readonly outerCell: readonly [number, number];
+  /** That cell's surface value s_P at the solve, from the solver's closure. */
+  readonly surface: number;
+}
+
+export interface TimedGrowthEvent {
+  readonly index: number;
+  /** Time at the start of the step, s. */
+  readonly timeS: number;
+  /** Step length, s: to the earliest completion, to the end time on the cut, zero on a failed solve. */
+  readonly stepS: number;
+  readonly solve: GrowthSolveRecord;
+  /** Boundary cells (empty cells with a crystal face) during the step. */
+  readonly boundaryCells: number;
+  /** Half plane, m^3, at the start of the step. */
+  readonly completedVolumeHalfM3: number;
+  readonly partialVolumeHalfM3: number;
+  /** Cells completed at the end of the step, (i, j, f reached); empty on the cut and a failed solve. */
+  readonly completed: ReadonlyArray<readonly [number, number, number]>;
+  /** Sum of (1 - f) V over this event's completions, half plane, m^3. */
+  readonly creditHalfM3: number;
+  /** How the step ended: at the earliest completion, cut at the end time, or not taken (failed solve). */
+  readonly end: "completion" | "cut" | "not-converged";
+  /** Fills that rounding would have taken above one, held at one by the cut; zero on every other event. */
+  readonly heldAtOne: number;
+  /** The fills at the solve, before the step: every cell with a non-zero fill, in index order. */
+  readonly fills: { readonly cells: Int32Array; readonly values: Float64Array };
+  /** The top-terrace runs of the occupancy at this solve, in terrace.ts's order. */
+  readonly topRuns: readonly TerraceRun[];
+  /** The rim top at this solve, or null when there is none. */
+  readonly rimTop: TimedRimTop | null;
+  /** Each Newton step of the solve (V1b item 3, "Reported"); null for the V1-V3 arms. */
+  readonly newtonSteps: readonly NewtonStepRecord[] | null;
+}
+
+/** A published state (V4 item 1): at a readout time, or at the end time. */
+export interface TimedGrowthState {
+  readonly timeS: number;
+  /** The event whose solve this state holds: its field and operator are that solve's. */
+  readonly eventIndex: number;
+  readonly filled: Uint8Array;
+  readonly fill: Float64Array;
+  readonly u: Float64Array;
+  readonly operator: AxiOperator;
+  /** terrace.ts's classification of this occupancy: the law-bearing one under top-terrace, a record otherwise. */
+  readonly classification: TerraceClassification;
+  /** Every boundary cell's surface value s_P at the solve, from the solver's closure; zero elsewhere. */
+  readonly surface: Float64Array;
+  /** Fills held at one when this state's fills were advanced (expected zero). */
+  readonly heldAtOne: number;
+  readonly ledger: GrowthLedger;
+}
+
+/** Check 5's two starts of a top-terrace start body (V4 item 3, "Starts"). */
+export interface TopTerraceStartCheck {
+  /** The constant arm at coefficient one and its own solve from u = 0 (solvePcg on assembleOperator). */
+  readonly constantArm: { readonly arm: { readonly kind: "constant"; readonly alphaHK: number }; readonly result: PcgResult };
+  /** The start body's top-terrace solve from that field; null when the constant arm's solve did not converge. */
+  readonly fromConstantArm: TopTerraceNewtonResult | null;
+}
+
+export interface TimedStartCheck extends TopTerraceStartCheck {
+  /** The first event's solve, from u = 0, with its converged field as solved (a copy). */
+  readonly fromZero: TopTerraceNewtonResult;
+}
+
+export interface TimedGrowthProblem {
+  readonly grid: AxiGrid;
+  /** The start crystal. Not modified. */
+  readonly filled: Uint8Array;
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditions;
+  readonly outer: AxiOuter;
+  /** t_end, s. */
+  readonly endTimeS: number;
+  /** Readout times inside (0, t_end), strictly increasing; may be empty. */
+  readonly readoutTimesS: readonly number[];
+  /** Top-terrace only: the sibling Newton entry's inner sum floor, V1b's 1e-9 or the registered remedy. */
+  readonly innerBalanceFloor?: number;
+}
+
+export interface TimedGrowthResult {
+  /** "reached": the end time was reached; "not-converged": a solve ended in a named failure. */
+  readonly status: GrowthStatus;
+  readonly failure: GrowthFailure | null;
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditions;
+  readonly outer: AxiOuter;
+  readonly physics: AxiPhysics;
+  readonly endTimeS: number;
+  readonly readoutTimesS: readonly number[];
+  /** The inner sum floor the top-terrace solves ran with; null for every other arm. */
+  readonly innerBalanceFloor: number | null;
+  /** Start volume-equivalent radius, m (both halves). */
+  readonly startRadiusM: number;
+  readonly events: readonly TimedGrowthEvent[];
+  /** One state per readout time reached, in order. */
+  readonly readouts: readonly TimedGrowthState[];
+  /** At t_end when reached; at the failed event otherwise. */
+  readonly final: TimedGrowthState;
+  readonly ledger: GrowthLedger;
+  /** Top-terrace only: check 5's starts of the start body; null for every other arm. */
+  readonly startCheck: TimedStartCheck | null;
+}
+
+// ---------------------------------------------------------------------------------------------
+// The shared engine.
+
+/** How a growth ends: growCrystal's radius rule, or V4's end time with readouts. */
+type GrowthEnd =
+  | { readonly kind: "radius"; readonly endRadiusFactor: number }
+  | { readonly kind: "time"; readonly endTimeS: number; readonly readoutTimesS: readonly number[] };
+
+interface EngineSetup {
+  readonly grid: AxiGrid;
+  readonly filled: Uint8Array;
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditions;
+  readonly outer: AxiOuter;
+  readonly innerBalanceFloor: number | undefined;
+}
+
+/** What a solve leaves for the end-time records: the occupancy's classification and the closure's s_P. */
+interface SolveView {
+  readonly classification: TerraceClassification;
+  readonly surface: Float64Array;
+  readonly newtonSteps: readonly NewtonStepRecord[] | null;
+}
+
+interface EventExtras {
+  readonly fills: { readonly cells: Int32Array; readonly values: Float64Array };
+  readonly topRuns: readonly TerraceRun[];
+  readonly rimTop: TimedRimTop | null;
+  readonly newtonSteps: readonly NewtonStepRecord[] | null;
+}
+
+interface EngineOutput {
+  readonly status: GrowthStatus;
+  readonly failure: GrowthFailure | null;
+  readonly physics: AxiPhysics;
+  readonly startVolumeHalf: number;
+  readonly startRadiusM: number;
+  readonly targetRadiusM: number;
+  readonly targetVolumeHalf: number;
+  readonly events: readonly GrowthEvent[];
+  readonly timeToTargetS: number | null;
+  readonly filled: Uint8Array;
+  readonly fill: Float64Array;
+  readonly u: Float64Array;
+  readonly operator: AxiOperator;
+  readonly ledger: GrowthLedger;
+  /** End time only (empty or null under the radius rule). */
+  readonly extras: ReadonlyArray<EventExtras & { readonly end: TimedGrowthEvent["end"]; readonly heldAtOne: number }>;
+  readonly readouts: readonly TimedGrowthState[];
+  readonly time: number;
+  readonly lastView: SolveView | null;
+  readonly finalHeldAtOne: number;
+  readonly firstTopTerrace: TopTerraceNewtonResult | null;
+}
+
+/** The surface values of a V1-V3 arm's linear closure at its field, on boundary cells (reported only). */
+function linearSurfaces(operator: AxiOperator, field: Float64Array, arm: AxiArm, halfWidthM: number, kineticLengthM: number): Float64Array {
+  const surface = new Float64Array(operator.n);
+  if (arm.kind !== "constant") return surface;
+  for (let p = 0; p < operator.n; p++) {
+    if (operator.active[p] !== 1 || (operator.crystalFaces[p] as number) === 0) continue;
+    const sigmaP = (field[p] as number) + operator.sigmaInfinity;
+    surface[p] = linearSurfaceValue(arm.alphaHK, sigmaP, operator.areaFactor[p] as number, halfWidthM, kineticLengthM);
   }
+  return surface;
+}
+
+function eventExtras(grid: AxiGrid, fill: Float64Array, view: SolveView): EventExtras {
+  const cells: number[] = [];
+  const values: number[] = [];
+  for (let p = 0; p < fill.length; p++) {
+    const f = fill[p] as number;
+    if (f === 0) continue;
+    cells.push(p);
+    values.push(f);
+  }
+  const topRuns = topTerraceRuns(view.classification);
+  const rim = rimTopRun(topRuns);
+  return {
+    fills: { cells: Int32Array.from(cells), values: Float64Array.from(values) },
+    topRuns,
+    rimTop:
+      rim === null
+        ? null
+        : {
+            line: rim.line,
+            first: rim.first,
+            last: rim.last,
+            outerCell: [rim.last, rim.line],
+            surface: view.surface[rim.last + grid.nr * rim.line] as number,
+          },
+    newtonSteps: view.newtonSteps,
+  };
+}
+
+function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
+  const { grid, arm, conditions, outer } = setup;
   const n = grid.nr * grid.nz;
-  if (problem.filled.length !== n) throw new Error("solver-axi growth: occupancy does not match the grid");
   const physics = axiPhysics(conditions);
   const sigmaInfinity = conditions.sigmaInfinity;
   const cSat = physics.cSatPerM3;
   const cIce = physics.cIcePerM3;
+  const timed = end.kind === "time";
+  const halfWidthM = 0.5 * grid.cellSizeM;
 
-  const filled = Uint8Array.from(problem.filled);
+  const filled = Uint8Array.from(setup.filled);
   const fill = new Float64Array(n);
   let field: Float64Array = new Float64Array(n);
 
   // The uniform-facet arm's geometry (its operator depends on the field); null for every other arm,
-  // whose operator is assembled here exactly as before.
+  // whose operator is assembled here exactly as before. The top-terrace arm's problem, rebuilt from
+  // the occupancy before every solve.
   const uniform: AxiUniformFacetArm | null = arm.kind === "uniform-facet" ? arm : null;
   const law = uniform === null ? null : facetLaw(uniform, conditions.tempC);
+  const terraceArm: AxiTopTerraceArm | null = arm.kind === "top-terrace" ? arm : null;
+  let terrace: TopTerraceProblem | null =
+    terraceArm === null ? null : topTerraceProblem(grid, filled, physics, outer, sigmaInfinity, terraceArm, conditions.tempC);
   let geometry = uniform === null ? null : assembleCrystalGeometry(grid, filled, physics, outer, sigmaInfinity);
-  let operator = geometry === null ? assembleOperator(grid, filled, physics, arm, outer, sigmaInfinity) : geometry.base;
+  let operator =
+    terrace !== null
+      ? terrace.geometry.base
+      : geometry === null
+        ? assembleOperator(grid, filled, physics, arm, outer, sigmaInfinity)
+        : geometry.base;
   let startVolumeHalf = 0;
   for (let p = 0; p < n; p++) if (filled[p] === 1) startVolumeHalf += operator.volume[p] as number;
   if (!(startVolumeHalf > 0)) throw new Error("solver-axi growth: the start crystal is empty");
   const startRadiusM = Math.cbrt((3 * 2 * startVolumeHalf) / (4 * Math.PI));
-  const targetRadiusM = problem.endRadiusFactor * startRadiusM;
-  const targetVolumeHalf = ((4 / 3) * Math.PI * targetRadiusM ** 3) / 2;
+  const targetRadiusM = end.kind === "radius" ? end.endRadiusFactor * startRadiusM : Number.NaN;
+  const targetVolumeHalf = end.kind === "radius" ? ((4 / 3) * Math.PI * targetRadiusM ** 3) / 2 : Number.NaN;
 
   let completedVolumeHalf = startVolumeHalf;
   let creditsHalf = 0;
   let suppliedHalf = 0;
   let time = 0;
   const events: GrowthEvent[] = [];
+  const extras: Array<EventExtras & { readonly end: TimedGrowthEvent["end"]; readonly heldAtOne: number }> = [];
+  const readouts: TimedGrowthState[] = [];
+  let nextReadout = 0;
+  let lastView: SolveView | null = null;
+  let finalHeldAtOne = 0;
+  let firstTopTerrace: TopTerraceNewtonResult | null = null;
   const rate = new Float64Array(n);
   const reached = new Float64Array(n);
   let status: GrowthStatus | null = null;
-  let failure: GrowthResult["failure"] = null;
+  let failure: GrowthFailure | null = null;
   let timeToTargetS: number | null = null;
 
   for (let index = 0; status === null; index++) {
     let converged: boolean;
     let solveFailure: GrowthFailure | null;
     let solve: GrowthSolveRecord;
-    if (geometry === null || uniform === null || law === null) {
+    let view: SolveView | null = null;
+    if (terrace !== null && terraceArm !== null) {
+      // Reclassified, with the faces and area factors, after every completion event and before this solve.
+      if (index > 0) terrace = topTerraceProblem(grid, filled, physics, outer, sigmaInfinity, terraceArm, conditions.tempC);
+      // The same warm start; the sibling Newton entry refuses enclosed vapor before it starts.
+      for (let p = 0; p < n; p++) if (filled[p] === 1) field[p] = 0;
+      const result = solveTopTerrace(terrace, field, { innerBalanceFloor: setup.innerBalanceFloor });
+      // The first event's converged field, as solved (completions later zero cells of the live field).
+      if (index === 0) firstTopTerrace = { ...result, u: Float64Array.from(result.u) };
+      operator = result.operator;
+      field = result.u;
+      solve = newtonSolveRecord(result);
+      converged = result.converged;
+      solveFailure = result.failure;
+      if (timed) view = { classification: terrace.classification, surface: result.surface, newtonSteps: result.steps };
+    } else if (geometry === null || uniform === null || law === null) {
       if (index > 0) operator = assembleOperator(grid, filled, physics, arm, outer, sigmaInfinity);
       // Warm start: the previous field, zero on filled cells (the first solve starts from zero).
       for (let p = 0; p < n; p++) if (filled[p] === 1) field[p] = 0;
@@ -258,6 +533,13 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
       solve = solveRecord(result);
       converged = result.converged;
       solveFailure = AXI_PCG_ITERATION_LIMIT_FAILURE;
+      if (timed) {
+        view = {
+          classification: classifyTerraces(grid, filled),
+          surface: linearSurfaces(operator, field, arm, halfWidthM, physics.kineticLengthM),
+          newtonSteps: null,
+        };
+      }
     } else {
       if (index > 0) geometry = assembleCrystalGeometry(grid, filled, physics, outer, sigmaInfinity);
       // The same warm start; Newton refuses enclosed vapor before it starts.
@@ -268,11 +550,14 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
       solve = newtonSolveRecord(result);
       converged = result.converged;
       solveFailure = result.failure;
+      if (timed) view = { classification: classifyTerraces(grid, filled), surface: result.surface, newtonSteps: result.steps };
     }
     const completedHalf = completedVolumeHalf;
     const partialHalf = partialVolume(operator, fill);
     let boundaryCells = 0;
     for (let p = 0; p < n; p++) if (operator.active[p] === 1 && (operator.crystalG[p] as number) > 0) boundaryCells++;
+    const extra = view === null ? null : eventExtras(grid, fill, view);
+    if (view !== null) lastView = view;
     if (!converged) {
       status = "not-converged";
       failure = solveFailure;
@@ -288,6 +573,7 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
         creditHalfM3: 0,
         reachesTarget: false,
       });
+      if (extra !== null) extras.push({ ...extra, end: "not-converged", heldAtOne: 0 });
       break;
     }
 
@@ -298,7 +584,15 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
       rate[p] = 0;
       if (operator.active[p] !== 1) continue;
       const conductance = operator.crystalG[p] as number;
-      if (!(conductance > 0)) continue;
+      if (!(conductance > 0)) {
+        // V4 item 2: under the top-terrace arm a non-positive uptake stops the growth with this
+        // error, a facet-law boundary cell whose coefficient is zero (cell value at or below zero)
+        // included; the other arms keep their path, which skips such a cell.
+        if (terraceArm !== null && (operator.crystalFaces[p] as number) !== 0) {
+          throw new Error(`solver-axi growth: non-positive uptake 0 at cell ${p} (a top-terrace boundary cell with zero conductance)`);
+        }
+        continue;
+      }
       const uptake = cSat * conductance * ((field[p] as number) + sigmaInfinity);
       if (!(uptake > 0)) throw new Error(`solver-axi growth: non-positive uptake ${String(uptake)} at cell ${p}`);
       rate[p] = uptake;
@@ -312,24 +606,101 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
     const massRateHalf = totalRate / cIce;
     const massNow = completedVolumeHalf + partialHalf;
 
-    // The target is reached inside this step: interpolate, and end with this state.
-    if (massNow + massRateHalf * earliest >= targetVolumeHalf) {
-      const step = (targetVolumeHalf - massNow) / massRateHalf;
-      timeToTargetS = time + step;
-      status = "reached";
-      events.push({
-        index,
-        timeS: time,
-        stepS: step,
-        solve,
-        boundaryCells,
-        completedVolumeHalfM3: completedVolumeHalf,
-        partialVolumeHalfM3: partialHalf,
-        completed: [],
-        creditHalfM3: 0,
-        reachesTarget: true,
-      });
-      break;
+    if (end.kind === "radius") {
+      // The target is reached inside this step: interpolate, and end with this state.
+      if (massNow + massRateHalf * earliest >= targetVolumeHalf) {
+        const step = (targetVolumeHalf - massNow) / massRateHalf;
+        timeToTargetS = time + step;
+        status = "reached";
+        events.push({
+          index,
+          timeS: time,
+          stepS: step,
+          solve,
+          boundaryCells,
+          completedVolumeHalfM3: completedVolumeHalf,
+          partialVolumeHalfM3: partialHalf,
+          completed: [],
+          creditHalfM3: 0,
+          reachesTarget: true,
+        });
+        break;
+      }
+    } else {
+      if (view === null || extra === null) throw new Error("solver-axi growth: an end-time event has no record");
+      // Readouts inside this step: the fills advanced to the readout time on a copy, no completion.
+      while (nextReadout < end.readoutTimesS.length && earliest >= (end.readoutTimesS[nextReadout] as number) - time) {
+        const readoutTime = end.readoutTimesS[nextReadout] as number;
+        const remaining = readoutTime - time;
+        const fillAt = Float64Array.from(fill);
+        let held = 0;
+        for (let p = 0; p < n; p++) {
+          const uptake = rate[p] as number;
+          if (uptake === 0) continue;
+          let f = (fill[p] as number) + (uptake * remaining) / (cIce * (operator.volume[p] as number));
+          if (f > 1) {
+            f = 1;
+            held++;
+          }
+          fillAt[p] = f;
+        }
+        const supplied = suppliedHalf + massRateHalf * remaining;
+        const partial = partialVolume(operator, fillAt);
+        const imbalance = completedVolumeHalf + partial - creditsHalf - (startVolumeHalf + supplied);
+        readouts.push({
+          timeS: readoutTime,
+          eventIndex: index,
+          filled: Uint8Array.from(filled),
+          fill: fillAt,
+          u: Float64Array.from(field),
+          operator,
+          classification: view.classification,
+          surface: view.surface,
+          heldAtOne: held,
+          ledger: {
+            startVolumeHalfM3: startVolumeHalf,
+            completedVolumeHalfM3: completedVolumeHalf,
+            partialVolumeHalfM3: partial,
+            creditsHalfM3: creditsHalf,
+            suppliedHalfM3: supplied,
+            imbalanceOverStart: imbalance / startVolumeHalf,
+          },
+        });
+        nextReadout++;
+      }
+      // The step whose earliest completion would reach or pass t_end is cut at t_end.
+      const remaining = end.endTimeS - time;
+      if (earliest >= remaining) {
+        let held = 0;
+        for (let p = 0; p < n; p++) {
+          const uptake = rate[p] as number;
+          if (uptake === 0) continue;
+          let f = (fill[p] as number) + (uptake * remaining) / (cIce * (operator.volume[p] as number));
+          if (f > 1) {
+            f = 1;
+            held++;
+          }
+          fill[p] = f;
+        }
+        suppliedHalf += massRateHalf * remaining;
+        events.push({
+          index,
+          timeS: time,
+          stepS: remaining,
+          solve,
+          boundaryCells,
+          completedVolumeHalfM3: completedVolumeHalf,
+          partialVolumeHalfM3: partialHalf,
+          completed: [],
+          creditHalfM3: 0,
+          reachesTarget: false,
+        });
+        extras.push({ ...extra, end: "cut", heldAtOne: held });
+        finalHeldAtOne = held;
+        time = end.endTimeS;
+        status = "reached";
+        break;
+      }
     }
 
     // Advance exactly to the earliest completion, shortened by rounding only if a fill would pass one.
@@ -382,6 +753,7 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
       creditHalfM3: creditHalf,
       reachesTarget: false,
     });
+    if (extra !== null) extras.push({ ...extra, end: "completion", heldAtOne: 0 });
     time += step;
   }
 
@@ -390,17 +762,17 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
   return {
     status: status as GrowthStatus,
     failure,
-    arm,
-    conditions,
-    outer,
     physics,
-    endRadiusFactor: problem.endRadiusFactor,
+    startVolumeHalf,
     startRadiusM,
     targetRadiusM,
-    targetVolumeHalfM3: targetVolumeHalf,
+    targetVolumeHalf,
     events,
     timeToTargetS,
-    final: { filled, fill, u: field, operator },
+    filled,
+    fill,
+    u: field,
+    operator,
     ledger: {
       startVolumeHalfM3: startVolumeHalf,
       completedVolumeHalfM3: completedVolumeHalf,
@@ -409,5 +781,162 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
       suppliedHalfM3: suppliedHalf,
       imbalanceOverStart: imbalance / startVolumeHalf,
     },
+    extras,
+    readouts,
+    time,
+    lastView,
+    finalHeldAtOne,
+    firstTopTerrace,
+  };
+}
+
+/** Grow the crystal by event stepping until its mass-equivalent radius reaches the target. */
+export function growCrystal(problem: GrowthProblem): GrowthResult {
+  validateArm(problem.arm);
+  if (problem.arm.kind === "top-terrace") {
+    throw new Error("solver-axi growth: the top-terrace arm grows to an end time (growToTime), not by growCrystal's radius rule");
+  }
+  const { grid, arm, conditions, outer } = problem;
+  if (!Number.isFinite(problem.endRadiusFactor) || problem.endRadiusFactor <= 1) {
+    throw new Error("solver-axi growth: the end radius factor must be finite and above one");
+  }
+  const n = grid.nr * grid.nz;
+  if (problem.filled.length !== n) throw new Error("solver-axi growth: occupancy does not match the grid");
+  const grown = stepGrowth(
+    { grid, filled: problem.filled, arm, conditions, outer, innerBalanceFloor: undefined },
+    { kind: "radius", endRadiusFactor: problem.endRadiusFactor },
+  );
+  return {
+    status: grown.status,
+    failure: grown.failure,
+    arm,
+    conditions,
+    outer,
+    physics: grown.physics,
+    endRadiusFactor: problem.endRadiusFactor,
+    startRadiusM: grown.startRadiusM,
+    targetRadiusM: grown.targetRadiusM,
+    targetVolumeHalfM3: grown.targetVolumeHalf,
+    events: grown.events,
+    timeToTargetS: grown.timeToTargetS,
+    final: { filled: grown.filled, fill: grown.fill, u: grown.u, operator: grown.operator },
+    ledger: grown.ledger,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// The end-time export and check 5's second start (WP4 V4 protocol, item 3).
+
+/**
+ * Check 5's second start (V4 item 3, "Starts"): the start body's converged field under the
+ * constant arm at coefficient one (the window F on every boundary cell, solvePcg from u = 0, as
+ * that arm's own path), and the top-terrace solve of the same body from that field.
+ */
+export function topTerraceStartCheck(
+  grid: AxiGrid,
+  filled: Uint8Array,
+  conditions: AxiConditions,
+  outer: AxiOuter,
+  arm: AxiTopTerraceArm,
+  innerBalanceFloor?: number,
+): TopTerraceStartCheck {
+  validateArm(arm);
+  if (arm.kind !== "top-terrace") throw new Error("solver-axi growth: check 5's second start is the top-terrace arm's");
+  const physics = axiPhysics(conditions);
+  const constantArm = { kind: "constant", alphaHK: 1 } as const;
+  const operator = assembleOperator(grid, filled, physics, constantArm, outer, conditions.sigmaInfinity);
+  const linear = solvePcg(operator, new Float64Array(operator.n));
+  const problem = topTerraceProblem(grid, filled, physics, outer, conditions.sigmaInfinity, arm, conditions.tempC);
+  return {
+    constantArm: { arm: constantArm, result: linear },
+    fromConstantArm: linear.converged ? solveTopTerrace(problem, linear.u, { innerBalanceFloor }) : null,
+  };
+}
+
+function requireTimes(endTimeS: number, readoutTimesS: readonly number[]): void {
+  if (!Number.isFinite(endTimeS) || endTimeS <= 0) throw new Error("solver-axi growth: the end time must be finite and positive");
+  let previous = 0;
+  for (const t of readoutTimesS) {
+    if (!Number.isFinite(t) || !(t > previous) || !(t < endTimeS)) {
+      throw new Error("solver-axi growth: readout times must be finite, strictly increasing and inside (0, end time)");
+    }
+    previous = t;
+  }
+}
+
+/**
+ * Grow the crystal by event stepping to `endTimeS`, with a state at each readout time (V4 item 3,
+ * "Growth"). Every arm takes its own solve path; the top-terrace arm is reclassified before every
+ * solve and solved by the sibling Newton entry.
+ */
+export function growToTime(problem: TimedGrowthProblem): TimedGrowthResult {
+  validateArm(problem.arm);
+  const { grid, arm, conditions, outer } = problem;
+  requireTimes(problem.endTimeS, problem.readoutTimesS);
+  const n = grid.nr * grid.nz;
+  if (problem.filled.length !== n) throw new Error("solver-axi growth: occupancy does not match the grid");
+  if (arm.kind !== "top-terrace" && problem.innerBalanceFloor !== undefined) {
+    throw new Error("solver-axi growth: the inner sum floor is the top-terrace entry's parameter; the other arms keep their paths");
+  }
+  const innerBalanceFloor = arm.kind === "top-terrace" ? topTerraceBalanceFloor(problem.innerBalanceFloor) : null;
+  const readoutTimesS = [...problem.readoutTimesS];
+  const starts = arm.kind === "top-terrace" ? topTerraceStartCheck(grid, problem.filled, conditions, outer, arm, innerBalanceFloor ?? undefined) : null;
+  const grown = stepGrowth(
+    { grid, filled: problem.filled, arm, conditions, outer, innerBalanceFloor: innerBalanceFloor ?? undefined },
+    { kind: "time", endTimeS: problem.endTimeS, readoutTimesS },
+  );
+  const lastView = grown.lastView;
+  if (lastView === null || grown.extras.length !== grown.events.length) {
+    throw new Error("solver-axi growth: an end-time growth lost its records");
+  }
+  const events: TimedGrowthEvent[] = grown.events.map((event, k) => {
+    const extra = grown.extras[k] as (typeof grown.extras)[number];
+    return {
+      index: event.index,
+      timeS: event.timeS,
+      stepS: event.stepS,
+      solve: event.solve,
+      boundaryCells: event.boundaryCells,
+      completedVolumeHalfM3: event.completedVolumeHalfM3,
+      partialVolumeHalfM3: event.partialVolumeHalfM3,
+      completed: event.completed,
+      creditHalfM3: event.creditHalfM3,
+      end: extra.end,
+      heldAtOne: extra.heldAtOne,
+      fills: extra.fills,
+      topRuns: extra.topRuns,
+      rimTop: extra.rimTop,
+      newtonSteps: extra.newtonSteps,
+    };
+  });
+  const lastEvent = events[events.length - 1] as TimedGrowthEvent;
+  const first = grown.firstTopTerrace;
+  return {
+    status: grown.status,
+    failure: grown.failure,
+    arm,
+    conditions,
+    outer,
+    physics: grown.physics,
+    endTimeS: problem.endTimeS,
+    readoutTimesS,
+    innerBalanceFloor,
+    startRadiusM: grown.startRadiusM,
+    events,
+    readouts: grown.readouts,
+    final: {
+      timeS: grown.time,
+      eventIndex: lastEvent.index,
+      filled: grown.filled,
+      fill: grown.fill,
+      u: grown.u,
+      operator: grown.operator,
+      classification: lastView.classification,
+      surface: lastView.surface,
+      heldAtOne: grown.finalHeldAtOne,
+      ledger: grown.ledger,
+    },
+    ledger: grown.ledger,
+    startCheck: starts === null || first === null ? null : { fromZero: first, ...starts },
   };
 }

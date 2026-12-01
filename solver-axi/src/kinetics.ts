@@ -14,6 +14,14 @@
 // Jacobian coefficient is phi'(s) = alphaHK(s) (1 + sigma0 / s), the derivative of s alphaHK(s),
 // set to zero wherever alphaHK(s) is zero. The law is core's alphaHK in its prepared form,
 // alphaHKFromPrepared, which core keeps bit-identical to alphaHK. Pure module: no Node APIs.
+//
+// The WP4 V4 protocol (registered 2026-12-01) adds a fourth named arm, `top-terrace` (set M1):
+// terrace.ts classifies every boundary cell, and a top-terrace cell takes core's
+// alphaHK(facet, T, s, M1) of its run's facet (basal on basal-facing runs, prism on prism-facing
+// runs) with F = 1, every other boundary cell coefficient one with the window F (V4 item 2,
+// "Closure"). `cellClosure` below is that per-cell closure: V1b item 2's closure with the cell's
+// own law and F, or the linear coefficient-one closure G = D A / (h/2 + F X0), which holds for
+// either sign of the cell value; one coefficient per cell, shared by its crystal faces.
 
 import {
   C_ICE,
@@ -32,17 +40,23 @@ export const AXI_FACETS: readonly AxiFacet[] = ["basal", "prism"];
 /** The kinetic parameter set of the uniform-facet arm: core's frozen M1 (V1b item 1). */
 export const AXI_UNIFORM_FACET_SET = "M1" as const;
 
+/** The kinetic parameter set of the top-terrace arm: core's frozen M1 (V4 item 1). */
+export const AXI_TOP_TERRACE_SET = "M1" as const;
+
 export type AxiArm =
   | { readonly kind: "perfect-absorber" }
   | { readonly kind: "constant"; readonly alphaHK: number }
-  | { readonly kind: "uniform-facet"; readonly facet: AxiFacet; readonly set: typeof AXI_UNIFORM_FACET_SET };
+  | { readonly kind: "uniform-facet"; readonly facet: AxiFacet; readonly set: typeof AXI_UNIFORM_FACET_SET }
+  | { readonly kind: "top-terrace"; readonly set: typeof AXI_TOP_TERRACE_SET };
 
 /** The V1-V3 arms, whose crystal conductance does not depend on the field. */
-export type AxiLinearArm = Exclude<AxiArm, { readonly kind: "uniform-facet" }>;
+export type AxiLinearArm = Exclude<AxiArm, { readonly kind: "uniform-facet" } | { readonly kind: "top-terrace" }>;
 /** The V1b arm: one core facet law on every crystal face, at each face's own surface value. */
 export type AxiUniformFacetArm = Extract<AxiArm, { readonly kind: "uniform-facet" }>;
+/** The V4 arm: the design note's rule for stepped surfaces, by terrace.ts's classification. */
+export type AxiTopTerraceArm = Extract<AxiArm, { readonly kind: "top-terrace" }>;
 
-export const AXI_ARM_KINDS = ["perfect-absorber", "constant", "uniform-facet"] as const;
+export const AXI_ARM_KINDS = ["perfect-absorber", "constant", "uniform-facet", "top-terrace"] as const;
 
 export interface AxiConditions {
   readonly tempC: number;
@@ -91,6 +105,13 @@ export function validateArm(arm: AxiArm): void {
         `solver-axi: unknown arm uniform-facet with facet ${String(facet)} and set ${String(set)}; ` +
           "the registered arm takes facet basal or prism and set M1",
       );
+    }
+    return;
+  }
+  if (arm.kind === "top-terrace") {
+    const set = (arm as { set?: unknown }).set;
+    if (set !== AXI_TOP_TERRACE_SET) {
+      throw new Error(`solver-axi: unknown arm top-terrace with set ${String(set)}; the registered arm takes set M1`);
     }
     return;
   }
@@ -217,4 +238,68 @@ export function jacobianCoefficient(law: AxiFacetLaw, s: number): number {
   const coefficient = facetCoefficient(law, s);
   if (coefficient === 0) return 0;
   return coefficient * (1 + law.sigma0 / s);
+}
+
+// ---------------------------------------------------------------------------------------------
+// The top-terrace arm's per-cell closure (WP4 V4 protocol, registered 2026-12-01, item 2).
+
+/** The two M1 laws a top-terrace cell can take: its run's facet, prepared once at T (V4 item 2). */
+export interface AxiTopTerraceLaws {
+  readonly basal: AxiFacetLaw;
+  readonly prism: AxiFacetLaw;
+}
+
+export function topTerraceLaws(arm: AxiTopTerraceArm, tempC: number): AxiTopTerraceLaws {
+  validateArm(arm);
+  if (arm.kind !== "top-terrace") throw new Error("solver-axi: top-terrace laws need the top-terrace arm");
+  return {
+    basal: facetLaw({ kind: "uniform-facet", facet: "basal", set: arm.set }, tempC),
+    prism: facetLaw({ kind: "uniform-facet", facet: "prism", set: arm.set }, tempC),
+  };
+}
+
+/**
+ * The surface value of a linear closure with a constant coefficient (reported only; it plays no
+ * part in a solve): (sigma_P - s) / (h/2) = coefficient s / (F X0), so
+ * s = sigma_P F X0 / (F X0 + coefficient h/2), for either sign of sigma_P.
+ */
+export function linearSurfaceValue(
+  coefficient: number,
+  sigmaP: number,
+  areaFactor: number,
+  halfWidthM: number,
+  kineticLengthM: number,
+): number {
+  if (!Number.isFinite(sigmaP)) throw new Error(`solver-axi closure: cell value ${String(sigmaP)} is not finite`);
+  return (sigmaP * (areaFactor * kineticLengthM)) / (areaFactor * kineticLengthM + coefficient * halfWidthM);
+}
+
+/** One boundary cell's closure at its cell value: s_P, the coefficient and the Jacobian coefficient. */
+export interface AxiCellClosure {
+  readonly surface: number;
+  readonly coefficient: number;
+  readonly derivative: number;
+}
+
+/**
+ * The closure of one boundary cell under its own law (V4 item 2, "Closure"). With a facet law (a
+ * top-terrace cell, called with F = 1): V1b item 2's closure, s_P from `surfaceValue`, the
+ * coefficient alphaHK(facet, T, s_P) and the Jacobian coefficient phi'(s_P) (V1b item 3). With
+ * `law` null (coefficient one, called with the window F): coefficient one, so each crystal face has
+ * G = D A / (h/2 + F X0), linear in the field for either sign of the cell value, and its Jacobian
+ * coefficient is one, so J = G (V4 item 3, "Convexity"); s_P is the linear closure's, reported only.
+ * The coefficient is the cell's one coefficient, shared by its crystal faces.
+ */
+export function cellClosure(
+  law: AxiFacetLaw | null,
+  sigmaP: number,
+  areaFactor: number,
+  halfWidthM: number,
+  kineticLengthM: number,
+): AxiCellClosure {
+  if (law === null) {
+    return { surface: linearSurfaceValue(1, sigmaP, areaFactor, halfWidthM, kineticLengthM), coefficient: 1, derivative: 1 };
+  }
+  const s = surfaceValue(law, sigmaP, areaFactor, halfWidthM, kineticLengthM);
+  return { surface: s, coefficient: facetCoefficient(law, s), derivative: jacobianCoefficient(law, s) };
 }
