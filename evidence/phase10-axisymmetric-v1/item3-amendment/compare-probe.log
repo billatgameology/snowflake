@@ -1,0 +1,87 @@
+v1c-box20: ok:86,ok:90 | uptakeHalf 7.0e-16; inflowHalf 6.8e-12; total 7.2e-16
+v1g-16-a0p01:  | totals identical or absent
+v1g-16-a0p1:  | totals identical or absent
+v1g-16-a1:  | total 8.8e-13
+v1g-32-a0p01:  | totals identical or absent
+v1g-32-a0p1:  | totals identical or absent
+v1g-8-a0p01:  | total 4.9e-15
+v1g-8-a0p1:  | total 2.0e-14
+v1h-20-a0p01: ok:134,ok:146 | uptakeHalf 1.7e-15; inflowHalf 2.9e-13; total 1.6e-15
+v1h-40-a0p01: ok:183,ok:292r1 | uptakeHalf 1.4e-14; inflowHalf 2.3e-12; total 1.4e-14
+v1r-2: ok:149,ok:254r98 | uptakeHalf 1.2e-14; inflowHalf 4.4e-12; total 1.2e-14
+v1r-4: ok:214,ok:227 | uptakeHalf 2.2e-14; inflowHalf 5.5e-12; total 2.2e-14
+v1s-16-a0p01: ok:122,ok:195r61 | uptakeHalf 1.7e-16; inflowHalf 1.7e-13; total 1.3e-16
+v1s-16-a0p1: ok:119,ok:127 | uptakeHalf 9.3e-16; inflowHalf 1.1e-13; total 9.5e-16
+v1s-16-a1: ok:117,ok:122 | inflowHalf 1.3e-12
+v1s-16-pa: ok:115,ok:120 | uptakeHalf 1.8e-16; inflowHalf 7.9e-12; total 1.5e-16
+v1s-32-a0p01: ok:162,ok:259r1 | uptakeHalf 1.1e-14; inflowHalf 3.9e-13; total 1.1e-14
+v1s-32-a0p1: ok:157,ok:306r140 | uptakeHalf 1.0e-14; inflowHalf 1.1e-12; total 1.0e-14
+v1s-32-a1: ok:151,ok:261r103 | uptakeHalf 1.5e-15; inflowHalf 5.7e-12; total 1.5e-15
+v1s-32-pa: ok:149,ok:255r99 | uptakeHalf 6.3e-15; inflowHalf 4.9e-12; total 6.2e-15
+v1s-8-a0p01: ok:100,ok:109 | inflowHalf 1.0e-13
+v1s-8-a0p1: ok:98,ok:103 | uptakeHalf 3.4e-16; inflowHalf 5.7e-13; total 3.7e-16
+v1s-8-a1: ok:96,ok:100 | uptakeHalf 3.7e-16; inflowHalf 3.7e-14; total 4.6e-16
+v1s-8-pa: ok:96,ok:100 | uptakeHalf 3.6e-16; inflowHalf 6.3e-14; total 4.5e-16
+v2d-0p01-200: ok:397,ok:1311r892 | uptakeHalf 5.2e-15; inflowHalf 8.9e-12; total 5.3e-15
+v2d-0p1-20: ok:115,ok:120 | uptakeHalf 6.5e-15; inflowHalf 1.4e-13; total 6.6e-15
+v2d-0p1-40: ok:144,ok:286r136 | uptakeHalf 3.5e-15; inflowHalf 7.0e-12; total 3.5e-15
+v2d-0p1-80: ok:206,ok:486r269 | uptakeHalf 3.0e-15; inflowHalf 1.4e-12; total 3.0e-15
+v2o-16: ok:191,ok:245r46 | uptakeHalf 4.6e-15; inflowHalf 3.4e-12; total 4.7e-15
+v2o-32: ok:303,ok:1323r1007 | uptakeHalf 3.7e-15; inflowHalf 4.2e-12; total 3.7e-15
+v2o-8: ok:138,ok:211r68 | uptakeHalf 3.0e-15; inflowHalf 2.2e-13; total 2.9e-15
+v2p-16: ok:186,ok:827r625 | uptakeHalf 8.5e-15; inflowHalf 2.9e-13; total 8.4e-15
+v2p-32: ok:302,ok:1779r1458 | uptakeHalf 2.6e-14; inflowHalf 1.5e-10; total 2.6e-14
+v2p-8: ok:136,ok:144 | uptakeHalf 1.8e-15; inflowHalf 2.8e-11; total 1.8e-15
+v3c-10-a0p01: ok:35,ok:39 | uptakeHalf 1.1e-16; inflowHalf 1.5e-13; total 1.7e-16
+v3c-10-a1: ok:33,ok:36 | inflowHalf 1.1e-12
+v3c-10-pa: ok:33,ok:36 | totals identical or absent
+v3c-2-a0p01: ok:20,ok:22 | totals identical or absent
+v3c-2-a1: ok:18,ok:19 | uptakeHalf 1.3e-16; inflowHalf 9.1e-13; total 2.0e-16
+v3c-2-pa: ok:18,ok:18 | totals identical or absent
+v3p-16-a0p01: ok:19,ok:20 | totals identical or absent
+v3p-16-a1: ok:18,ok:17 | uptakeHalf 1.9e-16; inflowHalf 8.4e-13; total 1.6e-16
+v3p-16-pa: ok:17,ok:17 | totals identical or absent
+v3p-160-a0p01: ok:33,ok:36 | totals identical or absent
+v3p-160-a1: ok:31,ok:33 | totals identical or absent
+v3p-160-pa: ok:31,ok:33 | totals identical or absent
+worst relative totals difference: 1.48e-10
+v1c-box20 check5 1.32e-12 balances 6.6e-13,5.7e-12
+v1h-20-a0p01 check5 7.47e-14 balances 2.0e-12,6.2e-11
+v1h-40-a0p01 check5 7.00e-15 balances 9.9e-12,4.0e-12
+v1r-2 check5 1.26e-11 balances 6.3e-12,1.0e-9
+v1r-4 check5 5.73e-11 balances 1.1e-12,7.4e-10
+v1s-16-a0p01 check5 3.04e-12 balances 2.7e-13,1.0e-9
+v1s-16-a0p1 check5 3.43e-12 balances 5.5e-13,6.1e-10
+v1s-16-a1 check5 4.91e-12 balances 1.3e-12,5.0e-10
+v1s-16-pa check5 1.19e-11 balances 9.5e-12,4.9e-10
+v1s-32-a0p01 check5 3.72e-14 balances 5.0e-12,5.5e-12
+v1s-32-a0p1 check5 1.26e-11 balances 6.6e-12,9.9e-10
+v1s-32-a1 check5 1.26e-11 balances 1.7e-12,1.0e-9
+v1s-32-pa check5 1.26e-11 balances 7.7e-12,1.0e-9
+v1s-8-a0p01 check5 7.26e-13 balances 4.1e-14,2.7e-10
+v1s-8-a0p1 check5 2.59e-13 balances 4.6e-13,9.4e-11
+v1s-8-a1 check5 7.99e-13 balances 5.4e-13,7.9e-11
+v1s-8-pa check5 1.41e-12 balances 6.0e-13,7.3e-11
+v2d-0p01-200 check5 1.27e-10 balances 3.0e-11,1.0e-9
+v2d-0p1-20 check5 2.66e-12 balances 1.3e-12,4.8e-10
+v2d-0p1-40 check5 1.13e-11 balances 1.4e-11,9.9e-10
+v2d-0p1-80 check5 2.20e-11 balances 1.1e-12,1.0e-9
+v2o-16 check5 1.39e-11 balances 7.6e-12,1.0e-9
+v2o-32 check5 1.56e-10 balances 7.1e-11,1.0e-9
+v2o-8 check5 8.36e-12 balances 3.4e-12,9.9e-10
+v2p-16 check5 4.79e-11 balances 4.9e-12,1.0e-9
+v2p-32 check5 1.84e-10 balances 1.2e-10,1.0e-9
+v2p-8 check5 8.88e-13 balances 3.0e-11,8.0e-11
+v3c-10-a0p01 check5 1.27e-13 balances 2.7e-13,2.8e-12
+v3c-10-a1 check5 3.76e-13 balances 2.1e-12,8.0e-13
+v3c-10-pa check5 2.75e-13 balances 2.1e-12,8.8e-13
+v3c-2-a0p01 check5 6.10e-16 balances 3.6e-14,3.8e-14
+v3c-2-a1 check5 6.00e-14 balances 1.0e-12,4.8e-14
+v3c-2-pa check5 8.34e-13 balances 8.4e-13,8.3e-13
+v3p-16-a0p01 check5 9.34e-15 balances 1.6e-14,4.9e-14
+v3p-16-a1 check5 7.70e-13 balances 7.5e-14,7.7e-13
+v3p-16-pa check5 6.10e-13 balances 6.9e-13,6.1e-13
+v3p-160-a0p01 check5 2.29e-13 balances 1.6e-15,7.4e-13
+v3p-160-a1 check5 6.09e-12 balances 1.9e-12,5.6e-12
+v3p-160-pa check5 5.13e-12 balances 1.6e-12,4.8e-12
+worst check5 1.84e-10 v2p-32

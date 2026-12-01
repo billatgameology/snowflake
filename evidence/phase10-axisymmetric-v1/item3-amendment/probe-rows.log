@@ -1,0 +1,46 @@
+v1s-8-pa: zero converged in 96 iterations, residual 2.24e-12, balance 6.00e-13; minus-sigma-infinity converged in 100 iterations, residual 1.67e-11, balance 7.29e-11; 0.02 s
+v1s-8-a1: zero converged in 96 iterations, residual 3.40e-12, balance 5.42e-13; minus-sigma-infinity converged in 100 iterations, residual 2.63e-11, balance 7.85e-11; 0.02 s
+v1s-8-a0p1: zero converged in 98 iterations, residual 3.08e-12, balance 4.64e-13; minus-sigma-infinity converged in 103 iterations, residual 6.32e-11, balance 9.39e-11; 0.02 s
+v1s-8-a0p01: zero converged in 100 iterations, residual 4.80e-12, balance 4.06e-14; minus-sigma-infinity converged in 109 iterations, residual 4.99e-10, balance 2.68e-10; 0.01 s
+v1s-16-pa: zero converged in 115 iterations, residual 2.36e-12, balance 9.49e-12; minus-sigma-infinity converged in 120 iterations, residual 2.47e-11, balance 4.90e-10; 0.03 s
+v1s-16-a1: zero converged in 117 iterations, residual 1.64e-12, balance 1.31e-12; minus-sigma-infinity converged in 122 iterations, residual 4.33e-11, balance 5.00e-10; 0.03 s
+v1s-16-a0p1: zero converged in 119 iterations, residual 5.22e-12, balance 5.49e-13; minus-sigma-infinity converged in 127 iterations, residual 2.26e-10, balance 6.07e-10; 0.03 s
+v1s-16-a0p01: zero converged in 122 iterations, residual 1.25e-11, balance 2.70e-13; minus-sigma-infinity converged in 195 iterations, residual 1.13e-10, balance 9.97e-10; 0.05 s
+v1s-32-pa: zero converged in 149 iterations, residual 1.33e-12, balance 7.68e-12; minus-sigma-infinity converged in 255 iterations, residual 2.38e-12, balance 1.00e-9; 0.11 s
+v1s-32-a1: zero converged in 151 iterations, residual 3.12e-12, balance 1.67e-12; minus-sigma-infinity converged in 261 iterations, residual 7.22e-12, balance 9.99e-10; 0.11 s
+v1s-32-a0p1: zero converged in 157 iterations, residual 1.37e-11, balance 6.56e-12; minus-sigma-infinity converged in 306 iterations, residual 3.90e-11, balance 9.95e-10; 0.13 s
+v1s-32-a0p01: zero converged in 162 iterations, residual 5.08e-11, balance 4.99e-12; minus-sigma-infinity converged in 259 iterations, residual 4.90e-11, balance 5.54e-12; 0.09 s
+v1h-20-a0p01: zero converged in 134 iterations, residual 1.86e-11, balance 2.05e-12; minus-sigma-infinity converged in 146 iterations, residual 2.81e-9, balance 6.24e-11; 0.04 s
+v1h-40-a0p01: zero converged in 183 iterations, residual 8.64e-11, balance 9.88e-12; minus-sigma-infinity converged in 292 iterations, residual 7.56e-11, balance 4.02e-12; 0.13 s
+v1g-8-a0p1: reached 1.5 R0 at 85.17006061269147 s; 58 events, 5883 iterations, 0 restarts; ledger 5.08e-16; 0.56 s
+v1g-8-a0p01: reached 1.5 R0 at 218.4166213332794 s; 58 events, 6107 iterations, 0 restarts; ledger 5.08e-16; 0.58 s
+v1g-16-a0p1: reached 1.5 R0 at 81.14764908626127 s; 244 events, 31119 iterations, 0 restarts; ledger -5.28e-16; 5.21 s
+v1g-16-a0p01: reached 1.5 R0 at 207.83635830374493 s; 242 events, 32455 iterations, 4 restarts; ledger -1.06e-15; 5.42 s
+v1g-16-a1: reached 1.5 R0 at 67.73252768636922 s; 228 events, 27474 iterations, 0 restarts; ledger -3.17e-15; 4.57 s
+v1g-32-a0p1: reached 1.5 R0 at 79.66804160746443 s; 984 events, 175048 iterations, 11 restarts; ledger 8.00e-15; 58.35 s
+v1g-32-a0p01: reached 1.5 R0 at 203.57005704279038 s; 984 events, 185800 iterations, 145 restarts; ledger 9.60e-15; 61.73 s
+v1r-2: zero converged in 149 iterations, residual 1.50e-12, balance 6.30e-12; minus-sigma-infinity converged in 254 iterations, residual 2.65e-12, balance 9.98e-10; 0.11 s
+v1r-4: zero converged in 214 iterations, residual 2.46e-12, balance 1.06e-12; minus-sigma-infinity converged in 227 iterations, residual 7.70e-11, balance 7.38e-10; 0.21 s
+v1c-box20: zero converged in 86 iterations, residual 4.89e-13, balance 6.59e-13; minus-sigma-infinity converged in 90 iterations, residual 3.12e-12, balance 5.70e-12; 0.01 s
+v2o-8: zero converged in 138 iterations, residual 1.13e-12, balance 3.42e-12; minus-sigma-infinity converged in 211 iterations, residual 2.73e-12, balance 9.94e-10; 0.07 s
+v2p-8: zero converged in 136 iterations, residual 6.35e-12, balance 2.98e-11; minus-sigma-infinity converged in 144 iterations, residual 1.83e-10, balance 8.00e-11; 0.05 s
+v2o-16: zero converged in 191 iterations, residual 1.53e-12, balance 7.57e-12; minus-sigma-infinity converged in 245 iterations, residual 1.49e-12, balance 9.97e-10; 0.16 s
+v2p-16: zero converged in 186 iterations, residual 5.29e-12, balance 4.88e-12; minus-sigma-infinity converged in 827 iterations, residual 2.58e-12, balance 9.98e-10; 0.56 s
+v2o-32: zero converged in 303 iterations, residual 3.61e-12, balance 7.11e-11; minus-sigma-infinity converged in 1323 iterations, residual 6.65e-13, balance 9.99e-10; 2.15 s
+v2p-32: zero converged in 302 iterations, residual 1.21e-11, balance 1.16e-10; minus-sigma-infinity converged in 1779 iterations, residual 1.77e-12, balance 9.98e-10; 2.87 s
+v2d-0p1-20: zero converged in 115 iterations, residual 1.95e-12, balance 1.34e-12; minus-sigma-infinity converged in 120 iterations, residual 3.47e-11, balance 4.82e-10; 0.03 s
+v2d-0p1-40: zero converged in 144 iterations, residual 1.97e-12, balance 1.44e-11; minus-sigma-infinity converged in 286 iterations, residual 2.65e-12, balance 9.95e-10; 0.11 s
+v2d-0p1-80: zero converged in 206 iterations, residual 2.50e-12, balance 1.15e-12; minus-sigma-infinity converged in 486 iterations, residual 1.62e-12, balance 9.99e-10; 0.38 s
+v2d-0p01-200: zero converged in 397 iterations, residual 8.16e-12, balance 3.00e-11; minus-sigma-infinity converged in 1311 iterations, residual 9.41e-13, balance 9.99e-10; 3.12 s
+v3c-2-pa: zero converged in 18 iterations, residual 5.11e-13, balance 8.40e-13; minus-sigma-infinity converged in 18 iterations, residual 6.20e-13, balance 8.35e-13; 0.00 s
+v3c-2-a1: zero converged in 18 iterations, residual 1.08e-12, balance 9.99e-13; minus-sigma-infinity converged in 19 iterations, residual 9.80e-14, balance 4.79e-14; 0.00 s
+v3c-2-a0p01: zero converged in 20 iterations, residual 4.77e-13, balance 3.65e-14; minus-sigma-infinity converged in 22 iterations, residual 1.88e-13, balance 3.81e-14; 0.00 s
+v3c-10-pa: zero converged in 33 iterations, residual 6.22e-13, balance 2.06e-12; minus-sigma-infinity converged in 36 iterations, residual 3.70e-13, balance 8.83e-13; 0.00 s
+v3c-10-a1: zero converged in 33 iterations, residual 1.23e-12, balance 2.13e-12; minus-sigma-infinity converged in 36 iterations, residual 1.06e-12, balance 7.99e-13; 0.00 s
+v3c-10-a0p01: zero converged in 35 iterations, residual 1.66e-12, balance 2.69e-13; minus-sigma-infinity converged in 39 iterations, residual 3.62e-12, balance 2.82e-12; 0.00 s
+v3p-16-pa: zero converged in 17 iterations, residual 2.74e-13, balance 6.89e-13; minus-sigma-infinity converged in 17 iterations, residual 1.40e-13, balance 6.14e-13; 0.00 s
+v3p-16-a1: zero converged in 18 iterations, residual 5.80e-14, balance 7.52e-14; minus-sigma-infinity converged in 17 iterations, residual 3.99e-13, balance 7.74e-13; 0.00 s
+v3p-16-a0p01: zero converged in 19 iterations, residual 1.08e-13, balance 1.58e-14; minus-sigma-infinity converged in 20 iterations, residual 4.71e-13, balance 4.89e-14; 0.00 s
+v3p-160-pa: zero converged in 31 iterations, residual 1.44e-13, balance 1.63e-12; minus-sigma-infinity converged in 33 iterations, residual 2.24e-13, balance 4.80e-12; 0.00 s
+v3p-160-a1: zero converged in 31 iterations, residual 2.92e-13, balance 1.89e-12; minus-sigma-infinity converged in 33 iterations, residual 6.51e-13, balance 5.56e-12; 0.00 s
+v3p-160-a0p01: zero converged in 33 iterations, residual 2.91e-13, balance 1.61e-15; minus-sigma-infinity converged in 36 iterations, residual 1.44e-12, balance 7.36e-13; 0.00 s

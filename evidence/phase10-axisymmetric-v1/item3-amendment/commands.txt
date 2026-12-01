@@ -1,0 +1,36 @@
+WP4 item 3 amendment, 2026-12-01: measurements behind the change of the residual test.
+Development runs, not evidence rows. Host: Windows 11, Node v24.13.1, from the worktree root.
+The row directories under out/phase10-axisymmetric-dev/ are ignored, rebuildable outputs of the
+uncommitted build (rows and rows-recheck under item 3 as first registered; rows-jacobi-probe under
+the diagonally scaled test, with pcg.ts replaced in memory by pcg-jacobi.ts through hooks.mjs).
+
+Fix lane (build workflow, Claude Opus 5.5), item 3 as first registered:
+  node floor-refine.mts <worktree> <ids...>                       -> floor-refine-1.log, floor-refine-2.log
+     (ids are the first column of each log; exact solution by double-double refinement, rounded to
+      the nearest doubles; plain residual exact and float64-evaluated; where the residual sits)
+  node floor-measures.mts <worktree> out/phase10-axisymmetric-dev/rows <ids...> -> floor-measures-all.log
+     (solver field, nearest doubles, and a field stopped at a 1e-9 plain relative residual:
+      plain relative residual, componentwise backward error, diagonally scaled relative residual)
+
+Agent (Claude Opus 5.5):
+  node dual-bound.mts <worktree> out/phase10-axisymmetric-dev/rows-recheck > dual-bound-all.log
+  node --import file:///<this folder>/register.mjs verification/axisymmetric/main.ts rows --out out/phase10-axisymmetric-dev/rows-jacobi-probe > probe-rows.log
+  node dual-bound.mts <worktree> out/phase10-axisymmetric-dev/rows-jacobi-probe > dual-bound-probe.log
+  node summarize.mjs dual-bound-all.log > dual-bound-all-summary.txt
+  node summarize.mjs dual-bound-probe.log > dual-bound-probe-summary.txt
+  node compare-errors.mjs out/phase10-axisymmetric-dev/rows-recheck out/phase10-axisymmetric-dev/rows-jacobi-probe > compare-probe.log
+     then, appended to compare-probe.log, the check 5 agreement of the two starts of each static row:
+     node -e "const fs=require('fs');const d='out/phase10-axisymmetric-dev/rows-jacobi-probe';let worst=0,wid='';
+       for(const f of fs.readdirSync(d).filter(f=>f.endsWith('.row.json'))){const r=JSON.parse(fs.readFileSync(d+'/'+f,'utf8'));
+       if(!Array.isArray(r.solves)||r.solves.length<2)continue;const a=r.solves[0].uptakeHalf,b=r.solves[1].uptakeHalf;
+       const x=Math.abs(a-b)/Math.abs(a);if(x>worst){worst=x;wid=r.id}console.log(r.id,'check5',x.toExponential(2),'balances',
+       r.solves.map(s=>s.balance.toExponential(1)).join(','))} console.log('worst check5',worst.toExponential(2),wid)"
+  node dev-table.mts <worktree> out/phase10-axisymmetric-dev/rows-jacobi-probe > dev-table-probe.txt
+     (the build's preview script: the registered table code over development rows with PLACEHOLDER
+      walk records; its check 3 still applies the first-registered test, so every row there fails
+      check 3; not the table)
+
+dual-bound.mts columns: l1 = ||b - A u||_1 over the uptake, float64; l1x = the same in double-double;
+ev = gamma_6 sum(|b| + |A||u|) over the uptake; est = (u/sigma_inf)^T r over the uptake;
+err = the uptake's relative error from the double-double solution; bal = (inflow - uptake)/uptake;
+id = sum(r) - (inflow - uptake), over the uptake. Its last line counts fields where |err| > l1x.

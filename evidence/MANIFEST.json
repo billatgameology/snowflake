@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1667,
- "totalBytes": 333563771,
+ "fileCount": 1687,
+ "totalBytes": 333704393,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -6673,6 +6673,86 @@
   "phase10-axisymmetric-v1/probe/review-reruns-output.txt": {
    "bytes": 3447,
    "sha256": "9f08cd8bdb600529369686b5bedbc537e26c7c70dc91b76fcd47d6fe9eb67661"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/commands.txt": {
+   "bytes": 3233,
+   "sha256": "d5ec3e71e660a4d9e12a944736f46b40ee3ecd12d2fc59a740a1378363cffad3"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/compare-errors.mjs": {
+   "bytes": 1428,
+   "sha256": "358080314b05533f44d64ddd3a70a78811ae24efb7ef5289ac204288e48b6e8b"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/compare-probe.log": {
+   "bytes": 5191,
+   "sha256": "fc987a059e6f865383abc6ae6223a6a3297222260ef416be47713fde9f0cb5f8"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/dev-table-probe.txt": {
+   "bytes": 3667,
+   "sha256": "f383e9ea9f764338daec3363f6ff903c4b0f08d11d66f4cbcef5d8cfee8fbb32"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/dev-table.mts": {
+   "bytes": 4239,
+   "sha256": "6c63fb35636deda6d931a216b27f94a7bcad6471fca0239be990ae5d163fd7af"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/dual-bound-all-summary.txt": {
+   "bytes": 6349,
+   "sha256": "8005976ff372854faa18f5aad5ad44fffa43de6ca8a0918e296c8b653b542848"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/dual-bound-all.log": {
+   "bytes": 24250,
+   "sha256": "67033fdf6b1d02ae6a3a11c3c8f89c3ce5f10e5fd3f32cdfd101d8a3ff76d957"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/dual-bound-probe-summary.txt": {
+   "bytes": 6343,
+   "sha256": "51594a4c1d8f0054780349ffc78d8294a1ac009200a1ecca7d6de82f571eefea"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/dual-bound-probe.log": {
+   "bytes": 24222,
+   "sha256": "1fe45128daf2f97230d6bb898a29daa521d271ceea6300da73c727a2796ddc42"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/dual-bound.mts": {
+   "bytes": 9853,
+   "sha256": "bcf3737bed1c972b8dca22df4a1a431944769470de966ea5be0ab264d98819ad"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/floor-measures-all.log": {
+   "bytes": 11424,
+   "sha256": "d064ff5e72c06108fe34b5294952341d9eac73dc8087188fd50044659c9fdbd9"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/floor-measures.mts": {
+   "bytes": 6655,
+   "sha256": "387ee7d7de60139ba505bd737e420fe7e0a7d7cea5b9632a00801dae6dc950d2"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/floor-refine-1.log": {
+   "bytes": 1052,
+   "sha256": "758db4d63e7a0907ea732c5bf615f20c33ba6aece2171cce7a782724a4fd8a20"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/floor-refine-2.log": {
+   "bytes": 6066,
+   "sha256": "598fb12bd5880e95680b5b362a38a9e5e34fc5419caf3be7a9e8e80ff931e6bb"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/floor-refine.mts": {
+   "bytes": 8625,
+   "sha256": "933c5a9c67e279bcdcdf0c51261119af7d516de25bd1cfc4a3ce39184571fbca"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/hooks.mjs": {
+   "bytes": 567,
+   "sha256": "a75e6158e411fbb65fb933bc9e5613cf2fff276d2abf576d0a91e7f0b6a23577"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/pcg-jacobi.ts": {
+   "bytes": 7911,
+   "sha256": "26409c00b598d1f7dc8207de4221a0873e44d6804a1e6f18d2a16f224db876a6"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/probe-rows.log": {
+   "bytes": 7676,
+   "sha256": "35c45f8fbc4ea2a6078af0e4ff3233b45ca2eca0850ea71f5a6806454bcf2cb9"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/register.mjs": {
+   "bytes": 82,
+   "sha256": "3b3d248cf4aa52d0091728435d07305c709e3dd2bf317aa538a9901c7423e5e5"
+  },
+  "phase10-axisymmetric-v1/item3-amendment/summarize.mjs": {
+   "bytes": 1789,
+   "sha256": "f901a6eaadfd52716fe210267f89bd16414930c2ea23ca9995d6d3eaef6bd3af"
   }
  }
 }

@@ -214,7 +214,9 @@ it names; otherwise it misses, with the count of clauses inside. Bounds are incl
 unrounded. F8 is marked at G4 by the protocol's item 6: a V case passes when every marked row is
 within its mark, every item 8 check passes and every control fails, and a row that does not
 converge or is refused leaves it unmet. The probe expects V1 growing to miss its mark at 16 cells;
-if it does, F8 misses, whatever the 32-cell reading of item 6 allows next.
+if it does, F8 misses, whatever the 32-cell reading of item 6 allows next. Added 2026-12-01 with
+the amendment of item 3 (Plan changes): F27 and F28 count a row as inside only when every solve it
+reports converged under item 3.
 
 **Marking rules for F30–F33, fixed 2026-11-30 with proposed decision 0065, before any WP3 code.**
 They are the record's, written before any code or run; its Forecasts table gives each basis. Each
@@ -937,7 +939,9 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       condition. Check: V1–V3 and V1b table by Dec 18. Status 2026-11-30: the
       [V1–V3 protocol](#wp4-v1v3-protocol-registered-2026-11-30-before-any-solver-code) is
       registered below before any solver code; Plan changes lists where it reads or changes this
-      step, V1b's reference among them.
+      step, V1b's reference among them. Status 2026-12-01: the solver and harness are built; item
+      3's residual test, which float64 cannot meet on 11 rows, was amended before any evidence
+      run (Plan changes).
 - [ ] V4 faceted column at -5 C with M1 at cells of 0.4, 0.2, 0.1 and 0.05 µm. Check: length,
       radius and hollow depth at a fixed time; converged if the two finest differ by under 5%.
 - [ ] V5 compact prism at the oracle's cell size against the 3D oracle. Check: mass growth within
@@ -1054,7 +1058,7 @@ The author's scratch design probe, reader 3's boundary-element scripts and two s
 - *Outer faces.* Monopole, `du/dn = -(u/rho)(rho_hat . n)`: `G = D A / (delta_b + rho_f^2/R_out)` on the side (`Z_out` on top), `rho_f` from the body centre to the face midpoint, `delta_b` half a cell. Dirichlet `G = D A / delta_b` (a source plane is a Dirichlet top); no-flux `G = 0`.
 - *Matrix.* Each face's conductance enters its two rows with opposite signs, and every vapor region touches a positive crystal or outer conductance: a symmetric, irreducibly diagonally dominant M-matrix, so positive definite. The unknown is `u = sigma - sigma_inf` (probe balance 4e-11; `sigma` gave 1.2e-8), right side `-G_c sigma_inf` at crystal faces.
 
-**3. Solver.** Conjugate gradients (weights `stepLength`, `directionWeight`) with IC(0) in natural order, from `u = 0` (static) or the previous field (growth). Converged when, recomputed with the harness's own copy of item 2, `||b - A u||_2 <= 1e-12 ||b||_2` and `|inflow - uptake| <= 1e-9 uptake`. At 20,000 iterations the solve ends in a named failure; tolerances never change.
+**3. Solver.** Conjugate gradients (weights `stepLength`, `directionWeight`) with IC(0) in natural order, from `u = 0` (static) or the previous field (growth). Converged when, recomputed with the harness's own copy of item 2, `||D^-1 (b - A u)||_2 <= 1e-12 ||D^-1 b||_2`, with `D` the diagonal of `A`, and `|inflow - uptake| <= 1e-9 uptake`. Each solve also reports `||b - A u||_1` over its uptake, both in the matrix's units, which bounds the uptake's relative error from the exact discrete solution: `A` is a nonsingular M-matrix and `b = -sigma_inf g`, with `g` the crystal conductances, so the exact solution lies in `[-sigma_inf, 0]` and the uptake's error is `(u_exact / sigma_inf)^T (b - A u)`. At 20,000 iterations the solve ends in a named failure; tolerances never change. *Amended 2026-12-01, before any evidence run (Plan changes):* the first test was registered as `||b - A u||_2 <= 1e-12 ||b||_2`, which the nearest doubles of the exact solution fail on 11 of the 46 rows.
 
 *Growth*, as in the design note: a boundary cell's fill `f` rises at `U_P / (C_ICE V_P)`; a step ends exactly at the earliest completion; cells with `f >= 1 - 1e-12` complete together, each booking its unsupplied `(1 - f) V` as a rounding credit; faces, factors and operator are rebuilt and the field re-solved warm. No fill passes one; holes are not filled.
 
@@ -1074,7 +1078,7 @@ Admitted pairs: monopole at `200 R_c` or more with free space (exact for a centr
 
 - *Totals.* V1, V2: twice the half-plane uptake, as capacitance `total / (4 pi D c_sat sigma_inf)`. V3: half-plane uptake over `Z_out` (cylinder, per length) or `pi R_out^2` (plates, per area).
 - *Sphere.* The sphere of the filled volume via `sphericalAnalytic`, `farRadiusM` infinite; an absorber's capacitance is its radius.
-- *Representation and transport.* Against a volume-equivalent body the error nets two opposite terms: in a scratch boundary-element calculation the 16-cell staircase sphere is 0.87% above its volume-equivalent sphere and the grid 0.74% below the staircase; spheroid staircases at 8 and 16 cells are 0.33% to 0.57% high. Each V1 and V2 absorber row therefore also reports the walk on its own staircase; solver over that walk, minus one, is its transport error, shown at 16 cells beside the split rows' extrapolation at their observed order (rerun +0.82%; first-order Richardson +0.86%). Discs are exactly representable.
+- *Representation and transport.* Against a volume-equivalent body the error nets two opposite terms: in a scratch boundary-element calculation the 16-cell staircase sphere is 0.87% above its volume-equivalent sphere and the grid 0.74% below the staircase; spheroid staircases at 8 and 16 cells are 0.33% to 0.57% high. Each V1 and V2 absorber row therefore also reports the walk on its own staircase; solver over that walk, minus one, is its transport error, shown at 16 cells beside the split rows' extrapolation at their observed order (rerun +0.82%; first-order Richardson +0.85%, corrected 2026-12-01). Discs are exactly representable.
 - *Growing.* `t(R) = [(R^2 - R0^2)/2 + (X0/alphaHK)(R - R0)]/(X0 vKin sigma_inf)`, matched by a test to `sphericalAnalytic`'s velocity integrated by RK4 within 1e-10. `R0` is the start volume-equivalent radius; the solver's radius is mass-equivalent (completed volume plus `sum(f V)`), read at `1.5 R0`, interpolated inside the step.
 - *Spheroids.* The nominal spheroid scaled to the filled volume (`spheroidCapacitance`).
 - *Discs* (exact finite cylinders): `C/a` 0.6894760 at `t/a` 0.1 and 0.6441727 at 0.01, transcribed on 2026-11-30 with the Rule 12 check from Paffuti, arXiv 1801.08202v1, Table 1, p. 14, column `C/a` (`x = L/a` with `L` the full length; Gaussian units, so a sphere's capacitance is its radius) ([record](../../research/1801.08202v1.md)), and matched to 1e-7 by the scratch boundary-element calculation. Before scoring, the free-space walk on each disc, the independent check, must agree within four standard errors (about 0.14% at `t/a` 0.1 and 0.15% at 0.01; capture bias about 1e-4 at `a` 20). A disagreement is diagnosed and recorded first, a walk error fixed and re-run, both reported; unresolved at G4, the discs are unscored and V2 unmet.
@@ -1104,7 +1108,7 @@ Forecasts cover only what no scratch run has seen. One hits only when every clau
 
 1. Volumes sum to `pi R_out^2 Z_out` and face areas match item 2, to 1e-12 relative.
 2. The matrix is exactly symmetric with item 2's signs and row sums; no conductance crosses the axis or mirror plane.
-3. Item 3's bounds hold; reported and recomputed uptake agree to 1e-10 relative.
+3. Item 3's bounds hold, and its one-norm bound is recomputed and reported; reported and recomputed uptake agree to 1e-10 relative. A growing row publishes only its final field, so its earlier solves are read from the row's record.
 4. *Independent.* On V1 static and V2 rows a least-squares fit of `-u = q/rho` at centres 20 to 100 `R_c` out gives `4 pi D c_sat q` within 1% of the total (reruns +0.13% to +0.15%).
 5. Solves from `u = 0` and `u = -sigma_inf` agree in uptake to 1e-9 relative.
 6. *Independent.* On V3 every centre matches the exact profile within `1e-6 sigma_inf` (plates) or `0.005 sigma_inf` (cylinder), absolute. The cylinder rerun's worst is `6.7e-4 sigma_inf`, though 1.5% relative at the first vapor cell (an `O(h/a)` closure effect). A uniform field is never evidence of transport.
@@ -1239,6 +1243,22 @@ experiment did. A comparison that fails is dropped by name, not approximated.
   with the radius-3 centroid window on the V1 static rows: largest errors 0.354%, 1.222% and
   1.911% against 0.228%. The radius-3 window is registered, which makes those rows in-sample for
   it ([probe](../../evidence/phase10-axisymmetric-v1/probe/)).
+- **WP4 item 3's residual test as first registered, and three other replacements (WP4 build,
+  2026-12-01, before any evidence run).** The registered test, `||b - A u||_2 <= 1e-12 ||b||_2`
+  recomputed from the field, cannot be met in float64 on 11 of the 46 rows. Rounded to the
+  nearest doubles and evaluated as the harness evaluates, the exact solution of each stored system
+  (double-double refinement) reads up to 1.56e-11 (`v1g-32-a0p01`), and 2.27e-12 on the marked
+  `v1s-16-a0p01`. The cells of the crystal's height run out to the outer radius, where their
+  largest axial conductance is 3.7e5 to 1.3e7 times the largest crystal conductance, which sets
+  `||b||` (ten of those rows measured); 84% to 98% of the squared residual sits in the stretched
+  cells there. The normwise backward
+  error `||r|| <= 1e-12 (||b|| + ||A|| ||u||)` would accept plain relative residuals of 4e-6 to
+  1.8e-4. The componentwise backward error does not separate converged fields from fields stopped
+  at a 1e-9 plain residual (4.2e-13 on `v3p-160-a0p01`). A one-norm test,
+  `||r||_1 <= tau` times the uptake, bounds the uptake's error rigorously, but rounding alone
+  reaches 8.2e-10 of the uptake on it (`v2p-32`), too near any useful `tau`; it is kept as a
+  reported bound. The diagonally scaled residual is registered instead (Plan changes,
+  [measurements](../../evidence/phase10-axisymmetric-v1/item3-amendment/)).
 
 Append as work proceeds.
 
@@ -1560,6 +1580,46 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   width option, not timeline events, and v7 refuses that option, so the warm lead stays a
   recorded v6 dependence; the correction is made at acceptance. Forecasts F30–F33 join the table.
   Nothing in WP3 starts before the maker answers.
+- **2026-12-01, WP4 item 3 amended before any evidence run (the agent's).** The build ran as one
+  implementation lane on Claude Opus 5.5, a conformance check on Claude Sonnet 5.5 that read the
+  code but not the builders' reasoning, and a fix lane. It implemented item 3 as registered and
+  ran every row into the ignored `out/phase10-axisymmetric-dev/`: development runs, not evidence.
+  Five static V1 rows, among them the marked `v1s-16-a0p01`, ended in the named failure at 20,000
+  iterations, as did `v2p-32` and the first solve of the four 16- and 32-cell growing rows at
+  `alphaHK` 0.1 and 0.01; where the probe has a value, those static errors still matched it
+  within 0.0013 points. The
+  registered residual test is below what float64 reaches on those rows (Tried and rejected). As
+  registered, V1 and V2 would be unmet, F8, F27 and F28 would miss, and the 32-cell reading would
+  fail, all for a reason of arithmetic, not transport. The first test is therefore replaced by
+  the residual of the diagonally scaled system, at the same 1e-12; the balance test and the
+  iteration limit stand, and each solve also reports a one-norm bound on its uptake's error.
+  - *Why it is adequate.* On every stored operator the nearest doubles of the exact solution
+    read at most 3.3e-14 under the new test, a margin of about 30, while fields stopped at a 1e-9
+    plain relative residual read at least 9.6e-11. A rerun of all 46 rows under the new test
+    (scratch: the solver's `pcg.ts` replaced in memory) converged both starts of every static
+    row, in at most 1,779 iterations (`v2p-32` from `-sigma_inf`, where the balance test binds),
+    and every event of the seven growing rows. Static totals moved by at most 2.6e-14 relative
+    against the development runs; the uptakes of the accepted fields (the start from zero, and a
+    growing row's final field) are within 5.4e-13 of the exact solutions'; the one-norm bound on
+    those fields reads at most 1.1e-8; the two starts agree within 1.8e-10,
+    against check 5's 1e-9; and the 46 rows took 147 s, the longest 62 s. Scripts and logs are in
+    [`item3-amendment/`](../../evidence/phase10-axisymmetric-v1/item3-amendment/).
+  - *In-sample, and what was seen first.* The test was chosen after the development runs of the
+    registered rows, so it is in-sample for them. It changes when a solve stops, not what it
+    converges to, and nothing in the discretization, references, marks or forecasts changes. But
+    those runs, and the rerun, computed every row before this amendment, the held-out spheres
+    (F27) and the 16-cell growing rows (F28) among them, and under the new test both forecasts
+    would hit while under the old one both rows end in the named failure. F27 and F28 are marked
+    on the evidence rows under the amended item 3, counting a row only when every solve it reports
+    converged (marking rules); the results page also states both marks under item 3 as first
+    registered, where both miss. The rerun also reads V1 growing +2.50% and +3.27% at 16 cells,
+    so V1 and G4's V1–V3 reading stay unmet and F8 misses either way; the 32-cell rows read
+    +1.22% and +1.58%.
+  - *Two corrections.* Item 5's first-order Richardson figure is +0.85%, not +0.86%: the reruns'
+    split rows give `2 x 0.6842 - 0.5138 = 0.8546` percent
+    ([`review-reruns-output.txt`](../../evidence/phase10-axisymmetric-v1/probe/review-reruns-output.txt),
+    lines 33 to 35). And check 3 on a growing row recomputes only the final solve, since earlier
+    events' fields are not published; the text says so and the results page states the limit.
 
 ## Open questions
 
@@ -1600,6 +1660,10 @@ For the maker:
   (proposed 2026-11-30): accept it as written, accept it without item 8 (the rough-site
   completion, which no planned run needs), or reject it? No WP3 stepping code starts before the
   answer.
+- WP4 item 3 (amended 2026-12-01): the registered residual test cannot be met in float64 on 11
+  of the 46 rows, so the agent replaced it with the diagonally scaled residual before any
+  evidence run (Plan changes). Keep the amendment, or read V1–V3 under the test as first
+  registered, where V1 and V2 are unmet and the 32-cell reading fails?
 
 For the next session:
 
