@@ -1,0 +1,45 @@
+{
+ "schema": "phase10-oracle-modes-verification-v1",
+ "scope": "exact full repository check of the WP3 implementation (decision 0065: the opt-in stepping and relaxation modes and the zero-crossing completion in solver-cpu/src/lk-solver.ts, the verification/oracle-modes harness and the known-answer flag): Rule 7 lint, both typechecks and every Vitest suite. It is the WP3 protocol's futureCheck 4 (item 10 step 2 and R-iv2) and the record's every existing test unmodified under exact npm test. It is not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "at the stable WP3 implementation commit 8aa9d7a, after the author's item-by-item check and its harness fixes",
+   "command": "npm.cmd test",
+   "checkout": "temporary detached worktree .claude/worktrees/phase10-detached-runs at 8aa9d7a with its own npm.cmd ci (R-iv2), because V4's build had uncommitted files in the task worktree; removed after this receipt is committed",
+   "head": "8aa9d7aeeb3e28b89c88a700b3bd93f8ada5e385",
+   "tree": "53a7b43e27cb2287f33f32cfd5575b414b85115b",
+   "node": "v24.13.1",
+   "started": "2026-12-01T18:41:47Z",
+   "finished": "2026-12-01T19:04:32Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 282,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 282,
+   "testsFailed": 0,
+   "testsPassed": 3636,
+   "testsSkipped": 23,
+   "testsTotal": 3659,
+   "durationSeconds": 1351,
+   "wallSeconds": 1365,
+   "lintRule7": "clean (4292 files scanned)",
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "wp3TestFiles": {
+    "solver-cpu/test/lk-oracle-modes.test.ts": 53,
+    "solver-cpu/test/lk-oracle-modes-suites.test.ts": 71,
+    "solver-cpu/test/lk-event-stepping.test.ts": 20,
+    "solver-cpu/test/lk-zero-crossing.test.ts": 14,
+    "solver-cpu/test/oracle-modes-harness.test.ts": 62,
+    "solver-cpu/test/known-answer-zero-crossing.test.ts": 6,
+    "runner/test/oracle-modes-route.test.ts": 3,
+    "runner/test/phase10-c0v-moving-static-reference.test.ts": 10,
+    "solver-cpu/test/lk-solver.test.ts": 41
+   },
+   "log": "npm-test-8aa9d7a.log",
+   "logSha256": "bd483a5cbed83412d88e50d2bc8302806c604e63d45adffda5f791594680083b",
+   "logByteLength": 159738
+  }
+ ]
+}

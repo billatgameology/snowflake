@@ -975,7 +975,10 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       protocol, wraps the existing sweep, restarts its history in each relaxation, keeps every
       sweep's drift check and decides convergence on a final plain sweep applying the current
       convergence tests. Conjugate gradients, which would replace the sweep rather than wrap it,
-      are not part of that record. Check: default-path golden tests unchanged.
+      are not part of that record. Check: default-path golden tests unchanged. Done 2026-12-01:
+      every existing test passes unmodified under exact `npm.cmd test` at `8aa9d7a` (282 files,
+      3,636 tests, 23 skipped; [receipt](../../evidence/phase10-oracle-modes-v1/verification.json));
+      its acceptance is test (ii), below.
 - [ ] Opt-in event stepping (decision 0065 items 1 and 3): an update that advances time ends at
       the next cell completion or an earlier cutoff of decision 0059, and attachments and
       monopole-shell refreshes that need no time get updates of their own. No scheduled
@@ -3302,6 +3305,38 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
       `npm.cmd ci`;
     - purpose: WP3's futureCheck 4;
     - removed once the receipt is committed to `evidence/phase10-oracle-modes-v1/`.
+
+    It passed: exact `npm.cmd test` exited 0 there, from 18:41:47Z to 19:04:32Z, on Node v24.13.1,
+    with the tree clean before and after and HEAD unchanged. 282 test files and 3,636 tests
+    passed, 23 skipped, and the Rule 7 lint scanned 4,292 files clean
+    ([receipt](../../evidence/phase10-oracle-modes-v1/verification.json), with the raw log). The
+    detached worktree is removed after the receipt's commit.
+- **2026-12-01, WP4 V4 code built (`f6842e5`) and its run checkout.** One workflow built V4 to its
+  protocol: a solver lane and a harness lane on Claude Opus 5.5, a conformance check on Claude
+  Sonnet 5.5, and a fix lane. On the nine probe-known rows every measure and solve equals the
+  probe's or extension's record bit for bit. Check 11 reproduces all 66 V1–V3 and V1b field
+  digests, and the three controls fail as registered with non-zero cell counts. No held-out row
+  ran. The conformance check found no blocker. Of its five notes, four were applied and one was
+  kept as a report: the table reports the Node version, as item 10 names no refusal for it.
+  The builders' readings that a reader of the results needs:
+  - Check 13 compares whole cells (8, 15, 30 and 60 cells for 3 µm; 5, 10, 20 and 40 for 2 µm),
+    because 12 placements exactly on the bound read below it in metres.
+  - Under `top-terrace` a facet-law cell with zero coefficient stops the growth with the existing
+    non-positive-uptake error, as item 2 states; no dev row met it.
+  - The inner sum floor of item 3's registered remedy is a parameter of the sibling Newton entry
+    only (1e-9, or the remedy's 0.5e-9), with no command-line flag.
+  - A row is clean only if its tree was clean at its start and end, at the same commit.
+  - The observed order is reported over both triples of grids, the three finest flagged.
+  - F9's second pair is read relative to its 0.1 µm value, as item 5 defines a pair.
+
+  The full lists are in the build notes, committed with the results. V4's rows, check 11 and its
+  exact suite run in one temporary detached worktree, because the task worktree is about to
+  carry V5's build:
+  - path: `.claude/worktrees/phase10-detached-runs`, re-created after WP3's was removed;
+  - commit `f6842e5`, tree `5d6d2e02ea57f100a3be91e868ec365c73a97b9a`, with its own
+    `npm.cmd ci`;
+  - purpose: V4 item 10's check 11, the thirteen rows, the table and exact `npm.cmd test`;
+  - removed once V4's table, row records and receipt are committed.
 
 ## Open questions
 
