@@ -10,11 +10,25 @@
 // offW, offE, offS, offN (each -G, zero where no coupling). The matrix-vector product uses exactly
 // these entries, so the symmetry check of item 8 (check 2) reads what the solve applied. A filled
 // cell is not an unknown: its row is the identity with a zero right side and no coupling.
+//
+// The V1b arm, uniform-facet, has a crystal conductance that depends on the field (V1b items 2 and
+// 3). Its operators reuse this assembly: `assembleCrystalGeometry` runs assembleOperator with every
+// crystal face a perfect absorber, which gives the crystal's transport and outer conductances,
+// faces, areas and area factors, and `operatorFromCrystal` replaces each boundary cell's crystal
+// conductance and right side, with the diagonal formed in assembleOperator's order. That builds
+// the Picard form A_G, b_G = -G sigma_inf, and the Jacobian form T + diag J with a given right
+// side; with one constant coefficient on every cell it reproduces the constant arm bit for bit.
 // Pure module: no Node APIs.
 
 import { areaFactors, crystalFaceMask, FACE_EAST, FACE_NORTH, FACE_SOUTH, FACE_WEST } from "./body.ts";
 import type { AxiGrid } from "./grid.ts";
-import { crystalFaceConductance, validateArm, type AxiArm, type AxiPhysics } from "./kinetics.ts";
+import {
+  crystalFaceConductance,
+  crystalFaceConductanceAt,
+  validateArm,
+  type AxiArm,
+  type AxiPhysics,
+} from "./kinetics.ts";
 import { axialFaceArea, radialFaceArea, ringVolume } from "./rings.ts";
 
 export type OuterFaceKind = "monopole" | "dirichlet" | "noflux";
@@ -92,6 +106,9 @@ export function assembleOperator(
   sigmaInfinity: number,
 ): AxiOperator {
   validateArm(arm);
+  if (arm.kind === "uniform-facet") {
+    throw new Error("solver-axi operator: a uniform-facet operator depends on the field; build it with operatorFromCrystal");
+  }
   validateOuter(outer);
   const { nr, nz, re, ze, rc, zc } = grid;
   const n = nr * nz;
@@ -290,4 +307,152 @@ export function fluxTotals(op: AxiOperator, u: Float64Array): AxiFluxTotals {
     inflow -= (op.outerG[p] as number) * value;
   }
   return { uptake: op.cSatPerM3 * uptake, inflow: op.cSatPerM3 * inflow };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Operators with a per-cell crystal conductance (WP4 V1b protocol, items 2 and 3).
+
+/**
+ * The part of a crystal's operator that does not depend on its crystal conductances: the operator
+ * assembleOperator builds with every crystal face a perfect absorber (its transport and outer
+ * conductances, crystal-face masks, areas, volumes and area factors are the crystal's), each empty
+ * cell's sum of transport couplings in assembleOperator's order, and the boundary cells.
+ */
+export interface AxiCrystalGeometry {
+  readonly base: AxiOperator;
+  /** h/2, the distance from a cell's centre to its crystal face, m. */
+  readonly halfWidthM: number;
+  /** Sum of the transport couplings of each empty cell (west, east, south, north), m^3/s. */
+  readonly couplings: Float64Array;
+  /** The boundary cells (empty cells with a crystal face), in index order. */
+  readonly boundaryCells: Int32Array;
+}
+
+export function assembleCrystalGeometry(
+  grid: AxiGrid,
+  filled: Uint8Array,
+  physics: AxiPhysics,
+  outer: AxiOuter,
+  sigmaInfinity: number,
+): AxiCrystalGeometry {
+  const base = assembleOperator(grid, filled, physics, { kind: "perfect-absorber" }, outer, sigmaInfinity);
+  const couplings = new Float64Array(base.n);
+  const boundary: number[] = [];
+  for (let p = 0; p < base.n; p++) {
+    if (base.active[p] !== 1) continue;
+    // assembleOperator adds each coupling g to its sum as it stores -g, west, east, south, north;
+    // -(-g) is g exactly, so this sum is assembleOperator's, bit for bit.
+    let sum = 0;
+    if ((base.offW[p] as number) !== 0) sum += -(base.offW[p] as number);
+    if ((base.offE[p] as number) !== 0) sum += -(base.offE[p] as number);
+    if ((base.offS[p] as number) !== 0) sum += -(base.offS[p] as number);
+    if ((base.offN[p] as number) !== 0) sum += -(base.offN[p] as number);
+    couplings[p] = sum;
+    if ((base.crystalFaces[p] as number) !== 0) boundary.push(p);
+  }
+  return { base, halfWidthM: 0.5 * grid.cellSizeM, couplings, boundaryCells: Int32Array.from(boundary) };
+}
+
+/**
+ * Each boundary cell's crystal conductance from one attachment coefficient per cell,
+ * sum_f D A_f / (h/2 + F X0 / c_P) over its crystal faces in assembleOperator's order (west, east,
+ * south, north); zero on every other cell. `coefficient` is indexed by cell.
+ */
+export function crystalConductances(
+  geometry: AxiCrystalGeometry,
+  physics: AxiPhysics,
+  coefficient: Float64Array,
+): Float64Array {
+  const { base, halfWidthM } = geometry;
+  const { nr, areaR, areaZ } = base;
+  if (coefficient.length !== base.n) throw new Error("solver-axi operator: one coefficient per cell is needed");
+  const conductance = new Float64Array(base.n);
+  for (const p of geometry.boundaryCells) {
+    const i = p % nr;
+    const j = (p - i) / nr;
+    const mask = base.crystalFaces[p] as number;
+    const factor = base.areaFactor[p] as number;
+    const value = coefficient[p] as number;
+    let crystal = 0;
+    if (i > 0 && base.active[p - 1] !== 1 && (mask & FACE_WEST) !== 0) {
+      crystal += crystalFaceConductanceAt(physics, areaR[i + (nr + 1) * j] as number, halfWidthM, factor, value);
+    }
+    if (i + 1 < nr && base.active[p + 1] !== 1 && (mask & FACE_EAST) !== 0) {
+      crystal += crystalFaceConductanceAt(physics, areaR[i + 1 + (nr + 1) * j] as number, halfWidthM, factor, value);
+    }
+    if (j > 0 && base.active[p - nr] !== 1 && (mask & FACE_SOUTH) !== 0) {
+      crystal += crystalFaceConductanceAt(physics, areaZ[i] as number, halfWidthM, factor, value);
+    }
+    if (j + 1 < base.nz && base.active[p + nr] !== 1 && (mask & FACE_NORTH) !== 0) {
+      crystal += crystalFaceConductanceAt(physics, areaZ[i] as number, halfWidthM, factor, value);
+    }
+    conductance[p] = crystal;
+  }
+  return conductance;
+}
+
+/**
+ * The crystal's operator with crystal conductance `crystalG[p]` on each boundary cell: the
+ * geometry's transport and outer conductances, diag = couplings + crystal + outer in
+ * assembleOperator's order, and on boundary cells the right side `rhs[p]`, or the Picard form
+ * -G sigma_inf when `rhs` is null. Elsewhere the right side is the geometry's (zero), so a Jacobian
+ * form T + diag J built here has "the rest of the right side as in b_G". The off-diagonal, volume,
+ * area and factor arrays are shared with the geometry's operator, which nothing writes.
+ */
+export function operatorFromCrystal(
+  geometry: AxiCrystalGeometry,
+  arm: AxiArm,
+  crystalG: Float64Array,
+  rhs: Float64Array | null,
+): AxiOperator {
+  const { base, couplings } = geometry;
+  if (crystalG.length !== base.n || (rhs !== null && rhs.length !== base.n)) {
+    throw new Error("solver-axi operator: crystal conductances and right side need one entry per cell");
+  }
+  const diag = Float64Array.from(base.diag);
+  const right = Float64Array.from(base.rhs);
+  const crystal = new Float64Array(base.n);
+  for (const p of geometry.boundaryCells) {
+    const g = crystalG[p] as number;
+    if (!(g >= 0) || !Number.isFinite(g)) throw new Error(`solver-axi operator: crystal conductance ${String(g)} at cell ${p}`);
+    crystal[p] = g;
+    diag[p] = (couplings[p] as number) + g + (base.outerG[p] as number);
+    right[p] = rhs === null ? -g * base.sigmaInfinity : (rhs[p] as number);
+  }
+  return { ...base, arm, diag, rhs: right, crystalG: crystal };
+}
+
+/**
+ * The number of empty cells with no path through transport couplings to a cell with a positive
+ * outer conductance (V1b item 3, "Failures"): vapor cells or pockets bounded only by crystal and
+ * no-flux faces. Under a facet law their conductances vanish as their vapor depletes.
+ */
+export function enclosedVaporCells(op: AxiOperator): number {
+  const { nr, n } = op;
+  const reached = new Uint8Array(n);
+  const queue = new Int32Array(n);
+  let head = 0;
+  let tail = 0;
+  for (let p = 0; p < n; p++) {
+    if (op.active[p] === 1 && (op.outerG[p] as number) > 0) {
+      reached[p] = 1;
+      queue[tail++] = p;
+    }
+  }
+  const visit = (q: number): void => {
+    if (reached[q] === 1) return;
+    reached[q] = 1;
+    queue[tail++] = q;
+  };
+  while (head < tail) {
+    const p = queue[head++] as number;
+    const i = p % nr;
+    if (i > 0 && (op.offW[p] as number) !== 0) visit(p - 1);
+    if (i + 1 < nr && (op.offE[p] as number) !== 0) visit(p + 1);
+    if (p >= nr && (op.offS[p] as number) !== 0) visit(p - nr);
+    if (p + nr < n && (op.offN[p] as number) !== 0) visit(p + nr);
+  }
+  let enclosed = 0;
+  for (let p = 0; p < n; p++) if (op.active[p] === 1 && reached[p] !== 1) enclosed++;
+  return enclosed;
 }

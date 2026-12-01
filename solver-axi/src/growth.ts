@@ -19,11 +19,28 @@
 //    interpolated inside the step, where every rate is constant. The final state is the one at the
 //    start of that step: its crystal, fills, field and operator.
 //
+// The uniform-facet arm (WP4 V1b protocol, registered 2026-12-01, item 3, "Growth"): the same event
+// stepping, with each event's field from the Newton solver of newton.ts. The crystal's geometry is
+// rebuilt at every event; the first event's solve starts from u = 0 and every later one warm from
+// the previous event's field (completed cells set to zero), as registered under "Starts". A cell's
+// uptake is Q_P = G_P (u_P + sigma_inf) with G_P from the closure at the converged field, so the
+// event's operator is A_G there. A Newton failure (any of its three names) ends the growth as a
+// failed PCG solve does. Every other arm runs the code below exactly as before.
+//
 // Pure module: no Node APIs.
 
-import { axiPhysics, validateArm, type AxiArm, type AxiConditions, type AxiPhysics } from "./kinetics.ts";
+import {
+  axiPhysics,
+  facetLaw,
+  validateArm,
+  type AxiArm,
+  type AxiConditions,
+  type AxiPhysics,
+  type AxiUniformFacetArm,
+} from "./kinetics.ts";
 import type { AxiGrid } from "./grid.ts";
-import { assembleOperator, type AxiOperator, type AxiOuter } from "./operator.ts";
+import { solveNewton, type AxiNewtonFailure, type NewtonResult } from "./newton.ts";
+import { assembleCrystalGeometry, assembleOperator, type AxiOperator, type AxiOuter } from "./operator.ts";
 import { AXI_PCG_ITERATION_LIMIT_FAILURE, solvePcg, type PcgResult } from "./pcg.ts";
 
 /** A cell completes when its fill reaches 1 - 1e-12 (protocol item 3). */
@@ -58,7 +75,25 @@ export interface GrowthSolveRecord {
   /** Half-plane uptake and inflow, molecules per second. */
   readonly uptakeHalf: number;
   readonly inflowHalf: number;
+  /**
+   * Uniform-facet events only (absent for every other arm): the Newton solve's steps, each step's
+   * inner iterations and restarts, the outer measure at the start and after each accepted step,
+   * and the enclosed vapor cells counted before the solve. `iterations` and `restarts` above are
+   * the sums over the steps; `relativeScaledResidual` is the final outer measure.
+   */
+  readonly newton?: GrowthNewtonRecord;
 }
+
+export interface GrowthNewtonRecord {
+  readonly steps: number;
+  readonly innerIterations: readonly number[];
+  readonly innerRestarts: readonly number[];
+  readonly outerMeasures: readonly number[];
+  readonly enclosedVaporCells: number;
+}
+
+/** The failures that can end a growth: solvePcg's for the V1-V3 arms, Newton's three for uniform-facet. */
+export type GrowthFailure = typeof AXI_PCG_ITERATION_LIMIT_FAILURE | AxiNewtonFailure;
 
 export interface GrowthEvent {
   readonly index: number;
@@ -98,7 +133,7 @@ export interface GrowthLedger {
 
 export interface GrowthResult {
   readonly status: GrowthStatus;
-  readonly failure: typeof AXI_PCG_ITERATION_LIMIT_FAILURE | null;
+  readonly failure: GrowthFailure | null;
   readonly arm: AxiArm;
   readonly conditions: AxiConditions;
   readonly outer: AxiOuter;
@@ -136,6 +171,28 @@ function solveRecord(result: PcgResult): GrowthSolveRecord {
   };
 }
 
+function newtonSolveRecord(result: NewtonResult): GrowthSolveRecord {
+  return {
+    converged: result.converged,
+    failure: result.failure,
+    iterations: result.iterations,
+    restarts: result.restarts,
+    relativeScaledResidual: result.relativeScaledResidual,
+    relativeResidual: result.relativeResidual,
+    uptakeErrorBound: result.uptakeErrorBound,
+    balance: result.balance,
+    uptakeHalf: result.uptake,
+    inflowHalf: result.inflow,
+    newton: {
+      steps: result.newtonSteps,
+      innerIterations: result.steps.map((step) => step.innerIterations),
+      innerRestarts: result.steps.map((step) => step.innerRestarts),
+      outerMeasures: result.outerMeasures,
+      enclosedVaporCells: result.enclosedVaporCells,
+    },
+  };
+}
+
 /** Sum of f V over the empty cells, half plane, m^3. */
 function partialVolume(operator: AxiOperator, fill: Float64Array): number {
   let sum = 0;
@@ -164,7 +221,12 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
   const fill = new Float64Array(n);
   let field: Float64Array = new Float64Array(n);
 
-  let operator = assembleOperator(grid, filled, physics, arm, outer, sigmaInfinity);
+  // The uniform-facet arm's geometry (its operator depends on the field); null for every other arm,
+  // whose operator is assembled here exactly as before.
+  const uniform: AxiUniformFacetArm | null = arm.kind === "uniform-facet" ? arm : null;
+  const law = uniform === null ? null : facetLaw(uniform, conditions.tempC);
+  let geometry = uniform === null ? null : assembleCrystalGeometry(grid, filled, physics, outer, sigmaInfinity);
+  let operator = geometry === null ? assembleOperator(grid, filled, physics, arm, outer, sigmaInfinity) : geometry.base;
   let startVolumeHalf = 0;
   for (let p = 0; p < n; p++) if (filled[p] === 1) startVolumeHalf += operator.volume[p] as number;
   if (!(startVolumeHalf > 0)) throw new Error("solver-axi growth: the start crystal is empty");
@@ -184,19 +246,36 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
   let timeToTargetS: number | null = null;
 
   for (let index = 0; status === null; index++) {
-    if (index > 0) operator = assembleOperator(grid, filled, physics, arm, outer, sigmaInfinity);
-    // Warm start: the previous field, zero on filled cells (the first solve starts from zero).
-    for (let p = 0; p < n; p++) if (filled[p] === 1) field[p] = 0;
-    const result = solvePcg(operator, field);
-    field = result.u;
-    const solve = solveRecord(result);
+    let converged: boolean;
+    let solveFailure: GrowthFailure | null;
+    let solve: GrowthSolveRecord;
+    if (geometry === null || uniform === null || law === null) {
+      if (index > 0) operator = assembleOperator(grid, filled, physics, arm, outer, sigmaInfinity);
+      // Warm start: the previous field, zero on filled cells (the first solve starts from zero).
+      for (let p = 0; p < n; p++) if (filled[p] === 1) field[p] = 0;
+      const result = solvePcg(operator, field);
+      field = result.u;
+      solve = solveRecord(result);
+      converged = result.converged;
+      solveFailure = AXI_PCG_ITERATION_LIMIT_FAILURE;
+    } else {
+      if (index > 0) geometry = assembleCrystalGeometry(grid, filled, physics, outer, sigmaInfinity);
+      // The same warm start; Newton refuses enclosed vapor before it starts.
+      for (let p = 0; p < n; p++) if (filled[p] === 1) field[p] = 0;
+      const result = solveNewton({ geometry, physics, arm: uniform, law }, field);
+      operator = result.operator;
+      field = result.u;
+      solve = newtonSolveRecord(result);
+      converged = result.converged;
+      solveFailure = result.failure;
+    }
     const completedHalf = completedVolumeHalf;
     const partialHalf = partialVolume(operator, fill);
     let boundaryCells = 0;
     for (let p = 0; p < n; p++) if (operator.active[p] === 1 && (operator.crystalG[p] as number) > 0) boundaryCells++;
-    if (!result.converged) {
+    if (!converged) {
       status = "not-converged";
-      failure = AXI_PCG_ITERATION_LIMIT_FAILURE;
+      failure = solveFailure;
       events.push({
         index,
         timeS: time,

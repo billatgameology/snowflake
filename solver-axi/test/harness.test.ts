@@ -6,13 +6,26 @@
 // produced from the solver, a table assembled over a small synthetic roster with every error
 // recomputed here, and the table's refusals. The real table must refuse until all 46 rows and 11
 // walks exist, so the pipeline is proved on synthetic rows.
+//
+// The WP4 V1b protocol (registered 2026-12-01) adds its harness tests at the end: the twenty-row
+// roster and its probe values re-read from the committed summary.txt, the V1b references (with
+// alphaHK held constant they equal the sphericalAnalytic-based capacitance and item 5's closed form
+// within 1e-12), the copy's closure against the solver's bit for bit, checks 10 and 11, and the V1b
+// pipeline over a small synthetic roster with its refusals. No held-out row is solved here.
 
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { C_ICE, cSat, diffusivity, kineticLength, vKin } from "@vcc/core";
+import { C_ICE, alphaHK, cSat, diffusivity, kineticLength, sigma0BasalFor, sigma0PrismFor, vKin } from "@vcc/core";
 import { sphericalAnalytic } from "@vcc/solver-cpu";
+import {
+  axiPhysics,
+  facetLaw,
+  surfaceValue,
+  type AxiFacet,
+  type NewtonResult,
+} from "../src/index.ts";
 import {
   bodyDistance,
   capacitanceInCavityByWalk,
@@ -30,16 +43,40 @@ import {
   AXI_LABEL,
   AXI_ROSTER,
   AXI_WALK_SETTINGS,
+  V1B_CASES,
+  V1B_LABEL,
+  V1B_ROSTER,
   coreMarginCells,
   type AxiCase,
   type AxiRoster,
+  type V1bCase,
+  type V1bRoster,
 } from "../../verification/axisymmetric/cases.ts";
+import {
+  V1B_OUTER_LIMIT,
+  check10References,
+  check11Regression,
+  harnessFluxTotals,
+  harnessGrid,
+  harnessOccupancy,
+  harnessOperator,
+  harnessPhysics,
+  harnessResidual,
+  harnessSurfaceValue,
+  type RegressionInput,
+} from "../../verification/axisymmetric/checks.ts";
 import {
   cylinderPerLength,
   freeSpaceWalk,
   growthTimeToRadius,
   platesPerArea,
+  referencePhysics,
   sphereFreeSpaceCapacitance,
+  v1bConstantLaw,
+  v1bFacetLaw,
+  v1bGrowthReference,
+  v1bStaticReference,
+  v1bSurfaceResidual,
 } from "../../verification/axisymmetric/references.ts";
 import {
   bodyBoundingCells,
@@ -54,16 +91,26 @@ import {
   assembleAxiTable,
   assembleGrowthRow,
   assembleSteadyRow,
+  assembleV1bGrowthRow,
+  assembleV1bSteadyRow,
+  assembleV1bTable,
   assembleWalkRecord,
   fieldArrays,
   growthFieldArrays,
   registeredWalkSettings,
   solveGrowthCase,
   solveSteadyCase,
+  solveV1bGrowthCase,
+  solveV1bSteadyCase,
+  v1bFieldArrays,
+  v1bGrowthFieldArrays,
   type AxiGrowthRow,
   type AxiRowInput,
   type AxiSteadyRow,
   type AxiWalkRecord,
+  type V1bGrowthRow,
+  type V1bRowInput,
+  type V1bSteadyRow,
 } from "../../verification/axisymmetric/table.ts";
 
 const REPO_ROOT = fileURLToPath(new URL("../..", import.meta.url));
@@ -1125,5 +1172,647 @@ describe("axisymmetric table over a synthetic roster (protocol items 5 to 8, 10)
     expect(s1.outcome).toBe("miss");
     expect(s1.detail).toMatch(/^0 of 1 inside: syn-sphere-a0p1 .*\(not-converged\); without the convergence condition \(refused rows still outside\) 1 of 1 inside$/);
     expect(s1.reading).toMatch(/only when it is scored/);
+  });
+});
+
+// ================================================================================================
+// WP4 V1b protocol (registered 2026-12-01): roster, probe values, references, the closure copy,
+// checks 10 and 11, and the V1b pipeline over a synthetic roster. No held-out row is solved here.
+
+const FACETS: readonly AxiFacet[] = ["basal", "prism"];
+
+/** The twenty ids of V1b item 4, transcribed here independently of cases.ts. */
+const V1B_IDS = [
+  ...[8, 16, 32].flatMap((n) => FACETS.map((facet) => `v1bs-${n}-${facet}`)),
+  ...[24, 48].flatMap((n) => FACETS.map((facet) => `v1bhs-${n}-${facet}`)),
+  ...[8, 16, 32].flatMap((n) => FACETS.map((facet) => `v1bg-${n}-${facet}`)),
+  ...FACETS.map((facet) => `v1bhg-24-${facet}`),
+  ...FACETS.map((facet) => `v1bc-sinf-32-${facet}`),
+];
+const V1B_HELD_OUT = V1B_IDS.filter((id) => id.startsWith("v1bh"));
+const V1B_MARKED = ["v1bs-32-basal", "v1bs-32-prism", "v1bg-32-basal", "v1bg-32-prism"];
+const X0 = kineticLength(T, P);
+
+/** s of s (1 + (R/X0) alphaHK(s)) = sigma_inf by Newton's method, written here (the reference bisects). */
+function newtonSurface(radiusM: number, coefficient: (s: number) => number, derivative: (s: number) => number): number {
+  let s = SIGMA / (1 + (radiusM / X0) * coefficient(SIGMA));
+  for (let iteration = 0; iteration < 100; iteration++) {
+    const f = s * (1 + (radiusM / X0) * coefficient(s)) - SIGMA;
+    const next = s - f / (1 + (radiusM / X0) * derivative(s));
+    if (Math.abs(next - s) <= 1e-17) return next;
+    s = next;
+  }
+  return s;
+}
+
+function m1Law(facet: AxiFacet): { readonly coefficient: (s: number) => number; readonly derivative: (s: number) => number } {
+  const sigma0 = facet === "basal" ? sigma0BasalFor(T, "M1") : sigma0PrismFor(T, "M1");
+  return {
+    coefficient: (s) => alphaHK(facet, T, s, "M1"),
+    derivative: (s) => (s > 0 ? alphaHK(facet, T, s, "M1") * (1 + sigma0 / s) : 0),
+  };
+}
+
+/** The volume-equivalent radius of a registered V1b row's start body on the copy's grid, written out here. */
+function startRadius(row: V1bCase): number {
+  const grid = harnessGrid({ cellSizeM: row.cellSizeM, ...row.grid });
+  let half = 0;
+  for (const [i, j] of nominalCells(row.body, row.grid.coreCellsR, row.grid.coreCellsZ)) {
+    half += Math.PI * (grid.re[i + 1]! ** 2 - grid.re[i]! ** 2) * (grid.ze[j + 1]! - grid.ze[j]!);
+  }
+  return Math.cbrt((3 * 2 * half) / (4 * Math.PI));
+}
+
+describe("V1b roster (V1b protocol item 4, the marks of item 6 and the forecasts of item 7)", () => {
+  it("registers exactly the twenty rows, the four marks, the two controls and the six held-out rows", () => {
+    expect(V1B_CASES.map((row) => row.id).sort()).toEqual([...V1B_IDS].sort());
+    expect(new Set(V1B_CASES.map((row) => row.id)).size).toBe(20);
+    expect(V1B_CASES.filter((row) => row.mark !== null).map((row) => row.id).sort()).toEqual([...V1B_MARKED].sort());
+    expect(V1B_CASES.filter((row) => row.heldOut).map((row) => row.id).sort()).toEqual([...V1B_HELD_OUT].sort());
+    expect(V1B_CASES.filter((row) => row.control !== null).map((row) => row.id).sort()).toEqual(["v1bc-sinf-32-basal", "v1bc-sinf-32-prism"]);
+    for (const row of V1B_CASES) {
+      const [, family, cellsText, facet] = /^(v1bs|v1bhs|v1bg|v1bhg|v1bc-sinf)-(\d+)-(basal|prism)$/.exec(row.id) as RegExpExecArray;
+      const cells = Number(cellsText);
+      const growing = family === "v1bg" || family === "v1bhg";
+      expect(row.set, row.id).toBe("v1b");
+      expect(row.facet, row.id).toBe(facet);
+      expect(row.idNumber, row.id).toBe(cells);
+      expect(row.cellSizeM, row.id).toBe(5.6e-6 / cells);
+      expect(row.body, row.id).toEqual({ kind: "sphere", radiusCells: cells });
+      expect(row.outer, row.id).toEqual({ side: "monopole", top: "monopole" });
+      expect(row.farField, row.id).toEqual({ kind: "monopole", extentOverRc: 200 });
+      expect(row.mark === null ? null : row.mark.bound, row.id).toBe(V1B_MARKED.includes(row.id) ? 0.02 : null);
+      // Item 2's grid: the crystal (the end radius in growth) plus max(4, ceil(R_c / 2h)) cells, 200 R_c out.
+      const rcCells = growing ? 1.5 * cells : cells;
+      const core = Math.ceil(rcCells) + Math.max(4, Math.ceil(rcCells / 2));
+      expect([row.grid.coreCellsR, row.grid.coreCellsZ], row.id).toEqual([core, core]);
+      expect(Math.abs(row.rcM / ((growing ? 1.5 : 1) * 5.6e-6) - 1), row.id).toBeLessThan(1e-15);
+      expect(Math.abs(row.grid.extentRM / (200 * row.rcM) - 1), row.id).toBeLessThan(1e-15);
+      expect(row.grid.extentZM, row.id).toBe(row.grid.extentRM);
+      if (family === "v1bc-sinf") {
+        // The constant arm at alphaHK(facet, T, sigma_inf), core's M1 law, read against the V1b reference.
+        expect(row.arm, row.id).toEqual({ kind: "constant", alphaHK: alphaHK(facet as AxiFacet, T, SIGMA, "M1") });
+        expect(row.control, row.id).toEqual({ kind: "sigma-inf-coefficient-beyond", beyond: 0.02 });
+        expect(row.starts, row.id).toEqual(["zero", "minus-sigma-infinity"]);
+      } else {
+        expect(row.arm, row.id).toEqual({ kind: "uniform-facet", facet, set: "M1" });
+        expect(row.control, row.id).toBeNull();
+      }
+      if (growing) {
+        expect([row.kind, row.starts, row.total, row.reference], row.id).toEqual(["growth", null, "time-to-size", { kind: "v1b-growth-time", facet }]);
+        expect(row.checks, row.id).toEqual([1, 2, 3, 7, 8, 10]);
+      } else {
+        expect([row.kind, row.total, row.reference], row.id).toEqual(["steady", "capacitance", { kind: "v1b-sphere", facet }]);
+        expect(row.checks, row.id).toEqual([1, 2, 3, 4, 5, 7, 10]);
+        if (family !== "v1bc-sinf") expect(row.starts, row.id).toEqual(["zero", "constant-arm"]);
+      }
+      // Item 7: a probe value on every row the probe ran, none on a held-out row.
+      expect(row.probe === null, row.id).toBe(row.heldOut);
+    }
+    // F34-F36 name only held-out rows (item 7).
+    expect(V1B_ROSTER.forecasts.map((forecast) => forecast.id)).toEqual(["F34", "F35", "F36"]);
+    expect(V1B_ROSTER.forecasts.map((forecast) => forecast.rule)).toEqual([
+      { kind: "error-within", rows: ["v1bhs-24-basal", "v1bhs-24-prism", "v1bhs-48-basal", "v1bhs-48-prism"], bound: 0.0025 },
+      {
+        kind: "error-ranges",
+        ranges: [
+          { row: "v1bhg-24-basal", low: 0.0155, high: 0.0185 },
+          { row: "v1bhg-24-prism", low: 0.011, high: 0.014 },
+        ],
+      },
+      { kind: "newton-steps-within", rows: ["v1bhs-24-basal", "v1bhs-24-prism", "v1bhs-48-basal", "v1bhs-48-prism", "v1bhg-24-basal", "v1bhg-24-prism"], steps: 10 },
+    ]);
+  });
+
+  it("holds the fourteen probe values as the committed summary.txt prints them, on each row's line and column", () => {
+    const lines = fileLines();
+    let checked = 0;
+    for (const row of V1B_CASES) {
+      if (row.probe === null) continue;
+      expect(row.probe.toleranceFraction, row.id).toBe(0.001);
+      const match = /^(evidence\/phase10-axisymmetric-v1b\/probe\/summary\.txt) line (\d+), column "([^"]+)"$/.exec(row.probe.source);
+      expect(match, `${row.id}: ${row.probe.source}`).not.toBeNull();
+      const [, file, lineNumber, column] = match as RegExpExecArray;
+      const text = lines(file as string);
+      const index = Number(lineNumber) - 1;
+      const line = text[index] as string;
+      // The line is this row's: its cells and facet lead it.
+      const lead = /^\s*(\d+) (basal|prism) \|/.exec(line);
+      expect(lead, `${row.id}: ${line}`).not.toBeNull();
+      expect([Number((lead as RegExpExecArray)[1]), (lead as RegExpExecArray)[2]], row.id).toEqual([row.idNumber, row.facet]);
+      // Its section: the static table for static rows and controls, the growth table for growing rows.
+      let header = index;
+      while (!(text[header] as string).startsWith("n  facet")) header--;
+      let section = header;
+      while (!/^(STATIC|GROWTH)/.test(text[section] as string)) section--;
+      expect((text[section] as string).startsWith(row.kind === "growth" ? "GROWTH" : "STATIC"), row.id).toBe(true);
+      // The column: the header group holding its name, the label's place inside that group.
+      const headerGroups = (text[header] as string).split("|");
+      const group = headerGroups.findIndex((entry) => entry.includes(column as string));
+      expect(group, `${row.id}: ${column}`).toBeGreaterThan(0);
+      const labels = (headerGroups[group] as string).trim().split(/\s{2,}/);
+      const place = labels.indexOf(column as string);
+      expect(place, `${row.id}: ${column} in ${labels.join(" / ")}`).toBeGreaterThanOrEqual(0);
+      const token = (line.split("|")[group] as string).trim().split(/\s+/)[place] as string;
+      expect(token, row.id).toMatch(/^[+-]\d+\.\d+%$/);
+      expect(Number(token.slice(0, -1)), row.id).toBe(row.probe.percent);
+      checked++;
+    }
+    // Every row but the six held-out ones: 6 static, 6 growing, 2 controls.
+    expect(checked).toBe(14);
+  });
+});
+
+describe("V1b references (V1b protocol item 5 and check 10)", () => {
+  it("equals the sphericalAnalytic-based capacitance with alphaHK held constant, within 1e-12", () => {
+    for (const radius of [5.6e-6, 1.37 * 5.6e-6, 2e-6]) {
+      for (const value of [1, 0.1, 0.01, 0.0161, 0.1957]) {
+        const reference = v1bStaticReference(radius, v1bConstantLaw(value), CONDITIONS);
+        const analytic = sphereFreeSpaceCapacitance(radius, { kind: "constant", alphaHK: value }, CONDITIONS);
+        expect(Math.abs(reference.total / analytic - 1), `${radius} ${value}`).toBeLessThan(1e-12);
+        // Not degenerate: the kinetic term moves the total off the absorber's radius.
+        expect(reference.total, `${radius} ${value}`).toBeLessThan(radius * (1 - 1e-3));
+      }
+    }
+  });
+
+  it("equals item 5's closed form for the growth time with alphaHK held constant, within 1e-12, by both quadratures", () => {
+    for (const start of [5.6e-6, 2e-6]) {
+      for (const value of [1, 0.1, 0.01, 0.0161]) {
+        const reference = v1bGrowthReference(start, 1.5 * start, v1bConstantLaw(value), CONDITIONS);
+        const closedForm = growthTimeToRadius(1.5 * start, start, value, CONDITIONS);
+        expect(Math.abs(reference.timeS / closedForm - 1), `${start} ${value}`).toBeLessThan(1e-12);
+        expect(Math.abs(reference.substitutionTimeS / closedForm - 1), `${start} ${value}`).toBeLessThan(1e-12);
+        expect(reference.nodeRoots).toHaveLength(64);
+      }
+    }
+  });
+
+  it("reads the probe's references at the registered rows' radii, and check 10 holds there", () => {
+    const lines = fileLines()("evidence/phase10-axisymmetric-v1b/probe/summary.txt");
+    const physics = referencePhysics(CONDITIONS);
+    let staticRows = 0;
+    let growthRows = 0;
+    for (const row of V1B_CASES) {
+      if (row.heldOut || row.control !== null) continue;
+      const law = v1bFacetLaw(row.facet, CONDITIONS);
+      const radius = startRadius(row);
+      if (row.kind === "steady") {
+        // summary.txt's static line: "n facet | ref s  alphaHK(s)  kin.share | ...", printed to 7 significant digits.
+        const line = lines.find((text) => new RegExp(`^\\s*${row.idNumber} ${row.facet} \\| 0\\.`).test(text)) as string;
+        const printed = (line.split("|")[1] as string).trim().split(/\s+/).map(Number);
+        const reference = v1bStaticReference(radius, law, CONDITIONS);
+        expect(Math.abs(reference.surface - (printed[0] as number)), row.id).toBeLessThanOrEqual(5e-10);
+        expect(Math.abs(reference.kineticShare - (printed[2] as number)), row.id).toBeLessThanOrEqual(5e-5);
+        // Independent: the same root by Newton's method, to an ulp or two.
+        const independent = newtonSurface(radius, m1Law(row.facet).coefficient, m1Law(row.facet).derivative);
+        expect(Math.abs(reference.surface / independent - 1), row.id).toBeLessThan(1e-14);
+        const check = check10References(
+          [{ label: "s*", s: reference.surface, residual: (s) => v1bSurfaceResidual(s, radius, law, physics, SIGMA) }],
+          null,
+        );
+        expect(check.passed, check.detail).toBe(true);
+        staticRows++;
+      } else {
+        // summary.txt's growth reference line: "reference t <t> s, s(R0) <s0>, s(1.5 R0) <s1>; ...".
+        const index = lines.findIndex((text) => new RegExp(`^\\s*${row.idNumber} ${row.facet} \\|  \\+`).test(text));
+        const detail = /reference t ([\d.]+) s, s\(R0\) ([\d.]+), s\(1\.5 R0\) ([\d.]+);/.exec(lines[index + 1] as string) as RegExpExecArray;
+        const reference = v1bGrowthReference(radius, 1.5 * radius, law, CONDITIONS);
+        expect(Math.abs(reference.timeS / Number(detail[1]) - 1), row.id).toBeLessThan(1e-10);
+        expect(Math.abs(reference.startRoot.s - Number(detail[2])), row.id).toBeLessThanOrEqual(5e-10);
+        expect(Math.abs(reference.targetRoot.s - Number(detail[3])), row.id).toBeLessThanOrEqual(5e-10);
+        const residualAt = (radiusM: number) => (s: number) => v1bSurfaceResidual(s, radiusM, law, physics, SIGMA);
+        const check = check10References(
+          [reference.startRoot, reference.targetRoot, ...reference.nodeRoots].map((root, k) => ({ label: `root ${k}`, s: root.s, residual: residualAt(root.radiusM) })),
+          { timeS: reference.timeS, substitutionTimeS: reference.substitutionTimeS },
+        );
+        expect(check.passed, check.detail).toBe(true);
+        expect(check.value as number).toBeLessThanOrEqual(1e-12);
+        growthRows++;
+      }
+    }
+    expect([staticRows, growthRows]).toEqual([6, 6]);
+  });
+
+  it("matches the M1 growth reference to the sphere's growth integrated in time by RK4 within 1e-10", () => {
+    const row = V1B_CASES.find((entry) => entry.id === "v1bg-8-basal") as V1bCase;
+    const start = startRadius(row);
+    for (const facet of FACETS) {
+      const law = m1Law(facet);
+      const velocity = (radius: number): number => {
+        const s = newtonSurface(radius, law.coefficient, law.derivative);
+        return vKin(T) * law.coefficient(s) * s;
+      };
+      const duration = v1bGrowthReference(start, 1.5 * start, v1bFacetLaw(facet, CONDITIONS), CONDITIONS).timeS;
+      const steps = 2000;
+      const dt = duration / steps;
+      let radius = start;
+      for (let step = 0; step < steps; step++) {
+        const k1 = velocity(radius);
+        const k2 = velocity(radius + 0.5 * dt * k1);
+        const k3 = velocity(radius + 0.5 * dt * k2);
+        const k4 = velocity(radius + dt * k3);
+        radius += (dt * (k1 + 2 * k2 + 2 * k3 + k4)) / 6;
+      }
+      expect(Math.abs(radius / (1.5 * start) - 1), facet).toBeLessThan(1e-10);
+    }
+  });
+
+  it("check 10 fails on a root moved off its adjacent doubles and on quadratures that disagree", () => {
+    const law = v1bFacetLaw("basal", CONDITIONS);
+    const physics = referencePhysics(CONDITIONS);
+    const reference = v1bStaticReference(5.6e-6, law, CONDITIONS);
+    const residual = (s: number): number => v1bSurfaceResidual(s, 5.6e-6, law, physics, SIGMA);
+    expect(check10References([{ label: "s*", s: reference.surface, residual }], null).passed).toBe(true);
+    expect(check10References([{ label: "moved", s: reference.surface * (1 + 1e-12), residual }], null).passed).toBe(false);
+    expect(check10References([{ label: "moved", s: reference.surface * (1 - 1e-12), residual }], null).passed).toBe(false);
+    expect(check10References([{ label: "s*", s: reference.surface, residual }], { timeS: 1, substitutionTimeS: 1 + 2e-12 }).passed).toBe(false);
+    expect(check10References([{ label: "s*", s: reference.surface, residual }], { timeS: 1, substitutionTimeS: 1 + 5e-13 }).passed).toBe(true);
+    expect(check10References([], null).passed).toBe(false);
+  });
+});
+
+describe("V1b closure copy (V1b items 2 and 8, check 3)", () => {
+  it("solves the surface value to the solver's own double, with core's alphaHK called unprepared", () => {
+    const physics = axiPhysics(CONDITIONS);
+    let positive = 0;
+    for (const facet of FACETS) {
+      const arm = { kind: "uniform-facet", facet, set: "M1" } as const;
+      const law = facetLaw(arm, T);
+      for (const sigmaP of [-0.001, 0, 1e-7, 1e-4, 1e-3, 0.002, 0.005, 0.0099, 0.01, 0.0137]) {
+        for (const factor of [1, 1.2, Math.SQRT2]) {
+          for (const half of [0.35e-6 / 2, 0.0875e-6]) {
+            const copy = harnessSurfaceValue(arm, T, sigmaP, factor, half, physics.kineticLengthM);
+            const solver = surfaceValue(law, sigmaP, factor, half, physics.kineticLengthM);
+            expect(copy, `${facet} ${sigmaP} ${factor} ${half}`).toBe(solver);
+            if (sigmaP > 0) {
+              // In (0, sigma_P]; far below sigma0 (sigma_P 1e-7, 1e-4) alphaHK is too small to move s_P off sigma_P.
+              expect(copy).toBeGreaterThan(0);
+              expect(copy).toBeLessThanOrEqual(sigmaP);
+              if (sigmaP >= 1e-3) expect(copy).toBeLessThan(sigmaP);
+              positive++;
+            } else {
+              expect(copy).toBe(0);
+            }
+          }
+        }
+      }
+    }
+    expect(positive).toBe(96);
+  });
+
+  it("rebuilds the solver's A_G bit for bit at each converged field of v1bs-8-basal and reads its outer measure", () => {
+    const registered = V1B_CASES.find((row) => row.id === "v1bs-8-basal") as V1bCase;
+    const solved = solveV1bSteadyCase(registered);
+    const grid = harnessGrid({ cellSizeM: registered.cellSizeM, ...registered.grid });
+    const cells: Array<[number, number]> = [];
+    for (let j = 0; j < solved.grid.nz; j++) for (let i = 0; i < solved.grid.nr; i++) if (solved.filled[i + solved.grid.nr * j] === 1) cells.push([i, j]);
+    const occupancy = harnessOccupancy(grid, cells);
+    const physics = harnessPhysics(T, P);
+    expect(solved.result.solves.map((solve) => solve.start)).toEqual(["zero", "constant-arm"]);
+    for (const solve of solved.result.solves) {
+      const result = solve.result as NewtonResult;
+      expect(result.method).toBe("newton");
+      expect(result.converged).toBe(true);
+      const copy = harnessOperator(grid, occupancy, physics, registered.arm, registered.outer, SIGMA, { tempC: T, u: result.u });
+      for (const name of ["diag", "offW", "offE", "offS", "offN", "crystalG", "outerG", "rhs", "areaFactor"] as const) {
+        const mine = copy[name];
+        const theirs = result.operator[name];
+        let differing = 0;
+        for (let p = 0; p < mine.length; p++) if (mine[p] !== theirs[p]) differing++;
+        expect(differing, `${solve.start} ${name}`).toBe(0);
+      }
+      let differingSurface = 0;
+      let least = Infinity;
+      let most = 0;
+      for (let p = 0; p < copy.n; p++) {
+        if (copy.surface![p] !== result.surface[p] || copy.coefficient![p] !== result.coefficient[p]) differingSurface++;
+        if (copy.crystalFaces[p] !== 0 && copy.active[p] === 1) {
+          least = Math.min(least, copy.coefficient![p]!);
+          most = Math.max(most, copy.coefficient![p]!);
+        }
+      }
+      expect(differingSurface, solve.start).toBe(0);
+      // Not a constant coefficient: the closure moves alphaHK from cell to cell (summary.txt: max/min 1.1525).
+      expect(most / least).toBeGreaterThan(1.05);
+      const residual = harnessResidual(copy, result.u);
+      expect(residual.scaledResidualNorm / residual.scaledRhsNorm).toBe(result.relativeScaledResidual);
+      expect(residual.scaledResidualNorm).toBeLessThanOrEqual(V1B_OUTER_LIMIT * residual.scaledRhsNorm);
+      expect(harnessFluxTotals(copy, result.u).uptake).toBe(result.uptake);
+    }
+  });
+});
+
+describe("V1b check 11 (the 46 V1-V3 rows reproduce their committed fields)", () => {
+  const ids = AXI_CASES.map((row) => row.id);
+  const digest = (text: string): { sha256: string; bytes: number } => ({ sha256: createHash("sha256").update(text).digest("hex"), bytes: 8 * text.length });
+  const regression = (): { committed: Map<string, { sha256: string; bytes: number }>; rerun: Map<string, { recorded: { sha256: string; bytes: number } | null; file: { sha256: string; bytes: number } | null }> } => ({
+    committed: new Map(ids.map((id) => [id, digest(id)])),
+    rerun: new Map(ids.map((id) => [id, { recorded: digest(id), file: digest(id) }])),
+  });
+
+  it("passes only when all 46 re-run fields equal the committed ones, and names each problem", () => {
+    expect(check11Regression(ids, regression())).toMatchObject({ passed: true, equal: 46, registeredRows: 46, problems: [], unregistered: [] });
+    const differs = regression();
+    differs.rerun.set("v1s-16-a1", { recorded: digest("other"), file: digest("other") });
+    expect(check11Regression(ids, differs)).toMatchObject({ passed: false, equal: 45 });
+    expect(check11Regression(ids, differs).problems[0]).toMatch(/^v1s-16-a1: re-run field .* differs from the committed/);
+    const missing = regression();
+    missing.rerun.delete("v3p-160-pa");
+    expect(check11Regression(ids, missing).problems).toEqual(["v3p-160-pa: not in the regression directory"]);
+    const noFile = regression();
+    noFile.rerun.set("v2o-8", { recorded: digest("v2o-8"), file: null });
+    expect(check11Regression(ids, noFile).problems).toEqual(["v2o-8: the re-run field file is missing"]);
+    const edited = regression();
+    edited.rerun.set("v1g-32-a0p1", { recorded: digest("v1g-32-a0p1"), file: digest("edited bytes") });
+    expect(check11Regression(ids, edited).problems).toEqual(["v1g-32-a0p1: the re-run field file is not the one its row records"]);
+    const uncommitted = regression();
+    uncommitted.committed.delete("v1r-4");
+    expect(check11Regression(ids, uncommitted).problems).toEqual(["v1r-4: no committed row record"]);
+    // A stray row in the regression directory is reported, not failed.
+    const stray = regression();
+    stray.rerun.set("v1bs-8-basal", { recorded: digest("x"), file: digest("x") });
+    expect(check11Regression(ids, stray)).toMatchObject({ passed: true, unregistered: ["v1bs-8-basal"] });
+  });
+
+  it("has 46 committed V1-V3 row records to compare with, one per registered row, each with its field digest", () => {
+    const directory = `${REPO_ROOT}evidence/phase10-axisymmetric-v1/rows/`;
+    const committed = AXI_CASES.map((row) => JSON.parse(readFileSync(`${directory}${row.id}.row.json`, "utf8")) as { id: string; field: { sha256: string; bytes: number } });
+    expect(committed.map((record) => record.id)).toEqual(ids);
+    for (const record of committed) {
+      expect(record.field.sha256, record.id).toMatch(/^[0-9a-f]{64}$/);
+      expect(record.field.bytes, record.id).toBeGreaterThan(0);
+    }
+  });
+});
+
+// The V1b pipeline on a synthetic roster: the same producer and table, 4 cells per radius.
+const V1B_SMALL = 4;
+
+function syntheticV1b(id: string, family: V1bCase["family"], facet: AxiFacet, overrides: Partial<V1bCase> = {}): V1bCase {
+  const growing = family === "v1bg" || family === "v1bhg";
+  const rcCells = growing ? 1.5 * V1B_SMALL : V1B_SMALL;
+  const core = Math.ceil(rcCells) + coreMarginCells(rcCells);
+  const rc = (growing ? 1.5 : 1) * R;
+  const control = family === "v1bc";
+  return {
+    id,
+    set: "v1b",
+    family,
+    kind: growing ? "growth" : "steady",
+    facet,
+    heldOut: false,
+    arm: control ? { kind: "constant", alphaHK: alphaHK(facet, T, SIGMA, "M1") } : { kind: "uniform-facet", facet, set: "M1" },
+    starts: growing ? null : control ? ["zero", "minus-sigma-infinity"] : ["zero", "constant-arm"],
+    cellSizeM: R / V1B_SMALL,
+    idNumber: V1B_SMALL,
+    rcM: rc,
+    body: { kind: "sphere", radiusCells: V1B_SMALL },
+    grid: { coreCellsR: core, coreCellsZ: core, extentRM: 200 * rc, extentZM: 200 * rc },
+    outer: { side: "monopole", top: "monopole" },
+    farField: { kind: "monopole", extentOverRc: 200 },
+    reference: growing ? { kind: "v1b-growth-time", facet } : { kind: "v1b-sphere", facet },
+    total: growing ? "time-to-size" : "capacitance",
+    mark: null,
+    control: control ? { kind: "sigma-inf-coefficient-beyond", beyond: 0.02 } : null,
+    probe: null,
+    checks: growing ? [1, 2, 3, 7, 8, 10] : [1, 2, 3, 4, 5, 7, 10],
+    description: `synthetic ${id}`,
+    ...overrides,
+  };
+}
+
+const SYNTHETIC_V1B: V1bRoster = {
+  cases: [
+    syntheticV1b("syn-v1bs-basal", "v1bs", "basal", { mark: { bound: 0.05 } }),
+    syntheticV1b("syn-v1bc-basal", "v1bc", "basal"),
+    syntheticV1b("syn-v1bg-prism", "v1bg", "prism", { mark: { bound: 0.2 } }),
+  ],
+  forecasts: [
+    { id: "S4", statement: "the static row within 5%", rule: { kind: "error-within", rows: ["syn-v1bs-basal"], bound: 0.05 } },
+    { id: "S5", statement: "the growing row slow by 0% to 30%", rule: { kind: "error-ranges", ranges: [{ row: "syn-v1bg-prism", low: 0, high: 0.3 }] } },
+    { id: "S6", statement: "every Newton solve within 10 steps", rule: { kind: "newton-steps-within", rows: ["syn-v1bs-basal", "syn-v1bg-prism"], steps: 10 } },
+  ],
+};
+
+/** The producer path of `main.ts rows --set v1b`, without the files: row record plus field, through JSON. */
+function produceV1b(row: V1bCase): V1bRowInput {
+  const began = performance.now();
+  const solved = row.kind === "growth" ? solveV1bGrowthCase(row) : solveV1bSteadyCase(row);
+  const arrays = row.kind === "growth" ? v1bGrowthFieldArrays(solved as ReturnType<typeof solveV1bGrowthCase>) : v1bFieldArrays(solved as ReturnType<typeof solveV1bSteadyCase>);
+  const bytes = encode(arrays);
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const field = { file: `${row.id}.field.f64`, bytes: bytes.length, sha256, layout: arrays.map((array) => ({ name: array.name, length: array.data.length })) };
+  const record =
+    row.kind === "growth"
+      ? assembleV1bGrowthRow(solved as ReturnType<typeof solveV1bGrowthCase>, field, RUN((performance.now() - began) / 1000))
+      : assembleV1bSteadyRow(solved as ReturnType<typeof solveV1bSteadyCase>, field, RUN((performance.now() - began) / 1000));
+  return {
+    row: JSON.parse(JSON.stringify(record)) as V1bSteadyRow | V1bGrowthRow,
+    field: { sha256, bytes: bytes.length, arrays: new Map(arrays.map((array) => [array.name, array.data])) },
+  };
+}
+
+/** Check 11's input with every V1-V3 row equal to its committed digest. */
+function equalRegression(): RegressionInput {
+  const digest = (id: string): { sha256: string; bytes: number } => ({ sha256: createHash("sha256").update(id).digest("hex"), bytes: 64 });
+  return {
+    committed: new Map(AXI_CASES.map((row) => [row.id, digest(row.id)])),
+    rerun: new Map(AXI_CASES.map((row) => [row.id, { recorded: digest(row.id), file: digest(row.id) }])),
+  };
+}
+
+describe("V1b table over a synthetic roster (V1b protocol items 5 to 8)", () => {
+  const rows = new Map(SYNTHETIC_V1B.cases.map((row) => [row.id, produceV1b(row)]));
+  const flux = 4 * Math.PI * diffusivity(P) * cSat(T) * SIGMA;
+  const volumeOf = (row: V1bSteadyRow | V1bGrowthRow, cells: ReadonlyArray<readonly [number, number]>): number => {
+    const { re, ze } = row.grid;
+    let half = 0;
+    for (const [i, j] of cells) half += Math.PI * (re[i + 1]! ** 2 - re[i]! ** 2) * (ze[j + 1]! - ze[j]!);
+    return half;
+  };
+  /** Item 5's static total at radius R written out here: R (sigma_inf - s*) / sigma_inf with s* by Newton's method. */
+  const staticTotal = (radius: number, facet: AxiFacet): number => {
+    const law = m1Law(facet);
+    return (radius * (SIGMA - newtonSurface(radius, law.coefficient, law.derivative))) / SIGMA;
+  };
+
+  it("assembles, recomputing every error, check, mark, control and forecast from the rows", () => {
+    const table = assembleV1bTable(rows, equalRegression(), SYNTHETIC_V1B);
+    expect(table.label).toBe(V1B_LABEL);
+    expect(table.rows.map((row) => row.id)).toEqual(SYNTHETIC_V1B.cases.map((row) => row.id));
+    for (const row of table.rows) {
+      expect(row.status, row.id).toBe("scored");
+      expect(row.checksPassed, `${row.id}: ${JSON.stringify(row.checks)}`).toBe(true);
+    }
+    const byId = new Map(table.rows.map((row) => [row.id, row]));
+    // The static uniform-facet row: capacitance from the zero start's uptake over item 5's total at R_eq.
+    const steadyRow = rows.get("syn-v1bs-basal")!.row as V1bSteadyRow;
+    const radius = Math.cbrt((3 * 2 * volumeOf(steadyRow, steadyRow.filledCells)) / (4 * Math.PI));
+    const capacitance = (2 * steadyRow.solves[0]!.uptakeHalf) / flux;
+    const staticError = capacitance / staticTotal(radius, "basal") - 1;
+    expect(Math.abs((byId.get("syn-v1bs-basal")!.error as number) - staticError)).toBeLessThan(1e-12);
+    expect(byId.get("syn-v1bs-basal")!.mark).toEqual({ bound: 0.05, met: Math.abs(staticError) <= 0.05 });
+    expect(byId.get("syn-v1bs-basal")!.mark!.met).toBe(true);
+    expect(byId.get("syn-v1bs-basal")!.solves.map((solve) => [solve.start, solve.method])).toEqual([["zero", "newton"], ["constant-arm", "newton"]]);
+    expect(byId.get("syn-v1bs-basal")!.constantArmStart!.alphaHK).toBe(alphaHK("basal", T, SIGMA, "M1"));
+    // The control: the constant arm at alphaHK(sigma_inf) against the same reference, beyond 2%.
+    const controlRow = rows.get("syn-v1bc-basal")!.row as V1bSteadyRow;
+    const controlError = (2 * controlRow.solves[0]!.uptakeHalf) / flux / staticTotal(radius, "basal") - 1;
+    expect(Math.abs((byId.get("syn-v1bc-basal")!.error as number) - controlError)).toBeLessThan(1e-12);
+    expect(controlError).toBeGreaterThan(0.02);
+    expect(byId.get("syn-v1bc-basal")!.control!.failsAsRequired).toBe(true);
+    expect(byId.get("syn-v1bc-basal")!.solves.map((solve) => [solve.start, solve.method])).toEqual([["zero", "pcg"], ["minus-sigma-infinity", "pcg"]]);
+    // The growing row: time to size from the final state over t(1.5 R0) integrated here by Simpson's rule in R.
+    const growthRow = rows.get("syn-v1bg-prism")!.row as V1bGrowthRow;
+    const growth = byId.get("syn-v1bg-prism")!.growth!;
+    const startHalf = volumeOf(growthRow, growthRow.startFilledCells);
+    const r0 = Math.cbrt((3 * 2 * startHalf) / (4 * Math.PI));
+    const law = m1Law("prism");
+    const inverseVelocity = (radiusM: number): number => {
+      const s = newtonSurface(radiusM, law.coefficient, law.derivative);
+      return 1 / (vKin(T) * law.coefficient(s) * s);
+    };
+    const intervals = 2000;
+    const width = (0.5 * r0) / intervals;
+    let simpson = inverseVelocity(r0) + inverseVelocity(1.5 * r0);
+    for (let k = 1; k < intervals; k++) simpson += (k % 2 === 1 ? 4 : 2) * inverseVelocity(r0 + k * width);
+    simpson *= width / 3;
+    expect(Math.abs(growth.referenceS / simpson - 1)).toBeLessThan(1e-10);
+    const fills = rows.get("syn-v1bg-prism")!.field!.arrays.get("fill")!;
+    let partialHalf = 0;
+    fills.forEach((f, p) => {
+      if (f !== 0) partialHalf += f * volumeOf(growthRow, [[p % growthRow.grid.nr, Math.floor(p / growthRow.grid.nr)]]);
+    });
+    const last = growthRow.growth.events[growthRow.growth.events.length - 1]!;
+    const target = 1.5 * r0;
+    const time = last.timeS + ((4 / 3) * Math.PI * target ** 3 / 2 - (volumeOf(growthRow, growthRow.filledCells) + partialHalf)) / (last.solve.uptakeHalf / C_ICE);
+    expect(Math.abs((growth.timeToSizeS as number) / time - 1)).toBeLessThan(1e-12);
+    expect(Math.abs((byId.get("syn-v1bg-prism")!.error as number) - (time / simpson - 1))).toBeLessThan(1e-9);
+    expect(growth.compactness.compact).toBe(true);
+    expect(byId.get("syn-v1bg-prism")!.mark!.met).toBe(true);
+    expect(growth.newtonSteps.total).toBe(growthRow.growth.events.reduce((sum, event) => sum + event.solve.newtonSteps, 0));
+    expect(byId.get("syn-v1bg-prism")!.newtonStepsMax).toBe(Math.max(...growthRow.growth.events.map((event) => event.solve.newtonSteps)));
+    expect(growthRow.growth.events.length).toBeGreaterThan(1);
+    // Check 3 on a growing row states that its earlier solves are read from the record.
+    expect(byId.get("syn-v1bg-prism")!.checks.find((check) => check.check === 3)!.detail).toMatch(/limit: only the final solve is recomputed/);
+    // Verdict, check 11 and forecasts.
+    expect(table.regression).toMatchObject({ passed: true, equal: 46 });
+    expect(table.verdict.met).toBe(true);
+    expect(table.verdict.controls).toEqual([{ id: "syn-v1bc-basal", error: byId.get("syn-v1bc-basal")!.error, failsAsRequired: true }]);
+    expect(table.verdict.controlsExecutedBySuite).toHaveLength(2);
+    expect(table.forecasts.map((mark) => [mark.id, mark.outcome])).toEqual([
+      ["S4", "hit"],
+      ["S5", "hit"],
+      ["S6", "hit"],
+    ]);
+    expect(table.firstOrderCoefficients).toEqual([
+      { facet: "prism", rows: [{ id: "syn-v1bg-prism", cells: 4, status: "scored", error: byId.get("syn-v1bg-prism")!.error, coefficient: 4 * byId.get("syn-v1bg-prism")!.error! }] },
+    ]);
+  });
+
+  it("refuses to assemble while a row, a field or the regression comparison is missing, or while check 11 fails", () => {
+    const withoutRow = new Map(rows);
+    withoutRow.delete("syn-v1bc-basal");
+    expect(() => assembleV1bTable(withoutRow, equalRegression(), SYNTHETIC_V1B)).toThrow(/refusing to assemble the V1b table: 1 registered row\(s\) missing \(syn-v1bc-basal\)/);
+    const stray = new Map(rows);
+    stray.set("v1bs-8-basal", rows.get("syn-v1bs-basal") as V1bRowInput);
+    expect(() => assembleV1bTable(stray, equalRegression(), SYNTHETIC_V1B)).toThrow(/unregistered rows present \(v1bs-8-basal\)/);
+    expect(() => assembleV1bTable(rows, null, SYNTHETIC_V1B)).toThrow(/the regression comparison \(check 11\) is missing/);
+    const differing = equalRegression();
+    (differing.rerun as Map<string, unknown>).set("v1s-8-pa", { recorded: { sha256: "0".repeat(64), bytes: 64 }, file: { sha256: "0".repeat(64), bytes: 64 } });
+    expect(() => assembleV1bTable(rows, differing, SYNTHETIC_V1B)).toThrow(/check 11 does not hold \(45 of 46 V1-V3 rows/);
+    const withoutField = new Map(rows);
+    withoutField.set("syn-v1bs-basal", { ...(rows.get("syn-v1bs-basal") as V1bRowInput), field: null });
+    expect(() => assembleV1bTable(withoutField, equalRegression(), SYNTHETIC_V1B)).toThrow(/field file is missing/);
+    // The registered table refuses with nothing produced, naming all twenty rows.
+    expect(() => assembleV1bTable(new Map(), equalRegression())).toThrow(/20 registered row\(s\) missing/);
+  });
+
+  it("refuses a row whose second start is not the registered constant arm, and fails check 3 on a forged uptake", () => {
+    const input = rows.get("syn-v1bs-basal") as V1bRowInput;
+    const row = input.row as V1bSteadyRow;
+    const score = (edited: V1bSteadyRow) => {
+      const altered = new Map(rows);
+      altered.set("syn-v1bs-basal", { ...input, row: edited });
+      return assembleV1bTable(altered, equalRegression(), SYNTHETIC_V1B);
+    };
+    const second = row.constantArmStart!;
+    const wrongArm = score({ ...row, constantArmStart: { ...second, arm: { kind: "constant", alphaHK: 2 * second.arm.alphaHK } } });
+    expect(wrongArm.rows[0]!.status).toBe("refused");
+    expect(wrongArm.rows[0]!.refusal).toMatch(/second start is not the constant arm/);
+    expect(wrongArm.verdict.met).toBe(false);
+    const swapped = score({ ...row, solves: [row.solves[1]!, row.solves[0]!] });
+    expect(swapped.rows[0]!.refusal).toMatch(/solves are not the registered starts/);
+    // Forged consistently, an uptake passes the row's own arithmetic and fails check 3.
+    const forgedUptake = 1.01 * row.totals.uptakeHalf;
+    const solves = row.solves.map((solve, index) => (index === 0 ? { ...solve, uptakeHalf: forgedUptake } : solve));
+    const forged = score({ ...row, solves, totals: { ...row.totals, uptakeHalf: forgedUptake, total: 1.01 * row.totals.total } });
+    expect(forged.rows[0]!.status).toBe("scored");
+    expect(forged.rows[0]!.checks.find((check) => check.check === 3)!.passed).toBe(false);
+    expect(forged.verdict.met).toBe(false);
+    // A solve recorded as failing leaves the row not scored and outside every forecast that names it.
+    const failed = score({ ...row, solves: row.solves.map((solve) => ({ ...solve, converged: false, failure: "newton-step-limit" })) });
+    expect(failed.rows[0]!.status).toBe("not-converged");
+    expect(failed.forecasts.find((mark) => mark.id === "S4")!.outcome).toBe("miss");
+    expect(failed.forecasts.find((mark) => mark.id === "S6")!.outcome).toBe("miss");
+    expect(failed.verdict.rowsNotScored).toEqual(["syn-v1bs-basal"]);
+  });
+
+  it("fails check 3 on a growing row when an event's own record breaks the outer test, whatever its converged flag", () => {
+    const input = rows.get("syn-v1bg-prism") as V1bRowInput;
+    const row = input.row as V1bGrowthRow;
+    const events = row.growth.events;
+    expect(events.length).toBeGreaterThan(1);
+    // The produced record meets item 3's bounds at every event, read here against the registered numbers.
+    for (const event of events) {
+      expect(event.solve.converged, `event ${event.index}`).toBe(true);
+      expect(event.solve.relativeScaledResidual, `event ${event.index}`).toBeLessThanOrEqual(1e-11);
+      expect(event.solve.balance, `event ${event.index}`).toBeLessThanOrEqual(1e-9);
+      expect(Number.isFinite(event.solve.uptakeErrorBound), `event ${event.index}`).toBe(true);
+    }
+    const check3Of = (table: ReturnType<typeof assembleV1bTable>) => table.rows.find((entry) => entry.id === "syn-v1bg-prism")!.checks.find((check) => check.check === 3)!;
+    const unedited = check3Of(assembleV1bTable(rows, equalRegression(), SYNTHETIC_V1B));
+    expect(unedited.passed).toBe(true);
+    expect(unedited.detail).toMatch(new RegExp(`every event's record tested \\(${events.length} solve\\(s\\).*\\): all hold`));
+    const edit = (index: number, solve: Partial<V1bGrowthRow["growth"]["events"][number]["solve"]>) => {
+      const edited = events.map((event, at) => (at === index ? { ...event, solve: { ...event.solve, ...solve } } : event));
+      const altered = new Map(rows);
+      altered.set("syn-v1bg-prism", { ...input, row: { ...row, growth: { ...row.growth, events: edited } } });
+      return assembleV1bTable(altered, equalRegression(), SYNTHETIC_V1B);
+    };
+    // Each edit keeps every converged flag, so the row is still scored and its final field still
+    // passes the recomputation; only the event's recorded numbers break item 3's bounds.
+    const cases: Array<[number, Partial<V1bGrowthRow["growth"]["events"][number]["solve"]>]> = [
+      [0, { relativeScaledResidual: 2e-11 }],
+      [0, { balance: 2e-9 }],
+      [0, { uptakeErrorBound: Number.NaN }],
+      [events.length - 1, { relativeScaledResidual: 2e-11 }],
+    ];
+    for (const [index, solve] of cases) {
+      const table = edit(index, solve);
+      const scored = table.rows.find((entry) => entry.id === "syn-v1bg-prism")!;
+      expect(scored.status, JSON.stringify(solve)).toBe("scored");
+      const check3 = check3Of(table);
+      expect(check3.passed, JSON.stringify(solve)).toBe(false);
+      expect(check3.detail).toMatch(new RegExp(`1 FAIL \\(event ${index}: reported converged true`));
+      expect(table.verdict.rowsFailingChecks).toEqual(["syn-v1bg-prism"]);
+      expect(table.verdict.met).toBe(false);
+    }
+  });
+
+  it("marks the Newton-step forecast from the largest step count, and the error ranges inclusively", () => {
+    const table = assembleV1bTable(rows, equalRegression(), {
+      ...SYNTHETIC_V1B,
+      forecasts: [
+        { id: "S7", statement: "within the largest step count seen", rule: { kind: "newton-steps-within", rows: ["syn-v1bs-basal"], steps: 0 } },
+        { id: "S8", statement: "a range ending at the error", rule: { kind: "error-ranges", ranges: [{ row: "syn-v1bg-prism", low: -1, high: 0 }] } },
+      ],
+    });
+    const steps = table.rows.find((row) => row.id === "syn-v1bs-basal")!.newtonStepsMax as number;
+    expect(steps).toBeGreaterThan(1);
+    expect(table.forecasts.find((mark) => mark.id === "S7")!.outcome).toBe("miss");
+    expect(table.forecasts.find((mark) => mark.id === "S7")!.detail).toMatch(new RegExp(`largest ${steps} steps`));
+    expect(table.forecasts.find((mark) => mark.id === "S8")!.outcome).toBe("miss");
   });
 });

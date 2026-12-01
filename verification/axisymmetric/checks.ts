@@ -7,9 +7,15 @@
 // solver's order of arithmetic on purpose, so that a recomputed residual near the bound reads what
 // the solver read: it catches coding errors but shares item 2's reading, so the checks that use it
 // back no transport claim (Rule 9). Checks 4 and 6 are independent: they use only the field, the
-// cell centres and closed forms. Pure module: no Node APIs.
+// cell centres and closed forms.
+//
+// The WP4 V1b protocol (registered 2026-12-01, items 1 and 8) adds the harness's own copy of the
+// uniform-facet closure: core's alphaHK, called unprepared, and the copy's own bisection of V1b
+// item 2, in the solver's order of arithmetic, so that a recomputed outer measure near 1e-11 reads
+// what the solver read. harnessOperator builds a uniform-facet operator at a given field with it.
+// The V1b checks 3, 5, 10 and 11 follow in their own section. Pure module: no Node APIs.
 
-import { C_ICE, cSat, diffusivity, kineticLength, vKin } from "@vcc/core";
+import { C_ICE, alphaHK, cSat, diffusivity, kineticLength, vKin } from "@vcc/core";
 import type { AxiArm, AxiOuter } from "@vcc/solver-axi";
 
 export const HARNESS_STRETCH_RATIO = 1.1;
@@ -271,9 +277,54 @@ export interface HarnessOperator {
   readonly volume: Float64Array;
   readonly areaR: Float64Array;
   readonly areaZ: Float64Array;
+  /** Uniform-facet copies only: s_P and alphaHK(facet, T, s_P) of each boundary cell, zero elsewhere. */
+  readonly surface?: Float64Array;
+  readonly coefficient?: Float64Array;
 }
 
-/** The cell-loop copy of item 2's operator in u = sigma - sigma_inf. */
+/** The field a uniform-facet copy's closure is solved at (V1b item 2), and the temperature of its law. */
+export interface HarnessClosureField {
+  readonly tempC: number;
+  readonly u: Float64Array;
+}
+
+/**
+ * The copy's surface value of V1b item 2: the root of
+ *   g(s) = (sigma_P - s) / (h/2) - alphaHK(facet, T, s) s / (F X0)
+ * on [0, sigma_P] by the copy's own bisection to adjacent doubles, keeping the end with the smaller
+ * |g| (the lower on a tie), with core's alphaHK called unprepared; zero when sigma_P <= 0. Written in
+ * the solver's order of arithmetic (kinetics.ts), so that it reads the same double.
+ */
+export function harnessSurfaceValue(
+  arm: Extract<AxiArm, { readonly kind: "uniform-facet" }>,
+  tempC: number,
+  sigmaP: number,
+  areaFactor: number,
+  halfWidthM: number,
+  kineticLengthM: number,
+): number {
+  if (!(sigmaP > 0)) return 0;
+  const kinetic = areaFactor * kineticLengthM;
+  const g = (s: number): number => (sigmaP - s) / halfWidthM - (alphaHK(arm.facet, tempC, s, arm.set) * s) / kinetic;
+  let low = 0;
+  let high = sigmaP;
+  for (let step = 0; ; step++) {
+    if (step > 4096) throw new Error("harness closure: bisection did not reach adjacent doubles");
+    const middle = 0.5 * (low + high);
+    if (middle === low || middle === high) break;
+    if (g(middle) > 0) low = middle;
+    else high = middle;
+  }
+  return Math.abs(g(low)) <= Math.abs(g(high)) ? low : high;
+}
+
+/**
+ * The cell-loop copy of item 2's operator in u = sigma - sigma_inf. A uniform-facet operator (V1b
+ * item 2) depends on the field: `closure` gives it, and each boundary cell's crystal faces take
+ * D A / (h/2 + F X0 / alphaHK(facet, T, s_P)) at the copy's own s_P (the Picard form A_G, b_G of V1b
+ * item 3), with the faces, signs, sums and order of the V1-V3 arms, so that a constant coefficient
+ * would give the constant arm's entries bit for bit.
+ */
 export function harnessOperator(
   grid: HarnessGrid,
   occupancy: Uint8Array,
@@ -281,6 +332,7 @@ export function harnessOperator(
   arm: AxiArm,
   outer: AxiOuter,
   sigmaInfinity: number,
+  closure?: HarnessClosureField,
 ): HarnessOperator {
   const { nr, nz, re, ze, rc, zc } = grid;
   const n = nr * nz;
@@ -304,8 +356,19 @@ export function harnessOperator(
       volume[i + nr * j] = Math.PI * (r1 * r1 - r0 * r0) * dz;
     }
   }
-  const crystalFace = (area: number, factor: number): number =>
-    arm.kind === "perfect-absorber" ? (D * area) / half : (D * area) / (half + (factor * kineticLength) / arm.alphaHK);
+  // The uniform-facet closure needs the field; the V1-V3 arms take none.
+  if (arm.kind === "uniform-facet") {
+    if (closure === undefined) throw new Error("harness operator: the uniform-facet arm's closure needs the field");
+    if (closure.u.length !== n) throw new Error("harness operator: the closure's field does not match the grid");
+  } else if (closure !== undefined) {
+    throw new Error(`harness operator: the ${arm.kind} arm takes no field`);
+  }
+  const surface = arm.kind === "uniform-facet" ? new Float64Array(n) : null;
+  const coefficients = arm.kind === "uniform-facet" ? new Float64Array(n) : null;
+  // D A / (h/2 + F X0 / coefficient), or D A / (h/2) for the absorber: the coefficient is the constant
+  // arm's alphaHK, or a uniform-facet boundary cell's alphaHK(facet, T, s_P).
+  const crystalFace = (area: number, factor: number, coefficient: number): number =>
+    arm.kind === "perfect-absorber" ? (D * area) / half : (D * area) / (half + (factor * kineticLength) / coefficient);
   const monopole = (area: number, halfCell: number, rhoSquared: number, extent: number): number =>
     (D * area) / (halfCell + rhoSquared / extent);
 
@@ -334,12 +397,21 @@ export function harnessOperator(
       crystalFaces[p] = faces;
       const factor = faces === 0 ? 1 : harnessAreaFactor(grid, occupancy, outer, i, j);
       areaFactor[p] = factor;
+      // The cell's coefficient: the constant arm's, or (V1b item 2) alphaHK at the copy's own s_P,
+      // shared by every crystal face of the cell. Unused by the absorber.
+      let coefficient = arm.kind === "constant" ? arm.alphaHK : 0;
+      if (arm.kind === "uniform-facet" && faces !== 0 && closure !== undefined && surface !== null && coefficients !== null) {
+        const s = harnessSurfaceValue(arm, closure.tempC, (closure.u[p] as number) + sigmaInfinity, factor, half, kineticLength);
+        coefficient = alphaHK(arm.facet, closure.tempC, s, arm.set);
+        surface[p] = s;
+        coefficients[p] = coefficient;
+      }
       let coupling = 0;
       let crystal = 0;
       let outerSum = 0;
       if (i > 0) {
         const area = areaR[i + (nr + 1) * j] as number;
-        if (occupancy[p - 1] === 1) crystal += crystalFace(area, factor);
+        if (occupancy[p - 1] === 1) crystal += crystalFace(area, factor, coefficient);
         else {
           const g = (D * area) / ((rc[i] as number) - (rc[i - 1] as number));
           offW[p] = -g;
@@ -348,7 +420,7 @@ export function harnessOperator(
       }
       if (i + 1 < nr) {
         const area = areaR[i + 1 + (nr + 1) * j] as number;
-        if (occupancy[p + 1] === 1) crystal += crystalFace(area, factor);
+        if (occupancy[p + 1] === 1) crystal += crystalFace(area, factor, coefficient);
         else {
           const g = (D * area) / ((rc[i + 1] as number) - (rc[i] as number));
           offE[p] = -g;
@@ -362,7 +434,7 @@ export function harnessOperator(
       }
       if (j > 0) {
         const area = areaZ[i] as number;
-        if (occupancy[p - nr] === 1) crystal += crystalFace(area, factor);
+        if (occupancy[p - nr] === 1) crystal += crystalFace(area, factor, coefficient);
         else {
           const g = (D * area) / ((zc[j] as number) - (zc[j - 1] as number));
           offS[p] = -g;
@@ -371,7 +443,7 @@ export function harnessOperator(
       }
       if (j + 1 < nz) {
         const area = areaZ[i] as number;
-        if (occupancy[p + nr] === 1) crystal += crystalFace(area, factor);
+        if (occupancy[p + nr] === 1) crystal += crystalFace(area, factor, coefficient);
         else {
           const g = (D * area) / ((zc[j + 1] as number) - (zc[j] as number));
           offN[p] = -g;
@@ -409,6 +481,7 @@ export function harnessOperator(
     volume,
     areaR,
     areaZ,
+    ...(surface === null || coefficients === null ? {} : { surface, coefficient: coefficients }),
   };
 }
 
@@ -871,4 +944,212 @@ export function check7AreaFactor(copy: HarnessOperator, solverFactors: Float64Ar
     problems.length === 0 ? `${boundary} boundary cells; largest |F - copy| ${String(worst)}` : problems.join("; "),
     problems.length === 0 && boundary > 0,
   );
+}
+
+// ---------------------------------------------------------------------------------------------
+// The V1b checks (WP4 V1b protocol, registered 2026-12-01, item 8). Checks 1, 2, 4, 7 and 8 are the
+// V1-V3 functions above, applied to the uniform-facet operator at the converged field that
+// harnessOperator builds with the copy's closure; check 6 does not apply; check 9 is the
+// import-boundary test, unchanged.
+
+/** V1b item 3: the outer test, ||D_G^-1 (b_G - A_G u)||_2 <= 1e-11 ||D_G^-1 b_G||_2, and the balance. */
+export const V1B_OUTER_LIMIT = 1e-11;
+/** V1b check 10: the two growth-time quadratures agree within 1e-12 relative. */
+export const QUADRATURE_AGREEMENT_LIMIT = 1e-12;
+
+export interface FacetSolveInput {
+  readonly reported: ReportedSolve;
+  /** The published field of the solve. */
+  readonly u: Float64Array;
+  /** The copy's operator A_G, b_G at that field (harnessOperator with the closure at `u`). */
+  readonly copy: HarnessOperator;
+}
+
+/**
+ * V1b check 3: on every solve the outer test holds, recomputed with the copy at the published field
+ * in the product form the protocol and the solver use, ||D_G^-1 r||_2 <= 1e-11 ||D_G^-1 b_G||_2,
+ * with the balance |inflow - uptake| <= 1e-9 uptake; reported and recomputed uptake agree to 1e-10
+ * relative; the one-norm bound ||b_G - A_G u||_1 over the uptake (matrix units) is recomputed and
+ * reported. A solve the solver did not report converged fails. The value is the largest recomputed
+ * outer measure ||D_G^-1 r||_2 / ||D_G^-1 b_G||_2.
+ */
+export function check3FacetConvergence(solves: readonly FacetSolveInput[]): CheckResult {
+  const parts: string[] = [];
+  let passed = solves.length > 0;
+  let worst = 0;
+  for (const { reported, u, copy } of solves) {
+    const residual = harnessResidual(copy, u);
+    const holds = residual.scaledResidualNorm <= V1B_OUTER_LIMIT * residual.scaledRhsNorm;
+    const measure = residual.scaledResidualNorm / residual.scaledRhsNorm;
+    const totals = harnessFluxTotals(copy, u);
+    const balance = Math.abs(totals.inflow - totals.uptake) / totals.uptake;
+    const agreement = relativeDeviation(reported.uptakeHalf, totals.uptake);
+    const uptakeErrorBound = (residual.residualOneNorm * copy.cSatPerM3) / totals.uptake;
+    worst = Math.max(worst, measure);
+    const ok = reported.converged && holds && balance <= BALANCE_LIMIT && agreement <= UPTAKE_AGREEMENT_LIMIT;
+    if (!ok) passed = false;
+    parts.push(
+      `${reported.start}: reported converged ${String(reported.converged)}, outer measure ${measure.toExponential(3)} ` +
+        `(test ${holds ? "holds" : "FAILS"}), balance ${balance.toExponential(3)}, uptake agreement ${agreement.toExponential(3)}, ` +
+        `uptake error bound ${uptakeErrorBound.toExponential(3)}`,
+    );
+  }
+  return { check: 3, passed: passed && Number.isFinite(worst), value: worst, limit: V1B_OUTER_LIMIT, detail: parts.join("; ") };
+}
+
+/**
+ * V1b check 5: the solves from u = 0 and from the constant arm's field agree in uptake to 1e-9
+ * relative, each uptake recomputed with the copy's operator at its own published field.
+ */
+export function check5FacetStarts(
+  fromZero: { readonly copy: HarnessOperator; readonly u: Float64Array },
+  fromConstantArm: { readonly copy: HarnessOperator; readonly u: Float64Array },
+): CheckResult {
+  const zero = harnessFluxTotals(fromZero.copy, fromZero.u).uptake;
+  const second = harnessFluxTotals(fromConstantArm.copy, fromConstantArm.u).uptake;
+  return result(
+    5,
+    Math.abs(second / zero - 1),
+    START_AGREEMENT_LIMIT,
+    `uptake from the constant arm's field over uptake from 0, minus 1 = ${String(second / zero - 1)}`,
+  );
+}
+
+const bitsView = new DataView(new ArrayBuffer(8));
+
+/** The adjacent double above (direction 1) or below (direction -1) a finite x. */
+function adjacentDouble(x: number, direction: 1 | -1): number {
+  if (!Number.isFinite(x)) throw new Error(`adjacent double of ${String(x)}`);
+  if (x === 0) return direction * Number.MIN_VALUE;
+  bitsView.setFloat64(0, x);
+  const bits = bitsView.getBigUint64(0);
+  // Away from zero adds one to the bit pattern; towards zero subtracts one.
+  bitsView.setBigUint64(0, (x > 0) === (direction > 0) ? bits + 1n : bits - 1n);
+  return bitsView.getFloat64(0);
+}
+
+export interface ReferenceRootInput {
+  readonly label: string;
+  /** The reference's s, and the residual f of its equation, recomputed by the caller's reference code. */
+  readonly s: number;
+  readonly residual: (s: number) => number;
+}
+
+/**
+ * V1b check 10: each root the reference bisected changes the sign of its equation's residual across
+ * adjacent doubles (f < 0 below, f >= 0 above, the root one of the pair), and on a growing row the
+ * two growth-time quadratures agree within 1e-12 relative. Whether the root is the end with the
+ * smaller residual is reported, not tested (V1b item 5 says "to adjacent doubles").
+ */
+export function check10References(
+  roots: readonly ReferenceRootInput[],
+  quadrature: null | { readonly timeS: number; readonly substitutionTimeS: number },
+): CheckResult {
+  const problems: string[] = [];
+  let smallerKept = 0;
+  for (const { label, s, residual } of roots) {
+    const own = residual(s);
+    const other = own < 0 ? adjacentDouble(s, 1) : adjacentDouble(s, -1);
+    const otherResidual = residual(other);
+    const changes = own < 0 ? otherResidual >= 0 : otherResidual < 0;
+    if (!changes && problems.length < 5) {
+      problems.push(`${label}: f(${String(s)}) = ${String(own)} and f(${String(other)}) = ${String(otherResidual)} do not change sign`);
+    }
+    if (Math.abs(own) <= Math.abs(otherResidual)) smallerKept++;
+  }
+  const allChange = roots.length > 0 && problems.length === 0;
+  const agreement = quadrature === null ? 0 : Math.abs(quadrature.substitutionTimeS / quadrature.timeS - 1);
+  return result(
+    10,
+    agreement,
+    QUADRATURE_AGREEMENT_LIMIT,
+    `${roots.length} bisected root(s), ${allChange ? "each changes the residual's sign across adjacent doubles" : problems.join("; ")}; ` +
+      `the end with the smaller |f| kept at ${smallerKept} of ${roots.length}` +
+      (quadrature === null
+        ? "; no growth-time quadrature (static reference)"
+        : `; substitution in s over Gauss-Legendre in R, minus 1 = ${String(quadrature.substitutionTimeS / quadrature.timeS - 1)}`),
+    allChange,
+  );
+}
+
+/** The committed digest of a V1-V3 row's field, and what a re-run directory holds for it. */
+export interface RegressionDigest {
+  readonly sha256: string;
+  readonly bytes: number;
+}
+
+export interface RegressionRerun {
+  /** The re-run row record's field digest; null when the row file is absent. */
+  readonly recorded: RegressionDigest | null;
+  /** The re-run field file hashed as read; null when it is absent. */
+  readonly file: RegressionDigest | null;
+}
+
+export interface RegressionInput {
+  /** field.sha256 and bytes of each committed row record in evidence/phase10-axisymmetric-v1/rows/. */
+  readonly committed: ReadonlyMap<string, RegressionDigest>;
+  /** Each row of the --regression directory, by id. */
+  readonly rerun: ReadonlyMap<string, RegressionRerun>;
+}
+
+export interface RegressionReading {
+  readonly check: 11;
+  readonly registeredRows: number;
+  readonly committedRows: number;
+  readonly rerunRows: number;
+  /** Rows whose re-run record, re-run field file and committed record agree in digest and length. */
+  readonly equal: number;
+  readonly passed: boolean;
+  /** Re-run rows that are not V1-V3 rows (reported; they do not fail the check). */
+  readonly unregistered: readonly string[];
+  readonly problems: readonly string[];
+}
+
+/**
+ * V1b check 11: after the V1b code, the 46 V1-V3 rows re-run by `rows` without `--set` reproduce
+ * their committed fields. Every registered id must have a committed record and a re-run row and
+ * field file, and the re-run record's field.sha256, the re-run field file's own digest and the
+ * committed field.sha256 must be one value (lengths likewise).
+ */
+export function check11Regression(registeredIds: readonly string[], input: RegressionInput): RegressionReading {
+  const problems: string[] = [];
+  let equal = 0;
+  for (const id of registeredIds) {
+    const committed = input.committed.get(id);
+    const rerun = input.rerun.get(id);
+    if (committed === undefined) {
+      problems.push(`${id}: no committed row record`);
+      continue;
+    }
+    if (rerun === undefined || rerun.recorded === null) {
+      problems.push(`${id}: not in the regression directory`);
+      continue;
+    }
+    if (rerun.file === null) {
+      problems.push(`${id}: the re-run field file is missing`);
+      continue;
+    }
+    if (rerun.file.sha256 !== rerun.recorded.sha256 || rerun.file.bytes !== rerun.recorded.bytes) {
+      problems.push(`${id}: the re-run field file is not the one its row records`);
+      continue;
+    }
+    if (rerun.recorded.sha256 !== committed.sha256 || rerun.recorded.bytes !== committed.bytes) {
+      problems.push(`${id}: re-run field ${rerun.recorded.sha256} (${rerun.recorded.bytes} bytes) differs from the committed ${committed.sha256} (${committed.bytes} bytes)`);
+      continue;
+    }
+    equal++;
+  }
+  const registered = new Set(registeredIds);
+  const unregistered = [...input.rerun.keys()].filter((id) => !registered.has(id)).sort();
+  for (const id of input.committed.keys()) if (!registered.has(id)) problems.push(`${id}: a committed row record that is not a registered V1-V3 row`);
+  return {
+    check: 11,
+    registeredRows: registeredIds.length,
+    committedRows: input.committed.size,
+    rerunRows: input.rerun.size,
+    equal,
+    passed: registeredIds.length > 0 && equal === registeredIds.length && problems.length === 0,
+    unregistered,
+    problems,
+  };
 }

@@ -1,6 +1,7 @@
 // solver-axi: the axisymmetric float64 reference solver of decision 0063 item 3, built to the WP4
-// V1-V3 protocol of docs/plans/phase10-two-month-program-nov30.md. It imports only @vcc/core and
-// its own files, uses no Node API, and never replaces the CPU oracle.
+// V1-V3 protocol of docs/plans/phase10-two-month-program-nov30.md, with the uniform-facet arm and its
+// Newton solver of the WP4 V1b protocol (registered 2026-12-01). It imports only @vcc/core and its
+// own files, uses no Node API, and never replaces the CPU oracle.
 
 export { axialFaceArea, radialFaceArea, ringVolume } from "./rings.ts";
 export {
@@ -32,20 +33,36 @@ export {
 } from "./body.ts";
 export {
   AXI_ARM_KINDS,
+  AXI_FACETS,
+  AXI_UNIFORM_FACET_SET,
   axiPhysics,
   crystalFaceConductance,
+  crystalFaceConductanceAt,
+  facetCoefficient,
+  facetLaw,
+  jacobianCoefficient,
+  surfaceValue,
   validateArm,
   validateConditions,
   type AxiArm,
   type AxiConditions,
+  type AxiFacet,
+  type AxiFacetLaw,
+  type AxiLinearArm,
   type AxiPhysics,
+  type AxiUniformFacetArm,
 } from "./kinetics.ts";
 export {
   OUTER_FACE_KINDS,
   applyOperator,
+  assembleCrystalGeometry,
   assembleOperator,
+  crystalConductances,
+  enclosedVaporCells,
   fluxTotals,
+  operatorFromCrystal,
   residual,
+  type AxiCrystalGeometry,
   type AxiFluxTotals,
   type AxiOperator,
   type AxiOuter,
@@ -58,14 +75,45 @@ export {
   AXI_SCALED_RESIDUAL_LIMIT,
   applyPreconditioner,
   incompleteCholesky,
+  residualMeasures,
   solvePcg,
+  solvePcgToTargets,
   type PcgResult,
+  type PcgTargets,
+  type ResidualMeasures,
+  type TargetPcgResult,
 } from "./pcg.ts";
 export {
+  AXI_ENCLOSED_VAPOR_FAILURE,
+  AXI_INNER_BALANCE_FLOOR,
+  AXI_INNER_FORCING,
+  AXI_INNER_SCALED_FLOOR,
+  AXI_NEWTON_MAX_STEPS,
+  AXI_NEWTON_OUTER_LIMIT,
+  AXI_NEWTON_STEP_LIMIT_FAILURE,
+  facetClosure,
+  innerTargets,
+  matrixUptake,
+  newtonProblem,
+  newtonSystem,
+  outerTestHolds,
+  picardOperator,
+  solveNewton,
+  type AxiNewtonFailure,
+  type FacetClosure,
+  type NewtonOptions,
+  type NewtonProblem,
+  type NewtonResult,
+  type NewtonStepRecord,
+} from "./newton.ts";
+export {
   STEADY_STARTS,
+  UNIFORM_FACET_STEADY_STARTS,
   buildSteadyOperator,
+  constantArmForStart,
   solveSteady,
   startingField,
+  type ConstantArmStart,
   type SteadyProblem,
   type SteadyResult,
   type SteadySolve,
@@ -75,7 +123,9 @@ export {
   AXI_COMPLETION_FILL,
   growCrystal,
   type GrowthEvent,
+  type GrowthFailure,
   type GrowthLedger,
+  type GrowthNewtonRecord,
   type GrowthProblem,
   type GrowthResult,
   type GrowthSolveRecord,

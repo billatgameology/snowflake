@@ -2,9 +2,11 @@
 // solver's V1-V3 rows, exactly as the WP4 V1-V3 protocol of
 // docs/plans/phase10-two-month-program-nov30.md lists it (item 4, committed in 1710b6e before any
 // solver code), with the marks of item 6, the probe values of item 7 and the forecasts F27-F29.
-// Pure module: no Node APIs.
+// The WP4 V1b roster (V1b protocol, registered 2026-12-01 before any V1b code: items 4, 6 and 7)
+// follows in its own section at the end. Pure module: no Node APIs.
 
-import type { AxiArm, AxiOuter } from "@vcc/solver-axi";
+import { alphaHK } from "@vcc/core";
+import type { AxiArm, AxiFacet, AxiOuter, SteadyStart } from "@vcc/solver-axi";
 
 export const AXI_LABEL = "numerics verification: WP4 axisymmetric reference solver, V1-V3" as const;
 export const AXI_CLAIM_BOUNDARY =
@@ -589,5 +591,248 @@ export const AXI_CASES: readonly AxiCase[] = AXI_ROSTER.cases;
 export function axiCase(id: string, roster: AxiRoster = AXI_ROSTER): AxiCase {
   const found = roster.cases.find((row) => row.id === id);
   if (found === undefined) throw new Error(`no registered axisymmetric row ${id}`);
+  return found;
+}
+
+// ---------------------------------------------------------------------------------------------
+// The WP4 V1b roster (V1b protocol, registered 2026-12-01 before any V1b code; items 4, 6 and 7).
+// The same 5.6 um sphere as V1 at -15 C, 101325 Pa and sigma_inf 0.01, M1, the monopole at 200 R_c
+// on item 2's grid (sized for the end radius in growth), with one core facet law on every crystal
+// face (arm `uniform-facet`, basal or prism). Twenty rows: static at 8, 16 and 32 cells per radius;
+// held out, static at 24 and 48; growing at 8, 16 and 32 to 1.5 times the start radius; held out,
+// growing at 24; and the two controls, the 32-cell static sphere with the constant arm at
+// alphaHK(facet, T, sigma_inf), read against the V1b reference.
+
+export const V1B_LABEL = "numerics verification: WP4 axisymmetric reference solver, V1b" as const;
+export const V1B_CLAIM_BOUNDARY =
+  "Numerics verification and development evidence of the axisymmetric reference solver's uniform-facet arm " +
+  "(decision 0063 item 3; WP4 V1b protocol, registered 2026-12-01). The solver and the reference share the surface " +
+  "balance and core's identity D c_sat = C_ICE vKin X0, so agreement tests the solver's discretization of that balance, " +
+  "not the balance, the identity, the M1 law, ice growth or any measurement. No validation claim and no test hook; " +
+  "prototype values are probe values, not solver results.";
+
+/** V1b item 1: the uniform-facet arm takes core's frozen M1 set. */
+export const V1B_PARAMETER_SET = "M1" as const;
+export const V1B_FACETS: readonly AxiFacet[] = ["basal", "prism"];
+/** V1b item 6: |error| <= 0.02 on the four marked rows; item 8: the controls fail beyond 2%. */
+export const V1B_MARK_BOUND = 0.02;
+export const V1B_CONTROL_BEYOND = 0.02;
+/** V1b item 3, "Starts": the uniform-facet arm's static starts; the controls take the V1-V3 starts. */
+export const V1B_UNIFORM_FACET_STARTS: readonly SteadyStart[] = ["zero", "constant-arm"];
+export const V1B_CONSTANT_ARM_STARTS: readonly SteadyStart[] = ["zero", "minus-sigma-infinity"];
+
+export type V1bFamily = "v1bs" | "v1bhs" | "v1bg" | "v1bhg" | "v1bc";
+
+/** The reference a V1b row is compared with (V1b item 5). */
+export type V1bReference =
+  /** The sphere of the filled volume: s* by bisection of s (1 + (R_eq/X0) alphaHK(facet, T, s)) = sigma_inf. */
+  | { readonly kind: "v1b-sphere"; readonly facet: AxiFacet }
+  /** t(1.5 R0) = integral dR / (vKin alphaHK(s(R)) s(R)), 64-point Gauss-Legendre in R. */
+  | { readonly kind: "v1b-growth-time"; readonly facet: AxiFacet };
+
+export interface V1bCase {
+  readonly id: string;
+  readonly set: "v1b";
+  readonly family: V1bFamily;
+  readonly kind: "steady" | "growth";
+  readonly facet: AxiFacet;
+  /** Item 7: forecasts cover only the six held-out rows; no scratch run has seen them. */
+  readonly heldOut: boolean;
+  /** uniform-facet (facet, M1); a control's constant arm at alphaHK(facet, T, sigma_inf). */
+  readonly arm: AxiArm;
+  /** The registered starts of a static row, in order; null for a growing row. */
+  readonly starts: readonly SteadyStart[] | null;
+  /** Uniform core cell size h, metres: 5.6 um / n. */
+  readonly cellSizeM: number;
+  /** n of the id: cells on the start sphere's radius. */
+  readonly idNumber: number;
+  /** R_c, the sphere's radius (the end radius in growth), metres. */
+  readonly rcM: number;
+  readonly body: AxiNominalBody;
+  readonly grid: {
+    readonly coreCellsR: number;
+    readonly coreCellsZ: number;
+    readonly extentRM: number;
+    readonly extentZM: number;
+  };
+  readonly outer: AxiOuter;
+  readonly farField: { readonly kind: "monopole"; readonly extentOverRc: number };
+  readonly reference: V1bReference;
+  readonly total: "capacitance" | "time-to-size";
+  /** Item 6: |error| <= bound, inclusive (and compact when growing); null when reported only. */
+  readonly mark: null | { readonly bound: number };
+  /** Item 8: a control row must read beyond its bound against the V1b reference. */
+  readonly control: null | { readonly kind: "sigma-inf-coefficient-beyond"; readonly beyond: number };
+  /** Item 7: the probe's value (0.1 points); null on a held-out row. */
+  readonly probe: AxiProbeValue | null;
+  /** Item 8's checks for this row (9 and 11 are checks of the package and of the table, not of a row). */
+  readonly checks: readonly number[];
+  readonly description: string;
+}
+
+export interface V1bForecast {
+  readonly id: string;
+  readonly statement: string;
+  readonly rule:
+    | { readonly kind: "error-within"; readonly rows: readonly string[]; readonly bound: number }
+    | { readonly kind: "error-ranges"; readonly ranges: ReadonlyArray<{ readonly row: string; readonly low: number; readonly high: number }> }
+    | { readonly kind: "newton-steps-within"; readonly rows: readonly string[]; readonly steps: number };
+}
+
+export interface V1bRoster {
+  readonly cases: readonly V1bCase[];
+  readonly forecasts: readonly V1bForecast[];
+}
+
+/** The constant arm of a control row and of the second start: core's alphaHK(facet, T, sigma_inf, M1). */
+export function v1bConstantArm(facet: AxiFacet): { readonly kind: "constant"; readonly alphaHK: number } {
+  return { kind: "constant", alphaHK: alphaHK(facet, AXI_TEMP_C, AXI_SIGMA_INFINITY, V1B_PARAMETER_SET) };
+}
+
+export const V1B_PROBE_FILE = "evidence/phase10-axisymmetric-v1b/probe/summary.txt";
+/**
+ * Item 7's probe values, percent as summary.txt prints them, with their line in that committed file:
+ * static and growing rows read the NONLINEAR err column, the controls the "ctl sigma_inf" column of
+ * the 32-cell static lines. The 32-cell growing lines are the probe's design D; the registered
+ * design's runs (growth-32-<facet>-nonlinear-loose.json) differ from them by 7.9e-14 and 1.8e-12 in
+ * time (summary.txt lines 40 and 41).
+ */
+const V1B_PROBE: Readonly<Record<string, readonly [number, number, string]>> = {
+  "v1bs-8-basal": [-0.196, 3, "NONLINEAR err"],
+  "v1bs-8-prism": [-0.0632, 4, "NONLINEAR err"],
+  "v1bs-16-basal": [-0.1381, 5, "NONLINEAR err"],
+  "v1bs-16-prism": [-0.0496, 6, "NONLINEAR err"],
+  "v1bs-32-basal": [-0.0423, 9, "NONLINEAR err"],
+  "v1bs-32-prism": [-0.0519, 10, "NONLINEAR err"],
+  "v1bg-8-basal": [5.1968, 28, "NONLINEAR err"],
+  "v1bg-8-prism": [4.0102, 30, "NONLINEAR err"],
+  "v1bg-16-basal": [2.5615, 32, "NONLINEAR err"],
+  "v1bg-16-prism": [1.94, 34, "NONLINEAR err"],
+  "v1bg-32-basal": [1.2549, 36, "NONLINEAR err"],
+  "v1bg-32-prism": [0.9273, 38, "NONLINEAR err"],
+  "v1bc-sinf-32-basal": [95.856, 9, "ctl sigma_inf"],
+  "v1bc-sinf-32-prism": [9.769, 10, "ctl sigma_inf"],
+};
+
+function v1bProbe(id: string): AxiProbeValue | null {
+  const value = V1B_PROBE[id];
+  if (value === undefined) return null;
+  return { percent: value[0], toleranceFraction: POINTS, source: `${V1B_PROBE_FILE} line ${value[1]}, column "${value[2]}"` };
+}
+
+const V1B_STEADY_CHECKS: readonly number[] = [1, 2, 3, 4, 5, 7, 10];
+const V1B_GROWTH_CHECKS: readonly number[] = [1, 2, 3, 7, 8, 10];
+
+function v1bStaticCase(family: "v1bs" | "v1bhs" | "v1bc", cells: number, facet: AxiFacet): V1bCase {
+  const id = family === "v1bc" ? `v1bc-sinf-${cells}-${facet}` : `${family}-${cells}-${facet}`;
+  const core = cells + coreMarginCells(cells);
+  const extent = MONOPOLE_EXTENT_FACTOR * V1_RADIUS_M;
+  const control = family === "v1bc";
+  const arm: AxiArm = control ? v1bConstantArm(facet) : { kind: "uniform-facet", facet, set: V1B_PARAMETER_SET };
+  return {
+    id,
+    set: "v1b",
+    family,
+    kind: "steady",
+    facet,
+    heldOut: family === "v1bhs",
+    arm,
+    starts: control ? V1B_CONSTANT_ARM_STARTS : V1B_UNIFORM_FACET_STARTS,
+    cellSizeM: V1_RADIUS_M / cells,
+    idNumber: cells,
+    rcM: V1_RADIUS_M,
+    body: { kind: "sphere", radiusCells: cells },
+    grid: { coreCellsR: core, coreCellsZ: core, extentRM: extent, extentZM: extent },
+    outer: MONOPOLE,
+    farField: { kind: "monopole", extentOverRc: MONOPOLE_EXTENT_FACTOR },
+    reference: { kind: "v1b-sphere", facet },
+    total: "capacitance",
+    mark: family === "v1bs" && cells === 32 ? { bound: V1B_MARK_BOUND } : null,
+    control: control ? { kind: "sigma-inf-coefficient-beyond", beyond: V1B_CONTROL_BEYOND } : null,
+    probe: v1bProbe(id),
+    checks: V1B_STEADY_CHECKS,
+    description: control
+      ? `control: 5.6 um sphere at ${cells} cells per radius with the constant arm at alphaHK(${facet}, T, sigma_inf) = ${String(arm.kind === "constant" ? arm.alphaHK : NaN)}, read against the V1b ${facet} reference, monopole at 200 R_c`
+      : `5.6 um sphere at ${cells} cells per radius, M1 ${facet} law on every crystal face${family === "v1bhs" ? " (held out)" : ""}, monopole at 200 R_c`,
+  };
+}
+
+function v1bGrowthCase(family: "v1bg" | "v1bhg", cells: number, facet: AxiFacet): V1bCase {
+  const id = `${family}-${cells}-${facet}`;
+  const endCells = GROWTH_END_FACTOR * cells;
+  const core = Math.ceil(endCells) + coreMarginCells(endCells);
+  const endRadiusM = GROWTH_END_FACTOR * V1_RADIUS_M;
+  const extent = MONOPOLE_EXTENT_FACTOR * endRadiusM;
+  return {
+    id,
+    set: "v1b",
+    family,
+    kind: "growth",
+    facet,
+    heldOut: family === "v1bhg",
+    arm: { kind: "uniform-facet", facet, set: V1B_PARAMETER_SET },
+    starts: null,
+    cellSizeM: V1_RADIUS_M / cells,
+    idNumber: cells,
+    rcM: endRadiusM,
+    body: { kind: "sphere", radiusCells: cells },
+    grid: { coreCellsR: core, coreCellsZ: core, extentRM: extent, extentZM: extent },
+    outer: MONOPOLE,
+    farField: { kind: "monopole", extentOverRc: MONOPOLE_EXTENT_FACTOR },
+    reference: { kind: "v1b-growth-time", facet },
+    total: "time-to-size",
+    mark: family === "v1bg" && cells === 32 ? { bound: V1B_MARK_BOUND } : null,
+    control: null,
+    probe: v1bProbe(id),
+    checks: V1B_GROWTH_CHECKS,
+    description: `5.6 um sphere at ${cells} cells grown to 1.5 times its start radius, M1 ${facet} law on every crystal face${family === "v1bhg" ? " (held out)" : ""}, monopole at 200 end radii`,
+  };
+}
+
+function buildV1b(): V1bRoster {
+  const cases: V1bCase[] = [];
+  for (const cells of [8, 16, 32]) for (const facet of V1B_FACETS) cases.push(v1bStaticCase("v1bs", cells, facet));
+  for (const cells of [24, 48]) for (const facet of V1B_FACETS) cases.push(v1bStaticCase("v1bhs", cells, facet));
+  for (const cells of [8, 16, 32]) for (const facet of V1B_FACETS) cases.push(v1bGrowthCase("v1bg", cells, facet));
+  for (const facet of V1B_FACETS) cases.push(v1bGrowthCase("v1bhg", 24, facet));
+  for (const facet of V1B_FACETS) cases.push(v1bStaticCase("v1bc", 32, facet));
+  const forecasts: V1bForecast[] = [
+    {
+      id: "F34",
+      statement: "v1bhs-24 and v1bhs-48, both facets, each within 0.25%",
+      rule: { kind: "error-within", rows: ["v1bhs-24-basal", "v1bhs-24-prism", "v1bhs-48-basal", "v1bhs-48-prism"], bound: 0.0025 },
+    },
+    {
+      id: "F35",
+      statement: "v1bhg-24-basal +1.55% to +1.85% and v1bhg-24-prism +1.10% to +1.40%",
+      rule: {
+        kind: "error-ranges",
+        ranges: [
+          { row: "v1bhg-24-basal", low: 0.0155, high: 0.0185 },
+          { row: "v1bhg-24-prism", low: 0.011, high: 0.014 },
+        ],
+      },
+    },
+    {
+      id: "F36",
+      statement:
+        "Every Newton solve of the six held-out rows (both starts of v1bhs-24 and v1bhs-48, every event of v1bhg-24; both facets) meets the outer test within 10 Newton steps",
+      rule: {
+        kind: "newton-steps-within",
+        rows: ["v1bhs-24-basal", "v1bhs-24-prism", "v1bhs-48-basal", "v1bhs-48-prism", "v1bhg-24-basal", "v1bhg-24-prism"],
+        steps: 10,
+      },
+    },
+  ];
+  return { cases, forecasts };
+}
+
+/** The registered V1b roster: 20 rows and F34-F36. */
+export const V1B_ROSTER: V1bRoster = buildV1b();
+export const V1B_CASES: readonly V1bCase[] = V1B_ROSTER.cases;
+
+export function v1bCase(id: string, roster: V1bRoster = V1B_ROSTER): V1bCase {
+  const found = roster.cases.find((row) => row.id === id);
+  if (found === undefined) throw new Error(`no registered V1b row ${id}`);
   return found;
 }

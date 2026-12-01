@@ -9,7 +9,12 @@
 // reference or check result is missing, with no bypass (lesson B2). A row file holds identity,
 // grid, filled cells, area factors, convergence data, growth events and timings, never a full
 // field; the field (a growth row's final field and fills) and the solver's operator go to a
-// separate file the table reads beside it. Pure module: no Node APIs.
+// separate file the table reads beside it.
+//
+// The WP4 V1b protocol (registered 2026-12-01, items 1 and 4 to 11) adds a V1b producer and a V1b
+// table in their own section at the end, over the V1b roster of cases.ts, with the V1b references
+// and the copy's uniform-facet closure; the V1-V3 functions above are unchanged by it. Pure module:
+// no Node APIs.
 
 import {
   fillByCentre,
@@ -18,13 +23,19 @@ import {
   makeAxiGrid,
   solveSteady,
   type AxiArm,
+  type AxiFacet,
   type AxiGrid,
   type AxiOperator,
   type AxiOuter,
   type GrowthResult,
+  type NewtonResult,
+  type PcgResult,
   type SteadyResult,
+  type SteadySolve,
+  type SteadyStart,
 } from "@vcc/solver-axi";
 import {
+  AXI_CASES,
   AXI_CLAIM_BOUNDARY,
   AXI_LABEL,
   AXI_PRESSURE_PA,
@@ -34,20 +45,34 @@ import {
   AXI_WALK_ENCLOSURE_FACTOR,
   AXI_WALK_SETTINGS,
   GROWTH_END_FACTOR,
+  V1B_CLAIM_BOUNDARY,
+  V1B_LABEL,
+  V1B_ROSTER,
+  v1bConstantArm,
   type AxiCase,
   type AxiForecast,
   type AxiNominalBody,
   type AxiRoster,
   type AxiVCase,
   type AxiWalkCase,
+  type V1bCase,
+  type V1bFamily,
+  type V1bForecast,
+  type V1bRoster,
 } from "./cases.ts";
 import {
+  BALANCE_LIMIT,
   CYLINDER_PROFILE_LIMIT,
   PLATES_PROFILE_LIMIT,
+  V1B_OUTER_LIMIT,
+  check10References,
+  check11Regression,
   check1Geometry,
   check2Matrix,
   check3Convergence,
+  check3FacetConvergence,
   check4FarField,
+  check5FacetStarts,
   check5Starts,
   check6Profile,
   check7AreaFactor,
@@ -60,8 +85,12 @@ import {
   harnessPhysics,
   type CheckResult,
   type HarnessGrid,
+  type HarnessOperator,
   type LedgerEvent,
   type LedgerReading,
+  type ReferenceRootInput,
+  type RegressionInput,
+  type RegressionReading,
   type SolverArrays,
 } from "./checks.ts";
 import {
@@ -71,10 +100,17 @@ import {
   growthTimeToRadius,
   platesPerArea,
   platesProfileSigma,
+  referencePhysics,
   scaledSpheroidCapacitance,
   sphereFreeSpaceCapacitance,
+  v1bFacetLaw,
+  v1bGrowthReference,
+  v1bStaticReference,
+  v1bSurfaceResidual,
   type AxiWalkResult,
   type AxiWalkSettings,
+  type V1bLaw,
+  type V1bRoot,
 } from "./references.ts";
 import {
   bodyBoundingCells,
@@ -150,7 +186,8 @@ export interface AxiPhysicsRecord {
 }
 
 export interface AxiSolveRecord {
-  readonly start: "zero" | "minus-sigma-infinity";
+  /** V1-V3 rows: "zero" and "minus-sigma-infinity"; the solver's type also names V1b's "constant-arm". */
+  readonly start: SteadyStart;
   readonly converged: boolean;
   readonly failure: string | null;
   readonly iterations: number;
@@ -949,7 +986,13 @@ function pairingAdmitted(row: AxiCase, grid: HarnessGrid): boolean {
   return false;
 }
 
-function arrayOf(input: AxiRowInput, name: FieldArrayName | GrowthFieldArrayName): Float64Array {
+/** What arrayOf and checkField read of a row input (V1-V3 or V1b): the row's id and field record, and the field as read. */
+interface FieldInput {
+  readonly row: { readonly id: string; readonly field: AxiFieldRecord };
+  readonly field: AxiRowInput["field"];
+}
+
+function arrayOf(input: FieldInput, name: string): Float64Array {
   const array = input.field?.arrays.get(name);
   if (array === undefined) throw new Error(`${input.row.id}: field array ${name} is missing`);
   return array;
@@ -1024,7 +1067,7 @@ function identityProblem(registered: AxiCase, row: AxiSteadyRow, grid: HarnessGr
   return null;
 }
 
-function checkField(input: AxiRowInput, grid: HarnessGrid, names: readonly string[]): void {
+function checkField(input: FieldInput, grid: HarnessGrid, names: readonly string[]): void {
   const { row, field } = input;
   if (field === null) throw new Error(`refusing to assemble: ${row.id}'s field file is missing, so its checks cannot be computed`);
   if (field.sha256 !== row.field.sha256 || field.bytes !== row.field.bytes) {
@@ -1940,5 +1983,1336 @@ export function assembleAxiTable(
         `V1 ${cases.V1.metOnTable ? "met" : "unmet"}, V2 ${cases.V2.metOnTable ? "met" : "unmet"}, ` +
         `V3 ${cases.V3.metOnTable ? "met" : "unmet"} on this table; the suite's executed controls are read from its receipt`,
     },
+  };
+}
+
+// =============================================================================================
+// V1b (WP4 V1b protocol, registered 2026-12-01 before any V1b code). The producer builds a V1b row
+// from the solver; the table reads published rows and their field files and recomputes every
+// reference, error, mark, control, check, probe agreement and forecast, and reads check 11 from the
+// V1-V3 regression directory. It refuses to assemble while any registered row, field, check result
+// or the regression comparison is missing, and unless check 11 holds (V1b item 8), with no bypass.
+
+export const V1B_ROW_SCHEMA = "phase10-axisymmetric-v1b-row-v1" as const;
+export const V1B_TABLE_SCHEMA = "phase10-axisymmetric-v1b-table-v1" as const;
+
+/**
+ * The arrays of a uniform-facet static row's field file, in file order: the converged fields from
+ * u = 0 and from the constant arm's field, then the operator A_G, b_G at the field from u = 0 in the
+ * V1-V3 rows' order. A control row (the constant arm) uses FIELD_ARRAY_NAMES; a growing row
+ * GROWTH_FIELD_ARRAY_NAMES, its operator A_G at the final field.
+ */
+export const V1B_FIELD_ARRAY_NAMES = [
+  "uFromZero",
+  "uFromConstantArm",
+  "volume",
+  "areaR",
+  "areaZ",
+  "diag",
+  "offW",
+  "offE",
+  "offS",
+  "offN",
+  "crystalG",
+  "outerG",
+  "rhs",
+  "areaFactor",
+] as const;
+export type V1bFieldArrayName = (typeof V1B_FIELD_ARRAY_NAMES)[number];
+
+/** One Newton step as a V1b row records it: the outer state it started from and its inner solve. */
+export interface V1bNewtonStep {
+  readonly outerMeasure: number;
+  readonly balance: number;
+  readonly uptakeHalf: number;
+  readonly scaledTarget: number;
+  readonly sumTarget: number;
+  readonly innerConverged: boolean;
+  readonly innerIterations: number;
+  readonly innerRestarts: number;
+  readonly innerScaledResidualNorm: number;
+  readonly innerResidualSum: number;
+}
+
+/** A V1b static solve: Newton (uniform-facet, V1b item 3) or conjugate gradients (a constant arm, V1-V3 item 3). */
+export interface V1bSolveRecord {
+  readonly start: SteadyStart;
+  readonly method: "newton" | "pcg";
+  readonly converged: boolean;
+  readonly failure: string | null;
+  /** Newton steps taken (linear solves started); null for a conjugate-gradient solve. */
+  readonly newtonSteps: number | null;
+  /** Conjugate-gradient iterations and restarts, summed over the Newton steps. */
+  readonly iterations: number;
+  readonly restarts: number;
+  /** The measure the solver tested: the outer measure (Newton, limit 1e-11) or item 3's (pcg, 1e-12). */
+  readonly relativeScaledResidual: number;
+  readonly scaledResidualNorm: number;
+  readonly scaledRhsNorm: number;
+  readonly residualNorm: number;
+  readonly rhsNorm: number;
+  readonly relativeResidual: number;
+  readonly residualOneNorm: number;
+  /** ||b - A u||_1 over the uptake, matrix units: the bound on the uptake's relative error. */
+  readonly uptakeErrorBound: number;
+  /** Half-plane uptake and inflow, molecules per second, and |inflow - uptake| / uptake. */
+  readonly uptakeHalf: number;
+  readonly inflowHalf: number;
+  readonly balance: number;
+  /** Newton only: enclosed vapor cells counted before the solve, the outer measure at the start and after each step, and the steps. */
+  readonly enclosedVaporCells: number | null;
+  readonly outerMeasures: readonly number[] | null;
+  readonly steps: readonly V1bNewtonStep[] | null;
+}
+
+export interface V1bSteadyRow {
+  readonly schema: typeof V1B_ROW_SCHEMA;
+  readonly label: typeof V1B_LABEL;
+  readonly claimBoundary: string;
+  readonly id: string;
+  readonly case: V1bCase;
+  readonly kind: "steady";
+  /** The solver's own record of the arm it ran. */
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditionsRecord;
+  readonly physics: AxiPhysicsRecord;
+  readonly outer: AxiOuter;
+  readonly grid: AxiSteadyRow["grid"];
+  readonly filledCells: ReadonlyArray<readonly [number, number]>;
+  readonly boundaryCells: number;
+  readonly kinkCells: number;
+  readonly areaFactors: ReadonlyArray<readonly [number, number, number]>;
+  /** One per registered start, in order. */
+  readonly solves: readonly V1bSolveRecord[];
+  /**
+   * The uniform-facet arm's second start (V1b item 3): the constant arm at alphaHK(facet, T,
+   * sigma_inf) on the same body and its own solve from u = 0; null on a control row.
+   */
+  readonly constantArmStart: null | { readonly arm: { readonly kind: "constant"; readonly alphaHK: number }; readonly solve: V1bSolveRecord };
+  /** The zero-start solve's uptake and inflow and the total in item 5's capacitance unit, m. */
+  readonly totals: {
+    readonly uptakeHalf: number;
+    readonly inflowHalf: number;
+    readonly totalKind: "capacitance";
+    readonly total: number;
+  };
+  readonly field: AxiFieldRecord;
+  readonly run: AxiRunRecord;
+}
+
+/** A uniform-facet growth event's solve: the V1-V3 record plus its Newton record (V1b item 3). */
+export interface V1bGrowthSolveRecord {
+  readonly converged: boolean;
+  readonly failure: string | null;
+  readonly iterations: number;
+  readonly restarts: number;
+  readonly relativeScaledResidual: number;
+  readonly relativeResidual: number;
+  readonly uptakeErrorBound: number;
+  readonly balance: number;
+  readonly uptakeHalf: number;
+  readonly inflowHalf: number;
+  readonly newtonSteps: number;
+  readonly innerIterations: readonly number[];
+  readonly innerRestarts: readonly number[];
+  readonly outerMeasures: readonly number[];
+  readonly enclosedVaporCells: number;
+}
+
+export interface V1bGrowthEventRecord {
+  readonly index: number;
+  readonly timeS: number;
+  readonly stepS: number;
+  readonly solve: V1bGrowthSolveRecord;
+  readonly boundaryCells: number;
+  readonly completedVolumeHalfM3: number;
+  readonly partialVolumeHalfM3: number;
+  readonly completed: ReadonlyArray<readonly [number, number, number]>;
+  readonly creditHalfM3: number;
+  readonly reachesTarget: boolean;
+}
+
+export interface V1bGrowthRow {
+  readonly schema: typeof V1B_ROW_SCHEMA;
+  readonly label: typeof V1B_LABEL;
+  readonly claimBoundary: string;
+  readonly id: string;
+  readonly case: V1bCase;
+  readonly kind: "growth";
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditionsRecord;
+  readonly physics: AxiPhysicsRecord;
+  readonly outer: AxiOuter;
+  readonly grid: AxiSteadyRow["grid"];
+  readonly startFilledCells: ReadonlyArray<readonly [number, number]>;
+  readonly filledCells: ReadonlyArray<readonly [number, number]>;
+  readonly boundaryCells: number;
+  readonly kinkCells: number;
+  readonly areaFactors: ReadonlyArray<readonly [number, number, number]>;
+  readonly growth: {
+    readonly status: "reached" | "not-converged";
+    readonly failure: string | null;
+    readonly endRadiusFactor: number;
+    readonly startRadiusM: number;
+    readonly targetRadiusM: number;
+    readonly timeToTargetS: number | null;
+    readonly events: readonly V1bGrowthEventRecord[];
+    readonly ledger: AxiGrowthRow["growth"]["ledger"];
+  };
+  readonly totals: { readonly totalKind: "time-to-size"; readonly total: number | null };
+  readonly field: AxiFieldRecord;
+  readonly run: AxiRunRecord;
+}
+
+export type V1bRowRecord = V1bSteadyRow | V1bGrowthRow;
+
+// ---------------------------------------------------------------------------------------------
+// V1b producer.
+
+function isNewtonResult(result: PcgResult | NewtonResult): result is NewtonResult {
+  return (result as { readonly method?: unknown }).method === "newton";
+}
+
+function v1bSolveRecord(start: SteadyStart, result: PcgResult | NewtonResult): V1bSolveRecord {
+  const newton = isNewtonResult(result) ? result : null;
+  return {
+    start,
+    method: newton === null ? "pcg" : "newton",
+    converged: result.converged,
+    failure: result.failure,
+    newtonSteps: newton === null ? null : newton.newtonSteps,
+    iterations: result.iterations,
+    restarts: result.restarts,
+    relativeScaledResidual: result.relativeScaledResidual,
+    scaledResidualNorm: result.scaledResidualNorm,
+    scaledRhsNorm: result.scaledRhsNorm,
+    residualNorm: result.residualNorm,
+    rhsNorm: result.rhsNorm,
+    relativeResidual: result.relativeResidual,
+    residualOneNorm: result.residualOneNorm,
+    uptakeErrorBound: result.uptakeErrorBound,
+    uptakeHalf: result.uptake,
+    inflowHalf: result.inflow,
+    balance: result.balance,
+    enclosedVaporCells: newton === null ? null : newton.enclosedVaporCells,
+    outerMeasures: newton === null ? null : [...newton.outerMeasures],
+    steps:
+      newton === null
+        ? null
+        : newton.steps.map((step) => ({
+            outerMeasure: step.outerMeasure,
+            balance: step.balance,
+            uptakeHalf: step.uptakeHalf,
+            scaledTarget: step.scaledTarget,
+            sumTarget: step.sumTarget,
+            innerConverged: step.innerConverged,
+            innerIterations: step.innerIterations,
+            innerRestarts: step.innerRestarts,
+            innerScaledResidualNorm: step.innerScaledResidualNorm,
+            innerResidualSum: step.innerResidualSum,
+          })),
+  };
+}
+
+function v1bGrid(row: V1bCase): AxiGrid {
+  return makeAxiGrid({
+    cellSizeM: row.cellSizeM,
+    coreCellsR: row.grid.coreCellsR,
+    coreCellsZ: row.grid.coreCellsZ,
+    extentRM: row.grid.extentRM,
+    extentZM: row.grid.extentZM,
+  });
+}
+
+export interface SolvedV1bSteadyCase {
+  readonly case: V1bCase;
+  readonly grid: AxiGrid;
+  readonly filled: Uint8Array;
+  readonly result: SteadyResult;
+}
+
+/** Build a V1b static row's grid and crystal by item 2 and solve it from its registered starts. */
+export function solveV1bSteadyCase(row: V1bCase): SolvedV1bSteadyCase {
+  if (row.kind !== "steady" || row.starts === null) throw new Error(`${row.id} is not a V1b static row`);
+  const grid = v1bGrid(row);
+  const filled = fillByCentre(grid, (rCells, zCells) => insideNominalBody(row.body, rCells, zCells));
+  const result = solveSteady({ grid, filled, arm: row.arm, conditions: registeredConditions(), outer: row.outer }, row.starts);
+  return { case: row, grid, filled, result };
+}
+
+/** The static row's field file arrays: V1B_FIELD_ARRAY_NAMES (uniform-facet) or FIELD_ARRAY_NAMES (control). */
+export function v1bFieldArrays(solved: SolvedV1bSteadyCase): Array<{ readonly name: string; readonly data: Float64Array }> {
+  const op = solved.result.operator;
+  const byStart = (start: SteadyStart): Float64Array => {
+    const solve = solved.result.solves.find((entry) => entry.start === start);
+    if (solve === undefined) throw new Error(`${solved.case.id} lacks the ${start} solve`);
+    return solve.result.u;
+  };
+  const geometry = {
+    volume: op.volume,
+    areaR: op.areaR,
+    areaZ: op.areaZ,
+    diag: op.diag,
+    offW: op.offW,
+    offE: op.offE,
+    offS: op.offS,
+    offN: op.offN,
+    crystalG: op.crystalG,
+    outerG: op.outerG,
+    rhs: op.rhs,
+    areaFactor: op.areaFactor,
+  };
+  if (solved.case.arm.kind === "uniform-facet") {
+    const arrays: Record<V1bFieldArrayName, Float64Array> = { uFromZero: byStart("zero"), uFromConstantArm: byStart("constant-arm"), ...geometry };
+    return V1B_FIELD_ARRAY_NAMES.map((name) => ({ name, data: arrays[name] }));
+  }
+  const arrays: Record<FieldArrayName, Float64Array> = { uFromZero: byStart("zero"), uFromMinusSigma: byStart("minus-sigma-infinity"), ...geometry };
+  return FIELD_ARRAY_NAMES.map((name) => ({ name, data: arrays[name] }));
+}
+
+export function assembleV1bSteadyRow(solved: SolvedV1bSteadyCase, field: AxiFieldRecord, run: AxiRunRecord): V1bSteadyRow {
+  const { grid, filled, result } = solved;
+  const boundary = boundaryRecord(grid, result.operator);
+  const solves = result.solves.map((solve: SteadySolve) => v1bSolveRecord(solve.start, solve.result));
+  const zero = solves.find((solve) => solve.start === "zero");
+  if (zero === undefined) throw new Error(`${solved.case.id} lacks the zero-start solve`);
+  const physics = result.physics;
+  const total = (2 * zero.uptakeHalf) / (4 * Math.PI * physics.diffusivityM2S * physics.cSatPerM3 * result.conditions.sigmaInfinity);
+  const second = result.constantArmStart;
+  return {
+    schema: V1B_ROW_SCHEMA,
+    label: V1B_LABEL,
+    claimBoundary: V1B_CLAIM_BOUNDARY,
+    id: solved.case.id,
+    case: solved.case,
+    kind: "steady",
+    arm: result.arm,
+    conditions: result.conditions,
+    physics: result.physics,
+    outer: result.outer,
+    grid: gridRecord(grid),
+    filledCells: cellList(grid, filled),
+    boundaryCells: boundary.boundaryCells,
+    kinkCells: boundary.kinkCells,
+    areaFactors: boundary.areaFactors,
+    solves,
+    constantArmStart:
+      second === undefined ? null : { arm: { kind: "constant", alphaHK: second.arm.alphaHK }, solve: v1bSolveRecord("zero", second.result) },
+    totals: { uptakeHalf: zero.uptakeHalf, inflowHalf: zero.inflowHalf, totalKind: "capacitance", total },
+    field,
+    run,
+  };
+}
+
+export interface SolvedV1bGrowthCase {
+  readonly case: V1bCase;
+  readonly grid: AxiGrid;
+  readonly startFilled: Uint8Array;
+  readonly result: GrowthResult;
+}
+
+/** Build a V1b growing row's grid and start crystal by item 2 and grow it to 1.5 R0 (V1b item 3, "Growth"). */
+export function solveV1bGrowthCase(row: V1bCase): SolvedV1bGrowthCase {
+  if (row.kind !== "growth") throw new Error(`${row.id} is not a V1b growing row`);
+  const grid = v1bGrid(row);
+  const startFilled = fillByCentre(grid, (rCells, zCells) => insideNominalBody(row.body, rCells, zCells));
+  const result = growCrystal({
+    grid,
+    filled: startFilled,
+    arm: row.arm,
+    conditions: registeredConditions(),
+    outer: row.outer,
+    endRadiusFactor: GROWTH_END_FACTOR,
+  });
+  return { case: row, grid, startFilled, result };
+}
+
+/** The growing row's field file arrays, in GROWTH_FIELD_ARRAY_NAMES order: the final field and fills, then A_G there. */
+export function v1bGrowthFieldArrays(solved: SolvedV1bGrowthCase): Array<{ readonly name: GrowthFieldArrayName; readonly data: Float64Array }> {
+  const { final } = solved.result;
+  const op = final.operator;
+  const arrays: Record<GrowthFieldArrayName, Float64Array> = {
+    u: final.u,
+    fill: final.fill,
+    volume: op.volume,
+    areaR: op.areaR,
+    areaZ: op.areaZ,
+    diag: op.diag,
+    offW: op.offW,
+    offE: op.offE,
+    offS: op.offS,
+    offN: op.offN,
+    crystalG: op.crystalG,
+    outerG: op.outerG,
+    rhs: op.rhs,
+    areaFactor: op.areaFactor,
+  };
+  return GROWTH_FIELD_ARRAY_NAMES.map((name) => ({ name, data: arrays[name] }));
+}
+
+export function assembleV1bGrowthRow(solved: SolvedV1bGrowthCase, field: AxiFieldRecord, run: AxiRunRecord): V1bGrowthRow {
+  const { grid, result } = solved;
+  const boundary = boundaryRecord(grid, result.final.operator);
+  return {
+    schema: V1B_ROW_SCHEMA,
+    label: V1B_LABEL,
+    claimBoundary: V1B_CLAIM_BOUNDARY,
+    id: solved.case.id,
+    case: solved.case,
+    kind: "growth",
+    arm: result.arm,
+    conditions: result.conditions,
+    physics: result.physics,
+    outer: result.outer,
+    grid: gridRecord(grid),
+    startFilledCells: cellList(grid, solved.startFilled),
+    filledCells: cellList(grid, result.final.filled),
+    boundaryCells: boundary.boundaryCells,
+    kinkCells: boundary.kinkCells,
+    areaFactors: boundary.areaFactors,
+    growth: {
+      status: result.status,
+      failure: result.failure,
+      endRadiusFactor: result.endRadiusFactor,
+      startRadiusM: result.startRadiusM,
+      targetRadiusM: result.targetRadiusM,
+      timeToTargetS: result.timeToTargetS,
+      events: result.events.map((event) => {
+        const newton = event.solve.newton;
+        if (newton === undefined) throw new Error(`${solved.case.id}: event ${event.index} has no Newton record`);
+        return {
+          index: event.index,
+          timeS: event.timeS,
+          stepS: event.stepS,
+          solve: {
+            converged: event.solve.converged,
+            failure: event.solve.failure,
+            iterations: event.solve.iterations,
+            restarts: event.solve.restarts,
+            relativeScaledResidual: event.solve.relativeScaledResidual,
+            relativeResidual: event.solve.relativeResidual,
+            uptakeErrorBound: event.solve.uptakeErrorBound,
+            balance: event.solve.balance,
+            uptakeHalf: event.solve.uptakeHalf,
+            inflowHalf: event.solve.inflowHalf,
+            newtonSteps: newton.steps,
+            innerIterations: [...newton.innerIterations],
+            innerRestarts: [...newton.innerRestarts],
+            outerMeasures: [...newton.outerMeasures],
+            enclosedVaporCells: newton.enclosedVaporCells,
+          },
+          boundaryCells: event.boundaryCells,
+          completedVolumeHalfM3: event.completedVolumeHalfM3,
+          partialVolumeHalfM3: event.partialVolumeHalfM3,
+          completed: event.completed.map(([i, j, f]) => [i, j, f] as const),
+          creditHalfM3: event.creditHalfM3,
+          reachesTarget: event.reachesTarget,
+        };
+      }),
+      ledger: { ...result.ledger },
+    },
+    totals: { totalKind: "time-to-size", total: result.timeToTargetS },
+    field,
+    run,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// V1b table.
+
+export interface V1bRowInput {
+  readonly row: V1bRowRecord;
+  /** The row's field file as read from disk: its digest and decoded arrays; null when absent. */
+  readonly field: AxiRowInput["field"];
+}
+
+export interface V1bGrowthReading {
+  readonly status: "reached" | "not-converged";
+  readonly failure: string | null;
+  readonly events: number;
+  readonly failedAtEvent: number | null;
+  /** R0 and 1.5 R0 from the start cells' volume, recomputed here, m. */
+  readonly startRadiusM: number;
+  readonly targetRadiusM: number;
+  /** Time to 1.5 R0 recomputed here from the final state, s; null if not reached with every solve converged. */
+  readonly timeToSizeS: number | null;
+  readonly reportedTimeToSizeS: number | null;
+  /** t(1.5 R0) by 64-point Gauss-Legendre in R (the reference) and by substitution in s (check 10), s. */
+  readonly referenceS: number;
+  readonly substitutionReferenceS: number;
+  /** s(R0) and s(1.5 R0) of the reference equation. */
+  readonly startSurface: number;
+  readonly targetSurface: number;
+  /** V1-V3 item 6 at the final state. */
+  readonly compactness: Compactness;
+  readonly meanPartialFillCells: number;
+  readonly eventAveragedPartialFillCells: number | null;
+  /**
+   * Each converged event's uptake over the uptake of the V1b reference sphere of its completed volume
+   * (V1-V3 item 8's report, with the V1b static reference): reported only.
+   */
+  readonly eventUptakeRatio: {
+    readonly mean: number | null;
+    readonly min: number | null;
+    readonly max: number | null;
+    readonly events: number;
+    readonly values: readonly number[];
+  };
+  readonly ledger: LedgerReading;
+  readonly iterations: { readonly total: number; readonly largestPerEvent: number; readonly restarts: number };
+  /** Newton steps over the events: the total, the largest per event and how many events took each count. */
+  readonly newtonSteps: { readonly total: number; readonly largestPerEvent: number; readonly histogram: Readonly<Record<string, number>> };
+  /** The largest reported outer measure, balance and uptake error bound over the converged events. */
+  readonly largestReported: { readonly outerMeasure: number; readonly balance: number; readonly uptakeErrorBound: number };
+}
+
+export interface V1bTableRow {
+  readonly id: string;
+  readonly family: V1bFamily;
+  readonly kind: "steady" | "growth";
+  readonly facet: AxiFacet;
+  readonly heldOut: boolean;
+  readonly description: string;
+  readonly status: AxiRowStatus;
+  readonly refusal: string | null;
+  readonly farField: string;
+  readonly pairingAdmitted: boolean;
+  readonly totalKind: string;
+  /** The solver total recomputed here: capacitance (m) from the zero start's uptake, or time to 1.5 R0 (s). */
+  readonly solverTotal: number | null;
+  readonly reference: number | null;
+  readonly referenceDetail: string;
+  /** Static: s*, alphaHK(s*), B = alphaHK(s*) R_eq / X0 and the kinetic share 1 / (1 + B), at R_eq. */
+  readonly referenceSurface: null | {
+    readonly radiusM: number;
+    readonly surface: number;
+    readonly alphaHK: number;
+    readonly b: number;
+    readonly kineticShare: number;
+  };
+  readonly error: number | null;
+  /** Error times cells per radius, the first-order coefficient of V1-V3 item 6. */
+  readonly errorTimesCellsPerRadius: number | null;
+  readonly filledCellCount: number;
+  readonly filledVolumeM3: number | null;
+  readonly volumeEquivalentRadiusM: number | null;
+  readonly mark: null | { readonly bound: number; readonly met: boolean };
+  readonly control: null | { readonly kind: string; readonly beyond: number; readonly failsAsRequired: boolean };
+  readonly probe: AxiTableRow["probe"];
+  readonly checks: readonly CheckResult[];
+  readonly checksPassed: boolean;
+  readonly solves: ReadonlyArray<
+    Pick<
+      V1bSolveRecord,
+      "start" | "method" | "converged" | "failure" | "newtonSteps" | "iterations" | "restarts" | "relativeScaledResidual" | "balance" | "uptakeErrorBound"
+    >
+  >;
+  /** The uniform-facet second start: the constant arm's coefficient and its own solve, as recorded. */
+  readonly constantArmStart: null | {
+    readonly alphaHK: number;
+    readonly converged: boolean;
+    readonly iterations: number;
+    readonly relativeScaledResidual: number;
+  };
+  /** The largest Newton step count over the row's Newton solves (both starts, or every event); null without one. */
+  readonly newtonStepsMax: number | null;
+  readonly boundaryCells: number;
+  readonly kinkCells: number;
+  readonly wallSeconds: number;
+  readonly growth: V1bGrowthReading | null;
+}
+
+export interface V1bVerdict {
+  /** V1b item 6: the four marked rows met, every check passing on every row, every control failing as required, every row scored. */
+  readonly met: boolean;
+  readonly markedRows: ReadonlyArray<{ readonly id: string; readonly met: boolean; readonly error: number | null }>;
+  readonly rowsFailingChecks: readonly string[];
+  readonly rowsNotScored: readonly string[];
+  readonly controls: ReadonlyArray<{ readonly id: string; readonly error: number | null; readonly failsAsRequired: boolean }>;
+  /** The module-replacement controls of V1b item 8 run in solver-axi/test/negative-controls.test.ts; the exact suite run is their receipt. */
+  readonly controlsExecutedBySuite: readonly string[];
+  readonly detail: string;
+}
+
+export interface V1bTable {
+  readonly schema: typeof V1B_TABLE_SCHEMA;
+  readonly label: typeof V1B_LABEL;
+  readonly claimBoundary: string;
+  readonly registeredRows: number;
+  readonly rows: readonly V1bTableRow[];
+  /**
+   * V1b item 7, an implementation check (not a forecast): each probe-known row against the probe
+   * within 0.1 percentage points. A larger difference is diagnosed before the table is read.
+   */
+  readonly agreement: {
+    readonly rows: ReadonlyArray<{ readonly id: string; readonly solverPercent: number | null; readonly probePercent: number; readonly difference: number | null; readonly within: boolean }>;
+    readonly allWithin: boolean;
+  };
+  /** Check 11: the 46 V1-V3 rows re-run after the V1b code reproduce their committed fields. */
+  readonly regression: RegressionReading;
+  readonly verdict: V1bVerdict;
+  /** Growing rows' error times cells per radius at each facet (F35's basis), reported only. */
+  readonly firstOrderCoefficients: ReadonlyArray<{
+    readonly facet: AxiFacet;
+    readonly rows: ReadonlyArray<{ readonly id: string; readonly cells: number; readonly status: AxiRowStatus; readonly error: number | null; readonly coefficient: number | null }>;
+  }>;
+  readonly forecasts: readonly AxiForecastMark[];
+}
+
+export const V1B_SUITE_CONTROLS: readonly string[] = [
+  "the area factor fixed at one under uniform-facet basal at 32 cells: beyond 2% against the V1b reference (module replacement of body.ts)",
+  "a closure reading alphaHK at the cell value sigma_P in place of s_P, 32 cells, both facets: inside the mark but failing check 3 (module replacement of kinetics.ts)",
+];
+
+/** V1-V3 item 4's admitted pairing, read from the regenerated grid: the monopole at 200 R_c or more on both outer faces. */
+function v1bPairingAdmitted(row: V1bCase, grid: HarnessGrid): boolean {
+  const rOut = grid.re[grid.nr] as number;
+  const zOut = grid.ze[grid.nz] as number;
+  const reach = 200 * row.rcM * (1 - 1e-12);
+  return row.farField.kind === "monopole" && row.outer.side === "monopole" && row.outer.top === "monopole" && rOut >= reach && zOut >= reach;
+}
+
+function v1bHarnessGrid(row: V1bCase): HarnessGrid {
+  return harnessGrid({
+    cellSizeM: row.cellSizeM,
+    coreCellsR: row.grid.coreCellsR,
+    coreCellsZ: row.grid.coreCellsZ,
+    extentRM: row.grid.extentRM,
+    extentZM: row.grid.extentZM,
+  });
+}
+
+/** Identity shared by V1b static and growing rows; a reason when the row must be refused. */
+function v1bCommonIdentityProblem(registered: V1bCase, row: V1bRowRecord, grid: HarnessGrid): string | null {
+  if (row.schema !== V1B_ROW_SCHEMA) return "schema is missing or unknown";
+  if (row.label !== V1B_LABEL) return "label is missing";
+  if (row.id !== registered.id) return "row belongs to another id";
+  if (!sameJson(row.case, registered)) return "row's case differs from the registered roster";
+  if (row.kind !== registered.kind) return `row is not a ${registered.kind} row`;
+  if (!sameJson(row.arm, registered.arm)) return "the solver's arm differs from the registered one";
+  if (!sameJson(row.conditions, registeredConditions())) return "conditions differ from the registered ones";
+  if (!sameJson(row.physics, harnessPhysics(AXI_TEMP_C, AXI_PRESSURE_PA))) return "physics differ from core's";
+  if (!sameJson(row.outer, registered.outer)) return "outer faces differ from the registered ones";
+  if (
+    row.grid === undefined ||
+    row.grid.nr !== grid.nr ||
+    row.grid.nz !== grid.nz ||
+    row.grid.coreCellsR !== grid.coreCellsR ||
+    row.grid.coreCellsZ !== grid.coreCellsZ ||
+    row.grid.cellSizeM !== grid.cellSizeM
+  ) {
+    return "grid dimensions differ from item 2's grid";
+  }
+  return null;
+}
+
+function capacitanceTotal(uptakeHalf: number): number {
+  const physics = harnessPhysics(AXI_TEMP_C, AXI_PRESSURE_PA);
+  return (2 * uptakeHalf) / (4 * Math.PI * physics.diffusivityM2S * physics.cSatPerM3 * AXI_SIGMA_INFINITY);
+}
+
+function v1bSteadyIdentityProblem(registered: V1bCase, row: V1bSteadyRow, grid: HarnessGrid): string | null {
+  const common = v1bCommonIdentityProblem(registered, row, grid);
+  if (common !== null) return common;
+  const expected = nominalCells(registered.body, registered.grid.coreCellsR, registered.grid.coreCellsZ);
+  if (!sameJson(row.filledCells, expected)) return "filled cells are not the registered body's";
+  const starts = registered.starts ?? [];
+  const method = registered.arm.kind === "uniform-facet" ? "newton" : "pcg";
+  if (!Array.isArray(row.solves) || row.solves.length !== starts.length || row.solves.some((solve, index) => solve.start !== starts[index] || solve.method !== method)) {
+    return "solves are not the registered starts";
+  }
+  if (registered.arm.kind === "uniform-facet") {
+    // V1b item 3, "Starts": the second start is the converged field of the constant arm at
+    // alphaHK(facet, T, sigma_inf), the coefficient recomputed here with core's alphaHK.
+    const second = row.constantArmStart;
+    if (second === null || second === undefined || !sameJson(second.arm, v1bConstantArm(registered.facet))) {
+      return "the second start is not the constant arm at alphaHK(facet, T, sigma_inf)";
+    }
+    if (second.solve?.method !== "pcg" || second.solve.start !== "zero" || second.solve.converged !== true) {
+      return "the constant arm's own solve, the second start, is not recorded as converged";
+    }
+  } else if (row.constantArmStart !== null) {
+    return "a constant-arm row records a second start of its own";
+  }
+  const zero = row.solves[0] as V1bSolveRecord;
+  if (row.totals === undefined || row.totals.uptakeHalf !== zero.uptakeHalf || row.totals.inflowHalf !== zero.inflowHalf || row.totals.totalKind !== "capacitance") {
+    return "totals are not the zero-start solve's";
+  }
+  if (!(Math.abs(row.totals.total / capacitanceTotal(zero.uptakeHalf) - 1) <= 1e-12)) return "recorded total does not follow from the recorded uptake";
+  return null;
+}
+
+function v1bRefusedRow(base: ReturnType<typeof v1bBase>, registered: V1bCase, row: V1bRowRecord, refusal: string): V1bTableRow {
+  return {
+    ...base,
+    status: "refused",
+    refusal,
+    solverTotal: null,
+    reference: null,
+    referenceDetail: "",
+    referenceSurface: null,
+    error: null,
+    errorTimesCellsPerRadius: null,
+    filledCellCount: Array.isArray(row.filledCells) ? row.filledCells.length : 0,
+    filledVolumeM3: null,
+    volumeEquivalentRadiusM: null,
+    mark: registered.mark === null ? null : { bound: registered.mark.bound, met: false },
+    control: registered.control === null ? null : { ...registered.control, failsAsRequired: false },
+    probe: null,
+    checks: [],
+    checksPassed: false,
+    solves: [],
+    constantArmStart: null,
+    newtonStepsMax: null,
+    boundaryCells: 0,
+    kinkCells: 0,
+    wallSeconds: Number.isFinite(row.run?.wallSeconds) ? row.run.wallSeconds : Number.NaN,
+    growth: null,
+  };
+}
+
+function v1bBase(
+  registered: V1bCase,
+  grid: HarnessGrid,
+): Pick<V1bTableRow, "id" | "family" | "kind" | "facet" | "heldOut" | "description" | "farField" | "pairingAdmitted" | "totalKind"> {
+  return {
+    id: registered.id,
+    family: registered.family,
+    kind: registered.kind,
+    facet: registered.facet,
+    heldOut: registered.heldOut,
+    description: registered.description,
+    farField: `monopole at ${registered.farField.extentOverRc} R_c`,
+    pairingAdmitted: v1bPairingAdmitted(registered, grid),
+    totalKind: registered.total,
+  };
+}
+
+function solverArraysOf(input: V1bRowInput): SolverArrays {
+  return {
+    volume: arrayOf(input, "volume"),
+    areaR: arrayOf(input, "areaR"),
+    areaZ: arrayOf(input, "areaZ"),
+    diag: arrayOf(input, "diag"),
+    offW: arrayOf(input, "offW"),
+    offE: arrayOf(input, "offE"),
+    offS: arrayOf(input, "offS"),
+    offN: arrayOf(input, "offN"),
+    crystalG: arrayOf(input, "crystalG"),
+    outerG: arrayOf(input, "outerG"),
+    rhs: arrayOf(input, "rhs"),
+    areaFactor: arrayOf(input, "areaFactor"),
+  };
+}
+
+function finiteChecks(id: string, checks: readonly CheckResult[]): void {
+  for (const check of checks) {
+    if (check.value !== null && !Number.isFinite(check.value) && check.passed) {
+      throw new Error(`refusing to assemble: ${id} check ${check.check} has no finite result`);
+    }
+  }
+}
+
+/** The static reference's root as check 10 reads it, with the residual recomputed from the reference's own equation. */
+function staticRootInput(label: string, root: V1bRoot, law: V1bLaw): ReferenceRootInput {
+  const physics = referencePhysics(registeredConditions());
+  return { label, s: root.s, residual: (s: number) => v1bSurfaceResidual(s, root.radiusM, law, physics, AXI_SIGMA_INFINITY) };
+}
+
+/** Score one V1b static row (uniform-facet or a control): identity, checks, reference, error, mark, control, probe. */
+export function scoreV1bSteadyRow(registered: V1bCase, input: V1bRowInput): V1bTableRow {
+  const row = input.row as V1bSteadyRow;
+  const grid = v1bHarnessGrid(registered);
+  const base = v1bBase(registered, grid);
+  const problem = v1bSteadyIdentityProblem(registered, row, grid);
+  if (problem !== null) return v1bRefusedRow(base, registered, row, problem);
+  const uniform = registered.arm.kind === "uniform-facet";
+  checkField(input, grid, uniform ? V1B_FIELD_ARRAY_NAMES : FIELD_ARRAY_NAMES);
+
+  const conditions = registeredConditions();
+  const occupancy = harnessOccupancy(grid, row.filledCells);
+  const physics = harnessPhysics(AXI_TEMP_C, AXI_PRESSURE_PA);
+  const fromZero = arrayOf(input, "uFromZero");
+  const fromSecond = arrayOf(input, uniform ? "uFromConstantArm" : "uFromMinusSigma");
+  // The copy at each published field: A_G, b_G for the uniform-facet arm (its closure solved at the
+  // field), the constant arm's operator for a control.
+  const copyAt = (u: Float64Array): HarnessOperator =>
+    uniform
+      ? harnessOperator(grid, occupancy, physics, registered.arm, registered.outer, AXI_SIGMA_INFINITY, { tempC: AXI_TEMP_C, u })
+      : harnessOperator(grid, occupancy, physics, registered.arm, registered.outer, AXI_SIGMA_INFINITY);
+  const copyZero = copyAt(fromZero);
+  const copySecond = uniform ? copyAt(fromSecond) : copyZero;
+  const solver = solverArraysOf(input);
+  const zeroSolve = row.solves[0] as V1bSolveRecord;
+  const secondSolve = row.solves[1] as V1bSolveRecord;
+  const total = capacitanceTotal(zeroSolve.uptakeHalf);
+
+  const volume = filledVolume(row.filledCells, grid.re, grid.ze);
+  const radius = volumeEquivalentRadius(volume);
+  const law = v1bFacetLaw(registered.facet, conditions);
+  const reference = v1bStaticReference(radius, law, conditions);
+
+  const checks: CheckResult[] = [];
+  for (const check of registered.checks) {
+    switch (check) {
+      case 1:
+        checks.push(check1Geometry(grid, { re: row.grid.re, ze: row.grid.ze }, solver, copyZero));
+        break;
+      case 2:
+        checks.push(check2Matrix(grid, occupancy, solver, copyZero));
+        break;
+      case 3:
+        checks.push(
+          uniform
+            ? check3FacetConvergence([
+                { reported: zeroSolve, u: fromZero, copy: copyZero },
+                { reported: secondSolve, u: fromSecond, copy: copySecond },
+              ])
+            : check3Convergence(copyZero, [
+                { reported: zeroSolve, u: fromZero },
+                { reported: secondSolve, u: fromSecond },
+              ]),
+        );
+        break;
+      case 4:
+        checks.push(check4FarField(grid, occupancy, fromZero, registered.rcM, physics, 2 * zeroSolve.uptakeHalf));
+        break;
+      case 5:
+        checks.push(
+          uniform
+            ? check5FacetStarts({ copy: copyZero, u: fromZero }, { copy: copySecond, u: fromSecond })
+            : check5Starts(copyZero, fromZero, fromSecond),
+        );
+        break;
+      case 7:
+        checks.push(check7AreaFactor(copyZero, solver.areaFactor, false));
+        break;
+      case 10:
+        checks.push(check10References([staticRootInput(`s* at R_eq ${String(radius)} m`, reference.root, law)], null));
+        break;
+      default:
+        throw new Error(`refusing to assemble: ${registered.id} names check ${String(check)}, which a V1b static row cannot compute`);
+    }
+  }
+  finiteChecks(registered.id, checks);
+  const checksPassed = checks.length === registered.checks.length && checks.every((entry) => entry.passed);
+  const converged = row.solves.every((solve) => solve.converged) && (row.constantArmStart === null || row.constantArmStart.solve.converged);
+  const status: AxiRowStatus = converged ? "scored" : "not-converged";
+  const error = total / reference.total - 1;
+  const mark =
+    registered.mark === null
+      ? null
+      : { bound: registered.mark.bound, met: status === "scored" && base.pairingAdmitted && Math.abs(error) <= registered.mark.bound };
+  const control =
+    registered.control === null
+      ? null
+      : { ...registered.control, failsAsRequired: Number.isFinite(error) && Math.abs(error) > registered.control.beyond && registered.mark === null };
+  const newtonSteps = row.solves.filter((solve) => solve.method === "newton").map((solve) => solve.newtonSteps as number);
+  return {
+    ...base,
+    status,
+    refusal: null,
+    solverTotal: total,
+    reference: reference.total,
+    referenceDetail:
+      `sphere of the filled volume, R_eq ${String(radius)} m; s* ${String(reference.surface)} by bisection of ` +
+      `s (1 + (R_eq/X0) alphaHK(${registered.facet}, T, s)) = sigma_inf; total R_eq (sigma_inf - s*) / sigma_inf (${reference.law})`,
+    referenceSurface: { radiusM: radius, surface: reference.surface, alphaHK: reference.alphaHK, b: reference.b, kineticShare: reference.kineticShare },
+    error,
+    errorTimesCellsPerRadius: error * registered.idNumber,
+    filledCellCount: row.filledCells.length,
+    filledVolumeM3: volume,
+    volumeEquivalentRadiusM: radius,
+    mark,
+    control,
+    probe: v1bProbeAgreement(registered, error),
+    checks,
+    checksPassed,
+    solves: row.solves.map((solve) => ({
+      start: solve.start,
+      method: solve.method,
+      converged: solve.converged,
+      failure: solve.failure,
+      newtonSteps: solve.newtonSteps,
+      iterations: solve.iterations,
+      restarts: solve.restarts,
+      relativeScaledResidual: solve.relativeScaledResidual,
+      balance: solve.balance,
+      uptakeErrorBound: solve.uptakeErrorBound,
+    })),
+    constantArmStart:
+      row.constantArmStart === null
+        ? null
+        : {
+            alphaHK: row.constantArmStart.arm.alphaHK,
+            converged: row.constantArmStart.solve.converged,
+            iterations: row.constantArmStart.solve.iterations,
+            relativeScaledResidual: row.constantArmStart.solve.relativeScaledResidual,
+          },
+    newtonStepsMax: newtonSteps.length === 0 ? null : Math.max(...newtonSteps),
+    boundaryCells: row.boundaryCells,
+    kinkCells: row.kinkCells,
+    wallSeconds: row.run.wallSeconds,
+    growth: null,
+  };
+}
+
+function v1bProbeAgreement(registered: V1bCase, error: number | null): AxiTableRow["probe"] {
+  if (registered.probe === null) return null;
+  const value = registered.probe;
+  const difference = error === null ? null : error - value.percent / 100;
+  return {
+    probePercent: value.percent,
+    solverPercent: error === null ? null : 100 * error,
+    difference,
+    toleranceFraction: value.toleranceFraction,
+    within: difference !== null && Math.abs(difference) <= value.toleranceFraction,
+    source: value.source,
+  };
+}
+
+/** Problems with a V1b growing row's own record: start crystal, events, Newton records and final crystal. */
+function v1bGrowthIdentityProblem(registered: V1bCase, row: V1bGrowthRow, grid: HarnessGrid): string | null {
+  const common = v1bCommonIdentityProblem(registered, row, grid);
+  if (common !== null) return common;
+  const expected = nominalCells(registered.body, registered.grid.coreCellsR, registered.grid.coreCellsZ);
+  if (!sameJson(row.startFilledCells, expected)) return "start cells are not the registered body's";
+  const growth = row.growth;
+  if (growth === undefined || growth.endRadiusFactor !== GROWTH_END_FACTOR) return "the end radius is not the registered 1.5 R0";
+  const events = growth.events;
+  if (!Array.isArray(events) || events.length === 0) return "no growth event";
+  for (let index = 0; index < events.length; index++) {
+    const event = events[index] as V1bGrowthEventRecord;
+    const last = index === events.length - 1;
+    if (event.index !== index) return `event ${index} is out of order`;
+    if (!last && (!event.solve.converged || event.reachesTarget)) return `event ${index} continues after it should have ended`;
+    const solve = event.solve;
+    if (
+      !Number.isSafeInteger(solve.newtonSteps) ||
+      !Array.isArray(solve.innerIterations) ||
+      solve.innerIterations.length !== solve.newtonSteps ||
+      !Array.isArray(solve.outerMeasures) ||
+      !Number.isSafeInteger(solve.enclosedVaporCells)
+    ) {
+      return `event ${index} has no Newton record`;
+    }
+  }
+  const final = events[events.length - 1] as V1bGrowthEventRecord;
+  if (growth.status === "reached") {
+    if (!final.solve.converged || !final.reachesTarget || final.completed.length !== 0) return "a reached row's last event does not reach the target";
+    if (growth.timeToTargetS === null || growth.failure !== null) return "a reached row records no time to size";
+  } else if (growth.status === "not-converged") {
+    if (final.solve.converged || final.reachesTarget || growth.timeToTargetS !== null || growth.failure === null) {
+      return "a not-converged row's last event is not its failed solve";
+    }
+  } else {
+    return "growth status is unknown";
+  }
+  if (row.totals?.totalKind !== "time-to-size" || row.totals.total !== growth.timeToTargetS) return "totals are not the growth's time to size";
+  const occupancy = harnessOccupancy(grid, row.startFilledCells);
+  for (const event of events) {
+    for (const [i, j] of event.completed) {
+      const p = i + grid.nr * j;
+      if (!Number.isSafeInteger(i) || !Number.isSafeInteger(j) || i < 0 || j < 0 || i >= grid.nr || j >= grid.nz || occupancy[p] === 1) {
+        return `completion (${String(i)}, ${String(j)}) is not an empty cell`;
+      }
+      occupancy[p] = 1;
+    }
+  }
+  const finalCells: Array<[number, number]> = [];
+  for (let j = 0; j < grid.nz; j++) for (let i = 0; i < grid.nr; i++) if (occupancy[i + grid.nr * j] === 1) finalCells.push([i, j]);
+  if (!sameJson(row.filledCells, finalCells)) return "the final cells are not the start cells plus the completions";
+  return null;
+}
+
+/** Score one V1b growing row: identity, checks 1, 2, 3, 7, 8 and 10, time to 1.5 R0 against the V1b growth reference, compactness. */
+export function scoreV1bGrowthRow(registered: V1bCase, input: V1bRowInput): V1bTableRow {
+  const row = input.row as V1bGrowthRow;
+  const grid = v1bHarnessGrid(registered);
+  const base = v1bBase(registered, grid);
+  const problem = v1bGrowthIdentityProblem(registered, row, grid);
+  if (problem !== null) return v1bRefusedRow(base, registered, row, problem);
+  if (registered.arm.kind !== "uniform-facet") throw new Error(`refusing to assemble: growing row ${registered.id} is not a uniform-facet row`);
+  checkField(input, grid, GROWTH_FIELD_ARRAY_NAMES);
+
+  const conditions = registeredConditions();
+  const physics = harnessPhysics(AXI_TEMP_C, AXI_PRESSURE_PA);
+  const occupancy = harnessOccupancy(grid, row.filledCells);
+  const u = arrayOf(input, "u");
+  const fills = arrayOf(input, "fill");
+  const copy = harnessOperator(grid, occupancy, physics, registered.arm, registered.outer, AXI_SIGMA_INFINITY, { tempC: AXI_TEMP_C, u });
+  const solver = solverArraysOf(input);
+  const growth = row.growth;
+  const events = growth.events;
+  const final = events[events.length - 1] as V1bGrowthEventRecord;
+  const allConverged = events.every((event) => event.solve.converged);
+  const ledgerEvents: LedgerEvent[] = events.map((event) => ({
+    timeS: event.timeS,
+    stepS: event.stepS,
+    uptakeHalf: event.solve.uptakeHalf,
+    converged: event.solve.converged,
+    reachesTarget: event.reachesTarget,
+    completed: event.completed,
+  }));
+  const ledger = harnessLedger(copy, grid, row.startFilledCells, occupancy, fills, ledgerEvents, physics.cIcePerM3);
+
+  // V1b item 5, "Growing": R0 from the start cells, t(1.5 R0) by 64-point Gauss-Legendre in R, and
+  // the second quadrature by substitution in s (check 10).
+  const law = v1bFacetLaw(registered.facet, conditions);
+  const startVolume = filledVolume(row.startFilledCells, grid.re, grid.ze);
+  const startRadiusM = volumeEquivalentRadius(startVolume);
+  const targetRadiusM = GROWTH_END_FACTOR * startRadiusM;
+  const targetVolumeHalf = ((4 / 3) * Math.PI * targetRadiusM ** 3) / 2;
+  const reference = v1bGrowthReference(startRadiusM, targetRadiusM, law, conditions);
+
+  const largest = { outerMeasure: 0, balance: 0, uptakeErrorBound: 0 };
+  for (const event of events) {
+    if (!event.solve.converged) continue;
+    largest.outerMeasure = Math.max(largest.outerMeasure, event.solve.relativeScaledResidual);
+    largest.balance = Math.max(largest.balance, event.solve.balance);
+    largest.uptakeErrorBound = Math.max(largest.uptakeErrorBound, event.solve.uptakeErrorBound);
+  }
+
+  const checks: CheckResult[] = [];
+  for (const check of registered.checks) {
+    switch (check) {
+      case 1:
+        checks.push(check1Geometry(grid, { re: row.grid.re, ze: row.grid.ze }, solver, copy));
+        break;
+      case 2:
+        checks.push(check2Matrix(grid, occupancy, solver, copy));
+        break;
+      case 3: {
+        // The final solve is recomputed from the published field. Every solve is also read from the
+        // row's record (V1b check 3: "A growing row's earlier solves are read from its record"), and
+        // its recorded numbers must meet item 3's bounds themselves: reported converged, outer measure
+        // <= 1e-11, balance <= 1e-9 and a finite one-norm bound. A converged flag alone never passes
+        // a record whose own measures break the outer test (Rule 9). Reading: the record carries the
+        // outer measure as a ratio, so it is tested in the ratio form; the solver's product form can
+        // differ only within an ulp of the bound, and then this test is the stricter one.
+        const recordProblems: string[] = [];
+        let recordFailures = 0;
+        for (const event of events) {
+          const solve = event.solve;
+          const holds =
+            solve.converged === true &&
+            solve.relativeScaledResidual <= V1B_OUTER_LIMIT &&
+            solve.balance <= BALANCE_LIMIT &&
+            Number.isFinite(solve.uptakeErrorBound) &&
+            solve.uptakeErrorBound >= 0;
+          if (holds) continue;
+          recordFailures++;
+          if (recordProblems.length < 5) {
+            recordProblems.push(
+              `event ${String(event.index)}: reported converged ${String(solve.converged)}, outer measure ${String(solve.relativeScaledResidual)}, ` +
+                `balance ${String(solve.balance)}, uptake error bound ${String(solve.uptakeErrorBound)}`,
+            );
+          }
+        }
+        const result = check3FacetConvergence([
+          { reported: { start: `final event ${final.index}`, converged: allConverged, uptakeHalf: final.solve.uptakeHalf }, u, copy },
+        ]);
+        checks.push({
+          ...result,
+          passed: result.passed && recordFailures === 0,
+          detail:
+            `${result.detail}; every event's record tested (${events.length} solve(s): reported converged, outer measure <= ${String(V1B_OUTER_LIMIT)}, ` +
+            `balance <= ${String(BALANCE_LIMIT)}, finite uptake error bound): ` +
+            (recordFailures === 0 ? "all hold" : `${recordFailures} FAIL (${recordProblems.join("; ")})`) +
+            `; limit: only the final solve is recomputed from a published field; the ${events.length - 1} earlier solve(s) are the row's ` +
+            `own report (their fields are not published): largest reported outer measure ${largest.outerMeasure.toExponential(3)}, ` +
+            `balance ${largest.balance.toExponential(3)}, uptake error bound ${largest.uptakeErrorBound.toExponential(3)}`,
+        });
+        break;
+      }
+      case 7:
+        checks.push(check7AreaFactor(copy, solver.areaFactor, false));
+        break;
+      case 8: {
+        const result = check8Growth(copy, occupancy, fills, ledgerEvents, ledger);
+        checks.push({
+          ...result,
+          detail: `${result.detail}; limit: sum(U dt) uses each completed step's reported uptake (earlier events' fields are not published)`,
+        });
+        break;
+      }
+      case 10: {
+        const physicsReference = referencePhysics(conditions);
+        const residualAt = (root: V1bRoot) => (s: number) => v1bSurfaceResidual(s, root.radiusM, law, physicsReference, AXI_SIGMA_INFINITY);
+        const roots: ReferenceRootInput[] = [
+          { label: "s(R0)", s: reference.startRoot.s, residual: residualAt(reference.startRoot) },
+          { label: "s(1.5 R0)", s: reference.targetRoot.s, residual: residualAt(reference.targetRoot) },
+          ...reference.nodeRoots.map((root, index) => ({ label: `s(R) at node ${index}`, s: root.s, residual: residualAt(root) })),
+        ];
+        checks.push(check10References(roots, { timeS: reference.timeS, substitutionTimeS: reference.substitutionTimeS }));
+        break;
+      }
+      default:
+        throw new Error(`refusing to assemble: ${registered.id} names check ${String(check)}, which a V1b growing row cannot compute`);
+    }
+  }
+  finiteChecks(registered.id, checks);
+  const checksPassed = checks.length === registered.checks.length && checks.every((entry) => entry.passed);
+
+  let timeToSizeS: number | null = null;
+  if (growth.status === "reached" && allConverged) {
+    const uptakeHalf = harnessFluxTotals(copy, u).uptake;
+    const massNow = ledger.completedVolumeHalfM3 + ledger.partialVolumeHalfM3;
+    timeToSizeS = final.timeS + (targetVolumeHalf - massNow) / (uptakeHalf / physics.cIcePerM3);
+  }
+  const status: AxiRowStatus = timeToSizeS !== null ? "scored" : "not-converged";
+  const error = timeToSizeS === null ? null : timeToSizeS / reference.timeS - 1;
+  const shape = compactness(occupancy, grid.nr, grid.nz, grid.re, grid.ze);
+  const layerArea = 4 * Math.PI * targetRadiusM * targetRadiusM;
+  const meanPartialFillCells = (2 * ledger.partialVolumeHalfM3) / layerArea / registered.cellSizeM;
+  const converged = events.filter((event) => event.solve.converged);
+  const eventAveragedPartialFillCells =
+    converged.length === 0
+      ? null
+      : converged.reduce((sum, event) => sum + (2 * event.partialVolumeHalfM3) / layerArea / registered.cellSizeM, 0) / converged.length;
+
+  // Each converged event's uptake over the V1b reference sphere's of its completed volume (reported only).
+  let completedHalf = ledger.startVolumeHalfM3;
+  const ratios: number[] = [];
+  const freeSpaceFlux = 4 * Math.PI * physics.diffusivityM2S * physics.cSatPerM3 * AXI_SIGMA_INFINITY;
+  for (const event of events) {
+    if (event.solve.converged) {
+      const sphereRadius = volumeEquivalentRadius(2 * completedHalf);
+      ratios.push((2 * event.solve.uptakeHalf) / (freeSpaceFlux * v1bStaticReference(sphereRadius, law, conditions).total));
+    }
+    for (const [i, j] of event.completed) completedHalf += copy.volume[i + grid.nr * j] as number;
+  }
+  const histogram: Record<string, number> = {};
+  for (const event of events) histogram[String(event.solve.newtonSteps)] = (histogram[String(event.solve.newtonSteps)] ?? 0) + 1;
+  const failedAt = events.find((event) => !event.solve.converged);
+  const mark =
+    registered.mark === null
+      ? null
+      : {
+          bound: registered.mark.bound,
+          met: status === "scored" && base.pairingAdmitted && error !== null && Math.abs(error) <= registered.mark.bound && shape.compact,
+        };
+  return {
+    ...base,
+    status,
+    refusal: null,
+    solverTotal: timeToSizeS,
+    reference: reference.timeS,
+    referenceDetail:
+      `t(1.5 R0) = integral from R0 to 1.5 R0 of dR / (vKin alphaHK(s(R)) s(R)), ${reference.nodes}-point Gauss-Legendre in R, ` +
+      `s(R) by bisection of s (1 + (R/X0) alphaHK(${registered.facet}, T, s)) = sigma_inf; R0 ${String(startRadiusM)} m from the start cells (${reference.law})`,
+    referenceSurface: null,
+    error,
+    errorTimesCellsPerRadius: error === null ? null : error * registered.idNumber,
+    filledCellCount: row.filledCells.length,
+    filledVolumeM3: 2 * ledger.completedVolumeHalfM3,
+    volumeEquivalentRadiusM: volumeEquivalentRadius(2 * ledger.completedVolumeHalfM3),
+    mark,
+    control: null,
+    probe: v1bProbeAgreement(registered, error),
+    checks,
+    checksPassed,
+    solves: [],
+    constantArmStart: null,
+    newtonStepsMax: events.reduce((most, event) => Math.max(most, event.solve.newtonSteps), 0),
+    boundaryCells: row.boundaryCells,
+    kinkCells: row.kinkCells,
+    wallSeconds: row.run.wallSeconds,
+    growth: {
+      status: growth.status,
+      failure: growth.failure,
+      events: events.length,
+      failedAtEvent: failedAt === undefined ? null : failedAt.index,
+      startRadiusM,
+      targetRadiusM,
+      timeToSizeS,
+      reportedTimeToSizeS: growth.timeToTargetS,
+      referenceS: reference.timeS,
+      substitutionReferenceS: reference.substitutionTimeS,
+      startSurface: reference.startRoot.s,
+      targetSurface: reference.targetRoot.s,
+      compactness: shape,
+      meanPartialFillCells,
+      eventAveragedPartialFillCells,
+      eventUptakeRatio: {
+        mean: ratios.length === 0 ? null : ratios.reduce((sum, value) => sum + value, 0) / ratios.length,
+        min: ratios.length === 0 ? null : ratios.reduce((least, value) => Math.min(least, value), Infinity),
+        max: ratios.length === 0 ? null : ratios.reduce((most, value) => Math.max(most, value), -Infinity),
+        events: ratios.length,
+        values: ratios,
+      },
+      ledger,
+      iterations: {
+        total: events.reduce((sum, event) => sum + event.solve.iterations, 0),
+        largestPerEvent: events.reduce((most, event) => Math.max(most, event.solve.iterations), 0),
+        restarts: events.reduce((sum, event) => sum + event.solve.restarts, 0),
+      },
+      newtonSteps: {
+        total: events.reduce((sum, event) => sum + event.solve.newtonSteps, 0),
+        largestPerEvent: events.reduce((most, event) => Math.max(most, event.solve.newtonSteps), 0),
+        histogram,
+      },
+      largestReported: largest,
+    },
+  };
+}
+
+const V1B_FORECAST_READING =
+  "a row counts only when every solve it reports converged (static: both starts and the constant arm's solve; growing: every " +
+  "event, grown to 1.5 R0) and the row is not refused (V1b item 7); bounds inclusive";
+
+function markV1bForecast(forecast: V1bForecast, rows: readonly V1bTableRow[]): AxiForecastMark {
+  const find = (id: string): V1bTableRow | undefined => rows.find((row) => row.id === id);
+  const percent = (row: V1bTableRow | undefined): string =>
+    row === undefined ? "absent" : row.error === null ? `no error (${row.status})` : `${(100 * row.error).toFixed(4)}% (${row.status})`;
+  const rule = forecast.rule;
+  switch (rule.kind) {
+    case "error-within": {
+      const inside = rule.rows.filter((id) => {
+        const row = find(id);
+        return row !== undefined && row.status === "scored" && row.error !== null && Math.abs(row.error) <= rule.bound;
+      }).length;
+      return {
+        id: forecast.id,
+        statement: forecast.statement,
+        outcome: inside === rule.rows.length ? "hit" : "miss",
+        reading: V1B_FORECAST_READING,
+        detail: `${inside} of ${rule.rows.length} inside: ${rule.rows.map((id) => `${id} ${percent(find(id))}`).join("; ")}`,
+      };
+    }
+    case "error-ranges": {
+      const inside = rule.ranges.filter(({ row: id, low, high }) => {
+        const row = find(id);
+        return row !== undefined && row.status === "scored" && row.error !== null && row.error >= low && row.error <= high;
+      }).length;
+      return {
+        id: forecast.id,
+        statement: forecast.statement,
+        outcome: inside === rule.ranges.length ? "hit" : "miss",
+        reading: V1B_FORECAST_READING,
+        detail: `${inside} of ${rule.ranges.length} inside: ${rule.ranges
+          .map(({ row: id, low, high }) => `${id} ${percent(find(id))} against ${(100 * low).toFixed(2)}% to ${(100 * high).toFixed(2)}%`)
+          .join("; ")}`,
+      };
+    }
+    case "newton-steps-within": {
+      const inside = rule.rows.filter((id) => {
+        const row = find(id);
+        return row !== undefined && row.status === "scored" && row.newtonStepsMax !== null && row.newtonStepsMax <= rule.steps;
+      }).length;
+      return {
+        id: forecast.id,
+        statement: forecast.statement,
+        outcome: inside === rule.rows.length ? "hit" : "miss",
+        reading:
+          `${V1B_FORECAST_READING}; a Newton solve meets the outer test within ${rule.steps} steps when it is reported converged ` +
+          "after at most that many Newton steps (the row's largest step count over both starts, or over every event)",
+        detail: `${inside} of ${rule.rows.length} inside: ${rule.rows
+          .map((id) => {
+            const row = find(id);
+            return `${id} ${row === undefined ? "absent" : `largest ${row.newtonStepsMax === null ? "none" : String(row.newtonStepsMax)} steps (${row.status})`}`;
+          })
+          .join("; ")}`,
+      };
+    }
+  }
+}
+
+/** Error times cells per radius of the growing rows at each facet (held-out row included), reported only. */
+function v1bFirstOrderCoefficients(rows: readonly V1bTableRow[], roster: V1bRoster): V1bTable["firstOrderCoefficients"] {
+  const growing = roster.cases.filter((row) => row.kind === "growth");
+  const facets = [...new Set(growing.map((row) => row.facet))];
+  return facets.map((facet) => ({
+    facet,
+    rows: growing
+      .filter((row) => row.facet === facet)
+      .sort((left, right) => left.idNumber - right.idNumber)
+      .map((registered) => {
+        const row = rows.find((entry) => entry.id === registered.id) as V1bTableRow;
+        return { id: registered.id, cells: registered.idNumber, status: row.status, error: row.error, coefficient: row.errorTimesCellsPerRadius };
+      }),
+  }));
+}
+
+/**
+ * The V1b table over a roster: the registered one by default. A unit test may pass a synthetic
+ * roster; the command line has no option to change it. `regression` is check 11's input, read by
+ * main.ts from the --regression directory and the committed V1-V3 row records.
+ */
+export function assembleV1bTable(
+  rows: ReadonlyMap<string, V1bRowInput>,
+  regression: RegressionInput | null,
+  roster: V1bRoster = V1B_ROSTER,
+): V1bTable {
+  const missingRows = roster.cases.filter((row) => !rows.has(row.id)).map((row) => row.id);
+  const strays = [...rows.keys()].filter((id) => !roster.cases.some((row) => row.id === id));
+  if (missingRows.length > 0 || strays.length > 0 || regression === null) {
+    throw new Error(
+      `refusing to assemble the V1b table: ${missingRows.length} registered row(s) missing` +
+        (missingRows.length > 0 ? ` (${missingRows.join(", ")})` : "") +
+        (strays.length > 0 ? `; unregistered rows present (${strays.join(", ")})` : "") +
+        (regression === null ? "; the regression comparison (check 11) is missing" : ""),
+    );
+  }
+  // Check 11: refuse unless all 46 V1-V3 rows are present and reproduce their committed fields.
+  const regressionReading = check11Regression(
+    AXI_CASES.map((row) => row.id),
+    regression,
+  );
+  if (!regressionReading.passed) {
+    throw new Error(
+      `refusing to assemble the V1b table: check 11 does not hold (${regressionReading.equal} of ${regressionReading.registeredRows} ` +
+        `V1-V3 rows reproduce their committed fields): ${regressionReading.problems.slice(0, 5).join("; ")}`,
+    );
+  }
+
+  const scored: V1bTableRow[] = roster.cases.map((registered) => {
+    const input = rows.get(registered.id) as V1bRowInput;
+    return registered.kind === "growth" ? scoreV1bGrowthRow(registered, input) : scoreV1bSteadyRow(registered, input);
+  });
+
+  const agreementRows = scored
+    .filter((row) => row.probe !== null)
+    .map((row) => {
+      const probe = row.probe as NonNullable<AxiTableRow["probe"]>;
+      return { id: row.id, solverPercent: probe.solverPercent, probePercent: probe.probePercent, difference: probe.difference, within: probe.within };
+    });
+
+  const markedRows = scored.filter((row) => row.mark !== null).map((row) => ({ id: row.id, met: (row.mark as { met: boolean }).met, error: row.error }));
+  const rowsFailingChecks = scored.filter((row) => !row.checksPassed).map((row) => row.id);
+  const rowsNotScored = scored.filter((row) => row.status !== "scored").map((row) => row.id);
+  const controls = scored
+    .filter((row) => row.control !== null)
+    .map((row) => ({ id: row.id, error: row.error, failsAsRequired: (row.control as { failsAsRequired: boolean }).failsAsRequired }));
+  const met =
+    scored.length > 0 &&
+    markedRows.length > 0 &&
+    markedRows.every((row) => row.met) &&
+    rowsFailingChecks.length === 0 &&
+    rowsNotScored.length === 0 &&
+    controls.length > 0 &&
+    controls.every((control) => control.failsAsRequired);
+  return {
+    schema: V1B_TABLE_SCHEMA,
+    label: V1B_LABEL,
+    claimBoundary: V1B_CLAIM_BOUNDARY,
+    registeredRows: roster.cases.length,
+    rows: scored,
+    agreement: { rows: agreementRows, allWithin: agreementRows.every((row) => row.within) },
+    regression: regressionReading,
+    verdict: {
+      met,
+      markedRows,
+      rowsFailingChecks,
+      rowsNotScored,
+      controls,
+      controlsExecutedBySuite: V1B_SUITE_CONTROLS,
+      detail:
+        `${markedRows.filter((row) => row.met).length} of ${markedRows.length} marked rows met; ${rowsFailingChecks.length} row(s) failing a check; ` +
+        `${rowsNotScored.length} row(s) not scored; ${controls.filter((control) => control.failsAsRequired).length} of ${controls.length} control rows fail as required; ` +
+        "the module-replacement controls are executed by the suite and read from its receipt",
+    },
+    firstOrderCoefficients: v1bFirstOrderCoefficients(scored, roster),
+    forecasts: roster.forecasts.map((forecast) => markV1bForecast(forecast, scored)),
   };
 }
