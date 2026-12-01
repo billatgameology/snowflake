@@ -1,0 +1,36 @@
+== node v24.13.1, 2026-12-01T05:31Z, review reruns of the prototype (scratch, not project code)
+== skeptic-core.mts
+X0 um 0.14544635808573214 vKin 0.0002074238162479466 D 0.00002 cSat 4.676200991293731e+22 C_ICE 3.1e+28
+D*cSat/(C_ICE*vKin*X0) (should be 1) 1
+X0/(alphaHK h) at alphaHK 1, h 0.35: 0.41556102310209186
+plates g 16 alphaHK 1: h/2-dropped control error 3.1416%
+plates g 16 alphaHK 0.01: h/2-dropped control error 0.8763%
+plates g 160 alphaHK 1: h/2-dropped control error 0.3127%
+plates g 160 alphaHK 0.01: h/2-dropped control error 0.2487%
+sigma0 basal M1 -15 0.025413071516999678 prism 0.0019108359135759855
+V1b basal: s 0.006161995491734045 alphaHK(s) 0.016177035124670038 B=alphaHK R/X0 0.6228509114319236  kinetic share of resistance 0.6162
+V1b prism: s 0.0011715371097266543 alphaHK(s) 0.19572390412566873 B=alphaHK R/X0 7.5357944848483935  kinetic share of resistance 0.1172
+== skeptic-cylinder.mjs
+cyl b/a 2 pa: err -0.0421%  stretch q 1.0828 n 6  profile worst |rel to local sigma| 1.512% at r=16.50  worst |abs|/sigma_inf 6.71e-4
+cyl b/a 2 a1: err -0.0406%  stretch q 1.0828 n 6  profile worst |rel to local sigma| 0.802% at r=16.50  worst |abs|/sigma_inf 6.33e-4
+cyl b/a 2 a0p01: err -0.0089%  stretch q 1.0828 n 6  profile worst |rel to local sigma| 0.010% at r=31.19  worst |abs|/sigma_inf 9.87e-5
+cyl b/a 10 pa: err -0.0766%  stretch q 1.0955 n 28  profile worst |rel to local sigma| 1.477% at r=16.50  worst |abs|/sigma_inf 3.73e-4
+cyl b/a 10 a1: err -0.0758%  stretch q 1.0955 n 28  profile worst |rel to local sigma| 0.767% at r=16.50  worst |abs|/sigma_inf 3.69e-4
+cyl b/a 10 a0p01: err -0.0360%  stretch q 1.0955 n 28  profile worst |rel to local sigma| 0.023% at r=23.50  worst |abs|/sigma_inf 1.72e-4
+== skeptic-v2.mjs
+disc a 20 t/2 1: C/a 0.683163 err -0.916%   check4 q/C-1 0.137% (n 2263, worst point 0.182%)  cells 6716 its 122
+disc a 40 t/2 2: C/a 0.686754 err -0.395% ratio to previous 2.32  check4 q/C-1 0.138% (n 3272, worst point 0.184%)  cells 11960 its 155
+disc a 80 t/2 4: C/a 0.688141 err -0.194% ratio to previous 2.04  check4 q/C-1 0.136% (n 4941, worst point 0.186%)  cells 23837 its 221
+disc a 200 t/2 1: C/a 0.643219 err -0.148%   check4 q/C-1 0.132% (n 9376, worst point 0.179%)  cells 72182 its 429
+oblate 32:8: err vs scaled -0.057%  vs nominal -0.352%  volume ratio 0.9911  check4 q/C-1 0.136% (worst point 0.177%)  cells 10465 its 146 bal 4.6e-10
+prolate 8:32: err vs scaled -0.204%  vs nominal 0.079%  volume ratio 1.0085  check4 q/C-1 0.148% (worst point 0.259%)  cells 10465 its 147 bal 3.4e-9
+oblate 64:16: err vs scaled 0.075%  vs nominal -0.119%  volume ratio 0.9942  check4 q/C-1 0.137% (worst point 0.177%)  cells 20910 its 203 bal -2.4e-9
+prolate 16:64: err vs scaled -0.017%  vs nominal -0.004%  volume ratio 1.0004  check4 q/C-1 0.150% (worst point 0.262%)  cells 20910 its 207 bal -2.0e-8
+oblate 128:32: err vs scaled 0.005%  vs nominal -0.041%  volume ratio 0.9986  check4 q/C-1 0.138% (worst point 0.180%)  cells 48772 its 322 bal 5.8e-9
+prolate 32:128: err vs scaled -0.011%  vs nominal 0.023%  volume ratio 1.0010  check4 q/C-1 0.150% (worst point 0.265%)  cells 48772 its 326 bal -8.3e-9
+sphere 16 PA: err vs Req 0.125%  check4 q/C-1 0.148% (worst point 0.189%)
+== skeptic-split.mjs
+R 16 split 1: C/Req-1 0.1248%  cells 7056 its 123
+R 16 split 2: C/Req-1 0.5138%  cells 13225 its 159
+R 16 split 4: C/Req-1 0.6842%  cells 28900 its 233
+steps 0.3885% then 0.1696%, ratio 2.291

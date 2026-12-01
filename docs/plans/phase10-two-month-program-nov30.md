@@ -136,6 +136,9 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F24 | K4: at least nine of the twelve pairs change by under one point and the block (7, 15) pair does not, so `gateG2.verdict` reads `domain-change-above-one-point`, neither a pass nor a stop | 65% | WP1b | **Hit**: 10 of 12 pairs; block pair -1.32 points; verdict as forecast |
 | F25 | In unit tests on a pit and on grooves one and two layers thick no boundary pixel has negative exchange and none removes vapor without credit | 97% | WP1b unit tests | **Hit**: the identity tests on all four bodies and the per-body fill checks pass in the exact full suites at `c47bf12` and `c3f2512` |
 | F26 | K5, if it runs under that policy at `alphaHK` 0.1 on a ball that stays compact, meets its registered check, time to size within 10% | 65% | K5 under WP3 | open |
+| F27 | The two held-out kinetic spheres, `v1h-20-a0p01` and `v1h-40-a0p01`, are each within 0.5% of their reference | 70% | WP4 | open |
+| F28 | In `v1g-16-a0p1` and `v1g-16-a0p01` the event-averaged uptake over the completed-volume sphere's is 0.99 to 1.01 | 70% | WP4 | open |
+| F29 | The 46 V1–V3 rows take under one core-hour together and none over ten minutes | 90% | WP4 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -195,6 +198,19 @@ registered check as WP3 registers it. It closes as not tested if K5 does not run
 policy at `alphaHK` 0.1, or if the ball does not stay compact, meaning a mean boundary area
 of at most 1.2 times a compact ball's; the probe value behind it covers radius 6 to about 9.2
 in a cavity. If decision 0064 is rejected, F18–F26 close as not tested.
+
+**Marking rules for F8 and F27–F29, fixed 2026-11-30 with the
+[WP4 V1–V3 protocol](#wp4-v1v3-protocol-registered-2026-11-30-before-any-solver-code), before any
+solver code.** They are session 1's. A scratch probe and two reviewers' reruns, committed in
+[`evidence/phase10-axisymmetric-v1/probe/`](../../evidence/phase10-axisymmetric-v1/probe/), already
+ran every V1 row but the two held-out ones, every V2 row and the cylinder rows in one dimension; on
+those the solver is checked against the probe (protocol item 7) and nothing is forecast. F27–F29
+cover only work no scratch run has seen. A forecast hits only when every clause holds on every row
+it names; otherwise it misses, with the count of clauses inside. Bounds are inclusive and errors
+unrounded. F8 is marked at G4 by the protocol's item 6: a V case passes when every marked row is
+within its mark, every item 8 check passes and every control fails, and a row that does not
+converge or is refused leaves it unmet. The probe expects V1 growing to miss its mark at 16 cells;
+if it does, F8 misses, whatever the 32-cell reading of item 6 allows next.
 
 ### Budget and limits
 
@@ -904,7 +920,10 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       shell and parallel plates: 1%. Only then V1b, the same sphere with nucleation-limited
       kinetics from core against the kinetic-sphere solution of WP2: 2%. Each V case names its
       far-field condition and shell radius and is compared only with a reference under the same
-      condition. Check: V1–V3 and V1b table by Dec 18.
+      condition. Check: V1–V3 and V1b table by Dec 18. Status 2026-11-30: the
+      [V1–V3 protocol](#wp4-v1v3-protocol-registered-2026-11-30-before-any-solver-code) is
+      registered below before any solver code; Plan changes lists where it reads or changes this
+      step, V1b's reference among them.
 - [ ] V4 faceted column at -5 C with M1 at cells of 0.4, 0.2, 0.1 and 0.05 µm. Check: length,
       radius and hollow depth at a fixed time; converged if the two finest differ by under 5%.
 - [ ] V5 compact prism at the oracle's cell size against the 3D oracle. Check: mass growth within
@@ -990,6 +1009,119 @@ narrowing in the list above.
 
 **Not covered.** Facet-width dependence of the barrier, surface diffusion as mass transport,
 curvature, and heat (WP6).
+
+#### WP4 V1–V3 protocol (registered 2026-11-30, before any solver code)
+
+The author's scratch design probe, reader 3's boundary-element scripts and two skeptical reviews' reruns are committed in [`evidence/phase10-axisymmetric-v1/probe/`](../../evidence/phase10-axisymmetric-v1/probe/); their numbers are prototype values, not solver results. Everything here is numerics verification and development evidence: no validation claim, no test hook. Plan changes ("WP4 V1–V3 protocol registered") lists where this protocol reads or changes WP4's text above.
+
+**1. Package and repository.**
+
+- `solver-axi/src` (`rings`, `grid`, `body`, `kinetics`, `operator`, `pcg`, `steady`, `growth`, `index`) imports only `@vcc/core` and its own files, with no Node import and none of the globals the S6 import audit refuses (check 9). The arms `perfect-absorber` and `constant` are named options, recorded in every result.
+- Harness `verification/axisymmetric/`: `cases`, `shapes`, `references`, `checks`, `table`, and `main`, the only file with I/O. It may import `sphericalAnalytic` from `@vcc/solver-cpu` and, from `verification/known-answer/`, only `references.ts` and `walk-on-spheres.ts`. Neither of those constructs `LKSolver`, and the harness constructs none (its `@vcc/solver-cpu` import also exports `LKSolver`), so it uses no test hook (decision 0063 item 4). WP1's walk settings sit in `reference.ts`, which imports `LKSolver`, so the harness restates them instead of importing them.
+- The walk gains a union of coaxial cylinders (a disc is one; a staircase, its filled layers) with an exact distance and a brute-force test. Only that member and case are added; existing walk tests pass unmodified, and a new test pins bit for bit small walks of each existing body taken before the edit. Walks run in cells: capture 1e-3 cells, 4,000,000 walkers per launch sphere, as in WP1.
+- Tests in `solver-axi/test/`: `grid`, `operator`, `steady`, `growth`, `harness`, `negative-controls` (module replacement, own file as in WP1b), `import-boundary`.
+- One commit makes the root changes, before any check that hashes them:
+  - the workspace, `solver-axi/package.json` (depending only on `@vcc/core`) and `solver-axi/.gitattributes` holding `package.json -text`, like the other five workspaces; the root `.gitattributes` is untouched (Phase 8 froze an earlier version at `ae69530`; the evidence-integrity and scope-overlay tests read the live file);
+  - `package-lock.json`, accepted only if its diff adds the workspace name, the `node_modules/@vcc/solver-axi` link and the `solver-axi` entry, and nothing else;
+  - `tsconfig.json` gains the `solver-axi` globs and `verification/**/*.ts`, newly checking `main.ts`, `run-roster.ts` and `resume-proof.ts` of `verification/known-answer/` (the other eight are checked through solver-cpu tests; scratch checks at `a3ec54d` found no diagnostic);
+  - `vitest.config.ts` gains `solver-axi/test/**/*.test.ts`, and `runner/test/suite-integrity.test.ts` exactly one `REGISTERED_SUITES` row with that glob and floor 7, the file count then, and nothing else;
+  - `AGENTS.md` alone gains a `solver-axi/` row (`CLAUDE.md` links to it).
+- Not edited: the `typecheck` script and `core/src/libbrecht.ts` (`d18d3086…`).
+- Of the tests reading those files live, only suite integrity (changed as stated) and the S6 import audits (`phase10-c0v-s6-aggregate`, `-radial`) depend on what changes. The audits need root `package.json`, `package-lock.json` and `tsconfig.json` (with the unchanged `tsconfig.base.json`) and every workspace manifest equal to HEAD, so they fail until the commit lands; they do not read `vitest.config.ts` or `AGENTS.md`. Afterwards evidence integrity, both audits, the Phase 9 rehash and Rule 7 pass unmodified; if one fails, work stops for the maker.
+- Rows go to the ignored `out/phase10-axisymmetric/`; table, rows, references, probe, review and results page to `evidence/phase10-axisymmetric-v1/`, pinned by hand in `evidence/MANIFEST.json`.
+
+**2. Discretization.** SI units; `D = diffusivity(P)`, `c_sat = cSat(T)`, `X0 = kineticLength(T, P)`, `vKin` and `C_ICE` from core.
+
+- *Grid.* Half plane `0 <= r <= R_out`, `0 <= z <= Z_out`. Uniform cells `h` cover the crystal plus `max(4, ceil(R_c/2h))` cells each way (`R_c` the largest semi-axis, or the end radius in growth); then the fewest cells at ratio 1.1 reach the outer extent, the ratio lowered so the last edge lands on it. V1 and V2 extend to `200 R_c`.
+- *Geometry, exact.* Cell volume `pi (r[i+1]^2 - r[i]^2) dz[j]`, radial face `2 pi r[i] dz[j]`, axial face `pi (r[i+1]^2 - r[i]^2)`; centres at interval midpoints.
+- *Transport.* `G = D A / delta`, `delta` between centres; flux `c_sat G (sigma_P - sigma_N)`. The axis and `z = 0` are no-flux.
+- *Crystal.* Core cells whose centre lies in the nominal body. A crystal face of empty cell `P` has `G_c = D A / (h/2 + F X0 / alphaHK)`, or `D A / (h/2)` for the absorber; uptake `c_sat G_c sigma_P`.
+- *Area factor* (design note). `F = |n_r| + |n_z|`, `n` the unit vector to `P` from the centroid of the filled cells among the 29 within `di^2 + dj^2 <= 9`, occupancy mirrored at the axis, the mirror plane and no-flux faces; `F = 1` if the centroid is `P`. No facet override (V4). Chosen as the best of four windows on the V1 rows at 8 to 32 cells, it is in-sample there; the held-out rows, V1b and V4 test it out of sample.
+- *Outer faces.* Monopole, `du/dn = -(u/rho)(rho_hat . n)`: `G = D A / (delta_b + rho_f^2/R_out)` on the side (`Z_out` on top), `rho_f` from the body centre to the face midpoint, `delta_b` half a cell. Dirichlet `G = D A / delta_b` (a source plane is a Dirichlet top); no-flux `G = 0`.
+- *Matrix.* Each face's conductance enters its two rows with opposite signs, and every vapor region touches a positive crystal or outer conductance: a symmetric, irreducibly diagonally dominant M-matrix, so positive definite. The unknown is `u = sigma - sigma_inf` (probe balance 4e-11; `sigma` gave 1.2e-8), right side `-G_c sigma_inf` at crystal faces.
+
+**3. Solver.** Conjugate gradients (weights `stepLength`, `directionWeight`) with IC(0) in natural order, from `u = 0` (static) or the previous field (growth). Converged when, recomputed with the harness's own copy of item 2, `||b - A u||_2 <= 1e-12 ||b||_2` and `|inflow - uptake| <= 1e-9 uptake`. At 20,000 iterations the solve ends in a named failure; tolerances never change.
+
+*Growth*, as in the design note: a boundary cell's fill `f` rises at `U_P / (C_ICE V_P)`; a step ends exactly at the earliest completion; cells with `f >= 1 - 1e-12` complete together, each booking its unsupplied `(1 - f) V` as a rounding credit; faces, factors and operator are rebuilt and the field re-solved warm. No fill passes one; holes are not filled.
+
+**4. Roster.** -15 C, 101325 Pa, `sigma_inf` 0.01 (`X0` 0.14545 µm); V2 and V3 at `h` 0.35 µm; item 2's grid unless stated. In ids, `n` counts cells on the (short) radius; arms are `pa`, `a1`, `a0p1`, `a0p01`.
+
+- *V1 static* (`v1s-<n>-<arm>`): 5.6 µm sphere at `h` 0.7, 0.35, 0.175 µm (8, 16, 32 cells per radius); absorber and `alphaHK` 1, 0.1, 0.01. All V1 rows but the box: monopole at `200 R_c`.
+- *V1 held out* (`v1h-<n>-a0p01`): the same sphere at 20 and 40 cells, `alphaHK` 0.01.
+- *V1 growing* (`v1g-<n>-<arm>`): 8, 16, 32 cells grown to 1.5 × start radius, grid sized for the end; 0.1 and 0.01, and 1 at 16 cells as a diagnostic.
+- *V1 checks* (`v1r-2`, `v1r-4`, `v1c-box20`): the 16-cell absorber with cells split 2×2 and 4×4; a Dirichlet box at `20 R_c`.
+- *V2* (`v2o-<n>`, `v2p-<n>`, `v2d-<t/a>-<a>`): absorbers with a monopole at 200 long semi-axes: 4:1 oblate and prolate spheroids, short semi-axis 8, 16, 32; discs at `t/a` 0.1 with `a` 20, 40, 80 (`t/2` 1, 2, 4) and at `t/a` 0.01 with `a` 200.
+- *V3 cylinder* (`v3c-<b/a>-<arm>`): `a` 16, `b/a` 2 and 10; absorber and `alphaHK` 1, 0.01. r: core 24, stretched to `b`, Dirichlet there; z: 4 cells, top no-flux.
+- *V3 plates* (`v3p-<g>-<arm>`): ice below `z` 4, gap `g` 16 and 160, same arms. z: core 12, stretched to `4 + g`, source plane there; r: 4 cells, side no-flux.
+
+Admitted pairs: monopole at `200 R_c` or more with free space (exact for a centred sphere, else within about `(R_c/R_out)^2 = 2.5e-5`); Dirichlet at `b` with the shell formula at that `b`; source plane at `g` with the plate formula at that `g`. The table refuses any other pairing for a mark, the box's included.
+
+**5. References and totals.** The table recomputes volumes from each row's filled-cell list, so no reference reads the solver's report.
+
+- *Totals.* V1, V2: twice the half-plane uptake, as capacitance `total / (4 pi D c_sat sigma_inf)`. V3: half-plane uptake over `Z_out` (cylinder, per length) or `pi R_out^2` (plates, per area).
+- *Sphere.* The sphere of the filled volume via `sphericalAnalytic`, `farRadiusM` infinite; an absorber's capacitance is its radius.
+- *Representation and transport.* Against a volume-equivalent body the error nets two opposite terms: in a scratch boundary-element calculation the 16-cell staircase sphere is 0.87% above its volume-equivalent sphere and the grid 0.74% below the staircase; spheroid staircases at 8 and 16 cells are 0.33% to 0.57% high. Each V1 and V2 absorber row therefore also reports the walk on its own staircase; solver over that walk, minus one, is its transport error, shown at 16 cells beside the split rows' extrapolation at their observed order (rerun +0.82%; first-order Richardson +0.86%). Discs are exactly representable.
+- *Growing.* `t(R) = [(R^2 - R0^2)/2 + (X0/alphaHK)(R - R0)]/(X0 vKin sigma_inf)`, matched by a test to `sphericalAnalytic`'s velocity integrated by RK4 within 1e-10. `R0` is the start volume-equivalent radius; the solver's radius is mass-equivalent (completed volume plus `sum(f V)`), read at `1.5 R0`, interpolated inside the step.
+- *Spheroids.* The nominal spheroid scaled to the filled volume (`spheroidCapacitance`).
+- *Discs* (exact finite cylinders): `C/a` 0.6894760 at `t/a` 0.1 and 0.6441727 at 0.01, transcribed on 2026-11-30 with the Rule 12 check from Paffuti, arXiv 1801.08202v1, Table 1, p. 14, column `C/a` (`x = L/a` with `L` the full length; Gaussian units, so a sphere's capacitance is its radius) ([record](../../research/1801.08202v1.md)), and matched to 1e-7 by the scratch boundary-element calculation. Before scoring, the free-space walk on each disc, the independent check, must agree within four standard errors (about 0.14% at `t/a` 0.1 and 0.15% at 0.01; capture bias about 1e-4 at `a` 20). A disagreement is diagnosed and recorded first, a walk error fixed and re-run, both reported; unresolved at G4, the discs are unscored and V2 unmet.
+- *V3.* Cylinder per length `2 pi D c_sat sigma_inf / (ln(b/a) + X0/(alphaHK a))`; plates per area `D c_sat sigma_inf / (g + X0/alphaHK)`; absorbers drop the kinetic term.
+
+**6. Marks.** Error = solver total / reference - 1, unrounded; bounds inclusive.
+
+- *V1.* The three `alphaHK` static rows at 16 cells: |error| <= 0.02. Growing at 16 cells (0.1, 0.01): |time-to-size error| <= 0.02, the sphere compact (polar and equatorial extents within 5%, no enclosed vapor cell). "16 cells per radius" is the start sphere's nominal radius.
+- *V2.* `v2o-16`, `v2p-16` and both one-cell-thick discs, `v2d-0p1-20` and `v2d-0p01-200`: |error| <= 0.02.
+- *V3.* All twelve rows: |error| <= 0.01.
+- Other rows are reported only. A case is met when every marked row is, every item 8 check passes and every control fails; a row that does not converge or is refused leaves it unmet.
+- A miss is recorded with its number and cause; nothing is tuned. An implementation error is fixed and re-run, both runs reported. A method miss is recorded with its first-order coefficient (error times cells per radius at 8, 16, 32 cells), non-transferable beyond the measured configuration (Rule 11): for V1 growing, constant kinetics on a compact sphere. V4 and January measure their own. The transport error carried forward is item 5's, never V1's net error.
+- F8 is marked at G4 by these rules. The probe expects V1 growing to miss at 16 cells (+2.49% at 0.1, +3.27% at 0.01); if so, the results page states that V1, hence G4's V1–V3 reading, is unmet and F8 missed, not met with a carried error.
+- *If V1 growing misses at 16 cells* (registered now because the probe expects it): the 32-cell growing rows, `v1g-32-a0p1` and `v1g-32-a0p01`, are read against the same mark and compactness rule. If both meet it and every other V1–V3 mark, check and control is met, V1b may proceed with its marks read at 32 cells per radius, and V4 and V5 measure their own grid error as WP4 registers them; otherwise kinetics in this solver waits for the maker. G4's reading and F8 stay as above.
+
+**7. Probe agreement and forecasts.** The probe or reruns already ran every V1 row but the held-out ones, every V2 row and, in one dimension, the cylinder rows; plates are exact by item 2's arithmetic. There the solver must match the scratch value within 0.1 percentage points (plates 1e-6), an implementation check, not a forecast; a larger difference is diagnosed before the table is read, both values reported. The probe's grids keep the ratio 1.1 and overshoot `200 R_c`; re-solved on item 2's grid its values move by at most 0.022 points. Staircase walks at 8 and 16 cells match the boundary-element values within four standard errors.
+
+Forecasts cover only what no scratch run has seen. One hits only when every clause holds on every row it names; otherwise it misses, with the count of clauses inside.
+
+| # | Forecast | Conf. | Basis |
+|---|---|---|---|
+| F27 | `v1h-20-a0p01` and `v1h-40-a0p01` each within 0.5% | 70% | in-sample at 0.01, 8 to 32 cells: −0.118% to +0.171% |
+| F28 | In `v1g-16-a0p1` and `v1g-16-a0p01`, event-averaged uptake over the completed-volume sphere's is 0.99 to 1.01 | 70% | static kinetic rows at 16 cells within 0.16%; probe partial fill 0.30, 0.32 cell |
+| F29 | The 46 rows take under one core-hour together, none over ten minutes | 90% | slowest probe row 54 s |
+
+**8. Checks and controls.** Checks are recomputed from public state, and the table refuses to assemble while any registered row, reference or check result is missing (lesson B2, as in WP1b). *Independent* checks bypass item 2's text; the rest use the harness's cell-loop copy of it, which catches coding errors but shares this reading, so they back no transport claim (Rule 9).
+
+1. Volumes sum to `pi R_out^2 Z_out` and face areas match item 2, to 1e-12 relative.
+2. The matrix is exactly symmetric with item 2's signs and row sums; no conductance crosses the axis or mirror plane.
+3. Item 3's bounds hold; reported and recomputed uptake agree to 1e-10 relative.
+4. *Independent.* On V1 static and V2 rows a least-squares fit of `-u = q/rho` at centres 20 to 100 `R_c` out gives `4 pi D c_sat q` within 1% of the total (reruns +0.13% to +0.15%).
+5. Solves from `u = 0` and `u = -sigma_inf` agree in uptake to 1e-9 relative.
+6. *Independent.* On V3 every centre matches the exact profile within `1e-6 sigma_inf` (plates) or `0.005 sigma_inf` (cylinder), absolute. The cylinder rerun's worst is `6.7e-4 sigma_inf`, though 1.5% relative at the first vapor cell (an `O(h/a)` closure effect). A uniform field is never evidence of transport.
+7. `1 <= F <= sqrt(2)`, `F = 1` on V3, and the copied window rule reproduces `F`.
+8. In growth, completed volume plus `sum(f V)` minus credits equals start volume plus `sum(U dt)/C_ICE` to 1e-12 of the start volume, credits reported; no `f` exceeds one; event times increase. Each growing row reports its mean partial fill and each event's uptake over the completed-volume sphere's (F28).
+9. The import-boundary test runs the S6 audit `phase10C0VS6ImportClosure` unchanged on `solver-axi/src/index.ts` and asserts on its result: the closure stays within `solver-axi/src` and `core/src`, and its report lists no external package, builtin module or test-hook name (the audit reports these without throwing); the audit itself throws on `process`, `globalThis`, `require`, `Reflect` and `Function`. Rule 14A: a stray Node or `solver-cpu` import would break "depends only on core", and nothing checks `solver-axi` today.
+
+Each negative control is executed (lesson B1) and must fail, showing its check can (AGENTS.md Rules 6 and 9):
+
+- Planar areas (no `2 pi r`): the 16-cell V1 absorber beyond 2%.
+- `F` fixed at one: V1 at 0.01, 16 cells, beyond 2% (probe +18.5%).
+- `h/2` dropped from the closure: plates at `g` 16, `alphaHK` 1, beyond 1% (`0.5/15.92` = +3.14%); valid there only (+0.88% at `g` 16 with 0.01, +0.31% at `g` 160 with 1).
+- The Dirichlet box at `20 R_c`: beyond 2% against free space (probe +4.97%), and refused for a mark.
+- An operator omitting one crystal face of each kink cell fails check 3.
+
+**9. Costs and limits.** Estimate from the scratch prototype, not a measurement and not transferable (Rule 11): the 46 rows under one core-hour, the eleven walks (nine staircases, two discs) under one more. Before the other rows start, each row's time is estimated from the solver's measured cost on the vertical slice, and a row expected to come near an hour is staged first (the one-hour rule, Plan changes 2026-11-30). Rows run one after another; none is expected near an hour, so no resume code; a killed row is re-run. The results page records host, Node version, each row's wall time and the exact commands.
+
+V1b follows once V1–V3 are met, or under item 6's 32-cell reading (decision 0063 item 3; WP4's "Only then V1b"), under its own registration: the same spheres, one core facet law on every crystal face (arm `uniform-facet`; M1 basal, then prism), against the heat-free kinetic-sphere equation with core's transport, `s (1 + (R/X0) alphaHK(facet, T, s)) = sigma_inf`, by bisection. WP2's comparator carries heat and Phase 9's diffusivity, so this replaces the plan's wording (Plan changes). At -15 C, 5.6 µm and `sigma_inf` 0.01, kinetics carry 62% of the basal resistance and 12% of the prism's (`skeptic-core.mts`): the prism arm is nearly diffusion-limited, as its registration must say.
+
+**10. Execution.** Order: V1 static as the vertical slice (grid, operator, solver, two arms, a row, the table); V3; V2 with the walks; V1 growing; V1b. The V1–V3 table is committed by Dec 18, WP4's check date, and G4 reads it on Dec 24.
+
+```text
+npx.cmd vitest run solver-axi/test
+npx.cmd vitest run runner/test/suite-integrity.test.ts runner/test/evidence-integrity.test.ts runner/test/phase10-c0v-s6-aggregate.test.ts runner/test/phase10-c0v-s6-radial.test.ts runner/test/phase9-mf-mk2-model.test.ts
+node verification/axisymmetric/main.ts rows --out out/phase10-axisymmetric/rows [--only <prefix>]
+node verification/axisymmetric/main.ts walks --out out/phase10-axisymmetric/references
+node verification/axisymmetric/main.ts table --in out/phase10-axisymmetric/rows --references out/phase10-axisymmetric/references --out out/phase10-axisymmetric/table.json
+npm.cmd test
+```
+
+`rows` and `walks` never overwrite a finished file. Rows, references and table are separate steps, so none supplies both sides of its comparison (Rule 9, as in WP1); the table recomputes every reference, error, mark, forecast and agreement. Exact `npm.cmd test` runs at the stable checkpoint before the results commit (Rule 6); one non-author review follows before G4. The probe folder holds byte for byte, as labelled scratch prototypes, the author's eight scripts and reader 3's three boundary-element scripts (`reader3-*`) with `probe-output.txt` (sha256 `c83b37fa…`; its line 143, a timing line, comes from a command not kept, and its numbers repeat line 142), and the reviews' four with `review-reruns-output.txt` (`9f08cd8b…`). None uses `Math.random` or a Rule 7 name: checked on all seventeen with the lint's matcher, since `lint:rule7` itself skips `.mts` and `.txt`. They are pinned in the protocol commit, which runs `lint:rule7` and evidence integrity.
 
 ### WP5 — Resolved science on the axisymmetric solver (Dec 28 to Jan 22)
 
@@ -1082,6 +1214,17 @@ experiment did. A comparison that fails is dropped by name, not approximated.
   physical question on a grid that resolves the kinetic length and has no hole-fill rule.
 - **GPU port now, and a new 3D continuum solver (considered at planning, not started).** Reasons in
   decision 0063, Alternatives considered.
+- **Two closures for the growing sphere's lag, and three area-factor windows (WP4 design probe,
+  2026-11-30, before registration).** In the probe the growing sphere reaches 1.5 times its radius
+  late, by about 0.40 (`alphaHK` 0.1) and 0.52 (0.01) divided by the cells per radius: the
+  completed body trails the deposited mass by about a third of a cell. A closure whose distance
+  moves with the cell's fill read +1.4% and +2.8% at 16 cells, and a closure applied at the cell
+  centre +0.8% and +2.6%, with +2.6% on a static row. Neither meets 2% at both coefficients, so
+  neither was adopted; a lag correction would need its own registered item. For the area factor's
+  normal, centroid windows of radius 2 and 4 and a Youngs-type gradient of radius 1 were compared
+  with the radius-3 centroid window on the V1 static rows: largest errors 0.354%, 1.222% and
+  1.911% against 0.228%. The radius-3 window is registered, which makes those rows in-sample for
+  it ([probe](../../evidence/phase10-axisymmetric-v1/probe/)).
 
 Append as work proceeds.
 
@@ -1334,6 +1477,60 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   it still carries K5, the first growth test of the balance policy, and the rough-site repair,
   and its decision record is drafted for the maker before any stepping code. G3 is reported on
   its date, or with a dated record of why it has none.
+- **2026-11-30, WP4 V1–V3 protocol registered (the agent's).** The
+  [protocol](#wp4-v1v3-protocol-registered-2026-11-30-before-any-solver-code) was drafted by one
+  agent from three read-only maps, challenged by two read-only skeptics who saw the draft but not
+  the maps or the author's reasoning (a numerical one on Claude Opus 5.5, the author's model, and a
+  rules one on Claude Sonnet 5.5), and revised. A fact check then traced 38 of its numbers to the
+  probe outputs or reran them (34 confirmed, none wrong; three ambiguous wordings and one
+  untraceable output line are corrected or labelled in the text), checked 39 statements about the
+  repository and this plan (one wrong, a Phase 8 pin on the root `.gitattributes` that no longer
+  exists, corrected), and transcribed the two disc values from the paper with the Rule 12 check
+  ([record](../../research/1801.08202v1.md); PDF 1,430,801 bytes, sha256 `26032d0f…`, in the
+  ignored `research/`). The probe, reader 3's scripts and the reruns are committed as evidence.
+  Where the protocol reads or changes WP4's text:
+  - *V1b's reference.* WP4 named "the kinetic-sphere solution of WP2". WP2's comparator carries
+    heat conduction and Phase 9's diffusivity, so V1b is compared with the heat-free kinetic-sphere
+    equation with core's transport, under its own registration.
+  - *Same far field.* A monopole condition at 200 or more crystal radii is admitted as free space:
+    exactly for a centred sphere, and within about `(R_c/R_out)^2 = 2.5e-5` for V2's spheroids and
+    discs. This replaces WP4's "compared only with a reference under the same condition" for those
+    bodies. A Dirichlet shell and a source plane are compared only with the formula at their own
+    radius or distance, so the solver also carries Dirichlet, source-plane and no-flux outer faces,
+    for V3 and the 20-radius box control.
+  - *Marks.* V1's 2% applies to the three constant-`alphaHK` static rows and to growth at
+    `alphaHK` 0.1 and 0.01 at 16 cells (time to 1.5 times the radius, on a compact sphere); growth
+    at `alphaHK` 1 is reported only. V2's thin disk is read as solid cylinders of `t/a` 0.1 and
+    0.01 against the paper's tabulated values; the 2% mark applies to the spheroids at a short
+    semi-axis of 16 cells and to the two one-cell-thick discs.
+  - *V1 growing, and what follows a miss.* The probe reads the growing sphere +2.49% (`alphaHK`
+    0.1) and +3.27% (0.01) slow at 16 cells, a lag that falls as one over the cells per radius
+    (Tried and rejected). The 16-cell mark is not changed after the probe: if the solver agrees, V1
+    and G4's V1–V3 reading are unmet and F8 misses. WP4's "Only then V1b" would then stop kinetics
+    in this solver, and with it V4, V5 and WP5, on a first-order resolution error. So, before any
+    code: the 32-cell growing rows are then read against the same mark, and if both meet it with
+    every other mark, check and control, V1b may proceed with its marks read at 32 cells per
+    radius, while V4 and V5 measure their own grid error as registered; otherwise kinetics waits
+    for the maker. This reads decision 0063's "closed-form transport checks pass before any
+    Libbrecht kinetics run in it" at the resolution of use. The maker may overrule it.
+  - *Stepping and mass.* The design note's "within rounding of that time" is read as
+    `f >= 1 - 1e-12`, each completing cell booking its unsupplied `(1 - f) V` as a reported
+    rounding credit. WP4's "mass conserved to rounding" is read as check 8, the ice ledger to 1e-12
+    of the start volume; the field's inflow and uptake agree to 1e-9 as a convergence test.
+  - *Area factor.* The design note's "local fit to the interface" is the direction from the
+    centroid of the filled cells in a 29-cell window, chosen on the V1 static rows (Tried and
+    rejected); the facet clause, a factor of one on a facet, waits for V4.
+  - *The walk.* WP4 adds a coaxial-cylinder body to `verification/known-answer/walk-on-spheres.ts`,
+    WP1's harness file; a new test pins the existing bodies' walks bit for bit.
+  - *Dates and run length.* The V1–V3 table is committed by Dec 18, WP4's check date, and G4
+    reads it on Dec 24; V1b takes its date when it is registered. Each row's time is estimated from
+    the solver's measured cost on the vertical slice before the other rows start (the one-hour rule
+    above).
+  - *Open choices,* settled as the author recommended: the expected miss is recorded with its
+    coefficient; the radius-3 window stays for V1–V3; the perfect absorber is a named arm; growth
+    at `alphaHK` 1 is a diagnostic; `verification/**/*.ts` joins the root typecheck; all nine
+    absorber staircases get walks; the held-out rows are at `alphaHK` 0.01 only; V1b's reference is
+    the heat-free equation; the seventeen probe files are kept.
 
 ## Open questions
 
@@ -1366,6 +1563,10 @@ For the maker:
   central-filling plan's executor, and the kickoff brief keeps this program's sessions out of
   that checkout, so the endpoint table and the decision 0061 preservation wait for that
   executor, or for the maker to hand them to this program.
+- WP4 (registered 2026-11-30): if V1 growing misses its 2% mark at 16 cells, as the probe
+  expects, the protocol reads the 32-cell growing rows before letting kinetics run in the
+  axisymmetric solver (Plan changes). Keep that reading, or hold all kinetics there for the maker
+  after such a miss?
 
 For the next session:
 

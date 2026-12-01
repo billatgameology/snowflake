@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 1650,
- "totalBytes": 333496692,
+ "fileCount": 1667,
+ "totalBytes": 333563771,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -6605,6 +6605,74 @@
   "phase10-kinetic-sphere-v1/figure-ratio-300s.svg": {
    "bytes": 9369,
    "sha256": "01476bef7e3107b8b7680f67fc0f4dd4051029173300886d57a77c0414531943"
+  },
+  "phase10-axisymmetric-v1/probe/axiproto.mjs": {
+   "bytes": 10597,
+   "sha256": "e43888bfc7b9b71262a6e11d8882764b2ad57c56cfd092a549a76c85341f327c"
+  },
+  "phase10-axisymmetric-v1/probe/static-sphere.mjs": {
+   "bytes": 2181,
+   "sha256": "ed35d51a2a60dc3b2fe9c1fd8e93dd80f69caf038d21fbd9d5222ac511982928"
+  },
+  "phase10-axisymmetric-v1/probe/growing-sphere.mjs": {
+   "bytes": 4830,
+   "sha256": "425fce9767fd6d8e1eb2de18ad03b38127bc5e0b3cc93eab098021c59476c8f8"
+  },
+  "phase10-axisymmetric-v1/probe/probe-misc.mjs": {
+   "bytes": 2921,
+   "sha256": "f29126a4e13e3d3d6b5340fe3be2c6c8adb07161925575e1a43a2a543cf87e61"
+  },
+  "phase10-axisymmetric-v1/probe/probe-controls.mjs": {
+   "bytes": 1692,
+   "sha256": "cecddf1a9a77e254cea2326cd354bd6ef62670848041c687291c48b7fe180e95"
+  },
+  "phase10-axisymmetric-v1/probe/probe-balance.mjs": {
+   "bytes": 1403,
+   "sha256": "32c2ebe400d7c47e8569abfc68991eec8a729887632f7a2aead23d2310f718a1"
+  },
+  "phase10-axisymmetric-v1/probe/probe-balance-u.mjs": {
+   "bytes": 1876,
+   "sha256": "87e5111e7d93e9d81ede605f759467504be94d63c3f4180467cdd74d09be6308"
+  },
+  "phase10-axisymmetric-v1/probe/bem-sphere-staircase.mjs": {
+   "bytes": 2032,
+   "sha256": "6a7503996500ce95935ed0b3d8e279080a51b10ea741cd9c47974018339dff24"
+  },
+  "phase10-axisymmetric-v1/probe/reader3-bem-lib.mjs": {
+   "bytes": 9639,
+   "sha256": "0afb17f539e1a4c3635ab4c578ba1e6dc627b682002befb6cf284c72ddf86578"
+  },
+  "phase10-axisymmetric-v1/probe/reader3-staircase.mjs": {
+   "bytes": 2813,
+   "sha256": "8052a0d9fa72d51070f1660997d79b9cab52b403f1ed9074f4e34482709691c5"
+  },
+  "phase10-axisymmetric-v1/probe/reader3-paffuti.mjs": {
+   "bytes": 1401,
+   "sha256": "bfcf7ae6855bee0df6110756217c2c0e7f1fab51ba1471acb4d8db93d61e2073"
+  },
+  "phase10-axisymmetric-v1/probe/probe-output.txt": {
+   "bytes": 11544,
+   "sha256": "c83b37faae2ef288e7e44849bb36d923dd1c888230533b156d9893db072c47f1"
+  },
+  "phase10-axisymmetric-v1/probe/skeptic-core.mts": {
+   "bytes": 1681,
+   "sha256": "392838a7e423a58396239cb8cee5bbf240313b59de7ee7fc2e3469ddb7cf2d15"
+  },
+  "phase10-axisymmetric-v1/probe/skeptic-cylinder.mjs": {
+   "bytes": 3596,
+   "sha256": "07aad1ce2d88f36e87c818f019de7304b7f2535c04eb7ad8d7f19a5b992a1405"
+  },
+  "phase10-axisymmetric-v1/probe/skeptic-v2.mjs": {
+   "bytes": 3774,
+   "sha256": "244f8e421faa1cf84437ae89a2b258d6e524ecfda1ee2d7ddbcdc5d51934d8f3"
+  },
+  "phase10-axisymmetric-v1/probe/skeptic-split.mjs": {
+   "bytes": 1652,
+   "sha256": "47e649f75284ea1164a6d9d2ec78513575e3c4f63a242d3482d7874c5e98a171"
+  },
+  "phase10-axisymmetric-v1/probe/review-reruns-output.txt": {
+   "bytes": 3447,
+   "sha256": "9f08cd8bdb600529369686b5bedbc537e26c7c70dc91b76fcd47d6fe9eb67661"
   }
  }
 }

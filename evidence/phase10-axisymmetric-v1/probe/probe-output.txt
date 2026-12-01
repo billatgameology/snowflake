@@ -1,0 +1,154 @@
+== node v24.13.1, 2026-12-01T04:39Z
+== static-sphere.mjs 1.1 200 0.5 (R = 5.6 um at 8..32 cells per radius; err vs volume-equivalent sphere, free space)
+N=8 grid 65x65 Req/R=1.01791
+  a=pa none: err 0.105% it=101 bal=4.0e-11 16ms
+  a=1 none: err 0.492% it=101 bal=4.2e-11 8ms
+  a=1 youngs:1: err 0.014% it=101 bal=4.3e-11 7ms
+  a=1 centroid:2: err -0.022% it=101 bal=4.1e-11 7ms
+  a=1 centroid:3: err -0.021% it=101 bal=4.1e-11 7ms
+  a=1 centroid:4: err -0.065% it=101 bal=4.2e-11 8ms
+  a=0.1 none: err 4.011% it=102 bal=5.1e-11 8ms
+  a=0.1 youngs:1: err 0.038% it=102 bal=5.2e-11 6ms
+  a=0.1 centroid:2: err -0.224% it=102 bal=5.2e-11 7ms
+  a=0.1 centroid:3: err -0.228% it=102 bal=5.3e-11 6ms
+  a=0.1 centroid:4: err -0.588% it=102 bal=5.3e-11 6ms
+  a=0.01 none: err 17.455% it=103 bal=1.2e-10 7ms
+  a=0.01 youngs:1: err 0.938% it=103 bal=1.4e-10 6ms
+  a=0.01 centroid:2: err 0.010% it=103 bal=1.5e-10 7ms
+  a=0.01 centroid:3: err 0.021% it=103 bal=1.4e-10 7ms
+  a=0.01 centroid:4: err -1.222% it=103 bal=1.5e-10 6ms
+N=12 grid 75x75 Req/R=0.99476
+  a=pa none: err 0.208% it=113 bal=-9.6e-11 12ms
+  a=1 none: err 0.627% it=113 bal=-9.8e-11 10ms
+  a=1 youngs:1: err 0.128% it=113 bal=-1.0e-10 9ms
+  a=1 centroid:2: err 0.099% it=113 bal=-1.0e-10 10ms
+  a=1 centroid:3: err 0.052% it=113 bal=-1.0e-10 10ms
+  a=1 centroid:4: err 0.046% it=113 bal=-1.0e-10 9ms
+  a=0.1 none: err 4.527% it=115 bal=-1.2e-10 10ms
+  a=0.1 youngs:1: err 0.329% it=115 bal=-1.2e-10 10ms
+  a=0.1 centroid:2: err -0.047% it=115 bal=-1.2e-10 10ms
+  a=0.1 centroid:3: err -0.213% it=115 bal=-1.2e-10 10ms
+  a=0.1 centroid:4: err -0.278% it=115 bal=-1.2e-10 10ms
+  a=0.01 none: err 19.184% it=117 bal=-3.0e-10 10ms
+  a=0.01 youngs:1: err 1.654% it=117 bal=-3.5e-10 10ms
+  a=0.01 centroid:2: err 0.168% it=117 bal=-3.5e-10 10ms
+  a=0.01 centroid:3: err -0.118% it=117 bal=-3.6e-10 10ms
+  a=0.01 centroid:4: err -0.345% it=117 bal=-3.6e-10 10ms
+N=16 grid 84x84 Req/R=1.00490
+  a=pa none: err 0.125% it=123 bal=-3.4e-10 13ms
+  a=1 none: err 0.535% it=124 bal=-3.5e-10 13ms
+  a=1 youngs:1: err 0.051% it=124 bal=-3.5e-10 13ms
+  a=1 centroid:2: err -0.005% it=124 bal=-3.5e-10 13ms
+  a=1 centroid:3: err -0.011% it=124 bal=-3.5e-10 14ms
+  a=1 centroid:4: err -0.021% it=124 bal=-3.5e-10 13ms
+  a=0.1 none: err 4.375% it=126 bal=-4.1e-10 13ms
+  a=0.1 youngs:1: err 0.266% it=126 bal=-4.3e-10 14ms
+  a=0.1 centroid:2: err -0.219% it=126 bal=-4.3e-10 13ms
+  a=0.1 centroid:3: err -0.156% it=126 bal=-4.3e-10 14ms
+  a=0.1 centroid:4: err -0.245% it=122 bal=-4.3e-10 13ms
+  a=0.01 none: err 18.506% it=127 bal=-1.0e-9 13ms
+  a=0.01 youngs:1: err 1.413% it=128 bal=-1.2e-9 14ms
+  a=0.01 centroid:2: err -0.354% it=128 bal=-1.2e-9 14ms
+  a=0.01 centroid:3: err 0.005% it=128 bal=-1.2e-9 13ms
+  a=0.01 centroid:4: err -0.302% it=128 bal=-1.2e-9 14ms
+N=24 grid 100x100 Req/R=0.99815
+  a=pa none: err 0.109% it=142 bal=5.2e-10 22ms
+  a=1 none: err 0.535% it=143 bal=5.3e-10 21ms
+  a=1 youngs:1: err 0.053% it=143 bal=5.3e-10 22ms
+  a=1 centroid:2: err -0.010% it=143 bal=5.4e-10 22ms
+  a=1 centroid:3: err -0.025% it=143 bal=5.4e-10 21ms
+  a=1 centroid:4: err -0.029% it=143 bal=5.4e-10 22ms
+  a=0.1 none: err 4.543% it=146 bal=6.3e-10 22ms
+  a=0.1 youngs:1: err 0.393% it=146 bal=6.5e-10 22ms
+  a=0.1 centroid:2: err -0.174% it=146 bal=6.6e-10 22ms
+  a=0.1 centroid:3: err -0.121% it=146 bal=6.6e-10 22ms
+  a=0.1 centroid:4: err -0.165% it=146 bal=6.6e-10 22ms
+  a=0.01 none: err 19.039% it=152 bal=1.6e-9 23ms
+  a=0.01 youngs:1: err 1.753% it=152 bal=1.8e-9 23ms
+  a=0.01 centroid:2: err -0.307% it=152 bal=1.9e-9 23ms
+  a=0.01 centroid:3: err 0.028% it=152 bal=1.9e-9 22ms
+  a=0.01 centroid:4: err -0.126% it=152 bal=1.9e-9 22ms
+N=32 grid 115x115 Req/R=1.00167
+  a=pa none: err 0.089% it=159 bal=5.2e-10 31ms
+  a=1 none: err 0.512% it=160 bal=5.3e-10 32ms
+  a=1 youngs:1: err 0.042% it=160 bal=5.3e-10 31ms
+  a=1 centroid:2: err -0.030% it=160 bal=5.3e-10 31ms
+  a=1 centroid:3: err -0.031% it=160 bal=5.3e-10 32ms
+  a=1 centroid:4: err -0.049% it=160 bal=5.3e-10 32ms
+  a=0.1 none: err 4.514% it=163 bal=6.3e-10 32ms
+  a=0.1 youngs:1: err 0.445% it=164 bal=6.5e-10 33ms
+  a=0.1 centroid:2: err -0.159% it=164 bal=6.6e-10 32ms
+  a=0.1 centroid:3: err -0.060% it=164 bal=6.6e-10 33ms
+  a=0.1 centroid:4: err -0.172% it=164 bal=6.6e-10 32ms
+  a=0.01 none: err 18.808% it=168 bal=1.6e-9 33ms
+  a=0.01 youngs:1: err 1.911% it=169 bal=1.9e-9 34ms
+  a=0.01 centroid:2: err -0.274% it=169 bal=1.9e-9 33ms
+  a=0.01 centroid:3: err 0.171% it=169 bal=1.9e-9 34ms
+  a=0.01 centroid:4: err -0.194% it=169 bal=1.9e-9 33ms
+== probe-misc.mjs
+(1) relTol 1e-10: its 113 balance -3.89e-10 C 16.098460333
+(1) relTol 1e-12: its 123 balance -3.38e-10 C 16.098460332
+(1) relTol 1e-13: its 128 balance -3.40e-10 C 16.098460332
+(1) relTol 1e-14: its 133 balance -3.40e-10 C 16.098460332
+(2) refine 1: C 8.151791 (vs volume-equivalent sphere 0.105%)  change -  its 101 cells 4225
+(2) refine 2: C 8.216868 (vs volume-equivalent sphere 0.904%)  change 0.7983%  its 123 cells 7056
+(2) refine 4: C 8.244711 (vs volume-equivalent sphere 1.246%)  change 0.3389%  its 158 cells 13225
+(2) refine 8: C 8.256104 (vs volume-equivalent sphere 1.386%)  change 0.1382%  its 232 cells 28900
+(3) disc a=16 half-thickness 1: C/a 0.692209 err vs t/a=1/8 reference -1.120%  its 115 cells 5796
+(3) disc a=32 half-thickness 2: C/a 0.696725 err vs t/a=1/8 reference -0.474%  its 143 cells 9775
+(3) disc a=64 half-thickness 4: C/a 0.698468 err vs t/a=1/8 reference -0.226%  its 195 cells 18870
+(3) disc a=128 half-thickness 8: C/a 0.699155 err vs t/a=1/8 reference -0.127%  its 305 cells 42196
+== probe-controls.mjs
+monopole 200R, PA: 0.12%
+Dirichlet box 20R, PA: 4.97%
+Dirichlet box 200R, PA: 0.57%
+monopole 20R, PA: 0.14%
+closure at the cell centre (d = 0), alphaHK 1: 2.58%
+face closure, alphaHK 1: -0.01%
+== growing-sphere.mjs (R0 cells, x1.5, closure, coefficients, ratio, h um); time-to-size error vs free-space closed form
+R0=8 x1.5 face a=0.1 kin=2.08: err 5.05%  polar/equatorial 1.000 enclosed 0  partial-layer 0.429 cells  events 57 its/event 100 max 123  0.6 s
+R0=8 x1.5 face a=0.01 kin=20.78: err 6.68%  polar/equatorial 1.000 enclosed 0  partial-layer 0.370 cells  events 57 its/event 99 max 124  0.6 s
+R0=8 x1.5 face a=1 kin=0.21: err 3.61%  polar/equatorial 0.909 enclosed 0  partial-layer 0.268 cells  events 57 its/event 100 max 122  0.6 s
+R0=16 x1.5 face a=0.1 kin=4.16: err 2.49%  polar/equatorial 1.000 enclosed 0  partial-layer 0.301 cells  events 243 its/event 120 max 154  5.1 s
+R0=16 x1.5 face a=0.01 kin=41.56: err 3.27%  polar/equatorial 1.000 enclosed 0  partial-layer 0.320 cells  events 241 its/event 120 max 156  5.0 s
+R0=16 x1.5 face a=1 kin=0.42: err 1.14%  polar/equatorial 0.950 enclosed 0  partial-layer 0.600 cells  events 227 its/event 118 max 152  4.7 s
+R0=16 x1.5 fill a=0.1 kin=4.16: err 1.40%  polar/equatorial 1.000 enclosed 0  partial-layer 0.271 cells  events 243 its/event 120 max 154  5.1 s
+R0=16 x1.5 fill a=0.01 kin=41.56: err 2.84%  polar/equatorial 1.000 enclosed 0  partial-layer 0.308 cells  events 241 its/event 120 max 156  5.0 s
+R0=16 x1.5 centre a=0.1 kin=4.16: err 0.77%  polar/equatorial 1.000 enclosed 0  partial-layer 0.282 cells  events 243 its/event 120 max 154  5.1 s
+R0=16 x1.5 centre a=0.01 kin=41.56: err 2.59%  polar/equatorial 1.000 enclosed 0  partial-layer 0.304 cells  events 241 its/event 120 max 157  5.0 s
+R0=32 x1.5 face a=0.01 kin=83.11: err 1.58%  polar/equatorial 1.000 enclosed 0  partial-layer 0.350 cells  events 983 its/event 160 max 227  53.2 s
+R0=32 x1.5 face a=0.1 kin=8.31: err 1.22%  polar/equatorial 1.000 enclosed 0  partial-layer 0.348 cells  events 983 its/event 162 max 220  53.7 s
+== bem-sphere-staircase.mjs (reader 3 BEM on the cell-centre staircase sphere)
+R=8: staircase C 8.26950 (264 panels), Req 8.14325, staircase/Req-1 1.550%
+R=8: staircase C 8.26964 (456 panels), Req 8.14325, staircase/Req-1 1.552%
+R=16: staircase C 16.21850 (528 panels), Req 16.07839, staircase/Req-1 0.871%
+R=16: staircase C 16.21865 (916 panels), Req 16.07839, staircase/Req-1 0.872%
+== reader3-staircase.mjs (4:1 spheroid staircases vs nominal smooth)
+spheroid eq 32 polar 8: smooth 23.50616  staircase 23.56937 (finer mesh 23.56954, panels 480/784)  staircase/smooth-1 0.269%  volume ratio 0.9911  t=0.5s
+spheroid eq 8 polar 32: smooth 15.01565  staircase 15.13347 (finer mesh 15.13358, panels 480/784)  staircase/smooth-1 0.785%  volume ratio 1.0085  t=1.1s
+spheroid eq 64 polar 16: smooth 47.01232  staircase 47.10654 (finer mesh 47.10671, panels 920/1494)  staircase/smooth-1 0.200%  volume ratio 0.9942  t=3.0s
+spheroid eq 16 polar 64: smooth 30.03130  staircase 30.13558 (finer mesh 30.13568, panels 920/1494)  staircase/smooth-1 0.347%  volume ratio 1.0004  t=4.7s
+== probe-balance.mjs (sigma as the unknown)
+sphere 32 extent 200 kinetic 0.01 (115x115): tol 1e-12: its 169 bal 1.9e-9 | tol 1e-13: its 177 bal 1.9e-9 | tol 1e-14: its 185 bal 1.9e-9
+sphere 32 extent 400 kinetic 0.01 (123x123): tol 1e-12: its 174 bal -3.0e-8 | tol 1e-13: its 182 bal -3.0e-8 | tol 1e-14: its 190 bal -3.0e-8
+disc a=200 t/2=1 absorber (386x187): tol 1e-12: its 429 bal -1.2e-8 | tol 1e-13: its 446 bal -1.2e-8 | tol 1e-14: its 464 bal -1.2e-8
+== probe-balance-u.mjs (u = sigma - sigma_inf as the unknown)
+sphere 16 extent 200 kinetic 0.01 u-form (84x84): tol 1e-12: its 125 bal 1.9e-12 C 4.485577317 | tol 1e-14: its 134 bal 1.8e-12 C 4.485577317
+sphere 16 extent 200 absorber u-form (84x84): tol 1e-12: its 116 bal 4.2e-12 C 16.098460332 | tol 1e-14: its 127 bal 2.2e-12 C 16.098460332
+sphere 32 extent 200 kinetic 0.01 u-form (115x115): tol 1e-12: its 166 bal -9.2e-12 C 8.936369273 | tol 1e-14: its 195 bal -9.0e-12 C 8.936369273
+sphere 32 extent 200 absorber u-form (115x115): tol 1e-12: its 149 bal 1.6e-12 C 32.082041063 | tol 1e-14: its 164 bal -8.7e-12 C 32.082041063
+sphere 32 extent 400 kinetic 0.01 u-form (123x123): tol 1e-12: its 172 bal 1.8e-11 C 8.936349353 | tol 1e-14: its 203 bal 1.8e-11 C 8.936349353
+sphere 32 extent 400 absorber u-form (123x123): tol 1e-12: its 154 bal 2.7e-11 C 32.081784330 | tol 1e-14: its 168 bal 2.0e-11 C 32.081784330
+disc a=200 t/2=1 absorber u-form (386x187): tol 1e-12: its 397 bal 1.3e-11 C 128.643759590 | tol 1e-14: its 435 bal 3.9e-11 C 128.643759590
+largest disc u-form: cells 72182 its 397 ms 464
+== reader3-paffuti.mjs (scratch BEM against the Paffuti table values as relayed by a web reader)
+x=1  BEM coarse 0.96394334 fine 0.96394342  Paffuti 0.9639434  BEM/Paffuti-1 = 2.05e-8
+x=0.5  BEM coarse 0.82813656 fine 0.82813666  Paffuti 0.8281367  BEM/Paffuti-1 = -5.14e-8
+x=0.1  BEM coarse 0.68947581 fine 0.68947594  Paffuti 0.689476  BEM/Paffuti-1 = -8.76e-8
+x=0.01  BEM coarse 0.64417254 fine 0.64417269  Paffuti 0.6441727  BEM/Paffuti-1 = -9.70e-9
+x=0.001  BEM coarse 0.63760712 fine 0.63760734  Paffuti 0.6376071  BEM/Paffuti-1 = 3.81e-7
+x=0.0001  BEM coarse 0.63674146 fine 0.63674181  Paffuti 0.6367396  BEM/Paffuti-1 = 3.47e-6
+x=0.125  BEM 0.7000466  over 2/pi 0.09963  Eq71 0.6990772 (BEM/Eq71-1 1.39e-3)  1+ln(2pi) form 0.6988983  Smythe fit 0.70422 (fit/BEM-1 0.0060)
+x=0.0625  BEM 0.6724810  over 2/pi 0.05633  Eq71 0.6722379 (BEM/Eq71-1 3.62e-4)  1+ln(2pi) form 0.6721485  Smythe fit 0.67670 (fit/BEM-1 0.0063)
+x=0.03125  BEM 0.6566733  over 2/pi 0.03150  Eq71 0.6566235 (BEM/Eq71-1 7.57e-5)  1+ln(2pi) form 0.6565788  Smythe fit 0.66044 (fit/BEM-1 0.0057)
+x=0.015625  BEM 0.6477230  over 2/pi 0.01744  Eq71 0.6477190 (BEM/Eq71-1 6.24e-6)  1+ln(2pi) form 0.6476966  Smythe fit 0.65084 (fit/BEM-1 0.0048)
