@@ -8,6 +8,7 @@
     "core",
     "solver-cpu",
     "solver-gpu",
+    "solver-axi",
     "runner",
     "app"
   ],

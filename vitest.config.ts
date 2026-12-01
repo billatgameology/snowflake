@@ -6,6 +6,7 @@ export default defineConfig({
       "core/test/**/*.test.ts",
       "solver-cpu/test/**/*.test.ts",
       "solver-gpu/test/**/*.test.ts",
+      "solver-axi/test/**/*.test.ts",
       "runner/test/**/*.test.ts",
       "app/test/**/*.test.ts",
     ],

@@ -1,0 +1,13 @@
+{
+  "name": "@vcc/solver-axi",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Axisymmetric float64 reference solver in radius and height (decision 0063 item 3). Depends only on core; no Node APIs; never replaces the CPU oracle.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@vcc/core": "*"
+  }
+}

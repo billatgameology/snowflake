@@ -10,6 +10,9 @@
     "solver-cpu/test/**/*.ts",
     "solver-gpu/src/**/*.ts",
     "solver-gpu/test/**/*.ts",
+    "solver-axi/src/**/*.ts",
+    "solver-axi/test/**/*.ts",
+    "verification/**/*.ts",
     "runner/src/**/*.ts",
     "runner/test/**/*.ts",
     "vitest.config.ts"

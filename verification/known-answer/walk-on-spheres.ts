@@ -28,7 +28,15 @@ export type WalkBody =
   | { readonly kind: "spheroid"; readonly equatorial: number; readonly polar: number }
   /** Regular hexagonal prism, corners on the x axis, axis along z. */
   | { readonly kind: "hexPrism"; readonly circumradius: number; readonly halfLength: number }
-  | { readonly kind: "box"; readonly halfX: number; readonly halfY: number; readonly halfZ: number };
+  | { readonly kind: "box"; readonly halfX: number; readonly halfY: number; readonly halfZ: number }
+  /**
+   * Union of solid cylinders coaxial with the z axis, each of `radius` over zMin <= z <= zMax: a
+   * disc is one; a staircase of ring cells is its filled layers (WP4 V1-V3 protocol, item 1).
+   */
+  | {
+      readonly kind: "coaxialCylinders";
+      readonly cylinders: ReadonlyArray<{ readonly radius: number; readonly zMin: number; readonly zMax: number }>;
+    };
 
 export type WalkCavity =
   | { readonly kind: "sphere"; readonly radius: number }
@@ -77,7 +85,8 @@ export function cavityDistance(cavity: WalkCavity, x: number, y: number, z: numb
 
 /**
  * A lower bound on the distance from an exterior point to the body (non-positive inside).
- * Exact for the sphere, the prism and the box. For the spheroid it is (t - 1) * min(semi-axes),
+ * Exact for the sphere, the prism, the box and the union of coaxial cylinders (the distance to a
+ * union is the least distance to its members). For the spheroid it is (t - 1) * min(semi-axes),
  * where the point lies on the spheroid scaled by t: a convex body and its dilate are at least
  * that far apart. A lower bound keeps the walk exact; it only shortens some steps.
  */
@@ -105,6 +114,24 @@ export function bodyDistance(body: WalkBody, x: number, y: number, z: number): n
       const qz = Math.abs(z) - body.halfZ;
       const outside = Math.hypot(Math.max(qx, 0), Math.max(qy, 0), Math.max(qz, 0));
       return outside + Math.min(Math.max(qx, qy, qz), 0);
+    }
+    case "coaxialCylinders": {
+      // Each member's signed distance in the meridian plane: radial excess dr = rho - radius and
+      // axial excess dz; outside it is hypot(max(dr, 0), max(dz, 0)), inside max(dr, dz) < 0.
+      // Every branch is at least max(dr, dz), so a member with max(dr, dz) >= the best so far
+      // cannot lower the minimum and is skipped without changing the result.
+      const rho = Math.hypot(x, y);
+      let nearest = Infinity;
+      for (const cylinder of body.cylinders) {
+        const dr = rho - cylinder.radius;
+        const dz = Math.max(cylinder.zMin - z, z - cylinder.zMax);
+        if (Math.max(dr, dz) >= nearest) continue;
+        let distance: number;
+        if (dr > 0) distance = dz > 0 ? Math.sqrt(dr * dr + dz * dz) : dr;
+        else distance = dz > 0 ? dz : Math.max(dr, dz);
+        if (distance < nearest) nearest = distance;
+      }
+      return nearest;
     }
   }
 }

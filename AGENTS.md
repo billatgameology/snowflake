@@ -60,6 +60,7 @@ records the minimum supported Node version. Current host, mount and readiness fa
 | `evidence/` | Tracked, digest-pinned claim artifacts and gut-check recipes/run records. Every artifact except the two root control manifests must be tracked and pinned in `evidence/MANIFEST.json`. |
 | `app/` | Development instrument and product presentation; solver work stays off the UI thread. |
 | `solver-gpu/` | WebGPU implementation under its own phase/comparison gates; preserve accepted Phase 5 protocols. |
+| `solver-axi/` | Axisymmetric float64 reference solver (decision 0063): imports only `core`; no Node APIs or file I/O; never replaces the CPU oracle. |
 
 Dependency direction is `core` → `solver-cpu` → `runner`; keep the oracle usable in a Web Worker.
 **Never delete the CPU oracle or `GGThreshold`: it is the permanent floor and differential control.**
