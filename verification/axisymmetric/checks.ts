@@ -15,8 +15,34 @@
 // what the solver read. harnessOperator builds a uniform-facet operator at a given field with it.
 // The V1b checks 3, 5, 10 and 11 follow in their own section. Pure module: no Node APIs.
 
-import { C_ICE, alphaHK, cSat, diffusivity, kineticLength, vKin } from "@vcc/core";
+import { C_ICE, alphaHK, cSat, diffusivity, domainCenter, kineticLength, vKin } from "@vcc/core";
 import type { AxiArm, AxiOuter } from "@vcc/solver-axi";
+import {
+  V5_COMPACT_HIGH,
+  V5_COMPACT_LOW,
+  V5_DIV_TOL,
+  V5_END_FACTOR,
+  V5_EXTENT_FACTOR,
+  V5_FLOOR_SLACK,
+  V5_LAYER_LIMIT,
+  V5_MIN_MARGIN_CELLS,
+  V5_NOISE_EPSILON,
+  V5_O1_LIMIT,
+  V5_O2_DIVERGENCE_LIMIT,
+  V5_O2_RESIDUAL_LIMIT,
+  V5_ORACLE_DX_UM,
+  V5_PRESSURE_PA,
+  V5_RELAX_MAX_SWEEPS,
+  V5_RELAX_TOL,
+  V5_RNG_SEED,
+  V5_SEED_RADIUS,
+  V5_SEED_SITES,
+  V5_SEED_THICKNESS,
+  V5_START_TOLERANCE,
+  V5_TOP_UP_LIMIT,
+  type V5CheckId,
+  type V5OracleCase,
+} from "./cases.ts";
 
 export const HARNESS_STRETCH_RATIO = 1.1;
 /**
@@ -1746,4 +1772,736 @@ export function check13CoreMargin(
       `z ${margin.marginZCells} cells (${String(margin.marginZM)} m), against at least ${String(requiredM)} m, ` +
       `${requiredCells} whole cells of ${String(cellSizeM)} m (compared in whole cells)`,
   };
+}
+
+// ---------------------------------------------------------------------------------------------
+// V5 (WP4 V5 protocol, registered 2026-12-01, items 2, 3 and 7): the table's own copy of item 3 and
+// the checks S, O1 to O4 and V5's check 8. The copy reads records and events only and imports nothing
+// from crosscheck.ts or oracle.ts (Rule 9): it is written again from the protocol's text, with its own
+// ring volumes (harnessGrid's edges), its own face test and its own reading rule. Checks 1, 2, 3 and 7
+// on solver-axi rows are V1b's above (V1-V3's on control (b)); check 9 is the import-boundary test.
+// Arithmetic follows the text's written order, left to right, as the producers' copy reads it.
+
+/** A V5 check's result: S, O1 to O4, or V1b item 8's numbered checks. */
+export interface V5CheckResult {
+  readonly check: V5CheckId;
+  readonly passed: boolean;
+  readonly value: number | null;
+  readonly limit: number | null;
+  readonly detail: string;
+}
+
+/** A numbered check's result under its V5 id. */
+export function v5Numbered(check: 1 | 2 | 3 | 7 | 8, checked: CheckResult): V5CheckResult {
+  return { check, passed: checked.passed, value: checked.value, limit: checked.limit, detail: checked.detail };
+}
+
+/** The oracle's cell and one site's volume, (sqrt(3)/2) dx^3 (the table's copy). */
+export const HARNESS_V5_DX_M = V5_ORACLE_DX_UM * 1e-6;
+export const HARNESS_V5_SITE_VOLUME_M3 = (Math.sqrt(3) / 2) * HARNESS_V5_DX_M * HARNESS_V5_DX_M * HARNESS_V5_DX_M;
+
+/** What the table reads of an oracle row's per-update record. */
+export interface HarnessV5Record {
+  readonly index: number;
+  readonly tick: number;
+  readonly simTimeSeconds: number;
+  readonly attachedCount: number;
+  readonly geometricMass: number;
+  readonly fillLedger: number;
+  readonly saturationClippedFill: number;
+  readonly holeFillDeficit: number;
+  readonly shape: { readonly zLayers: number; readonly r: number; readonly nCentral: number };
+  readonly contact: boolean;
+  readonly boundaryPixels: readonly number[];
+  readonly demandRateSitesPerS: readonly number[];
+  readonly demandRateTotalSitesPerS: number;
+  readonly relaxation: { readonly converged: boolean; readonly residual: number | null; readonly divergenceResidual: number | null };
+  readonly surface: null | { readonly stalled: boolean; readonly deltaTimeSeconds: number | null };
+}
+
+export interface HarnessV5Interval {
+  readonly t1Index: number;
+  readonly t2Index: number;
+  readonly t1: number;
+  readonly t2: number;
+  readonly endTimeS: number;
+  readonly m1Sites: number;
+  readonly m2Sites: number;
+  readonly m1M3: number;
+  readonly m2M3: number;
+  readonly geometricGrowthM3: number;
+  readonly demandM3: number;
+  readonly placedM3: number;
+  readonly geometricGrowthSites: number;
+  readonly demandSites: number;
+  readonly placedSites: number;
+  readonly t1Shape: { readonly zLayers: number; readonly r: number; readonly nCentral: number };
+}
+
+/** 19 + fillLedger + saturationClippedFill at a record (the table's copy). */
+function harnessV5Demand(record: Pick<HarnessV5Record, "fillLedger" | "saturationClippedFill">): number {
+  return V5_SEED_SITES + record.fillLedger + record.saturationClippedFill;
+}
+
+/** Item 3's interval, the table's copy: the first records whose geometric mass reaches each threshold; null when one is never reached. */
+export function harnessV5Interval(records: readonly HarnessV5Record[], thresholdsSites: readonly [number, number]): HarnessV5Interval | null {
+  let t1Index = -1;
+  let t2Index = -1;
+  for (let k = 0; k < records.length; k++) {
+    const mass = (records[k] as HarnessV5Record).geometricMass;
+    if (t1Index < 0 && mass >= thresholdsSites[0]) t1Index = k;
+    if (t2Index < 0 && mass >= thresholdsSites[1]) t2Index = k;
+  }
+  if (t1Index < 0 || t2Index < 0) return null;
+  const a = records[t1Index] as HarnessV5Record;
+  const b = records[t2Index] as HarnessV5Record;
+  const m1M3 = a.geometricMass * HARNESS_V5_SITE_VOLUME_M3;
+  const m2M3 = b.geometricMass * HARNESS_V5_SITE_VOLUME_M3;
+  const demandSites = harnessV5Demand(b) - harnessV5Demand(a);
+  const placedSites = b.fillLedger - a.fillLedger;
+  return {
+    t1Index,
+    t2Index,
+    t1: a.simTimeSeconds,
+    t2: b.simTimeSeconds,
+    endTimeS: b.simTimeSeconds - a.simTimeSeconds,
+    m1Sites: a.geometricMass,
+    m2Sites: b.geometricMass,
+    m1M3,
+    m2M3,
+    geometricGrowthM3: m2M3 - m1M3,
+    demandM3: demandSites * HARNESS_V5_SITE_VOLUME_M3,
+    placedM3: placedSites * HARNESS_V5_SITE_VOLUME_M3,
+    geometricGrowthSites: b.geometricMass - a.geometricMass,
+    demandSites,
+    placedSites,
+    t1Shape: { zLayers: a.shape.zLayers, r: a.shape.r, nCentral: a.shape.nCentral },
+  };
+}
+
+export interface HarnessV5Cylinder {
+  readonly c: number;
+  readonly rEq: number;
+  readonly k: number;
+  readonly radiusM: number;
+  readonly halfLengthM: number;
+}
+
+/** Item 3's start cylinder (the table's copy): c = zLayers dx/2, R_eq, k = c/R_eq, R = cbrt(m1/(2 pi k)), c_cyl = k R. */
+export function harnessV5Cylinder(t1Shape: { readonly zLayers: number; readonly nCentral: number }, m1M3: number): HarnessV5Cylinder {
+  const dx = HARNESS_V5_DX_M;
+  const c = (t1Shape.zLayers * dx) / 2;
+  const rEq = Math.sqrt((t1Shape.nCentral * (Math.sqrt(3) / 2) * dx * dx) / Math.PI);
+  const k = c / rEq;
+  const radius = Math.cbrt(m1M3 / (2 * Math.PI * k));
+  return { c, rEq, k, radiusM: radius, halfLengthM: k * radius };
+}
+
+/** Item 3's grid (the table's copy), as a harnessGrid spec. */
+export function harnessV5GridSpec(cylinder: HarnessV5Cylinder, m1M3: number, m2M3: number, cellSizeM: number): HarnessGridSpec & { readonly growthFactor: number } {
+  const g = Math.cbrt(m2M3 / m1M3);
+  const endR = V5_END_FACTOR * g * cylinder.radiusM;
+  const endC = V5_END_FACTOR * g * cylinder.halfLengthM;
+  const margin = Math.max(V5_MIN_MARGIN_CELLS, Math.ceil(Math.max(endR, endC) / (2 * cellSizeM)));
+  const extent = V5_EXTENT_FACTOR * g * Math.max(cylinder.radiusM, cylinder.halfLengthM);
+  return {
+    cellSizeM,
+    coreCellsR: Math.ceil(endR / cellSizeM) + margin,
+    coreCellsZ: Math.ceil(endC / cellSizeM) + margin,
+    extentRM: extent,
+    extentZM: extent,
+    growthFactor: g,
+  };
+}
+
+/** A cell's ring volume on the copy's grid, half plane. */
+function harnessCellVolume(grid: HarnessGrid, p: number): number {
+  const i = p % grid.nr;
+  const j = (p - i) / grid.nr;
+  const r0 = grid.re[i] as number;
+  const r1 = grid.re[i + 1] as number;
+  return Math.PI * (r1 * r1 - r0 * r0) * ((grid.ze[j + 1] as number) - (grid.ze[j] as number));
+}
+
+export interface HarnessV5TopUp {
+  readonly occupancy: Uint8Array;
+  /** floor(R/h + 1e-9) by floor(c_cyl/h + 1e-9). */
+  readonly floorCells: readonly [number, number];
+  /** The boundary cells in index order. */
+  readonly boundary: readonly number[];
+  readonly floorHalfM3: number;
+  readonly boundaryHalfM3: number;
+  readonly f0: number;
+  /** Whether f0 lies in [0, 1 - 1e-12). */
+  readonly admissible: boolean;
+}
+
+/** Item 3's top-up start (the table's copy, with its own volumes and face test). */
+export function harnessV5TopUp(grid: HarnessGrid, cylinder: HarnessV5Cylinder, m1M3: number): HarnessV5TopUp {
+  const h = grid.cellSizeM;
+  const nR = Math.floor(cylinder.radiusM / h + V5_FLOOR_SLACK);
+  const nZ = Math.floor(cylinder.halfLengthM / h + V5_FLOOR_SLACK);
+  const occupancy = new Uint8Array(grid.nr * grid.nz);
+  let floorHalf = 0;
+  for (let j = 0; j < grid.coreCellsZ; j++) {
+    for (let i = 0; i < grid.coreCellsR; i++) {
+      if (!(i + 0.5 < nR && j + 0.5 < nZ)) continue;
+      occupancy[i + grid.nr * j] = 1;
+    }
+  }
+  for (let p = 0; p < occupancy.length; p++) if (occupancy[p] === 1) floorHalf += harnessCellVolume(grid, p);
+  const boundary: number[] = [];
+  let boundaryHalf = 0;
+  for (let j = 0; j < grid.nz; j++) {
+    for (let i = 0; i < grid.nr; i++) {
+      if (harnessCrystalFaces(grid, occupancy, i, j) === 0) continue;
+      const p = i + grid.nr * j;
+      boundary.push(p);
+      boundaryHalf += harnessCellVolume(grid, p);
+    }
+  }
+  const f0 = (m1M3 / 2 - floorHalf) / boundaryHalf;
+  return { occupancy, floorCells: [nR, nZ], boundary, floorHalfM3: floorHalf, boundaryHalfM3: boundaryHalf, f0, admissible: f0 >= 0 && f0 < V5_TOP_UP_LIMIT };
+}
+
+/** The volume of a published state, both halves, completed plus partial (the copy's volumes, index order). */
+export function harnessV5StateVolume(grid: HarnessGrid, occupancy: ArrayLike<number>, fill: ArrayLike<number>): number {
+  let half = 0;
+  for (let p = 0; p < grid.nr * grid.nz; p++) {
+    if (occupancy[p] === 1) half += harnessCellVolume(grid, p);
+    else if ((fill[p] as number) !== 0) half += (fill[p] as number) * harnessCellVolume(grid, p);
+  }
+  return 2 * half;
+}
+
+/** sum(f V) over a fill, half plane, index order (the copy's volumes). */
+export function harnessV5FillVolumeHalf(grid: HarnessGrid, fill: ArrayLike<number>): number {
+  let half = 0;
+  for (let p = 0; p < grid.nr * grid.nz; p++) if ((fill[p] as number) !== 0) half += (fill[p] as number) * harnessCellVolume(grid, p);
+  return half;
+}
+
+/**
+ * A row's own start volume (item 3), both halves: the start crystal's volume plus the start fill's, each
+ * summed in index order with the copy's volumes, as the start rule builds it (V_floor + f0 V_boundary).
+ */
+export function harnessV5StartVolume(grid: HarnessGrid, occupancy: ArrayLike<number>, fill: ArrayLike<number>): number {
+  let crystal = 0;
+  for (let p = 0; p < grid.nr * grid.nz; p++) if (occupancy[p] === 1) crystal += harnessCellVolume(grid, p);
+  return 2 * (crystal + harnessV5FillVolumeHalf(grid, fill));
+}
+
+/**
+ * Check S (item 7): the table rebuilds a solver-axi row's start from its oracle record by item 3 with its
+ * own volumes. The floor cylinder's cell counts equal the row's exactly (its published start cells are
+ * the floor cylinder's), and f0 (the published fill, one value on exactly the floor cylinder's boundary
+ * cells), the start volume against m1 and the first event's partial volume against the start fill's
+ * agree within 1e-12 relative.
+ */
+export function checkV5Start(
+  grid: HarnessGrid,
+  topUp: HarnessV5TopUp,
+  published: { readonly occupancy: Uint8Array; readonly fill: Float64Array },
+  firstEventPartialHalfM3: number | null,
+  m1M3: number,
+): V5CheckResult {
+  const problems: string[] = [];
+  let worst = 0;
+  const relative = (value: number, expected: number): number => (value === expected ? 0 : Math.abs(value - expected) / Math.abs(expected));
+  const note = (value: number, label: string): void => {
+    if (!(value <= worst)) worst = value;
+    if (!(value <= V5_START_TOLERANCE)) problems.push(`${label} differs by ${String(value)} relative`);
+  };
+  // The floor cylinder's cells: counts in r and z, and the set.
+  let rowCells = 0;
+  let rowR = 0;
+  let rowZ = 0;
+  let sameCells = true;
+  for (let j = 0; j < grid.nz; j++) {
+    for (let i = 0; i < grid.nr; i++) {
+      const p = i + grid.nr * j;
+      if (published.occupancy[p] === 1) {
+        rowCells++;
+        rowR = Math.max(rowR, i + 1);
+        rowZ = Math.max(rowZ, j + 1);
+      }
+      if (published.occupancy[p] !== topUp.occupancy[p]) sameCells = false;
+    }
+  }
+  const [nR, nZ] = topUp.floorCells;
+  if (rowR !== nR || rowZ !== nZ || rowCells !== nR * nZ || !sameCells) {
+    problems.push(`the row's start cells (${rowR} x ${rowZ}, ${rowCells} cells) are not the floor cylinder's ${nR} x ${nZ}`);
+  }
+  if (!topUp.admissible) problems.push(`the rebuilt f0 ${String(topUp.f0)} lies outside [0, 1 - 1e-12)`);
+  // f0: one value on exactly the floor cylinder's boundary cells.
+  const boundary = new Set(topUp.boundary);
+  let filledCells = 0;
+  let fillValue: number | null = null;
+  let oneValue = true;
+  let onBoundary = true;
+  for (let p = 0; p < published.fill.length; p++) {
+    const f = published.fill[p] as number;
+    if (f === 0) continue;
+    filledCells++;
+    if (!boundary.has(p)) onBoundary = false;
+    if (fillValue === null) fillValue = f;
+    else if (f !== fillValue) oneValue = false;
+  }
+  if (fillValue === null) problems.push("the row has no start fill");
+  else {
+    if (!oneValue) problems.push("the start fill is not one value");
+    if (!onBoundary || filledCells !== topUp.boundary.length) problems.push(`the start fill covers ${filledCells} cells, not the ${topUp.boundary.length} boundary cells of the floor cylinder`);
+    note(relative(fillValue, topUp.f0), `f0 (${String(fillValue)} against ${String(topUp.f0)})`);
+  }
+  // The start volume against m1, from the published start with the copy's volumes.
+  const startVolume = harnessV5StartVolume(grid, published.occupancy, published.fill);
+  note(relative(startVolume, m1M3), `the start volume (${String(startVolume)} m^3 against m1 ${String(m1M3)} m^3)`);
+  // The first event's partial volume against the start fill's.
+  const fillHalf = harnessV5FillVolumeHalf(grid, published.fill);
+  if (firstEventPartialHalfM3 === null) problems.push("the row has no first event");
+  else if (fillHalf === 0) problems.push(`the start fill's volume is zero (first event's partial volume ${String(firstEventPartialHalfM3)} m^3)`);
+  else note(relative(firstEventPartialHalfM3, fillHalf), `the first event's partial volume (${String(firstEventPartialHalfM3)} against the start fill's ${String(fillHalf)} m^3)`);
+  return {
+    check: "S",
+    passed: problems.length === 0,
+    value: worst,
+    limit: V5_START_TOLERANCE,
+    detail:
+      `floor cylinder ${nR} x ${nZ}, f0 ${String(topUp.f0)} (table) against ${String(fillValue)} (row); start volume / m1 - 1 = ${String(startVolume / m1M3 - 1)}` +
+      (problems.length === 0 ? "" : `; ${problems.join("; ")}`),
+  };
+}
+
+/** O1 (item 7): at every record the published geometric mass equals 19 + fillLedger + holeFillDeficit within 1e-12 relative. */
+export function checkV5O1(records: readonly HarnessV5Record[]): V5CheckResult {
+  let worst = 0;
+  let where = -1;
+  for (const record of records) {
+    const ledger = V5_SEED_SITES + record.fillLedger + record.holeFillDeficit;
+    const deviation = record.geometricMass === ledger ? 0 : Math.abs(record.geometricMass - ledger) / Math.abs(ledger);
+    if (!(deviation <= worst)) {
+      worst = deviation;
+      where = record.index;
+    }
+  }
+  return {
+    check: "O1",
+    passed: records.length > 0 && Number.isFinite(worst) && worst <= V5_O1_LIMIT,
+    value: records.length === 0 ? null : worst,
+    limit: V5_O1_LIMIT,
+    detail: `${records.length} records; largest |mass - (19 + fillLedger + holeFillDeficit)| / (19 + fillLedger + holeFillDeficit) ${String(worst)}${where < 0 ? "" : ` at record ${where}`}`,
+  };
+}
+
+/** What O2 reads of a row's end (item 2). */
+export interface HarnessV5End {
+  readonly kind: string;
+  readonly reason: string;
+  readonly relaxation: unknown;
+  readonly error: string | null;
+}
+
+/** Whether a record is item 2's stop: the upper threshold in mass, or (v5s-c7) the start time. */
+export function harnessV5Stops(stop: V5OracleCase["stop"], record: Pick<HarnessV5Record, "geometricMass" | "simTimeSeconds">): boolean {
+  return stop.kind === "mass" ? record.geometricMass >= stop.thresholdSites : record.simTimeSeconds >= stop.atOrAfterS;
+}
+
+/**
+ * O2 (item 7): every record's relaxation report is converged, with published residual under 1e-9 and
+ * divergence under 1e-7; no record before the stop has 17 layers or more or a contact; and the stop is
+ * the registered one: the row ended at its stop, the last record is the first that meets the stop rule,
+ * every earlier record was advanced without a stall, and the records follow one another (index and
+ * update count k at record k). Every record counts as "before the stop", the stop's own record included,
+ * since the stop follows its recording (oracle.ts reads item 2 the same way), so the layer and contact
+ * tests run on every record.
+ */
+export function checkV5O2(stop: V5OracleCase["stop"], records: readonly HarnessV5Record[], end: HarnessV5End): V5CheckResult {
+  const problems: string[] = [];
+  const flag = (text: string): void => {
+    if (problems.length < 6) problems.push(text);
+  };
+  let largestResidual = 0;
+  let largestDivergence = 0;
+  records.forEach((record, k) => {
+    if (record.index !== k || record.tick !== k) flag(`record ${k} carries index ${String(record.index)} and update count ${String(record.tick)}`);
+    const relaxation = record.relaxation;
+    const residual = relaxation.residual;
+    const divergence = relaxation.divergenceResidual;
+    if (relaxation.converged !== true) flag(`record ${k}'s relaxation is not converged`);
+    if (typeof residual !== "number" || !(residual < V5_O2_RESIDUAL_LIMIT)) flag(`record ${k}'s residual ${String(residual)} is not under 1e-9`);
+    else largestResidual = Math.max(largestResidual, residual);
+    if (typeof divergence !== "number" || !(divergence < V5_O2_DIVERGENCE_LIMIT)) flag(`record ${k}'s divergence ${String(divergence)} is not under 1e-7`);
+    else largestDivergence = Math.max(largestDivergence, divergence);
+    if (record.shape.zLayers >= V5_LAYER_LIMIT) flag(`record ${k} has ${record.shape.zLayers} layers`);
+    if (record.contact !== false) flag(`record ${k} has a domain contact`);
+    const last = k === records.length - 1;
+    if (!last) {
+      if (harnessV5Stops(stop, record)) flag(`record ${k} meets the stop rule before the last record`);
+      if (record.surface === null) flag(`record ${k} before the stop has no surface report`);
+      else if (record.surface.stalled !== false) flag(`update ${k} stalled`);
+    } else {
+      if (!harnessV5Stops(stop, record)) flag(`the last record ${k} does not meet the stop rule`);
+      if (record.surface !== null) flag("the stop's record was advanced");
+    }
+  });
+  if (records.length === 0) flag("no record");
+  if (end.kind !== "registered") flag(`the row ended invalid: ${end.reason}${end.error === null ? "" : ` (${end.error})`}`);
+  return {
+    check: "O2",
+    passed: problems.length === 0,
+    value: largestDivergence,
+    limit: V5_O2_DIVERGENCE_LIMIT,
+    detail:
+      `${records.length} records; largest residual ${String(largestResidual)} (under ${String(V5_O2_RESIDUAL_LIMIT)}), largest divergence ${String(largestDivergence)} (under ${String(V5_O2_DIVERGENCE_LIMIT)}); ` +
+      `end: ${end.kind} (${end.reason})` +
+      (problems.length === 0 ? "" : `; ${problems.join("; ")}`),
+  };
+}
+
+/** c/a_c of a record (item 2): (zLayers / 2) / sqrt(r^2 + r + 1/3), the table's copy. */
+export function harnessV5Compactness(shape: { readonly zLayers: number; readonly r: number }): number {
+  const circumradius = Math.sqrt(shape.r * shape.r + shape.r + 1 / 3);
+  return shape.zLayers / 2 / circumradius;
+}
+
+/** O3 (item 7): 0.5 <= c/a_c <= 2 at every record from t1 to t2, from the published zLayers and r. */
+export function checkV5O3(records: readonly HarnessV5Record[], interval: HarnessV5Interval | null): V5CheckResult & { readonly least: number | null; readonly largest: number | null } {
+  if (interval === null) return { check: "O3", passed: false, value: null, limit: null, detail: "no interval: a threshold is never reached", least: null, largest: null };
+  let least = Infinity;
+  let largest = -Infinity;
+  let outside = 0;
+  for (let k = interval.t1Index; k <= interval.t2Index; k++) {
+    const value = harnessV5Compactness((records[k] as HarnessV5Record).shape);
+    least = Math.min(least, value);
+    largest = Math.max(largest, value);
+    if (!(value >= V5_COMPACT_LOW && value <= V5_COMPACT_HIGH)) outside++;
+  }
+  return {
+    check: "O3",
+    passed: outside === 0,
+    value: null,
+    limit: null,
+    detail: `c/a_c from ${String(least)} to ${String(largest)} over records ${interval.t1Index} to ${interval.t2Index}; ${outside} outside [${V5_COMPACT_LOW}, ${V5_COMPACT_HIGH}]`,
+    least,
+    largest,
+  };
+}
+
+/** The fifteen keys modeRecord() has at the V5 commit (O4), restated here; a test reads them off a production solver. */
+export const HARNESS_V5_MODE_KEYS = [
+  "steppingMode",
+  "relaxationMode",
+  "boundaryZeroCrossing",
+  "cflFill",
+  "zeroTimeTopologyUpdates",
+  "farFieldUpdates",
+  "zeroCrossingCompletions",
+  "lastUpdateKind",
+  "lastUpdateFillStepSeconds",
+  "lastUpdateShellTargetDifference",
+  "lastRelaxationExtrapolations",
+  "lastRelaxationRestarts",
+  "lastRelaxationExtrapolationMilliseconds",
+  "lastRelaxationZeroCrossingCompletionsFinalSweep",
+  "lastRelaxationZeroCrossingCompletionsAllSweeps",
+] as const;
+
+/** Item 2's constructor options for an oracle row (the table's copy), every key explicit. */
+export function harnessV5OracleOptions(row: Pick<V5OracleCase, "surfacePolicy" | "dims" | "dxUm" | "tempC" | "sigmaInfinity" | "cflFill">): Record<string, unknown> {
+  const dims = { nx: row.dims, ny: row.dims, nz: row.dims };
+  return {
+    surfacePolicy: row.surfacePolicy,
+    paramSet: "M1",
+    dims,
+    domain: "hexPrism",
+    center: domainCenter(dims),
+    farField: "monopole-matched",
+    dxUm: row.dxUm,
+    pressurePa: V5_PRESSURE_PA,
+    tempC: row.tempC,
+    sigmaInfinity: row.sigmaInfinity,
+    seedRadius: V5_SEED_RADIUS,
+    seedThickness: V5_SEED_THICKNESS,
+    cflFill: row.cflFill,
+    relaxTol: V5_RELAX_TOL,
+    divTol: V5_DIV_TOL,
+    relaxMaxSweeps: V5_RELAX_MAX_SWEEPS,
+    noiseEpsilon: V5_NOISE_EPSILON,
+    rngSeed: V5_RNG_SEED,
+  };
+}
+
+/**
+ * O4 (item 7): the published options equal item 2's list key for key and the seed has 19 sites; both
+ * mode records hold exactly the fifteen keys and read fill-cfl, plain and throw as exact strings, the
+ * registered cflFill, the three counts zero and, at the stop, lastUpdateKind fill-cfl. The value of
+ * lastRelaxationExtrapolationMilliseconds is never read (only that the key is there).
+ */
+export function checkV5O4(
+  row: Pick<V5OracleCase, "surfacePolicy" | "dims" | "dxUm" | "tempC" | "sigmaInfinity" | "cflFill">,
+  published: { readonly options: unknown; readonly seedSites: unknown; readonly modes: { readonly atConstruction: unknown; readonly atStop: unknown } | undefined },
+): V5CheckResult {
+  const problems: string[] = [];
+  const expected = harnessV5OracleOptions(row);
+  const options = published.options as Record<string, unknown> | null | undefined;
+  if (options === null || typeof options !== "object" || Array.isArray(options)) problems.push("no published options");
+  else {
+    const keys = Object.keys(options).sort();
+    const wanted = Object.keys(expected).sort();
+    if (JSON.stringify(keys) !== JSON.stringify(wanted)) problems.push(`the options hold keys ${JSON.stringify(keys)}, not item 2's ${JSON.stringify(wanted)}`);
+    for (const key of wanted) {
+      if (JSON.stringify(options[key]) !== JSON.stringify(expected[key])) problems.push(`option ${key} is ${JSON.stringify(options[key])}, not item 2's ${JSON.stringify(expected[key])}`);
+    }
+  }
+  if (published.seedSites !== V5_SEED_SITES) problems.push(`the seed has ${String(published.seedSites)} sites, not 19`);
+  const modeKeys = [...HARNESS_V5_MODE_KEYS].sort();
+  const modes = published.modes;
+  for (const [label, record] of [
+    ["at construction", modes?.atConstruction],
+    ["at the stop", modes?.atStop],
+  ] as const) {
+    if (record === null || typeof record !== "object" || Array.isArray(record)) {
+      problems.push(`no mode record ${label}`);
+      continue;
+    }
+    const mode = record as Record<string, unknown>;
+    const keys = Object.keys(mode).sort();
+    if (JSON.stringify(keys) !== JSON.stringify(modeKeys)) problems.push(`the mode record ${label} holds keys ${JSON.stringify(keys)}, not the fifteen`);
+    if (mode["steppingMode"] !== "fill-cfl") problems.push(`steppingMode ${label} is ${JSON.stringify(mode["steppingMode"])}`);
+    if (mode["relaxationMode"] !== "plain") problems.push(`relaxationMode ${label} is ${JSON.stringify(mode["relaxationMode"])}`);
+    if (mode["boundaryZeroCrossing"] !== "throw") problems.push(`boundaryZeroCrossing ${label} is ${JSON.stringify(mode["boundaryZeroCrossing"])}`);
+    if (mode["cflFill"] !== row.cflFill) problems.push(`cflFill ${label} is ${JSON.stringify(mode["cflFill"])}, not ${String(row.cflFill)}`);
+    for (const count of ["zeroTimeTopologyUpdates", "farFieldUpdates", "zeroCrossingCompletions"]) {
+      if (mode[count] !== 0) problems.push(`${count} ${label} is ${JSON.stringify(mode[count])}, not 0`);
+    }
+  }
+  const atStop = modes?.atStop as Record<string, unknown> | undefined;
+  if (atStop !== undefined && atStop !== null && atStop["lastUpdateKind"] !== "fill-cfl") problems.push(`lastUpdateKind at the stop is ${JSON.stringify(atStop["lastUpdateKind"])}, not fill-cfl`);
+  return {
+    check: "O4",
+    passed: problems.length === 0,
+    value: null,
+    limit: null,
+    detail: problems.length === 0 ? "options equal item 2's list key for key; seed 19 sites; both mode records hold the fifteen keys and the default modes, counts zero, the stop's update fill-cfl" : problems.join("; "),
+  };
+}
+
+/** One solver-axi event as V5's check 8 reads it from the events file. */
+export interface HarnessV5LedgerEvent {
+  readonly index: number;
+  readonly timeS: number;
+  readonly stepS: number;
+  readonly uptakeHalf: number;
+  readonly converged: boolean;
+  readonly end: "completion" | "cut" | "not-converged";
+  readonly completed: ReadonlyArray<readonly [number, number, number]>;
+  readonly fills: { readonly cells: readonly number[]; readonly values: readonly number[] };
+  readonly partialVolumeHalfM3: number;
+}
+
+/**
+ * V5's ledger (check 8, item 7) at the end state, with the copy's volumes: completed volume plus sum(f V)
+ * minus the credits, against the start crystal plus the start fill plus sum(U dt) / C_ICE over the steps
+ * and the cut's supply, over the start volume m1/2.
+ */
+export function harnessV5Ledger(
+  grid: HarnessGrid,
+  start: { readonly occupancy: Uint8Array; readonly fill: Float64Array },
+  final: { readonly timeS: number; readonly eventIndex: number; readonly occupancy: Uint8Array; readonly fill: Float64Array },
+  events: readonly HarnessV5LedgerEvent[],
+  cIcePerM3: number,
+  m1M3: number,
+): { readonly startHalfM3: number; readonly startFillHalfM3: number; readonly completedHalfM3: number; readonly partialHalfM3: number; readonly creditsHalfM3: number; readonly suppliedHalfM3: number; readonly imbalanceOverM1Half: number } {
+  let startHalf = 0;
+  let completed = 0;
+  for (let p = 0; p < grid.nr * grid.nz; p++) {
+    if (start.occupancy[p] === 1) startHalf += harnessCellVolume(grid, p);
+    if (final.occupancy[p] === 1) completed += harnessCellVolume(grid, p);
+  }
+  const startFill = harnessV5FillVolumeHalf(grid, start.fill);
+  const partial = harnessV5FillVolumeHalf(grid, final.fill);
+  let credits = 0;
+  let supplied = 0;
+  for (const event of events) {
+    if (event.index > final.eventIndex) break;
+    if (event.index < final.eventIndex) {
+      for (const [i, j, f] of event.completed) credits += (1 - f) * harnessCellVolume(grid, i + grid.nr * j);
+      supplied += (event.uptakeHalf * event.stepS) / cIcePerM3;
+    } else {
+      supplied += (event.uptakeHalf * (final.timeS - event.timeS)) / cIcePerM3;
+    }
+  }
+  return {
+    startHalfM3: startHalf,
+    startFillHalfM3: startFill,
+    completedHalfM3: completed,
+    partialHalfM3: partial,
+    creditsHalfM3: credits,
+    suppliedHalfM3: supplied,
+    imbalanceOverM1Half: (completed + partial - credits - (startHalf + startFill + supplied)) / (m1M3 / 2),
+  };
+}
+
+/**
+ * V5's check 8 (item 7): V1b item 8's ledger with the start fill in the start term, over m1/2, the cut's
+ * supply counted as V4 check 8 does, to 1e-12; no fill exceeds one and fills lie only on boundary cells;
+ * the first solve's fills equal the published start fill (V4's rule, "the first solve records no fill",
+ * becomes this), every later solve's fills lie in (0, 1 - 1e-12), each completion's f in [1 - 1e-12, 1];
+ * events follow one another from t = 0 to the cut at the end time.
+ */
+export function checkV5Growth(
+  final: { readonly label: string; readonly occupancy: Uint8Array; readonly fill: Float64Array; readonly crystalFaces: Uint8Array },
+  startFill: Float64Array,
+  events: readonly HarnessV5LedgerEvent[],
+  endTimeS: number,
+  ledger: ReturnType<typeof harnessV5Ledger>,
+): V5CheckResult {
+  const problems: string[] = [];
+  const flag = (text: string): void => {
+    if (problems.length < 6) problems.push(text);
+  };
+  let partialAtOne = 0;
+  for (let p = 0; p < final.fill.length; p++) {
+    const f = final.fill[p] as number;
+    if (!(f >= 0 && f <= 1)) flag(`${final.label}: fill ${String(f)} outside [0, 1] at ${p}`);
+    if (f !== 0 && (final.occupancy[p] === 1 || final.crystalFaces[p] === 0)) flag(`${final.label}: a fill on a cell that is not a boundary cell at ${p}`);
+    if (f >= HARNESS_COMPLETION_FILL) partialAtOne++;
+  }
+  if (events.length === 0) flag("no growth event");
+  else if ((events[0] as HarnessV5LedgerEvent).timeS !== 0) flag("the first event does not start at t = 0");
+  events.forEach((event, index) => {
+    if (event.index !== index) flag(`event ${index} is out of order`);
+    for (const [, , f] of event.completed) if (!(f >= HARNESS_COMPLETION_FILL && f <= 1)) flag(`completion fill ${String(f)} at event ${index}`);
+    if (index > 0) {
+      for (const f of event.fills.values) if (!(f > 0 && f < HARNESS_COMPLETION_FILL)) flag(`fill ${String(f)} recorded at solve ${index} breaks the completion rule`);
+    } else {
+      // The first solve's fills are the start fill, cell for cell and value for value.
+      const cells: number[] = [];
+      const values: number[] = [];
+      for (let p = 0; p < startFill.length; p++) {
+        if ((startFill[p] as number) === 0) continue;
+        cells.push(p);
+        values.push(startFill[p] as number);
+      }
+      if (JSON.stringify(cells) !== JSON.stringify(event.fills.cells) || values.some((value, k) => !Object.is(value, event.fills.values[k]))) {
+        flag("the first solve's fills are not the published start fill");
+      }
+    }
+    const last = index === events.length - 1;
+    if (!last) {
+      if (event.end !== "completion") flag(`event ${index} ends by ${event.end} before the last event`);
+      if (!(event.stepS > 0)) flag(`step ${String(event.stepS)} at event ${index} is not positive`);
+      if (event.completed.length === 0) flag(`event ${index} completes no cell`);
+      if ((events[index + 1] as HarnessV5LedgerEvent).timeS !== event.timeS + event.stepS) flag(`event ${index + 1} does not start where event ${index} ends`);
+    } else if (event.end === "cut") {
+      if (event.completed.length !== 0) flag("the cut completes a cell");
+      if (!(event.stepS >= 0) || event.stepS !== endTimeS - event.timeS) flag(`the cut's step ${String(event.stepS)} does not reach the end time`);
+    } else {
+      flag(`the last event ends by ${event.end}, not by the cut at the end time`);
+    }
+  });
+  const deviation = Math.abs(ledger.imbalanceOverM1Half);
+  return {
+    check: 8,
+    passed: problems.length === 0 && Number.isFinite(deviation) && deviation <= LEDGER_LIMIT,
+    value: deviation,
+    limit: LEDGER_LIMIT,
+    detail:
+      `|completed + sum(f V) - credits - (start + start fill + supplied)| / (m1/2) ${String(deviation)}; start fill ${String(ledger.startFillHalfM3)} m^3, ` +
+      `credits ${String(ledger.creditsHalfM3)} m^3 (half plane); fills at or above 1 - 1e-12 kept partial at the end: ${partialAtOne}` +
+      (problems.length === 0 ? "" : `; ${problems.join("; ")}`),
+  };
+}
+
+/** The table's copy of the readings of v5s-c7 (item 3): points in sites, the reading rule and the equal start. */
+export type HarnessV5Point = readonly [number, number, number];
+
+export function harnessV5Points(records: readonly HarnessV5Record[]): HarnessV5Point[] {
+  return records.map((record) => [record.simTimeSeconds, record.geometricMass, harnessV5Demand(record)] as const);
+}
+
+/** The reading at t: the first consecutive pair with t_(k-1) <= t <= t_k, weight 0 on equal times; null after the last start. */
+export function harnessV5ReadingAt(points: readonly HarnessV5Point[], t: number): readonly [number, number] | null {
+  for (let k = 1; k < points.length; k++) {
+    const a = points[k - 1] as HarnessV5Point;
+    const b = points[k] as HarnessV5Point;
+    if (!(a[0] <= t && t <= b[0])) continue;
+    const w = b[0] === a[0] ? 0 : (t - a[0]) / (b[0] - a[0]);
+    return [a[1] + w * (b[1] - a[1]), a[2] + w * (b[2] - a[2])];
+  }
+  return null;
+}
+
+/** The equal start: where the geometric reading equals `massSites`, by the same rule on mass. */
+export function harnessV5EqualStart(points: readonly HarnessV5Point[], massSites: number): number | null {
+  for (let k = 1; k < points.length; k++) {
+    const a = points[k - 1] as HarnessV5Point;
+    const b = points[k] as HarnessV5Point;
+    if (!(a[1] <= massSites && massSites <= b[1])) continue;
+    const w = b[1] === a[1] ? 0 : (massSites - a[1]) / (b[1] - a[1]);
+    return a[0] + w * (b[0] - a[0]);
+  }
+  return null;
+}
+
+export interface HarnessV5SteppingWindow {
+  readonly from: number;
+  readonly to: number;
+  readonly growthSites: number | null;
+  readonly demandSites: number | null;
+  readonly xG: number | null;
+  readonly xD: number | null;
+}
+
+/** v5s-c7's equal-start and fixed-time readings against v5o-c7's interval (the table's copy). */
+export function harnessV5Stepping(
+  stepping: readonly HarnessV5Record[],
+  against: HarnessV5Interval,
+): { readonly equalStartS: number | null; readonly equalStart: HarnessV5SteppingWindow | null; readonly fixedTime: HarnessV5SteppingWindow } {
+  const points = harnessV5Points(stepping);
+  const window = (from: number, to: number): HarnessV5SteppingWindow => {
+    const a = harnessV5ReadingAt(points, from);
+    const b = harnessV5ReadingAt(points, to);
+    const growthSites = a === null || b === null ? null : b[0] - a[0];
+    const demandSites = a === null || b === null ? null : b[1] - a[1];
+    return {
+      from,
+      to,
+      growthSites,
+      demandSites,
+      xG: growthSites === null ? null : growthSites / against.geometricGrowthSites - 1,
+      xD: demandSites === null ? null : demandSites / against.demandSites - 1,
+    };
+  };
+  const equalStartS = harnessV5EqualStart(points, against.m1Sites);
+  return { equalStartS, equalStart: equalStartS === null ? null : window(equalStartS, equalStartS + against.endTimeS), fixedTime: window(against.t1, against.t2) };
+}
+
+/** Item 5's oracle readings (the table's copy): box fill at t1, and the kinetic demand and time-mean pixels by class over [t1, t2). */
+export function harnessV5OracleReadings(records: readonly HarnessV5Record[], interval: HarnessV5Interval): {
+  readonly boxFillAtT1: number;
+  readonly demandShare: readonly number[];
+  readonly meanPixels: readonly number[];
+  readonly pixelShare: readonly number[];
+} {
+  const a = records[interval.t1Index] as HarnessV5Record;
+  const r = a.shape.r;
+  const boxFillAtT1 = a.attachedCount / (a.shape.zLayers * (3 * r * r + 3 * r + 1));
+  const demand = [0, 0, 0, 0];
+  const pixels = [0, 0, 0, 0];
+  let total = 0;
+  let duration = 0;
+  for (let k = interval.t1Index; k < interval.t2Index; k++) {
+    const record = records[k] as HarnessV5Record;
+    const dt = record.surface?.deltaTimeSeconds ?? Number.NaN;
+    total += record.demandRateTotalSitesPerS * dt;
+    for (let c = 0; c < 4; c++) {
+      demand[c] = (demand[c] as number) + (record.demandRateSitesPerS[c] as number) * dt;
+      pixels[c] = (pixels[c] as number) + (record.boundaryPixels[c] as number) * dt;
+    }
+    duration += dt;
+  }
+  const meanPixels = pixels.map((value) => value / duration);
+  const all = meanPixels.reduce((sum, value) => sum + value, 0);
+  return { boxFillAtT1, demandShare: demand.map((value) => value / total), meanPixels, pixelShare: meanPixels.map((value) => value / all) };
 }

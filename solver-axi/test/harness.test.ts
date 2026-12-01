@@ -185,6 +185,9 @@ import {
   type V4TableRow,
 } from "../../verification/axisymmetric/table.ts";
 import { SHAPES, expectedClasses, expectedLaws, occupancyOf, runOf } from "./terrace-shapes.ts";
+// The WP4 V5 protocol (registered 2026-12-01): its roster.
+import { V5_CASES, V5_INTERVALS, V5_ROSTER, v5Selection, type V5AxiCase, type V5OracleCase } from "../../verification/axisymmetric/cases.ts";
+import { v5OracleOptions } from "../../verification/axisymmetric/oracle.ts";
 
 const REPO_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const T = -15;
@@ -2707,5 +2710,173 @@ describe("V4 table over a synthetic roster (items 5 to 8 and 10)", () => {
     expect(classEdited.checks.find((check) => check.check === 12)!.detail).toMatch(/final: \d+ boundary cells, 1 class and 0 law disagreements/);
     // A field file that is not the row's refuses the table.
     expect(() => score({ ...input, field: { ...input.field!, sha256: "0".repeat(64) } })).toThrow(/field file is not the one its row records/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// WP4 V5 protocol (registered 2026-12-01), item 4's roster, pinned here from the protocol's text, and
+// item 6's probe values re-read from the committed probe records.
+
+/** The 42 ids of V5 item 4, transcribed here independently of cases.ts. */
+const V5_REGISTERED_IDS = [
+  "v5o-c7",
+  "v5o-c6",
+  "v5o-a7",
+  "v5o-a6",
+  "v5s-c7",
+  ...["0p35", "0p175", "0p0875", "0p04375"].flatMap((grid) => ["c7", "c6", "a7", "a6"].flatMap((interval) => ["basal", "prism"].map((facet) => `v5a-${grid}-${interval}-${facet}`))),
+  "v5c-0p35-c7-basal",
+  "v5c-0p35-c7-prism",
+  "v5c-0p175-c7-basal",
+  "v5c-0p175-c7-prism",
+  "v5k-0p04375-c7",
+];
+
+describe("V5 roster (V5 protocol items 2 to 7)", () => {
+  it("registers exactly the forty-two rows with item 2's oracle options and stops, item 3's starts and arms, and the held-out rows", () => {
+    expect(V5_CASES.map((row) => row.id)).toEqual(V5_REGISTERED_IDS);
+    expect(V5_REGISTERED_IDS).toHaveLength(42);
+    const intervals = {
+      c7: ["balance-hv-facet-v7", -8, 0.01, [1000, 4000], "e2", 259],
+      c6: ["aggregate-hv-g1h1-v6", -8, 0.01, [1000, 4000], "p5", 224],
+      a7: ["balance-hv-facet-v7", -6, 0.00906, [500, 2000], "p1", 157],
+      a6: ["aggregate-hv-g1h1-v6", -6, 0.00906, [500, 2000], "p2", 141],
+    } as const;
+    for (const interval of V5_INTERVALS) {
+      const [policy, tempC, sigma, thresholds, run, updates] = intervals[interval.tag];
+      expect([interval.surfacePolicy, interval.tempC, interval.sigmaInfinity, interval.thresholdsSites, interval.probeRun, interval.probeUpdates], interval.tag).toEqual([policy, tempC, sigma, thresholds, run, updates]);
+    }
+    const cells = { "0p35": 0.35e-6, "0p175": 0.175e-6, "0p0875": 0.0875e-6, "0p04375": 0.04375e-6 } as const;
+    const heldOut = ["v5s-c7", "v5a-0p04375-c6-basal", "v5a-0p04375-c6-prism", "v5a-0p04375-a7-basal", "v5a-0p04375-a7-prism", "v5a-0p04375-a6-basal", "v5a-0p04375-a6-prism", "v5k-0p04375-c7"];
+    for (const row of V5_CASES) {
+      expect(row.heldOut, row.id).toBe(heldOut.includes(row.id));
+      if (row.kind === "oracle") {
+        const oracle = row as V5OracleCase;
+        const [policy, tempC, sigma, thresholds] = intervals[oracle.interval];
+        const stepping = oracle.id === "v5s-c7";
+        // Item 2's options, every one explicit; paramSet, farField and divTol differ from the constructor's defaults.
+        expect(v5OracleOptions(oracle), oracle.id).toEqual({
+          surfacePolicy: policy,
+          paramSet: "M1",
+          dims: { nx: 48, ny: 48, nz: 48 },
+          domain: "hexPrism",
+          center: [24, 24, 24],
+          farField: "monopole-matched",
+          dxUm: 0.35,
+          pressurePa: 101325,
+          tempC,
+          sigmaInfinity: sigma,
+          seedRadius: 2,
+          seedThickness: 1,
+          cflFill: stepping ? 0.05 : 0.1,
+          relaxTol: 1e-9,
+          divTol: 1e-7,
+          relaxMaxSweeps: 200000,
+          noiseEpsilon: 0,
+          rngSeed: 1,
+        });
+        expect(oracle.thresholdsSites, oracle.id).toEqual(thresholds);
+        expect(oracle.stop, oracle.id).toEqual(stepping ? { kind: "time", atOrAfterS: 14.648307646109096 } : { kind: "mass", thresholdSites: thresholds[1] });
+        expect(oracle.checks, oracle.id).toEqual(["O1", "O2", "O3", "O4"]);
+        expect(oracle.o3Deciding, oracle.id).toBe(oracle.id === "v5o-c7");
+        expect(oracle.role, oracle.id).toBe(stepping ? "stepping" : oracle.id === "v5o-c7" ? "marked" : "reported");
+        continue;
+      }
+      const axi = row as V5AxiCase;
+      const [family, gridTag, interval, facet] = axi.id.split("-") as [string, keyof typeof cells, keyof typeof intervals, string | undefined];
+      expect(axi.family, axi.id).toBe(family);
+      expect(axi.gridTag, axi.id).toBe(gridTag);
+      expect(axi.cellSizeM, axi.id).toBe(cells[gridTag]);
+      expect(axi.interval, axi.id).toBe(interval);
+      expect(axi.oracle, axi.id).toBe(`v5o-${interval}`);
+      expect([axi.tempC, axi.pressurePa, axi.sigmaInfinity], axi.id).toEqual([intervals[interval][1], 101325, intervals[interval][2]]);
+      expect(axi.outer, axi.id).toEqual({ side: "monopole", top: "monopole" });
+      expect(axi.checks, axi.id).toEqual(["S", 1, 2, 3, 7, 8]);
+      expect(axi.arm, axi.id).toEqual(family === "v5k" ? { kind: "constant", alphaHK: 1 } : { kind: "uniform-facet", facet, set: "M1" });
+      expect(axi.start, axi.id).toBe(family === "v5c" ? "centre" : "top-up");
+      const role = family === "v5c" ? "control-a" : family === "v5k" ? "control-b" : interval !== "c7" ? "reported" : gridTag === "0p04375" ? "marked" : gridTag === "0p35" ? "literal" : "reported";
+      expect(axi.role, axi.id).toBe(role);
+      // Item 6: the probe ran every solver-axi row but the held-out ones; case A v7's 0.04375 um rows carry its centre-start near twins.
+      expect(axi.probe === null, axi.id).toBe(heldOut.includes(axi.id));
+      expect(axi.nearTwin !== null, axi.id).toBe(axi.id === "v5a-0p04375-a7-basal" || axi.id === "v5a-0p04375-a7-prism");
+    }
+    expect(V5_ROSTER.verdict.marked).toEqual(["v5a-0p04375-c7-basal", "v5a-0p04375-c7-prism"]);
+    expect(V5_ROSTER.verdict.literal).toEqual(["v5a-0p35-c7-basal", "v5a-0p35-c7-prism"]);
+    expect(V5_ROSTER.verdict.o3Row).toBe("v5o-c7");
+    expect(V5_ROSTER.verdict.v6Rows).toEqual(["v5a-0p04375-c6-basal", "v5a-0p04375-c6-prism"]);
+    expect(V5_ROSTER.verdict.controlA.map((entry) => [entry.row, entry.counterpart])).toEqual([
+      ["v5c-0p35-c7-basal", "v5a-0p35-c7-basal"],
+      ["v5c-0p35-c7-prism", "v5a-0p35-c7-prism"],
+      ["v5c-0p175-c7-basal", "v5a-0p175-c7-basal"],
+      ["v5c-0p175-c7-prism", "v5a-0p175-c7-prism"],
+    ]);
+    expect(V5_ROSTER.verdict.controlB).toEqual({ row: "v5k-0p04375-c7", counterparts: ["v5a-0p04375-c7-basal", "v5a-0p04375-c7-prism"] });
+    expect(V5_ROSTER.verdict.stepping).toEqual({ row: "v5s-c7", against: "v5o-c7" });
+    // F46-F50 with the plan's marking rules: ranges inclusive, "below" strict, values unrounded.
+    expect(V5_ROSTER.forecasts.map((forecast) => [forecast.id, forecast.rule])).toEqual([
+      ["F46", { kind: "stepping", clauses: [{ reading: "xG", low: 0.01, high: 0.035 }, { reading: "xD", low: -0.005, high: 0.01 }] }],
+      ["F47", { kind: "ratios", over: "stepping-equal-start", clauses: [{ row: "v5a-0p35-c7-basal", below: 0.9 }, { row: "v5a-0p35-c7-prism", below: 0.9 }, { row: "v5a-0p04375-c7-basal", low: 0.95, high: 1.02 }, { row: "v5a-0p04375-c7-prism", low: 0.95, high: 1.02 }] }],
+      ["F48", { kind: "ratios", over: "G", clauses: [{ row: "v5a-0p04375-c6-basal", low: 1.15, high: 1.2 }, { row: "v5a-0p04375-c6-prism", low: 1.15, high: 1.2 }] }],
+      ["F49", { kind: "ratios", over: "G", clauses: [{ row: "v5a-0p04375-a6-basal", low: 1.38, high: 1.44 }, { row: "v5a-0p04375-a6-prism", low: 1.12, high: 1.17 }] }],
+      ["F50", { kind: "wall-time", perRowSeconds: 3600, totalSeconds: 14400 }],
+    ]);
+  });
+
+  it("selects item 9's eight row commands, which together run every row exactly once", () => {
+    const ids = (only: string) => v5Selection(only).map((row) => row.id);
+    const commands = [
+      "v5s-c7",
+      "v5o-c7",
+      "v5o-c6,v5o-a6",
+      "v5o-a7",
+      "v5a-0p04375-c7-basal,v5a-0p04375-a7-basal,v5a-0p04375-a6-basal",
+      "v5a-0p04375-c7-prism,v5a-0p04375-a7-prism,v5a-0p04375-a6-prism",
+      "v5a-0p04375-c6",
+      "v5k,v5c,v5a-0p35,v5a-0p175,v5a-0p0875",
+    ];
+    const all = commands.flatMap(ids);
+    expect([...all].sort()).toEqual([...V5_REGISTERED_IDS].sort());
+    expect(new Set(all).size).toBe(42);
+    expect(ids("v5a-0p04375-c6")).toEqual(["v5a-0p04375-c6-basal", "v5a-0p04375-c6-prism"]);
+    expect(() => ids("v5x")).toThrow(/no registered V5 row starts with "v5x"/);
+  });
+
+  it("holds item 6's probe values exactly as the committed probe records hold them", () => {
+    const record = (file: string): { readonly m1: number; readonly results: ReadonlyArray<Record<string, unknown>> } => JSON.parse(readFileSync(`${REPO_ROOT}${file}`, "utf8"));
+    let ratios = 0;
+    for (const row of V5_CASES) {
+      if (row.kind !== "solver-axi") continue;
+      for (const [label, value] of [["probe", row.probe], ["near twin", row.nearTwin]] as const) {
+        if (value === null) continue;
+        const entry = record(value.file).results[value.index]!;
+        expect(Object.is(entry["ratioDm"], value.ratio), `${row.id} ${label}`).toBe(true);
+        // The entry ran this row: eqarea, its cell size, its start and its arm.
+        expect(entry["rule"], row.id).toBe("eqarea");
+        expect(entry["h"], row.id).toBe(row.cellSizeM / 1e-6);
+        expect(entry["fill"], row.id).toBe(label === "near twin" || row.start === "centre" ? "centre" : "topup");
+        expect(entry["arm"], row.id).toBe(`uniform-${String(row.facet)}`);
+        expect(entry["status"], row.id).toBe("reached");
+        expect(value.source, row.id).toBe(`${value.file}, results[${value.index}].ratioDm`);
+        if (label === "probe") ratios++;
+      }
+    }
+    expect(ratios).toBe(30);
+    // Item 6's oracle runs: the extract holds each to t2, record for record.
+    const extract = JSON.parse(readFileSync(`${REPO_ROOT}evidence/phase10-axisymmetric-v5/probe/runs-extract.json`, "utf8")) as {
+      readonly recordCount: number;
+      readonly runs: Readonly<Record<string, { readonly thresholdsSites: readonly number[]; readonly t2: { readonly tick: number }; readonly records: ReadonlyArray<{ readonly tick: number }> }>>;
+    };
+    let records = 0;
+    for (const row of V5_CASES) {
+      if (row.kind !== "oracle" || row.probe === null) continue;
+      const run = extract.runs[row.probe.run]!;
+      expect(run.records, row.id).toHaveLength(row.probe.updates);
+      expect(run.t2.tick, row.id).toBe(row.probe.updates);
+      expect(run.records.map((entry) => entry.tick), row.id).toEqual(Array.from({ length: row.probe.updates }, (_, k) => k + 1));
+      expect(run.thresholdsSites, row.id).toEqual([...row.thresholdsSites]);
+      records += run.records.length;
+    }
+    expect(records).toBe(extract.recordCount);
+    expect(records).toBe(781);
   });
 });

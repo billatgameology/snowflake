@@ -180,6 +180,64 @@ import {
   volumeEquivalentRadius,
   type Compactness,
 } from "./shapes.ts";
+// WP4 V5 (registered 2026-12-01): its roster, the oracle driver, the producers' item 3 and the table's checks.
+import {
+  V5_CASES,
+  V5_CLAIM_BOUNDARY,
+  V5_CLASS_ORDER,
+  V5_COMPACT_HIGH,
+  V5_COMPACT_LOW,
+  V5_LABEL,
+  V5_MARK_HIGH,
+  V5_MARK_LOW,
+  V5_PROBE_RATIO_RELATIVE,
+  V5_ROSTER,
+  V5_RUNS_EXTRACT_FILE,
+  v5Interval,
+  type V5AxiCase,
+  type V5Case,
+  type V5CheckId,
+  type V5Forecast,
+  type V5OracleCase,
+  type V5Roster,
+} from "./cases.ts";
+import { runV5Oracle, type V5OracleEnd, type V5OracleOptions, type V5OracleRun, type V5OracleUpdate } from "./oracle.ts";
+import {
+  HARNESS_V5_SITE_VOLUME_M3,
+  checkV5Growth,
+  checkV5O1,
+  checkV5O2,
+  checkV5O3,
+  checkV5O4,
+  checkV5Start,
+  harnessV5Cylinder,
+  harnessV5GridSpec,
+  harnessV5Interval,
+  harnessV5Ledger,
+  harnessV5OracleReadings,
+  harnessV5StartVolume,
+  harnessV5StateVolume,
+  harnessV5Stepping,
+  harnessV5TopUp,
+  v5Numbered,
+  type HarnessV5Interval,
+  type HarnessV5LedgerEvent,
+  type HarnessV5Record,
+  type V5CheckResult,
+} from "./checks.ts";
+import {
+  v5AxiSetup,
+  v5GrowSolverAxi,
+  v5IntervalOf,
+  v5OracleReadings,
+  v5RatioOf,
+  type V5AxiSetup,
+  type V5Cylinder,
+  type V5GridSpec,
+  type V5IntervalReading,
+  type V5OracleReadings,
+  type V5Ratio,
+} from "./crosscheck.ts";
 
 export const AXI_ROW_SCHEMA = "phase10-axisymmetric-row-v1" as const;
 export const AXI_WALK_SCHEMA = "phase10-axisymmetric-walk-v1" as const;
@@ -5476,5 +5534,1365 @@ export function assembleV4Table(
     regression: { v1v3, v1b },
     checksBySuite: V4_CHECKS_BY_SUITE,
     controlsExecutedBySuite: V4_SUITE_CONTROLS,
+  };
+}
+
+// =============================================================================================
+// V5 (WP4 V5 protocol, registered 2026-12-01 before any V5 code; items 1 to 9). The producers: an
+// oracle row drives the production LKSolver through oracle.ts and writes its per-update records to an
+// events file and a row record with its constructor options, both mode records, its end and item 5's
+// readings; a solver-axi row reads its oracle row's record (by digest), builds its start and grid by
+// crosscheck.ts's item 3, grows through growToTime with the start fill, and writes a field file (its
+// start and end states), an events file (per-solve records as V4's) and a row record. Every row record
+// carries V4 item 1's run block. The V5 table follows in its own section and recomputes everything with
+// checks.ts's copy of item 3 (Rule 9). Pure module: no Node APIs.
+
+export const V5_ORACLE_ROW_SCHEMA = "phase10-axisymmetric-v5-oracle-row-v1" as const;
+export const V5_ORACLE_EVENTS_SCHEMA = "phase10-axisymmetric-v5-oracle-events-v1" as const;
+export const V5_AXI_ROW_SCHEMA = "phase10-axisymmetric-v5-axi-row-v1" as const;
+export const V5_AXI_EVENTS_SCHEMA = "phase10-axisymmetric-v5-axi-events-v1" as const;
+export const V5_TABLE_SCHEMA = "phase10-axisymmetric-v5-table-v1" as const;
+
+export interface V5RunRecord extends AxiRunRecord {
+  /** Node's resourceUsage().maxRSS at the row's end, KiB. */
+  readonly peakResidentKiB: number;
+  /** `git rev-parse HEAD` and whether `git status --porcelain` was empty, at the row's start and end. */
+  readonly commit: string;
+  readonly clean: boolean;
+  readonly treeAtStart: { readonly commit: string; readonly clean: boolean };
+  readonly treeAtEnd: { readonly commit: string; readonly clean: boolean };
+  /** Wall time of the oracle run or of the growth, s (wallSeconds covers the whole row). */
+  readonly solveSeconds: number;
+}
+
+/** An oracle row's per-update records (item 1, "Records and outputs"). */
+export interface V5OracleEventsFile {
+  readonly schema: typeof V5_ORACLE_EVENTS_SCHEMA;
+  readonly label: typeof V5_LABEL;
+  readonly id: string;
+  readonly classOrder: readonly string[];
+  readonly updates: readonly V5OracleUpdate[];
+}
+
+export interface V5OracleRowRecord {
+  readonly schema: typeof V5_ORACLE_ROW_SCHEMA;
+  readonly label: typeof V5_LABEL;
+  readonly claimBoundary: string;
+  readonly id: string;
+  readonly case: V5OracleCase;
+  readonly kind: "oracle";
+  /** The constructor's options as passed (O4). */
+  readonly options: V5OracleOptions;
+  readonly derived: V5OracleRun["derived"];
+  /** modeRecord() after construction and at the stop (O4). */
+  readonly modes: V5OracleRun["modes"];
+  readonly end: V5OracleEnd;
+  readonly records: number;
+  /** Item 5's readings, the producers' copy (crosscheck.ts); the table recomputes them. */
+  readonly readings: V5OracleReadings;
+  readonly events: { readonly file: string; readonly bytes: number; readonly sha256: string; readonly count: number };
+  readonly run: V5RunRecord;
+}
+
+export interface SolvedV5Oracle {
+  readonly case: V5OracleCase;
+  readonly run: V5OracleRun;
+  readonly solveSeconds: number;
+}
+
+/** Drive an oracle row (item 2). `onRecord` sees each record as it is taken (progress only). */
+export function solveV5OracleCase(row: V5OracleCase, onRecord?: (update: V5OracleUpdate) => void): SolvedV5Oracle {
+  const began = performance.now();
+  const run = runV5Oracle(row, onRecord);
+  return { case: row, run, solveSeconds: (performance.now() - began) / 1000 };
+}
+
+export function v5OracleEventsFile(solved: SolvedV5Oracle): V5OracleEventsFile {
+  return { schema: V5_ORACLE_EVENTS_SCHEMA, label: V5_LABEL, id: solved.case.id, classOrder: [...V5_CLASS_ORDER], updates: solved.run.updates };
+}
+
+export function assembleV5OracleRow(
+  solved: SolvedV5Oracle,
+  eventsFile: V5OracleEventsFile,
+  events: { readonly file: string; readonly bytes: number; readonly sha256: string },
+  run: V5RunRecord,
+): V5OracleRowRecord {
+  const row = solved.case;
+  return {
+    schema: V5_ORACLE_ROW_SCHEMA,
+    label: V5_LABEL,
+    claimBoundary: V5_CLAIM_BOUNDARY,
+    id: row.id,
+    case: row,
+    kind: "oracle",
+    options: solved.run.options,
+    derived: solved.run.derived,
+    modes: solved.run.modes,
+    end: solved.run.end,
+    records: eventsFile.updates.length,
+    readings: v5OracleReadings(eventsFile.updates, row.thresholdsSites, V5_COMPACT_LOW, V5_COMPACT_HIGH),
+    events: { ...events, count: eventsFile.updates.length },
+    run,
+  };
+}
+
+/** A solver-axi row's per-solve records, V4's per-solve format (item 1). */
+export interface V5AxiEventsFile {
+  readonly schema: typeof V5_AXI_EVENTS_SCHEMA;
+  readonly label: typeof V5_LABEL;
+  readonly id: string;
+  readonly arm: AxiArm;
+  readonly measureOrder: readonly string[];
+  readonly runOrder: readonly string[];
+  readonly stepOrder: readonly string[];
+  readonly events: readonly V4EventRecord[];
+}
+
+/** An oracle row's record as a solver-axi row or the table reads it, with its events file as read. */
+export interface V5OracleInput {
+  readonly source: string;
+  readonly rowSha256: string;
+  readonly row: V5OracleRowRecord;
+  readonly events: null | { readonly sha256: string; readonly bytes: number; readonly record: V5OracleEventsFile };
+}
+
+export interface V5AxiRowRecord {
+  readonly schema: typeof V5_AXI_ROW_SCHEMA;
+  readonly label: typeof V5_LABEL;
+  readonly claimBoundary: string;
+  readonly id: string;
+  readonly case: V5AxiCase;
+  readonly kind: "solver-axi";
+  /** The oracle row's record this row read: its id, where it was read, its sha256 and its events file's, and how it ended. */
+  readonly oracle: { readonly id: string; readonly source: string; readonly rowSha256: string; readonly eventsSha256: string; readonly end: V5OracleEnd["kind"] };
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditionsRecord;
+  readonly physics: AxiPhysicsRecord;
+  readonly outer: AxiOuter;
+  readonly grid: AxiSteadyRow["grid"];
+  /** Item 3's interval as this row read it from its oracle row's records. */
+  readonly interval: V5IntervalReading;
+  readonly start: {
+    readonly rule: "top-up" | "centre";
+    readonly cylinder: V5Cylinder;
+    readonly gridSpec: V5GridSpec;
+    readonly bodyCells: readonly [number, number];
+    readonly f0: number | null;
+    readonly boundaryCells: number | null;
+    readonly floorHalfM3: number;
+    readonly boundaryHalfM3: number | null;
+    readonly startCells: ReadonlyArray<readonly [number, number]>;
+    readonly refusal: string | null;
+  };
+  readonly growth: {
+    /** "refused": item 3's f0 refusal, no solve; "error": growToTime threw. */
+    readonly status: "reached" | "not-converged" | "error" | "refused";
+    readonly failure: string | null;
+    readonly endTimeS: number;
+    readonly events: number;
+    readonly completions: number;
+    readonly heldAtOne: number;
+    readonly newtonSteps: null | { readonly total: number; readonly largestPerSolve: number };
+    readonly innerIterations: number;
+    readonly restarts: number;
+    readonly largest: { readonly outerMeasure: number; readonly balance: number; readonly uptakeErrorBound: number };
+    readonly ledger: GrowthResult["ledger"] | null;
+  };
+  readonly final: null | {
+    readonly timeS: number;
+    readonly eventIndex: number;
+    readonly heldAtOne: number;
+    readonly filledCells: number;
+    readonly partialCells: number;
+    readonly partialAtOne: number;
+    readonly ledger: GrowthResult["ledger"];
+    readonly shape: V4Shape;
+  };
+  /** Item 3's ratio and the ratios over D and P, the producers' copy; the table recomputes them. */
+  readonly readings: V5Ratio | null;
+  readonly field: AxiFieldRecord;
+  readonly events: { readonly file: string; readonly bytes: number; readonly sha256: string; readonly count: number };
+  readonly run: V5RunRecord;
+}
+
+export interface SolvedV5AxiCase {
+  readonly case: V5AxiCase;
+  readonly oracle: V5AxiRowRecord["oracle"];
+  readonly setup: V5AxiSetup;
+  readonly result: TimedGrowthResult | null;
+  readonly ratio: V5Ratio | null;
+  /** growToTime threw (a non-positive uptake). */
+  readonly error: string | null;
+  readonly solveSeconds: number;
+}
+
+/** The oracle input's records, refusing an input that is not the row's own oracle record or whose events file is not the recorded one. */
+export function v5OracleUpdatesOf(oracleId: string, oracle: V5OracleInput): readonly V5OracleUpdate[] {
+  if (oracle.row.schema !== V5_ORACLE_ROW_SCHEMA || oracle.row.id !== oracleId) throw new Error(`${oracle.source} is not ${oracleId}'s oracle row record`);
+  if (oracle.events === null) throw new Error(`${oracleId}'s events file is missing beside ${oracle.source}`);
+  if (oracle.events.sha256 !== oracle.row.events.sha256 || oracle.events.bytes !== oracle.row.events.bytes) throw new Error(`${oracleId}'s events file is not the one its row records`);
+  if (oracle.events.record.id !== oracleId || oracle.events.record.updates.length !== oracle.row.records) throw new Error(`${oracleId}'s events file does not hold its row's records`);
+  return oracle.events.record.updates;
+}
+
+/** Build a solver-axi row's start and grid from its oracle record (item 3) and grow it to t2 - t1. */
+export function solveV5AxiCase(row: V5AxiCase, oracle: V5OracleInput): SolvedV5AxiCase {
+  const updates = v5OracleUpdatesOf(row.oracle, oracle);
+  const interval = v5IntervalOf(updates, v5Interval(row.interval).thresholdsSites);
+  if (interval === null) throw new Error(`${row.id}: its oracle row ${row.oracle} never reaches the interval's thresholds, so item 3 has no interval`);
+  const setup = v5AxiSetup(row, interval);
+  const began = performance.now();
+  let result: TimedGrowthResult | null = null;
+  let error: string | null = null;
+  if (setup.start.refusal === null) {
+    try {
+      result = v5GrowSolverAxi(row, setup);
+    } catch (thrown) {
+      error = message(thrown);
+    }
+  }
+  const solveSeconds = (performance.now() - began) / 1000;
+  return {
+    case: row,
+    oracle: { id: row.oracle, source: oracle.source, rowSha256: oracle.rowSha256, eventsSha256: oracle.events?.sha256 ?? "", end: oracle.row.end.kind },
+    setup,
+    result,
+    ratio: result !== null && result.status === "reached" ? v5RatioOf(setup.grid, result, interval) : null,
+    error,
+    solveSeconds,
+  };
+}
+
+/** The field file of a solver-axi row: its start (cells and fill) and its end state (cells, fills, field, operator). */
+export function v5AxiFieldArrays(solved: SolvedV5AxiCase): Array<{ readonly name: string; readonly data: Float64Array }> {
+  const { grid, start } = solved.setup;
+  const arrays: Array<{ readonly name: string; readonly data: Float64Array }> = [
+    { name: "start.filled", data: fromBytes(start.filled) },
+    { name: "start.fill", data: start.initialFill ?? new Float64Array(grid.nr * grid.nz) },
+  ];
+  const final = solved.result?.final;
+  if (final === undefined) return arrays;
+  arrays.push({ name: "final.filled", data: fromBytes(final.filled) });
+  arrays.push({ name: "final.fill", data: final.fill });
+  arrays.push({ name: "final.u", data: final.u });
+  for (const array of V4_OPERATOR_ARRAY_NAMES) arrays.push({ name: `final.${array}`, data: final.operator[array] });
+  return arrays;
+}
+
+/** The per-solve records of a timed growth, V4's format: the measures at each solve from the rebuilt occupancy and its fills. */
+function v5TimedEventRecords(grid: AxiGrid, startFilled: Uint8Array, result: TimedGrowthResult): V4EventRecord[] {
+  const events: V4EventRecord[] = [];
+  const occupancy = Uint8Array.from(startFilled);
+  const fill = new Float64Array(grid.nr * grid.nz);
+  for (const event of result.events) {
+    const cells = Array.from(event.fills.cells);
+    const values = Array.from(event.fills.values);
+    cells.forEach((p, k) => {
+      fill[p] = values[k] as number;
+    });
+    const measures = shapeCodes(v4Shape(grid, occupancy, fill));
+    for (const p of cells) fill[p] = 0;
+    events.push({
+      index: event.index,
+      timeS: event.timeS,
+      stepS: event.stepS,
+      end: event.end,
+      heldAtOne: event.heldAtOne,
+      solve: eventSolveRecord(event.solve),
+      boundaryCells: event.boundaryCells,
+      completedVolumeHalfM3: event.completedVolumeHalfM3,
+      partialVolumeHalfM3: event.partialVolumeHalfM3,
+      creditHalfM3: event.creditHalfM3,
+      completed: event.completed.map(([i, j, f]) => [i, j, f] as const),
+      fills: { cells, values },
+      measures,
+      topRuns: event.topRuns.map((run) => [run.kind, run.line, run.first, run.last, run.firstEnd, run.lastEnd]),
+      rimTop: event.rimTop === null ? null : [event.rimTop.outerCell[0], event.rimTop.outerCell[1], event.rimTop.surface],
+      newtonSteps:
+        event.newtonSteps === null
+          ? null
+          : event.newtonSteps.map((step) => [
+              step.outerMeasure,
+              step.balance,
+              step.uptakeHalf,
+              step.scaledTarget,
+              step.sumTarget,
+              step.innerConverged ? 1 : 0,
+              step.innerIterations,
+              step.innerRestarts,
+              step.innerScaledResidualNorm,
+              step.innerResidualSum,
+            ]),
+    });
+    for (const [i, j] of event.completed) occupancy[i + grid.nr * j] = 1;
+  }
+  return events;
+}
+
+export function v5AxiEventsFile(solved: SolvedV5AxiCase): V5AxiEventsFile {
+  return {
+    schema: V5_AXI_EVENTS_SCHEMA,
+    label: V5_LABEL,
+    id: solved.case.id,
+    arm: solved.case.arm,
+    measureOrder: [...V4_MEASURE_ORDER],
+    runOrder: [...V4_RUN_ORDER],
+    stepOrder: [...V4_STEP_ORDER],
+    events: solved.result === null ? [] : v5TimedEventRecords(solved.setup.grid, solved.setup.start.filled, solved.result),
+  };
+}
+
+export function v5Conditions(row: Pick<V5AxiCase, "tempC" | "pressurePa" | "sigmaInfinity">): AxiConditionsRecord {
+  return { tempC: row.tempC, pressurePa: row.pressurePa, sigmaInfinity: row.sigmaInfinity };
+}
+
+export function assembleV5AxiRow(
+  solved: SolvedV5AxiCase,
+  eventsFile: V5AxiEventsFile,
+  field: AxiFieldRecord,
+  events: { readonly file: string; readonly bytes: number; readonly sha256: string },
+  run: V5RunRecord,
+): V5AxiRowRecord {
+  const row = solved.case;
+  const { grid, start, interval, cylinder, gridSpec } = solved.setup;
+  const result = solved.result;
+  const records = eventsFile.events;
+  const largest = { outerMeasure: 0, balance: 0, uptakeErrorBound: 0 };
+  let newtonTotal = 0;
+  let newtonLargest = 0;
+  let anyNewton = false;
+  for (const event of records) {
+    if (event.solve.newton !== null) {
+      anyNewton = true;
+      newtonTotal += event.solve.newton.steps;
+      newtonLargest = Math.max(newtonLargest, event.solve.newton.steps);
+    }
+    if (!event.solve.converged) continue;
+    largest.outerMeasure = Math.max(largest.outerMeasure, event.solve.relativeScaledResidual);
+    largest.balance = Math.max(largest.balance, event.solve.balance);
+    largest.uptakeErrorBound = Math.max(largest.uptakeErrorBound, event.solve.uptakeErrorBound);
+  }
+  let final: V5AxiRowRecord["final"] = null;
+  if (result !== null) {
+    const state = result.final;
+    let filledCells = 0;
+    let partialCells = 0;
+    let partialAtOne = 0;
+    for (let p = 0; p < state.fill.length; p++) {
+      if (state.filled[p] === 1) filledCells++;
+      const f = state.fill[p] as number;
+      if (f !== 0) partialCells++;
+      if (f >= 1 - 1e-12) partialAtOne++;
+    }
+    final = {
+      timeS: state.timeS,
+      eventIndex: state.eventIndex,
+      heldAtOne: state.heldAtOne,
+      filledCells,
+      partialCells,
+      partialAtOne,
+      ledger: { ...state.ledger },
+      shape: v4Shape(grid, state.filled, state.fill),
+    };
+  }
+  const status: V5AxiRowRecord["growth"]["status"] = start.refusal !== null ? "refused" : result === null ? "error" : result.status;
+  return {
+    schema: V5_AXI_ROW_SCHEMA,
+    label: V5_LABEL,
+    claimBoundary: V5_CLAIM_BOUNDARY,
+    id: row.id,
+    case: row,
+    kind: "solver-axi",
+    oracle: solved.oracle,
+    arm: result === null ? row.arm : result.arm,
+    conditions: result === null ? v5Conditions(row) : result.conditions,
+    physics: result === null ? axiPhysics(v5Conditions(row)) : result.physics,
+    outer: result === null ? row.outer : result.outer,
+    grid: gridRecord(grid),
+    interval,
+    start: {
+      rule: start.rule,
+      cylinder,
+      gridSpec,
+      bodyCells: start.bodyCells,
+      f0: start.f0,
+      boundaryCells: start.boundary === null ? null : start.boundary.length,
+      floorHalfM3: start.floorHalfM3,
+      boundaryHalfM3: start.boundaryHalfM3,
+      startCells: cellList(grid, start.filled),
+      refusal: start.refusal,
+    },
+    growth: {
+      status,
+      failure: start.refusal ?? (result === null ? solved.error : result.failure),
+      endTimeS: interval.endTimeS,
+      events: records.length,
+      completions: records.reduce((sum, event) => sum + event.completed.length, 0),
+      heldAtOne: records.reduce((sum, event) => sum + event.heldAtOne, 0),
+      newtonSteps: anyNewton ? { total: newtonTotal, largestPerSolve: newtonLargest } : null,
+      innerIterations: records.reduce((sum, event) => sum + event.solve.iterations, 0),
+      restarts: records.reduce((sum, event) => sum + event.solve.restarts, 0),
+      largest,
+      ledger: result === null ? null : { ...result.ledger },
+    },
+    final,
+    readings: solved.ratio,
+    field,
+    events: { ...events, count: records.length },
+    run,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// V5 table (items 5 to 9). It reads exactly the 42 registered ids, each once, below --oracle and --in,
+// with their field and events files by digest, and recomputes every interval, mass, growth, start,
+// ratio (those over v5s-c7's readings included), increment, order, estimate, class share, forecast,
+// agreement and the verdict with checks.ts's copy of item 3 (Rule 9). It refuses to assemble while a
+// registered row is missing, duplicated or unregistered, when rows ran at different commits or on an
+// unclean tree, when a solver-axi row's recorded oracle digest is not its oracle record's, when v5s-c7
+// has no start at or after v5o-c7's t2, when check 11 does not hold, and when an oracle row differs
+// from its probe run in any compared field (item 6: that stops the table).
+
+/** A row record as the table reads it, with its files as read. */
+export interface V5RowInput {
+  readonly source: string;
+  readonly rowSha256: string;
+  readonly row: V5OracleRowRecord | V5AxiRowRecord;
+  /** Solver-axi rows only; null when absent. */
+  readonly field: AxiRowInput["field"];
+  readonly events: null | { readonly sha256: string; readonly bytes: number; readonly record: V5OracleEventsFile | V5AxiEventsFile };
+}
+
+export type V5RowStatus = "scored" | "invalid" | "not-converged" | "failed" | "refused";
+
+export interface V5OracleTableRow {
+  readonly id: string;
+  readonly family: V5OracleCase["family"];
+  readonly role: V5OracleCase["role"];
+  readonly interval: V5OracleCase["interval"];
+  readonly heldOut: boolean;
+  readonly description: string;
+  readonly status: V5RowStatus;
+  readonly refusal: string | null;
+  readonly source: string;
+  readonly rowSha256: string;
+  readonly eventsSha256: string;
+  readonly records: number;
+  readonly end: { readonly kind: string; readonly reason: string } | null;
+  readonly checks: readonly V5CheckResult[];
+  /** Every check but O3 where O3 is reported only (item 5). */
+  readonly checksPassed: boolean;
+  readonly o3Deciding: boolean;
+  /** Every relaxation converged and no solve threw (the forecasts' counting rule). */
+  readonly counted: boolean;
+  readonly intervalReading: HarnessV5Interval | null;
+  readonly compactness: null | { readonly least: number | null; readonly largest: number | null; readonly compact: boolean };
+  readonly boxFillAtT1: number | null;
+  readonly classes: null | { readonly order: readonly string[]; readonly demandShare: readonly number[]; readonly meanPixels: readonly number[]; readonly pixelShare: readonly number[] };
+  readonly probe: V5OracleAgreement | null;
+  readonly wallSeconds: number;
+  readonly peakResidentKiB: number | null;
+}
+
+/** Item 6 on an oracle row: its records against the committed extract, bit for bit. */
+export interface V5OracleAgreement {
+  readonly run: string;
+  readonly source: string;
+  readonly recordsExpected: number;
+  readonly recordsCompared: number;
+  readonly differing: number;
+  readonly first: string | null;
+  readonly equal: boolean;
+}
+
+export interface V5AxiTableRow {
+  readonly id: string;
+  readonly family: V5AxiCase["family"];
+  readonly role: V5AxiCase["role"];
+  readonly interval: V5AxiCase["interval"];
+  readonly gridTag: V5AxiCase["gridTag"];
+  readonly cellSizeM: number;
+  readonly facet: V5AxiCase["facet"];
+  readonly startRule: V5AxiCase["start"];
+  readonly heldOut: boolean;
+  readonly description: string;
+  readonly status: V5RowStatus;
+  readonly refusal: string | null;
+  readonly failure: string | null;
+  readonly source: string;
+  readonly rowSha256: string;
+  readonly fieldSha256: string;
+  readonly eventsSha256: string;
+  readonly oracleSha256: string;
+  readonly checks: readonly V5CheckResult[];
+  /** Every check passes (S included; control (a) is read by its own rule). */
+  readonly checksPassed: boolean;
+  /** Every solve converged and the growth reached t_end (the forecasts' counting rule). */
+  readonly counted: boolean;
+  readonly start: null | {
+    readonly floorCells: readonly [number, number];
+    readonly f0: number;
+    readonly startVolumeM3: number;
+    /** The row's own start volume over m1, minus one. */
+    readonly startError: number;
+  };
+  readonly readings: null | {
+    readonly startVolumeM3: number;
+    readonly endVolumeM3: number;
+    readonly growthM3: number;
+    readonly ratio: number;
+    readonly ratioOverDemand: number;
+    readonly ratioOverPlaced: number;
+  };
+  /** 0.9 <= ratio <= 1.1 in float64, unrounded; null when the row has no ratio. */
+  readonly insideMark: boolean | null;
+  /** The producer's recorded ratio and its relative difference from the table's (1e-12 or the row is refused). */
+  readonly producerRatio: number | null;
+  readonly probe: null | { readonly ratio: number; readonly relative: number | null; readonly within: boolean; readonly source: string };
+  readonly nearTwin: null | { readonly ratio: number; readonly difference: number | null; readonly source: string };
+  readonly solves: null | { readonly count: number; readonly completions: number; readonly newtonStepsLargest: number | null; readonly largestOuterMeasure: number; readonly largestBalance: number; readonly largestUptakeErrorBound: number };
+  readonly wallSeconds: number;
+  readonly peakResidentKiB: number | null;
+}
+
+export interface V5SteppingReading {
+  readonly row: string;
+  readonly against: string;
+  /** v5s-c7's last recorded start and whether it lies at or after v5o-c7's t2 (R refuses otherwise). */
+  readonly lastStartS: number | null;
+  readonly coversT2: boolean;
+  readonly equalStartS: number | null;
+  readonly equalStart: null | { readonly from: number; readonly to: number; readonly growthSites: number | null; readonly demandSites: number | null; readonly xG: number | null; readonly xD: number | null };
+  readonly fixedTime: null | { readonly from: number; readonly to: number; readonly growthSites: number | null; readonly demandSites: number | null; readonly xG: number | null; readonly xD: number | null };
+  /** Case C v7's solver-axi rows (v5a, and the controls' v5c and v5k) over v5s-c7's equal-start and fixed-time geometric growth. */
+  readonly ratios: ReadonlyArray<{ readonly id: string; readonly overEqualStart: number | null; readonly overFixedTime: number | null }>;
+}
+
+export interface V5GridErrorRecord {
+  readonly interval: string;
+  readonly facet: V5AxiCase["facet"];
+  readonly rows: readonly string[];
+  readonly ratios: ReadonlyArray<number | null>;
+  /** The three increments coarse to fine (null where a row has no ratio) and the two observed orders. */
+  readonly increments: ReadonlyArray<number | null>;
+  readonly orders: ReadonlyArray<V4ObservedOrder | null>;
+  /** The last increment, 0.0875 to 0.04375 um. */
+  readonly lastIncrement: number | null;
+}
+
+export interface V5Verdict {
+  readonly met: boolean;
+  readonly g4Reading: "met" | "unmet";
+  readonly marked: ReadonlyArray<{ readonly id: string; readonly ratio: number | null; readonly inside: boolean }>;
+  readonly o3: { readonly row: string; readonly passed: boolean };
+  /** Rows not scored, and checks that fail outside S on control (a) and O3 where it is reported only. */
+  readonly failingChecks: readonly string[];
+  readonly rowsNotScored: readonly string[];
+  readonly controls: {
+    readonly a: ReadonlyArray<{ readonly row: string; readonly failsS: boolean; readonly ratio: number | null; readonly startError: number | null; readonly counterpart: string; readonly counterpartPassesS: boolean }>;
+    readonly b: { readonly row: string; readonly ratio: number | null; readonly outsideMark: boolean; readonly counterparts: ReadonlyArray<{ readonly id: string; readonly insideMark: boolean }> };
+    readonly allFailAsRequired: boolean;
+    readonly c: string;
+  };
+  readonly unmetBecause: readonly string[];
+  /** The literal reading (item 5): the same clauses on the 0.35 um rows. */
+  readonly literal: { readonly met: boolean; readonly rows: ReadonlyArray<{ readonly id: string; readonly ratio: number | null; readonly inside: boolean }>; readonly unmetBecause: readonly string[] };
+  /** Item 5's reading of the step: the v6 rows at 0.04375 um inside the mark mean the v6 reason failed. */
+  readonly v6Reason: { readonly rows: ReadonlyArray<{ readonly id: string; readonly ratio: number | null; readonly inside: boolean | null }>; readonly failed: boolean; readonly statement: string };
+  readonly detail: string;
+}
+
+export interface V5ForecastMark extends AxiForecastMark {
+  readonly clauses: number;
+  readonly clausesInside: number;
+}
+
+export interface V5Table {
+  readonly schema: typeof V5_TABLE_SCHEMA;
+  readonly label: typeof V5_LABEL;
+  readonly claimBoundary: string;
+  readonly registeredRows: number;
+  readonly commit: string;
+  readonly clean: boolean;
+  readonly node: { readonly pinned: string | null; readonly table: string | null; readonly rows: readonly string[]; readonly regression: readonly string[]; readonly allOnPinned: boolean };
+  readonly consumed: ReadonlyArray<{ readonly id: string; readonly source: string; readonly rowSha256: string; readonly fieldSha256: string; readonly eventsSha256: string; readonly commit: string }>;
+  readonly oracleRows: readonly V5OracleTableRow[];
+  readonly axiRows: readonly V5AxiTableRow[];
+  readonly stepping: V5SteppingReading;
+  readonly verdict: V5Verdict;
+  readonly gridError: readonly V5GridErrorRecord[];
+  /** The oracle against the uniform-facet model, G / dm_axi - 1 at 0.04375 um, solver-axi the reference: an estimate. */
+  readonly estimate: { readonly rows: ReadonlyArray<{ readonly id: string; readonly value: number | null }>; readonly knownTerms: string };
+  readonly forecasts: readonly V5ForecastMark[];
+  readonly agreement: {
+    readonly oracle: readonly V5OracleAgreement[];
+    readonly axi: ReadonlyArray<{ readonly id: string; readonly ratio: number | null; readonly probe: number; readonly relative: number | null; readonly within: boolean }>;
+    readonly allWithin: boolean;
+    readonly diagnose: readonly string[];
+  };
+  readonly regression: { readonly v1v3: RegressionReading; readonly v1b: RegressionReading; readonly v4Fields: RegressionReading; readonly v4Events: RegressionReading };
+  readonly scope: string;
+  readonly checksBySuite: readonly string[];
+  readonly controlsExecutedBySuite: readonly string[];
+}
+
+export const V5_CHECKS_BY_SUITE: readonly string[] = ["check 9: the import-boundary test, unchanged (solver-axi/test/import-boundary.test.ts)"];
+
+export const V5_SUITE_CONTROLS: readonly string[] = [
+  "control (c): a module replacement of oracle-mass.ts that leaves out the partial fill fails O1 on the N16 driver test, which passes O1 unmutated (solver-axi/test/negative-controls.test.ts)",
+];
+
+export const V5_SCOPE =
+  "The verdict reads agreement in mass growth between two kinetic rules and two discretizations on one case: one seed, domain and condition, " +
+  "N48 at 0.35 um, default stepping at cflFill 0.1, solver-axi's uniform-facet arm against the oracle's v7 classification. On the sphere split, " +
+  "with growth scaling as 1/(1 + s e) for a relative error e in the kinetic resistance and a kinetic share s of 0.30 to 0.34, the marked rows " +
+  "leave the mark only for e beyond about -20% to -26% or +38% to +46%, so a met does not show that the two kinetics agree within 10%. " +
+  "Axisymmetric results reach the oracle only through this cross-check (decision 0063), and only over its case and arm (Rule 11); the agent " +
+  "reads a met under this arm as decision 0063's matched cross-check for this case only, with the kinetic-rule difference a stated term; the " +
+  "maker may overrule that reading.";
+
+export const V5_ESTIMATE_TERMS =
+  "Known terms (item 5): item 2's rule difference (the probe's top-terrace arm read 1.125073 there, 10.09 points above the basal arm; " +
+  "probe/cmp/e2-1000-4000-F-top-terrace.json); solver-axi's grid error; x_G; the hexagon-to-cylinder shape factor, geometric only, about +1.5% " +
+  "to +2% in the hexagon's favour (probe/summary.txt section 3); and the oracle's domain, unmeasured at -8 C.";
+
+function v5Relative(value: number, expected: number): number {
+  return value === expected ? 0 : Math.abs(value - expected) / Math.abs(expected);
+}
+
+function v5Inside(ratio: number): boolean {
+  return ratio >= V5_MARK_LOW && ratio <= V5_MARK_HIGH;
+}
+
+function v5Records(input: V5RowInput): readonly HarnessV5Record[] {
+  return ((input.events?.record as V5OracleEventsFile | undefined)?.updates ?? []) as readonly HarnessV5Record[];
+}
+
+/** An oracle row: identity, O4 (a failure refuses the row), O1 to O3, its interval and readings, item 6. */
+export function scoreV5OracleRow(registered: V5OracleCase, input: V5RowInput, extract: unknown): V5OracleTableRow {
+  const row = input.row as V5OracleRowRecord;
+  const base = {
+    id: registered.id,
+    family: registered.family,
+    role: registered.role,
+    interval: registered.interval,
+    heldOut: registered.heldOut,
+    description: registered.description,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    eventsSha256: input.events?.sha256 ?? "",
+    o3Deciding: registered.o3Deciding,
+    wallSeconds: Number.isFinite(row.run?.wallSeconds) ? row.run.wallSeconds : Number.NaN,
+    peakResidentKiB: Number.isFinite(row.run?.peakResidentKiB) ? row.run.peakResidentKiB : null,
+  };
+  const refused = (refusal: string, checks: readonly V5CheckResult[] = []): V5OracleTableRow => ({
+    ...base,
+    status: "refused",
+    refusal,
+    records: 0,
+    end: null,
+    checks,
+    checksPassed: false,
+    counted: false,
+    intervalReading: null,
+    compactness: null,
+    boxFillAtT1: null,
+    classes: null,
+    probe: null,
+  });
+  if (row.schema !== V5_ORACLE_ROW_SCHEMA) return refused("schema is missing or unknown");
+  if (row.label !== V5_LABEL) return refused("label is missing");
+  if (row.id !== registered.id || row.kind !== "oracle") return refused("row belongs to another id or kind");
+  if (!sameJson(row.case, registered)) return refused("row's case differs from the registered roster");
+  // Without its records no check can be computed: the table refuses to assemble (item 7, lesson B2).
+  if (input.events === null) throw new Error(`refusing to assemble: ${registered.id}'s events file is missing, so its checks cannot be computed`);
+  if (input.events.sha256 !== row.events?.sha256 || input.events.bytes !== row.events.bytes) throw new Error(`refusing to assemble: ${registered.id}'s events file is not the one its row records`);
+  const file = input.events.record as V5OracleEventsFile;
+  if (file.schema !== V5_ORACLE_EVENTS_SCHEMA || file.id !== registered.id || !sameJson(file.classOrder, V5_CLASS_ORDER) || !Array.isArray(file.updates) || file.updates.length !== row.records) {
+    return refused("its events file does not hold its row's records");
+  }
+  const o4 = checkV5O4(registered, { options: row.options, seedSites: row.derived?.seedSites, modes: row.modes });
+  if (!o4.passed) return refused(`O4: ${o4.detail}`, [o4]);
+  const records = file.updates as readonly HarnessV5Record[];
+  const interval = harnessV5Interval(records, registered.thresholdsSites);
+  const recorded = row.readings?.interval ?? null;
+  if (!sameJson(recorded, interval)) return refused("the recorded interval does not follow from the published records (Rule 9)", [o4]);
+  const o3 = checkV5O3(records, interval);
+  const checks: V5CheckResult[] = [checkV5O1(records), checkV5O2(registered.stop, records, row.end), { check: o3.check, passed: o3.passed, value: o3.value, limit: o3.limit, detail: o3.detail }, o4];
+  const counted = records.every((record) => record.relaxation.converged === true) && row.end.relaxation === null && row.end.error === null;
+  const readings = interval === null ? null : harnessV5OracleReadings(records, interval);
+  return {
+    ...base,
+    status: row.end.kind === "registered" ? "scored" : "invalid",
+    refusal: null,
+    records: records.length,
+    end: { kind: row.end.kind, reason: row.end.reason },
+    checks,
+    checksPassed: checks.every((check) => check.passed || (check.check === "O3" && !registered.o3Deciding)),
+    counted,
+    intervalReading: interval,
+    compactness: o3.least === null ? null : { least: o3.least, largest: o3.largest, compact: o3.passed },
+    boxFillAtT1: readings?.boxFillAtT1 ?? null,
+    classes: readings === null ? null : { order: [...V5_CLASS_ORDER], demandShare: readings.demandShare, meanPixels: readings.meanPixels, pixelShare: readings.pixelShare },
+    probe: registered.probe === null ? null : v5OracleAgreement(registered, records, extract),
+  };
+}
+
+/** Item 6: the oracle row's records against the probe run's extract, tBefore, massBeforeSites, zLayers and rCentral bit for bit. */
+export function v5OracleAgreement(registered: V5OracleCase, records: readonly HarnessV5Record[], extract: unknown): V5OracleAgreement {
+  const probe = registered.probe as NonNullable<V5OracleCase["probe"]>;
+  const run = jsonAt(extract, ["runs", probe.run]) as { readonly records?: ReadonlyArray<Record<string, number>> } | undefined;
+  const expected = run?.records ?? [];
+  let differing = 0;
+  let first: string | null = null;
+  const compared = Math.min(expected.length, records.length);
+  for (let k = 0; k < compared; k++) {
+    const theirs = expected[k] as Record<string, number>;
+    const mine = records[k] as HarnessV5Record;
+    const same =
+      theirs["tick"] === k + 1 &&
+      Object.is(theirs["tBefore"], mine.simTimeSeconds) &&
+      Object.is(theirs["massBeforeSites"], mine.geometricMass) &&
+      theirs["zLayers"] === mine.shape.zLayers &&
+      theirs["rCentral"] === mine.shape.r;
+    if (same) continue;
+    differing++;
+    first ??= `record ${k} (probe tick ${String(theirs["tick"])}): probe ${JSON.stringify(theirs)}, row t ${String(mine.simTimeSeconds)}, mass ${String(mine.geometricMass)}, zLayers ${mine.shape.zLayers}, r ${mine.shape.r}`;
+  }
+  const countsMatch = expected.length === probe.updates && records.length === probe.updates;
+  if (!countsMatch) first ??= `the row has ${records.length} records and the extract ${expected.length}; ${probe.updates} registered`;
+  return { run: probe.run, source: probe.source, recordsExpected: probe.updates, recordsCompared: compared, differing, first, equal: countsMatch && differing === 0 };
+}
+
+/** The arrays a solver-axi row's field file must hold. */
+function v5ExpectedAxiLayout(row: V5AxiRowRecord, grid: HarnessGrid): Array<{ readonly name: string; readonly length: number }> {
+  const n = grid.nr * grid.nz;
+  const layout: Array<{ readonly name: string; readonly length: number }> = [
+    { name: "start.filled", length: n },
+    { name: "start.fill", length: n },
+  ];
+  if (row.final === null) return layout;
+  for (const name of ["filled", "fill", "u"]) layout.push({ name: `final.${name}`, length: n });
+  for (const name of V4_OPERATOR_ARRAY_NAMES) layout.push({ name: `final.${name}`, length: name === "areaR" ? (grid.nr + 1) * grid.nz : name === "areaZ" ? grid.nr : n });
+  return layout;
+}
+
+function v5FieldArray(input: V5RowInput, name: string): Float64Array {
+  const array = input.field?.arrays.get(name);
+  if (array === undefined) throw new Error(`refusing to assemble: ${input.row.id}'s field array ${name} is missing`);
+  return array;
+}
+
+/** A solver-axi row: identity, its oracle's interval, the start (S), checks 1, 2, 3, 7 and 8, the ratio and item 6. */
+export function scoreV5AxiRow(registered: V5AxiCase, input: V5RowInput, oracle: V5RowInput | undefined): V5AxiTableRow {
+  const row = input.row as V5AxiRowRecord;
+  const base = {
+    id: registered.id,
+    family: registered.family,
+    role: registered.role,
+    interval: registered.interval,
+    gridTag: registered.gridTag,
+    cellSizeM: registered.cellSizeM,
+    facet: registered.facet,
+    startRule: registered.start,
+    heldOut: registered.heldOut,
+    description: registered.description,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    fieldSha256: input.field?.sha256 ?? "",
+    eventsSha256: input.events?.sha256 ?? "",
+    oracleSha256: row.oracle?.rowSha256 ?? "",
+    nearTwin: null,
+    wallSeconds: Number.isFinite(row.run?.wallSeconds) ? row.run.wallSeconds : Number.NaN,
+    peakResidentKiB: Number.isFinite(row.run?.peakResidentKiB) ? row.run.peakResidentKiB : null,
+  };
+  const unscored = (status: V5RowStatus, refusal: string | null, failure: string | null, checks: readonly V5CheckResult[] = []): V5AxiTableRow => ({
+    ...base,
+    status,
+    refusal,
+    failure,
+    checks,
+    checksPassed: false,
+    counted: false,
+    start: null,
+    readings: null,
+    insideMark: null,
+    producerRatio: row.readings?.ratio ?? null,
+    probe: registered.probe === null ? null : { ratio: registered.probe.ratio, relative: null, within: false, source: registered.probe.source },
+    solves: null,
+  });
+  if (row.schema !== V5_AXI_ROW_SCHEMA) return unscored("refused", "schema is missing or unknown", null);
+  if (row.label !== V5_LABEL) return unscored("refused", "label is missing", null);
+  if (row.id !== registered.id || row.kind !== "solver-axi") return unscored("refused", "row belongs to another id or kind", null);
+  if (!sameJson(row.case, registered)) return unscored("refused", "row's case differs from the registered roster", null);
+  if (!sameJson(row.arm, registered.arm)) return unscored("refused", "the solver's arm differs from the registered one", null);
+  if (!sameJson(row.conditions, v5Conditions(registered))) return unscored("refused", "conditions differ from the registered ones", null);
+  if (!sameJson(row.physics, harnessPhysics(registered.tempC, registered.pressurePa))) return unscored("refused", "physics differ from core's", null);
+  if (!sameJson(row.outer, registered.outer)) return unscored("refused", "outer faces differ from the registered ones", null);
+  if (oracle === undefined || oracle.row.kind !== "oracle") return unscored("refused", `its oracle row ${registered.oracle} is missing`, null);
+  // Item 3 from the oracle record, with the table's copy.
+  const oracleRow = oracle.row as V5OracleRowRecord;
+  const interval = harnessV5Interval(v5Records(oracle), v5Interval(registered.interval).thresholdsSites);
+  if (interval === null) return unscored("refused", `its oracle row ${registered.oracle} never reaches the interval's thresholds`, null);
+  const cylinder = harnessV5Cylinder(interval.t1Shape, interval.m1M3);
+  const spec = harnessV5GridSpec(cylinder, interval.m1M3, interval.m2M3, registered.cellSizeM);
+  const grid = harnessGrid(spec);
+  for (const key of Object.keys(interval) as Array<keyof HarnessV5Interval>) {
+    if (!sameJson(row.interval?.[key], interval[key])) return unscored("refused", `its recorded interval's ${key} is not the one its oracle row's records give`, null);
+  }
+  if (row.grid === undefined || row.grid.nr !== grid.nr || row.grid.nz !== grid.nz || row.grid.coreCellsR !== grid.coreCellsR || row.grid.coreCellsZ !== grid.coreCellsZ || row.grid.cellSizeM !== grid.cellSizeM) {
+    return unscored("refused", "its grid is not item 3's grid", null);
+  }
+  const topUp = harnessV5TopUp(grid, cylinder, interval.m1M3);
+  if (registered.start === "top-up" && !topUp.admissible) return unscored("refused", `item 3 refuses the row: the table's f0 ${String(topUp.f0)} lies outside [0, 1 - 1e-12)`, null);
+  if (row.growth.status === "refused") return unscored("refused", row.growth.failure ?? "the producer refused the row", null);
+  if (row.growth.status === "error") return unscored("failed", null, row.growth.failure ?? "the growth threw");
+  if (input.events === null) throw new Error(`refusing to assemble: ${registered.id}'s events file is missing`);
+  if (input.events.sha256 !== row.events?.sha256 || input.events.bytes !== row.events.bytes) throw new Error(`refusing to assemble: ${registered.id}'s events file is not the one its row records`);
+  const eventsFile = input.events.record as V5AxiEventsFile;
+  if (eventsFile.schema !== V5_AXI_EVENTS_SCHEMA || eventsFile.id !== registered.id || eventsFile.events.length !== row.growth.events) {
+    return unscored("refused", "its events file does not hold its row's events", null);
+  }
+  const field = input.field;
+  if (field === null) throw new Error(`refusing to assemble: ${registered.id}'s field file is missing, so its checks cannot be computed`);
+  if (field.sha256 !== row.field.sha256 || field.bytes !== row.field.bytes) throw new Error(`refusing to assemble: ${registered.id}'s field file is not the one its row records`);
+  const layout = v5ExpectedAxiLayout(row, grid);
+  if (row.field.layout.length !== layout.length || row.field.layout.some((entry, k) => entry.name !== layout[k]?.name || entry.length !== layout[k]?.length)) {
+    throw new Error(`refusing to assemble: ${registered.id}'s field layout is not the registered one`);
+  }
+  const events = eventsFile.events;
+  const startOccupancy = v4Occupancy(v5FieldArray(input, "start.filled"));
+  const startFill = v5FieldArray(input, "start.fill");
+  if (startOccupancy === null || !sameJson(cellList(grid, startOccupancy), row.start.startCells)) return unscored("refused", "the published start cells are not the row's recorded ones", null);
+  const final = row.final;
+  if (final === null || row.growth.status !== "reached") {
+    return unscored("not-converged", null, row.growth.failure ?? row.growth.status);
+  }
+  const finalOccupancy = v4Occupancy(v5FieldArray(input, "final.filled"));
+  const finalFill = v5FieldArray(input, "final.fill");
+  const u = v5FieldArray(input, "final.u");
+  // The end crystal is the start cells plus the recorded completions.
+  const rebuilt = Uint8Array.from(startOccupancy);
+  for (const event of events) for (const [i, j] of event.completed) rebuilt[i + grid.nr * j] = 1;
+  if (finalOccupancy === null || !finalOccupancy.every((value, p) => value === rebuilt[p])) return unscored("refused", "the published end crystal is not the start cells plus the recorded completions", null);
+  const physics = harnessPhysics(registered.tempC, registered.pressurePa);
+  const uniform = registered.arm.kind === "uniform-facet";
+  const copy = uniform
+    ? harnessOperator(grid, finalOccupancy, physics, registered.arm, registered.outer, registered.sigmaInfinity, { tempC: registered.tempC, u })
+    : harnessOperator(grid, finalOccupancy, physics, registered.arm, registered.outer, registered.sigmaInfinity);
+  const solver: SolverArrays = {
+    volume: v5FieldArray(input, "final.volume"),
+    areaR: v5FieldArray(input, "final.areaR"),
+    areaZ: v5FieldArray(input, "final.areaZ"),
+    diag: v5FieldArray(input, "final.diag"),
+    offW: v5FieldArray(input, "final.offW"),
+    offE: v5FieldArray(input, "final.offE"),
+    offS: v5FieldArray(input, "final.offS"),
+    offN: v5FieldArray(input, "final.offN"),
+    crystalG: v5FieldArray(input, "final.crystalG"),
+    outerG: v5FieldArray(input, "final.outerG"),
+    rhs: v5FieldArray(input, "final.rhs"),
+    areaFactor: v5FieldArray(input, "final.areaFactor"),
+  };
+  const ledgerEvents: HarnessV5LedgerEvent[] = events.map((event) => ({
+    index: event.index,
+    timeS: event.timeS,
+    stepS: event.stepS,
+    uptakeHalf: event.solve.uptakeHalf,
+    converged: event.solve.converged,
+    end: event.end,
+    completed: event.completed,
+    fills: event.fills,
+    partialVolumeHalfM3: event.partialVolumeHalfM3,
+  }));
+  const checks: V5CheckResult[] = [];
+  for (const check of registered.checks) {
+    switch (check) {
+      case "S":
+        checks.push(checkV5Start(grid, topUp, { occupancy: startOccupancy, fill: startFill }, events[0]?.partialVolumeHalfM3 ?? null, interval.m1M3));
+        break;
+      case 1:
+        checks.push(v5Numbered(1, check1Geometry(grid, { re: row.grid.re, ze: row.grid.ze }, solver, copy)));
+        break;
+      case 2:
+        checks.push(v5Numbered(2, check2Matrix(grid, finalOccupancy, solver, copy)));
+        break;
+      case 3: {
+        const measureLimit = uniform ? V1B_OUTER_LIMIT : SCALED_RESIDUAL_LIMIT;
+        let recordFailures = 0;
+        const problems: string[] = [];
+        for (const event of events) {
+          const solve = event.solve;
+          if (solve.converged === true && solve.relativeScaledResidual <= measureLimit && solve.balance <= BALANCE_LIMIT && Number.isFinite(solve.uptakeErrorBound) && solve.uptakeErrorBound >= 0) continue;
+          recordFailures++;
+          if (problems.length < 5) problems.push(`solve ${event.index}: converged ${String(solve.converged)}, measure ${String(solve.relativeScaledResidual)}, balance ${String(solve.balance)}`);
+        }
+        const lastEvent = events[final.eventIndex] as V4EventRecord;
+        const reported = { start: "end state", converged: lastEvent.solve.converged, uptakeHalf: lastEvent.solve.uptakeHalf };
+        const state = uniform ? check3FacetConvergence([{ reported, u, copy }]) : check3Convergence(copy, [{ reported, u }]);
+        checks.push({
+          check: 3,
+          passed: state.passed && recordFailures === 0,
+          value: state.value,
+          limit: measureLimit,
+          detail:
+            `${state.detail} | every solve's record (${events.length} solves: converged, measure <= ${String(measureLimit)}, balance <= ${String(BALANCE_LIMIT)}, finite bound): ` +
+            (recordFailures === 0 ? "all hold" : `${recordFailures} FAIL (${problems.join("; ")})`),
+        });
+        break;
+      }
+      case 7:
+        checks.push(v5Numbered(7, check7AreaFactor(copy, solver.areaFactor, false)));
+        break;
+      case 8: {
+        const ledger = harnessV5Ledger(grid, { occupancy: startOccupancy, fill: startFill }, { timeS: final.timeS, eventIndex: final.eventIndex, occupancy: finalOccupancy, fill: finalFill }, ledgerEvents, physics.cIcePerM3, interval.m1M3);
+        checks.push(checkV5Growth({ label: "end state", occupancy: finalOccupancy, fill: finalFill, crystalFaces: copy.crystalFaces }, startFill, ledgerEvents, interval.endTimeS, ledger));
+        break;
+      }
+      default:
+        throw new Error(`refusing to assemble: ${registered.id} names check ${String(check)}, which a V5 solver-axi row cannot compute`);
+    }
+  }
+  for (const check of checks) {
+    if (check.value !== null && !Number.isFinite(check.value) && check.passed) throw new Error(`refusing to assemble: ${registered.id} check ${String(check.check)} has no finite result`);
+  }
+  // The ratio, recomputed from the published start and end states with the copy's volumes: the row's own
+  // start volume (start crystal plus start fill) and its volume at t_end (completed plus partial).
+  const startVolumeM3 = harnessV5StartVolume(grid, startOccupancy, startFill);
+  const endVolumeM3 = harnessV5StateVolume(grid, finalOccupancy, finalFill);
+  const growthM3 = endVolumeM3 - startVolumeM3;
+  const readings = {
+    startVolumeM3,
+    endVolumeM3,
+    growthM3,
+    ratio: growthM3 / interval.geometricGrowthM3,
+    ratioOverDemand: growthM3 / interval.demandM3,
+    ratioOverPlaced: growthM3 / interval.placedM3,
+  };
+  const producerRatio = row.readings?.ratio ?? null;
+  if (producerRatio === null || !(v5Relative(producerRatio, readings.ratio) <= 1e-12)) {
+    return unscored("refused", `the recorded ratio ${String(producerRatio)} does not follow from the published states (table ${String(readings.ratio)}; Rule 9)`, null, checks);
+  }
+  const counted = events.every((event) => event.solve.converged) && row.growth.status === "reached";
+  const largest = { outerMeasure: 0, balance: 0, uptakeErrorBound: 0 };
+  let newtonLargest: number | null = null;
+  for (const event of events) {
+    if (event.solve.newton !== null) newtonLargest = Math.max(newtonLargest ?? 0, event.solve.newton.steps);
+    if (!event.solve.converged) continue;
+    largest.outerMeasure = Math.max(largest.outerMeasure, event.solve.relativeScaledResidual);
+    largest.balance = Math.max(largest.balance, event.solve.balance);
+    largest.uptakeErrorBound = Math.max(largest.uptakeErrorBound, event.solve.uptakeErrorBound);
+  }
+  const probeRelative = registered.probe === null ? null : v5Relative(readings.ratio, registered.probe.ratio);
+  return {
+    ...base,
+    status: counted ? "scored" : "not-converged",
+    refusal: null,
+    failure: row.growth.failure,
+    checks,
+    checksPassed: checks.length === registered.checks.length && checks.every((check) => check.passed),
+    counted,
+    start: { floorCells: topUp.floorCells, f0: topUp.f0, startVolumeM3, startError: startVolumeM3 / interval.m1M3 - 1 },
+    readings,
+    insideMark: v5Inside(readings.ratio),
+    producerRatio,
+    probe:
+      registered.probe === null
+        ? null
+        : { ratio: registered.probe.ratio, relative: probeRelative, within: probeRelative !== null && probeRelative <= V5_PROBE_RATIO_RELATIVE, source: registered.probe.source },
+    nearTwin: registered.nearTwin === null ? null : { ratio: registered.nearTwin.ratio, difference: readings.ratio - registered.nearTwin.ratio, source: registered.nearTwin.source },
+    solves: {
+      count: events.length,
+      completions: events.reduce((sum, event) => sum + event.completed.length, 0),
+      newtonStepsLargest: newtonLargest,
+      largestOuterMeasure: largest.outerMeasure,
+      largestBalance: largest.balance,
+      largestUptakeErrorBound: largest.uptakeErrorBound,
+    },
+    oracleSha256: oracleRow === undefined ? "" : row.oracle.rowSha256,
+  };
+}
+
+/** v5s-c7's readings against v5o-c7 (item 3) and case C v7's ratios over them. */
+export function v5SteppingReading(oracleRows: ReadonlyMap<string, V5RowInput>, axiRows: readonly V5AxiTableRow[], roster: V5Roster): V5SteppingReading {
+  const rule = roster.verdict.stepping;
+  const stepping = oracleRows.get(rule.row);
+  const against = oracleRows.get(rule.against);
+  const againstCase = roster.cases.find((row) => row.id === rule.against) as V5OracleCase | undefined;
+  const steppingRecords = stepping === undefined ? [] : v5Records(stepping);
+  const interval = against === undefined || againstCase === undefined ? null : harnessV5Interval(v5Records(against), againstCase.thresholdsSites);
+  const lastStartS = steppingRecords.length === 0 ? null : (steppingRecords[steppingRecords.length - 1] as HarnessV5Record).simTimeSeconds;
+  const coversT2 = interval !== null && lastStartS !== null && lastStartS >= interval.t2;
+  const readings = interval === null || steppingRecords.length === 0 ? null : harnessV5Stepping(steppingRecords, interval);
+  const growthM3 = (growthSites: number | null | undefined): number | null => (growthSites === null || growthSites === undefined ? null : growthSites * HARNESS_V5_SITE_VOLUME_M3);
+  const equalGrowth = growthM3(readings?.equalStart?.growthSites);
+  const fixedGrowth = growthM3(readings?.fixedTime.growthSites);
+  return {
+    row: rule.row,
+    against: rule.against,
+    lastStartS,
+    coversT2,
+    equalStartS: readings?.equalStartS ?? null,
+    equalStart: readings?.equalStart ?? null,
+    fixedTime: readings?.fixedTime ?? null,
+    ratios: axiRows
+      .filter((row) => row.interval === "c7")
+      .map((row) => ({
+        id: row.id,
+        overEqualStart: row.readings === null || equalGrowth === null ? null : row.readings.growthM3 / equalGrowth,
+        overFixedTime: row.readings === null || fixedGrowth === null ? null : row.readings.growthM3 / fixedGrowth,
+      })),
+  };
+}
+
+/** Item 5's grid error: per arm and interval, the three increments, two observed orders and the last increment. */
+export function v5GridError(axiRows: ReadonlyMap<string, V5AxiTableRow>, roster: V5Roster): V5GridErrorRecord[] {
+  const records: V5GridErrorRecord[] = [];
+  const ladders = new Map<string, V5AxiCase[]>();
+  for (const row of roster.cases) {
+    if (row.kind !== "solver-axi" || row.family !== "v5a") continue;
+    const key = `${row.interval} ${String(row.facet)}`;
+    ladders.set(key, [...(ladders.get(key) ?? []), row]);
+  }
+  for (const ladder of ladders.values()) {
+    const rows = [...ladder].sort((left, right) => right.cellSizeM - left.cellSizeM);
+    const ratios = rows.map((row) => {
+      const scored = axiRows.get(row.id);
+      return scored === undefined || scored.status !== "scored" || scored.readings === null ? null : scored.readings.ratio;
+    });
+    const increments = ratios.slice(1).map((fine, k) => (fine === null || ratios[k] === null ? null : v4Increment(fine, ratios[k] as number)));
+    const orders = ratios.slice(2).map((fine, k) => (fine === null || ratios[k] === null || ratios[k + 1] === null ? null : v4ObservedOrder(ratios[k] as number, ratios[k + 1] as number, fine)));
+    const first = rows[0] as V5AxiCase;
+    records.push({ interval: first.interval, facet: first.facet, rows: rows.map((row) => row.id), ratios, increments, orders, lastIncrement: increments[increments.length - 1] ?? null });
+  }
+  return records;
+}
+
+/** Item 5's verdict, the literal reading, the v6 reason and item 7's controls. */
+export function v5Verdict(oracleRows: ReadonlyMap<string, V5OracleTableRow>, axiRows: ReadonlyMap<string, V5AxiTableRow>, roster: V5Roster): V5Verdict {
+  const rule = roster.verdict;
+  const ratioOf = (id: string): number | null => {
+    const row = axiRows.get(id);
+    return row === undefined || row.status !== "scored" || row.readings === null ? null : row.readings.ratio;
+  };
+  const controlARows = new Set(rule.controlA.map((entry) => entry.row));
+  const rowsNotScored: string[] = [];
+  const failingChecks: string[] = [];
+  for (const registered of roster.cases) {
+    const row = registered.kind === "oracle" ? oracleRows.get(registered.id) : axiRows.get(registered.id);
+    if (row === undefined) {
+      rowsNotScored.push(`${registered.id} is missing`);
+      continue;
+    }
+    if (row.status !== "scored") rowsNotScored.push(`${registered.id} is ${row.status}${row.refusal === null ? "" : ` (${row.refusal})`}`);
+    for (const check of row.checks) {
+      if (check.passed) continue;
+      if (check.check === "S" && controlARows.has(registered.id)) continue;
+      if (check.check === "O3" && registered.kind === "oracle" && !registered.o3Deciding) continue;
+      failingChecks.push(`${registered.id} check ${String(check.check)}`);
+    }
+  }
+  const o3Row = oracleRows.get(rule.o3Row);
+  const o3 = { row: rule.o3Row, passed: o3Row?.checks.find((check) => check.check === "O3")?.passed === true };
+  const controlA = rule.controlA.map(({ row, counterpart }) => {
+    const scored = axiRows.get(row);
+    const other = axiRows.get(counterpart);
+    return {
+      row,
+      failsS: scored !== undefined && scored.checks.some((check) => check.check === "S" && !check.passed),
+      ratio: scored?.readings?.ratio ?? null,
+      startError: scored?.start?.startError ?? null,
+      counterpart,
+      counterpartPassesS: other !== undefined && other.checks.some((check) => check.check === "S" && check.passed),
+    };
+  });
+  const bRatio = ratioOf(rule.controlB.row);
+  const controlB = {
+    row: rule.controlB.row,
+    ratio: bRatio,
+    outsideMark: bRatio !== null && !v5Inside(bRatio),
+    counterparts: rule.controlB.counterparts.map((id) => ({ id, insideMark: ratioOf(id) !== null && v5Inside(ratioOf(id) as number) })),
+  };
+  const allFailAsRequired = controlA.every((entry) => entry.failsS && entry.counterpartPassesS) && controlB.outsideMark && controlB.counterparts.every((entry) => entry.insideMark);
+  const clausesBeside = (ids: readonly string[]): { readonly rows: Array<{ readonly id: string; readonly ratio: number | null; readonly inside: boolean }>; readonly unmet: string[] } => {
+    const rows = ids.map((id) => {
+      const ratio = ratioOf(id);
+      return { id, ratio, inside: ratio !== null && v5Inside(ratio) };
+    });
+    const unmet: string[] = [];
+    for (const row of rows) if (!row.inside) unmet.push(`${row.id} reads ${row.ratio === null ? "no ratio" : String(row.ratio)}, not inside [0.9, 1.1]`);
+    if (!o3.passed) unmet.push(`${rule.o3Row} fails O3`);
+    if (failingChecks.length > 0) unmet.push(`failing checks: ${failingChecks.join(", ")}`);
+    if (rowsNotScored.length > 0) unmet.push(`rows not scored: ${rowsNotScored.join("; ")}`);
+    if (!allFailAsRequired) unmet.push("a control does not fail as item 7 requires (or its counterpart does not pass)");
+    return { rows, unmet };
+  };
+  const mark = clausesBeside(rule.marked);
+  const literal = clausesBeside(rule.literal);
+  const v6Rows = rule.v6Rows.map((id) => {
+    const ratio = ratioOf(id);
+    return { id, ratio, inside: ratio === null ? null : v5Inside(ratio) };
+  });
+  const v6Failed = v6Rows.some((row) => row.inside === true);
+  const met = mark.unmet.length === 0;
+  return {
+    met,
+    g4Reading: met ? "met" : "unmet",
+    marked: mark.rows,
+    o3,
+    failingChecks,
+    rowsNotScored,
+    controls: { a: controlA, b: controlB, allFailAsRequired, c: "control (c) runs in the suite (negative-controls.test.ts); its outcome is read from the exact npm.cmd test receipt" },
+    unmetBecause: mark.unmet,
+    literal: { met: literal.unmet.length === 0, rows: literal.rows, unmetBecause: literal.unmet },
+    v6Reason: {
+      rows: v6Rows,
+      failed: v6Failed,
+      statement: v6Failed
+        ? "a case C v6 row at 0.04375 um reads inside the mark: the reason that the 10% mark at 0.35 um does not separate v6 from v7 failed, and V5 does not separate v6 from v7 on this case; the verdict does not change"
+        : "neither case C v6 row at 0.04375 um reads inside the mark (or one has no ratio)",
+    },
+    detail: `V5 ${met ? "met" : "unmet"}${met ? "" : ` (${mark.unmet.join("; ")})`}; literal reading ${literal.unmet.length === 0 ? "met" : "unmet"}`,
+  };
+}
+
+const V5_FORECAST_READING =
+  "a forecast hits only when every clause holds on every row it names, counting a row only when every solve it reports converged and, for an " +
+  "oracle row, every relaxation; ranges inclusive, \"below\" and \"under\" strict, values unrounded; F46 and F47 read v5s-c7 from an equal start; " +
+  "F50's core-hours are the sum of the rows' wall times";
+
+/** F46-F50 by the plan's marking rules. */
+export function v5MarkForecast(
+  forecast: V5Forecast,
+  oracleRows: ReadonlyMap<string, V5OracleTableRow>,
+  axiRows: ReadonlyMap<string, V5AxiTableRow>,
+  stepping: V5SteppingReading,
+  roster: V5Roster,
+): V5ForecastMark {
+  const mark = (clauses: number, inside: number, detail: string): V5ForecastMark => ({
+    id: forecast.id,
+    statement: forecast.statement,
+    outcome: inside === clauses ? "hit" : "miss",
+    reading: V5_FORECAST_READING,
+    detail: `${inside} of ${clauses} clause(s) inside: ${detail}`,
+    clauses,
+    clausesInside: inside,
+  });
+  const steppingCounted = oracleRows.get(stepping.row)?.counted === true && oracleRows.get(stepping.against)?.counted === true;
+  const rule = forecast.rule;
+  switch (rule.kind) {
+    case "stepping": {
+      const parts = rule.clauses.map(({ reading, low, high }) => {
+        const value = steppingCounted ? (reading === "xG" ? stepping.equalStart?.xG : stepping.equalStart?.xD) ?? null : null;
+        return { inside: value !== null && value >= low && value <= high, text: `${reading} ${value === null ? "not counted" : String(value)} in [${String(low)}, ${String(high)}]` };
+      });
+      return mark(parts.length, parts.filter((part) => part.inside).length, parts.map((part) => part.text).join("; "));
+    }
+    case "ratios": {
+      const parts = rule.clauses.map((clause) => {
+        const row = axiRows.get(clause.row);
+        const counted = row !== undefined && row.counted && row.readings !== null && (rule.over === "G" || steppingCounted);
+        const value = !counted ? null : rule.over === "G" ? (row.readings as NonNullable<V5AxiTableRow["readings"]>).ratio : (stepping.ratios.find((entry) => entry.id === clause.row)?.overEqualStart ?? null);
+        const inside = value !== null && (clause.below !== undefined ? value < clause.below : value >= (clause.low as number) && value <= (clause.high as number));
+        const bound = clause.below !== undefined ? `below ${String(clause.below)}` : `in [${String(clause.low)}, ${String(clause.high)}]`;
+        return { inside, text: `${clause.row} ${value === null ? "not counted" : String(value)} ${bound}` };
+      });
+      return mark(parts.length, parts.filter((part) => part.inside).length, `${rule.over === "G" ? "over G" : "over v5s-c7's equal-start growth"}: ${parts.map((part) => part.text).join("; ")}`);
+    }
+    case "wall-time": {
+      let total = 0;
+      const parts = roster.cases.map((registered) => {
+        const row = registered.kind === "oracle" ? oracleRows.get(registered.id) : axiRows.get(registered.id);
+        const counted = row !== undefined && row.counted && Number.isFinite(row.wallSeconds);
+        if (counted) total += row.wallSeconds;
+        return { counted, inside: counted && row.wallSeconds < rule.perRowSeconds, text: `${registered.id} ${counted ? `${row.wallSeconds.toFixed(1)} s` : "not counted"}` };
+      });
+      const totalInside = parts.every((part) => part.counted) && total < rule.totalSeconds;
+      return mark(
+        parts.length + 1,
+        parts.filter((part) => part.inside).length + (totalInside ? 1 : 0),
+        `${parts.map((part) => part.text).join("; ")}; sum ${total.toFixed(1)} s (${(total / 3600).toFixed(3)} core-hours) under ${String(rule.totalSeconds)} s: ${String(totalInside)}`,
+      );
+    }
+  }
+}
+
+/** The table's refusals of its input (item 7's R; V4 item 10): duplicates, unknown and missing ids, unclean trees, mixed commits. */
+export function v5InputProblems(inputs: readonly V5RowInput[], roster: V5Roster): string[] {
+  const problems: string[] = [];
+  const registered = new Set(roster.cases.map((row) => row.id));
+  const byId = new Map<string, V5RowInput[]>();
+  for (const input of inputs) {
+    const id = String(input.row?.id);
+    byId.set(id, [...(byId.get(id) ?? []), input]);
+  }
+  for (const [id, list] of byId) {
+    if (!registered.has(id)) problems.push(`${id} is not a registered V5 row (${list.map((input) => input.source).join(", ")})`);
+    else if (list.length > 1) problems.push(`${id} appears ${list.length} times (${list.map((input) => input.source).join(", ")})`);
+  }
+  const missing = roster.cases.filter((row) => !byId.has(row.id)).map((row) => row.id);
+  if (missing.length > 0) problems.push(`${missing.length} registered row(s) missing (${missing.join(", ")})`);
+  const unclean = inputs.filter((input) => input.row?.run?.clean !== true).map((input) => String(input.row?.id));
+  if (unclean.length > 0) problems.push(`row(s) whose run block names a tree that was not clean (${unclean.join(", ")})`);
+  const commits = new Map<string, string[]>();
+  for (const input of inputs) {
+    const commit = String(input.row?.run?.commit);
+    commits.set(commit, [...(commits.get(commit) ?? []), String(input.row?.id)]);
+  }
+  if (commits.size > 1) problems.push(`rows ran at different commits (${[...commits].map(([commit, ids]) => `${commit}: ${ids.join(", ")}`).join("; ")})`);
+  return problems;
+}
+
+/** The committed probe records the table reads (item 6): the runs extract and every comparison file the roster names. */
+export function v5ScratchFiles(roster: V5Roster = V5_ROSTER): string[] {
+  const files = new Set<string>([V5_RUNS_EXTRACT_FILE]);
+  for (const row of roster.cases) {
+    if (row.kind !== "solver-axi") continue;
+    if (row.probe !== null) files.add(row.probe.file);
+    if (row.nearTwin !== null) files.add(row.nearTwin.file);
+  }
+  return [...files].sort();
+}
+
+/** The roster's probe constants against the committed records: every ratio equals its file's results[index].ratioDm, and every oracle locator names an extract run. */
+export function v5ScratchProblems(scratch: ReadonlyMap<string, unknown>, roster: V5Roster = V5_ROSTER): string[] {
+  const problems: string[] = [];
+  for (const row of roster.cases) {
+    if (row.kind === "oracle") {
+      if (row.probe === null) continue;
+      const records = jsonAt(scratch.get(row.probe.file), ["runs", row.probe.run, "records"]);
+      if (!Array.isArray(records) || records.length !== row.probe.updates) problems.push(`${row.id}: ${row.probe.file} does not hold run ${row.probe.run} to its ${row.probe.updates} updates`);
+      continue;
+    }
+    for (const value of [row.probe, row.nearTwin]) {
+      if (value === null) continue;
+      const record = scratch.get(value.file);
+      if (record === undefined) {
+        problems.push(`${row.id}: the committed record ${value.file} was not read`);
+        continue;
+      }
+      const committed = jsonAt(record, ["results", String(value.index), "ratioDm"]);
+      if (!Object.is(committed, value.ratio)) problems.push(`${row.id}: the roster's ratio ${String(value.ratio)} is not ${value.source}'s ${String(committed)}`);
+    }
+  }
+  return problems;
+}
+
+/**
+ * The V5 table (items 5 to 9). `inputs` are every row record below --oracle and --in with its files as
+ * read; `regression` check 11's four inputs (the V1-V3 and V1b fields, V4's nine rows' fields and events);
+ * `scratch` the committed probe records by repository path (v5ScratchFiles: the runs extract and the
+ * comparison files); `own` the table's commit, tree state and Node versions.
+ */
+export function assembleV5Table(
+  inputs: readonly V5RowInput[],
+  regression: null | { readonly v1v3: RegressionInput; readonly v1b: RegressionInput; readonly v4Fields: RegressionInput; readonly v4Events: RegressionInput; readonly v4Ids: readonly string[] },
+  scratch: ReadonlyMap<string, unknown>,
+  own: { readonly commit: string; readonly clean: boolean; readonly node?: string; readonly pinnedNode?: string; readonly regressionNodes?: readonly string[] },
+  roster: V5Roster = V5_ROSTER,
+): V5Table {
+  const problems = v5InputProblems(inputs, roster);
+  if (regression === null) problems.push("the regression comparison (check 11) is missing");
+  problems.push(...v5ScratchProblems(scratch, roster));
+  if (problems.length > 0) throw new Error(`refusing to assemble the V5 table: ${problems.join("; ")}`);
+  const extract = scratch.get(V5_RUNS_EXTRACT_FILE);
+  const check11 = regression as NonNullable<typeof regression>;
+  const v1v3 = check11Regression(AXI_CASES.map((row) => row.id), check11.v1v3);
+  const v1b = check11Regression(V1B_CASES.map((row) => row.id), check11.v1b);
+  const v4Fields = check11Regression(check11.v4Ids, check11.v4Fields);
+  const v4Events = check11Regression(check11.v4Ids, check11.v4Events);
+  if (!v1v3.passed || !v1b.passed || !v4Fields.passed || !v4Events.passed) {
+    throw new Error(
+      `refusing to assemble the V5 table: check 11 does not hold (${v1v3.equal} of ${v1v3.registeredRows} V1-V3, ${v1b.equal} of ${v1b.registeredRows} V1b, ` +
+        `${v4Fields.equal} and ${v4Events.equal} of ${v4Fields.registeredRows} V4 field and events files reproduce their committed digests): ` +
+        `${[...v1v3.problems, ...v1b.problems, ...v4Fields.problems, ...v4Events.problems].slice(0, 5).join("; ")}`,
+    );
+  }
+  const byId = new Map(inputs.map((input) => [input.row.id, input]));
+  // R: a solver-axi row whose recorded oracle digest is not its oracle record's.
+  const digestProblems: string[] = [];
+  for (const registered of roster.cases) {
+    if (registered.kind !== "solver-axi") continue;
+    const row = byId.get(registered.id)?.row as V5AxiRowRecord | undefined;
+    const oracle = byId.get(registered.oracle);
+    if (row?.oracle?.rowSha256 !== oracle?.rowSha256) {
+      digestProblems.push(`${registered.id} records oracle digest ${String(row?.oracle?.rowSha256)}, but ${registered.oracle}'s record is ${String(oracle?.rowSha256)}`);
+    }
+  }
+  if (digestProblems.length > 0) throw new Error(`refusing to assemble the V5 table: ${digestProblems.slice(0, 5).join("; ")}`);
+  const oracleScored = roster.cases
+    .filter((row): row is V5OracleCase => row.kind === "oracle")
+    .map((registered) => scoreV5OracleRow(registered, byId.get(registered.id) as V5RowInput, extract));
+  // Item 6: an oracle row that differs from its probe run in any compared field stops the table.
+  const differing = oracleScored.filter((row) => row.probe !== null && !row.probe.equal);
+  if (differing.length > 0) {
+    throw new Error(
+      `refusing to assemble the V5 table: item 6 stops it, an oracle row differs from its probe run (${differing.map((row) => `${row.id}: ${row.probe?.first ?? ""}`).join("; ")}); ` +
+        "diagnose the difference, and read the rows only after a dated plan entry says whether the default path changed",
+    );
+  }
+  const oracleInputs = new Map(roster.cases.filter((row) => row.kind === "oracle").map((row) => [row.id, byId.get(row.id) as V5RowInput]));
+  const steppingInput = oracleInputs.get(roster.verdict.stepping.row);
+  const againstCase = roster.cases.find((row) => row.id === roster.verdict.stepping.against) as V5OracleCase;
+  const againstInterval = harnessV5Interval(v5Records(oracleInputs.get(roster.verdict.stepping.against) as V5RowInput), againstCase.thresholdsSites);
+  const steppingRecords = steppingInput === undefined ? [] : v5Records(steppingInput);
+  const lastStart = steppingRecords[steppingRecords.length - 1]?.simTimeSeconds;
+  if (againstInterval === null || lastStart === undefined || !(lastStart >= againstInterval.t2)) {
+    throw new Error(`refusing to assemble the V5 table: ${roster.verdict.stepping.row} has no start at or after ${roster.verdict.stepping.against}'s t2 (${String(againstInterval?.t2)} s; last start ${String(lastStart)} s)`);
+  }
+  const axiScored = roster.cases
+    .filter((row): row is V5AxiCase => row.kind === "solver-axi")
+    .map((registered) => scoreV5AxiRow(registered, byId.get(registered.id) as V5RowInput, byId.get(registered.oracle)));
+  const oracleById = new Map(oracleScored.map((row) => [row.id, row]));
+  const axiById = new Map(axiScored.map((row) => [row.id, row]));
+  const stepping = v5SteppingReading(oracleInputs, axiScored, roster);
+  const pinned = own.pinnedNode === undefined ? null : own.pinnedNode.trim().replace(/^v?/, "v");
+  const rowNodes = [...new Set(inputs.map((input) => String(input.row.run?.node)))].sort();
+  const regressionNodes = [...new Set(own.regressionNodes ?? [])].sort();
+  const axiAgreement = axiScored
+    .filter((row) => row.probe !== null)
+    .map((row) => ({ id: row.id, ratio: row.readings?.ratio ?? null, probe: (row.probe as NonNullable<V5AxiTableRow["probe"]>).ratio, relative: row.probe?.relative ?? null, within: row.probe?.within === true }));
+  return {
+    schema: V5_TABLE_SCHEMA,
+    label: V5_LABEL,
+    claimBoundary: V5_CLAIM_BOUNDARY,
+    registeredRows: roster.cases.length,
+    commit: own.commit,
+    clean: own.clean,
+    node: {
+      pinned,
+      table: own.node ?? null,
+      rows: rowNodes,
+      regression: regressionNodes,
+      allOnPinned: pinned !== null && own.node === pinned && rowNodes.every((node) => node === pinned) && regressionNodes.length > 0 && regressionNodes.every((node) => node === pinned),
+    },
+    consumed: roster.cases.map((registered) => {
+      const input = byId.get(registered.id) as V5RowInput;
+      return { id: registered.id, source: input.source, rowSha256: input.rowSha256, fieldSha256: input.field?.sha256 ?? "", eventsSha256: input.events?.sha256 ?? "", commit: input.row.run.commit };
+    }),
+    oracleRows: oracleScored,
+    axiRows: axiScored,
+    stepping,
+    verdict: v5Verdict(oracleById, axiById, roster),
+    gridError: v5GridError(axiById, roster),
+    estimate: {
+      rows: roster.verdict.estimateRows.map((id) => {
+        const row = axiById.get(id);
+        const interval = row === undefined ? null : oracleById.get((roster.cases.find((entry) => entry.id === id) as V5AxiCase).oracle)?.intervalReading ?? null;
+        return { id, value: row?.readings === null || row?.readings === undefined || interval === null || row.status !== "scored" ? null : interval.geometricGrowthM3 / row.readings.growthM3 - 1 };
+      }),
+      knownTerms: V5_ESTIMATE_TERMS,
+    },
+    forecasts: roster.forecasts.map((forecast) => v5MarkForecast(forecast, oracleById, axiById, stepping, roster)),
+    agreement: {
+      oracle: oracleScored.map((row) => row.probe).filter((row): row is V5OracleAgreement => row !== null),
+      axi: axiAgreement,
+      allWithin: axiAgreement.every((row) => row.within),
+      diagnose: axiAgreement.filter((row) => !row.within).map((row) => row.id),
+    },
+    regression: { v1v3, v1b, v4Fields, v4Events },
+    scope: V5_SCOPE,
+    checksBySuite: V5_CHECKS_BY_SUITE,
+    controlsExecutedBySuite: V5_SUITE_CONTROLS,
   };
 }

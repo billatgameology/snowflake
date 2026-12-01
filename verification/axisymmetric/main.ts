@@ -40,7 +40,7 @@ import { cpus } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isCliEntry } from "../../scripts/cli-entry.ts";
-import { AXI_CASES, AXI_ROSTER, AXI_WALK_SETTINGS, V1B_CASES, V1B_ROSTER, V4_CASES, V4_ROSTER, v4Selection } from "./cases.ts";
+import { AXI_CASES, AXI_ROSTER, AXI_WALK_SETTINGS, V1B_CASES, V1B_ROSTER, V4_CASES, V4_ROSTER, V5_CASES, v4Selection, v5Selection, type V5AxiCase } from "./cases.ts";
 import type { RegressionDigest, RegressionInput, RegressionRerun } from "./checks.ts";
 import { freeSpaceWalk } from "./references.ts";
 import {
@@ -77,6 +77,29 @@ import {
   type V4RowRecord,
   type V4RunRecord,
 } from "./table.ts";
+import {
+  assembleV5AxiRow,
+  assembleV5OracleRow,
+  assembleV5Table,
+  solveV5AxiCase,
+  solveV5OracleCase,
+  v5AxiEventsFile,
+  v5AxiFieldArrays,
+  v5OracleEventsFile,
+  v5ScratchFiles,
+  type V5AxiEventsFile,
+  type V5AxiRowRecord,
+  type V5OracleInput,
+  type V5OracleRowRecord,
+  type V5OracleEventsFile,
+  type V5RowInput,
+  type V5RunRecord,
+} from "./table.ts";
+
+/** The committed V4 row records V5's check 11 compares with (V5 item 7, check 11). */
+const COMMITTED_V4_ROWS = fileURLToPath(new URL("../../evidence/phase10-axisymmetric-v4/rows/", import.meta.url));
+/** V5's check 11 reruns V4's nine rows at 0.4, 0.2 and 0.1 um (V5 item 7, check 11; item 9's command). */
+const V5_V4_REGRESSION_IDS = ["v4t-0p4", "v4t-0p2", "v4t-0p1", "v4u-0p4", "v4u-0p2", "v4u-0p1", "v4k-0p4", "v4k-0p2", "v4k-0p1"] as const;
 
 /** The committed V1-V3 row records check 11 compares with (V1b item 8, check 11). */
 const COMMITTED_V1V3_ROWS = fileURLToPath(new URL("../../evidence/phase10-axisymmetric-v1/rows/", import.meta.url));
@@ -305,13 +328,142 @@ function runWalks(args: readonly string[]): void {
   }
 }
 
-/** `--set`: absent for the V1-V3 roster; `v1b` for the V1b roster; `v4` for the V4 roster. */
-function rosterSet(args: readonly string[]): "v1v3" | "v1b" | "v4" {
+/** `--set`: absent for the V1-V3 roster; `v1b` for the V1b roster; `v4` for the V4 roster; `v5` for the V5 roster. */
+function rosterSet(args: readonly string[]): "v1v3" | "v1b" | "v4" | "v5" {
   const value = option(args, "--set");
   if (value === undefined) return "v1v3";
   if (value === "v1b") return "v1b";
   if (value === "v4") return "v4";
-  throw new Error(`--set takes v1b or v4 (without --set the V1-V3 roster runs), got ${value}`);
+  if (value === "v5") return "v5";
+  throw new Error(`--set takes v1b, v4 or v5 (without --set the V1-V3 roster runs), got ${value}`);
+}
+
+/** A file of one JSON object whose `key` array holds one item per line. */
+function linesJson(file: Record<string, unknown>, key: string): string {
+  const { [key]: items, ...head } = file;
+  const fields = Object.entries(head).map(([name, value]) => `${JSON.stringify(name)}:${JSON.stringify(value)}`);
+  const list = items as readonly unknown[];
+  return `{${fields.join(",")},${JSON.stringify(key)}:[\n${list.map((item) => JSON.stringify(item)).join(",\n")}\n]}\n`;
+}
+
+/** Write an events file (replacing a killed run's leftover) and return its digest record. */
+function writeEvents(directory: string, id: string, text: string): { readonly file: string; readonly bytes: number; readonly sha256: string } {
+  const name = `${id}.events.json`;
+  const path = join(directory, name);
+  const bytes = Buffer.from(text, "utf8");
+  rmSync(path, { force: true });
+  writeNew(path, bytes);
+  return { file: name, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") };
+}
+
+/**
+ * An oracle row's record below `directory` (V5 item 1: "A solver-axi row reads its oracle row's record
+ * below --oracle <dir> and records that record's sha256"), with its events file as read. Refused when
+ * the id is not found exactly once.
+ */
+export function readV5OracleInput(directory: string, id: string): V5OracleInput {
+  if (!existsSync(directory)) throw new Error(`the oracle directory ${directory} does not exist`);
+  const found: string[] = [];
+  for (const folder of directoriesBelow(directory)) if (existsSync(join(folder, `${id}.row.json`))) found.push(folder);
+  if (found.length !== 1) throw new Error(`${id}.row.json is found ${found.length} times below ${directory} (${found.join(", ") || "none"}); exactly one is required`);
+  const folder = found[0] as string;
+  const bytes = readFileSync(join(folder, `${id}.row.json`));
+  const row = JSON.parse(bytes.toString("utf8")) as V5OracleRowRecord;
+  let events: V5OracleInput["events"] = null;
+  const eventsPath = join(folder, `${id}.events.json`);
+  if (row.events?.file === `${id}.events.json` && existsSync(eventsPath)) {
+    const eventsBytes = readFileSync(eventsPath);
+    events = {
+      sha256: createHash("sha256").update(eventsBytes).digest("hex"),
+      bytes: eventsBytes.length,
+      record: JSON.parse(eventsBytes.toString("utf8")) as V5OracleEventsFile,
+    };
+  }
+  return { source: relative(REPOSITORY_ROOT, join(folder, `${id}.row.json`)).split("\\").join("/"), rowSha256: createHash("sha256").update(bytes).digest("hex"), row, events };
+}
+
+/**
+ * The V5 rows (V5 item 4) with the registered settings only, in the order --only names them. An oracle
+ * row writes its events file and its row record; a solver-axi row reads its oracle row's record below
+ * --oracle, and writes its field file, its events file and its row record. Each row's run block names
+ * the command, Node version, host, start and end times, peak resident memory, the commit and whether
+ * the tree was clean (V4 item 1).
+ */
+function runV5Rows(args: readonly string[]): void {
+  const directory = resolve(requiredOption(args, "--out"));
+  const oracleOption = option(args, "--oracle");
+  const selected = v5Selection(option(args, "--only"));
+  const needsOracle = selected.filter((row): row is V5AxiCase => row.kind === "solver-axi");
+  if (needsOracle.length > 0 && oracleOption === undefined) {
+    throw new Error(`rows --set v5: ${needsOracle.map((row) => row.id).join(", ")} read their oracle rows' records below --oracle <dir>, which is required`);
+  }
+  mkdirSync(directory, { recursive: true });
+  const release = acquireLock(join(directory, "rows.lock"));
+  const command = `node verification/axisymmetric/main.ts rows ${args.join(" ")}`;
+  try {
+    for (const registered of selected) {
+      const rowPath = join(directory, `${registered.id}.row.json`);
+      if (existsSync(rowPath)) {
+        process.stdout.write(`${registered.id}: finished, not overwritten\n`);
+        continue;
+      }
+      const startedAt = new Date().toISOString();
+      const treeAtStart = treeState();
+      const began = performance.now();
+      const runBlock = (solveSeconds: number): V5RunRecord => {
+        const treeAtEnd = treeState();
+        return {
+          ...runRecord(command, startedAt, (performance.now() - began) / 1000),
+          peakResidentKiB: process.resourceUsage().maxRSS,
+          commit: treeAtStart.commit,
+          clean: treeAtStart.clean && treeAtEnd.clean && treeAtStart.commit === treeAtEnd.commit,
+          treeAtStart,
+          treeAtEnd,
+          solveSeconds,
+        };
+      };
+      if (registered.kind === "oracle") {
+        const solved = solveV5OracleCase(registered, (update) => {
+          if (update.index % 25 === 0 || update.surface === null) {
+            process.stdout.write(
+              `  ${registered.id} record ${update.index}: t ${update.simTimeSeconds} s, mass ${update.geometricMass} sites, ${update.shape.zLayers} layers, r ${update.shape.r}, ` +
+                `${update.relaxation.sweeps} sweeps; ${((performance.now() - began) / 1000).toFixed(1)} s\n`,
+            );
+          }
+        });
+        const eventsFile = v5OracleEventsFile(solved);
+        const events = writeEvents(directory, registered.id, linesJson(eventsFile as unknown as Record<string, unknown>, "updates"));
+        const run = runBlock(solved.solveSeconds);
+        const row = assembleV5OracleRow(solved, eventsFile, events, run);
+        writeNew(rowPath, `${formatJson(row)}\n`);
+        const interval = row.readings.interval;
+        process.stdout.write(
+          `${registered.id}: ${row.end.kind === "registered" ? "stopped as registered" : "INVALID"} (${row.end.reason}${row.end.error === null ? "" : `: ${row.end.error}`}); ${row.records} records; ` +
+            `${interval === null ? "no interval" : `t1 ${interval.t1} s, t2 ${interval.t2} s, m1 ${interval.m1Sites}, m2 ${interval.m2Sites} sites, G ${interval.geometricGrowthM3} m^3`}; ` +
+            `${run.wallSeconds.toFixed(1)} s, peak ${(run.peakResidentKiB / 1024).toFixed(0)} MiB; tree ${run.clean ? "clean" : "NOT CLEAN"} at ${run.commit.slice(0, 12)}\n`,
+        );
+        continue;
+      }
+      const oracle = readV5OracleInput(resolve(oracleOption as string), registered.oracle);
+      const solved = solveV5AxiCase(registered, oracle);
+      const arrays = v5AxiFieldArrays(solved);
+      const field = writeField(directory, registered.id, arrays);
+      const eventsFile = v5AxiEventsFile(solved);
+      const events = writeEvents(directory, registered.id, linesJson(eventsFile as unknown as Record<string, unknown>, "events"));
+      const run = runBlock(solved.solveSeconds);
+      const row = assembleV5AxiRow(solved, eventsFile, field, events, run);
+      writeNew(rowPath, `${formatJson(row)}\n`);
+      const growth = row.growth;
+      process.stdout.write(
+        `${registered.id}: ${growth.status}${growth.failure === null ? "" : ` (${growth.failure})`}; start ${row.start.rule}${row.start.f0 === null ? "" : ` f0 ${row.start.f0}`}; ` +
+          `${growth.events} solves, ${growth.completions} completions; ratio ${row.readings === null ? "none" : String(row.readings.ratio)}; ` +
+          `ledger ${growth.ledger === null ? "none" : growth.ledger.imbalanceOverStart.toExponential(2)}; ${run.wallSeconds.toFixed(2)} s (growth ${solved.solveSeconds.toFixed(2)} s), ` +
+          `peak ${(run.peakResidentKiB / 1024).toFixed(0)} MiB; tree ${run.clean ? "clean" : "NOT CLEAN"} at ${run.commit.slice(0, 12)}\n`,
+      );
+    }
+  } finally {
+    release();
+  }
 }
 
 /** `git rev-parse HEAD` and whether `git status --porcelain` is empty, in the repository root. */
@@ -435,6 +587,124 @@ export function readV4RowInputs(directory: string): V4RowInput[] {
     }
   }
   return inputs;
+}
+
+/** Every V5 row record in the trees below the directories, with its field and events files as read. */
+export function readV5RowInputs(directories: readonly string[]): V5RowInput[] {
+  const inputs: V5RowInput[] = [];
+  for (const directory of directories) {
+    if (!existsSync(directory)) throw new Error(`refusing to assemble: the row directory ${directory} does not exist`);
+    for (const folder of directoriesBelow(directory)) {
+      for (const name of readdirSync(folder).sort()) {
+        if (!name.endsWith(".row.json")) continue;
+        const bytes = readFileSync(join(folder, name));
+        const row = JSON.parse(bytes.toString("utf8")) as V5OracleRowRecord | V5AxiRowRecord;
+        if (`${String(row.id)}.row.json` !== name) throw new Error(`${join(folder, name)} holds another row's id`);
+        let field: V5RowInput["field"] = null;
+        const fieldPath = join(folder, `${row.id}.field.f64`);
+        if (row.kind === "solver-axi" && row.field?.file === `${row.id}.field.f64` && existsSync(fieldPath)) {
+          const fieldBytes = readFileSync(fieldPath);
+          field = { sha256: createHash("sha256").update(fieldBytes).digest("hex"), bytes: fieldBytes.length, arrays: decodeLayout(fieldBytes, row.field) };
+        }
+        let events: V5RowInput["events"] = null;
+        const eventsPath = join(folder, `${row.id}.events.json`);
+        if (row.events?.file === `${row.id}.events.json` && existsSync(eventsPath)) {
+          const eventsBytes = readFileSync(eventsPath);
+          events = {
+            sha256: createHash("sha256").update(eventsBytes).digest("hex"),
+            bytes: eventsBytes.length,
+            record: JSON.parse(eventsBytes.toString("utf8")) as V5OracleEventsFile | V5AxiEventsFile,
+          };
+        }
+        inputs.push({ source: relative(REPOSITORY_ROOT, join(folder, name)).split("\\").join("/"), rowSha256: createHash("sha256").update(bytes).digest("hex"), row, field, events });
+      }
+    }
+  }
+  return inputs;
+}
+
+/**
+ * V5's check 11 over V4's nine rows (item 7): the committed field and events digests of
+ * evidence/phase10-axisymmetric-v4/rows/ and the regression directory's rows with both files hashed as read.
+ */
+export function readV4FileRegressionInputs(regressionDirectory: string): { readonly fields: RegressionInput; readonly events: RegressionInput } {
+  if (!existsSync(regressionDirectory)) throw new Error(`refusing to assemble: the regression directory ${regressionDirectory} does not exist (check 11)`);
+  const digestOf = (value: unknown): RegressionDigest | null => {
+    const entry = value as { sha256?: unknown; bytes?: unknown } | null | undefined;
+    return typeof entry?.sha256 === "string" && typeof entry.bytes === "number" ? { sha256: entry.sha256, bytes: entry.bytes } : null;
+  };
+  const committedFields = new Map<string, RegressionDigest>();
+  const committedEvents = new Map<string, RegressionDigest>();
+  for (const id of V5_V4_REGRESSION_IDS) {
+    const path = join(COMMITTED_V4_ROWS, `${id}.row.json`);
+    if (!existsSync(path)) continue;
+    const record = JSON.parse(readFileSync(path, "utf8")) as { id?: unknown; field?: unknown; events?: unknown };
+    const field = digestOf(record.field);
+    const events = digestOf(record.events);
+    if (record.id !== id || field === null || events === null) throw new Error(`committed V4 row record ${id} has no id, field or events digest`);
+    committedFields.set(id, field);
+    committedEvents.set(id, events);
+  }
+  const fields = new Map<string, RegressionRerun>();
+  const events = new Map<string, RegressionRerun>();
+  for (const name of readdirSync(regressionDirectory).sort()) {
+    if (!name.endsWith(".row.json")) continue;
+    const id = name.slice(0, -".row.json".length);
+    const record = JSON.parse(readFileSync(join(regressionDirectory, name), "utf8")) as { id?: unknown; field?: { file?: unknown }; events?: { file?: unknown } };
+    if (record.id !== id) throw new Error(`${name} in the regression directory holds another row's id`);
+    const hashed = (file: unknown, expected: string): RegressionDigest | null => {
+      const path = join(regressionDirectory, expected);
+      if (file !== expected || !existsSync(path)) return null;
+      const bytes = readFileSync(path);
+      return { sha256: createHash("sha256").update(bytes).digest("hex"), bytes: bytes.length };
+    };
+    fields.set(id, { recorded: digestOf(record.field), file: hashed(record.field?.file, `${id}.field.f64`) });
+    events.set(id, { recorded: digestOf(record.events), file: hashed(record.events?.file, `${id}.events.json`) });
+  }
+  return { fields: { committed: committedFields, rerun: fields }, events: { committed: committedEvents, rerun: events } };
+}
+
+function runV5Table(args: readonly string[]): void {
+  if (option(args, "--references") !== undefined) throw new Error("table --set v5 takes no --references: V5 has no walks");
+  const oracleDirectory = resolve(requiredOption(args, "--oracle"));
+  const rowsDirectory = resolve(requiredOption(args, "--in"));
+  const regressionDirectory = resolve(requiredOption(args, "--regression"));
+  const regressionV1bDirectory = resolve(requiredOption(args, "--regression-v1b"));
+  const regressionV4Directory = resolve(requiredOption(args, "--regression-v4"));
+  const outputPath = resolve(requiredOption(args, "--out"));
+  if (existsSync(outputPath)) throw new Error(`refusing to overwrite ${outputPath}`);
+  const regressionNodes: string[] = [];
+  for (const directory of [regressionDirectory, regressionV1bDirectory, regressionV4Directory]) {
+    if (!existsSync(directory)) continue;
+    for (const name of readdirSync(directory)) {
+      if (!name.endsWith(".row.json")) continue;
+      regressionNodes.push(String((JSON.parse(readFileSync(join(directory, name), "utf8")) as { run?: { node?: unknown } }).run?.node));
+    }
+  }
+  const v4 = readV4FileRegressionInputs(regressionV4Directory);
+  const nvmrc = join(REPOSITORY_ROOT, ".nvmrc");
+  const scratch = new Map<string, unknown>();
+  for (const file of v5ScratchFiles()) scratch.set(file, JSON.parse(readFileSync(join(REPOSITORY_ROOT, file), "utf8")));
+  const table = assembleV5Table(
+    readV5RowInputs([oracleDirectory, rowsDirectory]),
+    {
+      v1v3: readRegressionInput(regressionDirectory),
+      v1b: readRegressionInput(regressionV1bDirectory, COMMITTED_V1B_ROWS),
+      v4Fields: v4.fields,
+      v4Events: v4.events,
+      v4Ids: V5_V4_REGRESSION_IDS,
+    },
+    scratch,
+    { ...treeState(), node: process.version, pinnedNode: existsSync(nvmrc) ? readFileSync(nvmrc, "utf8") : undefined, regressionNodes },
+  );
+  writeNew(outputPath, `${formatJson(table)}\n`);
+  const verdict = table.verdict;
+  process.stdout.write(
+    `V5 table: ${table.oracleRows.length + table.axiRows.length} rows; V5 ${verdict.met ? "met" : "unmet"} (${verdict.detail}); ` +
+      `probe agreement ${table.agreement.allWithin ? "all within 1e-6" : `NOT all within (diagnose: ${table.agreement.diagnose.join(", ")})`}; ` +
+      `check 11 ${table.regression.v1v3.equal} + ${table.regression.v1b.equal} + ${table.regression.v4Fields.equal}/${table.regression.v4Events.equal} equal\n` +
+      table.forecasts.map((mark) => `  ${mark.id}: ${mark.outcome} (${mark.detail})\n`).join(""),
+  );
 }
 
 function runV4Table(args: readonly string[]): void {
@@ -693,6 +963,12 @@ export function axisymmetricCli(argv: readonly string[]): void {
   const set = rosterSet(rest);
   switch (command) {
     case "list":
+      if (set === "v5") {
+        for (const row of V5_CASES) {
+          process.stdout.write(`${row.id}\tV5\t${row.kind}\t${row.role}\t${row.heldOut ? "held out" : "probe-known"}\t${row.description}\n`);
+        }
+        return;
+      }
       if (set === "v4") {
         for (const row of V4_CASES) {
           process.stdout.write(
@@ -714,17 +990,20 @@ export function axisymmetricCli(argv: readonly string[]): void {
       }
       return;
     case "rows":
-      if (set === "v4") runV4Rows(rest);
+      if (set === "v5") runV5Rows(rest);
+      else if (set === "v4") runV4Rows(rest);
       else if (set === "v1b") runV1bRows(rest);
       else runRows(rest);
       return;
     case "walks":
       if (set === "v1b") throw new Error("V1b has no walks (V1b item 1)");
       if (set === "v4") throw new Error("V4 has no walks (V4 item 1)");
+      if (set === "v5") throw new Error("V5 has no walks (V5 item 1)");
       runWalks(rest);
       return;
     case "table":
-      if (set === "v4") runV4Table(rest);
+      if (set === "v5") runV5Table(rest);
+      else if (set === "v4") runV4Table(rest);
       else if (set === "v1b") runV1bTable(rest);
       else runTable(rest);
       return;

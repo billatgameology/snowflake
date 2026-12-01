@@ -53,6 +53,18 @@
 //    converged field of the constant arm at coefficient one, beside the first event's solve from
 //    u = 0.
 //
+// The start fill (WP4 V5 protocol, registered 2026-12-01, item 1). growToTime takes one opt-in
+// input, `initialFill`: one partial fill per cell at the start. It is refused unless it holds one
+// finite value per cell with 0 <= f < AXI_COMPLETION_FILL, zero on filled cells and on cells
+// without a crystal face (the axis and the mirror plane are not faces). The stepping starts its
+// fills from it (only non-zero values are copied, so every zero fill is +0). Its volume, summed as
+// each event's partial volume is, joins the ledger's start term, and its ledger key,
+// initialFillVolumeHalfM3, is written only when the input is present. Absent, that volume is
+// exactly +0, the start term is the start crystal's volume as before and every byte is today's. The
+// imbalance stays over the start crystal's volume, as before. No solve reads the fill, so a start
+// fill changes the stepping only. growCrystal refuses a start fill by name, since its radius rule's
+// R0 excludes the fill.
+//
 // Pure module: no Node APIs.
 
 import {
@@ -67,6 +79,7 @@ import {
   type AxiUniformFacetArm,
 } from "./kinetics.ts";
 import type { AxiGrid } from "./grid.ts";
+import { crystalFaceMask } from "./body.ts";
 import {
   solveNewton,
   solveTopTerrace,
@@ -161,12 +174,21 @@ export type GrowthStatus = "reached" | "not-converged";
 export interface GrowthLedger {
   /** Half plane, m^3, at the final state. */
   readonly startVolumeHalfM3: number;
+  /**
+   * The start fill's volume, sum(f V) over the start fill, half plane, m^3 (V5 item 1). Written only
+   * when growToTime was given a start fill; absent otherwise, so earlier rows' records keep their
+   * bytes. It joins the start term of the imbalance.
+   */
+  readonly initialFillVolumeHalfM3?: number;
   readonly completedVolumeHalfM3: number;
   readonly partialVolumeHalfM3: number;
   readonly creditsHalfM3: number;
   /** sum(U dt) / C_ICE over the completed steps, half plane, m^3. */
   readonly suppliedHalfM3: number;
-  /** (completed + partial - credits) - (start + supplied), over the start volume. */
+  /**
+   * (completed + partial - credits) - (start + start fill + supplied), over the start volume (the
+   * start crystal's, startVolumeHalfM3); the start fill's term is exactly +0 without a start fill.
+   */
   readonly imbalanceOverStart: number;
 }
 
@@ -331,6 +353,12 @@ export interface TimedGrowthProblem {
   readonly readoutTimesS: readonly number[];
   /** Top-terrace only: the sibling Newton entry's inner sum floor, V1b's 1e-9 or the registered remedy. */
   readonly innerBalanceFloor?: number;
+  /**
+   * Opt-in start fill (WP4 V5 protocol, registered 2026-12-01, item 1): one partial fill per cell,
+   * each finite with 0 <= f < AXI_COMPLETION_FILL, zero on filled cells and on cells without a
+   * crystal face. Absent, every fill starts at zero and every byte is as before.
+   */
+  readonly initialFill?: Float64Array;
 }
 
 export interface TimedGrowthResult {
@@ -372,6 +400,8 @@ interface EngineSetup {
   readonly conditions: AxiConditions;
   readonly outer: AxiOuter;
   readonly innerBalanceFloor: number | undefined;
+  /** V5 item 1: the start fill, validated by growToTime; undefined for every earlier path. */
+  readonly initialFill: Float64Array | undefined;
 }
 
 /** What a solve leaves for the end-time records: the occupancy's classification and the closure's s_P. */
@@ -464,6 +494,15 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
 
   const filled = Uint8Array.from(setup.filled);
   const fill = new Float64Array(n);
+  // V5 item 1: the start fill, validated by growToTime. Only non-zero values are copied, so every
+  // zero fill is +0; absent, every fill starts at zero as before.
+  const initialFill = setup.initialFill;
+  if (initialFill !== undefined) {
+    for (let p = 0; p < n; p++) {
+      const f = initialFill[p] as number;
+      if (f !== 0) fill[p] = f;
+    }
+  }
   let field: Float64Array = new Float64Array(n);
 
   // The uniform-facet arm's geometry (its operator depends on the field); null for every other arm,
@@ -484,6 +523,9 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
   let startVolumeHalf = 0;
   for (let p = 0; p < n; p++) if (filled[p] === 1) startVolumeHalf += operator.volume[p] as number;
   if (!(startVolumeHalf > 0)) throw new Error("solver-axi growth: the start crystal is empty");
+  // V5 item 1: the start fill's volume, summed as each event's partial volume is (so the first
+  // event's partial volume equals it); exactly +0 without a start fill. It joins the start term.
+  const initialFillHalf = initialFill === undefined ? 0 : partialVolume(operator, fill);
   const startRadiusM = Math.cbrt((3 * 2 * startVolumeHalf) / (4 * Math.PI));
   const targetRadiusM = end.kind === "radius" ? end.endRadiusFactor * startRadiusM : Number.NaN;
   const targetVolumeHalf = end.kind === "radius" ? ((4 / 3) * Math.PI * targetRadiusM ** 3) / 2 : Number.NaN;
@@ -646,7 +688,7 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
         }
         const supplied = suppliedHalf + massRateHalf * remaining;
         const partial = partialVolume(operator, fillAt);
-        const imbalance = completedVolumeHalf + partial - creditsHalf - (startVolumeHalf + supplied);
+        const imbalance = completedVolumeHalf + partial - creditsHalf - (startVolumeHalf + initialFillHalf + supplied);
         readouts.push({
           timeS: readoutTime,
           eventIndex: index,
@@ -659,6 +701,7 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
           heldAtOne: held,
           ledger: {
             startVolumeHalfM3: startVolumeHalf,
+            ...(initialFill === undefined ? {} : { initialFillVolumeHalfM3: initialFillHalf }),
             completedVolumeHalfM3: completedVolumeHalf,
             partialVolumeHalfM3: partial,
             creditsHalfM3: creditsHalf,
@@ -758,7 +801,7 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
   }
 
   const finalPartial = partialVolume(operator, fill);
-  const imbalance = completedVolumeHalf + finalPartial - creditsHalf - (startVolumeHalf + suppliedHalf);
+  const imbalance = completedVolumeHalf + finalPartial - creditsHalf - (startVolumeHalf + initialFillHalf + suppliedHalf);
   return {
     status: status as GrowthStatus,
     failure,
@@ -775,6 +818,7 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
     operator,
     ledger: {
       startVolumeHalfM3: startVolumeHalf,
+      ...(initialFill === undefined ? {} : { initialFillVolumeHalfM3: initialFillHalf }),
       completedVolumeHalfM3: completedVolumeHalf,
       partialVolumeHalfM3: finalPartial,
       creditsHalfM3: creditsHalf,
@@ -796,6 +840,12 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
   if (problem.arm.kind === "top-terrace") {
     throw new Error("solver-axi growth: the top-terrace arm grows to an end time (growToTime), not by growCrystal's radius rule");
   }
+  // V5 item 1: a start fill is growToTime's input. GrowthProblem has no such field, but a caller
+  // holding a wider object could hand one over; it is refused by name, never ignored, since the
+  // radius rule's R0 excludes the fill.
+  if ((problem as GrowthProblem & { readonly initialFill?: unknown }).initialFill !== undefined) {
+    throw new Error("solver-axi growth: growCrystal takes no start fill (initialFill): its radius rule's R0 excludes the fill; grow to an end time (growToTime)");
+  }
   const { grid, arm, conditions, outer } = problem;
   if (!Number.isFinite(problem.endRadiusFactor) || problem.endRadiusFactor <= 1) {
     throw new Error("solver-axi growth: the end radius factor must be finite and above one");
@@ -803,7 +853,7 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
   const n = grid.nr * grid.nz;
   if (problem.filled.length !== n) throw new Error("solver-axi growth: occupancy does not match the grid");
   const grown = stepGrowth(
-    { grid, filled: problem.filled, arm, conditions, outer, innerBalanceFloor: undefined },
+    { grid, filled: problem.filled, arm, conditions, outer, innerBalanceFloor: undefined, initialFill: undefined },
     { kind: "radius", endRadiusFactor: problem.endRadiusFactor },
   );
   return {
@@ -865,9 +915,39 @@ function requireTimes(endTimeS: number, readoutTimesS: readonly number[]): void 
 }
 
 /**
+ * V5 item 1: the start fill is refused unless it holds one finite value per cell with
+ * 0 <= f < AXI_COMPLETION_FILL, zero on filled cells and on cells without a crystal face (the axis
+ * and the mirror plane are not faces). Each refusal names its clause and the first cell, in index
+ * order, that breaks one.
+ */
+function requireInitialFill(grid: AxiGrid, filled: Uint8Array, initialFill: Float64Array): Float64Array {
+  const n = grid.nr * grid.nz;
+  if (!(initialFill instanceof Float64Array) || initialFill.length !== n) {
+    throw new Error("solver-axi growth: the start fill (initialFill) must hold one value per cell, a Float64Array of the grid's length");
+  }
+  for (let j = 0; j < grid.nz; j++) {
+    for (let i = 0; i < grid.nr; i++) {
+      const p = i + grid.nr * j;
+      const f = initialFill[p] as number;
+      if (!Number.isFinite(f)) throw new Error(`solver-axi growth: the start fill is not finite at cell ${p} (${String(f)})`);
+      if (!(f >= 0 && f < AXI_COMPLETION_FILL)) {
+        throw new Error(`solver-axi growth: the start fill ${String(f)} at cell ${p} lies outside [0, AXI_COMPLETION_FILL)`);
+      }
+      if (f === 0) continue;
+      if (filled[p] === 1) throw new Error(`solver-axi growth: the start fill is not zero on filled cell ${p}`);
+      if (crystalFaceMask(grid, filled, i, j) === 0) {
+        throw new Error(`solver-axi growth: the start fill is not zero on cell ${p}, which has no crystal face`);
+      }
+    }
+  }
+  return initialFill;
+}
+
+/**
  * Grow the crystal by event stepping to `endTimeS`, with a state at each readout time (V4 item 3,
  * "Growth"). Every arm takes its own solve path; the top-terrace arm is reclassified before every
- * solve and solved by the sibling Newton entry.
+ * solve and solved by the sibling Newton entry. An opt-in start fill (V5 item 1) sets the fills at
+ * the start.
  */
 export function growToTime(problem: TimedGrowthProblem): TimedGrowthResult {
   validateArm(problem.arm);
@@ -879,10 +959,13 @@ export function growToTime(problem: TimedGrowthProblem): TimedGrowthResult {
     throw new Error("solver-axi growth: the inner sum floor is the top-terrace entry's parameter; the other arms keep their paths");
   }
   const innerBalanceFloor = arm.kind === "top-terrace" ? topTerraceBalanceFloor(problem.innerBalanceFloor) : null;
+  // V5 item 1: refused after the earlier refusals and before any solve; absent, the engine starts
+  // from zero fills as before.
+  const initialFill = problem.initialFill === undefined ? undefined : requireInitialFill(grid, problem.filled, problem.initialFill);
   const readoutTimesS = [...problem.readoutTimesS];
   const starts = arm.kind === "top-terrace" ? topTerraceStartCheck(grid, problem.filled, conditions, outer, arm, innerBalanceFloor ?? undefined) : null;
   const grown = stepGrowth(
-    { grid, filled: problem.filled, arm, conditions, outer, innerBalanceFloor: innerBalanceFloor ?? undefined },
+    { grid, filled: problem.filled, arm, conditions, outer, innerBalanceFloor: innerBalanceFloor ?? undefined, initialFill },
     { kind: "time", endTimeS: problem.endTimeS, readoutTimesS },
   );
   const lastView = grown.lastView;

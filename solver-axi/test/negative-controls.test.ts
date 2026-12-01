@@ -30,6 +30,11 @@
 //   - an area factor not reset to one on top terraces: must fail checks 3 and 7; check 2 sees it too.
 // Each first runs unmutated on the same row and passes every check it is then shown to fail, and each
 // reports how many boundary cells its mutation changed at the checked states (void at zero).
+// WP4 V5 protocol (registered 2026-12-01) item 7 adds control (c): a module replacement of the
+// harness's oracle-mass.ts (the oracle driver's geometric-mass reader, alone in its module for this)
+// that leaves out the partial fill must fail O1 on the N16 driver test, which passes O1 unmutated; one
+// test. O1 compares the driver's published mass with the solver's own ledgers (19 + fillLedger +
+// holeFillDeficit), never with a mass recomputed by the replaced function.
 
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
@@ -43,7 +48,20 @@ const mutation = vi.hoisted(() => ({
   everyTerraceTop: false,
   downStepAsStep: false,
   areaFactorNotReset: false,
+  massWithoutPartialFill: false,
 }));
+
+vi.mock("../../verification/axisymmetric/oracle-mass.ts", async (importOriginal) => {
+  const original = await importOriginal<typeof import("../../verification/axisymmetric/oracle-mass.ts")>();
+  return {
+    ...original,
+    readGeometricMass: (...args: Parameters<typeof original.readGeometricMass>): ReturnType<typeof original.readGeometricMass> => {
+      const reading = original.readGeometricMass(...args);
+      // Control (c): the attached count alone, the partial fill left out.
+      return mutation.massWithoutPartialFill ? { attachedCount: reading.attachedCount, partialFill: 0, geometricMass: reading.attachedCount } : reading;
+    },
+  };
+});
 
 vi.mock("../src/terrace.ts", async (importOriginal) => {
   const original = await importOriginal<typeof import("../src/terrace.ts")>();
@@ -140,13 +158,16 @@ vi.mock("../src/kinetics.ts", async (importOriginal) => {
 
 import { kineticLength } from "@vcc/core";
 import {
+  checkV5O1,
   harnessGrid,
   harnessOccupancy,
   harnessOperator,
   harnessPhysics,
   harnessResidual,
+  type HarnessV5Record,
 } from "../../verification/axisymmetric/checks.ts";
-import { AXI_LABEL, AXI_ROSTER, axiCase, v1bCase, v4Case } from "../../verification/axisymmetric/cases.ts";
+import { AXI_LABEL, AXI_ROSTER, axiCase, v1bCase, v4Case, v5Case, type V5OracleCase } from "../../verification/axisymmetric/cases.ts";
+import { runV5Oracle } from "../../verification/axisymmetric/oracle.ts";
 import {
   assembleSteadyRow,
   assembleV1bSteadyRow,
@@ -650,5 +671,33 @@ describe("solver-axi V4 negative controls (WP4 V4 protocol item 8)", () => {
     expect(result.scored.checksPassed).toBe(true);
     // The probe's L, R0, D and V at 4 s and 8 s, bit for bit (the roster's constants).
     expect(result.scored.probe!.values.map((value) => value.equal)).toEqual(Array.from({ length: 8 }, () => true));
+  });
+});
+
+describe("V5 control (c) (WP4 V5 protocol item 7)", () => {
+  it("FAILS O1 on the N16 driver test with a geometric-mass reader that leaves out the partial fill, which passes O1 unmutated", () => {
+    // v5o-c7's options at N16, stopping after a few production updates; the same case both times.
+    const row: V5OracleCase = { ...(v5Case("v5o-c7") as V5OracleCase), id: "n16-control-c", dims: 16, thresholdsSites: [22, 30], stop: { kind: "mass", thresholdSites: 30 }, probe: null };
+    const unmutated = runV5Oracle(row);
+    const passing = checkV5O1(unmutated.updates as unknown as HarnessV5Record[]);
+    expect(passing.passed, passing.detail).toBe(true);
+    expect(unmutated.updates.slice(1).every((update) => update.partialFill > 0)).toBe(true);
+    mutation.massWithoutPartialFill = true;
+    try {
+      const mutated = runV5Oracle(row);
+      // Non-vacuous: the mutation reached the driver (the published mass is the attached count alone at every record).
+      expect(mutated.updates.every((update) => update.geometricMass === update.attachedCount)).toBe(true);
+      expect(mutated.updates.length).toBeGreaterThan(1);
+      const failing = checkV5O1(mutated.updates as unknown as HarnessV5Record[]);
+      console.log(`V5 control (c): unmutated O1 ${String(passing.value)}; mutated O1 ${String(failing.value)} (${failing.detail})`);
+      expect(failing.passed).toBe(false);
+      expect(failing.value!).toBeGreaterThan(1e-3);
+    } finally {
+      mutation.massWithoutPartialFill = false;
+    }
+    // Restored: the same run again passes O1 and reads the unmutated masses bit for bit.
+    const restored = runV5Oracle(row);
+    expect(checkV5O1(restored.updates as unknown as HarnessV5Record[]).passed).toBe(true);
+    expect(restored.updates.map((update) => update.geometricMass)).toEqual(unmutated.updates.map((update) => update.geometricMass));
   });
 });

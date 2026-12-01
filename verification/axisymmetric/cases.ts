@@ -1303,3 +1303,477 @@ export function v4Selection(only: string | undefined, cases: readonly V4Case[] =
   }
   return selected;
 }
+
+// ---------------------------------------------------------------------------------------------
+// The WP4 V5 roster (V5 protocol, registered 2026-12-01 before any V5 code; items 2 to 7, with the
+// plan's "Marking rules for F46-F50"). The 3D oracle (a production LKSolver, item 2) against
+// solver-axi's uniform-facet arm on a case both can run. Four intervals: c7 and c6 (case C: -8 C,
+// sigma_inf 0.01, oracle mass 1000 to 4000 sites, under balance-hv-facet-v7 and its matched
+// aggregate-hv-g1h1-v6 control) and a7 and a6 (case A: -6 C, sigma_inf 0.00906, 500 to 2000 sites;
+// reported only). Forty-two rows (item 4): the oracle rows v5o-<interval> at cflFill 0.1 and the
+// stepping row v5s-c7 at 0.05; the solver-axi rows v5a-<grid>-<interval>-<facet> at 0.35, 0.175,
+// 0.0875 and 0.04375 um with the top-up start; control (a) v5c-<grid>-c7-<facet>, the centre start
+// at 0.35 and 0.175 um; control (b) v5k-0p04375-c7, V1's constant arm at alphaHK 1. Its own types:
+// AXI_CASES, V1B_CASES and V4's roster are unchanged.
+
+export const V5_LABEL = "numerics verification: WP4 axisymmetric reference solver, V5" as const;
+export const V5_CLAIM_BOUNDARY =
+  "Numerics verification and development evidence (decision 0063 item 3; WP4 V5 protocol, registered 2026-12-01): " +
+  "agreement in mass growth between two kinetic rules and two discretizations on one case (one seed, domain and " +
+  "condition, N48 at 0.35 um, default stepping at cflFill 0.1, solver-axi's uniform-facet arm against the oracle's v7 " +
+  "classification). No physical claim, no validation claim, no test hook; probe values are scratch values, not solver results.";
+
+/** Item 2: the oracle's pressure, grid, cell size, seed, stepping and tolerances (all passed explicitly). */
+export const V5_PRESSURE_PA = 101325;
+export const V5_ORACLE_N = 48;
+export const V5_ORACLE_DX_UM = 0.35;
+export const V5_SEED_RADIUS = 2;
+export const V5_SEED_THICKNESS = 1;
+/** The canonical radius-2, thickness-1 seed: 19 sites (O4). */
+export const V5_SEED_SITES = 19;
+export const V5_CFL_FILL = 0.1;
+export const V5_STEPPING_CFL_FILL = 0.05;
+export const V5_RELAX_TOL = 1e-9;
+export const V5_DIV_TOL = 1e-7;
+export const V5_RELAX_MAX_SWEEPS = 200_000;
+export const V5_NOISE_EPSILON = 0;
+export const V5_RNG_SEED = 1;
+/** Item 2: a record with 17 layers or more ends the row as invalid. */
+export const V5_LAYER_LIMIT = 17;
+/** Item 2: v5s-c7 stops after recording the first update that starts at or after this time (the probe's case C v7 t2 plus 0.5 s). */
+export const V5_STEPPING_STOP_S = 14.648307646109096;
+/** Item 2, "Compact": 0.5 <= c/a_c <= 2 at every record from t1 to t2. */
+export const V5_COMPACT_LOW = 0.5;
+export const V5_COMPACT_HIGH = 2;
+/** Item 5: the mark, |ratio - 1| <= 0.10 evaluated as 0.9 <= ratio <= 1.1 in float64, unrounded. */
+export const V5_MARK_LOW = 0.9;
+export const V5_MARK_HIGH = 1.1;
+/** Item 3: an f0 outside [0, 1 - 1e-12) refuses the row (AXI_COMPLETION_FILL). */
+export const V5_TOP_UP_LIMIT = 1 - 1e-12;
+/** Item 3, "Start" and "Grid": the floor's slack, the end estimate's margin, the core's least margin and the outer extent factor. */
+export const V5_FLOOR_SLACK = 1e-9;
+export const V5_END_FACTOR = 1.3;
+export const V5_MIN_MARGIN_CELLS = 4;
+export const V5_EXTENT_FACTOR = 200;
+/** Check S: f0, the start volume against m1 and the first event's partial volume within 1e-12 relative. */
+export const V5_START_TOLERANCE = 1e-12;
+/** O1: the published geometric mass against 19 + fillLedger + holeFillDeficit, 1e-12 relative. */
+export const V5_O1_LIMIT = 1e-12;
+/** O2: residual under 1e-9 and divergence under 1e-7 (strict, as the solver's own test). */
+export const V5_O2_RESIDUAL_LIMIT = 1e-9;
+export const V5_O2_DIVERGENCE_LIMIT = 1e-7;
+/** Item 6: a solver-axi row matches the probe's ratio within 1e-6 relative. */
+export const V5_PROBE_RATIO_RELATIVE = 1e-6;
+/** The probe's per-update classes, in the order the records keep them (facetClassOf). */
+export const V5_CLASS_ORDER = ["basal", "prism", "inhibited", "rough"] as const;
+
+export type V5IntervalTag = "c7" | "c6" | "a7" | "a6";
+export type V5GridTag = "0p35" | "0p175" | "0p0875" | "0p04375";
+export type V5Facet = "basal" | "prism";
+export type V5SurfacePolicy = "balance-hv-facet-v7" | "aggregate-hv-g1h1-v6";
+/** The checks of item 7: S on solver-axi rows, O1 to O4 on oracle rows, V1b item 8's 1, 2, 3, 7 and 8 on solver-axi rows. */
+export type V5CheckId = "S" | "O1" | "O2" | "O3" | "O4" | 1 | 2 | 3 | 7 | 8;
+
+export interface V5Interval {
+  readonly tag: V5IntervalTag;
+  /** Item 2: case C (marked) or case A (reported only). */
+  readonly condition: "C" | "A";
+  readonly surfacePolicy: V5SurfacePolicy;
+  readonly tempC: number;
+  readonly sigmaInfinity: number;
+  /** Item 3: t1 and t2 are the starts of the first records whose geometric mass reaches these, in sites. */
+  readonly thresholdsSites: readonly [number, number];
+  /** Item 6: the probe run this interval's oracle row reproduces (runs-extract.json's key), its directory and its updates to t2. */
+  readonly probeRun: "e2" | "p5" | "p1" | "p2";
+  readonly probeDirectory: string;
+  readonly probeUpdates: number;
+  /** The probe's comparison stem, probe/cmp/<stem>-<C|E|A|...>.json. */
+  readonly probeStem: string;
+}
+
+export const V5_INTERVALS: readonly V5Interval[] = [
+  { tag: "c7", condition: "C", surfacePolicy: "balance-hv-facet-v7", tempC: -8, sigmaInfinity: 0.01, thresholdsSites: [1000, 4000], probeRun: "e2", probeDirectory: "e2-v7-m8-s10-n48", probeUpdates: 259, probeStem: "e2-1000-4000" },
+  { tag: "c6", condition: "C", surfacePolicy: "aggregate-hv-g1h1-v6", tempC: -8, sigmaInfinity: 0.01, thresholdsSites: [1000, 4000], probeRun: "p5", probeDirectory: "p5-v6-m8-s10-n48", probeUpdates: 224, probeStem: "p5-1000-4000" },
+  { tag: "a7", condition: "A", surfacePolicy: "balance-hv-facet-v7", tempC: -6, sigmaInfinity: 0.00906, thresholdsSites: [500, 2000], probeRun: "p1", probeDirectory: "p1-v7-m6-s906-n48", probeUpdates: 157, probeStem: "p1-500-2000" },
+  { tag: "a6", condition: "A", surfacePolicy: "aggregate-hv-g1h1-v6", tempC: -6, sigmaInfinity: 0.00906, thresholdsSites: [500, 2000], probeRun: "p2", probeDirectory: "p2-v6-m6-s906-n48", probeUpdates: 141, probeStem: "p2-500-2000" },
+];
+
+/** The four registered cell sizes, coarse to fine (item 4); the literals equal the probe's doubles (h um x 1e-6). */
+export const V5_GRIDS: ReadonlyArray<{ readonly tag: V5GridTag; readonly cellSizeM: number }> = [
+  { tag: "0p35", cellSizeM: 3.5e-7 },
+  { tag: "0p175", cellSizeM: 1.75e-7 },
+  { tag: "0p0875", cellSizeM: 8.75e-8 },
+  { tag: "0p04375", cellSizeM: 4.375e-8 },
+];
+
+export function v5Interval(tag: V5IntervalTag): V5Interval {
+  const found = V5_INTERVALS.find((interval) => interval.tag === tag);
+  if (found === undefined) throw new Error(`no registered V5 interval ${String(tag)}`);
+  return found;
+}
+
+/** Item 6's oracle locator: the committed extract of the probe run this row reproduces to t2. */
+export interface V5OracleProbe {
+  readonly file: string;
+  readonly run: "e2" | "p5" | "p1" | "p2";
+  readonly updates: number;
+  readonly source: string;
+}
+
+export interface V5OracleCase {
+  readonly id: string;
+  readonly set: "v5";
+  readonly kind: "oracle";
+  readonly family: "v5o" | "v5s";
+  /** Item 4: v5o-c7 is the marked case's oracle row, the others are reported, v5s-c7 is the stepping row. */
+  readonly role: "marked" | "reported" | "stepping";
+  readonly interval: V5IntervalTag;
+  readonly surfacePolicy: V5SurfacePolicy;
+  readonly tempC: number;
+  readonly sigmaInfinity: number;
+  readonly dims: number;
+  readonly dxUm: number;
+  readonly cflFill: number;
+  readonly thresholdsSites: readonly [number, number];
+  /** Item 2's stop: after recording the first update whose geometric mass reaches the upper threshold, or (v5s-c7) that starts at or after a time. */
+  readonly stop: { readonly kind: "mass"; readonly thresholdSites: number } | { readonly kind: "time"; readonly atOrAfterS: number };
+  readonly checks: readonly V5CheckId[];
+  /** O3 decides on v5o-c7 and is reported on the other oracle rows. */
+  readonly o3Deciding: boolean;
+  readonly heldOut: boolean;
+  readonly probe: V5OracleProbe | null;
+  readonly description: string;
+}
+
+/** Item 6's solver-axi locator: a ratio as the committed probe comparison holds it. */
+export interface V5ProbeRatio {
+  /** Repository-relative path of the committed comparison record. */
+  readonly file: string;
+  /** Its `results` entry. */
+  readonly index: number;
+  /** ratioDm, the doubles written out in full. */
+  readonly ratio: number;
+  readonly source: string;
+}
+
+export interface V5AxiCase {
+  readonly id: string;
+  readonly set: "v5";
+  readonly kind: "solver-axi";
+  readonly family: "v5a" | "v5c" | "v5k";
+  /** Item 5: the marked rows, the literal reading's rows, reported rows, control (a) and control (b). */
+  readonly role: "marked" | "literal" | "reported" | "control-a" | "control-b";
+  readonly interval: V5IntervalTag;
+  readonly gridTag: V5GridTag;
+  readonly cellSizeM: number;
+  readonly arm: AxiArm;
+  /** The uniform-facet arm's facet; null on control (b). */
+  readonly facet: V5Facet | null;
+  /** Item 3: the top-up start, or control (a)'s centre start. */
+  readonly start: "top-up" | "centre";
+  /** The oracle row whose record this row reads. */
+  readonly oracle: string;
+  readonly outer: AxiOuter;
+  readonly tempC: number;
+  readonly pressurePa: number;
+  readonly sigmaInfinity: number;
+  readonly checks: readonly V5CheckId[];
+  readonly heldOut: boolean;
+  readonly probe: V5ProbeRatio | null;
+  /** Item 6: case A v7's 0.04375 um rows are reported beside the probe's centre-start values there (no forecast). */
+  readonly nearTwin: V5ProbeRatio | null;
+  readonly description: string;
+}
+
+export type V5Case = V5OracleCase | V5AxiCase;
+
+export type V5ForecastRule =
+  /** F46: x_G and x_D (the equal-start reading) each in an inclusive range. */
+  | { readonly kind: "stepping"; readonly clauses: ReadonlyArray<{ readonly reading: "xG" | "xD"; readonly low: number; readonly high: number }> }
+  /**
+   * F47 to F49: rows' ratios, over the oracle's geometric growth G or over v5s-c7's equal-start growth;
+   * each clause below a bound (strict) or in an inclusive range.
+   */
+  | {
+      readonly kind: "ratios";
+      readonly over: "G" | "stepping-equal-start";
+      readonly clauses: ReadonlyArray<{ readonly row: string; readonly below?: number; readonly low?: number; readonly high?: number }>;
+    }
+  /** F50: every row under the per-row wall time (strict) and the rows' sum under the total (strict). */
+  | { readonly kind: "wall-time"; readonly perRowSeconds: number; readonly totalSeconds: number };
+
+export interface V5Forecast {
+  readonly id: string;
+  readonly statement: string;
+  readonly rule: V5ForecastRule;
+}
+
+/** Item 5 and item 7's controls, by row id. */
+export interface V5VerdictRule {
+  /** The mark: these rows each 0.9 <= ratio <= 1.1; O3 decides on `o3Row`. */
+  readonly marked: readonly string[];
+  readonly o3Row: string;
+  /** The literal reading, beside the mark: the same clauses on these rows. */
+  readonly literal: readonly string[];
+  /** Item 5's reading of the step: if either of these reads inside the mark, the v6 reason failed (the verdict does not change). */
+  readonly v6Rows: readonly string[];
+  /** Control (a): these rows must fail check S; their counterparts pass it. */
+  readonly controlA: ReadonlyArray<{ readonly row: string; readonly counterpart: string }>;
+  /** Control (b): this row must read outside the mark; its counterparts are the marked rows. */
+  readonly controlB: { readonly row: string; readonly counterparts: readonly string[] };
+  /** The stepping row and the oracle row it is read against. */
+  readonly stepping: { readonly row: string; readonly against: string };
+  /** The oracle against the uniform-facet model, G / dm_axi - 1, on these rows (solver-axi the reference). */
+  readonly estimateRows: readonly string[];
+}
+
+export interface V5Roster {
+  readonly cases: readonly V5Case[];
+  readonly verdict: V5VerdictRule;
+  readonly forecasts: readonly V5Forecast[];
+}
+
+const V5_PROBE_DIR = "evidence/phase10-axisymmetric-v5/probe";
+export const V5_RUNS_EXTRACT_FILE = `${V5_PROBE_DIR}/runs-extract.json`;
+
+/**
+ * Item 6's solver-axi values, as the committed comparison records hold them (ratioDm, doubles written
+ * out in full): [file under probe/cmp/, results index, ratio]. The 26 roster rows the probe ran with
+ * the top-up start (`<stem>-C.json` at 0.35 and 0.175 um, `<stem>-E.json` at 0.0875 um,
+ * `e2-1000-4000-F-uniform-<facet>.json` at 0.04375 um) and control (a)'s four centre-start rows
+ * (`e2-1000-4000-A.json`); a test re-reads every file.
+ */
+const V5_PROBE_RATIOS: Readonly<Record<string, readonly [string, number, number]>> = {
+  "v5a-0p35-c7-basal": ["e2-1000-4000-C.json", 0, 0.91205281377894],
+  "v5a-0p35-c7-prism": ["e2-1000-4000-C.json", 1, 0.9042061151032739],
+  "v5a-0p175-c7-basal": ["e2-1000-4000-C.json", 3, 0.9691664399198273],
+  "v5a-0p175-c7-prism": ["e2-1000-4000-C.json", 4, 0.9608939240308023],
+  "v5a-0p0875-c7-basal": ["e2-1000-4000-E.json", 0, 1.003783526087699],
+  "v5a-0p0875-c7-prism": ["e2-1000-4000-E.json", 1, 0.9952176829178885],
+  "v5a-0p04375-c7-basal": ["e2-1000-4000-F-uniform-basal.json", 0, 1.0241889795860486],
+  "v5a-0p04375-c7-prism": ["e2-1000-4000-F-uniform-prism.json", 0, 1.0154291294952873],
+  "v5a-0p35-c6-basal": ["p5-1000-4000-C.json", 0, 1.0358783993585348],
+  "v5a-0p35-c6-prism": ["p5-1000-4000-C.json", 1, 1.0266331449972608],
+  "v5a-0p175-c6-basal": ["p5-1000-4000-C.json", 3, 1.1086714471651953],
+  "v5a-0p175-c6-prism": ["p5-1000-4000-C.json", 4, 1.0990460853581998],
+  "v5a-0p0875-c6-basal": ["p5-1000-4000-E.json", 0, 1.1498993649523237],
+  "v5a-0p0875-c6-prism": ["p5-1000-4000-E.json", 1, 1.1399685539417044],
+  "v5a-0p35-a7-basal": ["p1-500-2000-C.json", 0, 0.9900119925607738],
+  "v5a-0p35-a7-prism": ["p1-500-2000-C.json", 1, 0.8059920857257087],
+  "v5a-0p175-a7-basal": ["p1-500-2000-C.json", 3, 1.060374278095109],
+  "v5a-0p175-a7-prism": ["p1-500-2000-C.json", 4, 0.8666477022678001],
+  "v5a-0p0875-a7-basal": ["p1-500-2000-E.json", 0, 1.1079208453847567],
+  "v5a-0p0875-a7-prism": ["p1-500-2000-E.json", 1, 0.9058732640341242],
+  "v5a-0p35-a6-basal": ["p2-500-2000-C.json", 0, 1.2105982949238303],
+  "v5a-0p35-a6-prism": ["p2-500-2000-C.json", 1, 0.9798828429777594],
+  "v5a-0p175-a6-basal": ["p2-500-2000-C.json", 3, 1.3149699378947621],
+  "v5a-0p175-a6-prism": ["p2-500-2000-C.json", 4, 1.0695805085784522],
+  "v5a-0p0875-a6-basal": ["p2-500-2000-E.json", 0, 1.371049805388547],
+  "v5a-0p0875-a6-prism": ["p2-500-2000-E.json", 1, 1.1169805742425611],
+  "v5c-0p35-c7-basal": ["e2-1000-4000-A.json", 0, 0.9238212495519164],
+  "v5c-0p35-c7-prism": ["e2-1000-4000-A.json", 1, 0.9156912727188607],
+  "v5c-0p175-c7-basal": ["e2-1000-4000-A.json", 6, 0.9516535501944128],
+  "v5c-0p175-c7-prism": ["e2-1000-4000-A.json", 7, 0.9434854337994374],
+};
+
+/** Item 6: case A v7's 0.04375 um rows beside the probe's centre-start values there (probe/cmp/p1-500-2000-D.json; start 0.0163% heavy). */
+const V5_NEAR_TWINS: Readonly<Record<string, readonly [string, number, number]>> = {
+  "v5a-0p04375-a7-basal": ["p1-500-2000-D.json", 0, 1.1395883114093266],
+  "v5a-0p04375-a7-prism": ["p1-500-2000-D.json", 1, 0.930628845652779],
+};
+
+function v5ProbeRatio(entry: readonly [string, number, number] | undefined): V5ProbeRatio | null {
+  if (entry === undefined) return null;
+  const [name, index, ratio] = entry;
+  const file = `${V5_PROBE_DIR}/cmp/${name}`;
+  return { file, index, ratio, source: `${file}, results[${index}].ratioDm` };
+}
+
+/** Item 2's oracle row of an interval at a fill-CFL. */
+function buildV5OracleCase(family: "v5o" | "v5s", interval: V5Interval): V5OracleCase {
+  const stepping = family === "v5s";
+  const id = `${family}-${interval.tag}`;
+  const probe: V5OracleProbe | null = stepping
+    ? null
+    : { file: V5_RUNS_EXTRACT_FILE, run: interval.probeRun, updates: interval.probeUpdates, source: `${V5_RUNS_EXTRACT_FILE}, runs.${interval.probeRun}.records` };
+  const policy = interval.surfacePolicy === "balance-hv-facet-v7" ? "v7" : "v6";
+  return {
+    id,
+    set: "v5",
+    kind: "oracle",
+    family,
+    role: stepping ? "stepping" : interval.tag === "c7" ? "marked" : "reported",
+    interval: interval.tag,
+    surfacePolicy: interval.surfacePolicy,
+    tempC: interval.tempC,
+    sigmaInfinity: interval.sigmaInfinity,
+    dims: V5_ORACLE_N,
+    dxUm: V5_ORACLE_DX_UM,
+    cflFill: stepping ? V5_STEPPING_CFL_FILL : V5_CFL_FILL,
+    thresholdsSites: interval.thresholdsSites,
+    stop: stepping ? { kind: "time", atOrAfterS: V5_STEPPING_STOP_S } : { kind: "mass", thresholdSites: interval.thresholdsSites[1] },
+    checks: ["O1", "O2", "O3", "O4"],
+    o3Deciding: !stepping && interval.tag === "c7",
+    heldOut: stepping,
+    probe,
+    description:
+      `oracle, case ${interval.condition} under ${policy} (${interval.tempC} C, sigma_inf ${interval.sigmaInfinity}), N48 at 0.35 um, cflFill ` +
+      `${stepping ? "0.05, to the first update starting at or after 14.648307646109096 s" : `0.1, to the first update reaching ${interval.thresholdsSites[1]} sites`}`,
+  };
+}
+
+/** A solver-axi row (item 4): an interval, a grid, an arm and a start, reading its oracle row's record. */
+function buildV5AxiCase(
+  family: "v5a" | "v5c" | "v5k",
+  interval: V5Interval,
+  grid: { readonly tag: V5GridTag; readonly cellSizeM: number },
+  facet: V5Facet | null,
+): V5AxiCase {
+  const id = facet === null ? `${family}-${grid.tag}-${interval.tag}` : `${family}-${grid.tag}-${interval.tag}-${facet}`;
+  const arm: AxiArm = facet === null ? { kind: "constant", alphaHK: 1 } : { kind: "uniform-facet", facet, set: "M1" };
+  const probe = v5ProbeRatio(V5_PROBE_RATIOS[id]);
+  const role: V5AxiCase["role"] =
+    family === "v5c" ? "control-a" : family === "v5k" ? "control-b" : interval.tag !== "c7" ? "reported" : grid.tag === "0p04375" ? "marked" : grid.tag === "0p35" ? "literal" : "reported";
+  const h = grid.tag.replace("p", ".");
+  const description =
+    family === "v5k"
+      ? `control (b): V1's constant arm at alphaHK 1, case C v7's interval, h ${h} um, top-up start`
+      : family === "v5c"
+        ? `control (a): uniform-facet ${String(facet)}, case C v7's interval, h ${h} um, the centre start (no fill)`
+        : `uniform-facet ${String(facet)} (M1), case ${interval.condition} ${interval.surfacePolicy === "balance-hv-facet-v7" ? "v7" : "v6"}'s interval, h ${h} um, top-up start`;
+  return {
+    id,
+    set: "v5",
+    kind: "solver-axi",
+    family,
+    role,
+    interval: interval.tag,
+    gridTag: grid.tag,
+    cellSizeM: grid.cellSizeM,
+    arm,
+    facet,
+    start: family === "v5c" ? "centre" : "top-up",
+    oracle: `v5o-${interval.tag}`,
+    outer: MONOPOLE,
+    tempC: interval.tempC,
+    pressurePa: V5_PRESSURE_PA,
+    sigmaInfinity: interval.sigmaInfinity,
+    checks: ["S", 1, 2, 3, 7, 8],
+    heldOut: probe === null,
+    probe,
+    nearTwin: v5ProbeRatio(V5_NEAR_TWINS[id]),
+    description,
+  };
+}
+
+function buildV5(): V5Roster {
+  const cases: V5Case[] = [];
+  for (const interval of V5_INTERVALS) cases.push(buildV5OracleCase("v5o", interval));
+  cases.push(buildV5OracleCase("v5s", v5Interval("c7")));
+  for (const grid of V5_GRIDS) {
+    for (const interval of V5_INTERVALS) for (const facet of ["basal", "prism"] as const) cases.push(buildV5AxiCase("v5a", interval, grid, facet));
+  }
+  for (const grid of V5_GRIDS.slice(0, 2)) for (const facet of ["basal", "prism"] as const) cases.push(buildV5AxiCase("v5c", v5Interval("c7"), grid, facet));
+  cases.push(buildV5AxiCase("v5k", v5Interval("c7"), V5_GRIDS[3] as (typeof V5_GRIDS)[number], null));
+  const forecasts: V5Forecast[] = [
+    {
+      id: "F46",
+      statement: "x_G lies in 1.0% to 3.5% and x_D in -0.5% to 1.0%",
+      rule: {
+        kind: "stepping",
+        clauses: [
+          { reading: "xG", low: 0.01, high: 0.035 },
+          { reading: "xD", low: -0.005, high: 0.01 },
+        ],
+      },
+    },
+    {
+      id: "F47",
+      statement: "Over v5s-c7's equal-start growth, v5a-0p35-c7-basal and -prism read below 0.90, and v5a-0p04375-c7-basal and -prism 0.95 to 1.02",
+      rule: {
+        kind: "ratios",
+        over: "stepping-equal-start",
+        clauses: [
+          { row: "v5a-0p35-c7-basal", below: 0.9 },
+          { row: "v5a-0p35-c7-prism", below: 0.9 },
+          { row: "v5a-0p04375-c7-basal", low: 0.95, high: 1.02 },
+          { row: "v5a-0p04375-c7-prism", low: 0.95, high: 1.02 },
+        ],
+      },
+    },
+    {
+      id: "F48",
+      statement: "v5a-0p04375-c6-basal and -prism each read 1.15 to 1.20",
+      rule: {
+        kind: "ratios",
+        over: "G",
+        clauses: [
+          { row: "v5a-0p04375-c6-basal", low: 1.15, high: 1.2 },
+          { row: "v5a-0p04375-c6-prism", low: 1.15, high: 1.2 },
+        ],
+      },
+    },
+    {
+      id: "F49",
+      statement: "v5a-0p04375-a6-basal reads 1.38 to 1.44 and -prism 1.12 to 1.17",
+      rule: {
+        kind: "ratios",
+        over: "G",
+        clauses: [
+          { row: "v5a-0p04375-a6-basal", low: 1.38, high: 1.44 },
+          { row: "v5a-0p04375-a6-prism", low: 1.12, high: 1.17 },
+        ],
+      },
+    },
+    {
+      id: "F50",
+      statement: "Every V5 row takes under one hour of wall time, and the 42 under 4 core-hours, summed over the rows",
+      rule: { kind: "wall-time", perRowSeconds: 3600, totalSeconds: 4 * 3600 },
+    },
+  ];
+  return {
+    cases,
+    verdict: {
+      marked: ["v5a-0p04375-c7-basal", "v5a-0p04375-c7-prism"],
+      o3Row: "v5o-c7",
+      literal: ["v5a-0p35-c7-basal", "v5a-0p35-c7-prism"],
+      v6Rows: ["v5a-0p04375-c6-basal", "v5a-0p04375-c6-prism"],
+      controlA: [
+        { row: "v5c-0p35-c7-basal", counterpart: "v5a-0p35-c7-basal" },
+        { row: "v5c-0p35-c7-prism", counterpart: "v5a-0p35-c7-prism" },
+        { row: "v5c-0p175-c7-basal", counterpart: "v5a-0p175-c7-basal" },
+        { row: "v5c-0p175-c7-prism", counterpart: "v5a-0p175-c7-prism" },
+      ],
+      controlB: { row: "v5k-0p04375-c7", counterparts: ["v5a-0p04375-c7-basal", "v5a-0p04375-c7-prism"] },
+      stepping: { row: "v5s-c7", against: "v5o-c7" },
+      estimateRows: ["v5a-0p04375-c7-basal", "v5a-0p04375-c7-prism"],
+    },
+    forecasts,
+  };
+}
+
+/** The registered V5 roster: forty-two rows, item 5's rule, item 7's controls and F46-F50. */
+export const V5_ROSTER: V5Roster = buildV5();
+export const V5_CASES: readonly V5Case[] = V5_ROSTER.cases;
+
+export function v5Case(id: string, roster: V5Roster = V5_ROSTER): V5Case {
+  const found = roster.cases.find((row) => row.id === id);
+  if (found === undefined) throw new Error(`no registered V5 row ${id}`);
+  return found;
+}
+
+/**
+ * V5's `rows --only` (item 9): a comma-separated list of prefixes, run in the list's order; each prefix
+ * must name at least one registered row, and a row named twice runs once. Without --only, the roster's order.
+ */
+export function v5Selection(only: string | undefined, cases: readonly V5Case[] = V5_CASES): V5Case[] {
+  if (only === undefined) return [...cases];
+  const selected: V5Case[] = [];
+  for (const prefix of only.split(",")) {
+    if (prefix === "") throw new Error("--only takes a comma-separated list of non-empty prefixes");
+    const matched = cases.filter((row) => row.id.startsWith(prefix));
+    if (matched.length === 0) throw new Error(`no registered V5 row starts with "${prefix}"`);
+    for (const row of matched) if (!selected.includes(row)) selected.push(row);
+  }
+  return selected;
+}
