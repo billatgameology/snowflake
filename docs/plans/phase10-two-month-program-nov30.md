@@ -118,7 +118,7 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F6 | A kinetics-limited lattice ball (`alphaHK` 0.01) shows a flux bias of 10 to 40% | 65% | WP1 | **Hit**: transport total +28.3%; growth total, recorded beside it, -11.8% |
 | F7 | Accelerated relaxation needs 10 to 30 times fewer sweeps at N64 | 65% | WP3, G3 | open |
 | F8 | The axisymmetric solver passes V1–V3 at the stated marks | 85% | WP4 | **Miss**, 2026-12-01 V1–V3 table (G4 reads it on 2026-12-24): V1 growing at 16 cells reads +2.50% and +3.27% against 2%; V2 and V3 met ([results](../../evidence/phase10-axisymmetric-v1/README.md)) |
-| F9 | Hollow depth converges only at cells of 0.1 µm or smaller | 60% | WP4, G4 | open |
+| F9 | Hollow depth converges only at cells of 0.1 µm or smaller | 60% | WP4, G4 | **Miss**, 2026-12-01: hollow depth's pair from 0.1 to 0.05 µm at 8 s is 18.69% ([V4 results](../../evidence/phase10-axisymmetric-v4/README.md)) |
 | F10 | Faceted levitation runs land within 15% of the sphere bracket | 75% | WP5a | open |
 | F11 | A hollow deeper than its width survives a twofold step down in supersaturation | 60% | WP5b | open |
 | F12 | Neither M1 nor the no-dip set reproduces the onset of fast edge growth in the -15 C plates | 55% | WP5c | open |
@@ -148,13 +148,13 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F36 | Every Newton solve of the six held-out V1b rows meets the outer test within 10 Newton steps | 85% | WP4 | **Hit**: at most 7 steps |
 | F37 | G3's wall ratio, total plain over total accelerated relaxation wall time on test (ii)'s three rows, lies in 3 to 10 | 70% | WP3, G3 | open |
 | F38 | In test (iii) the c00625 row matches its matched run's order, apart from ties | 75% | WP3 | open |
-| F39 | The verdict arm's hollow depth differs between 0.1 and 0.05 µm at 8 s by 5% or more, so V4 reads not converged | 90% | WP4, G4 | open |
-| F40 | `v4t-0p05` at 8 s reads `L` 6.80 to 7.00 µm, `D` 2.10 to 2.45 µm and `R0` 3.00 to 3.06 µm | 75% | WP4 | open |
-| F41 | The constant control's `L - 4 µm` differs between 0.1 and 0.05 µm at 8 s by under 5% and its `R0 - 2 µm` by under 1%; its `L` by under 1.5% and its `R0` by under 0.5% | 80% | WP4 | open |
-| F42 | The `uniform-facet` diagnostic converges at 8 s by V4's rule | 70% | WP4 | open |
-| F43 | `v4d-0p1` reads within 0.1% of `v4t-0p1` in `L`, `R0` and `V`, and within 0.5% in `D` | 75% | WP4 | open |
-| F44 | The rim top's width at 0.05 µm, time-weighted over 4 to 8 s, lies in 3.0 to 5.0 cells | 80% | WP4 | open |
-| F45 | Every V4 row takes under one hour, and the thirteen take under 2.5 core-hours | 85% | WP4 | open |
+| F39 | The verdict arm's hollow depth differs between 0.1 and 0.05 µm at 8 s by 5% or more, so V4 reads not converged | 90% | WP4, G4 | **Hit**, 2026-12-01: 18.69% |
+| F40 | `v4t-0p05` at 8 s reads `L` 6.80 to 7.00 µm, `D` 2.10 to 2.45 µm and `R0` 3.00 to 3.06 µm | 75% | WP4 | **Hit**: `L` 6.9205, `D` 2.2704, `R0` 3.0300 µm |
+| F41 | The constant control's `L - 4 µm` differs between 0.1 and 0.05 µm at 8 s by under 5% and its `R0 - 2 µm` by under 1%; its `L` by under 1.5% and its `R0` by under 0.5% | 80% | WP4 | **Hit**: 1.03%, 0.056%, 0.24% and 0.018% |
+| F42 | The `uniform-facet` diagnostic converges at 8 s by V4's rule | 70% | WP4 | **Hit**: `L` 0.22%, `R0` -0.17%, `D` 3.47% |
+| F43 | `v4d-0p1` reads within 0.1% of `v4t-0p1` in `L`, `R0` and `V`, and within 0.5% in `D` | 75% | WP4 | **Hit**: 0.0023%, 0.0030%, 0.0084% and 0.0079% |
+| F44 | The rim top's width at 0.05 µm, time-weighted over 4 to 8 s, lies in 3.0 to 5.0 cells | 80% | WP4 | **Hit**: 3.85 cells |
+| F45 | Every V4 row takes under one hour, and the thirteen take under 2.5 core-hours | 85% | WP4 | **Hit**: longest 1,879.9 s; 1.422 core-hours |
 | F46 | Read from an equal start, the cfl 0.05 oracle row's growth over case C v7's interval differs from the cfl 0.1 row's by +1.0% to +3.5% (geometric) and -0.5% to +1.0% (kinetic demand) | 70% | WP4 | open |
 | F47 | Against that growth, both case C v7 uniform arms read below 0.90 at 0.35 µm and 0.95 to 1.02 at 0.04375 µm | 65% | WP4 | open |
 | F48 | The case C v6 uniform arms at 0.04375 µm each read 1.15 to 1.20 | 80% | WP4 | open |
@@ -270,7 +270,10 @@ every solve it reports converged. Otherwise it misses, and the count of clauses 
 Ranges are inclusive, "under" is strict and "or more" inclusive. Values are unrounded and read at 8
 s, except F44's: it is read over 4 to 8 s, and it misses if the row has no rim top at any solve in
 that time. F39 is marked on `D`'s pair alone, F43 on `|(v4d - v4t)/v4t|` for each measure, and F45's
-core-hours are the sum of the rows' wall times.
+core-hours are the sum of the rows' wall times. Marked 2026-12-01 from the V4 table ([V4 results](../../evidence/phase10-axisymmetric-v4/README.md)): the
+table counts a row's growth solves, all of which converged. `v4t-0p05`'s 4 × 4 fixed-shape solve
+ended in `newton-step-limit`; item 5 says it is not a row, and it is not counted. Had it counted,
+F39, F40, F44 and F45 would miss (the agent's reading; the maker may overrule).
 
 **Marking rules for F46–F50, fixed 2026-12-01 with the [WP4 V5
 protocol](#wp4-v5-protocol-registered-2026-12-01-before-any-v5-code), before any V5 code.** The
@@ -1923,12 +1926,16 @@ Traps for whoever implements it (Rule 2):
       46 V1–V3 rows reproduce bit for bit; F34 to F36 hit. One non-author review on Claude Sonnet
       5.5 found no blocker, and exact `npm.cmd test` at `df4b3df` passed (275 files, 3,407
       tests, 23 skipped). This step's V1–V3 marks at 16 cells stay unmet (V1 growing).
-- [ ] V4 faceted column at -5 C with M1 at cells of 0.4, 0.2, 0.1 and 0.05 µm. Check: length,
+- [x] V4 faceted column at -5 C with M1 at cells of 0.4, 0.2, 0.1 and 0.05 µm. Check: length,
       radius and hollow depth at a fixed time; converged if the two finest differ by under 5%.
       Status 2026-12-01: the
       [V4 protocol](#wp4-v4-protocol-registered-2026-12-01-before-any-v4-code) is registered below
       the V1b protocol, before any V4 code. Plan changes lists where it reads or changes this step
-      and the design note.
+      and the design note. Done 2026-12-01, at `f6842e5` ([V4 results](../../evidence/phase10-axisymmetric-v4/README.md)): G4's V4
+      reading is "not converged". Hollow depth differs by 18.69% between 0.1 and 0.05 µm at 8 s,
+      while `L` (4.80%) and `R0` (0.44%) are under 5%. The control passes. F9 misses and F39 to
+      F45 hit. One non-author review on Claude Sonnet 5.5 found no blocker, and exact
+      `npm.cmd test` at `f6842e5` passed (283 files, 3,695 tests, 23 skipped).
 - [ ] V5 compact prism at the oracle's cell size against the 3D oracle. Check: mass growth within
       10%. The V1 and V5 comparisons live in a verification harness or test that may import
       `solver-cpu`; `solver-axi` source imports only `core`. Status 2026-12-01: the
@@ -1937,9 +1944,12 @@ Traps for whoever implements it (Rule 2):
       and V1–V3 item 1, and its reading of "matched cross-check", which the maker may overrule.
 - [ ] Options in trimming order if the build overruns: needle shaft and source plate go first, then
       heat. Mirror plane, ball seed and time-varying conditions are protected.
-- [ ] If V4 does not converge with cells below the kinetic length, record it as a finding about
+- [x] If V4 does not converge with cells below the kinetic length, record it as a finding about
       facet-and-step lattice rules. January then holds WP2's note, WP8 and one question: which rule
-      for stepped surfaces converges, tried first in two dimensions.
+      for stepped surfaces converges, tried first in two dimensions. Done 2026-12-01: V4 did not
+      converge with both finest grids below the kinetic length (`h/X0` 0.70 and 0.35), and the
+      finding is recorded on [V4's results page](../../evidence/phase10-axisymmetric-v4/README.md). G4 reads it on 2026-12-24.
+      January's plan is rewritten then; WP8 is already closed, since G2 did not pass.
 
 #### WP4 design note (2026-11-29, session 1)
 
@@ -3371,6 +3381,27 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     34-row known-answer rerun ran at `f6842e5`, where the known-answer harness and `solver-cpu`
     are identical to `3759550`'s, so it stands. Because the harness changed, futureCheck 4
     reruns exact `npm.cmd test` at `3759550` (R-iv2), and its receipt joins the first.
+- **2026-12-01, WP4 V4 run, read and reviewed.** The thirteen rows, check 11 and the table ran at
+  `f6842e5` in the recorded detached worktree. G4's V4 reading is "not converged": hollow depth
+  differs by 18.69% between 0.1 and 0.05 µm at 8 s, `L` and `R0` pass, and the control passes
+  ([V4 results](../../evidence/phase10-axisymmetric-v4/README.md)). The verdict was expected: the probe saw it, and F39 forecast it
+  at 90%. Two of the agent's readings are recorded on the page for the maker to overrule:
+  - *Forecast marking.* The marking rules count a row only when every solve it reports
+    converged. One fixed-shape solve of `v4t-0p05` did not, and item 5 says it is not a row. So
+    the table counts growth solves only; had it counted, F39, F40, F44 and F45 would miss.
+  - *The review's blind step.* Item 10 asked the review to derive `terrace.test.ts`'s shapes from
+    item 2's text alone, and the review did so only in part. The author completed the step with
+    a separate agent on Claude Sonnet 5.5 that saw only item 2's text and the shapes'
+    occupancy. Seven of eight shapes agree in every entry. On the eighth, that agent read "a
+    down-step is therefore an outside edge" as covering every end of a basal-down run, where the
+    solver, the harness and the test read a step. This open point in item 2 is moot for V4: no
+    basal-down cell occurs at any of the 5,340 growth solves of the rule rows, rebuilt from their
+    recorded completions. January's stepped-surface question inherits it.
+
+  The one non-author review found no blocker; its should-fix items and eight of its nine notes
+  are applied on the page. Exact `npm.cmd test` at `f6842e5` passed. The detached worktree now
+  carries WP3's evidence runs (above), and V4's field and events files stay in its `out/` until
+  they are preserved (Rule 15).
 
 ## Open questions
 

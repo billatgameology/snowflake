@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 2583,
- "totalBytes": 355538315,
+ "fileCount": 2597,
+ "totalBytes": 355609189,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -10337,6 +10337,62 @@
   "phase10-axisymmetric-v4/npm-test-f6842e5.log": {
    "bytes": 165413,
    "sha256": "6f48acd3b1076936ad64a6b42a774d2a48e9f0acf588e453b3627e8772c9c077"
+  },
+  "phase10-axisymmetric-v4/README.md": {
+   "bytes": 23906,
+   "sha256": "d3f91a3ec716ec490ff6ec273a7a9fe7f917c8d6813e7c8168513aa0aac9db15"
+  },
+  "phase10-axisymmetric-v4/review.md": {
+   "bytes": 18776,
+   "sha256": "b5419b0374b49a36fea0608e28c2040d748f4594d2f978776a9fe1811f3ffc85"
+  },
+  "phase10-axisymmetric-v4/review-blind/basal-down-trajectory.log": {
+   "bytes": 432,
+   "sha256": "e8d22a1f498b11adb939c4f9320deacb4cfc3dfea888d14b24e178073510062d"
+  },
+  "phase10-axisymmetric-v4/review-blind/basal-down-trajectory.mjs": {
+   "bytes": 2198,
+   "sha256": "34a686577ab4a09bc6813d59dfe2b94be99f60832b3b317aac9c4b2f946fb0be"
+  },
+  "phase10-axisymmetric-v4/review-blind/basal-down.log": {
+   "bytes": 372,
+   "sha256": "528ebfe3ab2bf7684e265247f17d31cd3dcdd36f5f66a06ed478fb6b9f6819ca"
+  },
+  "phase10-axisymmetric-v4/review-blind/basal-down.mjs": {
+   "bytes": 1498,
+   "sha256": "bd4635de831cc657f87547acec990a8c50eb54b786974b4b07288960d78fa1a1"
+  },
+  "phase10-axisymmetric-v4/review-blind/blind.json": {
+   "bytes": 9342,
+   "sha256": "0a52aa6171fc908ca035318c58a8a50ac71f48a7c4d583b7bd10a4276c837805"
+  },
+  "phase10-axisymmetric-v4/review-blind/compare.mjs": {
+   "bytes": 2060,
+   "sha256": "a7ad8667eb36ef7b48566f5e16731469a33b6617ac78f4ef614f47c769abfad3"
+  },
+  "phase10-axisymmetric-v4/review-blind/comparison.json": {
+   "bytes": 2179,
+   "sha256": "a141348e72df70337a52cffe3f167d71adfeb80765d6e8779143d09a5cdd00c6"
+  },
+  "phase10-axisymmetric-v4/review-blind/comparison.log": {
+   "bytes": 584,
+   "sha256": "77f34e61c8ba4f2a98c0fb99cb86ac06e76c72c3f131cb1f2780327370d7a96e"
+  },
+  "phase10-axisymmetric-v4/review-blind/expected.json": {
+   "bytes": 4301,
+   "sha256": "35a3da97c69920cb51f7217c47510958ccc3dd183463ecb52c4af7a418ddaefc"
+  },
+  "phase10-axisymmetric-v4/review-blind/extract.mts": {
+   "bytes": 1845,
+   "sha256": "d0294d8595cc9ef3fc43e569f6e0af73807b3193ed323bf306807da8effa0cec"
+  },
+  "phase10-axisymmetric-v4/review-blind/item2.md": {
+   "bytes": 2018,
+   "sha256": "eaa49ba93a81b46afb331306f2e5cb3a72ed14cd61b6826ade3e5a48382ee214"
+  },
+  "phase10-axisymmetric-v4/review-blind/occupancy.json": {
+   "bytes": 1363,
+   "sha256": "a75e3de82cf2a9b7cca3e32f04ec3ce24c5cddfd5adaaf46be2544bc723e7ec7"
   }
  }
 }

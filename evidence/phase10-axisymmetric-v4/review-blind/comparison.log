@@ -1,0 +1,10 @@
+cylinder: classes equal; runs equal; rim top equal
+hollowed column with a rim: classes equal; runs equal; rim top equal
+one-cell spike: classes equal; runs equal; rim top equal
+one-cell spike on the axis: classes equal; runs equal; rim top equal
+staircase: classes equal; runs equal; rim top equal
+kink and concave cells: classes equal; runs DIFFER; rim top equal
+   only expected: ["d",2,4,5,"step","edge",false]
+   only blind:    ["d",2,4,5,"edge","edge",true]
+axis and mirror-plane ends: classes equal; runs equal; rim top equal
+down-step: classes equal; runs equal; rim top equal

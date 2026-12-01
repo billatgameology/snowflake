@@ -1,0 +1,150 @@
+[
+ {
+  "name": "cylinder",
+  "classesEqual": true,
+  "classDiffs": [],
+  "runsEqual": true,
+  "orderEqual": true,
+  "onlyExpected": [],
+  "onlyBlind": [],
+  "rimTopOuterEqual": true,
+  "expectedRim": [
+   2,
+   5
+  ],
+  "blindRim": [
+   2,
+   5
+  ]
+ },
+ {
+  "name": "hollowed column with a rim",
+  "classesEqual": true,
+  "classDiffs": [],
+  "runsEqual": true,
+  "orderEqual": true,
+  "onlyExpected": [],
+  "onlyBlind": [],
+  "rimTopOuterEqual": true,
+  "expectedRim": [
+   3,
+   8
+  ],
+  "blindRim": [
+   3,
+   8
+  ]
+ },
+ {
+  "name": "one-cell spike",
+  "classesEqual": true,
+  "classDiffs": [],
+  "runsEqual": true,
+  "orderEqual": true,
+  "onlyExpected": [],
+  "onlyBlind": [],
+  "rimTopOuterEqual": true,
+  "expectedRim": [
+   2,
+   5
+  ],
+  "blindRim": [
+   2,
+   5
+  ]
+ },
+ {
+  "name": "one-cell spike on the axis",
+  "classesEqual": true,
+  "classDiffs": [],
+  "runsEqual": true,
+  "orderEqual": true,
+  "onlyExpected": [],
+  "onlyBlind": [],
+  "rimTopOuterEqual": true,
+  "expectedRim": [
+   0,
+   5
+  ],
+  "blindRim": [
+   0,
+   5
+  ]
+ },
+ {
+  "name": "staircase",
+  "classesEqual": true,
+  "classDiffs": [],
+  "runsEqual": true,
+  "orderEqual": true,
+  "onlyExpected": [],
+  "onlyBlind": [],
+  "rimTopOuterEqual": true,
+  "expectedRim": [
+   1,
+   3
+  ],
+  "blindRim": [
+   1,
+   3
+  ]
+ },
+ {
+  "name": "kink and concave cells",
+  "classesEqual": true,
+  "classDiffs": [],
+  "runsEqual": false,
+  "orderEqual": false,
+  "onlyExpected": [
+   "[\"d\",2,4,5,\"step\",\"edge\",false]"
+  ],
+  "onlyBlind": [
+   "[\"d\",2,4,5,\"edge\",\"edge\",true]"
+  ],
+  "rimTopOuterEqual": true,
+  "expectedRim": [
+   1,
+   5
+  ],
+  "blindRim": [
+   1,
+   5
+  ]
+ },
+ {
+  "name": "axis and mirror-plane ends",
+  "classesEqual": true,
+  "classDiffs": [],
+  "runsEqual": true,
+  "orderEqual": true,
+  "onlyExpected": [],
+  "onlyBlind": [],
+  "rimTopOuterEqual": true,
+  "expectedRim": [
+   2,
+   6
+  ],
+  "blindRim": [
+   2,
+   6
+  ]
+ },
+ {
+  "name": "down-step",
+  "classesEqual": true,
+  "classDiffs": [],
+  "runsEqual": true,
+  "orderEqual": true,
+  "onlyExpected": [],
+  "onlyBlind": [],
+  "rimTopOuterEqual": true,
+  "expectedRim": [
+   2,
+   4
+  ],
+  "blindRim": [
+   2,
+   4
+  ]
+ }
+]
