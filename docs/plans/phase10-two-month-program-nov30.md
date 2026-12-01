@@ -3350,6 +3350,27 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   process running. The worktree is removed once WP3's table and records are committed. Rule 16
   keeps one detached worktree, so V5's rows run in this worktree on a clean tree at V5's commit,
   or wait for this one.
+- **2026-12-01, WP3 test (iv)'s first attempt and the restored-control comparison (the agent's).**
+  The first (iv) roster ran at `f6842e5` in the recorded detached worktree. WP3's code there is
+  identical to `8aa9d7a`.
+  - *What happened.* `iv-s16-off` and `iv-s16-on` completed. The four `s12` and `s6` runs stopped
+    before any relaxation, refused by the harness's restored-control check. Those restored
+    solvers carry `sigmaInfinity` 0.0025000000000000005 and 0.005000000000000001. These are the
+    runner's binary64 product `phase6SigmaWaterFromTable(tempC) * fraction`
+    (`runner/src/hil-exploration-nov18-roster.ts:24`). The registered roster records 0.0025 and
+    0.005, computed by independent decimal arithmetic, and its own `sigmaInfinityMethod` says to
+    compare them "at14decimal places".
+  - *The fix.* Test (iv) checks the controls against that roster, so the harness's bit-for-bit
+    comparison misread it. `3759550` compares ex18 `sigmaInfinity` at 14 decimal places, as the
+    roster states, and keeps every other control and every fw26 control exact; fw26's roster and
+    archive agree in binary64. The roster's sentence is pinned by a test, the new cases fail on
+    the unfixed module, and a check on Claude Sonnet 5.5 confirmed the fix and found no registered
+    text changed.
+  - *Reruns.* The whole (iv) set reruns at `3759550`. The first attempt's records and logs move to
+    `out/phase10-oracle-modes/superseded/iv-attempt-1/` and are reported on the results page. The
+    34-row known-answer rerun ran at `f6842e5`, where the known-answer harness and `solver-cpu`
+    are identical to `3759550`'s, so it stands. Because the harness changed, futureCheck 4
+    reruns exact `npm.cmd test` at `3759550` (R-iv2), and its receipt joins the first.
 
 ## Open questions
 
