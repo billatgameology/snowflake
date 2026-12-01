@@ -1,18 +1,17 @@
-// Decision 0065 items 1, 4 and 8 as the WP3 protocol registers them (docs/plans/
-// phase10-two-month-program-nov30.md, "WP3 protocol", items 1 and 5): the three options, every
+// Decision 0065 items 1, 2, 4 and 8 as the WP3 protocol registers them (docs/plans/
+// phase10-two-month-program-nov30.md, "WP3 protocol", items 1, 2 and 5): the three options, every
 // refusal by name with its admitted control, the read-only mode record, the restore argument, the
-// export refusals, the timeline refusal of the event mode, and the check that relaxation does not
-// read the fill array. Numerics verification only: no validation, habit or gate claim.
-//
-// Case 5 of the protocol's list for this file, and the accelerated halves of cases 3 and 4, need the
-// accelerated relaxation, which a later WP3 step builds; each is marked TODO below where it belongs.
-// A case may be split, never dropped.
+// export refusals, the timeline refusal of the event mode, the check that relaxation does not read
+// the fill array, and the accelerated relaxation (case 5). Numerics verification only: no
+// validation, habit or gate claim. A case may be split, never dropped.
 
 import { describe, expect, it } from "vitest";
 import {
+  coordsOf,
   decodeDiscoveryResumeCheckpoint,
   domainCenter,
   encodeDiscoveryResumeCheckpoint,
+  randomUnit,
   type LKSurfacePolicy,
 } from "@vcc/core";
 import {
@@ -348,17 +347,31 @@ describe("decision 0065 item 4 — case 3: the reports gain no key in any mode",
     expect([...kinds].sort()).toEqual(["far-field", "stalled", "step", "topology"]);
   }, 900_000);
 
-  // TODO (WP3 protocol item 5, case 3's accelerated half, built with the accelerated relaxation):
-  // the same key sets after a relaxation and an update under relaxationMode "accelerated".
+  it("accelerated relaxation, under either stepping", () => {
+    for (const surfacePolicy of [V6, BALANCE] as const) {
+      for (const steppingMode of ["fill-cfl", "event"] as const) {
+        const label = `${surfacePolicy} accelerated ${steppingMode}`;
+        const solver = new LKSolver({ ...production, surfacePolicy, steppingMode, relaxationMode: "accelerated" });
+        const kind = cycle(solver, label);
+        // From the seed on the monopole shell the event mode's first update is a far-field one.
+        expect(kind, label).toBe(steppingMode === "event" ? "far-field" : "fill-cfl");
+        // Non-vacuous: the relaxation behind these reports did extrapolate.
+        expect(solver.modeRecord().lastRelaxationExtrapolations, label).toBeGreaterThan(0);
+      }
+    }
+  });
 });
 
 describe("decision 0065 — case 4: relaxation does not read the fill array", () => {
   // If this case fails, WP3 stops and the plan records it (decision 0065 item 9; protocol step 2).
-  // TODO (WP3 protocol item 5, case 4's accelerated half, built with the accelerated relaxation):
-  // repeat each policy below with relaxationMode "accelerated".
-  for (const surfacePolicy of [V6, BALANCE] as const) {
-    it(`${surfacePolicy}, plain relaxation: fill values change no field, report or cached pair`, () => {
-      const options = { ...production, surfacePolicy };
+  for (const [relaxationMode, surfacePolicy] of [
+    ["plain", V6],
+    ["plain", BALANCE],
+    ["accelerated", V6],
+    ["accelerated", BALANCE],
+  ] as const) {
+    it(`${surfacePolicy}, ${relaxationMode} relaxation: fill values change no field, report or cached pair`, () => {
+      const options = { ...production, surfacePolicy, relaxationMode };
       const reference = new LKSolver(options);
       const perturbed = new LKSolver(options);
       // Identical histories first, so the field, the shell's lagged rate and the fills are not trivial.
@@ -397,6 +410,12 @@ describe("decision 0065 — case 4: relaxation does not read the fill array", ()
       expect(expectedReport.sweeps).toBeGreaterThan(1);
       expect(perturbed.relaxField()).toEqual(expectedReport);
       expect(firstDifference(perturbed.sigma, reference.sigma)).toBe(-1);
+      // The accelerated relaxation extrapolated, the same number of times in both, and restarted alike.
+      const extrapolations = reference.modeRecord().lastRelaxationExtrapolations;
+      if (relaxationMode === "accelerated") expect(extrapolations).toBeGreaterThan(0);
+      else expect(extrapolations).toBe(0);
+      expect(perturbed.modeRecord().lastRelaxationExtrapolations).toBe(extrapolations);
+      expect(perturbed.modeRecord().lastRelaxationRestarts).toBe(reference.modeRecord().lastRelaxationRestarts);
       for (const cell of reference.boundaryCells()) {
         if (surfacePolicy === BALANCE) {
           expect(perturbed.balanceBoundaryState(cell)).toEqual(reference.balanceBoundaryState(cell));
@@ -411,10 +430,543 @@ describe("decision 0065 — case 4: relaxation does not read the fill array", ()
   }
 });
 
-// TODO (WP3 protocol item 5, lk-oracle-modes case 5, built with the accelerated relaxation):
-// Dirichlet and monopole shells under v6 and v7, both criteria met, installed field equal to the
-// cached sigma_b and shell targets, first-sweep-passes equals plain, history restarts, the
-// sweepAggregate drift stub, and relaxMaxSweeps 5 leaving the state incomplete.
+type SweepTuple = [number, number, number, number, number | null, number | null];
+
+interface SweepInternals {
+  sweepAggregate(source: Float64Array, destination: Float64Array): SweepTuple;
+}
+
+/**
+ * Replace the instance's sweep with one that records each call's input and output and changes
+ * nothing, as lk-solver.test.ts:677-692 reaches it; `adjust` may rewrite the returned tuple.
+ */
+function recordSweeps(
+  solver: LKSolver,
+  adjust: (call: number, result: SweepTuple) => SweepTuple = (_call, result) => result,
+): { readonly inputs: Float64Array[]; readonly outputs: Float64Array[] } {
+  const internals = solver as unknown as SweepInternals;
+  const original = internals.sweepAggregate.bind(solver);
+  const inputs: Float64Array[] = [];
+  const outputs: Float64Array[] = [];
+  internals.sweepAggregate = (source, destination) => {
+    inputs.push(source.slice());
+    const result = original(source, destination);
+    outputs.push(destination.slice());
+    return adjust(outputs.length, result);
+  };
+  return { inputs, outputs };
+}
+
+/** Item 2's free cells, found here: unattached, not wall, and off the clamped shell. */
+function independentFreeCells(solver: LKSolver): number[] {
+  const shell = new Set(solver.farField === "reflecting" ? [] : Array.from(solver.dirichletCells));
+  const free: number[] = [];
+  for (let cell = 0; cell < solver.a.length; cell++) {
+    if (solver.a[cell] === 0 && solver.wall[cell] === 0 && !shell.has(cell)) free.push(cell);
+  }
+  return free;
+}
+
+/** The volume rate the monopole shell of the last relaxation used, read as existing tests read it. */
+function shellRate(solver: LKSolver): number {
+  return (solver as unknown as { readonly volumeRateM3PerS: number }).volumeRateM3PerS;
+}
+
+/** The shell clamp's target, by the clamp's own expression with the integer-form distance. */
+function shellTarget(solver: LKSolver, cell: number, rate: number): number {
+  if (solver.farField !== "monopole-matched") return solver.sigmaInfinity;
+  const [i, j, k] = coordsOf(solver.dims, cell);
+  const di = i - solver.center[0];
+  const dj = j - solver.center[1];
+  const dk = k - solver.center[2];
+  const radius = Math.sqrt(di * di + di * dj + dj * dj + dk * dk) * solver.dxM;
+  const scale = rate / (4 * Math.PI * solver.x0M * solver.vKinMS);
+  return solver.sigmaInfinity - scale / radius;
+}
+
+/**
+ * Item 2's next input after sweep k + 1 (k counted from 0), recomputed outside the solver: the
+ * output g_k less the combination of the last min(depth, k) output differences whose coefficients
+ * minimize the 2-norm of the residual r_k less the same combination of residual differences. Solved
+ * here by modified Gram-Schmidt QR, not by the solver's normal equations and Cholesky.
+ */
+function andersonNextInput(
+  outputs: readonly Float64Array[],
+  residuals: readonly Float64Array[],
+  k: number,
+  depth: number,
+): Float64Array {
+  const count = Math.min(depth, k);
+  const length = residuals[k].length;
+  const basis: Float64Array[] = [];
+  const outputDifferences: Float64Array[] = [];
+  for (let j = k - count; j < k; j++) {
+    basis.push(residuals[j + 1].map((value, q) => value - residuals[j][q]));
+    outputDifferences.push(outputs[j + 1].map((value, q) => value - outputs[j][q]));
+  }
+  const upper = Array.from({ length: count }, () => new Float64Array(count));
+  for (let column = 0; column < count; column++) {
+    const vector = basis[column];
+    for (let previous = 0; previous < column; previous++) {
+      const direction = basis[previous];
+      let dot = 0;
+      for (let q = 0; q < length; q++) dot += direction[q] * vector[q];
+      upper[previous][column] = dot;
+      for (let q = 0; q < length; q++) vector[q] -= dot * direction[q];
+    }
+    let norm = 0;
+    for (let q = 0; q < length; q++) norm += vector[q] * vector[q];
+    norm = Math.sqrt(norm);
+    upper[column][column] = norm;
+    for (let q = 0; q < length; q++) vector[q] /= norm;
+  }
+  const coefficients = new Float64Array(count);
+  for (let row = count - 1; row >= 0; row--) {
+    let sum = 0;
+    for (let q = 0; q < length; q++) sum += basis[row][q] * residuals[k][q];
+    for (let later = row + 1; later < count; later++) sum -= upper[row][later] * coefficients[later];
+    coefficients[row] = sum / upper[row][row];
+  }
+  const next = outputs[k].slice();
+  for (let column = 0; column < count; column++) {
+    const differences = outputDifferences[column];
+    for (let q = 0; q < length; q++) next[q] -= coefficients[column] * differences[q];
+  }
+  return next;
+}
+
+function largestDeviation(left: Float64Array, right: Float64Array): number {
+  let largest = 0;
+  for (let q = 0; q < left.length; q++) largest = Math.max(largest, Math.abs(left[q] - right[q]));
+  return largest;
+}
+
+interface AndersonReplay {
+  /** Per step after sweeps 1 to S - 1: the next input at the free cells, or null where it is the output. */
+  readonly nextInputs: (Float64Array | null)[];
+  readonly extrapolations: number;
+  readonly restarts: number;
+  /** Differences the pivot rule dropped, over the whole relaxation. */
+  readonly pivotDrops: number;
+}
+
+/**
+ * Item 2's rule replayed from the recorded sweeps of one relaxation, written from the protocol's
+ * text: up to ten differences, oldest first; the normal equations' entries are each a sum over the
+ * free cells in index order (recomputed here every step, which gives the bits the incremental form
+ * keeps); Cholesky, dropping the oldest difference while a pivot is not above 1e-8 of its diagonal
+ * entry; mixing weight one; and both restarts. The residual of each sweep is recomputed from its
+ * recorded input and output as the solver's `maxAbs / sigmaInfinity`.
+ */
+function replayAnderson(
+  solver: LKSolver,
+  free: readonly number[],
+  recorded: { readonly inputs: readonly Float64Array[]; readonly outputs: readonly Float64Array[] },
+): AndersonReplay {
+  const gather = (field: Float64Array): Float64Array => Float64Array.from(free, (cell) => field[cell] as number);
+  const dot = (left: Float64Array, right: Float64Array): number => {
+    let sum = 0;
+    for (let q = 0; q < left.length; q++) sum += left[q] * right[q];
+    return sum;
+  };
+  const residualDifferences: Float64Array[] = [];
+  const outputDifferences: Float64Array[] = [];
+  const nextInputs: (Float64Array | null)[] = [];
+  let previousResidual: Float64Array | null = null;
+  let previousOutput: Float64Array | null = null;
+  let smallest = Infinity;
+  let extrapolations = 0;
+  let restarts = 0;
+  let pivotDrops = 0;
+  for (let k = 0; k + 1 < recorded.outputs.length; k++) {
+    const inputField = recorded.inputs[k] as Float64Array;
+    const outputField = recorded.outputs[k] as Float64Array;
+    let largestChange = 0;
+    for (let cell = 0; cell < outputField.length; cell++) {
+      if (solver.a[cell] === 0 && solver.wall[cell] === 0) {
+        largestChange = Math.max(largestChange, Math.abs(outputField[cell] - inputField[cell]));
+      }
+    }
+    const residual = largestChange / solver.sigmaInfinity;
+    const output = gather(outputField);
+    const input = gather(inputField);
+    const current = output.map((value, q) => value - input[q]);
+    const restart = residual > 100 * smallest;
+    smallest = Math.min(smallest, residual);
+    if (previousResidual === null || previousOutput === null || restart) {
+      residualDifferences.length = 0;
+      outputDifferences.length = 0;
+      previousResidual = current;
+      previousOutput = output;
+      if (restart) restarts++;
+      nextInputs.push(null);
+      continue;
+    }
+    if (residualDifferences.length === 10) {
+      residualDifferences.shift();
+      outputDifferences.shift();
+    }
+    const lastResidual = previousResidual;
+    const lastOutput = previousOutput;
+    residualDifferences.push(current.map((value, q) => value - lastResidual[q]));
+    outputDifferences.push(output.map((value, q) => value - lastOutput[q]));
+    previousResidual = current;
+    previousOutput = output;
+    let factor: number[][] = [];
+    while (residualDifferences.length > 0) {
+      const size = residualDifferences.length;
+      factor = Array.from({ length: size }, () => new Array<number>(size).fill(0));
+      let passed = true;
+      for (let row = 0; row < size && passed; row++) {
+        for (let column = 0; column <= row; column++) {
+          const entry = dot(residualDifferences[row] as Float64Array, residualDifferences[column] as Float64Array);
+          let sum = entry;
+          for (let j = 0; j < column; j++) sum -= (factor[row] as number[])[j] * (factor[column] as number[])[j];
+          if (row === column) {
+            if (!(sum > 1e-8 * entry)) {
+              passed = false;
+              break;
+            }
+            (factor[row] as number[])[row] = Math.sqrt(sum);
+          } else {
+            (factor[row] as number[])[column] = sum / (factor[column] as number[])[column];
+          }
+        }
+      }
+      if (passed) break;
+      residualDifferences.shift();
+      outputDifferences.shift();
+      pivotDrops++;
+    }
+    const size = residualDifferences.length;
+    if (size === 0) {
+      nextInputs.push(null);
+      continue;
+    }
+    const forward: number[] = [];
+    for (let row = 0; row < size; row++) {
+      let sum = dot(residualDifferences[row] as Float64Array, current);
+      for (let j = 0; j < row; j++) sum -= (factor[row] as number[])[j] * (forward[j] as number);
+      forward[row] = sum / (factor[row] as number[])[row];
+    }
+    const coefficients: number[] = new Array<number>(size).fill(0);
+    for (let row = size - 1; row >= 0; row--) {
+      let sum = forward[row] as number;
+      for (let j = row + 1; j < size; j++) sum -= (factor[j] as number[])[row] * (coefficients[j] as number);
+      coefficients[row] = sum / (factor[row] as number[])[row];
+    }
+    const next = output.slice();
+    for (let position = 0; position < size; position++) {
+      const differences = outputDifferences[position] as Float64Array;
+      for (let q = 0; q < next.length; q++) next[q] -= (coefficients[position] as number) * differences[q];
+    }
+    if (next.every((value) => Number.isFinite(value))) {
+      extrapolations++;
+      nextInputs.push(next);
+    } else {
+      residualDifferences.length = 0;
+      outputDifferences.length = 0;
+      restarts++;
+      nextInputs.push(null);
+    }
+  }
+  return { nextInputs, extrapolations, restarts, pivotDrops };
+}
+
+describe("decision 0065 item 2 — case 5: accelerated relaxation", () => {
+  // The production fixture on both maintained shells. Expected values come from public state, the
+  // recorded sweeps, the clamp's own expression or a least-squares solve written here.
+  for (const surfacePolicy of [V6, BALANCE] as const) {
+    for (const farField of ["dirichlet", "monopole-matched"] as const) {
+      it(`${surfacePolicy}, ${farField}: both criteria, and the installed field is the final sweep's output`, () => {
+        const solver = new LKSolver({ ...production, surfacePolicy, farField, relaxationMode: "accelerated" });
+        // On the monopole shell, one cycle first, so that the shell holds the targets of a nonzero
+        // rate. On the fixed-sigma shell the next relaxation would pass on its first sweep, so the
+        // first relaxation is the one checked.
+        if (farField === "monopole-matched") expect(solver.step().relaxation.converged).toBe(true);
+        const recorded = recordSweeps(solver);
+        const report = solver.relaxField();
+        expect(report.converged).toBe(true);
+        expect(report.residual).toBeLessThan(solver.relaxTol);
+        expect(report.divergenceResidual as number).toBeLessThan(solver.divTol);
+        expect(report.sweeps).toBe(recorded.outputs.length);
+        expect(solver.modeRecord().lastRelaxationExtrapolations).toBeGreaterThan(0);
+        // Nothing follows the passing sweep: the field is its output, bit for bit, whose input was
+        // an extrapolated one.
+        const last = recorded.outputs.length - 1;
+        expect(firstDifference(solver.sigma, recorded.outputs[last] as Float64Array)).toBe(-1);
+        expect(
+          firstDifference(recorded.inputs[last] as Float64Array, recorded.outputs[last - 1] as Float64Array),
+        ).not.toBe(-1);
+        // The field at every boundary pixel is the cached sigma_b, the pair the update reads.
+        for (const cell of solver.boundaryCells()) {
+          const cached =
+            surfacePolicy === BALANCE
+              ? solver.balanceBoundaryState(cell).sigmaBoundary
+              : solver.boundaryState(cell).sigmaBoundary;
+          expect(solver.sigma[cell], `boundary cell ${cell}`).toBe(cached);
+        }
+        // At every unattached shell cell, the target from the rate this relaxation used.
+        const rate = shellRate(solver);
+        if (farField === "monopole-matched") expect(rate).toBeGreaterThan(0);
+        let shellCells = 0;
+        for (const cell of solver.dirichletCells) {
+          if (solver.a[cell] === 1) continue;
+          shellCells++;
+          expect(solver.sigma[cell], `shell cell ${cell}`).toBe(shellTarget(solver, cell, rate));
+        }
+        expect(shellCells).toBeGreaterThan(0);
+        // Zero at attached and wall cells.
+        let held = 0;
+        for (let cell = 0; cell < solver.sigma.length; cell++) {
+          if (solver.a[cell] === 0 && solver.wall[cell] === 0) continue;
+          held++;
+          expect(solver.sigma[cell], `cell ${cell}`).toBe(0);
+        }
+        expect(held).toBeGreaterThan(solver.attachedCount);
+      });
+    }
+  }
+
+  for (const [surfacePolicy, farField] of [
+    [V6, "monopole-matched"],
+    [BALANCE, "dirichlet"],
+  ] as const) {
+    it(`${surfacePolicy}, ${farField}: each step is depth-10 Anderson extrapolation on the free cells`, () => {
+      // Each solver's first relaxation, where the least-squares problems are well conditioned and the
+      // two solves agree to rounding; the replay below covers a moved shell target and the pivot rule.
+      const solver = new LKSolver({ ...production, surfacePolicy, farField, relaxationMode: "accelerated" });
+      const recorded = recordSweeps(solver);
+      const report = solver.relaxField();
+      expect(report.converged).toBe(true);
+      const sweeps = recorded.outputs.length;
+      expect(sweeps).toBe(report.sweeps);
+      expect(sweeps).toBeGreaterThan(12); // the history fills and then drops its oldest
+      // On this fixture every step after the second sweep extrapolated: none follows the first
+      // sweep, which has no difference to form, or the last, which passed.
+      expect(solver.modeRecord().lastRelaxationExtrapolations).toBe(sweeps - 2);
+      expect(solver.modeRecord().lastRelaxationRestarts).toBe(0);
+      // Every cell but the free ones enters each sweep as the sweep before wrote it.
+      const free = independentFreeCells(solver);
+      const freeSet = new Set(free);
+      let moved = 0;
+      for (let k = 0; k + 1 < sweeps; k++) {
+        const next = recorded.inputs[k + 1] as Float64Array;
+        const output = recorded.outputs[k] as Float64Array;
+        for (let cell = 0; cell < next.length; cell++) {
+          if (!freeSet.has(cell) && !Object.is(next[cell], output[cell])) moved++;
+        }
+      }
+      expect(moved).toBe(0);
+      // The first step is plain: no difference exists after one sweep.
+      expect(firstDifference(recorded.inputs[1] as Float64Array, recorded.outputs[0] as Float64Array)).toBe(-1);
+      // From the second, the free cells hold the extrapolation, recomputed here at depth 10; the
+      // same recomputation at depths 9 and 11 is far off, so the check can see the depth.
+      const gather = (field: Float64Array): Float64Array => Float64Array.from(free, (cell) => field[cell] as number);
+      const outputs = recorded.outputs.map(gather);
+      const inputs = recorded.inputs.map(gather);
+      const residuals = outputs.map((output, k) => output.map((value, q) => value - (inputs[k] as Float64Array)[q]));
+      const deviations = new Map<number, number>([[9, 0], [10, 0], [11, 0]]);
+      for (let k = 1; k + 1 < sweeps; k++) {
+        for (const depth of deviations.keys()) {
+          const deviation = largestDeviation(andersonNextInput(outputs, residuals, k, depth), inputs[k + 1] as Float64Array);
+          deviations.set(depth, Math.max(deviations.get(depth) as number, deviation));
+        }
+      }
+      expect(deviations.get(10) as number).toBeLessThanOrEqual(1e-12 * solver.sigmaInfinity);
+      expect(deviations.get(9) as number).toBeGreaterThan(1e-9 * solver.sigmaInfinity);
+      expect(deviations.get(11) as number).toBeGreaterThan(1e-9 * solver.sigmaInfinity);
+    });
+  }
+
+  // After one cycle on the monopole shell the target moved between relaxations, so the shell cells'
+  // first residual is not zero and only the free cells may enter the sums. With lk-solver.test.ts:
+  // 633-675's fixed-point controls the last differences become dependent and the pivot rule acts.
+  const fixedPoint = (surfacePolicy: typeof V6 | typeof BALANCE): LKSolverOptions => ({
+    surfacePolicy,
+    dims: { nx: 16, ny: 16, nz: 12 },
+    tempC: -15,
+    sigmaInfinity: 0.002,
+    dxUm: 0.35,
+    rngSeed: 1,
+    relaxTol: 1e-15,
+    divTol: 1e-12,
+    relaxMaxSweeps: 2_000,
+  });
+  for (const [label, options, cycles, dropsExpected] of [
+    ["v6 on the monopole shell after one cycle", { ...production, surfacePolicy: V6 }, 1, false],
+    ["v6 relaxed to its float64 fixed point", fixedPoint(V6), 0, true],
+    ["v7 relaxed to its float64 fixed point", fixedPoint(BALANCE), 0, true],
+  ] as const) {
+    it(`${label}: the rule replayed outside the solver gives every next input bit for bit`, () => {
+      const solver = new LKSolver({ ...options, relaxationMode: "accelerated" });
+      for (let cycle = 0; cycle < cycles; cycle++) expect(solver.step().relaxation.converged).toBe(true);
+      const recorded = recordSweeps(solver);
+      const report = solver.relaxField();
+      expect(report.converged).toBe(true);
+      const free = independentFreeCells(solver);
+      const replay = replayAnderson(solver, free, recorded);
+      expect(replay.nextInputs).toHaveLength(report.sweeps - 1);
+      let mismatched = 0;
+      replay.nextInputs.forEach((expected, k) => {
+        const actual = Float64Array.from(free, (cell) => (recorded.inputs[k + 1] as Float64Array)[cell] as number);
+        const reference =
+          expected ?? Float64Array.from(free, (cell) => (recorded.outputs[k] as Float64Array)[cell] as number);
+        if (firstDifference(actual, reference) !== -1) mismatched++;
+      });
+      expect(mismatched).toBe(0);
+      expect(solver.modeRecord().lastRelaxationExtrapolations).toBe(replay.extrapolations);
+      expect(solver.modeRecord().lastRelaxationRestarts).toBe(replay.restarts);
+      expect(replay.extrapolations).toBeGreaterThan(0);
+      // Non-vacuous where it is meant to be: near the fixed point the pivot rule dropped differences.
+      if (dropsExpected) expect(replay.pivotDrops).toBeGreaterThan(0);
+    });
+  }
+
+  for (const surfacePolicy of [V6, BALANCE] as const) {
+    it(`${surfacePolicy}: a relaxation whose first sweep passes equals plain relaxation bit for bit`, () => {
+      // The fixed-sigma shell: between attachments nothing the relaxation reads has changed.
+      const accelerated = new LKSolver({
+        ...production,
+        surfacePolicy,
+        farField: "dirichlet",
+        relaxationMode: "accelerated",
+      });
+      expect(accelerated.relaxField().converged).toBe(true);
+      expect(accelerated.modeRecord().lastRelaxationExtrapolations).toBeGreaterThan(0);
+      expect(accelerated.advanceSurface().attachedNow).toBe(0);
+      // A plain solver handed the same field and fills.
+      const plain = new LKSolver({ ...production, surfacePolicy, farField: "dirichlet" });
+      plain.sigma.set(accelerated.sigma);
+      plain.f.set(accelerated.f);
+      const report = accelerated.relaxField();
+      expect(report.converged).toBe(true);
+      expect(report.sweeps).toBe(1);
+      expect(accelerated.modeRecord().lastRelaxationExtrapolations).toBe(0);
+      expect(accelerated.modeRecord().lastRelaxationRestarts).toBe(0);
+      expect(plain.relaxField()).toEqual(report);
+      expect(firstDifference(accelerated.sigma, plain.sigma)).toBe(-1);
+      for (const cell of accelerated.boundaryCells()) {
+        if (surfacePolicy === BALANCE) {
+          expect(accelerated.balanceBoundaryState(cell)).toEqual(plain.balanceBoundaryState(cell));
+        } else {
+          expect(accelerated.boundaryState(cell)).toEqual(plain.boundaryState(cell));
+        }
+      }
+      // And so is the update that reads the cached pairs.
+      expect(accelerated.advanceSurface()).toEqual(plain.advanceSurface());
+      expect(firstDifference(accelerated.f, plain.f)).toBe(-1);
+    });
+  }
+
+  for (const surfacePolicy of [V6, BALANCE] as const) {
+    it(`${surfacePolicy}: one state relaxed fresh and after an unrelated relaxation gives the same field (the history restarts)`, () => {
+      const options = { ...production, surfacePolicy, farField: "dirichlet", relaxationMode: "accelerated" } as const;
+      const fresh = new LKSolver(options);
+      const start = fresh.sigma.slice();
+      // An unrelated relaxation first, from a field this run never holds, which fills the history.
+      const earlier = new LKSolver(options);
+      for (let cell = 0; cell < earlier.sigma.length; cell++) {
+        if (earlier.a[cell] === 1 || earlier.wall[cell] === 1) continue;
+        earlier.sigma[cell] = earlier.sigmaInfinity * (0.2 + 1.6 * randomUnit(20261201, cell, 0, 65));
+      }
+      expect(earlier.relaxField().converged).toBe(true);
+      expect(earlier.modeRecord().lastRelaxationExtrapolations).toBeGreaterThan(10);
+      // Its update attaches nothing, so the topology is the fresh solver's; relaxation reads no fill.
+      expect(earlier.advanceSurface().attachedNow).toBe(0);
+      earlier.sigma.set(start);
+      const report = fresh.relaxField();
+      expect(report.converged).toBe(true);
+      expect(earlier.relaxField()).toEqual(report);
+      expect(firstDifference(earlier.sigma, fresh.sigma)).toBe(-1);
+      for (const cell of fresh.boundaryCells()) {
+        if (surfacePolicy === BALANCE) {
+          expect(earlier.balanceBoundaryState(cell)).toEqual(fresh.balanceBoundaryState(cell));
+        } else {
+          expect(earlier.boundaryState(cell)).toEqual(fresh.boundaryState(cell));
+        }
+      }
+      expect(earlier.modeRecord().lastRelaxationExtrapolations).toBe(fresh.modeRecord().lastRelaxationExtrapolations);
+      expect(earlier.modeRecord().lastRelaxationRestarts).toBe(fresh.modeRecord().lastRelaxationRestarts);
+    });
+  }
+
+  for (const surfacePolicy of [V6, BALANCE] as const) {
+    it(`${surfacePolicy}: a sweep stub breaking the drift bound on its third call throws the existing drift message`, () => {
+      const solver = new LKSolver({ ...production, surfacePolicy, relaxationMode: "accelerated" });
+      let message = "";
+      const recorded = recordSweeps(solver, (call, result) => {
+        if (call < 3) return result;
+        const limit = result[5] as number;
+        message = `${surfacePolicy} smoother drift ${String(2 * limit)} exceeds float64 roundoff bound ${String(limit)}`;
+        return [result[0], result[1], result[2], result[3], 2 * limit, limit];
+      });
+      let thrown: unknown = null;
+      try {
+        solver.relaxField();
+      } catch (error) {
+        thrown = error;
+      }
+      expect(recorded.outputs).toHaveLength(3);
+      expect(message).not.toBe("");
+      expect(thrown).toBeInstanceOf(Error);
+      expect((thrown as Error).message).toBe(message);
+      // The third sweep's input was extrapolated, and the sweep was checked all the same.
+      expect(solver.modeRecord().lastRelaxationExtrapolations).toBe(1);
+      expect(
+        firstDifference(recorded.inputs[2] as Float64Array, recorded.outputs[1] as Float64Array),
+      ).not.toBe(-1);
+      expect(solver.cyclePhase()).toBe("incomplete");
+      expect(solver.lastRelaxation).toBeNull();
+      expect(() => solver.advanceSurface()).toThrow(/converged relaxField/);
+    });
+  }
+
+  for (const surfacePolicy of [V6, BALANCE] as const) {
+    it(`${surfacePolicy}: with relaxMaxSweeps 5 the state is incomplete after five sweeps and advanceSurface throws`, () => {
+      const solver = new LKSolver({ ...production, surfacePolicy, relaxationMode: "accelerated", relaxMaxSweeps: 5 });
+      const recorded = recordSweeps(solver);
+      const report = solver.relaxField();
+      expect(report.converged).toBe(false);
+      expect(report.sweeps).toBe(5);
+      expect(recorded.outputs).toHaveLength(5);
+      expect(solver.cyclePhase()).toBe("incomplete");
+      expect(solver.lastRelaxation).toEqual(report);
+      // Three extrapolated inputs, after the second, third and fourth sweeps, and nothing after the
+      // fifth, whose output is the installed field.
+      expect(solver.modeRecord().lastRelaxationExtrapolations).toBe(3);
+      expect(firstDifference(recorded.inputs[4] as Float64Array, recorded.outputs[3] as Float64Array)).not.toBe(-1);
+      expect(firstDifference(solver.sigma, recorded.outputs[4] as Float64Array)).toBe(-1);
+      expect(() => solver.advanceSurface()).toThrow(/unconverged field/);
+    });
+  }
+
+  it("a residual above 100 times the relaxation's smallest restarts the history; the next input is that sweep's output", () => {
+    for (const surfacePolicy of [V6, BALANCE] as const) {
+      const solver = new LKSolver({ ...production, surfacePolicy, relaxationMode: "accelerated" });
+      // The sixth sweep reports a million times its residual; its field and every other value stand.
+      const recorded = recordSweeps(solver, (call, result) =>
+        call === 6 ? [result[0] * 1e6, result[1], result[2], result[3], result[4], result[5]] : result,
+      );
+      const report = solver.relaxField();
+      expect(report.converged, surfacePolicy).toBe(true);
+      const record = solver.modeRecord();
+      expect(record.lastRelaxationRestarts, surfacePolicy).toBe(1);
+      expect(record.lastRelaxationExtrapolations + record.lastRelaxationRestarts, surfacePolicy).toBe(report.sweeps - 2);
+      const input = (sweep: number): Float64Array => recorded.inputs[sweep - 1] as Float64Array;
+      const output = (sweep: number): Float64Array => recorded.outputs[sweep - 1] as Float64Array;
+      // The sixth sweep's input was extrapolated; the seventh's is the sixth's output at every cell;
+      // the eighth's is extrapolated again, from the one difference against that base.
+      expect(firstDifference(input(6), output(5)), surfacePolicy).not.toBe(-1);
+      expect(firstDifference(input(7), output(6)), surfacePolicy).toBe(-1);
+      expect(firstDifference(input(8), output(7)), surfacePolicy).not.toBe(-1);
+      // The control: the same relaxation, reported as computed, never restarts.
+      const control = new LKSolver({ ...production, surfacePolicy, relaxationMode: "accelerated" });
+      expect(control.relaxField().converged).toBe(true);
+      expect(control.modeRecord().lastRelaxationRestarts, surfacePolicy).toBe(0);
+    }
+  });
+});
 
 describe("decision 0065 item 4 — case 6: the discovery restore argument and the export refusals", () => {
   // The discovery-resume.test.ts pattern: loose one-sweep controls isolate the codec and restore.

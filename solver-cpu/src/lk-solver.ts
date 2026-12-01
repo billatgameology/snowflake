@@ -29,7 +29,10 @@
 // carries them, and both exports refuse them. Under `steppingMode: "event"` each interface update
 // is one of item 3's (advanceEventUpdate): a zero-time topology update, a monopole far-field
 // update, or a step to the next cell completion or an earlier decision 0059 cutoff; the fill-CFL is
-// then never read.
+// then never read. Under `relaxationMode: "accelerated"` relaxField extrapolates the next sweep's
+// input by item 2's Anderson acceleration (AcceleratedRelaxation) after every sweep that fails the
+// dual criterion short of the cap; every sweep is still the existing sweep with its drift checks,
+// and the installed field is always a sweep's output.
 //
 // Dispositions (§4.4 component 5): no kappa freezing (the selected boundary condition is the
 // only exchange path), no melting, hole-filling kept, noise is a per-cell multiplicative
@@ -567,6 +570,254 @@ const LK_RESUME_ADOPTIONS = new WeakMap<
   LKResumeAdoptedStateV3 | AdoptedDiscoveryResumeState | LKDiscoveryModeAdoption
 >();
 
+/** Decision 0065 item 2 (WP3 protocol item 2): the most residual and output differences kept. */
+const ACCELERATION_DEPTH = 10;
+/** A Cholesky pivot must be above this fraction of its diagonal entry, or the oldest is dropped. */
+const ACCELERATION_PIVOT_FRACTION = 1e-8;
+/** A sweep residual above this multiple of its relaxation's smallest restarts the history. */
+const ACCELERATION_RESTART_FACTOR = 100;
+
+/** What one accelerated step did with the sweep it followed. */
+type AccelerationStepOutcome = "plain" | "extrapolated" | "restarted";
+
+/**
+ * Decision 0065 item 2, as the WP3 protocol's item 2 fixes it: Anderson acceleration of the sweep
+ * (Anderson 1965, in the form of Walker and Ni 2011), depth 10, mixing weight one, no damping.
+ * One sweep is a fixed-point map G of the field. With x a sweep's input, g = G(x) its output and
+ * r = g - x its residual, and the differences between consecutive residuals and between
+ * consecutive outputs retained from the last sweeps, up to ten of each, the coefficients minimize
+ * the 2-norm of r less their combination of residual differences, and the next input is g less
+ * the same combination of output differences.
+ *
+ * It acts on the free cells only: active vapor cells that are not clamped shell, attached, wall or
+ * blocked, listed by increasing index once per relaxation, since topology is fixed inside one.
+ * Every other cell keeps what the sweep wrote. Each coefficient is one scalar, applied identically
+ * at every free cell in a fixed order (oldest difference first), so from an exactly D6h-invariant
+ * state the members of each orbit get bitwise-equal inputs; the restart and pivot decisions are
+ * global. The normal equations are kept incrementally: each step computes the inner products of
+ * the newest residual difference with itself and with every retained difference, and of every
+ * retained difference with the current residual, each summed over the free cells in index order;
+ * every other matrix entry is reused while both of its differences remain, and dropped with them.
+ * Cholesky solves them; while a pivot is not above 1e-8 of its diagonal entry the oldest
+ * difference is dropped and the factorization repeated, and with none left the step is plain.
+ *
+ * The history is empty at the start of every relaxation. Inside one it is cleared, and the next
+ * input is that sweep's output, when a sweep's residual exceeds 100 times the smallest residual of
+ * the relaxation so far or when an extrapolated input holds a non-finite value. That sweep's
+ * residual and output stay the base from which the next difference is formed. The solver builds
+ * this object only under accelerated relaxation, at its first accelerated step.
+ */
+class AcceleratedRelaxation {
+  private readonly shellMask: Uint8Array;
+  private readonly freeCells: Int32Array;
+  private freeCount = 0;
+  private freeCellsListed = false;
+  /** The last sweep's residual and output at the free cells, the base of the next difference. */
+  private readonly previousResidual: Float64Array;
+  private readonly previousOutput: Float64Array;
+  private hasPrevious = false;
+  /** The ring of retained differences: `retained` slots from `oldestSlot` on, oldest first. */
+  private readonly residualDifferences: Float64Array[] = [];
+  private readonly outputDifferences: Float64Array[] = [];
+  private oldestSlot = 0;
+  private retained = 0;
+  /** Inner products of retained residual differences, row-major by slot; only retained pairs are read. */
+  private readonly normalMatrix = new Float64Array(ACCELERATION_DEPTH * ACCELERATION_DEPTH);
+  /** Each retained residual difference's inner product with the current residual, by slot. */
+  private readonly rightHandSide = new Float64Array(ACCELERATION_DEPTH);
+  /** The Cholesky factor and the two triangular solves, in history order, oldest first. */
+  private readonly factor = new Float64Array(ACCELERATION_DEPTH * ACCELERATION_DEPTH);
+  private readonly forward = new Float64Array(ACCELERATION_DEPTH);
+  private readonly coefficients = new Float64Array(ACCELERATION_DEPTH);
+  /** The extrapolated input, assembled here so that a non-finite one never reaches the field. */
+  private readonly nextInput: Float64Array;
+  private smallestResidual = Infinity;
+
+  constructor(cellTotal: number, capacity: number, clampedShellCells: Int32Array | null) {
+    this.shellMask = new Uint8Array(cellTotal);
+    if (clampedShellCells !== null) {
+      for (let cell = 0; cell < clampedShellCells.length; cell++) {
+        this.shellMask[clampedShellCells[cell]] = 1;
+      }
+    }
+    this.freeCells = new Int32Array(capacity);
+    this.previousResidual = new Float64Array(capacity);
+    this.previousOutput = new Float64Array(capacity);
+    this.nextInput = new Float64Array(capacity);
+    for (let slot = 0; slot < ACCELERATION_DEPTH; slot++) {
+      this.residualDifferences.push(new Float64Array(capacity));
+      this.outputDifferences.push(new Float64Array(capacity));
+    }
+  }
+
+  /** The record's restart at the start of a relaxation: no free list, base or history yet. */
+  beginRelaxation(): void {
+    this.freeCellsListed = false;
+    this.freeCount = 0;
+    this.hasPrevious = false;
+    this.oldestSlot = 0;
+    this.retained = 0;
+    this.smallestResidual = Infinity;
+  }
+
+  /**
+   * One step after a sweep that failed the dual criterion short of the sweep cap. `output` is that
+   * sweep's output and receives the next input at the free cells; `input` is the sweep's input.
+   */
+  step(
+    output: Float64Array,
+    input: Float64Array,
+    residual: number,
+    attached: Uint8Array,
+    wall: Uint8Array,
+    blocked: Uint8Array,
+  ): AccelerationStepOutcome {
+    if (!this.freeCellsListed) this.listFreeCells(attached, wall, blocked);
+    const free = this.freeCells;
+    const count = this.freeCount;
+    const previousResidual = this.previousResidual;
+    const previousOutput = this.previousOutput;
+    const restart = residual > ACCELERATION_RESTART_FACTOR * this.smallestResidual;
+    if (residual < this.smallestResidual) this.smallestResidual = residual;
+    if (!this.hasPrevious || restart) {
+      // The first sweep of a relaxation has no difference to form, and a restart clears them all:
+      // either way the next input is this sweep's output, and its residual and output become the base.
+      for (let q = 0; q < count; q++) {
+        const x = free[q];
+        const value = output[x];
+        previousResidual[q] = value - input[x];
+        previousOutput[q] = value;
+      }
+      this.hasPrevious = true;
+      this.retained = 0;
+      return restart ? "restarted" : "plain";
+    }
+
+    // The newest difference takes the oldest's slot when ten are already retained.
+    if (this.retained === ACCELERATION_DEPTH) this.dropOldest();
+    const newestSlot = (this.oldestSlot + this.retained) % ACCELERATION_DEPTH;
+    const newestResidualDifference = this.residualDifferences[newestSlot];
+    const newestOutputDifference = this.outputDifferences[newestSlot];
+    let newestSquare = 0;
+    let newestRight = 0;
+    for (let q = 0; q < count; q++) {
+      const x = free[q];
+      const value = output[x];
+      const residualHere = value - input[x];
+      const difference = residualHere - previousResidual[q];
+      newestResidualDifference[q] = difference;
+      newestOutputDifference[q] = value - previousOutput[q];
+      previousResidual[q] = residualHere;
+      previousOutput[q] = value;
+      newestSquare += difference * difference;
+      newestRight += difference * residualHere;
+    }
+    const matrix = this.normalMatrix;
+    matrix[newestSlot * ACCELERATION_DEPTH + newestSlot] = newestSquare;
+    this.rightHandSide[newestSlot] = newestRight;
+    // One new row of the matrix, and the right-hand side of every older retained difference;
+    // previousResidual now holds the current residual.
+    for (let position = 0; position < this.retained; position++) {
+      const slot = (this.oldestSlot + position) % ACCELERATION_DEPTH;
+      const older = this.residualDifferences[slot];
+      let cross = 0;
+      let right = 0;
+      for (let q = 0; q < count; q++) {
+        const value = older[q];
+        cross += value * newestResidualDifference[q];
+        right += value * previousResidual[q];
+      }
+      matrix[slot * ACCELERATION_DEPTH + newestSlot] = cross;
+      matrix[newestSlot * ACCELERATION_DEPTH + slot] = cross;
+      this.rightHandSide[slot] = right;
+    }
+    this.retained++;
+
+    while (this.retained > 0 && !this.factorNormalEquations()) this.dropOldest();
+    if (this.retained === 0) return "plain";
+    this.solveCoefficients();
+
+    // The next input is g less the combination of output differences, oldest first, at every
+    // free cell. It reaches the field only if every value is finite.
+    const next = this.nextInput;
+    next.set(previousOutput.subarray(0, count));
+    for (let position = 0; position < this.retained; position++) {
+      const coefficient = this.coefficients[position];
+      const differences =
+        this.outputDifferences[(this.oldestSlot + position) % ACCELERATION_DEPTH];
+      for (let q = 0; q < count; q++) next[q] -= coefficient * differences[q];
+    }
+    for (let q = 0; q < count; q++) {
+      if (!Number.isFinite(next[q])) {
+        this.retained = 0;
+        return "restarted";
+      }
+    }
+    for (let q = 0; q < count; q++) output[free[q]] = next[q];
+    return "extrapolated";
+  }
+
+  private listFreeCells(attached: Uint8Array, wall: Uint8Array, blocked: Uint8Array): void {
+    let count = 0;
+    for (let x = 0; x < blocked.length; x++) {
+      if (blocked[x] === 0 && attached[x] === 0 && wall[x] === 0 && this.shellMask[x] === 0) {
+        this.freeCells[count++] = x;
+      }
+    }
+    this.freeCount = count;
+    this.freeCellsListed = true;
+  }
+
+  private dropOldest(): void {
+    this.oldestSlot = (this.oldestSlot + 1) % ACCELERATION_DEPTH;
+    this.retained--;
+  }
+
+  /** Cholesky in history order; false at the first pivot not above 1e-8 of its diagonal entry. */
+  private factorNormalEquations(): boolean {
+    const size = this.retained;
+    const matrix = this.normalMatrix;
+    const factor = this.factor;
+    for (let row = 0; row < size; row++) {
+      const rowSlot = (this.oldestSlot + row) % ACCELERATION_DEPTH;
+      for (let column = 0; column <= row; column++) {
+        const columnSlot = (this.oldestSlot + column) % ACCELERATION_DEPTH;
+        let sum = matrix[rowSlot * ACCELERATION_DEPTH + columnSlot];
+        for (let k = 0; k < column; k++) {
+          sum -= factor[row * ACCELERATION_DEPTH + k] * factor[column * ACCELERATION_DEPTH + k];
+        }
+        if (row === column) {
+          if (!(sum > ACCELERATION_PIVOT_FRACTION * matrix[rowSlot * ACCELERATION_DEPTH + rowSlot])) {
+            return false;
+          }
+          factor[row * ACCELERATION_DEPTH + row] = Math.sqrt(sum);
+        } else {
+          factor[row * ACCELERATION_DEPTH + column] = sum / factor[column * ACCELERATION_DEPTH + column];
+        }
+      }
+    }
+    return true;
+  }
+
+  /** The coefficients from the factor: forward, then back substitution. */
+  private solveCoefficients(): void {
+    const size = this.retained;
+    const factor = this.factor;
+    const forward = this.forward;
+    const coefficients = this.coefficients;
+    for (let row = 0; row < size; row++) {
+      let sum = this.rightHandSide[(this.oldestSlot + row) % ACCELERATION_DEPTH];
+      for (let k = 0; k < row; k++) sum -= factor[row * ACCELERATION_DEPTH + k] * forward[k];
+      forward[row] = sum / factor[row * ACCELERATION_DEPTH + row];
+    }
+    for (let row = size - 1; row >= 0; row--) {
+      let sum = forward[row];
+      for (let k = row + 1; k < size; k++) sum -= factor[k * ACCELERATION_DEPTH + row] * coefficients[k];
+      coefficients[row] = sum / factor[row * ACCELERATION_DEPTH + row];
+    }
+  }
+}
+
 export class LKSolver implements SurfaceOperator {
   readonly surfacePolicy: LKSurfacePolicy;
   readonly dims: Dims;
@@ -745,6 +996,11 @@ export class LKSolver implements SurfaceOperator {
   private lastRelaxationExtrapolations = 0;
   private lastRelaxationRestarts = 0;
   private lastRelaxationExtrapolationMilliseconds = 0;
+  /**
+   * Decision 0065 item 2's accelerator: null until the first accelerated step of an accelerated
+   * solver, and never built under plain relaxation. Its history restarts in every relaxation.
+   */
+  private acceleration: AcceleratedRelaxation | null = null;
 
   /**
    * Consume one core-decoder ownership envelope and construct directly around its final arrays.
@@ -2565,16 +2821,16 @@ export class LKSolver implements SurfaceOperator {
       : this.simTimeSeconds >= history.cutoffSeconds;
   }
 
-  /** §4.4 step 1: relax to tolerance; for either maintained shell, require divergence too. */
+  /**
+   * §4.4 step 1: relax to tolerance; for either maintained shell, require divergence too.
+   *
+   * Under decision 0065's accelerated relaxation every sweep is still this.sweep(src, dst), with
+   * its drift checks and the unchanged dual criterion. After a sweep that fails the criterion and
+   * does not reach relaxMaxSweeps, accelerateNextSweepInput writes the next input into the array
+   * src holds. Nothing follows the sweep that passes or reaches the cap, so the installed field is
+   * always a sweep's output and the cached pairs are that sweep's.
+   */
   relaxField(onProgress?: (progress: RelaxationProgress) => void): RelaxationReport {
-    if (this.relaxationMode === "accelerated") {
-      // Interim, until decision 0065 item 2's accelerated branch is built (WP3 protocol item 2):
-      // fail by name rather than run plain sweeps under the accelerated name.
-      throw new Error(
-        "relaxationMode accelerated is admitted (decision 0065 item 2) but not built yet; " +
-          "this solver refuses to run plain sweeps under that name",
-      );
-    }
     if (this.cycleState !== "boundary" && this.cycleState !== "incomplete") {
       throw new Error(`LK relaxation is not allowed in state ${this.cycleState}`);
     }
@@ -2592,6 +2848,7 @@ export class LKSolver implements SurfaceOperator {
       this.sweepZeroCrossingCompletions = 0;
       this.relaxationZeroCrossingCompletions = 0;
     }
+    if (this.relaxationMode === "accelerated") this.restartAcceleration();
     try {
       this.basalWidthUpdateActive = this.basalWidthHistoryActive();
       this.refreshBasalWidthCache();
@@ -2656,6 +2913,11 @@ export class LKSolver implements SurfaceOperator {
         // Both maintained-shell lanes require BOTH criteria. Reflecting is diagnostic-only and
         // has no source against which a divergence identity could be stated.
         if (residual < this.relaxTol && divergenceSatisfied) break;
+        // Decision 0065 item 2: never after the sweep that reaches the cap, whose output is
+        // what the loop then installs.
+        if (this.relaxationMode === "accelerated" && sweeps < this.relaxMaxSweeps) {
+          this.accelerateNextSweepInput(src, dst, residual);
+        }
       }
       if (src !== this.sigma) this.sigma.set(src);
       const converged =
@@ -2688,6 +2950,40 @@ export class LKSolver implements SurfaceOperator {
       this.cycleState = "incomplete";
       throw error;
     }
+  }
+
+  /**
+   * Decision 0065 item 2, accelerated relaxation only: the history restarts at the start of every
+   * relaxation, and so do the last relaxation's extrapolation, restart and wall-time records.
+   */
+  private restartAcceleration(): void {
+    this.acceleration?.beginRelaxation();
+    this.lastRelaxationExtrapolations = 0;
+    this.lastRelaxationRestarts = 0;
+    this.lastRelaxationExtrapolationMilliseconds = 0;
+  }
+
+  /**
+   * Decision 0065 item 2, accelerated relaxation only: the step after a sweep that failed the dual
+   * criterion short of relaxMaxSweeps. `output` is the array src holds, that sweep's output, and
+   * receives the next input at the free cells; `input` is the sweep's input. Neither binding moves,
+   * so the next sweep is the existing this.sweep(src, dst). The wall time of the whole step is read
+   * from performance.now(), a web-standard clock in Node and in a Web Worker, for the record only:
+   * no result, criterion or bitwise comparison reads it.
+   */
+  private accelerateNextSweepInput(output: Float64Array, input: Float64Array, residual: number): void {
+    const started = performance.now();
+    if (this.acceleration === null) {
+      this.acceleration = new AcceleratedRelaxation(
+        this.a.length,
+        this.activeCellCount,
+        this.hasClampedShell ? this.dirichletCells : null,
+      );
+    }
+    const outcome = this.acceleration.step(output, input, residual, this.a, this.wall, this.blocked);
+    if (outcome === "extrapolated") this.lastRelaxationExtrapolations++;
+    else if (outcome === "restarted") this.lastRelaxationRestarts++;
+    this.lastRelaxationExtrapolationMilliseconds += performance.now() - started;
   }
 
   /**
