@@ -436,6 +436,11 @@ interface SweepInternals {
   sweepAggregate(source: Float64Array, destination: Float64Array): SweepTuple;
 }
 
+/** The accelerator's base at the free cells, reached through a cast as existing tests reach private state. */
+interface AccelerationInternals {
+  readonly acceleration: { readonly previousOutput: Float64Array; readonly freeCount: number } | null;
+}
+
 /**
  * Replace the instance's sweep with one that records each call's input and output and changes
  * nothing, as lk-solver.test.ts:677-692 reaches it; `adjust` may rewrite the returned tuple.
@@ -964,6 +969,72 @@ describe("decision 0065 item 2 — case 5: accelerated relaxation", () => {
       const control = new LKSolver({ ...production, surfacePolicy, relaxationMode: "accelerated" });
       expect(control.relaxField().converged).toBe(true);
       expect(control.modeRecord().lastRelaxationRestarts, surfacePolicy).toBe(0);
+    }
+  });
+
+  it("a non-finite extrapolated input restarts the history; the next input is that sweep's output", () => {
+    // During the sixth sweep the accelerator's base output at one free cell is made non-finite
+    // through a cast. The sixth step's newest output difference, and so its extrapolated input at
+    // that cell, is then non-finite, as an overflow would leave it, while the field, the residual
+    // and the least-squares problem stay the control's. NaN goes at the first free cell and an
+    // infinite value at the last, so a check for NaN alone, or one that stops short of either end
+    // of the free list, fails this case.
+    for (const surfacePolicy of [V6, BALANCE] as const) {
+      const control = new LKSolver({ ...production, surfacePolicy, relaxationMode: "accelerated" });
+      const expected = recordSweeps(control);
+      expect(control.relaxField().converged, surfacePolicy).toBe(true);
+      expect(control.modeRecord().lastRelaxationRestarts, surfacePolicy).toBe(0);
+      // In the control the step after the sixth sweep writes an extrapolated input.
+      expect(
+        firstDifference(expected.inputs[6] as Float64Array, expected.outputs[5] as Float64Array),
+        surfacePolicy,
+      ).not.toBe(-1);
+      for (const [poison, position] of [
+        [Number.NaN, "first"],
+        [Number.POSITIVE_INFINITY, "last"],
+      ] as const) {
+        const label = `${surfacePolicy}, ${String(poison)} at the ${position} free cell`;
+        const solver = new LKSolver({ ...production, surfacePolicy, relaxationMode: "accelerated" });
+        let poisoned = false;
+        const recorded = recordSweeps(solver, (call, result) => {
+          const acceleration = (solver as unknown as AccelerationInternals).acceleration;
+          if (call === 6 && acceleration !== null) {
+            acceleration.previousOutput[position === "first" ? 0 : acceleration.freeCount - 1] = poison;
+            poisoned = true;
+          }
+          return result;
+        });
+        const report = solver.relaxField();
+        expect(poisoned, label).toBe(true);
+        expect(report.converged, label).toBe(true);
+        expect(report.residual, label).toBeLessThan(solver.relaxTol);
+        expect(report.divergenceResidual as number, label).toBeLessThan(solver.divTol);
+        const input = (sweep: number): Float64Array => recorded.inputs[sweep - 1] as Float64Array;
+        const output = (sweep: number): Float64Array => recorded.outputs[sweep - 1] as Float64Array;
+        // Through the sixth sweep the run is the control's: the cast changed nothing else.
+        for (let sweep = 1; sweep <= 6; sweep++) {
+          const at = `${label}, sweep ${sweep}`;
+          expect(firstDifference(input(sweep), expected.inputs[sweep - 1] as Float64Array), at).toBe(-1);
+          expect(firstDifference(output(sweep), expected.outputs[sweep - 1] as Float64Array), at).toBe(-1);
+        }
+        // Nothing reached the field: the seventh sweep's input is the sixth's output at every cell.
+        expect(firstDifference(input(7), output(6)), label).toBe(-1);
+        const record = solver.modeRecord();
+        expect(record.lastRelaxationRestarts, label).toBe(1);
+        expect(record.lastRelaxationExtrapolations + record.lastRelaxationRestarts, label).toBe(report.sweeps - 2);
+        // The history was cleared and the sixth sweep is the base: the eighth sweep's input is the
+        // extrapolation from the one difference between the sixth and seventh sweeps, recomputed here.
+        const free = independentFreeCells(solver);
+        const gather = (field: Float64Array): Float64Array => Float64Array.from(free, (cell) => field[cell] as number);
+        const outputs = [gather(output(6)), gather(output(7))];
+        const inputs = [gather(input(6)), gather(input(7))];
+        const residuals = outputs.map((values, k) => values.map((value, q) => value - (inputs[k] as Float64Array)[q]));
+        expect(firstDifference(input(8), output(7)), label).not.toBe(-1);
+        expect(
+          largestDeviation(andersonNextInput(outputs, residuals, 1, 10), gather(input(8))),
+          label,
+        ).toBeLessThanOrEqual(1e-12 * solver.sigmaInfinity);
+      }
     }
   });
 });
