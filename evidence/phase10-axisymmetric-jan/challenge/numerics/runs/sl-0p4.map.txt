@@ -1,0 +1,28 @@
+4 s readout (classes at the solve that state belongs to; rows 3..13)
+digits: floor(10 g) on facing cells (0: g < 0.1, the facet-law cells); k kink, c concave (one)
+  13 ........
+  12 ...989..
+  11 99k###9.
+  10 ######9.
+   9 ######6.
+   8 ######9.
+   7 ######9.
+   6 ######8.
+   5 ######8.
+   4 ######7.
+   3 ######0.
+
+8 s final (classes at the solve that state belongs to; rows 5..15)
+digits: floor(10 g) on facing cells (0: g < 0.1, the facet-law cells); k kink, c concave (one)
+  15 ..........
+  14 ....00....
+  13 ...k##k...
+  12 99k####k..
+  11 ########7.
+  10 ########2.
+   9 ########5.
+   8 ########9.
+   7 ########9.
+   6 #######k..
+   5 #######9..
+

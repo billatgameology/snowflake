@@ -1,0 +1,500 @@
+
+=== all-top (this probe, runs/) ===
+  t 4 s     at-0p4         at-0p2         at-0p1        
+    L       5.15275        5.25307        5.44608       
+    R0      2.46711        2.47429        2.47331       
+    D       0.65526        0.84011        1.05598       
+    H0      4.49750        4.41296        4.39010       
+    V       197.8971       202.0308       204.8909      
+    L-4um   1.15275        1.25307        1.44608       
+    R0-2um  0.46711        0.47429        0.47331       
+    H0-4um  0.49750        0.41296        0.39010       
+  pairs (fine - coarse)/fine, at-0p4 -> at-0p2 -> at-0p1, t 4 s:
+    pairs L       1.91%  3.54% order -0.944
+    pairs R0      0.29%  -0.04% order n/a (the increments differ in sign; increments 0.0072, -0.0010 um)
+    pairs D       22.00%  20.44% order -0.224
+    pairs H0      -1.92%  -0.52% order 1.887
+    pairs V       2.05%  1.40% order 0.531
+    pairs L-4um   8.01%  13.35% order -0.944
+    pairs R0-2um  1.51%  -0.21% order n/a (the increments differ in sign; increments 0.0072, -0.0010 um)
+    pairs H0-4um  -20.47%  -5.86% order 1.887
+  t 8 s     at-0p4         at-0p2         at-0p1        
+    L       5.97648        6.27495        6.69035       
+    R0      2.85250        2.84951        2.83977       
+    D       1.35524        1.80709        2.25765       
+    H0      4.62124        4.46786        4.43270       
+    V       318.8620       330.0557       338.2951      
+    L-4um   1.97648        2.27495        2.69035       
+    R0-2um  0.85250        0.84951        0.83977       
+    H0-4um  0.62124        0.46786        0.43270       
+  pairs (fine - coarse)/fine, at-0p4 -> at-0p2 -> at-0p1, t 8 s:
+    pairs L       4.76%  6.21% order -0.477
+    pairs R0      -0.10%  -0.34% order -1.703
+    pairs D       25.00%  19.96% order 0.004
+    pairs H0      -3.43%  -0.79% order 2.125
+    pairs V       3.39%  2.44% order 0.442
+    pairs L-4um   13.12%  15.44% order -0.477
+    pairs R0-2um  -0.35%  -1.16% order -1.703
+    pairs H0-4um  -32.78%  -8.13% order 2.125
+
+=== slope R_w 0.4 (this probe, runs/) ===
+  t 4 s     sl-0p4         sl-0p2         sl-0p1        
+    L       5.01252        5.01967        5.18811       
+    R0      2.50867        2.51944        2.53219       
+    D       0.45832        0.54247        0.74242       
+    H0      4.55419        4.47720        4.44569       
+    V       206.9364       215.0120       217.2416      
+    L-4um   1.01252        1.01967        1.18811       
+    R0-2um  0.50867        0.51944        0.53219       
+    H0-4um  0.55419        0.47720        0.44569       
+  pairs (fine - coarse)/fine, sl-0p4 -> sl-0p2 -> sl-0p1, t 4 s:
+    pairs L       0.14%  3.25% order -4.558
+    pairs R0      0.43%  0.50% order -0.244
+    pairs D       15.51%  26.93% order -1.249
+    pairs H0      -1.72%  -0.71% order 1.289
+    pairs V       3.76%  1.03% order 1.857
+    pairs L-4um   0.70%  14.18% order -4.558
+    pairs R0-2um  2.07%  2.40% order -0.244
+    pairs H0-4um  -16.14%  -7.07% order 1.289
+  t 8 s     sl-0p4         sl-0p2         sl-0p1        
+    L       5.69355        5.72580        6.09814       
+    R0      3.02864        2.96420        2.97575       
+    D       0.89109        1.01177        1.43835       
+    H0      4.80246        4.71404        4.65978       
+    V       346.8003       362.6806       367.6773      
+    L-4um   1.69355        1.72580        2.09814       
+    R0-2um  1.02864        0.96420        0.97575       
+    H0-4um  0.80246        0.71404        0.65978       
+  pairs (fine - coarse)/fine, sl-0p4 -> sl-0p2 -> sl-0p1, t 8 s:
+    pairs L       0.56%  6.11% order -3.529
+    pairs R0      -2.17%  0.39% order n/a (the increments differ in sign; increments -0.0644, 0.0115 um)
+    pairs D       11.93%  29.66% order -1.822
+    pairs H0      -1.88%  -1.16% order 0.705
+    pairs V       4.38%  1.36% order 1.668
+    pairs L-4um   1.87%  17.75% order -3.529
+    pairs R0-2um  -6.68%  1.18% order n/a (the increments differ in sign; increments -0.0644, 0.0115 um)
+    pairs H0-4um  -12.38%  -8.22% order 0.705
+
+=== slope R_w 0.2 (sensitivity) (this probe, runs/) ===
+  t 4 s     sl-rw0p2-0p2   sl-rw0p2-0p1  
+    L       5.01742        5.05470       
+    R0      2.52446        2.49633       
+    D       0.54305        0.61591       
+    H0      4.47437        4.43879       
+    V       215.0053       219.4077      
+    L-4um   1.01742        1.05470       
+    R0-2um  0.52446        0.49633       
+    H0-4um  0.47437        0.43879       
+  pairs (fine - coarse)/fine, sl-rw0p2-0p2 -> sl-rw0p2-0p1, t 4 s:
+    pairs L       0.74%
+    pairs R0      -1.13%
+    pairs D       11.83%
+    pairs H0      -0.80%
+    pairs V       2.01%
+    pairs L-4um   3.53%
+    pairs R0-2um  -5.67%
+    pairs H0-4um  -8.11%
+  t 8 s     sl-rw0p2-0p2   sl-rw0p2-0p1  
+    L       5.73820        5.92719       
+    R0      2.97962        2.92491       
+    D       1.02863        1.25508       
+    H0      4.70957        4.67211       
+    V       362.8551       372.3257      
+    L-4um   1.73820        1.92719       
+    R0-2um  0.97962        0.92491       
+    H0-4um  0.70957        0.67211       
+  pairs (fine - coarse)/fine, sl-rw0p2-0p2 -> sl-rw0p2-0p1, t 8 s:
+    pairs L       3.19%
+    pairs R0      -1.87%
+    pairs D       18.04%
+    pairs H0      -0.80%
+    pairs V       2.54%
+    pairs L-4um   9.81%
+    pairs R0-2um  -5.92%
+    pairs H0-4um  -5.57%
+
+=== slope R_w 0.8 (sensitivity) (this probe, runs/) ===
+  t 4 s     sl-rw0p8-0p2   sl-rw0p8-0p1  
+    L       5.01156        5.30311       
+    R0      2.51898        2.56574       
+    D       0.52069        0.84400       
+    H0      4.49087        4.45911       
+    V       214.8074       214.7743      
+    L-4um   1.01156        1.30311       
+    R0-2um  0.51898        0.56574       
+    H0-4um  0.49087        0.45911       
+  pairs (fine - coarse)/fine, sl-rw0p8-0p2 -> sl-rw0p8-0p1, t 4 s:
+    pairs L       5.50%
+    pairs R0      1.82%
+    pairs D       38.31%
+    pairs H0      -0.71%
+    pairs V       -0.02%
+    pairs L-4um   22.37%
+    pairs R0-2um  8.26%
+    pairs H0-4um  -6.92%
+  t 8 s     sl-rw0p8-0p2   sl-rw0p8-0p1  
+    L       5.71872        6.42997       
+    R0      2.96915        3.07965       
+    D       0.98387        1.77063       
+    H0      4.73485        4.65934       
+    V       360.5605       360.8667      
+    L-4um   1.71872        2.42997       
+    R0-2um  0.96915        1.07965       
+    H0-4um  0.73485        0.65934       
+  pairs (fine - coarse)/fine, sl-rw0p8-0p2 -> sl-rw0p8-0p1, t 8 s:
+    pairs L       11.06%
+    pairs R0      3.59%
+    pairs D       44.43%
+    pairs H0      -1.62%
+    pairs V       0.08%
+    pairs L-4um   29.27%
+    pairs R0-2um  10.23%
+    pairs H0-4um  -11.45%
+
+=== top-terrace through the probe engine (regression) (this probe, runs/) ===
+  t 4 s     tt-0p4         tt-0p2         tt-0p1        
+    L       5.13161        5.21851        5.38869       
+    R0      2.50998        2.52329        2.54403       
+    D       0.51646        0.63756        0.84473       
+    H0      4.61515        4.58095        4.54396       
+    V       199.0615       203.2957       206.9811      
+    L-4um   1.13161        1.21851        1.38869       
+    R0-2um  0.50998        0.52329        0.54403       
+    H0-4um  0.61515        0.58095        0.54396       
+  pairs (fine - coarse)/fine, tt-0p4 -> tt-0p2 -> tt-0p1, t 4 s:
+    pairs L       1.67%  3.16% order -0.970
+    pairs R0      0.53%  0.82% order -0.640
+    pairs D       18.99%  24.53% order -0.775
+    pairs H0      -0.75%  -0.81% order -0.114
+    pairs V       2.08%  1.78% order 0.200
+    pairs L-4um   7.13%  12.25% order -0.970
+    pairs R0-2um  2.54%  3.81% order -0.640
+    pairs H0-4um  -5.89%  -6.80% order -0.114
+  t 8 s     tt-0p4         tt-0p2         tt-0p1        
+    L       5.94360        6.22360        6.58799       
+    R0      2.95138        2.99302        3.01660       
+    D       1.02356        1.38457        1.84614       
+    H0      4.92004        4.83903        4.74186       
+    V       320.9200       333.6176       343.3185      
+    L-4um   1.94360        2.22360        2.58799       
+    R0-2um  0.95138        0.99302        1.01660       
+    H0-4um  0.92004        0.83903        0.74186       
+  pairs (fine - coarse)/fine, tt-0p4 -> tt-0p2 -> tt-0p1, t 8 s:
+    pairs L       4.50%  5.53% order -0.380
+    pairs R0      1.39%  0.78% order 0.821
+    pairs D       26.07%  25.00% order -0.354
+    pairs H0      -1.67%  -2.05% order -0.263
+    pairs V       3.81%  2.83% order 0.388
+    pairs L-4um   12.59%  14.08% order -0.380
+    pairs R0-2um  4.19%  2.32% order 0.821
+    pairs H0-4um  -9.65%  -13.10% order -0.263
+
+=== v4t (0.4, 0.2, 0.1 um) (V4 committed, table.json) ===
+  t 4 s     v4t-0p4        v4t-0p2        v4t-0p1       
+    L       5.13161        5.21851        5.38869       
+    R0      2.50998        2.52329        2.54403       
+    D       0.51646        0.63756        0.84473       
+    H0      4.61515        4.58095        4.54396       
+    V       199.0615       203.2957       206.9811      
+    L-4um   1.13161        1.21851        1.38869       
+    R0-2um  0.50998        0.52329        0.54403       
+    H0-4um  0.61515        0.58095        0.54396       
+  pairs (fine - coarse)/fine, v4t-0p4 -> v4t-0p2 -> v4t-0p1, t 4 s:
+    pairs L       1.67%  3.16% order -0.970
+    pairs R0      0.53%  0.82% order -0.640
+    pairs D       18.99%  24.53% order -0.775
+    pairs H0      -0.75%  -0.81% order -0.114
+    pairs V       2.08%  1.78% order 0.200
+    pairs L-4um   7.13%  12.25% order -0.970
+    pairs R0-2um  2.54%  3.81% order -0.640
+    pairs H0-4um  -5.89%  -6.80% order -0.114
+  t 8 s     v4t-0p4        v4t-0p2        v4t-0p1       
+    L       5.94360        6.22360        6.58799       
+    R0      2.95138        2.99302        3.01660       
+    D       1.02356        1.38457        1.84614       
+    H0      4.92004        4.83903        4.74186       
+    V       320.9200       333.6176       343.3185      
+    L-4um   1.94360        2.22360        2.58799       
+    R0-2um  0.95138        0.99302        1.01660       
+    H0-4um  0.92004        0.83903        0.74186       
+  pairs (fine - coarse)/fine, v4t-0p4 -> v4t-0p2 -> v4t-0p1, t 8 s:
+    pairs L       4.50%  5.53% order -0.380
+    pairs R0      1.39%  0.78% order 0.821
+    pairs D       26.07%  25.00% order -0.354
+    pairs H0      -1.67%  -2.05% order -0.263
+    pairs V       3.81%  2.83% order 0.388
+    pairs L-4um   12.59%  14.08% order -0.380
+    pairs R0-2um  4.19%  2.32% order 0.821
+    pairs H0-4um  -9.65%  -13.10% order -0.263
+
+=== v4u (0.4, 0.2, 0.1 um) (V4 committed, table.json) ===
+  t 4 s     v4u-0p4        v4u-0p2        v4u-0p1       
+    L       4.92986        4.96195        4.97665       
+    R0      2.55756        2.56160        2.56129       
+    D       0.38439        0.46061        0.49581       
+    H0      4.54547        4.50134        4.48084       
+    V       206.9994       211.6903       214.4615      
+    L-4um   0.92986        0.96195        0.97665       
+    R0-2um  0.55756        0.56160        0.56129       
+    H0-4um  0.54547        0.50134        0.48084       
+  pairs (fine - coarse)/fine, v4u-0p4 -> v4u-0p2 -> v4u-0p1, t 4 s:
+    pairs L       0.65%  0.30% order 1.127
+    pairs R0      0.16%  -0.01% order n/a (the increments differ in sign; increments 0.0040, -0.0003 um)
+    pairs D       16.55%  7.10% order 1.115
+    pairs H0      -0.98%  -0.46% order 1.106
+    pairs V       2.22%  1.29% order 0.759
+    pairs L-4um   3.34%  1.51% order 1.127
+    pairs R0-2um  0.72%  -0.05% order n/a (the increments differ in sign; increments 0.0040, -0.0003 um)
+    pairs H0-4um  -8.80%  -4.26% order 1.106
+  t 8 s     v4u-0p4        v4u-0p2        v4u-0p1       
+    L       5.66496        5.68055        5.69354       
+    R0      3.00797        3.00388        2.99993       
+    D       0.83591        0.90060        0.94406       
+    H0      4.82905        4.77995        4.74949       
+    V       338.7651       350.3703       357.2365      
+    L-4um   1.66496        1.68055        1.69354       
+    R0-2um  1.00797        1.00388        0.99993       
+    H0-4um  0.82905        0.77995        0.74949       
+  pairs (fine - coarse)/fine, v4u-0p4 -> v4u-0p2 -> v4u-0p1, t 8 s:
+    pairs L       0.27%  0.23% order 0.263
+    pairs R0      -0.14%  -0.13% order 0.048
+    pairs D       7.18%  4.60% order 0.574
+    pairs H0      -1.03%  -0.64% order 0.689
+    pairs V       3.31%  1.92% order 0.757
+    pairs L-4um   0.93%  0.77% order 0.263
+    pairs R0-2um  -0.41%  -0.40% order 0.048
+    pairs H0-4um  -6.30%  -4.06% order 0.689
+
+=== v4k (0.4, 0.2, 0.1 um) (V4 committed, table.json) ===
+  t 4 s     v4k-0p4        v4k-0p2        v4k-0p1       
+    L       4.62647        4.63465        4.64471       
+    R0      2.49501        2.50376        2.50620       
+    D       0.02976        0.08215        0.10830       
+    H0      4.59670        4.55249        4.53641       
+    V       178.6623       182.9515       185.4184      
+    L-4um   0.62647        0.63465        0.64471       
+    R0-2um  0.49501        0.50376        0.50620       
+    H0-4um  0.59670        0.55249        0.53641       
+  pairs (fine - coarse)/fine, v4k-0p4 -> v4k-0p2 -> v4k-0p1, t 4 s:
+    pairs L       0.18%  0.22% order -0.299
+    pairs R0      0.35%  0.10% order 1.841
+    pairs D       63.77%  24.14% order 1.003
+    pairs H0      -0.97%  -0.35% order 1.459
+    pairs V       2.34%  1.33% order 0.798
+    pairs L-4um   1.29%  1.56% order -0.299
+    pairs R0-2um  1.74%  0.48% order 1.841
+    pairs H0-4um  -8.00%  -3.00% order 1.459
+  t 8 s     v4k-0p4        v4k-0p2        v4k-0p1       
+    L       5.17298        5.17978        5.19597       
+    R0      2.93630        2.94610        2.94860       
+    D       0.04718        0.16265        0.20850       
+    H0      5.12580        5.01713        4.98748       
+    V       274.6041       284.7650       290.3004      
+    L-4um   1.17298        1.17978        1.19597       
+    R0-2um  0.93630        0.94610        0.94860       
+    H0-4um  1.12580        1.01713        0.98748       
+  pairs (fine - coarse)/fine, v4k-0p4 -> v4k-0p2 -> v4k-0p1, t 8 s:
+    pairs L       0.13%  0.31% order -1.253
+    pairs R0      0.33%  0.08% order 1.971
+    pairs D       70.99%  21.99% order 1.333
+    pairs H0      -2.17%  -0.59% order 1.874
+    pairs V       3.57%  1.91% order 0.876
+    pairs L-4um   0.58%  1.35% order -1.253
+    pairs R0-2um  1.04%  0.26% order 1.971
+    pairs H0-4um  -10.68%  -3.00% order 1.874
+  v4t 0.1 -> 0.05 um at 8 s (context only): L 4.80%, R0 0.44%, D 18.69%, H0 -1.97%, V 2.13%, L-4um 11.38%, R0-2um 1.30%, H0-4um -14.12%
+  v4u 0.1 -> 0.05 um at 8 s (context only): L 0.22%, R0 -0.17%, D 3.47%, H0 -0.45%, V 1.18%, L-4um 0.73%, R0-2um -0.51%, H0-4um -2.95%
+  v4k 0.1 -> 0.05 um at 8 s (context only): L 0.24%, R0 0.02%, D 12.62%, H0 -0.35%, V 1.01%, L-4um 1.03%, R0-2um 0.06%, H0-4um -1.82%
+
+=== regression: probe engine top-terrace = committed v4t (L, R0, D, H0, V at 4 s and 8 s) ===
+  tt-0p4 vs v4t-0p4: bit for bit (10 of 10 values); solves 44 vs 44
+  tt-0p2 vs v4t-0p2: bit for bit (10 of 10 values); solves 202 vs 202
+  tt-0p1 vs v4t-0p1: bit for bit (10 of 10 values); solves 837 vs 837
+
+=== readings and costs, per probe row ===
+- at-0p4 (all-top, h 0.4 um): status reached
+    D > 0: 4 s true (0.6553 um), 8 s true (1.3552 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 2 in 1 runs, 8 s 0 in 0 runs; 4-8 s mean 3.30, max over all solves 11
+    boundary cells 4 s 18 (facing 17, kink/concave 1), 8 s 21 (facing 18, kink/concave 3)
+    facet-law cells (the rule's own law): 4 s 17, 8 s 18
+    rim top (V4 definition, registered classification), 4-8 s: width 2.4681 cells = 0.9872 um; outer cell s mean 0.1164% (min 0.1053, max 0.1272); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/0
+    law switches: V4-registered {"pairs":42,"facetToOne":33,"oneToFacet":0,"pairsWithFacetToOne":6,"largestFacetToOne":12}; own class law {"pairs":42,"facetToOne":39,"oneToFacet":0,"pairsWithFacetToOne":34,"largestFacetToOne":2}
+    solver: solves 43, completions 42, Newton max 5 (total 168), inner 8980, restarts 0; worst outer measure 9.449e-12 (limit 1e-11), worst balance 4.791e-10 (limit 1e-9); ledger -9.81e-16; held at one 0/0
+    core margin at 8 s: r 3.20 um, z 4.40 um
+    cost: wall 1.11 s, solve time 1.06 s, 24.8 ms per solve; peak RSS 145088 KiB
+- at-0p2 (all-top, h 0.2 um): status reached
+    D > 0: 4 s true (0.8401 um), 8 s true (1.8071 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 22 in 4 runs, 8 s 16 in 6 runs; 4-8 s mean 14.58, max over all solves 31
+    boundary cells 4 s 38 (facing 32, kink/concave 6), 8 s 47 (facing 38, kink/concave 9)
+    facet-law cells (the rule's own law): 4 s 32, 8 s 38
+    rim top (V4 definition, registered classification), 4-8 s: width 3.1529 cells = 0.6306 um; outer cell s mean 0.1265% (min 0.1152, max 0.1394); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/0
+    law switches: V4-registered {"pairs":191,"facetToOne":166,"oneToFacet":0,"pairsWithFacetToOne":16,"largestFacetToOne":27}; own class law {"pairs":191,"facetToOne":184,"oneToFacet":0,"pairsWithFacetToOne":169,"largestFacetToOne":2}
+    solver: solves 192, completions 191, Newton max 6 (total 739), inner 51498, restarts 0; worst outer measure 9.649e-12 (limit 1e-11), worst balance 2.906e-10 (limit 1e-9); ledger -4.90e-15; held at one 0/0
+    core margin at 8 s: r 3.20 um, z 4.00 um
+    cost: wall 11.27 s, solve time 11.05 s, 57.6 ms per solve; peak RSS 164732 KiB
+- at-0p1 (all-top, h 0.1 um): status reached
+    D > 0: 4 s true (1.0560 um), 8 s true (2.2577 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 47 in 8 runs, 8 s 60 in 10 runs; 4-8 s mean 44.97, max over all solves 75
+    boundary cells 4 s 80 (facing 67, kink/concave 13), 8 s 101 (facing 80, kink/concave 21)
+    facet-law cells (the rule's own law): 4 s 67, 8 s 80
+    rim top (V4 definition, registered classification), 4-8 s: width 3.4359 cells = 0.3436 um; outer cell s mean 0.1406% (min 0.1233, max 0.1537); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/0
+    law switches: V4-registered {"pairs":797,"facetToOne":557,"oneToFacet":0,"pairsWithFacetToOne":38,"largestFacetToOne":48}; own class law {"pairs":797,"facetToOne":780,"oneToFacet":0,"pairsWithFacetToOne":746,"largestFacetToOne":2}
+    solver: solves 798, completions 797, Newton max 6 (total 2977), inner 277047, restarts 8; worst outer measure 9.899e-12 (limit 1e-11), worst balance 9.864e-10 (limit 1e-9); ledger -1.18e-14; held at one 0/0
+    core margin at 8 s: r 3.20 um, z 3.70 um
+    cost: wall 134.47 s, solve time 133.07 s, 166.8 ms per solve; peak RSS 166920 KiB
+- sl-0p4 (slope, h 0.4 um, R_w 0.4 um, K 1): status reached
+    D > 0: 4 s true (0.4583 um), 8 s true (0.8911 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 2 in 1 runs, 8 s 8 in 2 runs; 4-8 s mean 7.10, max over all solves 11
+    boundary cells 4 s 18 (facing 17, kink/concave 1), 8 s 20 (facing 15, kink/concave 5)
+    facet-law cells (g < 0.1): 4 s 1 of 17, 8 s 2 of 15; 4-8 s mean 0.583 of 14.84 (min 0, max 2); whole run mean 3.087
+    g bins [0,.01) [.01,.1) [.1,.5) [.5,.9) [.9,.99) [.99,1]: 4 s basal [0,0,0,1,2,2] prism [0,1,0,7,2,2]; 8 s basal [0,2,0,0,0,2] prism [0,0,1,2,6,2]
+    g bins, 4-8 s time-weighted mean cells: basal [0.12, 0.02, 0.07, 0.43, 1.54, 2.11] prism [0.19, 0.26, 0.92, 3.78, 4.22, 1.18]
+    rim top's mean g: 4 s 0.9602, 8 s 0.0613
+    rim top (V4 definition, registered classification), 4-8 s: width 2.7879 cells = 1.1152 um; outer cell s mean 0.0627% (min 0.0519, max 0.1028); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/0
+    law switches: V4-registered {"pairs":45,"facetToOne":46,"oneToFacet":0,"pairsWithFacetToOne":8,"largestFacetToOne":11}; own class law {"pairs":45,"facetToOne":42,"oneToFacet":0,"pairsWithFacetToOne":36,"largestFacetToOne":2}; g across 0.1 {"pairs":45,"facetToOne":26,"oneToFacet":6,"pairsWithFacetToOne":13,"largestFacetToOne":12}
+    solver: solves 46, completions 45, Newton max 5 (total 154), inner 8745, restarts 0; worst outer measure 9.822e-12 (limit 1e-11), worst balance 3.896e-10 (limit 1e-9); ledger -4.90e-16; held at one 0/0
+    core margin at 8 s: r 2.80 um, z 4.40 um
+    cost: wall 1.08 s, solve time 1.04 s, 22.6 ms per solve; peak RSS 160560 KiB
+- sl-0p2 (slope, h 0.2 um, R_w 0.4 um, K 2): status reached
+    D > 0: 4 s true (0.5425 um), 8 s true (1.0118 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 25 in 4 runs, 8 s 20 in 5 runs; 4-8 s mean 21.16, max over all solves 31
+    boundary cells 4 s 37 (facing 30, kink/concave 7), 8 s 45 (facing 37, kink/concave 8)
+    facet-law cells (g < 0.1): 4 s 0 of 30, 8 s 1 of 37; 4-8 s mean 0.754 of 33.31 (min 0, max 4); whole run mean 3.009
+    g bins [0,.01) [.01,.1) [.1,.5) [.5,.9) [.9,.99) [.99,1]: 4 s basal [0,0,3,0,5,1] prism [0,0,2,11,8,0]; 8 s basal [0,0,0,4,7,1] prism [0,1,2,10,10,2]
+    g bins, 4-8 s time-weighted mean cells: basal [0.07, 0.19, 0.66, 2.37, 5.73, 1.39] prism [0.19, 0.31, 1.12, 10.50, 9.73, 1.05]
+    rim top's mean g: 4 s 0.1616, 8 s 0.9502
+    rim top (V4 definition, registered classification), 4-8 s: width 5.1414 cells = 1.0283 um; outer cell s mean 0.0709% (min 0.0520, max 0.1053); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/0
+    law switches: V4-registered {"pairs":207,"facetToOne":145,"oneToFacet":0,"pairsWithFacetToOne":15,"largestFacetToOne":21}; own class law {"pairs":207,"facetToOne":194,"oneToFacet":0,"pairsWithFacetToOne":177,"largestFacetToOne":2}; g across 0.1 {"pairs":207,"facetToOne":83,"oneToFacet":32,"pairsWithFacetToOne":49,"largestFacetToOne":21}
+    solver: solves 208, completions 207, Newton max 6 (total 663), inner 49171, restarts 0; worst outer measure 9.796e-12 (limit 1e-11), worst balance 8.921e-10 (limit 1e-9); ledger -4.90e-16; held at one 0/0
+    core margin at 8 s: r 2.80 um, z 4.60 um
+    cost: wall 11.19 s, solve time 10.95 s, 52.7 ms per solve; peak RSS 160940 KiB
+- sl-0p1 (slope, h 0.1 um, R_w 0.4 um, K 4): status reached
+    D > 0: 4 s true (0.7424 um), 8 s true (1.4384 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 50 in 6 runs, 8 s 53 in 13 runs; 4-8 s mean 54.19, max over all solves 74
+    boundary cells 4 s 79 (facing 71, kink/concave 8), 8 s 98 (facing 83, kink/concave 15)
+    facet-law cells (g < 0.1): 4 s 1 of 71, 8 s 5 of 83; 4-8 s mean 4.086 of 75.15 (min 0, max 14); whole run mean 6.247
+    g bins [0,.01) [.01,.1) [.1,.5) [.5,.9) [.9,.99) [.99,1]: 4 s basal [0,0,0,4,13,4] prism [0,1,5,39,4,1]; 8 s basal [1,2,4,4,6,5] prism [0,2,10,22,22,5]
+    g bins, 4-8 s time-weighted mean cells: basal [0.16, 0.77, 2.54, 5.50, 8.92, 3.33] prism [0.55, 2.61, 6.65, 25.96, 15.75, 2.41]
+    rim top's mean g: 4 s 0.8452, 8 s 0.8297
+    rim top (V4 definition, registered classification), 4-8 s: width 5.9175 cells = 0.5917 um; outer cell s mean 0.0947% (min 0.0690, max 0.1233); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 1/0
+    law switches: V4-registered {"pairs":862,"facetToOne":542,"oneToFacet":0,"pairsWithFacetToOne":38,"largestFacetToOne":41}; own class law {"pairs":862,"facetToOne":800,"oneToFacet":0,"pairsWithFacetToOne":729,"largestFacetToOne":2}; g across 0.1 {"pairs":862,"facetToOne":563,"oneToFacet":343,"pairsWithFacetToOne":315,"largestFacetToOne":31}
+    solver: solves 863, completions 862, Newton max 6 (total 2768), inner 276050, restarts 3; worst outer measure 9.985e-12 (limit 1e-11), worst balance 9.995e-10 (limit 1e-9); ledger -7.36e-15; held at one 0/0
+    core margin at 8 s: r 3.00 um, z 4.30 um
+    cost: wall 132.17 s, solve time 130.77 s, 151.5 ms per solve; peak RSS 168916 KiB
+- sl-rw0p2-0p2 (slope, h 0.2 um, R_w 0.2 um, K 1): status reached
+    D > 0: 4 s true (0.5430 um), 8 s true (1.0286 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 21 in 4 runs, 8 s 20 in 6 runs; 4-8 s mean 19.91, max over all solves 31
+    boundary cells 4 s 37 (facing 29, kink/concave 8), 8 s 45 (facing 37, kink/concave 8)
+    facet-law cells (g < 0.1): 4 s 4 of 29, 8 s 0 of 37; 4-8 s mean 1.156 of 32.99 (min 0, max 5); whole run mean 3.477
+    g bins [0,.01) [.01,.1) [.1,.5) [.5,.9) [.9,.99) [.99,1]: 4 s basal [0,0,0,3,5,1] prism [1,3,5,4,6,1]; 8 s basal [0,0,2,4,1,5] prism [0,0,0,9,11,5]
+    g bins, 4-8 s time-weighted mean cells: basal [0.10, 0.10, 0.53, 2.64, 4.44, 2.48] prism [0.26, 0.69, 2.09, 7.23, 9.83, 2.60]
+    rim top's mean g: 4 s 0.7310, 8 s 0.7381
+    rim top (V4 definition, registered classification), 4-8 s: width 4.7713 cells = 0.9543 um; outer cell s mean 0.0659% (min 0.0511, max 0.0935); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/0
+    law switches: V4-registered {"pairs":204,"facetToOne":154,"oneToFacet":0,"pairsWithFacetToOne":19,"largestFacetToOne":21}; own class law {"pairs":204,"facetToOne":183,"oneToFacet":0,"pairsWithFacetToOne":164,"largestFacetToOne":2}; g across 0.1 {"pairs":204,"facetToOne":136,"oneToFacet":67,"pairsWithFacetToOne":77,"largestFacetToOne":20}
+    solver: solves 205, completions 204, Newton max 6 (total 678), inner 49886, restarts 0; worst outer measure 9.488e-12 (limit 1e-11), worst balance 9.908e-10 (limit 1e-9); ledger -9.81e-16; held at one 0/0
+    core margin at 8 s: r 2.80 um, z 4.60 um
+    cost: wall 10.91 s, solve time 10.67 s, 52.0 ms per solve; peak RSS 161084 KiB
+- sl-rw0p2-0p1 (slope, h 0.1 um, R_w 0.2 um, K 2): status reached
+    D > 0: 4 s true (0.6159 um), 8 s true (1.2551 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 44 in 7 runs, 8 s 55 in 11 runs; 4-8 s mean 53.80, max over all solves 72
+    boundary cells 4 s 77 (facing 66, kink/concave 11), 8 s 96 (facing 79, kink/concave 17)
+    facet-law cells (g < 0.1): 4 s 0 of 66, 8 s 2 of 79; 4-8 s mean 2.302 of 72.22 (min 0, max 9); whole run mean 5.090
+    g bins [0,.01) [.01,.1) [.1,.5) [.5,.9) [.9,.99) [.99,1]: 4 s basal [0,0,2,4,12,3] prism [0,0,3,23,17,2]; 8 s basal [0,2,5,6,5,6] prism [0,0,5,26,18,6]
+    g bins, 4-8 s time-weighted mean cells: basal [0.14, 0.45, 2.34, 6.79, 7.87, 5.35] prism [0.43, 1.28, 3.81, 21.89, 17.88, 3.99]
+    rim top's mean g: 4 s 0.7631, 8 s 0.7148
+    rim top (V4 definition, registered classification), 4-8 s: width 6.2681 cells = 0.6268 um; outer cell s mean 0.0814% (min 0.0670, max 0.1046); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/0
+    law switches: V4-registered {"pairs":863,"facetToOne":478,"oneToFacet":0,"pairsWithFacetToOne":48,"largestFacetToOne":40}; own class law {"pairs":863,"facetToOne":797,"oneToFacet":0,"pairsWithFacetToOne":736,"largestFacetToOne":2}; g across 0.1 {"pairs":863,"facetToOne":487,"oneToFacet":289,"pairsWithFacetToOne":283,"largestFacetToOne":29}
+    solver: solves 864, completions 863, Newton max 6 (total 2733), inner 269549, restarts 2; worst outer measure 9.907e-12 (limit 1e-11), worst balance 9.639e-10 (limit 1e-9); ledger -4.90e-16; held at one 0/0
+    core margin at 8 s: r 2.80 um, z 4.40 um
+    cost: wall 127.07 s, solve time 125.67 s, 145.5 ms per solve; peak RSS 168000 KiB
+- sl-rw0p8-0p2 (slope, h 0.2 um, R_w 0.8 um, K 4): status reached
+    D > 0: 4 s true (0.5207 um), 8 s true (0.9839 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 15 in 4 runs, 8 s 28 in 7 runs; 4-8 s mean 19.29, max over all solves 30
+    boundary cells 4 s 37 (facing 32, kink/concave 5), 8 s 45 (facing 37, kink/concave 8)
+    facet-law cells (g < 0.1): 4 s 1 of 32, 8 s 0 of 37; 4-8 s mean 1.176 of 33.68 (min 0, max 7); whole run mean 3.171
+    g bins [0,.01) [.01,.1) [.1,.5) [.5,.9) [.9,.99) [.99,1]: 4 s basal [0,0,2,1,4,2] prism [0,1,1,10,11,0]; 8 s basal [0,0,3,5,1,3] prism [0,0,4,6,13,2]
+    g bins, 4-8 s time-weighted mean cells: basal [0.09, 0.36, 1.15, 3.03, 3.02, 2.72] prism [0.17, 0.56, 3.82, 10.32, 8.29, 0.15]
+    rim top's mean g: 4 s 0.3967, 8 s 0.4995
+    rim top (V4 definition, registered classification), 4-8 s: width 5.0085 cells = 1.0017 um; outer cell s mean 0.0786% (min 0.0581, max 0.1173); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/0
+    law switches: V4-registered {"pairs":200,"facetToOne":157,"oneToFacet":0,"pairsWithFacetToOne":15,"largestFacetToOne":21}; own class law {"pairs":200,"facetToOne":187,"oneToFacet":0,"pairsWithFacetToOne":170,"largestFacetToOne":2}; g across 0.1 {"pairs":200,"facetToOne":105,"oneToFacet":49,"pairsWithFacetToOne":48,"largestFacetToOne":21}
+    solver: solves 201, completions 200, Newton max 6 (total 675), inner 49043, restarts 0; worst outer measure 9.866e-12 (limit 1e-11), worst balance 5.869e-10 (limit 1e-9); ledger 0.00e+0; held at one 0/0
+    core margin at 8 s: r 2.80 um, z 4.60 um
+    cost: wall 10.93 s, solve time 10.69 s, 53.2 ms per solve; peak RSS 161984 KiB
+- sl-rw0p8-0p1 (slope, h 0.1 um, R_w 0.8 um, K 8): status reached
+    D > 0: 4 s true (0.8440 um), 8 s true (1.7706 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 24 in 6 runs, 8 s 79 in 9 runs; 4-8 s mean 39.64, max over all solves 79
+    boundary cells 4 s 79 (facing 69, kink/concave 10), 8 s 100 (facing 84, kink/concave 16)
+    facet-law cells (g < 0.1): 4 s 5 of 69, 8 s 4 of 84; 4-8 s mean 8.361 of 78.27 (min 1, max 21); whole run mean 8.863
+    g bins [0,.01) [.01,.1) [.1,.5) [.5,.9) [.9,.99) [.99,1]: 4 s basal [0,0,2,3,5,7] prism [1,4,36,10,0,1]; 8 s basal [0,1,2,7,3,5] prism [1,2,35,19,4,5]
+    g bins, 4-8 s time-weighted mean cells: basal [0.20, 0.77, 1.60, 5.68, 4.80, 5.43] prism [1.04, 6.34, 33.27, 15.43, 0.22, 3.48]
+    rim top's mean g: 4 s 0.1189, 8 s 0.5599
+    rim top (V4 definition, registered classification), 4-8 s: width 4.5252 cells = 0.4525 um; outer cell s mean 0.1044% (min 0.0780, max 0.1474); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/1
+    law switches: V4-registered {"pairs":849,"facetToOne":745,"oneToFacet":0,"pairsWithFacetToOne":38,"largestFacetToOne":58}; own class law {"pairs":849,"facetToOne":784,"oneToFacet":0,"pairsWithFacetToOne":704,"largestFacetToOne":2}; g across 0.1 {"pairs":849,"facetToOne":760,"oneToFacet":402,"pairsWithFacetToOne":242,"largestFacetToOne":33}
+    solver: solves 850, completions 849, Newton max 6 (total 2886), inner 286509, restarts 4; worst outer measure 9.992e-12 (limit 1e-11), worst balance 9.994e-10 (limit 1e-9); ledger -3.43e-15; held at one 0/0
+    core margin at 8 s: r 3.10 um, z 3.90 um
+    cost: wall 136.93 s, solve time 135.50 s, 159.4 ms per solve; peak RSS 165208 KiB
+- tt-0p4 (top-terrace, h 0.4 um): status reached
+    D > 0: 4 s true (0.5165 um), 8 s true (1.0236 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 2 in 1 runs, 8 s 1 in 1 runs; 4-8 s mean 3.14, max over all solves 11
+    boundary cells 4 s 18 (facing 17, kink/concave 1), 8 s 21 (facing 19, kink/concave 2)
+    facet-law cells (the rule's own law): 4 s 15, 8 s 18
+    rim top (V4 definition, registered classification), 4-8 s: width 2.4216 cells = 0.9687 um; outer cell s mean 0.1157% (min 0.1041, max 0.1268); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/0
+    law switches: V4-registered {"pairs":43,"facetToOne":34,"oneToFacet":0,"pairsWithFacetToOne":6,"largestFacetToOne":12}; own class law {"pairs":43,"facetToOne":34,"oneToFacet":0,"pairsWithFacetToOne":6,"largestFacetToOne":12}
+    solver: solves 44, completions 43, Newton max 5 (total 166), inner 9036, restarts 0; worst outer measure 4.116e-12 (limit 1e-11), worst balance 2.903e-10 (limit 1e-9); ledger -1.47e-15; held at one 0/0
+    core margin at 8 s: r 3.20 um, z 4.40 um
+    cost: wall 1.12 s, solve time 1.08 s, 24.5 ms per solve; peak RSS 160184 KiB
+- tt-0p2 (top-terrace, h 0.2 um): status reached
+    D > 0: 4 s true (0.6376 um), 8 s true (1.3846 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 6 in 3 runs, 8 s 15 in 6 runs; 4-8 s mean 11.94, max over all solves 34
+    boundary cells 4 s 38 (facing 34, kink/concave 4), 8 s 47 (facing 40, kink/concave 7)
+    facet-law cells (the rule's own law): 4 s 28, 8 s 25
+    rim top (V4 definition, registered classification), 4-8 s: width 3.1075 cells = 0.6215 um; outer cell s mean 0.1263% (min 0.1056, max 0.1421); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 1/0
+    law switches: V4-registered {"pairs":201,"facetToOne":173,"oneToFacet":0,"pairsWithFacetToOne":17,"largestFacetToOne":29}; own class law {"pairs":201,"facetToOne":173,"oneToFacet":0,"pairsWithFacetToOne":17,"largestFacetToOne":29}
+    solver: solves 202, completions 201, Newton max 6 (total 753), inner 52877, restarts 0; worst outer measure 2.813e-12 (limit 1e-11), worst balance 2.601e-10 (limit 1e-9); ledger -3.43e-15; held at one 0/0
+    core margin at 8 s: r 3.20 um, z 4.00 um
+    cost: wall 11.65 s, solve time 11.43 s, 56.6 ms per solve; peak RSS 168372 KiB
+- tt-0p1 (top-terrace, h 0.1 um): status reached
+    D > 0: 4 s true (0.8447 um), 8 s true (1.8461 um)
+    stepped cells (V4's registered classifier, non-top runs): 4 s 15 in 3 runs, 8 s 19 in 6 runs; 4-8 s mean 32.35, max over all solves 81
+    boundary cells 4 s 79 (facing 72, kink/concave 7), 8 s 101 (facing 89, kink/concave 12)
+    facet-law cells (the rule's own law): 4 s 57, 8 s 70
+    rim top (V4 definition, registered classification), 4-8 s: width 3.2945 cells = 0.3295 um; outer cell s mean 0.1375% (min 0.1026, max 0.1549); time without a rim top 0.0000 s
+    one-cell rims/plates: 4 s 0/0, 8 s 0/0
+    law switches: V4-registered {"pairs":836,"facetToOne":643,"oneToFacet":0,"pairsWithFacetToOne":36,"largestFacetToOne":63}; own class law {"pairs":836,"facetToOne":643,"oneToFacet":0,"pairsWithFacetToOne":36,"largestFacetToOne":63}
+    solver: solves 837, completions 836, Newton max 6 (total 3072), inner 299339, restarts 7; worst outer measure 9.904e-12 (limit 1e-11), worst balance 9.912e-10 (limit 1e-9); ledger -8.83e-15; held at one 0/0
+    core margin at 8 s: r 3.30 um, z 3.80 um
+    cost: wall 140.67 s, solve time 139.20 s, 166.3 ms per solve; peak RSS 164312 KiB
+
+=== V4 committed readings at the same grids (table.json) ===
+- v4t-0p4: D 4 s 0.5165, 8 s 1.0236 um; rim width 2.4216 cells = 0.9687 um; switches {"pairs":43,"facetToOne":34,"oneToFacet":0,"pairsWithFacetToOne":6,"largestFacetToOne":12}; one-cell [[0,0],[0,0]]; solves 44, Newton max 5, worst outer 4.116e-12, balance 2.903e-10; wall 1.73 s, 39.4 ms per solve (wall/solves), peak RSS 251364 KiB
+- v4t-0p2: D 4 s 0.6376, 8 s 1.3846 um; rim width 3.1075 cells = 0.6215 um; switches {"pairs":201,"facetToOne":173,"oneToFacet":0,"pairsWithFacetToOne":17,"largestFacetToOne":29}; one-cell [[0,0],[1,0]]; solves 202, Newton max 6, worst outer 2.813e-12, balance 2.601e-10; wall 13.58 s, 67.2 ms per solve (wall/solves), peak RSS 251364 KiB
+- v4t-0p1: D 4 s 0.8447, 8 s 1.8461 um; rim width 3.2945 cells = 0.3295 um; switches {"pairs":836,"facetToOne":643,"oneToFacet":0,"pairsWithFacetToOne":36,"largestFacetToOne":63}; one-cell [[0,0],[0,0]]; solves 837, Newton max 6, worst outer 9.904e-12, balance 9.912e-10; wall 147.42 s, 176.1 ms per solve (wall/solves), peak RSS 251364 KiB
+- v4t-0p05: D 4 s 1.0362, 8 s 2.2704 um; rim width 3.8458 cells = 0.1923 um; switches {"pairs":3419,"facetToOne":2651,"oneToFacet":0,"pairsWithFacetToOne":81,"largestFacetToOne":136}; one-cell [[0,0],[0,0]]; solves 3420, Newton max 6, worst outer 9.968e-12, balance 9.601e-10; wall 1879.92 s, 549.7 ms per solve (wall/solves), peak RSS 422864 KiB
+- v4u-0p4: D 4 s 0.3844, 8 s 0.8359 um; rim width 2.1509 cells = 0.8604 um; switches {"pairs":45,"facetToOne":43,"oneToFacet":0,"pairsWithFacetToOne":8,"largestFacetToOne":10}; one-cell [[1,1],[1,1]]; solves 46, Newton max 5, worst outer 5.431e-12, balance 2.419e-10; wall 1.29 s, 28.0 ms per solve (wall/solves), peak RSS 251364 KiB
+- v4u-0p2: D 4 s 0.4606, 8 s 0.9006 um; rim width 3.0991 cells = 0.6198 um; switches {"pairs":201,"facetToOne":117,"oneToFacet":0,"pairsWithFacetToOne":18,"largestFacetToOne":20}; one-cell [[0,0],[0,0]]; solves 202, Newton max 5, worst outer 9.964e-12, balance 1.993e-10; wall 12.10 s, 59.9 ms per solve (wall/solves), peak RSS 251364 KiB
+- v4u-0p1: D 4 s 0.4958, 8 s 0.9441 um; rim width 4.8514 cells = 0.4851 um; switches {"pairs":846,"facetToOne":351,"oneToFacet":0,"pairsWithFacetToOne":39,"largestFacetToOne":40}; one-cell [[0,0],[0,0]]; solves 847, Newton max 5, worst outer 9.843e-12, balance 4.238e-10; wall 127.82 s, 150.9 ms per solve (wall/solves), peak RSS 251364 KiB
+- v4u-0p05: D 4 s 0.5296, 8 s 0.9780 um; rim width 7.0908 cells = 0.3545 um; switches {"pairs":3425,"facetToOne":1192,"oneToFacet":0,"pairsWithFacetToOne":86,"largestFacetToOne":80}; one-cell [[0,0],[0,0]]; solves 3426, Newton max 5, worst outer 9.973e-12, balance 4.832e-10; wall 1661.94 s, 485.1 ms per solve (wall/solves), peak RSS 231300 KiB
+- v4k-0p4: D 4 s 0.0298, 8 s 0.0472 um; rim width 5.1376 cells = 2.0551 um; switches {"pairs":33,"facetToOne":28,"oneToFacet":0,"pairsWithFacetToOne":4,"largestFacetToOne":10}; one-cell [[0,0],[0,0]]; solves 34, Newton max null, worst outer 9.758e-13, balance 5.500e-12; wall 0.56 s, 16.3 ms per solve (wall/solves), peak RSS 251364 KiB
+- v4k-0p2: D 4 s 0.0822, 8 s 0.1627 um; rim width 7.8635 cells = 1.5727 um; switches {"pairs":158,"facetToOne":151,"oneToFacet":0,"pairsWithFacetToOne":10,"largestFacetToOne":21}; one-cell [[0,0],[0,0]]; solves 159, Newton max null, worst outer 9.981e-13, balance 2.719e-11; wall 4.74 s, 29.8 ms per solve (wall/solves), peak RSS 251364 KiB
+- v4k-0p1: D 4 s 0.1083, 8 s 0.2085 um; rim width 7.7223 cells = 0.7722 um; switches {"pairs":686,"facetToOne":449,"oneToFacet":0,"pairsWithFacetToOne":22,"largestFacetToOne":40}; one-cell [[0,0],[0,0]]; solves 687, Newton max null, worst outer 9.990e-13, balance 2.926e-11; wall 63.18 s, 92.0 ms per solve (wall/solves), peak RSS 251364 KiB
+- v4k-0p05: D 4 s 0.1230, 8 s 0.2386 um; rim width 9.0008 cells = 0.4500 um; switches {"pairs":2862,"facetToOne":1120,"oneToFacet":0,"pairsWithFacetToOne":48,"largestFacetToOne":80}; one-cell [[0,0],[0,0]]; solves 2863, Newton max null, worst outer 9.999e-13, balance 1.811e-10; wall 1014.62 s, 354.4 ms per solve (wall/solves), peak RSS 204772 KiB
+
+=== cost projection to 0.05 um (not run; held out) ===
+  V4 measured wall-time ratios per halving: v4t 7.84, 10.86, 12.75; v4u 9.40, 10.56, 13.00; solve-count ratios v4t 4.59, 4.14, 4.09, v4u 4.39, 4.19, 4.04
+  all-top: wall 1.11, 11.27, 134.47 s; solves 43, 192, 798; ms/solve 24.8, 57.6, 166.8; ratios 10.17, 11.93. 0.05 um projections: last ratio 26.7 min; ratio growing as measured 31.4 min; V4 v4t's measured last ratio 12.75 -> 28.6 min; solves x 4.16 times ms/solve x 3.12 (v4t's) -> 28.8 min
+  slope R_w 0.4: wall 1.08, 11.19, 132.17 s; solves 46, 208, 863; ms/solve 22.6, 52.7, 151.5; ratios 10.35, 11.81. 0.05 um projections: last ratio 26.0 min; ratio growing as measured 29.7 min; V4 v4t's measured last ratio 12.75 -> 28.1 min; solves x 4.15 times ms/solve x 3.12 (v4t's) -> 28.2 min
+  slope R_w 0.2: wall -, 10.91, 127.07 s; solves -, 205, 864; ms/solve -, 52.0, 145.5; ratios -, 11.64. 0.05 um projections: last ratio 24.7 min; ratio growing as measured -; V4 v4t's measured last ratio 12.75 -> 27.0 min; solves x 4.21 times ms/solve x 3.12 (v4t's) -> 27.6 min
+  slope R_w 0.8: wall -, 10.93, 136.93 s; solves -, 201, 850; ms/solve -, 53.2, 159.4; ratios -, 12.53. 0.05 um projections: last ratio 28.6 min; ratio growing as measured -; V4 v4t's measured last ratio 12.75 -> 29.1 min; solves x 4.23 times ms/solve x 3.12 (v4t's) -> 29.8 min
+  top-terrace (probe engine, this load): wall 1.12, 11.65, 140.67 s; solves 44, 202, 837; ms/solve 24.5, 56.6, 166.3; ratios 10.36, 12.07. 0.05 um projections: last ratio 28.3 min; ratio growing as measured 33.0 min; V4 v4t's measured last ratio 12.75 -> 29.9 min; solves x 4.14 times ms/solve x 3.12 (v4t's) -> 30.0 min

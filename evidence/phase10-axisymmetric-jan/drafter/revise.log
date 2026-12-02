@@ -1,0 +1,53 @@
+== V4 at 8 s, 0.1 -> 0.05 um pairs (unrounded), increments over four grids and their ratios
+v4t D     values 1.023556, 1.384574, 1.846136, 2.270383 | incs 0.361017, 0.461562, 0.424247 | inc ratios 1.2785, 0.9192 | finest pair 18.6861%
+v4t L-4   values 1.943595, 2.223605, 2.587992, 2.920470 | incs 0.280010, 0.364387, 0.332478 | inc ratios 1.3013, 0.9124 | finest pair 11.3844%
+v4t H0-4  values 0.920039, 0.839031, 0.741856, 0.650087 | incs -0.081007, -0.097176, -0.091769 | inc ratios 1.1996, 0.9444 | finest pair -14.1164%
+v4u D     values 0.835911, 0.900603, 0.944057, 0.978007 | incs 0.064693, 0.043454, 0.033950 | inc ratios 0.6717, 0.7813 | finest pair 3.4713%
+v4u L-4   values 1.664959, 1.680551, 1.693545, 1.706005 | incs 0.015592, 0.012993, 0.012460 | inc ratios 0.8333, 0.9590 | finest pair 0.7304%
+v4u H0-4  values 0.829049, 0.779948, 0.749488, 0.727998 | incs -0.049101, -0.030461, -0.021490 | inc ratios 0.6204, 0.7055 | finest pair -2.9519%
+midpoints of v4t's and v4u's finest pairs:
+  D: v4t 18.6861%, v4u 3.4713%, midpoint 11.0787%
+  L-4: v4t 11.3844%, v4u 0.7304%, midpoint 6.0574%
+  H0-4: v4t -14.1164%, v4u -2.9519%, midpoint -8.5341%
+
+== Isolation rule on the probe's 0.2 -> 0.1 um pairs at 8 s (absolute difference in percentage points)
+  D: all-top 19.9571%, v4t 25.0015% (distance 5.0444), v4u 4.6029% (distance 15.3543) -> nearer v4t
+  L-4: all-top 15.4405%, v4t 14.0799% (distance 1.3606), v4u 0.7672% (distance 14.6733) -> nearer v4t
+  H0-4: all-top -8.1251%, v4t -13.0990% (distance 4.9738), v4u -4.0642% (distance 4.0610) -> nearer v4u
+
+== F52 with H0 - 4 um at -12% to -1% (all-top)
+x(0.1) 0.432700, last inc -0.035158; -12% admits inc -0.046361 (1.3187 x last), -1% admits inc -0.004284 (0.1219 x last)
+
+== Trend scenario (next increment = last x last ratio) and repeat, at 8 s
+all-top D: incs 0.451850, 0.450562 (ratio 0.9971); repeat -> 2.708213 pair 16.6369%; trend inc 0.449278 (0.9971 x last) -> 2.706929 pair 16.5973%
+all-top L-4: incs 0.298468, 0.415405 (ratio 1.3918); repeat -> 3.105756 pair 13.3753%; trend inc 0.578156 (1.3918 x last) -> 3.268507 pair 17.6887%
+all-top H0-4: incs -0.153382, -0.035158 (ratio 0.2292); repeat -> 0.397543 pair -8.8437%; trend inc -0.008059 (0.2292 x last) -> 0.424642 pair -1.8978%
+slope D: incs 0.120674, 0.426586 (ratio 3.5350); repeat -> 1.864940 pair 22.8740%; trend inc 1.507994 (3.5350 x last) -> 2.946348 pair 51.1818%
+slope L-4: incs 0.032251, 0.372334 (ratio 11.5449); repeat -> 2.470470 pair 15.0714%; trend inc 4.298544 (11.5449 x last) -> 6.396680 pair 67.1996%
+slope H0-4: incs -0.088423, -0.054252 (ratio 0.6136); repeat -> 0.605530 pair -8.9595%; trend inc -0.033287 (0.6136 x last) -> 0.626496 pair -5.3132%
+slope trend L at 0.05 um: 10.396680 um (uniform core 10.4 um in z)
+slope: L from D's trend plus H0's trend 7.572843 um, L - 4 um pair 41.2754%
+slope D: 45% admits inc 1.176835 = 2.7587 x last
+
+== Check 13 in z at 0.05 um (core 10.4 um = 208 cells; margin = (208 - (j+1)) h, j the highest filled or partly filled row)
+all-top: a 3 um margin fails when L passes 7.40 um: increment over L(0.1) = 6.690351 of 0.709649 um = 1.7083 x the last (0.415405), an L - 4 um pair of 20.8720%
+all-top: a 2 um margin fails when L passes 8.40 um: increment over L(0.1) = 6.690351 of 1.709649 um = 4.1156 x the last (0.415405), an L - 4 um pair of 38.8557%
+all-top: repeat L 7.1058 um, margin 3.25 um; trend L 7.2685 um, margin 3.10 um
+slope: a 3 um margin fails when L passes 7.40 um: increment over L(0.1) = 6.098137 of 1.301863 um = 3.4965 x the last (0.372334), an L - 4 um pair of 38.2901%
+slope: a 2 um margin fails when L passes 8.40 um: increment over L(0.1) = 6.098137 of 2.301863 um = 6.1823 x the last (0.372334), an L - 4 um pair of 52.3151%
+slope: repeat L 6.4705 um, margin 3.90 um; trend L 10.3967 um, margin 0.00 um
+
+== Load check
+at-0p1 wall 134.4663929 s over 798 solves = 168.50 ms per solve (wall)
+all-top: 0.05 um projections 26.74, 31.37, 28.58, 28.77 min; largest 31.37 min
+slope R_w 0.4: 0.05 um projections 26.01, 29.66, 28.09, 28.22 min; largest 29.66 min
+slope R_w 0.2: 0.05 um projections 24.66, 27.01, 27.55 min; largest 27.55 min
+slope R_w 0.8: 0.05 um projections 28.59, 29.10, 29.81 min; largest 29.81 min
+top-terrace (probe engine, this load): 0.05 um projections 28.30, 32.96, 29.90, 30.00 min; largest 32.96 min
+V4 v4t-0p05 measured 1879.9156710000002 s = 31.33 min (V4 results, F45)
+34 min base: stop when the ratio exceeds 1.7647
+
+== V4 events files in the owner manifest: 13 files, 62623509 bytes (62.6 MB); v4u-0p05 18344303 bytes (18.3 MB)
+
+== WP4 registered rows' wall time so far (results pages)
+{"V1-V3":148.3,"V1b":295.8,"V4":5118.1,"V5":9237.1} sum 14799.3 s = 4.111 core-hours; with January's about 3 (under 5): 7.11 to 9.11

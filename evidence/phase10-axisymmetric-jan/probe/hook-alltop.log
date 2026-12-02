@@ -1,0 +1,3 @@
+terrace.ts imports redirected to control 1's classifier: 3
+h 0.4 um: growToTime under control 1's classifier: status reached, 43 events, non-top runs listed 0, wall 1.1 s
+h 0.2 um: growToTime under control 1's classifier: status reached, 192 events, non-top runs listed 0, wall 10.6 s

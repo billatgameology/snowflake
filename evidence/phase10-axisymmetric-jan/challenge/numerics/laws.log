@@ -1,0 +1,10 @@
+s 0.05%: basal alphaHK 0.1388, prism alphaHK 0.0002
+s 0.08%: basal alphaHK 0.2911, prism alphaHK 0.0056
+s 0.10%: basal alphaHK 0.3726, prism alphaHK 0.0157
+s 0.15%: basal alphaHK 0.5178, prism alphaHK 0.0627
+t 0.0037: g basal 0.1000, prism 0.0949
+t 0.01: g basal 0.2699, prism 0.2562
+t 0.019: g basal 0.4930, prism 0.4714
+t 0.05: g basal 0.8502, prism 0.8368
+t 0.08: g basal 0.9343, prism 0.9277
+t 0.2: g basal 0.9887, prism 0.9875

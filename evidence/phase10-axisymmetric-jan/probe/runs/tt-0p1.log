@@ -1,0 +1,13 @@
+January probe run: rule top-terrace, h 0.1 um; node v24.13.1; started 2026-12-02T01:47:04.664Z
+solve 0: t 0.0000 s, boundary 60, facing 60, facet-law 60, stepped 0, wall 0.3 s
+solve 200: t 2.0603 s, boundary 69, facing 63, facet-law 34, stepped 29, wall 34.8 s
+solve 400: t 4.0660 s, boundary 80, facing 70, facet-law 4, stepped 66, wall 69.6 s
+solve 600: t 5.8896 s, boundary 91, facing 81, facet-law 32, stepped 49, wall 103.0 s
+solve 800: t 7.6976 s, boundary 100, facing 86, facet-law 36, stepped 50, wall 135.4 s
+readout t 4 s: L 5.38869 R0 2.54403 D 0.84473 H0 4.54396 um, V 206.9811 um3; L-4 1.38869 R0-2 0.54403 H0-4 0.54396; one-cell rims 0 plates 0; margin r 3.80000 z 5.00000; stepped 15 facet-law 57/72
+final t 8 s: L 6.58799 R0 3.01660 D 1.84614 H0 4.74186 um, V 343.3185 um3; L-4 2.58799 R0-2 1.01660 H0-4 0.74186; one-cell rims 0 plates 0; margin r 3.30000 z 3.80000; stepped 19 facet-law 70/89
+status reached; solves 837, completions 836; Newton max 6, total 3072; inner 299339, restarts 7; max outer 9.904e-12, max balance 9.912e-10; ledger -8.828e-15
+rim top 4-8 s: width 3.2945 cells (0.3295 um), surface mean 0.0013745852546674523, without 0 s
+switches: v4 {"pairs":836,"facetToOne":643,"oneToFacet":0,"pairsWithFacetToOne":36,"largestFacetToOne":63}; own {"pairs":836,"facetToOne":643,"oneToFacet":0,"pairsWithFacetToOne":36,"largestFacetToOne":63}; g null
+4-8 s means: {"boundary":90.71185514109602,"facing":80.04812387938799,"facetLawCells":47.69951831792388,"kinkConcave":10.663731261708147,"steppedCells":32.348605561464,"steppedRuns":6.475587135856298}; g hist basal 0.00 0.00 0.00 0.00 0.00 0.00, prism 0.00 0.00 0.00 0.00 0.00 0.00
+wall 140.67 s, mean solve 166.3 ms, peak RSS 164312 KiB

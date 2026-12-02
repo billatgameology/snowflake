@@ -1,0 +1,8 @@
+January probe run: rule slope, h 0.2 um, R_w 0.4 um; node v24.13.1; started 2026-12-02T01:47:18.728Z
+readout t 4 s: L 5.01967 R0 2.51944 D 0.54247 H0 4.47720 um, V 215.0120 um3; L-4 1.01967 R0-2 0.51944 H0-4 0.47720; one-cell rims 0 plates 0; margin r 3.40000 z 5.20000; stepped 25 facet-law 0/30
+final t 8 s: L 5.72580 R0 2.96420 D 1.01177 H0 4.71404 um, V 362.6806 um3; L-4 1.72580 R0-2 0.96420 H0-4 0.71404; one-cell rims 0 plates 0; margin r 2.80000 z 4.60000; stepped 20 facet-law 1/37
+status reached; solves 208, completions 207; Newton max 6, total 663; inner 49171, restarts 0; max outer 9.796e-12, max balance 8.921e-10; ledger -4.904e-16
+rim top 4-8 s: width 5.1414 cells (1.0283 um), surface mean 0.0007090529717026434, without 0 s
+switches: v4 {"pairs":207,"facetToOne":145,"oneToFacet":0,"pairsWithFacetToOne":15,"largestFacetToOne":21}; own {"pairs":207,"facetToOne":194,"oneToFacet":0,"pairsWithFacetToOne":177,"largestFacetToOne":2}; g {"pairs":207,"facetToOne":83,"oneToFacet":32,"pairsWithFacetToOne":49,"largestFacetToOne":21}
+4-8 s means: {"boundary":40.71256011007146,"facing":33.3129738185831,"facetLawCells":0.7542882021765409,"kinkConcave":7.399586291488355,"steppedCells":21.162749472183254,"steppedRuns":4.447483828409179}; g hist basal 0.07 0.19 0.66 2.37 5.73 1.39, prism 0.19 0.31 1.12 10.50 9.73 1.05
+wall 11.19 s, mean solve 52.7 ms, peak RSS 160940 KiB

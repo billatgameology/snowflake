@@ -1,0 +1,3 @@
+slope h 0.1 um, R_w 0.4 um (K 4): status reached, solves 863
+4 s: facing cells 71; g < 0.1 with the published fills 1 (rim top 0, other basal 0, prism 1), with fills set to zero 57; g >= 0.1 only because of fills 56; g < 0.1 only because of fills 0; median t with fills 0.0485, without 0.0000; rim top row 51, cells 19..26
+8 s: facing cells 83; g < 0.1 with the published fills 5 (rim top 0, other basal 3, prism 2), with fills set to zero 58; g >= 0.1 only because of fills 55; g < 0.1 only because of fills 2; median t with fills 0.0606, without 0.0000; rim top row 60, cells 26..32

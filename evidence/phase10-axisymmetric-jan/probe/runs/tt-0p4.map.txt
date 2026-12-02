@@ -1,0 +1,28 @@
+4 s readout (classes at the solve that state belongs to; rows 3..13)
+B/P facet law (F = 1); b/p coefficient one; k kink, c concave (one)
+  13 ........
+  12 ...BBB..
+  11 bbk###P.
+  10 ######P.
+   9 ######P.
+   8 ######P.
+   7 ######P.
+   6 ######P.
+   5 ######P.
+   4 ######P.
+   3 ######P.
+
+8 s final (classes at the solve that state belongs to; rows 5..15)
+B/P facet law (F = 1); b/p coefficient one; k kink, c concave (one)
+  15 .........
+  14 ...BBBB..
+  13 ..k####P.
+  12 bk#####P.
+  11 #######P.
+  10 #######P.
+   9 #######P.
+   8 #######P.
+   7 #######P.
+   6 #######P.
+   5 #######P.
+

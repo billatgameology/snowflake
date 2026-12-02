@@ -1,0 +1,8 @@
+January probe run: rule top-terrace, h 0.2 um; node v24.13.1; started 2026-12-02T01:47:53.680Z
+readout t 4 s: L 5.21851 R0 2.52329 D 0.63756 H0 4.58095 um, V 203.2957 um3; L-4 1.21851 R0-2 0.52329 H0-4 0.58095; one-cell rims 0 plates 0; margin r 3.80000 z 5.00000; stepped 6 facet-law 28/34
+final t 8 s: L 6.22360 R0 2.99302 D 1.38457 H0 4.83903 um, V 333.6176 um3; L-4 2.22360 R0-2 0.99302 H0-4 0.83903; one-cell rims 1 plates 0; margin r 3.20000 z 4.00000; stepped 15 facet-law 25/40
+status reached; solves 202, completions 201; Newton max 6, total 753; inner 52877, restarts 0; max outer 2.813e-12, max balance 2.601e-10; ledger -3.433e-15
+rim top 4-8 s: width 3.1075 cells (0.6215 um), surface mean 0.001262579947790831, without 0 s
+switches: v4 {"pairs":201,"facetToOne":173,"oneToFacet":0,"pairsWithFacetToOne":17,"largestFacetToOne":29}; own {"pairs":201,"facetToOne":173,"oneToFacet":0,"pairsWithFacetToOne":17,"largestFacetToOne":29}; g null
+4-8 s means: {"boundary":41.95925307337727,"facing":36.586072739486255,"facetLawCells":24.65098800910713,"kinkConcave":5.373180333891014,"steppedCells":11.93508473037913,"steppedRuns":3.0462837877227456}; g hist basal 0.00 0.00 0.00 0.00 0.00 0.00, prism 0.00 0.00 0.00 0.00 0.00 0.00
+wall 11.65 s, mean solve 56.6 ms, peak RSS 168372 KiB

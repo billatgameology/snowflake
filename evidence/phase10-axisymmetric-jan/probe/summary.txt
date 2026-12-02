@@ -1,0 +1,114 @@
+January design probe: all-top and slope on V4's case (scratch, not evidence, not registered)
+Claude Opus 5.5 subagent, 2026-12-01 (runs 2026-12-02 UTC). No repository file edited. Folder:
+C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\jan-protocol\probe
+Numerics and development evidence only: no physical or validation claim. No 0.05 um row was run.
+
+BOTTOM LINE. On 0.4, 0.2 and 0.1 um neither candidate converges. all-top's 0.2->0.1 um pairs at 8 s
+for D and L-4um (19.96, 15.44%) sit near v4t's (25.00, 14.08%), not v4u's (4.60, 0.77%); H0-4um's
+(-8.13%) lies between (-13.10, -4.06%). By the note's own reading the top-terrace test does not carry
+the failure in this solver (an association on three coarse grids). slope's facet law barely acts:
+g < 0.1 on 2.3-5.4% of facing cells, and on every grid the fills, not resolved steps, lift most
+cells' g. slope's L-4um and D pairs grow from 0.4->0.2 to 0.2->0.1 um and grow with R_w. Both
+0.05 um rows project to about 25-31 min.
+
+1. RULES AS BUILT (janlib.mts; readings R1-R14 in its header)
+- Engine: line-for-line copy of growth.ts stepGrowth's end-time mode; V1b/V4 Newton limits (R2).
+- all-top (R4): control 1's classifier (V4 runs, every top flag true, terraceLaws,
+  terraceAreaFactors), solved by solver-axi's own solveTopTerrace: facing cells take their facet's
+  M1 law with F = 1; kink/concave cells one with window F.
+- slope (R5-R14): facing cells alphaHK = g + (1-g) alphaHK_facet(s) (the note's 1-(1-a)(1-g),
+  evaluated without cancellation: the literal order rounds a < 1.1e-16 to a zero coefficient at
+  g = 0, 4 of 320 test inputs, selftest.log), window F everywhere; kink/concave one.
+  g = (x_s t/a) tanh(a/(x_s t)), x_s 10 nm, a 0.37/0.39 nm by facing; g computed once per event
+  from the occupancy and fills at that solve, held through solve and step (R8).
+  Tilt (R9-R12): unweighted least-squares |slope| of fill-corrected heights (basal-up ze[j]+h f,
+  basal-down ze[j+1]-h f, prism-out re[i]+h f, prism-in re[i+1]-h f) over a walk of at most
+  K = floor(R_w/h) columns (basal) or rows (prism) each way. A step whose supporting-layer cell
+  is empty is a CONVEX EDGE (V4's "outside edge") and stops the walk; a filled one with a filled
+  level cell is a rising step, climbed to the first empty cell. Truncated at the axis and mirror
+  plane (no mirrored points); t = 0 for a one-point window. So windows reach uphill only on a
+  staircase, and a mesa (rim top) sees only itself. Closure: V1b bisection with c(s); Jacobian
+  c + (1-g) a sigma0/s.
+
+2. IMPLEMENTATION CHECKS
+- selftest.log, ALL PASS: engine = growToTime on top-terrace at 0.4 and 0.2 um (44 and 202 events,
+  fills, occupancy, bit for bit); = committed v4t L, R0, D, H0, V, Rmax; 15 tilt-estimator checks on
+  hand-built shapes (centred one-cell step, K 8: t 0.0882, g 0.945); slope closure at g = 0 equals
+  surfaceValue bit for bit; g = 1 equals the constant arm at alphaHK 1 (conductances bit for bit).
+- compare-hook.log: all-top through the engine = growToTime with terrace.ts replaced by control 1's
+  classifier via a Node resolve hook (43 and 192 events, 4 s and 8 s fills, bit for bit).
+- compare.log 309-312: tt-0p4/0p2/0p1 = committed v4t, 10 of 10 values, solves 44/202/837.
+- at-0p4's stepped cells, 2 at 4 s and 0 at 8 s, equal control 1's changed-cell count [2, 0].
+
+3. RESULTS AT 8 s (compare.log; pairs (fine-coarse)/fine, 0.4->0.2 / 0.2->0.1 um; order)
+all-top (21-38):    L-4um 1.976, 2.275, 2.690 um; 13.12 / 15.44%, order -0.48
+                    D 1.355, 1.807, 2.258 um; 25.00 / 19.96%, increments 0.452, 0.451, order 0.004
+                    H0-4um 0.621, 0.468, 0.433; -32.78 / -8.13%; L 4.76/6.21%; R0 -0.10/-0.34%;
+                    V 3.39/2.44%
+slope R_w 0.4 (59-76): L-4um 1.694, 1.726, 2.098; 1.87 / 17.75%, order -3.53
+                    D 0.891, 1.012, 1.438; 11.93 / 29.66%, order -1.82
+                    H0-4um -12.38 / -8.22%; L 0.56/6.11%; R0 -2.17/0.39%; V 4.38/1.36% (order 1.67)
+v4t (211-228):      L-4um 12.59/14.08%; D 26.07/25.00%; H0-4um -9.65/-13.10%
+v4u (249-266):      L-4um 0.93/0.77%; D 7.18/4.60%; H0-4um -6.30/-4.06%
+v4k (287-304):      L-4um 0.58/1.35%; R0-2um 1.04/0.26%; D not read
+At 4 s: all-top D 22.00/20.44%, L-4um 8.01/13.35%; slope D 15.51/26.93%, L-4um 0.70/14.18% (12-20,
+50-58). D > 0 on every row at both times.
+
+4. READINGS (compare.log 315-478; runs/<id>.json; maps runs/<id>.map.txt)
+- Shape: the 8 s maps read (at and sl at 0.2 and 0.1 um, sl-rw0p8-0p1) show craters: flat floor
+  near the axis, sloped wall, rim at the outer edge. all-top's hollow is deeper than v4t's on every
+  grid (8 s D 1.355/1.807/2.258 vs 1.024/1.385/1.846).
+- Stepped cells (V4's registered classifier, non-top runs), 4 s / 8 s: all-top 2/0, 22/16, 47/60;
+  slope 2/8, 25/20, 50/53: stepped runs exist from 0.2 um under both rules.
+- slope facet-law cells (g < 0.1), 4-8 s time-weighted: 0.583 of 14.84, 0.754 of 33.31, 4.086 of
+  75.15 facing cells (3.9, 2.3, 5.4%); at 8 s 2/15, 1/37, 5/83. g >= 0.5 on 89.4, 92.4, 82.3%. At
+  0.1 um, basal bins [0,.01) [.01,.1) [.1,.5) [.5,.9) [.9,.99) [.99,1]: 0.16, 0.77, 2.54, 5.50, 8.92,
+  3.33 cells; prism 0.55, 2.61, 6.65, 25.96, 15.75, 2.41.
+- Why g is high (gsource-0p4.log, -0p2.log, -0p1.log; published states' fills, not the solve's):
+  with fills zeroed the occupancy-only tilt has median 0, and cells with g >= 0.1 only because of
+  fills are 17 of 17 and 13 of 15 (0.4 um, 4/8 s), 23 of 30 and 32 of 37 (0.2 um); median t with
+  fills 0.051-0.084. At 0.1 um: 56 of 71 and 55 of 83; median t with fills 0.049 and 0.061.
+- Rim top (V4 definition), 4-8 s width: all-top 2.47, 3.15, 3.44 cells = 0.987, 0.631, 0.344 um;
+  slope 2.79, 5.14, 5.92 cells = 1.115, 1.028, 0.592 um (v4t 0.969, 0.622, 0.329; v4u 0.860, 0.620,
+  0.485). slope rim-top mean g at 8 s 0.06, 0.95, 0.83.
+- One-cell features: none except sl-0p1 (1 rim cell at 8 s) and sl-rw0p8-0p1 (1 plate cell at 8 s).
+- Law switches: all-top's own law flips at most 2 cells per solve (V4's registered classification
+  on the same crystals flips up to 12, 27, 48; 33/166/557 facet-to-one, none back). slope's g crossing
+  0.1: facet-to-one 26/83/563, back 6/32/343, largest 12/21/31 per solve (two-way, unlike V4).
+- Solver: every solve converged in at most 6 Newton steps. Worst outer measure and balance at 0.1 um:
+  all-top 9.899e-12, 9.864e-10; slope 9.985e-12, 9.995e-10 (limits 1e-11, 1e-9), as close as V4's.
+  Ledger at most 1.2e-14 of start; nothing held at one.
+- Cost (6 processes, then 5; batch.status): all-top 1.11, 11.27, 134.47 s; slope 1.08, 11.19,
+  132.17 s; peak RSS 145,088-168,916 KiB. tt-0p1 took 140.67 s here against V4's 147.42 s (README)
+  and the probe's 124.4 s alone, so the load was V4-like.
+
+5. R_w SENSITIVITY (compare.log 78-152, 390-445). 0.2->0.1 um pairs at 8 s, R_w 0.2 / 0.4 / 0.8 um:
+L-4um 9.81 / 17.75 / 29.27%; D 18.04 / 29.66 / 44.43%; H0-4um -5.57 / -8.22 / -11.45%;
+R0 -1.87 / 0.39 / 3.59%. At 0.2 um R_w barely matters (L 5.738/5.726/5.719, D 1.029/1.012/0.984 um);
+at 0.1 um it does (L 5.927/6.098/6.430, D 1.255/1.438/1.771 um). Facet-law cells at 0.1 um, 4-8 s:
+3.2, 5.4, 10.7%.
+
+6. 0.05 um COST PROJECTION (compare.log 494-500). Wall ratio per halving: all-top 10.17, 11.93;
+slope 10.35, 11.81 (V4 v4t 7.84, 10.86, 12.75). Projected 0.05 um row, from the last ratio, the
+ratio growing as measured, V4's 12.75, or solves x4.1-4.2 times v4t's ms/solve x3.12: all-top 26.7-31.4
+min; slope R_w 0.4 26.0-29.7; R_w 0.2 24.7-27.6; R_w 0.8 28.6-29.8 min. All fit under one hour at
+this load (V4's v4t-0p05 took 31.3 min and peaked at 422,864 KiB).
+
+7. SURPRISES
+- all-top does not help: D's increments are constant (order 0.004) although floors keep their facet
+  law, and L-4um follows v4t's, as the note's "can fail" foresaw.
+- slope reads best at 0.4->0.2 um (L-4um 1.87%) and then degrades (17.75%): the coarse agreement
+  does not predict the next pair.
+- The fill correction, meant to resolve sub-cell tilt, is what lifts g on most cells on all three
+  grids; occupancy alone would leave them on the facet law. Its median tilt barely falls with h.
+- slope's total volume converges (order 1.67) while L and D do not.
+
+8. NOT DONE OR LIMITS
+- No 0.05 um row (held out), so no V4-style finest-pair reading; three grids at h/X0 2.8, 1.4, 0.70.
+- Only R_w was varied. Untested readings: convex edge as the crystal's corner only (not every
+  down-step), mirrored windows at axis and mirror plane, weights, g evaluated per Newton iterate.
+- gsource's split uses the published fills (advanced to 4 s / 8 s), not the solve's.
+- No harness copies of the new laws (checks 3, 7, 12), no negative controls; the all-top bitwise
+  check against growToTime covers 0.4 and 0.2 um only; slope's Newton entry is checked by unit
+  cases and its converged solves only.
+- One case, one temperature, one far field; associations, not mechanisms (Rule 13).

@@ -1,0 +1,39 @@
+January protocol draft: source-currency check of x_s and a (Rule 12), 2026-12-01, drafter (Claude Opus 5.5 subagent).
+Scratch, not evidence. Values paraphrased; no source text reproduced. Page numbers are PDF pages.
+
+Monograph [M]: research/1910.06389v2.pdf (523 PDF pages; page 2 says published 2019 and 2021, and that a newer
+version is published by Princeton University Press). Text extracted with PyMuPDF by drafter/pdf_text.py and searched
+by drafter/pdf_grep.py; the full-page text dumps were deleted after use (copyrighted text).
+  p. 54  (printed 53): Eq. (2.2) and Fig. 2.9 caption give the basal layer spacing c0/2 = 0.37 nm and the prism
+         layer spacing (sqrt(3)/2) a0 = 0.39 nm.
+  p. 141 vicinal surfaces take a coefficient near one when the terrace spacing is below the diffusion length.
+  p. 198 the CA boost reaches about x_surf/a pixels, a being the size of a water molecule; x_surf is not well
+         known on faceted ice, and x_surf/a is expected to exceed 30 (Chapter 2).
+  p. 212 the parameter that matters for CA models is x_surf/a; facet-vicinal and FSD discussion.
+  p. 213 x_surf about 10 nm assumed (Chapter 2); existing measurements are poor and the value may differ between
+         the basal and prism facets, so the reach may be left as two adjustable parameters.
+  p. 232 step-velocity measurements of the surface diffusion length ([2014Asa], [2018Ino]) may have been affected
+         by a lower-than-estimated surface supersaturation ([2015Lib]).
+  p. 519-521 reference list: [2014Asa] Asakawa et al., Cryst. Growth Des. 14, 3210 (2014); [2015Lib] Libbrecht,
+         arXiv:1509.06609, a reanalysis of Asakawa et al.; [2018Ino] Inomata et al., Cryst. Growth Des. 18, 786 (2018).
+
+Repository records (read 2026-12-01):
+  research/1509.08543v1.md, "Misprints and inconsistencies": a about 0.3 nm (the reader's arithmetic from
+         Delta_z/a about 500); literature values about 5 um (ref. [28]) and about 10 nm (the author's reanalysis,
+         ref. [29]).
+  research/1509.08543v1.md, "Later work (checked 2026-12-01, Rule 12)": arXiv:1512.03389 (2015-12) runs the 2015
+         rule with x_s 14 nm on both facets (classifier, ar5iv); arXiv:1509.06609 (2015-09) puts x_s at about
+         10 nm on basal ice at -8.4 C.
+  research/libbrecht-papers-extracts.md, sections 3D and 8D (CM10 = arXiv:2012.12916v1, 2020-12): x_SD about
+         100 nm on a faceted prism facet at -14 C (p. 7, a rough estimate with a large uncertainty) and about
+         20 nm in a quasi-liquid layer (p. 8). That extraction's verification is the 2026-07-28 workflow's.
+  research/libbrecht-later-papers.md: nine post-monograph papers indexed; their PDFs are not in this worktree.
+  research/nelson-1998.md: an older (1998) externally sourced surface-migration distance of order 1 um; not
+         later work, not used.
+
+Not checked: the pages of arXiv:1509.06609, 1512.03389 and 2012.12916; the 2014 and 2018 step-velocity papers;
+the published book; any external search after the 2026-12-01 bounded search; whether arXiv lists 1910.06389
+beyond v2.
+
+Monotonicity used in the protocol: g = u tanh(1/u) with u = x_s t / a. d/du [u tanh(1/u)] = tanh(v) - v sech^2(v)
+with v = 1/u, equal to (sinh(2v)/2 - v)/cosh^2(v) > 0 for v > 0, so g rises with x_s at every tilt t > 0.

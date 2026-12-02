@@ -1,0 +1,9 @@
+at-0p4: 8 s L 5.97648 um; margin r 3.20 um (8 cells), z 4.40 um (11 cells)
+at-0p2: 8 s L 6.27495 um; margin r 3.20 um (16 cells), z 4.00 um (20 cells)
+at-0p1: 8 s L 6.69035 um; margin r 3.20 um (32 cells), z 3.70 um (37 cells)
+sl-0p4: 8 s L 5.69355 um; margin r 2.80 um (7 cells), z 4.40 um (11 cells)
+sl-0p2: 8 s L 5.72580 um; margin r 2.80 um (14 cells), z 4.60 um (23 cells)
+sl-0p1: 8 s L 6.09814 um; margin r 3.00 um (30 cells), z 4.30 um (43 cells)
+all-top: L(0.1) 6.69035 um, last increment 0.41540 um; a 3 um margin fails at 0.05 um when L >= 7.40 um, an increment >= 0.70965 um = 1.708 x the last, an L - 4 um pair >= 20.87%
+   repeat: L(0.05) 7.1058 um, highest partly filled cell j 142, margin 65 cells = 3.25 um
+   ratio as last: L(0.05) 7.2685 um, highest partly filled cell j 145, margin 62 cells = 3.10 um

@@ -1,0 +1,7 @@
+at-0p4: IDENTICAL (12 measure values, 43 events, 43 per-solve records, occupancy and fill digests at 2 states); solves 43; 8 s L 5.97648 R0 2.85250 D 1.35524 H0 4.62124 um; 4 s D 0.65526 um; wall here 1.11 s vs probe 1.11 s
+at-0p2: IDENTICAL (12 measure values, 192 events, 192 per-solve records, occupancy and fill digests at 2 states); solves 192; 8 s L 6.27495 R0 2.84951 D 1.80709 H0 4.46786 um; 4 s D 0.84011 um; wall here 11.23 s vs probe 11.27 s
+at-0p1: IDENTICAL (12 measure values, 798 events, 798 per-solve records, occupancy and fill digests at 2 states); solves 798; 8 s L 6.69035 R0 2.83977 D 2.25765 H0 4.43270 um; 4 s D 1.05598 um; wall here 118.03 s vs probe 134.47 s
+sl-0p4: IDENTICAL (12 measure values, 46 events, 46 per-solve records, occupancy and fill digests at 2 states); solves 46; 8 s L 5.69355 R0 3.02864 D 0.89109 H0 4.80246 um; 4 s D 0.45832 um; wall here 1.06 s vs probe 1.08 s
+sl-0p2: IDENTICAL (12 measure values, 208 events, 208 per-solve records, occupancy and fill digests at 2 states); solves 208; 8 s L 5.72580 R0 2.96420 D 1.01177 H0 4.71404 um; 4 s D 0.54247 um; wall here 10.82 s vs probe 11.19 s
+sl-0p1: IDENTICAL (12 measure values, 863 events, 863 per-solve records, occupancy and fill digests at 2 states); solves 863; 8 s L 6.09814 R0 2.97575 D 1.43835 H0 4.65978 um; 4 s D 0.74242 um; wall here 115.74 s vs probe 132.17 s
+ALL IDENTICAL

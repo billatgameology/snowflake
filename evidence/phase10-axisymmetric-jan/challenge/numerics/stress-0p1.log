@@ -1,0 +1,18 @@
+slope h 0.1 um, R_w 0.4 um, K 4: status reached, solves 863, readouts 80, wall 114.9 s
+A. walk from item 3's text vs janlib: 5998 (cell, state) pairs over 80 states; membership or heights differ 0; t differs bitwise 0; g differs bitwise 0; with centres re[i] + h/2 in place of grid.rc, t differs bitwise on 3693
+B. what bounds the window (time-weighted over 4-8 s, all facing cells and by location); 2 R_w = 0.80 um
+   rimTop     cells/state 5.89; one point 0.8%; both sides reach K 3.0%; a convex edge stops a side 97.0%; axis/mirror stops a side 0.0%; mean span 0.480 um, span under R_w 13.4%
+   axisRun    cells/state 7.09; one point 0.0%; both sides reach K 55.6%; a convex edge stops a side 0.4%; axis/mirror stops a side 44.1%; mean span 0.683 um, span under R_w 0.0%
+   basalOther cells/state 8.20; one point 0.2%; both sides reach K 32.5%; a convex edge stops a side 67.5%; axis/mirror stops a side 0.0%; mean span 0.599 um, span under R_w 1.2%
+   prismOut   cells/state 51.49; one point 0.4%; both sides reach K 60.3%; a convex edge stops a side 33.4%; axis/mirror stops a side 6.4%; mean span 0.691 um, span under R_w 2.4%
+   prismIn    cells/state 2.31; one point 0.0%; both sides reach K 0.0%; a convex edge stops a side 100.0%; axis/mirror stops a side 41.1%; mean span 0.349 um, span under R_w 41.1%
+   all        cells/state 74.97; one point 0.4%; both sides reach K 50.4%; a convex edge stops a side 41.0%; axis/mirror stops a side 9.8%; mean span 0.653 um, span under R_w 4.1%
+C. facet-law cells (the solve's g < 0.1): 4.125 per state of 74.97 facing (5.5%); one-point window 6.7%; solve's t exactly 0 6.7%; sampled states with no facet-law cell 3 of 80
+   rimTop     facet-law 0.575 per state (9.8% of its cells); one-point 8.7%; t = 0 8.7%
+   axisRun    facet-law 0.350 per state (4.9% of its cells); one-point 0.0%; t = 0 0.0%
+   basalOther facet-law 0.013 per state (0.2% of its cells); one-point 100.0%; t = 0 100.0%
+   prismOut   facet-law 3.188 per state (6.2% of its cells); one-point 6.7%; t = 0 6.7%
+D. g from the published (advanced) fills vs the solve's g: differ on 5976 of 5998 (cell, state) pairs (99.6%); by more than 1e-9 on 5966; largest |difference| 2.460e-1; cross g = 0.1 on 38
+E. 4 s: facing cells whose g differs 71; solve with the solve's g converged true in 6 steps; outer test with the solve's g: measure 9.685e-13, balance 1.853e-11, holds true; with g from the published fills: measure 1.121e-4, balance 5.077e-4, holds false; uptake ratio - 1 = -5.074e-4
+E. 8 s: facing cells whose g differs 82; solve with the solve's g converged true in 6 steps; outer test with the solve's g: measure 9.998e-13, balance 1.086e-10, holds true; with g from the published fills: measure 3.813e-4, balance 1.331e-3, holds false; uptake ratio - 1 = 1.332e-3
+exit 0
