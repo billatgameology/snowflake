@@ -1,0 +1,7 @@
+start 2026-12-01T21:11:56Z head 3759550246868e8e6b67b4929b201b51799e9226 clean-lines 0 wp3-code-diff-from-3759550-lines 0 node-processes 4
+moved the first (iv) attempt to out/phase10-oracle-modes/superseded/iv-attempt-1: 23 files 2026-12-01T21:11:57Z
+begin roster-iv 2026-12-01T21:11:57Z
+end roster-iv 2026-12-01T21:12:23Z exit 0
+before-npm-test 2026-12-01T21:12:23Z head 3759550246868e8e6b67b4929b201b51799e9226 clean-lines 0 wp3-code-diff-from-3759550-lines 0 node-processes 4
+npm test exit 0 2026-12-01T21:35:18Z
+end 2026-12-01T21:35:18Z head 3759550246868e8e6b67b4929b201b51799e9226 clean-lines 0 wp3-code-diff-from-3759550-lines 0 node-processes 4

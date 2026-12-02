@@ -1,0 +1,61 @@
+{
+ "schema": "phase10-oracle-modes-mutant-v1",
+ "label": "numerics verification and development evidence",
+ "definition": {
+  "name": "stop-1e-6",
+  "test": "ii",
+  "substitutedIn": "all three (ii) rows, in place of each row's accelerated arm",
+  "description": "under relaxationMode accelerated only, a sweep is accepted when its residual (maxAbs / sigmaInfinity) is below 1e-6 and the divergence criterion is not tested; the same predicate replaces the loop exit and the report's converged, so the arm advances; plain relaxation is unchanged",
+  "acting": "at least one accepted relaxation whose report fails the unmutated dual criterion",
+  "replacements": [
+   {
+    "file": "lk-solver.ts",
+    "search": "if (residual < this.relaxTol && divergenceSatisfied) break;",
+    "replace": "if (this.relaxationMode === \"accelerated\" ? residual < 1e-6 : residual < this.relaxTol && divergenceSatisfied) break;"
+   },
+   {
+    "file": "lk-solver.ts",
+    "search": "const converged =",
+    "replace": "const converged = this.relaxationMode === \"accelerated\" ? residual < 1e-6 :"
+   }
+  ]
+ },
+ "name": "stop-1e-6",
+ "files": [
+  {
+   "path": "solver-cpu/src/gg-plus-solver.ts",
+   "sha256Before": "e1d2a013a6b21312d5e258f39ce5abd5afd32916f27ba2f1049f272dc00d96fd",
+   "sha256After": "e1d2a013a6b21312d5e258f39ce5abd5afd32916f27ba2f1049f272dc00d96fd"
+  },
+  {
+   "path": "solver-cpu/src/gg-solver.ts",
+   "sha256Before": "11e8b128ce0bdbe41bf564b4c92a619bc1fab06e87ac30f74f93cb67b36fdef4",
+   "sha256After": "11e8b128ce0bdbe41bf564b4c92a619bc1fab06e87ac30f74f93cb67b36fdef4"
+  },
+  {
+   "path": "solver-cpu/src/index.ts",
+   "sha256Before": "e4d466b7310f45ef635264d8872758058ad12c42cc81732259ea9484d25d23f3",
+   "sha256After": "e4d466b7310f45ef635264d8872758058ad12c42cc81732259ea9484d25d23f3"
+  },
+  {
+   "path": "solver-cpu/src/lk-facet-dips.ts",
+   "sha256Before": "4f56ad914bcaa7d0277e1f50b7d943a34596280719dce5ba049bbc39dc76aea3",
+   "sha256After": "4f56ad914bcaa7d0277e1f50b7d943a34596280719dce5ba049bbc39dc76aea3"
+  },
+  {
+   "path": "solver-cpu/src/lk-solver.ts",
+   "sha256Before": "a078ade518e0df816f6c28210ad30edf59b871e444e51dc6cf01ac45556f4a82",
+   "sha256After": "f6be0d9da9fdb3ad049d83259f3fdaa6daa5922ae07fa79ff3bd7bfa57070051"
+  },
+  {
+   "path": "solver-cpu/src/operator.ts",
+   "sha256Before": "22804c88da6d54500d7c38787f6754e82a2aab7eedeedd1bf4a832652f88aa37",
+   "sha256After": "22804c88da6d54500d7c38787f6754e82a2aab7eedeedd1bf4a832652f88aa37"
+  },
+  {
+   "path": "solver-cpu/src/spherical-reference.ts",
+   "sha256Before": "4ac3d9ee17430056702f85581d040d1378753c2592b7bfdeff7e074fc5f29481",
+   "sha256After": "4ac3d9ee17430056702f85581d040d1378753c2592b7bfdeff7e074fc5f29481"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+roster (mutations): 11 runs to start, concurrency 8
+i-v7-d15-step1p1: exit 0 after 155 s (7 running)
+ii-c025-stop-1e-6: exit 0 after 3 s (7 running)
+ii-c0125-stop-1e-6: exit 0 after 2 s (7 running)
+i-v6-d15-step1p1: exit 0 after 162 s (7 running)
+ii-c00625-stop-1e-6: exit 0 after 2 s (6 running)
+i-v6-d5-step1p1: exit 0 after 180 s (5 running)
+i-v6-m15-step1p1: exit 0 after 196 s (4 running)
+i-v7-d5-step1p1: exit 0 after 199 s (3 running)
+i-v7-m15-step1p1: exit 0 after 215 s (2 running)
+i-v7-m15-farfield-off: exit 0 after 302 s (1 running)
+i-v6-m15-farfield-off: exit 0 after 323 s (0 running)
+roster (mutations): 11 tasks, peak concurrency 8, 0 failed, 0 skipped, 323 s wall; summary C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-detached-runs\out\phase10-oracle-modes\runs\logs\roster-mutations-2026-12-01T23-38-15-722Z.json

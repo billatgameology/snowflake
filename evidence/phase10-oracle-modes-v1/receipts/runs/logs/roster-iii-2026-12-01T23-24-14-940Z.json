@@ -1,0 +1,48 @@
+{
+ "schema": "phase10-oracle-modes-roster-v1",
+ "label": "numerics verification and development evidence",
+ "set": "iii",
+ "command": "node verification/oracle-modes/run-roster.ts --set iii --inputs out/phase10-oracle-modes/inputs --out out/phase10-oracle-modes/runs --concurrency 4 --wall-cap-hours 12",
+ "node": "v24.13.1",
+ "concurrencyLimit": 4,
+ "peakConcurrency": 4,
+ "startedAt": "2026-12-01T23:24:14.940Z",
+ "finishedAt": "2026-12-01T23:37:55.388Z",
+ "wallSeconds": 820.448,
+ "runs": [
+  {
+   "id": "iii-4p375",
+   "startedAt": "2026-12-01T23:24:14.941Z",
+   "runningAtStart": 1,
+   "finishedAt": "2026-12-01T23:37:44.406Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "iii-c025",
+   "startedAt": "2026-12-01T23:24:14.947Z",
+   "runningAtStart": 2,
+   "finishedAt": "2026-12-01T23:37:43.656Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "iii-c0125",
+   "startedAt": "2026-12-01T23:24:14.951Z",
+   "runningAtStart": 3,
+   "finishedAt": "2026-12-01T23:37:55.388Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "iii-c00625",
+   "startedAt": "2026-12-01T23:24:14.955Z",
+   "runningAtStart": 4,
+   "finishedAt": "2026-12-01T23:37:50.280Z",
+   "exit": 0,
+   "signal": null
+  }
+ ],
+ "failed": [],
+ "skipped": []
+}

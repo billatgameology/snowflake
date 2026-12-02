@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 2673,
- "totalBytes": 356750176,
+ "fileCount": 2781,
+ "totalBytes": 357940001,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -10697,6 +10697,438 @@
   "phase10-gate-g4/review.md": {
    "bytes": 9004,
    "sha256": "93dbd6445bc7d2394df8f82c4fb845f4e0582d23f690ebaff16f995cba4c7cc4"
+  },
+  "phase10-oracle-modes-v1/README.md": {
+   "bytes": 51818,
+   "sha256": "cf070e12e4246aee32a91f6d339345eb585de3381d3ead81638b6f2403858089"
+  },
+  "phase10-oracle-modes-v1/attachment-times.json": {
+   "bytes": 264563,
+   "sha256": "e16df29d47227628d0416e21867a3e42aeacfe24d1794374a14e765932bc296a"
+  },
+  "phase10-oracle-modes-v1/collection.md": {
+   "bytes": 5041,
+   "sha256": "6a4c8b56f2ac38efdd891576c5eabc3c4e0216a67e7c6538ff74e157cbdedad7"
+  },
+  "phase10-oracle-modes-v1/logs/check-construction.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/check-construction.log": {
+   "bytes": 73,
+   "sha256": "bcbfd578989753a5ad8cab312a7e44f923f2157058bec8a13a2068a6458117d7"
+  },
+  "phase10-oracle-modes-v1/logs/cost-i-v6-m15-c0p0125.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/cost-i-v6-m15-c0p0125.log": {
+   "bytes": 206,
+   "sha256": "df4d7df9c934407810dc5fc373ea6878166b5293de722627c70d80dc2771e514"
+  },
+  "phase10-oracle-modes-v1/logs/cost-i-v6-m15-event.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/cost-i-v6-m15-event.log": {
+   "bytes": 160,
+   "sha256": "f6ad64897ef3acdf2dea8d962be40546b25853a72c49fdbba52ecd9f3ca71f23"
+  },
+  "phase10-oracle-modes-v1/logs/cost-iii-4p375.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/cost-iii-4p375.log": {
+   "bytes": 175,
+   "sha256": "d42bc323ad2736607fb63cfdad7d15a132d68ff2039e893dd059c7f83777abf2"
+  },
+  "phase10-oracle-modes-v1/logs/mutant-far-field-off.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/mutant-far-field-off.log": {
+   "bytes": 74,
+   "sha256": "3fa885b27fb87937dd65800ac94f6860c313931395ff7fb885fbaeadd8d3d27c"
+  },
+  "phase10-oracle-modes-v1/logs/mutant-step-x1p1.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/mutant-step-x1p1.log": {
+   "bytes": 70,
+   "sha256": "25d7652706061e26164044d9435d7f62738c8c37970076a3e6c50ecd617eca50"
+  },
+  "phase10-oracle-modes-v1/logs/mutant-stop-1e-6.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/mutant-stop-1e-6.log": {
+   "bytes": 70,
+   "sha256": "0f3e098d227c7be8082923d9cc818028a63918d9788c5f25d5ebd6296e0461cd"
+  },
+  "phase10-oracle-modes-v1/logs/roster-i.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/roster-i.log": {
+   "bytes": 1708,
+   "sha256": "a79a7ada11ea4e4f8055af4cd98a2cdbc0b8d6a1febc754cdd1e62788c7e6a92"
+  },
+  "phase10-oracle-modes-v1/logs/roster-ii.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/roster-ii.log": {
+   "bytes": 578,
+   "sha256": "50cdca773a56a0ea2911261ee59ed6e2729572656e6baaeacb5c4fd8096e844f"
+  },
+  "phase10-oracle-modes-v1/logs/roster-iii.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/roster-iii.log": {
+   "bytes": 455,
+   "sha256": "1423c5e08563996a3a159983e82bf493594f9be1eee79fccff9b2c23c612ee3c"
+  },
+  "phase10-oracle-modes-v1/logs/roster-iv.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/roster-iv.log": {
+   "bytes": 527,
+   "sha256": "f0a0d70df4a9a534374d0af91559d39371df987d7f83908bf542b6994041edd8"
+  },
+  "phase10-oracle-modes-v1/logs/roster-k-zero-crossing.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/roster-k-zero-crossing.log": {
+   "bytes": 2464,
+   "sha256": "8a858002034abcc736d7cd52e26ac371557c3b92c448c5614e121658dbec1342"
+  },
+  "phase10-oracle-modes-v1/logs/roster-mutations.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/roster-mutations.log": {
+   "bytes": 854,
+   "sha256": "938bff9aaa3836dae633f78eab45b89ecda9a81d7b1d8a6e4996c34e3b3eaf0a"
+  },
+  "phase10-oracle-modes-v1/logs/stage1.log": {
+   "bytes": 1790,
+   "sha256": "9392ce68839d74fbd244477b356cada00110f0c7e979b7bea133a3dbe976647e"
+  },
+  "phase10-oracle-modes-v1/logs/stage2.log": {
+   "bytes": 653,
+   "sha256": "0b027696c205883b29d1e10db8643f0844158f1e52bd1f28b48f058611c13516"
+  },
+  "phase10-oracle-modes-v1/logs/stage3.log": {
+   "bytes": 1063,
+   "sha256": "8916f9093306a319a33d84964fb30c8fe3fcd14909154781b1888be78a697927"
+  },
+  "phase10-oracle-modes-v1/logs/stage4.log": {
+   "bytes": 353,
+   "sha256": "5d961dc6c5128b1c874d2348ca80b36ebf9b1cd23e9a1dbd250b3ae041b57a21"
+  },
+  "phase10-oracle-modes-v1/logs/stage5.log": {
+   "bytes": 1070,
+   "sha256": "c32cd114b6c27729d78b6b8fe8f8e6e7e014b718ea07f82a7640cad5bfc39867"
+  },
+  "phase10-oracle-modes-v1/logs/stage6.log": {
+   "bytes": 961,
+   "sha256": "ba9f4024f527c4e6e5327fad84db406d79e35bf51c7f6c6fd4cd18084d6c0ef8"
+  },
+  "phase10-oracle-modes-v1/logs/table-k-zero-crossing.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/table-k-zero-crossing.log": {
+   "bytes": 91,
+   "sha256": "b520c513e792283f84ace5c0e37e58d730e2c1bc1cc3d70d665f33ae32143780"
+  },
+  "phase10-oracle-modes-v1/logs/table.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/logs/table.log": {
+   "bytes": 677,
+   "sha256": "78b6c934826b6c4285b386f880605d8740cd5dc782babb47e76da22be29a1f38"
+  },
+  "phase10-oracle-modes-v1/receipts/check/construction.json": {
+   "bytes": 211727,
+   "sha256": "ad6616e632296006fd4a18b656edb891d38c5cb2cd03955ac806296de9c20147"
+  },
+  "phase10-oracle-modes-v1/receipts/cost/i-v6-m15-c0p0125.cost.json": {
+   "bytes": 209046,
+   "sha256": "1bba0bfdae9d6e55d33f2bb768be528ac08c3f188a06efa06343cde641cc85f7"
+  },
+  "phase10-oracle-modes-v1/receipts/cost/i-v6-m15-event.cost.json": {
+   "bytes": 12086,
+   "sha256": "4ac96cb077f139ed5082df5759ace0081c2774101cedd50fc28af3c15e0f1ee2"
+  },
+  "phase10-oracle-modes-v1/receipts/cost/iii-4p375.cost.json": {
+   "bytes": 17093,
+   "sha256": "28c0d58142871d095de757e2de20d929415d3136bd3c940929b319b0352276d9"
+  },
+  "phase10-oracle-modes-v1/receipts/inputs/inputs.json": {
+   "bytes": 21076,
+   "sha256": "f3be38607945644ed5d35543d610f5fe41e53a5a4453b9f7adb344ad3d9bb3a8"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball12-a0p01-k4.lattice.json": {
+   "bytes": 3418,
+   "sha256": "473f55bcb1d7b2a4955b2ae0f5e33abf95f9bf0936319f5805c454ef6c2c6c2c"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball12-a0p01.lattice.json": {
+   "bytes": 3399,
+   "sha256": "2ef1fded794c60d49e430c8f0705ce375103ca7763f94f2732d7666f710371e5"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball12-a0p1-k4.lattice.json": {
+   "bytes": 3406,
+   "sha256": "5f168431da61d3b4ecc3d9ab9678b5a7e7975d57d38662e28bcec821464b61f7"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball12-a0p1.lattice.json": {
+   "bytes": 3395,
+   "sha256": "f9a47f827c649dc17f510152c7b58b1c94414044d4364ecda599580edc3e4f95"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball12-a1-k4.lattice.json": {
+   "bytes": 3398,
+   "sha256": "6c6c471cac6c7595feeebf0e456b808b52f461adf5bfeb36695f7937a411ef79"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball12-a1.lattice.json": {
+   "bytes": 3382,
+   "sha256": "2904937e04991fa7b61be317530eabca4b2dfb4019fe7726540291ab8b2a4125"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball24-a0p01-k4.lattice.json": {
+   "bytes": 3428,
+   "sha256": "fa611d3b775d8f08dfedcaf6a9124db57d13b0353938a1063fad3a61f55a809c"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball24-a0p01.lattice.json": {
+   "bytes": 3409,
+   "sha256": "1f2eea1ef7b78a2f6f865b5d70214d09bcedde155de18dca169a3ccbebe1518a"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball24-a0p1-k4.lattice.json": {
+   "bytes": 3418,
+   "sha256": "263802c53ee50a3e70bfe1df086e07ecadb9bfe9e99310069abde257050d75ec"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball24-a0p1.lattice.json": {
+   "bytes": 3401,
+   "sha256": "fa8adc08eec17570012d0d3f1b655d3cbdec7cf7dd1e8590b7905aa1c1cfdc1d"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball24-a1-k4.lattice.json": {
+   "bytes": 3410,
+   "sha256": "a1896f29a8c969a8435a1e493ffeabba0e2de6dda9d32af2861129c9586e5bee"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball24-a1.lattice.json": {
+   "bytes": 3394,
+   "sha256": "b3ba8b166fe753c685deb07c6ce342e66ae94a4faf23412bda2f0fa6566678f7"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball6-a0p01-k4.lattice.json": {
+   "bytes": 3402,
+   "sha256": "0f5d564524f281ed74a94cdc4d62e8a1f01700478a309552f4ae057b9a167deb"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball6-a0p01.lattice.json": {
+   "bytes": 3381,
+   "sha256": "e1331d85c7809a962460d3012d2a4a23c3d11b005628ea86966f544ce18d71dd"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball6-a0p1-k4.lattice.json": {
+   "bytes": 3390,
+   "sha256": "3ec95b4e2595e5346a7684cd9bc48e0c11abf08ed47d63ff0c2326349433ca55"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball6-a0p1.lattice.json": {
+   "bytes": 3373,
+   "sha256": "5b20453e3c0f17a4083e7b1d96a4488bfc482c807bb21dfffcd68a02c317448f"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball6-a1-k4.lattice.json": {
+   "bytes": 3384,
+   "sha256": "316623f84a107519f4757d5d1a337057b23156fee521b0e60601b6416dfb7de2"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1-ball6-a1.lattice.json": {
+   "bytes": 3364,
+   "sha256": "f1ba0e11a2d75ae681a997f2a96a37af174670911aaf9fa84fee288a474ff0f8"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1p-ball12.lattice.json": {
+   "bytes": 3387,
+   "sha256": "a39203ac8f0e25c01af7615a50ca5a5da87d70960ecf2cd7d35c0afd9f246765"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1p-ball24.lattice.json": {
+   "bytes": 3401,
+   "sha256": "5172763ce5d5228db04eac2fe848f2466b1e9e47548ca89b9c98141cdbe8d327"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k1p-ball6.lattice.json": {
+   "bytes": 3381,
+   "sha256": "13b3822d28b4c71a4e897f486fd0715a0d178d5c6b5d716b5ec3e8d703c5d2c7"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k2-oblate-16-4.lattice.json": {
+   "bytes": 3437,
+   "sha256": "435d318fe3f79b5a819f899fa1a4eb1c32713290fc34e05bfca983e0e3ca5972"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k2-oblate-32-8.lattice.json": {
+   "bytes": 3444,
+   "sha256": "49af11096b112b8a2800a86956beb4b25563ec91adae16996dae91c7ab3f940a"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k2-prolate-4-16.lattice.json": {
+   "bytes": 3435,
+   "sha256": "a637c013b6f9cf55bce510c2946392693d637d2e132ab1bb6cf358d860a4ec88"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k2-prolate-8-32.lattice.json": {
+   "bytes": 3440,
+   "sha256": "2478d0a171377ae65c858069cf2ea8bd95a7ac2f6319c93a33c52a047a66f430"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k3-block-3-7.lattice.json": {
+   "bytes": 3322,
+   "sha256": "ee6a4be1f42f2b1d04afd892aa51a6a3ee69b88ce8768b82e1482e0cc152623e"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k3-block-7-15-k4.lattice.json": {
+   "bytes": 3365,
+   "sha256": "2799365f24514b76ce323f5310570b657575704f58aea420205d6686a04d5948"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k3-block-7-15.lattice.json": {
+   "bytes": 3345,
+   "sha256": "a6a1438f5ae62d9d7e87d8795c50bd86eb034b4d1ce63953336861d852d078ca"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k3-column-3-29.lattice.json": {
+   "bytes": 3349,
+   "sha256": "4e3b2a4494515f6bf1c133acb7243dd827400d309d50ac32d17aec2779ac8340"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k3-column-7-61-k4.lattice.json": {
+   "bytes": 3376,
+   "sha256": "3448fefd819d28ec6b6e097d7a15dc56f02c9856aa98a19636613ab367ed1fd8"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k3-column-7-61.lattice.json": {
+   "bytes": 3357,
+   "sha256": "c075cd215d1e00e6a1b9214820d1f5c0b254a38e6d76f80dd0bf23a381df6add"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k3-plate-13-7.lattice.json": {
+   "bytes": 3332,
+   "sha256": "744d04653343e5496186471d1fe81b5b7a48f8a0a1abdef68c9404e2f4e7416b"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k3-plate-25-13-k4.lattice.json": {
+   "bytes": 3365,
+   "sha256": "20d9f7ed1dda9f24217697b8e99429327af765e0d502a0c44087ed3e85698e52"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/k3-plate-25-13.lattice.json": {
+   "bytes": 3337,
+   "sha256": "32da3ddda10f2bbcae627e07c939ac3c33eb8ca85a118bdc362d672cea5469c1"
+  },
+  "phase10-oracle-modes-v1/receipts/k-zero-crossing/table.json": {
+   "bytes": 60756,
+   "sha256": "cd22587f539eb2c05cc5a4e0f65a003a29b8a68806d87e9e203a1c9e765c51c9"
+  },
+  "phase10-oracle-modes-v1/receipts/mutants/far-field-off/mutation.json": {
+   "bytes": 2372,
+   "sha256": "3b0a8ff70c3f920ca89e81a883055460eeef982c01838689b3532085c7d77be4"
+  },
+  "phase10-oracle-modes-v1/receipts/mutants/step-x1p1/mutation.json": {
+   "bytes": 2301,
+   "sha256": "e50870601de40ce97d6b15a84e7cd433be4e51af20d27501e50db9c352b79202"
+  },
+  "phase10-oracle-modes-v1/receipts/mutants/stop-1e-6/mutation.json": {
+   "bytes": 2704,
+   "sha256": "70dd2c04c68a11242c22510a9cf64d760d94a6d63d5715c9f67c2d6f0fa24519"
+  },
+  "phase10-oracle-modes-v1/receipts/runs/logs/roster-i-2026-12-01T22-55-41-473Z.json": {
+   "bytes": 5921,
+   "sha256": "6addd301e79f33790a70ad082a7965044a08cba6d4bfa1cfb6818d4353bf5985"
+  },
+  "phase10-oracle-modes-v1/receipts/runs/logs/roster-ii-2026-12-01T21-36-02-478Z.json": {
+   "bytes": 1611,
+   "sha256": "128bcd61bcc66fbe5da5fde6a58c4daa19936e98d91b7f1a9952e3e4077abf47"
+  },
+  "phase10-oracle-modes-v1/receipts/runs/logs/roster-iii-2026-12-01T23-24-14-940Z.json": {
+   "bytes": 1233,
+   "sha256": "1cab71974ed4c342e7913277ff3368fafef2ed36fc86f5b5ff49a114490f8ddf"
+  },
+  "phase10-oracle-modes-v1/receipts/runs/logs/roster-iv-2026-12-01T21-11-57-362Z.json": {
+   "bytes": 1563,
+   "sha256": "27daf258be412cd4956b9c327db89f928e350439f8241597138bc38bee32ecc8"
+  },
+  "phase10-oracle-modes-v1/receipts/runs/logs/roster-mutations-2026-12-01T23-38-15-722Z.json": {
+   "bytes": 2548,
+   "sha256": "685652c865ac888eab235a28c47c82b546ac692357f51647e836b45cf459fac5"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/roster-iv.exit": {
+   "bytes": 2,
+   "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/roster-iv.log": {
+   "bytes": 576,
+   "sha256": "e107ffb4d93b4ed746437589f34d0a581c68755cb8abe09bf6f1b8bae759926b"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/iv-s16-off.json": {
+   "bytes": 4351,
+   "sha256": "dc35c200d74a07ce6cf3917e2991e208ef16135d0b596dd1e0e93a8e6d921396"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/iv-s16-on.json": {
+   "bytes": 7202,
+   "sha256": "708781312574b4c850f233ea492b0f4e8ca1f82319d8781d1d7d0600006ab754"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s12-off.err": {
+   "bytes": 146,
+   "sha256": "26362429c09f11f9ecd308e41af286ca662135283ee724b12e76409496f7d0ad"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s12-off.exit": {
+   "bytes": 2,
+   "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s12-on.err": {
+   "bytes": 146,
+   "sha256": "26362429c09f11f9ecd308e41af286ca662135283ee724b12e76409496f7d0ad"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s12-on.exit": {
+   "bytes": 2,
+   "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s16-off.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s16-off.log": {
+   "bytes": 127,
+   "sha256": "8a323ebd0fc917634dd8eb642e5da249e4b1accce4d518358cb871037b6b5db1"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s16-on.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s16-on.log": {
+   "bytes": 43,
+   "sha256": "9a9406a394ea378da46830c2634641e20aea38a66a93aaf24e28592a19287895"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s6-off.err": {
+   "bytes": 142,
+   "sha256": "1631efebcd5b884c3c4b6a5cea5eacd7109122fce1e7d13662a2028834ff5e6b"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s6-off.exit": {
+   "bytes": 2,
+   "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s6-on.err": {
+   "bytes": 142,
+   "sha256": "1631efebcd5b884c3c4b6a5cea5eacd7109122fce1e7d13662a2028834ff5e6b"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/iv-s6-on.exit": {
+   "bytes": 2,
+   "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "phase10-oracle-modes-v1/receipts/superseded/iv-attempt-1/runs/logs/roster-iv-2026-12-01T20-10-26-919Z.json": {
+   "bytes": 1624,
+   "sha256": "d0b8373dab6d2ba86710ec54af1caf4ef1391c651e129b3c6a2aef0f8bebc3c9"
+  },
+  "phase10-oracle-modes-v1/review.md": {
+   "bytes": 16810,
+   "sha256": "f6db0b24a8c76549618be7958a4bbde3055db8ea0649763ff1a21d9f1e81a167"
+  },
+  "phase10-oracle-modes-v1/runs-summary.json": {
+   "bytes": 74958,
+   "sha256": "9227a859d103775d660af6dd26804ca7cc93ebf62a93b73adaa6f347a52906c6"
+  },
+  "phase10-oracle-modes-v1/scripts/summarize.mjs": {
+   "bytes": 16868,
+   "sha256": "0421ddb4454ed9e23261fed3cdbadde5984bda4a903a89d8dd8dca88bb361e34"
+  },
+  "phase10-oracle-modes-v1/table.json": {
+   "bytes": 63890,
+   "sha256": "0181cb8a178234f1903176e0555989e8fa40e9ff80159e5117b949a15494ea3e"
   }
  }
 }

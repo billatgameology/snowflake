@@ -1,0 +1,8 @@
+roster (iv): 6 runs to start, concurrency 6
+iv-s12-off: exit 0 after 1 s (5 running)
+iv-s16-off: exit 0 after 2 s (4 running)
+iv-s6-off: exit 0 after 2 s (3 running)
+iv-s6-on: exit 0 after 22 s (2 running)
+iv-s16-on: exit 0 after 22 s (1 running)
+iv-s12-on: exit 0 after 26 s (0 running)
+roster (iv): 6 tasks, peak concurrency 6, 0 failed, 0 skipped, 26 s wall; summary C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-detached-runs\out\phase10-oracle-modes\runs\logs\roster-iv-2026-12-01T21-11-57-362Z.json

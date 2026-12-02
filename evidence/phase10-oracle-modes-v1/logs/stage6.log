@@ -1,0 +1,7 @@
+start 2026-12-01T23:38:15Z head 3759550246868e8e6b67b4929b201b51799e9226 clean-lines 0 wp3-code-diff-from-3759550-lines 0 node-processes 4
+begin roster-mutations 2026-12-01T23:38:15Z: node verification/oracle-modes/run-roster.ts --set mutations --inputs out/phase10-oracle-modes/inputs --out out/phase10-oracle-modes/runs --concurrency 8
+end roster-mutations 2026-12-01T23:43:38Z exit 0
+after-mutations 2026-12-01T23:43:38Z head 3759550246868e8e6b67b4929b201b51799e9226 clean-lines 0 wp3-code-diff-from-3759550-lines 0 node-processes 4
+begin table 2026-12-01T23:43:38Z: node verification/oracle-modes/main.ts table --runs out/phase10-oracle-modes/runs --inputs out/phase10-oracle-modes/inputs --k-table out/phase10-oracle-modes/k-zero-crossing --out out/phase10-oracle-modes/table.json
+end table 2026-12-01T23:43:40Z exit 0
+end 2026-12-01T23:43:40Z head 3759550246868e8e6b67b4929b201b51799e9226 clean-lines 0 wp3-code-diff-from-3759550-lines 0 node-processes 4

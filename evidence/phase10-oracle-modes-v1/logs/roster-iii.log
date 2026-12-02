@@ -1,0 +1,6 @@
+roster (iii): 4 runs to start, concurrency 4
+iii-c025: exit 0 after 809 s (3 running)
+iii-4p375: exit 0 after 809 s (2 running)
+iii-c00625: exit 0 after 815 s (1 running)
+iii-c0125: exit 0 after 820 s (0 running)
+roster (iii): 4 tasks, peak concurrency 4, 0 failed, 0 skipped, 820 s wall; summary C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-detached-runs\out\phase10-oracle-modes\runs\logs\roster-iii-2026-12-01T23-24-14-940Z.json

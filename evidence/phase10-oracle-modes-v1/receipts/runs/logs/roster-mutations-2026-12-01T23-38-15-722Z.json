@@ -1,0 +1,104 @@
+{
+ "schema": "phase10-oracle-modes-roster-v1",
+ "label": "numerics verification and development evidence",
+ "set": "mutations",
+ "command": "node verification/oracle-modes/run-roster.ts --set mutations --inputs out/phase10-oracle-modes/inputs --out out/phase10-oracle-modes/runs --concurrency 8",
+ "node": "v24.13.1",
+ "concurrencyLimit": 8,
+ "peakConcurrency": 8,
+ "startedAt": "2026-12-01T23:38:15.722Z",
+ "finishedAt": "2026-12-01T23:43:38.588Z",
+ "wallSeconds": 322.866,
+ "runs": [
+  {
+   "id": "i-v6-d5-step1p1",
+   "startedAt": "2026-12-01T23:38:15.723Z",
+   "runningAtStart": 1,
+   "finishedAt": "2026-12-01T23:41:15.228Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "i-v6-d15-step1p1",
+   "startedAt": "2026-12-01T23:38:15.729Z",
+   "runningAtStart": 2,
+   "finishedAt": "2026-12-01T23:40:57.927Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "i-v6-m15-step1p1",
+   "startedAt": "2026-12-01T23:38:15.733Z",
+   "runningAtStart": 3,
+   "finishedAt": "2026-12-01T23:41:31.920Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "i-v6-m15-farfield-off",
+   "startedAt": "2026-12-01T23:38:15.738Z",
+   "runningAtStart": 4,
+   "finishedAt": "2026-12-01T23:43:38.587Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "i-v7-d5-step1p1",
+   "startedAt": "2026-12-01T23:38:15.742Z",
+   "runningAtStart": 5,
+   "finishedAt": "2026-12-01T23:41:34.853Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "i-v7-d15-step1p1",
+   "startedAt": "2026-12-01T23:38:15.747Z",
+   "runningAtStart": 6,
+   "finishedAt": "2026-12-01T23:40:51.150Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "i-v7-m15-step1p1",
+   "startedAt": "2026-12-01T23:38:15.751Z",
+   "runningAtStart": 7,
+   "finishedAt": "2026-12-01T23:41:50.682Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "i-v7-m15-farfield-off",
+   "startedAt": "2026-12-01T23:38:15.756Z",
+   "runningAtStart": 8,
+   "finishedAt": "2026-12-01T23:43:18.044Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "ii-c025-stop-1e-6",
+   "startedAt": "2026-12-01T23:40:51.150Z",
+   "runningAtStart": 8,
+   "finishedAt": "2026-12-01T23:40:54.295Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "ii-c0125-stop-1e-6",
+   "startedAt": "2026-12-01T23:40:54.295Z",
+   "runningAtStart": 8,
+   "finishedAt": "2026-12-01T23:40:56.170Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "ii-c00625-stop-1e-6",
+   "startedAt": "2026-12-01T23:40:56.170Z",
+   "runningAtStart": 8,
+   "finishedAt": "2026-12-01T23:40:58.552Z",
+   "exit": 0,
+   "signal": null
+  }
+ ],
+ "failed": [],
+ "skipped": []
+}

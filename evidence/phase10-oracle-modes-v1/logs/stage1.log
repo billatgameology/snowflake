@@ -1,0 +1,15 @@
+start 2026-12-01T20:10:25Z head f6842e57076587306425d3ae6f37ef4ea2f3019d clean-lines 0 wp3-code-diff-from-8aa9d7a-lines 0 node-processes 4
+inputs receipt sha256 f3be38607945644ed5d35543d610f5fe41e53a5a4453b9f7adb344ad3d9bb3a8 (registered f3be38607945644ed5d35543d610f5fe41e53a5a4453b9f7adb344ad3d9bb3a8)
+begin mutant-step-x1p1 2026-12-01T20:10:26Z: node verification/oracle-modes/main.ts mutant step-x1p1 --out out/phase10-oracle-modes/mutants
+end mutant-step-x1p1 2026-12-01T20:10:26Z exit 0
+begin mutant-far-field-off 2026-12-01T20:10:26Z: node verification/oracle-modes/main.ts mutant far-field-off --out out/phase10-oracle-modes/mutants
+end mutant-far-field-off 2026-12-01T20:10:26Z exit 0
+begin mutant-stop-1e-6 2026-12-01T20:10:26Z: node verification/oracle-modes/main.ts mutant stop-1e-6 --out out/phase10-oracle-modes/mutants
+end mutant-stop-1e-6 2026-12-01T20:10:26Z exit 0
+begin roster-iv 2026-12-01T20:10:26Z: node verification/oracle-modes/run-roster.ts --set iv --inputs out/phase10-oracle-modes/inputs --out out/phase10-oracle-modes/runs --concurrency 6
+end roster-iv 2026-12-01T20:10:47Z exit 1
+begin roster-k-zero-crossing 2026-12-01T20:10:47Z: node verification/known-answer/run-roster.ts --out out/phase10-oracle-modes/k-zero-crossing --concurrency 8 --zero-crossing complete
+end roster-k-zero-crossing 2026-12-01T21:11:41Z exit 0
+begin table-k-zero-crossing 2026-12-01T21:11:41Z: node verification/known-answer/main.ts table --in out/phase10-oracle-modes/k-zero-crossing --references evidence/phase10-known-answer-v1/rows --out out/phase10-oracle-modes/k-zero-crossing/table.json
+end table-k-zero-crossing 2026-12-01T21:11:41Z exit 0
+end 2026-12-01T21:11:41Z head f6842e57076587306425d3ae6f37ef4ea2f3019d clean-lines 0 wp3-code-diff-from-8aa9d7a-lines 0 node-processes 4

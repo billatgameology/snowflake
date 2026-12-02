@@ -1,0 +1,64 @@
+{
+ "schema": "phase10-oracle-modes-roster-v1",
+ "label": "numerics verification and development evidence",
+ "set": "iv",
+ "command": "node verification/oracle-modes/run-roster.ts --set iv --inputs out/phase10-oracle-modes/inputs --out out/phase10-oracle-modes/runs --concurrency 6",
+ "node": "v24.13.1",
+ "concurrencyLimit": 6,
+ "peakConcurrency": 6,
+ "startedAt": "2026-12-01T21:11:57.362Z",
+ "finishedAt": "2026-12-01T21:12:23.673Z",
+ "wallSeconds": 26.311,
+ "runs": [
+  {
+   "id": "iv-s16-off",
+   "startedAt": "2026-12-01T21:11:57.363Z",
+   "runningAtStart": 1,
+   "finishedAt": "2026-12-01T21:11:59.146Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "iv-s16-on",
+   "startedAt": "2026-12-01T21:11:57.369Z",
+   "runningAtStart": 2,
+   "finishedAt": "2026-12-01T21:12:19.599Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "iv-s12-off",
+   "startedAt": "2026-12-01T21:11:57.373Z",
+   "runningAtStart": 3,
+   "finishedAt": "2026-12-01T21:11:58.820Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "iv-s12-on",
+   "startedAt": "2026-12-01T21:11:57.377Z",
+   "runningAtStart": 4,
+   "finishedAt": "2026-12-01T21:12:23.673Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "iv-s6-off",
+   "startedAt": "2026-12-01T21:11:57.381Z",
+   "runningAtStart": 5,
+   "finishedAt": "2026-12-01T21:11:59.365Z",
+   "exit": 0,
+   "signal": null
+  },
+  {
+   "id": "iv-s6-on",
+   "startedAt": "2026-12-01T21:11:57.386Z",
+   "runningAtStart": 6,
+   "finishedAt": "2026-12-01T21:12:18.977Z",
+   "exit": 0,
+   "signal": null
+  }
+ ],
+ "failed": [],
+ "skipped": []
+}

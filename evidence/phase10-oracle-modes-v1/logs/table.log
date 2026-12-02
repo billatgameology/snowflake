@@ -1,0 +1,8 @@
+table: (i) at N 10 passed; (ii) passed, G3 6.464029465563995 (from 3 to under 10: WP8 stays closed unless the maker opens it); (iii) c00625 not matched; (iv) passed
+  F7: hit (plain over accelerated sweeps 17.09201954397394)
+  F30: hit (6 of 6 cases pass)
+  F31: miss (union completed by post-switch group 11; exactly the union: false; unexcused order violations: 0)
+  F32: hit (largest field difference 5.29980104073402e-10)
+  F33: hit (3 of 3 complete both relaxations and updates with every check passing)
+  F37: hit (plain over accelerated relaxation wall time 6.464029465563995)
+  F38: miss (12 cells of the run's groups are not attached by the archive through cycle 952)

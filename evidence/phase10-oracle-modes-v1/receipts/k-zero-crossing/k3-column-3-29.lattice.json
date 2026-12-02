@@ -1,0 +1,119 @@
+{
+ "schema": "phase10-known-answer-lattice-v1",
+ "label": "numerics verification",
+ "claimBoundary": "Numerics verification of the vapor solve with test hooks. Not evidence about attachment kinetics, morphology or agreement with measurement, and no credit toward the static check the August package refused (decision 0063 item 4).",
+ "id": "k3-column-3-29",
+ "case": {
+  "family": "K3",
+  "shape": {
+   "kind": "hexPrism",
+   "hexRadiusCells": 3,
+   "layers": 29
+  },
+  "alphaHKConstant": 1,
+  "pressurePa": 10132500,
+  "perfectAbsorber": true,
+  "id": "k3-column-3-29",
+  "domainHalfExtent": 28,
+  "marked": false,
+  "k4Of": null,
+  "description": "hexagonal column, hex radius 3 cells, 29 layers"
+ },
+ "testMode": true,
+ "hooks": [
+  "testAlphaOverride"
+ ],
+ "conditions": {
+  "surfacePolicy": "aggregate-hv-g1h1-v6",
+  "domain": "hexPrism",
+  "farField": "dirichlet",
+  "tempC": -15,
+  "sigmaInfinity": 0.01,
+  "dxUm": 0.35,
+  "relaxTol": 1e-9,
+  "divTol": 1e-7,
+  "rngSeed": 1,
+  "noiseEpsilon": 0
+ },
+ "solver": {
+  "surfacePolicy": "aggregate-hv-g1h1-v6",
+  "domain": "hexPrism",
+  "farField": "dirichlet",
+  "dims": {
+   "nx": 57,
+   "ny": 57,
+   "nz": 57
+  },
+  "center": [
+   28,
+   28,
+   28
+  ],
+  "hexRadius": 28,
+  "zHalfExtent": 28,
+  "activeCells": 138909,
+  "shellCells": 14114,
+  "dxM": 3.5e-7,
+  "x0M": 1.4544635808573214e-9,
+  "vKinMS": 0.0002074238162479466,
+  "pressurePa": 10132500,
+  "sigmaInfinity": 0.01
+ },
+ "relaxation": {
+  "converged": true,
+  "totalSweeps": 3593,
+  "calls": 2,
+  "chunkSweeps": 2000,
+  "lastReport": {
+   "sweeps": 1593,
+   "residual": 6.656142650940389e-11,
+   "converged": true,
+   "divergenceResidual": 9.983659901035055e-8,
+   "shellClampDiagnostic": 0.3545790037387393,
+   "surfaceExchangeDiagnostic": 0.35457903913863953,
+   "smootherDriftDiagnostic": -6.509734157972291e-14,
+   "minLocalSurfaceExchangeDiagnostic": 0.00029049277470812474
+  }
+ },
+ "totals": {
+  "transportPerSweep": 0.3545790391024558,
+  "reportedExchangePerSweep": 0.35457903913863953,
+  "exchangeRelativeDifference": 1.0204698724625e-10,
+  "shellInjectionPerSweep": 0.3545790037387393,
+  "smootherDriftPerSweep": -6.509734157972291e-14,
+  "divergenceRecomputed": 9.983659901035055e-8,
+  "alphaHKSigmaSum": 0.004594536107841435,
+  "meanBoundarySigma": 0.000005966930010183682,
+  "minBoundarySigma": 0.0000042224338343090486,
+  "maxBoundarySigma": 0.000011020164517530351,
+  "cellOverKineticLength": 240.63854510107114,
+  "transportCapacitanceCells": 11.40356408147118,
+  "growthCapacitanceCells": 7.619520288508402,
+  "growthOverTransport": 0.6681700768349086,
+  "transportVolumeRateM3PerS": 1.5131430492492487e-19,
+  "growthVolumeRateM3PerS": 1.0110369074790783e-19,
+  "attachedSites": 1073,
+  "boundaryCells": 770,
+  "overrideBypassedCells": 0,
+  "boundaryCensus": {
+   "2,0": 522,
+   "1,0": 174,
+   "0,1": 74
+  },
+  "boundaryRadius": {
+   "mean": 9.090076424047682,
+   "min": 3.4641016151377544,
+   "max": 15.297058540778355
+  }
+ },
+ "run": {
+  "command": "node verification/known-answer/main.ts lattice k3-column-3-29 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+  "node": "v24.13.1",
+  "startedAt": "2026-12-01T20:33:17.456Z",
+  "finishedAt": "2026-12-01T20:33:26.318Z",
+  "wallSeconds": 8.861,
+  "resumedAtSweeps": [],
+  "boundaryZeroCrossing": "complete",
+  "zeroCrossingCompletions": 0
+ }
+}

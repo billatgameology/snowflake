@@ -1,0 +1,56 @@
+{
+ "schema": "phase10-oracle-modes-mutant-v1",
+ "label": "numerics verification and development evidence",
+ "definition": {
+  "name": "step-x1p1",
+  "test": "i",
+  "substitutedIn": "all six (i) cases, in place of each case's event run",
+  "description": "the event step's factor (1 + 4·Number.EPSILON) becomes 1.1·(1 + 4·Number.EPSILON), before the guards, the fill and the landing logic",
+  "acting": "at least one completion clips more than 8·Number.EPSILON",
+  "replacements": [
+   {
+    "file": "lk-solver.ts",
+    "search": "const step = (1 + 4 * Number.EPSILON) * smallestQuotient;",
+    "replace": "const step = 1.1 * (1 + 4 * Number.EPSILON) * smallestQuotient;"
+   }
+  ]
+ },
+ "name": "step-x1p1",
+ "files": [
+  {
+   "path": "solver-cpu/src/gg-plus-solver.ts",
+   "sha256Before": "e1d2a013a6b21312d5e258f39ce5abd5afd32916f27ba2f1049f272dc00d96fd",
+   "sha256After": "e1d2a013a6b21312d5e258f39ce5abd5afd32916f27ba2f1049f272dc00d96fd"
+  },
+  {
+   "path": "solver-cpu/src/gg-solver.ts",
+   "sha256Before": "11e8b128ce0bdbe41bf564b4c92a619bc1fab06e87ac30f74f93cb67b36fdef4",
+   "sha256After": "11e8b128ce0bdbe41bf564b4c92a619bc1fab06e87ac30f74f93cb67b36fdef4"
+  },
+  {
+   "path": "solver-cpu/src/index.ts",
+   "sha256Before": "e4d466b7310f45ef635264d8872758058ad12c42cc81732259ea9484d25d23f3",
+   "sha256After": "e4d466b7310f45ef635264d8872758058ad12c42cc81732259ea9484d25d23f3"
+  },
+  {
+   "path": "solver-cpu/src/lk-facet-dips.ts",
+   "sha256Before": "4f56ad914bcaa7d0277e1f50b7d943a34596280719dce5ba049bbc39dc76aea3",
+   "sha256After": "4f56ad914bcaa7d0277e1f50b7d943a34596280719dce5ba049bbc39dc76aea3"
+  },
+  {
+   "path": "solver-cpu/src/lk-solver.ts",
+   "sha256Before": "a078ade518e0df816f6c28210ad30edf59b871e444e51dc6cf01ac45556f4a82",
+   "sha256After": "9dc384757136c5bd9902bc5ddb5ce43b2d4a8fb06affed3784129bd86eac014b"
+  },
+  {
+   "path": "solver-cpu/src/operator.ts",
+   "sha256Before": "22804c88da6d54500d7c38787f6754e82a2aab7eedeedd1bf4a832652f88aa37",
+   "sha256After": "22804c88da6d54500d7c38787f6754e82a2aab7eedeedd1bf4a832652f88aa37"
+  },
+  {
+   "path": "solver-cpu/src/spherical-reference.ts",
+   "sha256Before": "4ac3d9ee17430056702f85581d040d1378753c2592b7bfdeff7e074fc5f29481",
+   "sha256After": "4ac3d9ee17430056702f85581d040d1378753c2592b7bfdeff7e074fc5f29481"
+  }
+ ]
+}

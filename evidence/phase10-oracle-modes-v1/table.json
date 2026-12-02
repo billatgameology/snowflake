@@ -1,0 +1,2474 @@
+{
+ "schema": "phase10-oracle-modes-table-v1",
+ "label": "numerics verification and development evidence",
+ "claimBoundary": "Numerics verification and development evidence for decision 0065's opt-in modes under the WP3 protocol. No validation, habit or gate claim and no default change (decision 0065 item 6); G2 has not passed, so G3's ratio opens nothing.",
+ "inputs": {
+  "passed": true,
+  "problems": []
+ },
+ "construction": {
+  "run": "construction-c00625",
+  "through": 165,
+  "cycles": 165,
+  "differingCycles": 0,
+  "examples": [],
+  "passed": true,
+  "problems": []
+ },
+ "testI": {
+  "n": 10,
+  "cases": [
+   {
+    "policy": "v6",
+    "caseTag": "d5",
+    "eventRun": "i-v6-d5-event",
+    "n": 10,
+    "groupTimes": [
+     4.446855238929908,
+     6.041550761745063,
+     9.235019006057954,
+     9.770865566794535,
+     11.398444726052448,
+     14.86396701711219,
+     15.361387041934572,
+     17.01043534847699,
+     20.188423797657165,
+     20.330325897847583
+    ],
+    "cells": 90,
+    "differences": {
+     "c0p1": 1.3145393571349366,
+     "c0p05": 0.322024139044359,
+     "c0p025": 0.21289516302644884,
+     "c0p0125": 0.19209014846242312
+    },
+    "unattached": {
+     "c0p1": [],
+     "c0p05": [],
+     "c0p025": [],
+     "c0p0125": []
+    },
+    "fourfoldRatio": 6.84334604172628,
+    "halvingRatios": [
+     4.082114344086044,
+     1.5125949057111863,
+     1.1083085974505122
+    ],
+    "order": {
+     "pairs": 3600,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "monopole": null,
+    "absentDefaults": [],
+    "problems": [],
+    "passed": true
+   },
+   {
+    "policy": "v6",
+    "caseTag": "d15",
+    "eventRun": "i-v6-d15-event",
+    "n": 10,
+    "groupTimes": [
+     137378.52656428353,
+     137378.52665395054,
+     137378.52705584335,
+     274754.79370484606,
+     274754.7937954276,
+     274754.79420419974,
+     412129.9852589023,
+     412129.9853497138,
+     412129.9857607928,
+     549504.4985606249
+    ],
+    "cells": 126,
+    "differences": {
+     "c0p1": 54950.44860828295,
+     "c0p05": 1.167045259848237,
+     "c0p025": 0.5829560437705368,
+     "c0p0125": 6868.805083531188
+    },
+    "unattached": {
+     "c0p1": [],
+     "c0p05": [],
+     "c0p025": [],
+     "c0p0125": []
+    },
+    "fourfoldRatio": 8.000001155955564,
+    "halvingRatios": [
+     47085.10500734884,
+     2.001943838337852,
+     0.00008487008099389022
+    ],
+    "order": {
+     "pairs": 7140,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "monopole": null,
+    "absentDefaults": [],
+    "problems": [],
+    "passed": true
+   },
+   {
+    "policy": "v6",
+    "caseTag": "m15",
+    "eventRun": "i-v6-m15-event",
+    "n": 10,
+    "groupTimes": [
+     137380.76989766225,
+     137380.7699891674,
+     137380.7703939131,
+     274759.2305859934,
+     274759.23067843955,
+     274759.2310901045,
+     412136.63729802996,
+     412136.637390713,
+     412136.63780468825,
+     549513.3865318192
+    ],
+    "cells": 126,
+    "differences": {
+     "c0p1": 54951.3500593229,
+     "c0p05": 676.0670355297625,
+     "c0p025": 338.1441824014764,
+     "c0p0125": 6869.112420295947
+    },
+    "unattached": {
+     "c0p1": [],
+     "c0p05": [],
+     "c0p025": [],
+     "c0p0125": []
+    },
+    "fourfoldRatio": 7.999774453677581,
+    "halvingRatios": [
+     81.28091915657937,
+     1.9993454588760968,
+     0.04922676493143024
+    ],
+    "order": {
+     "pairs": 7140,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "monopole": {
+     "tolerance": 2e-9,
+     "secantB": 0.020810181550813045,
+     "topologyPosition": 13,
+     "topologySize": 133,
+     "defaultUpdatesThere": 81,
+     "lastShellTargetDifference": 9.73856017529029e-11,
+     "passed": true,
+     "reason": "fields agree within 1e-6 of sigmaInfinity",
+     "maxFieldDifference": 9.738394379094073e-11
+    },
+    "absentDefaults": [],
+    "problems": [],
+    "passed": true
+   },
+   {
+    "policy": "v7",
+    "caseTag": "d5",
+    "eventRun": "i-v7-d5-event",
+    "n": 10,
+    "groupTimes": [
+     2.392757534708998,
+     3.1843121451559258,
+     5.053698847119864,
+     5.27321353985124,
+     6.073536220618935,
+     8.059272513506683,
+     8.264708295550994,
+     9.071990492062211,
+     10.970652755420907,
+     11.018404468223334
+    ],
+    "cells": 90,
+    "differences": {
+     "c0p1": 0.8569145235354707,
+     "c0p05": 0.22305301538203537,
+     "c0p025": 0.11099002579917538,
+     "c0p0125": 0.09172016601877608
+    },
+    "unattached": {
+     "c0p1": [],
+     "c0p05": [],
+     "c0p025": [],
+     "c0p0125": []
+    },
+    "fourfoldRatio": 9.342705761784723,
+    "halvingRatios": [
+     3.841752697527022,
+     2.0096672090663894,
+     1.2100940351160567
+    ],
+    "order": {
+     "pairs": 3600,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "monopole": null,
+    "absentDefaults": [],
+    "problems": [],
+    "passed": true
+   },
+   {
+    "policy": "v7",
+    "caseTag": "d15",
+    "eventRun": "i-v7-d15-event",
+    "n": 10,
+    "groupTimes": [
+     137348.35781347117,
+     137348.35787033002,
+     137348.35806087308,
+     274694.66176528856,
+     274694.66182128916,
+     274694.6620152629,
+     412039.92926934775,
+     412039.92932485783,
+     412039.9295197947,
+     549384.564763826
+    ],
+    "cells": 126,
+    "differences": {
+     "c0p1": 54938.45569818502,
+     "c0p05": 0.9029749658657238,
+     "c0p025": 0.4511343977646902,
+     "c0p0125": 6867.306343322038
+    },
+    "unattached": {
+     "c0p1": [],
+     "c0p05": [],
+     "c0p025": [],
+     "c0p0125": []
+    },
+    "fourfoldRatio": 8.000000721040896,
+    "halvingRatios": [
+     60841.61552088322,
+     2.0015653214204954,
+     0.00006569306438519173
+    ],
+    "order": {
+     "pairs": 7140,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "monopole": null,
+    "absentDefaults": [],
+    "problems": [],
+    "passed": true
+   },
+   {
+    "policy": "v7",
+    "caseTag": "m15",
+    "eventRun": "i-v7-m15-event",
+    "n": 10,
+    "groupTimes": [
+     137350.60537865988,
+     137350.6054373045,
+     137350.60563049704,
+     274699.1024098783,
+     274699.1024676837,
+     274699.10266436334,
+     412046.5888565517,
+     412046.58891387377,
+     412046.5891115308,
+     549393.4683654796
+    ],
+    "cells": 126,
+    "differences": {
+     "c0p1": 54939.38897451805,
+     "c0p05": 757.2654228444444,
+     "c0p025": 378.75808552477974,
+     "c0p0125": 6867.643026441219
+    },
+    "unattached": {
+     "c0p1": [],
+     "c0p05": [],
+     "c0p025": [],
+     "c0p0125": []
+    },
+    "fourfoldRatio": 7.99974441930005,
+    "halvingRatios": [
+     72.5497128446119,
+     1.9993379726672562,
+     0.055151102651450776
+    ],
+    "order": {
+     "pairs": 7140,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "monopole": {
+     "tolerance": 2e-9,
+     "secantB": 0.03304887751778485,
+     "topologyPosition": 13,
+     "topologySize": 133,
+     "defaultUpdatesThere": 81,
+     "lastShellTargetDifference": 1.1025187273555614e-10,
+     "passed": true,
+     "reason": "fields agree within 1e-6 of sigmaInfinity",
+     "maxFieldDifference": 1.1024997755015864e-10
+    },
+    "absentDefaults": [],
+    "problems": [],
+    "passed": true
+   }
+  ],
+  "passed": true
+ },
+ "testII": {
+  "rows": [
+   {
+    "row": "c025",
+    "plainRun": "ii-c025-plain",
+    "acceleratedRun": "ii-c025-accelerated",
+    "window": {
+     "from": 219,
+     "through": 241
+    },
+    "windowProblems": [],
+    "reproduction": {
+     "cycles": 23,
+     "differingCycles": 0,
+     "examples": [],
+     "passed": true
+    },
+    "fields": {
+     "comparedUpdates": 23,
+     "skippedUpdates": 0,
+     "maxDifference": 5.29980104073402e-10,
+     "failingTicks": [],
+     "shortfalls": [],
+     "passed": true
+    },
+    "order": {
+     "missing": [],
+     "oppositePairs": 0,
+     "excusedPairs": 0,
+     "unexcusedPairs": 0,
+     "passed": true
+    },
+    "convergence": [],
+    "plain": {
+     "relaxations": 23,
+     "wallMilliseconds": 101188.14779999999,
+     "sweeps": 42982,
+     "extrapolations": 0,
+     "extrapolationMilliseconds": 0
+    },
+    "accelerated": {
+     "relaxations": 23,
+     "wallMilliseconds": 15465.148199999998,
+     "sweeps": 2439,
+     "extrapolations": 2398,
+     "extrapolationMilliseconds": 8673.448699999983
+    },
+    "problems": [],
+    "passed": true
+   },
+   {
+    "row": "c0125",
+    "plainRun": "ii-c0125-plain",
+    "acceleratedRun": "ii-c0125-accelerated",
+    "window": {
+     "from": 435,
+     "through": 482
+    },
+    "windowProblems": [],
+    "reproduction": {
+     "cycles": 48,
+     "differingCycles": 0,
+     "examples": [],
+     "passed": true
+    },
+    "fields": {
+     "comparedUpdates": 48,
+     "skippedUpdates": 0,
+     "maxDifference": 3.5544436664813883e-10,
+     "failingTicks": [],
+     "shortfalls": [],
+     "passed": true
+    },
+    "order": {
+     "missing": [],
+     "oppositePairs": 0,
+     "excusedPairs": 0,
+     "unexcusedPairs": 0,
+     "passed": true
+    },
+    "convergence": [],
+    "plain": {
+     "relaxations": 48,
+     "wallMilliseconds": 60956.60089999999,
+     "sweeps": 25472,
+     "extrapolations": 0,
+     "extrapolationMilliseconds": 0
+    },
+    "accelerated": {
+     "relaxations": 48,
+     "wallMilliseconds": 9234.1721,
+     "sweeps": 1440,
+     "extrapolations": 1380,
+     "extrapolationMilliseconds": 5213.545999999993
+    },
+    "problems": [],
+    "passed": true
+   },
+   {
+    "row": "c00625",
+    "plainRun": "ii-c00625-plain",
+    "acceleratedRun": "ii-c00625-accelerated",
+    "window": {
+     "from": 869,
+     "through": 954
+    },
+    "windowProblems": [],
+    "reproduction": {
+     "cycles": 86,
+     "differingCycles": 0,
+     "examples": [],
+     "passed": true
+    },
+    "fields": {
+     "comparedUpdates": 86,
+     "skippedUpdates": 0,
+     "maxDifference": 2.8843192070859835e-10,
+     "failingTicks": [],
+     "shortfalls": [],
+     "passed": true
+    },
+    "order": {
+     "missing": [],
+     "oppositePairs": 0,
+     "excusedPairs": 0,
+     "unexcusedPairs": 0,
+     "passed": true
+    },
+    "convergence": [],
+    "plain": {
+     "relaxations": 86,
+     "wallMilliseconds": 39968.0373,
+     "sweeps": 15502,
+     "extrapolations": 0,
+     "extrapolationMilliseconds": 0
+    },
+    "accelerated": {
+     "relaxations": 86,
+     "wallMilliseconds": 6567.985499999999,
+     "sweeps": 1033,
+     "extrapolations": 944,
+     "extrapolationMilliseconds": 3873.126199999995
+    },
+    "problems": [],
+    "passed": true
+   }
+  ],
+  "passed": true,
+  "g3": {
+   "computed": true,
+   "plain": {
+    "relaxations": 157,
+    "wallMilliseconds": 202112.786,
+    "sweeps": 83956,
+    "extrapolations": 0,
+    "extrapolationMilliseconds": 0
+   },
+   "accelerated": {
+    "relaxations": 157,
+    "wallMilliseconds": 31267.3058,
+    "sweeps": 4912,
+    "extrapolations": 4722,
+    "extrapolationMilliseconds": 17760.120899999973
+   },
+   "wallRatio": 6.464029465563995,
+   "sweepRatio": 17.09201954397394,
+   "loadCheckRatio": 6.83157336488381,
+   "reading": "from 3 to under 10: WP8 stays closed unless the maker opens it"
+  }
+ },
+ "testIII": {
+  "evaluated": true,
+  "reason": null,
+  "rows": [
+   {
+    "run": "iii-c025",
+    "row": "c025",
+    "postSwitchGroups": 11,
+    "cells": 216,
+    "largestTimeDifference": 0.0839582723054848,
+    "largestTimeDifferenceCell": 141214,
+    "missing": [],
+    "order": {
+     "pairs": 21636,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "problems": [],
+    "passed": true
+   },
+   {
+    "run": "iii-c0125",
+    "row": "c0125",
+    "postSwitchGroups": 11,
+    "cells": 216,
+    "largestTimeDifference": 0.038022481128968444,
+    "largestTimeDifferenceCell": 141152,
+    "missing": [
+     120736,
+     120738,
+     120862,
+     120866,
+     120990,
+     120992,
+     145312,
+     145314,
+     145438,
+     145442,
+     145566,
+     145568
+    ],
+    "order": {
+     "pairs": 19188,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "problems": [
+     "12 cells of the run's groups are not attached by the archive through cycle 479"
+    ],
+    "passed": false
+   },
+   {
+    "run": "iii-c00625",
+    "row": "c00625",
+    "postSwitchGroups": 11,
+    "cells": 216,
+    "largestTimeDifference": 0.01612679590639665,
+    "largestTimeDifferenceCell": 141152,
+    "missing": [
+     120736,
+     120738,
+     120862,
+     120866,
+     120990,
+     120992,
+     145312,
+     145314,
+     145438,
+     145442,
+     145566,
+     145568
+    ],
+    "order": {
+     "pairs": 19188,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "problems": [
+     "12 cells of the run's groups are not attached by the archive through cycle 952"
+    ],
+    "passed": false
+   }
+  ],
+  "reported": [
+   {
+    "run": "iii-4p375",
+    "row": "c025",
+    "postSwitchGroups": 11,
+    "cells": 216,
+    "largestTimeDifference": 0.08768833921278762,
+    "largestTimeDifferenceCell": 141214,
+    "missing": [],
+    "order": {
+     "pairs": 21636,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "problems": [],
+    "passed": true
+   },
+   {
+    "run": "iii-4p375",
+    "row": "c0125",
+    "postSwitchGroups": 11,
+    "cells": 216,
+    "largestTimeDifference": 0.038755108032748176,
+    "largestTimeDifferenceCell": 141152,
+    "missing": [
+     120736,
+     120738,
+     120862,
+     120866,
+     120990,
+     120992,
+     145312,
+     145314,
+     145438,
+     145442,
+     145566,
+     145568
+    ],
+    "order": {
+     "pairs": 19188,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "problems": [
+     "12 cells of the run's groups are not attached by the archive through cycle 479"
+    ],
+    "passed": false
+   },
+   {
+    "run": "iii-4p375",
+    "row": "c00625",
+    "postSwitchGroups": 11,
+    "cells": 216,
+    "largestTimeDifference": 0.017082384675943807,
+    "largestTimeDifferenceCell": 141152,
+    "missing": [
+     120736,
+     120738,
+     120862,
+     120866,
+     120990,
+     120992,
+     145312,
+     145314,
+     145438,
+     145442,
+     145566,
+     145568
+    ],
+    "order": {
+     "pairs": 19188,
+     "violations": 0,
+     "excused": 0,
+     "unexcused": 0,
+     "examples": []
+    },
+    "problems": [
+     "12 cells of the run's groups are not attached by the archive through cycle 952"
+    ],
+    "passed": false
+   }
+  ],
+  "c00625Passed": false,
+  "f31": {
+   "mark": {
+    "id": "F31",
+    "statement": "In (iii) the exact-4.375 s event-stepping run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth",
+    "outcome": "miss",
+    "detail": "union completed by post-switch group 11; exactly the union: false; unexcused order violations: 0"
+   },
+   "completingGroup": 11,
+   "exactUnion": false,
+   "order": {
+    "pairs": 9108,
+    "violations": 0,
+    "excused": 0,
+    "unexcused": 0,
+    "examples": []
+   },
+   "literal": {
+    "firstNineEqualTheNineBatches": true,
+    "tenthEqualsLateral24": false,
+    "groups": [
+     {
+      "size": 6,
+      "time": 4.566118843555189
+     },
+     {
+      "size": 24,
+      "time": 5.257962611593908
+     },
+     {
+      "size": 12,
+      "time": 5.321145606680634
+     },
+     {
+      "size": 12,
+      "time": 6.446842091126863
+     },
+     {
+      "size": 6,
+      "time": 7.122923396233663
+     },
+     {
+      "size": 12,
+      "time": 7.3574841851419555
+     },
+     {
+      "size": 12,
+      "time": 7.4888879947415905
+     },
+     {
+      "size": 12,
+      "time": 7.866469573566581
+     },
+     {
+      "size": 24,
+      "time": 7.9394593847409265
+     },
+     {
+      "size": 12,
+      "time": 8.638442715637394
+     },
+     {
+      "size": 24,
+      "time": 8.666774289913162
+     }
+    ]
+   }
+  }
+ },
+ "testIV": {
+  "rows": [
+   {
+    "row": "ex18-hil-a-t4p5-f0p05-pdouble-r2-h1-w3-s16",
+    "offThrows": true,
+    "offError": "aggregate boundary solve did not converge (cell 141280: sigma_b 1e-323 vs iterate 0)",
+    "onCompleted": true,
+    "cycleChecks": [
+     {
+      "tick": 622,
+      "criteriaMet": true,
+      "symmetryError": 0,
+      "attachedBatchD6h": true,
+      "fieldOrbitBreaks": 0,
+      "ledgerRelativeDifference": 1.479489872874567e-12,
+      "completionsFinalSweep": 0,
+      "completionsAllSweeps": 12
+     },
+     {
+      "tick": 623,
+      "criteriaMet": true,
+      "symmetryError": 0,
+      "attachedBatchD6h": true,
+      "fieldOrbitBreaks": 0,
+      "ledgerRelativeDifference": 5.901373759567054e-13,
+      "completionsFinalSweep": 0,
+      "completionsAllSweeps": 0
+     }
+    ],
+    "failingCellPair": {
+     "alphaHKBoundary": 0,
+     "sigmaBoundary": 0,
+     "sigmaOpp": 0
+    },
+    "problems": [],
+    "passed": true
+   },
+   {
+    "row": "ex18-hil-a-t5-f0p05-pdouble-r2-h1-w3-s12",
+    "offThrows": true,
+    "offError": "aggregate boundary solve did not converge (cell 137184: sigma_b 1e-323 vs iterate 0)",
+    "onCompleted": true,
+    "cycleChecks": [
+     {
+      "tick": 653,
+      "criteriaMet": true,
+      "symmetryError": 0,
+      "attachedBatchD6h": true,
+      "fieldOrbitBreaks": 0,
+      "ledgerRelativeDifference": 3.681689907483881e-13,
+      "completionsFinalSweep": 0,
+      "completionsAllSweeps": 12
+     },
+     {
+      "tick": 654,
+      "criteriaMet": true,
+      "symmetryError": 0,
+      "attachedBatchD6h": true,
+      "fieldOrbitBreaks": 0,
+      "ledgerRelativeDifference": 2.365045631961222e-13,
+      "completionsFinalSweep": 0,
+      "completionsAllSweeps": 0
+     }
+    ],
+    "failingCellPair": {
+     "alphaHKBoundary": 0,
+     "sigmaBoundary": 0,
+     "sigmaOpp": 0
+    },
+    "problems": [],
+    "passed": true
+   },
+   {
+    "row": "ex18-hil-a-t5-f0p1-pdouble-r2-h1-w3-s6",
+    "offThrows": true,
+    "offError": "aggregate boundary solve did not converge (cell 137184: sigma_b 1e-323 vs iterate 0)",
+    "onCompleted": true,
+    "cycleChecks": [
+     {
+      "tick": 1276,
+      "criteriaMet": true,
+      "symmetryError": 0,
+      "attachedBatchD6h": true,
+      "fieldOrbitBreaks": 0,
+      "ledgerRelativeDifference": 9.782386071949483e-14,
+      "completionsFinalSweep": 0,
+      "completionsAllSweeps": 36
+     },
+     {
+      "tick": 1277,
+      "criteriaMet": true,
+      "symmetryError": 0,
+      "attachedBatchD6h": true,
+      "fieldOrbitBreaks": 0,
+      "ledgerRelativeDifference": 3.0632464457961513e-12,
+      "completionsFinalSweep": 0,
+      "completionsAllSweeps": 0
+     }
+    ],
+    "failingCellPair": {
+     "alphaHKBoundary": 0,
+     "sigmaBoundary": 0,
+     "sigmaOpp": 0
+    },
+    "problems": [],
+    "passed": true
+   }
+  ],
+  "knownAnswer": {
+   "rows": 34,
+   "missing": [],
+   "differingRows": [],
+   "listedRunBlocks": [
+    {
+     "id": "k1-ball12-a0p01-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball12-a0p01-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:10:47.534Z",
+      "finishedAt": "2026-12-01T20:20:39.870Z",
+      "wallSeconds": 592.336,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball12-a0p01",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball12-a0p01 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:30:39.634Z",
+      "finishedAt": "2026-12-01T20:31:53.897Z",
+      "wallSeconds": 74.262,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball12-a0p1-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball12-a0p1-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:10:47.521Z",
+      "finishedAt": "2026-12-01T20:18:57.145Z",
+      "wallSeconds": 489.624,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball12-a0p1",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball12-a0p1 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:30:16.643Z",
+      "finishedAt": "2026-12-01T20:31:14.307Z",
+      "wallSeconds": 57.663,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball12-a1-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball12-a1-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:10:47.517Z",
+      "finishedAt": "2026-12-01T20:18:17.438Z",
+      "wallSeconds": 449.921,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball12-a1",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball12-a1 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:29:49.109Z",
+      "finishedAt": "2026-12-01T20:30:39.475Z",
+      "wallSeconds": 50.365,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball24-a0p01-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball24-a0p01-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:10:47.540Z",
+      "finishedAt": "2026-12-01T21:11:41.641Z",
+      "wallSeconds": 3654.101,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball24-a0p01",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball24-a0p01 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:20:40.057Z",
+      "finishedAt": "2026-12-01T20:28:14.306Z",
+      "wallSeconds": 454.249,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball24-a0p1-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball24-a0p1-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:10:47.539Z",
+      "finishedAt": "2026-12-01T21:00:31.972Z",
+      "wallSeconds": 2984.433,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball24-a0p1",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball24-a0p1 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:18:57.334Z",
+      "finishedAt": "2026-12-01T20:24:34.101Z",
+      "wallSeconds": 336.767,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball24-a1-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball24-a1-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:10:47.524Z",
+      "finishedAt": "2026-12-01T20:57:32.655Z",
+      "wallSeconds": 2805.131,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball24-a1",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball24-a1 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:18:17.613Z",
+      "finishedAt": "2026-12-01T20:23:20.024Z",
+      "wallSeconds": 302.41,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball6-a0p01-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball6-a0p01-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:32:32.108Z",
+      "finishedAt": "2026-12-01T20:33:20.769Z",
+      "wallSeconds": 48.661,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball6-a0p01",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball6-a0p01 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:33:20.915Z",
+      "finishedAt": "2026-12-01T20:33:26.936Z",
+      "wallSeconds": 6.02,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball6-a0p1-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball6-a0p1-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:31:56.963Z",
+      "finishedAt": "2026-12-01T20:32:38.556Z",
+      "wallSeconds": 41.592,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball6-a0p1",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball6-a0p1 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:33:20.592Z",
+      "finishedAt": "2026-12-01T20:33:25.392Z",
+      "wallSeconds": 4.799,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball6-a1-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball6-a1-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:31:54.056Z",
+      "finishedAt": "2026-12-01T20:32:31.962Z",
+      "wallSeconds": 37.905,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1-ball6-a1",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1-ball6-a1 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:33:20.480Z",
+      "finishedAt": "2026-12-01T20:33:24.559Z",
+      "wallSeconds": 4.078,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1p-ball12",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1p-ball12 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:31:14.457Z",
+      "finishedAt": "2026-12-01T20:31:56.818Z",
+      "wallSeconds": 42.36,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1p-ball24",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1p-ball24 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:23:20.205Z",
+      "finishedAt": "2026-12-01T20:27:36.541Z",
+      "wallSeconds": 256.335,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k1p-ball6",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k1p-ball6 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:33:24.701Z",
+      "finishedAt": "2026-12-01T20:33:27.878Z",
+      "wallSeconds": 3.176,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k2-oblate-16-4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k2-oblate-16-4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:33:06.679Z",
+      "finishedAt": "2026-12-01T20:33:17.311Z",
+      "wallSeconds": 10.631,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k2-oblate-32-8",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k2-oblate-32-8 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:24:34.276Z",
+      "finishedAt": "2026-12-01T20:29:48.948Z",
+      "wallSeconds": 314.671,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k2-prolate-4-16",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k2-prolate-4-16 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:33:09.754Z",
+      "finishedAt": "2026-12-01T20:33:20.446Z",
+      "wallSeconds": 10.691,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k2-prolate-8-32",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k2-prolate-8-32 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:27:26.778Z",
+      "finishedAt": "2026-12-01T20:33:09.602Z",
+      "wallSeconds": 342.823,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k3-block-3-7",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k3-block-3-7 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:33:26.460Z",
+      "finishedAt": "2026-12-01T20:33:27.012Z",
+      "wallSeconds": 0.551,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k3-block-7-15-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k3-block-7-15-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:32:38.705Z",
+      "finishedAt": "2026-12-01T20:33:11.413Z",
+      "wallSeconds": 32.707,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k3-block-7-15",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k3-block-7-15 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:33:25.535Z",
+      "finishedAt": "2026-12-01T20:33:28.830Z",
+      "wallSeconds": 3.295,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k3-column-3-29",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k3-column-3-29 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:33:17.456Z",
+      "finishedAt": "2026-12-01T20:33:26.318Z",
+      "wallSeconds": 8.861,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k3-column-7-61-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k3-column-7-61-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:10:47.535Z",
+      "finishedAt": "2026-12-01T20:57:11.317Z",
+      "wallSeconds": 2783.782,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k3-column-7-61",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k3-column-7-61 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:27:36.715Z",
+      "finishedAt": "2026-12-01T20:33:06.506Z",
+      "wallSeconds": 329.791,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k3-plate-13-7",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k3-plate-13-7 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:33:11.564Z",
+      "finishedAt": "2026-12-01T20:33:20.332Z",
+      "wallSeconds": 8.767,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k3-plate-25-13-k4",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k3-plate-25-13-k4 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:10:47.522Z",
+      "finishedAt": "2026-12-01T20:27:26.599Z",
+      "wallSeconds": 999.076,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    },
+    {
+     "id": "k3-plate-25-13",
+     "run": {
+      "command": "node verification/known-answer/main.ts lattice k3-plate-25-13 --out out/phase10-oracle-modes/k-zero-crossing --zero-crossing complete",
+      "node": "v24.13.1",
+      "startedAt": "2026-12-01T20:28:14.468Z",
+      "finishedAt": "2026-12-01T20:30:16.486Z",
+      "wallSeconds": 122.018,
+      "resumedAtSweeps": [],
+      "boundaryZeroCrossing": "complete",
+      "zeroCrossingCompletions": 0
+     }
+    }
+   ],
+   "listedCalls": [],
+   "completions": [
+    {
+     "id": "k1-ball12-a0p01-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball12-a0p01",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball12-a0p1-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball12-a0p1",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball12-a1-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball12-a1",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball24-a0p01-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball24-a0p01",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball24-a0p1-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball24-a0p1",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball24-a1-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball24-a1",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball6-a0p01-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball6-a0p01",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball6-a0p1-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball6-a0p1",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball6-a1-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1-ball6-a1",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1p-ball12",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1p-ball24",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k1p-ball6",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k2-oblate-16-4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k2-oblate-32-8",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k2-prolate-4-16",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k2-prolate-8-32",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k3-block-3-7",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k3-block-7-15-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k3-block-7-15",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k3-column-3-29",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k3-column-7-61-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k3-column-7-61",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k3-plate-13-7",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k3-plate-25-13-k4",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    },
+    {
+     "id": "k3-plate-25-13",
+     "boundaryZeroCrossing": "complete",
+     "zeroCrossingCompletions": 0
+    }
+   ],
+   "tableDifferences": [],
+   "listedTableWallSeconds": [
+    {
+     "id": "k1-ball6-a1",
+     "rerun": 4.078,
+     "committed": 3.765
+    },
+    {
+     "id": "k1-ball6-a1-k4",
+     "rerun": 37.905,
+     "committed": 33.986
+    },
+    {
+     "id": "k1-ball6-a0p1",
+     "rerun": 4.799,
+     "committed": 4.637
+    },
+    {
+     "id": "k1-ball6-a0p1-k4",
+     "rerun": 41.592,
+     "committed": 37.954
+    },
+    {
+     "id": "k1-ball6-a0p01",
+     "rerun": 6.02,
+     "committed": 5.592
+    },
+    {
+     "id": "k1-ball6-a0p01-k4",
+     "rerun": 48.661,
+     "committed": 45.93
+    },
+    {
+     "id": "k1p-ball6",
+     "rerun": 3.176,
+     "committed": 3.325
+    },
+    {
+     "id": "k1-ball12-a1",
+     "rerun": 50.365,
+     "committed": 42.057
+    },
+    {
+     "id": "k1-ball12-a1-k4",
+     "rerun": 449.921,
+     "committed": 422.487
+    },
+    {
+     "id": "k1-ball12-a0p1",
+     "rerun": 57.663,
+     "committed": 53.568
+    },
+    {
+     "id": "k1-ball12-a0p1-k4",
+     "rerun": 489.624,
+     "committed": 458.851
+    },
+    {
+     "id": "k1-ball12-a0p01",
+     "rerun": 74.262,
+     "committed": 71.696
+    },
+    {
+     "id": "k1-ball12-a0p01-k4",
+     "rerun": 592.336,
+     "committed": 570.617
+    },
+    {
+     "id": "k1p-ball12",
+     "rerun": 42.36,
+     "committed": 37.019
+    },
+    {
+     "id": "k1-ball24-a1",
+     "rerun": 302.41,
+     "committed": 294.668
+    },
+    {
+     "id": "k1-ball24-a1-k4",
+     "rerun": 2805.131,
+     "committed": 2688.842
+    },
+    {
+     "id": "k1-ball24-a0p1",
+     "rerun": 336.767,
+     "committed": 327.295
+    },
+    {
+     "id": "k1-ball24-a0p1-k4",
+     "rerun": 2984.433,
+     "committed": 2867.269
+    },
+    {
+     "id": "k1-ball24-a0p01",
+     "rerun": 454.249,
+     "committed": 429.972
+    },
+    {
+     "id": "k1-ball24-a0p01-k4",
+     "rerun": 3654.101,
+     "committed": 3559.527
+    },
+    {
+     "id": "k1p-ball24",
+     "rerun": 256.335,
+     "committed": 239.905
+    },
+    {
+     "id": "k2-oblate-32-8",
+     "rerun": 314.671,
+     "committed": 297.268
+    },
+    {
+     "id": "k2-prolate-8-32",
+     "rerun": 342.823,
+     "committed": 313.659
+    },
+    {
+     "id": "k2-oblate-16-4",
+     "rerun": 10.631,
+     "committed": 9.431
+    },
+    {
+     "id": "k2-prolate-4-16",
+     "rerun": 10.691,
+     "committed": 9.343
+    },
+    {
+     "id": "k3-plate-25-13",
+     "rerun": 122.018,
+     "committed": 113.156
+    },
+    {
+     "id": "k3-plate-25-13-k4",
+     "rerun": 999.076,
+     "committed": 943.774
+    },
+    {
+     "id": "k3-block-7-15",
+     "rerun": 3.295,
+     "committed": 3.159
+    },
+    {
+     "id": "k3-block-7-15-k4",
+     "rerun": 32.707,
+     "committed": 29.889
+    },
+    {
+     "id": "k3-column-7-61",
+     "rerun": 329.791,
+     "committed": 312.011
+    },
+    {
+     "id": "k3-column-7-61-k4",
+     "rerun": 2783.782,
+     "committed": 2641.927
+    },
+    {
+     "id": "k3-plate-13-7",
+     "rerun": 8.767,
+     "committed": 7.958
+    },
+    {
+     "id": "k3-block-3-7",
+     "rerun": 0.551,
+     "committed": 0.579
+    },
+    {
+     "id": "k3-column-3-29",
+     "rerun": 8.861,
+     "committed": 9.006
+    }
+   ],
+   "passed": true
+  },
+  "passed": true
+ },
+ "mutations": [
+  {
+   "name": "step-x1p1",
+   "substitutedIn": "all six (i) cases, in place of each case's event run",
+   "perCase": [
+    {
+     "where": "v6 d5",
+     "run": "i-v6-d5-step1p1",
+     "label": "detected",
+     "detail": "D(0.1)/D(0.0125) is 0.1783469681113079, not at least 4"
+    },
+    {
+     "where": "v6 d15",
+     "run": "i-v6-d15-step1p1",
+     "label": "detected",
+     "detail": "i-v6-d15-c0p1 leaves 190 cells of the event groups unattached; i-v6-d15-c0p05 leaves 152 cells of the event groups unattached; i-v6-d15-c0p025 leaves 152 cells of the event groups unattached; i-v6-d15-c0p0125 leaves 190 cells of the event groups unattached; D(0.1)/D(0.0125) is null, not at least 4"
+    },
+    {
+     "where": "v6 m15",
+     "run": "i-v6-m15-step1p1",
+     "label": "detected",
+     "detail": "i-v6-m15-c0p1 leaves 190 cells of the event groups unattached; i-v6-m15-c0p05 leaves 178 cells of the event groups unattached; i-v6-m15-c0p025 leaves 178 cells of the event groups unattached; i-v6-m15-c0p0125 leaves 190 cells of the event groups unattached; D(0.1)/D(0.0125) is null, not at least 4"
+    },
+    {
+     "where": "v7 d5",
+     "run": "i-v7-d5-step1p1",
+     "label": "detected",
+     "detail": "D(0.1)/D(0.0125) is 0.2414227539136793, not at least 4"
+    },
+    {
+     "where": "v7 d15",
+     "run": "i-v7-d15-step1p1",
+     "label": "detected",
+     "detail": "i-v7-d15-c0p1 leaves 190 cells of the event groups unattached; i-v7-d15-c0p05 leaves 152 cells of the event groups unattached; i-v7-d15-c0p025 leaves 152 cells of the event groups unattached; i-v7-d15-c0p0125 leaves 190 cells of the event groups unattached; D(0.1)/D(0.0125) is null, not at least 4"
+    },
+    {
+     "where": "v7 m15",
+     "run": "i-v7-m15-step1p1",
+     "label": "detected",
+     "detail": "i-v7-m15-c0p1 leaves 190 cells of the event groups unattached; i-v7-m15-c0p05 leaves 178 cells of the event groups unattached; i-v7-m15-c0p025 leaves 178 cells of the event groups unattached; i-v7-m15-c0p0125 leaves 190 cells of the event groups unattached; D(0.1)/D(0.0125) is null, not at least 4"
+    }
+   ],
+   "testFailsAsWhole": true,
+   "meetsRecord": true
+  },
+  {
+   "name": "far-field-off",
+   "substitutedIn": "both m15 cases, in place of each case's event run",
+   "perCase": [
+    {
+     "where": "v6 m15",
+     "run": "i-v6-m15-farfield-off",
+     "label": "detected",
+     "detail": "monopole clause: fields differ beyond 1e-6 of sigmaInfinity"
+    },
+    {
+     "where": "v7 m15",
+     "run": "i-v7-m15-farfield-off",
+     "label": "detected",
+     "detail": "monopole clause: fields differ beyond 1e-6 of sigmaInfinity"
+    }
+   ],
+   "testFailsAsWhole": true,
+   "meetsRecord": true
+  },
+  {
+   "name": "stop-1e-6",
+   "substitutedIn": "all three (ii) rows, in place of each row's accelerated arm",
+   "perCase": [
+    {
+     "where": "c025",
+     "run": "ii-c025-stop-1e-6",
+     "label": "detected",
+     "detail": "R-ii2 false, R-ii3 true"
+    },
+    {
+     "where": "c0125",
+     "run": "ii-c0125-stop-1e-6",
+     "label": "detected",
+     "detail": "R-ii2 false, R-ii3 true"
+    },
+    {
+     "where": "c00625",
+     "run": "ii-c00625-stop-1e-6",
+     "label": "detected",
+     "detail": "R-ii2 false, R-ii3 true"
+    }
+   ],
+   "testFailsAsWhole": true,
+   "meetsRecord": true
+  }
+ ],
+ "forecasts": [
+  {
+   "id": "F7",
+   "statement": "Accelerated relaxation needs 10 to 30 times fewer sweeps at N64",
+   "outcome": "hit",
+   "detail": "plain over accelerated sweeps 17.09201954397394"
+  },
+  {
+   "id": "F30",
+   "statement": "Test (i) passes for both policies in all three cases",
+   "outcome": "hit",
+   "detail": "6 of 6 cases pass"
+  },
+  {
+   "id": "F31",
+   "statement": "In (iii) the exact-4.375 s event-stepping run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth",
+   "outcome": "miss",
+   "detail": "union completed by post-switch group 11; exactly the union: false; unexcused order violations: 0"
+  },
+  {
+   "id": "F32",
+   "statement": "In G3 accelerated and plain fields agree within 1e-6 of sigmaInfinity at every matched tick",
+   "outcome": "hit",
+   "detail": "largest field difference 5.29980104073402e-10"
+  },
+  {
+   "id": "F33",
+   "statement": "With the zero-crossing completion on, all three retained failure checkpoints complete the failing relaxation and the next cycle, every check passing",
+   "outcome": "hit",
+   "detail": "3 of 3 complete both relaxations and updates with every check passing"
+  },
+  {
+   "id": "F37",
+   "statement": "G3's wall ratio, total plain over total accelerated relaxation wall time on (ii)'s three rows, lies in 3 to 10",
+   "outcome": "hit",
+   "detail": "plain over accelerated relaxation wall time 6.464029465563995"
+  },
+  {
+   "id": "F38",
+   "statement": "In (iii) the c00625 row matches its matched run's order, apart from ties",
+   "outcome": "miss",
+   "detail": "12 cells of the run's groups are not attached by the archive through cycle 952"
+  }
+ ],
+ "records": [
+  {
+   "id": "i-v6-d5-event",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d5-c0p1",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.1,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d5-c0p05",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.05,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d5-c0p025",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.025,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d5-c0p0125",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d5-step1p1",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": "step-x1p1",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d15-event",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 3,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d15-c0p1",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.1,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d15-c0p05",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.05,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d15-c0p025",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.025,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d15-c0p0125",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-d15-step1p1",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": "step-x1p1",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-m15-event",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 3,
+   "farFieldUpdates": 18,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-m15-c0p1",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.1,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-m15-c0p05",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.05,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-m15-c0p025",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.025,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-m15-c0p0125",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-m15-step1p1",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 1,
+   "zeroCrossingCompletions": 0,
+   "mutation": "step-x1p1",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v6-m15-farfield-off",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 3,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": "far-field-off",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d5-event",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d5-c0p1",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.1,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d5-c0p05",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.05,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d5-c0p025",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.025,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d5-c0p0125",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d5-step1p1",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": "step-x1p1",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d15-event",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 3,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d15-c0p1",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.1,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d15-c0p05",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.05,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d15-c0p025",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.025,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d15-c0p0125",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-d15-step1p1",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": "step-x1p1",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-m15-event",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 3,
+   "farFieldUpdates": 18,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-m15-c0p1",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.1,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-m15-c0p05",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.05,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-m15-c0p025",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.025,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-m15-c0p0125",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-m15-step1p1",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 1,
+   "zeroCrossingCompletions": 0,
+   "mutation": "step-x1p1",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "i-v7-m15-farfield-off",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 3,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": "far-field-off",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "ii-c025-plain",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.025,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "ii-c025-accelerated",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "accelerated",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.025,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "ii-c025-stop-1e-6",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "accelerated",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.025,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": "stop-1e-6",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "ii-c0125-plain",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "ii-c0125-accelerated",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "accelerated",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "ii-c0125-stop-1e-6",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "accelerated",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": "stop-1e-6",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "ii-c00625-plain",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.00625,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "ii-c00625-accelerated",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "accelerated",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.00625,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "ii-c00625-stop-1e-6",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "accelerated",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.00625,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": "stop-1e-6",
+   "stop": "stop-rule"
+  },
+  {
+   "id": "iii-4p375",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 36,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "iii-c025",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 36,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "iii-c0125",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 36,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "iii-c00625",
+   "steppingMode": "event",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": "not-applicable",
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 36,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "iv-s16-off",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "error"
+  },
+  {
+   "id": "iv-s16-on",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "complete",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "iv-s12-off",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "error"
+  },
+  {
+   "id": "iv-s12-on",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "complete",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  },
+  {
+   "id": "iv-s6-off",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "throw",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "error"
+  },
+  {
+   "id": "iv-s6-on",
+   "steppingMode": "fill-cfl",
+   "relaxationMode": "plain",
+   "boundaryZeroCrossing": "complete",
+   "cflFill": 0.0125,
+   "zeroTimeTopologyUpdates": 0,
+   "farFieldUpdates": 0,
+   "zeroCrossingCompletions": 0,
+   "mutation": null,
+   "stop": "stop-rule"
+  }
+ ]
+}

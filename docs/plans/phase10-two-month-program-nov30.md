@@ -60,7 +60,7 @@ silently.
 |---|---|---|---|
 | G1 | 2026-12-04 | Equal-history MSE of the M1 kinetic sphere on the six registered levitation histories | No threshold; this measures the model. Both facet scores are read. From 20 to 50 the cold regime becomes a named lead. Under 5 the forecast below is wrong and the Phase 9 reading of this family is revised. At 87 or above, check the comparator before concluding anything. **Reported 2026-11-29: 43.61 and 29.55; the cold regime is a named lead** ([results page](../../evidence/phase10-kinetic-sphere-v1/README.md)). |
 | G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% at the marked resolutions of the diffusion-limited cases (K1 at 12 cells, K2 at 8 cells on the short axis, K3) and under 1% domain change in K4. Above 10% at a marked resolution, stop 3D science for a repair of at most one week. From 5% to 10%, no stop: the error is recorded and every later 3D result carries it. Read on both totals of the [WP1 protocol](#wp1-protocol-registered-2026-11-30-before-any-harness-code-or-solve); the verdict at each mark is the worse of the two. **Reported 2026-11-30: at the six marks the transport total is +4.3% to +8.2% and the growth total -31.6% to -18.2%; by the registered rule G2 reads stop for repair. The decision is the maker's** ([results page](../../evidence/phase10-known-answer-v1/README.md)). **Decided 2026-11-30 on the WP1b table: G2 does not pass.** Under `balance-hv-facet-v7` the six marks read +4.3% to +8.2% on its single total, so the band is recorded and nothing stops, and two K4 pairs change by more than one point. The maker took the reading as computed; every later 3D result carries its policy's recorded error, and WP8 stays closed ([results](../../evidence/phase10-known-answer-balance-v1/README.md); Plan changes). |
-| G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows; the ratio is the one decision 0065's test (ii) defines, total plain over total accelerated wall time | Field difference at most 1e-6 of the far-field value. The ratio opens nothing while G2 has not passed (test (ii)); with G2 passed, a ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. |
+| G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows; the ratio is the one decision 0065's test (ii) defines, total plain over total accelerated wall time | Field difference at most 1e-6 of the far-field value. The ratio opens nothing while G2 has not passed (test (ii)); with G2 passed, a ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. **Reported 2026-12-01, early, from WP3's committed table:** on test (ii)'s three archived N64 rows plain over accelerated relaxation wall time is 6.464029465563995 (202.1 s over 31.3 s, 157 relaxations each) and plain over accelerated sweeps 17.09; accelerated and plain fields agree within 5.3e-10 of `sigmaInfinity` at every matched tick, and the plain runs reproduce the archived batches. The six timing runs shared the host, and contention, if it acted, lowers the ratio. The ratio lies from 3 to under 10 and G2 has not passed, so it opens nothing: WP8 stays closed unless the maker opens it. Test (iii) did not match on c00625, so K5 waits for the maker ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md), with its one non-author review, G3's). |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. **Reported 2026-12-01, early, from the four committed tables: V1–V3 are not all at their marks, V4 reads "not converged" and V5 is met.** V1 growing at 16 cells per radius reads +2.50% and +3.27% against 2%, while V2 and V3 are met and V1b is met at 32 cells ([V1–V3](../../evidence/phase10-axisymmetric-v1/README.md), [V1b](../../evidence/phase10-axisymmetric-v1b/README.md)). Hollow depth differs by 18.69% between 0.1 and 0.05 µm at 8 s, while `L`, `R0` and the control pass ([V4](../../evidence/phase10-axisymmetric-v4/README.md)). On marked case C v7 (-8 C) at 0.04375 µm, `solver-axi`'s `uniform-facet` arms grow 1.0242 and 1.0154 of the oracle's geometric mass growth ([V5](../../evidence/phase10-axisymmetric-v5/README.md)); V5 does not test the rule V4 found not to converge, "matched cross-check" is the agent's reading, and an overrule of the marked case could make V5 unmet (case A's basal arm reads 1.138). By the rule January narrows as WP4 states: WP5 and WP6 are dropped by name and January holds one question, which rule for stepped surfaces converges (Plan changes). K5, which was to report with G4, is decided at G3 (WP3 item 10 step 6). One non-author gate review found no blocker ([review](../../evidence/phase10-gate-g4/review.md)). |
 | G5 | 2027-01-15 | The stepped-surface question's candidate rules (re-targeted at G4 on 2026-12-01; it read each WP5 comparison before, Plan changes) | Each candidate rule the question's protocol registers is read "converged", "not converged" or "not read" by the converged test and thresholds that protocol registers, with its grid error, or dropped by name. Unfinished candidates are cut, not extended. A rule that converges is reported to G6 as a numerical finding, not a lead and not a physical identification. |
 | G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. |
@@ -120,7 +120,7 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F4 | That constant also scores below 0.6578183, the registered leave-one-history-out rescale score (an equal-history MSE), on the six histories | 55% | WP2 | **Hit**: 0.395429 |
 | F5 | The oracle's flux error is 1 to 5% for diffusion-limited shapes 12 cells in radius | 70% | WP1, G2 | **Miss**, 2026-11-30: transport total inside for 3 of 6 marked rows (+4.3% to +8.2%); growth total, recorded beside it, -31.6% to -18.2% |
 | F6 | A kinetics-limited lattice ball (`alphaHK` 0.01) shows a flux bias of 10 to 40% | 65% | WP1 | **Hit**: transport total +28.3%; growth total, recorded beside it, -11.8% |
-| F7 | Accelerated relaxation needs 10 to 30 times fewer sweeps at N64 | 65% | WP3, G3 | open |
+| F7 | Accelerated relaxation needs 10 to 30 times fewer sweeps at N64 | 65% | WP3, G3 | **Hit**, 2026-12-01: 17.09 ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md)) |
 | F8 | The axisymmetric solver passes V1–V3 at the stated marks | 85% | WP4 | **Miss**, 2026-12-01 V1–V3 table (G4 reads it on 2026-12-24): V1 growing at 16 cells reads +2.50% and +3.27% against 2%; V2 and V3 met ([results](../../evidence/phase10-axisymmetric-v1/README.md)) |
 | F9 | Hollow depth converges only at cells of 0.1 µm or smaller | 60% | WP4, G4 | **Miss**, 2026-12-01: hollow depth's pair from 0.1 to 0.05 µm at 8 s is 18.69% ([V4 results](../../evidence/phase10-axisymmetric-v4/README.md)) |
 | F10 | Faceted levitation runs land within 15% of the sphere bracket | 75% | WP5a | **Not tested**: WP5 dropped by name at G4, 2026-12-01 |
@@ -143,15 +143,15 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F27 | The two held-out kinetic spheres, `v1h-20-a0p01` and `v1h-40-a0p01`, are each within 0.5% of their reference | 70% | WP4 | **Hit**, 2026-12-01: +0.1489% and +0.0895%. Under item 3 as first registered both rows end in the named failure, so it misses by the convergence clause added that day; without the clause both are inside (Plan changes) |
 | F28 | In `v1g-16-a0p1` and `v1g-16-a0p01` the event-averaged uptake over the completed-volume sphere's is 0.99 to 1.01 | 70% | WP4 | **Hit**: 1.000039 and 1.002396. Under item 3 as first registered both rows stop at their first solve and it misses |
 | F29 | The 46 V1–V3 rows take under one core-hour together and none over ten minutes | 90% | WP4 | **Hit**: 148.3 s in all, longest 62.3 s |
-| F30 | Under proposed decision 0065, its test (i) passes for both policies in all three cases | 75% | WP3 | open |
-| F31 | In that record's test (iii) the exact-4.375 s event-stepping run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth | 70% | WP3 | open |
-| F32 | In G3 accelerated and plain fields agree within 1e-6 of `sigmaInfinity` at every matched tick | 85% | WP3, G3 | open |
-| F33 | With that record's zero-crossing completion on, all three retained failure checkpoints complete the failing relaxation and the next cycle, every check passing | 85% | WP3 | open |
+| F30 | Under proposed decision 0065, its test (i) passes for both policies in all three cases | 75% | WP3 | **Hit**, 2026-12-01: 6 of 6 cases |
+| F31 | In that record's test (iii) the exact-4.375 s event-stepping run repeats the nine shared post-switch groups and attaches the 24-site lateral group tenth | 70% | WP3 | **Miss**: it repeats the nine, then attaches a 12-cell axial group tenth, 28 ms before the 24-site lateral group |
+| F32 | In G3 accelerated and plain fields agree within 1e-6 of `sigmaInfinity` at every matched tick | 85% | WP3, G3 | **Hit**: largest difference 5.3e-10 |
+| F33 | With that record's zero-crossing completion on, all three retained failure checkpoints complete the failing relaxation and the next cycle, every check passing | 85% | WP3 | **Hit**: 3 of 3 |
 | F34 | The four held-out static V1b spheres, `v1bhs-24` and `v1bhs-48` at both facets, are each within 0.25% of their reference | 85% | WP4 | **Hit**, 2026-12-01: -0.1073%, -0.0571%, -0.0823% and -0.0830% ([results](../../evidence/phase10-axisymmetric-v1b/README.md)) |
 | F35 | `v1bhg-24-basal` reads +1.55% to +1.85% and `v1bhg-24-prism` +1.10% to +1.40% | 70% | WP4 | **Hit**: +1.6862% and +1.1865% |
 | F36 | Every Newton solve of the six held-out V1b rows meets the outer test within 10 Newton steps | 85% | WP4 | **Hit**: at most 7 steps |
-| F37 | G3's wall ratio, total plain over total accelerated relaxation wall time on test (ii)'s three rows, lies in 3 to 10 | 70% | WP3, G3 | open |
-| F38 | In test (iii) the c00625 row matches its matched run's order, apart from ties | 75% | WP3 | open |
+| F37 | G3's wall ratio, total plain over total accelerated relaxation wall time on test (ii)'s three rows, lies in 3 to 10 | 70% | WP3, G3 | **Hit**: 6.464 |
+| F38 | In test (iii) the c00625 row matches its matched run's order, apart from ties | 75% | WP3 | **Miss**: at the tenth post-switch group the archive attaches the 24-site lateral group first; the run's 12-cell axial group, 58 ms earlier there, falls outside the archive's window |
 | F39 | The verdict arm's hollow depth differs between 0.1 and 0.05 µm at 8 s by 5% or more, so V4 reads not converged | 90% | WP4, G4 | **Hit**, 2026-12-01: 18.69% |
 | F40 | `v4t-0p05` at 8 s reads `L` 6.80 to 7.00 µm, `D` 2.10 to 2.45 µm and `R0` 3.00 to 3.06 µm | 75% | WP4 | **Hit**: `L` 6.9205, `D` 2.2704, `R0` 3.0300 µm |
 | F41 | The constant control's `L - 4 µm` differs between 0.1 and 0.05 µm at 8 s by under 5% and its `R0 - 2 µm` by under 1%; its `L` by under 1.5% and its `R0` by under 0.5% | 80% | WP4 | **Hit**: 1.03%, 0.056%, 0.24% and 0.018% |
@@ -244,13 +244,15 @@ They are the record's, written before any code or run; its Forecasts table gives
 is marked on the record's test named in the table above, by that test's own pass rule, once the
 protocol the record requires is committed. F32's basis is an estimate, not a measurement. If
 decision 0065 is rejected, F30–F33 close as not tested; if only its item 8 is declined, F33 closes
-as not tested.
+as not tested. Marked 2026-12-01 from WP3's table
+([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md)): F30, F32 and F33 hit and F31
+misses.
 
 **Marking rule for F7, fixed 2026-12-01 at the acceptance of decision 0065, before any WP3 code.**
 F7 had none. As that record's test (ii) says, it is marked on G3's ratio in sweeps: total plain
 sweeps over total accelerated sweeps on that test's three rows, the accelerated runs' final plain
 sweeps counted, with 10 to 30 a hit. As in the F27–F29 rules, bounds are inclusive and anything
-else is a miss.
+else is a miss. Marked 2026-12-01 from WP3's table: 83,956 over 4,912 sweeps, 17.09, a hit.
 
 **Marking rules for F34–F36, fixed 2026-12-01 with the
 [WP4 V1b protocol](#wp4-v1b-protocol-registered-2026-12-01-before-any-v1b-code), before any V1b
@@ -443,7 +445,8 @@ largest ratio of cell size to kinetic length that converges.
       Dec 24). Check: page committed and pinned in `evidence/MANIFEST.json`. The K1–K4 table,
       rows, review and [results page](../../evidence/phase10-known-answer-v1/README.md) were committed on 2026-11-30;
       this box closes with K5. G4 was read early, on 2026-12-01, without K5, whose trigger is read
-      at G3 (Plan changes).
+      at G3 (Plan changes). G3, read the same day, finds test (iii) unmatched on c00625, so K5
+      waits for the maker (Open questions).
 
 #### WP1 protocol (registered 2026-11-30, before any harness code or solve)
 
@@ -981,39 +984,50 @@ independently in the [gate review](../../evidence/phase10-kinetic-sphere-v1/revi
       unchanged between attachments. Check: test committed. If false, stop and record it. Done
       2026-12-01: case 4 of `solver-cpu/test/lk-oracle-modes.test.ts` passes under v6 and v7,
       plain and accelerated, so there was no stop (Plan changes).
-- [ ] Opt-in accelerated relaxation (decision 0065 item 2): the accelerator, named in the
+- [x] Opt-in accelerated relaxation (decision 0065 item 2): the accelerator, named in the
       protocol, wraps the existing sweep, restarts its history in each relaxation, keeps every
       sweep's drift check and decides convergence on a final plain sweep applying the current
       convergence tests. Conjugate gradients, which would replace the sweep rather than wrap it,
       are not part of that record. Check: default-path golden tests unchanged. Done 2026-12-01:
       every existing test passes unmodified under exact `npm.cmd test` at `8aa9d7a` (282 files,
       3,636 tests, 23 skipped; [receipt](../../evidence/phase10-oracle-modes-v1/verification.json));
-      its acceptance is test (ii), below.
-- [ ] Opt-in event stepping (decision 0065 items 1 and 3): an update that advances time ends at
+      its acceptance is test (ii), below, which passed on all three rows
+      ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md)).
+- [x] Opt-in event stepping (decision 0065 items 1 and 3): an update that advances time ends at
       the next cell completion or an earlier cutoff of decision 0059, and attachments and
       monopole-shell refreshes that need no time get updates of their own. No scheduled
       environment events, since the mode refuses timeline events, and no 1% rule, since item 3 (b)
       keeps the monopole shell self-consistent. Check: decision 0065's test (i) (spec §4.4 test
       13): on short cases the existing stepping converges toward it as fill-CFL is halved three
-      times, from 0.1 to 0.0125.
-- [ ] The rough-site repair, decision 0065 item 8: the opt-in `boundaryZeroCrossing: "complete"`
+      times, from 0.1 to 0.0125. Done 2026-12-01: test (i) passed at N 10 in all six cases, both
+      policies, with D(0.1)/D(0.0125) from 6.84 to 9.34 against the fourfold rule. At -15 C the
+      ratio divides two one-step rounding lags (Plan changes, WP3 run).
+- [x] The rough-site repair, decision 0065 item 8: the opt-in `boundaryZeroCrossing: "complete"`
       under v6 only, acting only where the existing solve fails. Check: test (iv) (spec §4.4 test
       16), the first four of the November 22 diagnosis's `futureChecks`, a replay of the three
       retained failure checkpoints among them; convergence tolerances are not relaxed, and the
-      failed rows are not continued (item 6).
+      failed rows are not continued (item 6). Done 2026-12-01: with the option off all three
+      checkpoints throw the archived message, with it on all three complete the failing
+      relaxation and the next cycle with every check passing, the 34 v6 known-answer rows rerun
+      with the option on reproduce their table, and futureCheck 4, exact `npm.cmd test`, passed at
+      `8aa9d7a` and again at `3759550`.
 - [x] Record the stepping and relaxation mode in every output. Check: a test fails when the
       field is missing, and a comparison across different modes is refused unless it is named.
       Done 2026-12-01: `modeRecord()` carries the modes, `validateRecord` refuses a record that
       lacks any mode field, and the table refuses a mix of modes outside the named comparisons
       (`solver-cpu/test/oracle-modes-harness.test.ts`; Plan changes).
-- [ ] Acceptance by decision 0065's tests (ii) and (iii) (spec §4.4 tests 14 and 15). (ii), G3,
+- [x] Acceptance by decision 0065's tests (ii) and (iii) (spec §4.4 tests 14 and 15). (ii), G3,
       with the old stepping: three archived N64 rows, each run plain and accelerated from its pause
       state through the second attachment batch after it, so that relaxations after attachments
       are measured; the plain run reproduces the archived batches, fields agree within 1e-6 of the
       far-field value at every matched tick, the attachment order matches apart from ties, and
       sweeps and wall time are recorded per relaxation. (iii): event stepping from the seed, once
       switching exactly at 4.375 s and once per archived row at its recorded switch time, which
-      separates stepping from the late switch. Check: G3 table committed by Dec 18.
+      separates stepping from the late switch. Check: G3 table committed by Dec 18. Done
+      2026-12-01, early: (ii) passed on all three rows. (iii) matched on c025 and not on c0125 or
+      c00625. At the tenth post-switch group those two archive rows attach the 24-site lateral
+      group first, while event stepping attaches a 12-cell axial group 51 and 58 ms before it, so
+      K5 waits for the maker; decision 0065 gives (iii) no other consequence.
 
 #### WP3 protocol (registered 2026-12-01, before any WP3 code)
 
@@ -1718,6 +1732,8 @@ decides K5's start, and the record forecasts neither:
 
 Marking rules for F37 and F38, fixed 2026-12-01 before any WP3 code: bounds inclusive and values
 unrounded; F37 on R-ii4's G3 ratio; F38 on R-iii2's c00625 pass rule; anything else is a miss.
+Marked 2026-12-01 from WP3's table: F37 hits (6.464029465563995) and F38 misses (c00625 fails
+R-iii2 on 12 cells).
 
 **9. Costs, staging and item 7.** Every figure here is non-transferable (Rule 11) and rests on
 other configurations; the costing steps replace it.
@@ -2563,6 +2579,10 @@ and WP6's first use was 5d's needles. The step below is kept as registered.
       Check: drafts exist; nothing is sent by an agent.
 
 ### WP8 — Optional: questions only 3D can answer (Jan 4 to Jan 22; opens when G2 passes and the G3 ratio is 10 or more)
+
+**Closed, 2026-12-01.** G2 did not pass (2026-11-30) and G3's ratio is 6.464 (2026-12-01), which
+opens nothing while G2 has not passed; WP8 stays closed unless the maker opens it. The steps below
+are kept as registered.
 
 - [ ] Before any WP8 run longer than one stage: repeat the uninterrupted against resumed
       equality witness in the event-stepping mode, or split the run into independently terminal
@@ -3518,6 +3538,62 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     finding. Its notes are applied: the goal's January sentence, stale dates in the V4 item, the
     WP1 K5 box and the WP4 heading, the oracle wording, the agent's readings labelled, and the
     review cited. PROGRESS records the reading.
+- **2026-12-01, WP3 run, read and reviewed; G3 reported early (the agent's).**
+  - *Runs.* Item 10 step 3 ran in six stages in the recorded detached worktree: stage 1 at
+    `f6842e5` (the mutants, the first (iv) attempt and the 34-row rerun; WP3's code there equals
+    `8aa9d7a`'s), stages 2 to 6 at `3759550`, every stage clean, with no WP3 code difference from
+    its commit and four `node.exe` processes on the host at every stage boundary (four
+    long-resident ones). (ii)'s six timing runs ran from 21:36:02Z to 21:37:44Z with no other WP3
+    step and before V5's first step (21:41:47Z). Every roster and table step exited 0 except the
+    first (iv) roster in stage 1 (exit 1, the attempt superseded at `3759550`). The stage logs are
+    committed with the results.
+  - *Result.* Test (i) passed in all six cases, (ii) on all three rows, and (iv) on all three
+    checkpoints and the 34-row rerun; (iii) matched on c025 and not on c0125 or c00625. The three
+    mutations were each detected where they were substituted. F7, F30, F32, F33 and F37 hit; F31
+    and F38 miss ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md)). G3 reads 6.464
+    (gates table) and K5 waits for the maker (Open questions).
+  - *What (iii) shows, as a measured difference.* The event runs repeat the archive's nine shared
+    post-switch groups. At the tenth, event stepping attaches a 12-cell axial group, two layers of
+    six cells three layers either side of the centre plane, 28 ms (exact 4.375 s switch), 51 ms
+    (c0125's switch) and 58 ms (c00625's) before the 24-site lateral group. The c025 archive row
+    does the same; the c0125 and c00625 rows attach the lateral group first, so by R-iii2's window,
+    which ends one update after the archive's tenth post-switch group, the axial group's 12 cells
+    are missing there. Over the cells both attach no pair is out of order, but R-iii2's order
+    rule cannot see this reversal: the lateral group is the run's eleventh, outside the compared
+    groups, so it would stay unseen even with the archive's window widened. The two groups lie 3.3
+    and 7.6 default steps apart in the c0125 and c00625 rows, so the reversal is not a tie, and
+    the largest time difference over the shared cells falls from 0.084 to 0.038 to 0.016 s as the
+    archive's fill-CFL halves. Decision 0065's F31 basis expected the finer rows' order; the run
+    follows the coarse row's at that group, which the November 26 readout had already found
+    timestep-sensitive. No cause is claimed (Rule 13).
+  - *Test (i) at -15 C.* The four -15 C cases pass with ratios near 8.0 because the default at
+    fill-CFL 0.1 and 0.0125 completes every layer one whole step late: ten or eighty binary64
+    increments sum to just under one. At 0.05 and 0.025 the lag is at most 1.17 s and 0.58 s, so
+    `D` is not monotone in the fill-CFL there. The registered rule is applied as registered; this
+    reading is the review's and the results page's, and it is why the K5 question says "as
+    registered".
+  - *Timing.* (ii)'s accelerated arms ran while all six timing processes were running, the plain
+    arms mostly with three or fewer, so host contention, if it acted, lowers the 6.464 ratio; its
+    size is unmeasured.
+  - *Kept and declared.* The first (iv) attempt is kept as superseded: its 17 non-empty files are
+    committed under `receipts/superseded/`, all 23 go to the NAS collection. The table, per-run
+    summaries, per-cell attachment times, the input, construction, cost, mutation and 34-row
+    receipts and the logs are tracked; the bulk run records and fields form
+    `phase10-oracle-modes-runs@2026-12-01`, published on the NAS, freshly restored twice and
+    verified under [the preservation plan](phase10-program-preservation-dec01.md)
+    ([record](../../evidence/phase10-oracle-modes-v1/collection.md)). The extracted inputs are
+    declared scratch, as item 9 states.
+  - *Review.* One non-author review on Claude Sonnet 5.5, item 10 step 4's and G3's, recomputed G3,
+    (ii)'s reproduction and field agreement, three (i) cases, (iii) on all three rows, (iv), the
+    mutations' acting values and the seven forecast marks from the records, and read the
+    accelerator, the event update, the completion and the harness's comparison code. It found no
+    blocker ([review](../../evidence/phase10-oracle-modes-v1/review.md)). Its four should-fix
+    findings are applied on the page and here: R-iii2 cannot see (iii)'s reversal; the reversal
+    is 3.3 and 7.6 default steps wide, not a tie; test (i)'s -15 C pass rests on one-step
+    rounding lags; and contention biases G3's ratio low by an unmeasured amount. A solo timing
+    rerun of one row, which the review names as a way to measure that bias, is outside the
+    registered protocol and was not run. No finding needed a code change or a rerun, so the
+    suite receipts at `8aa9d7a` and `3759550` stand.
 
 ## Open questions
 
@@ -3574,6 +3650,21 @@ For the maker:
   maker holds either, V1b is not run or cited, its code path is removed or left unreachable, and
   F34–F36 close as not tested. Answered 2026-12-01 with the same words: keep both calls, so V1b
   is not held.
+- K5 (G3, 2026-12-01): its trigger routes it to you, because decision 0065's test (iii) did not
+  match on c00625. Run K5 under event stepping anyway, or leave it unrun so that F26 closes as not
+  tested? The agent recommends running it, labelled as following an unmatched (iii). Test (i)
+  passed as registered in all six cases, though at -15 C its ratio divides two one-step rounding
+  lags (results page). (iii)'s failure is a reversal of two groups, not a tie: at the tenth
+  post-switch group the two finer archive rows attach the 24-site lateral group first, where
+  event stepping attaches a 12-cell axial group 51 and 58 ms earlier, 3.3 and 7.6 of those rows'
+  default steps, and the gap does not shrink as the archive's step halves. c025 and the nine
+  shared groups agree. K5's check, time to size within 10%, does not read attachment order. Until
+  you answer, K5 waits and nothing else depends on it
+  ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md)).
+- WP8 (G3, 2026-12-01): the ratio, 6.464, lies from 3 to 10 and G2 has not passed, so WP8 stays
+  closed unless you open it. The agent recommends leaving it closed: January's one question runs
+  in `solver-axi`, and WP8's warm pair needs decision 0059's width option, which the balance
+  policy refuses.
 - Readings you may overrule, each with the numbers an overrule would read on its results page:
   V4's forecast counting (growth solves only; F39, F40, F44 and F45), and V5's "matched
   cross-check" for case C only, with its marked case, compactness bound and denominator. None

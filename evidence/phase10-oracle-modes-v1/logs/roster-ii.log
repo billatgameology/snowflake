@@ -1,0 +1,8 @@
+roster (ii): 6 runs to start, concurrency 6
+ii-c00625-accelerated: exit 0 after 7 s (5 running)
+ii-c0125-accelerated: exit 0 after 10 s (4 running)
+ii-c025-accelerated: exit 0 after 16 s (3 running)
+ii-c00625-plain: exit 0 after 41 s (2 running)
+ii-c0125-plain: exit 0 after 61 s (1 running)
+ii-c025-plain: exit 0 after 102 s (0 running)
+roster (ii): 6 tasks, peak concurrency 6, 0 failed, 0 skipped, 102 s wall; summary C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-detached-runs\out\phase10-oracle-modes\runs\logs\roster-ii-2026-12-01T21-36-02-478Z.json
