@@ -53,6 +53,9 @@ export function kineticResistanceLength(arm: AxiArm, physics: ReferencePhysics):
   if (arm.kind === "perfect-absorber") return 0;
   if (arm.kind === "uniform-facet") throw new Error("the uniform-facet arm has no constant kinetic resistance (V1b references)");
   if (arm.kind === "top-terrace") throw new Error("the top-terrace arm has no constant kinetic resistance (V4 has no reference)");
+  if (arm.kind === "all-top" || arm.kind === "slope") {
+    throw new Error(`the ${arm.kind} arm has no constant kinetic resistance (January has no reference)`);
+  }
   requirePositive(arm.alphaHK, "alphaHK");
   return physics.kineticLengthM / arm.alphaHK;
 }
@@ -67,6 +70,9 @@ export function sphereFreeSpaceCapacitance(radiusM: number, arm: AxiArm, conditi
   if (arm.kind === "perfect-absorber") return radiusM;
   if (arm.kind === "uniform-facet") throw new Error("the uniform-facet arm's sphere reference is V1b item 5's, not sphericalAnalytic's");
   if (arm.kind === "top-terrace") throw new Error("the top-terrace arm has no sphere reference (V4 compares grids, not a reference)");
+  if (arm.kind === "all-top" || arm.kind === "slope") {
+    throw new Error(`the ${arm.kind} arm has no sphere reference (January compares grids, not a reference)`);
+  }
   const physics = referencePhysics(conditions);
   const analytic = sphericalAnalytic(
     {

@@ -360,6 +360,10 @@ export function harnessOperator(
   sigmaInfinity: number,
   closure?: HarnessClosureField,
 ): HarnessOperator {
+  // January's arms have their own copy (harnessSteppedOperator); refused here by name (January item 1).
+  if (arm.kind === "all-top" || arm.kind === "slope") {
+    throw new Error(`harness operator: the ${arm.kind} arm's copy is harnessSteppedOperator (January items 2 and 3)`);
+  }
   const { nr, nz, re, ze, rc, zc } = grid;
   const n = nr * nz;
   const D = physics.diffusivityM2S;
@@ -2504,4 +2508,523 @@ export function harnessV5OracleReadings(records: readonly HarnessV5Record[], int
   const meanPixels = pixels.map((value) => value / duration);
   const all = meanPixels.reduce((sum, value) => sum + value, 0);
   return { boxFillAtT1, demandShare: demand.map((value) => value / total), meanPixels, pixelShare: meanPixels.map((value) => value / all) };
+}
+
+// ---------------------------------------------------------------------------------------------
+// January (WP4 January protocol, registered 2026-12-01, items 2, 3 and 8): the harness's own copies
+// of the all-top classification, the slope window walk, tilt, g, composite closure and F per arm,
+// written from items 2 and 3 with no runtime import from solver-axi (types only), in the solver's
+// order of arithmetic, so that a recomputed outer measure near 1e-11 reads what the solver read and t
+// and g compare bit for bit (check 12). The classes are V4's (harnessClassifyTerraces, item 2 keeps
+// V4 item 2's clauses 1 and 2); core's alphaHK is called unprepared, as in the V1b and V4 copies.
+// Checks 1, 2, 3 and 5 reuse the functions above with this copy's operator, check 7 is V4's on
+// all-top rows and V1-V3's on slope rows, check 12 is check12Stepped below and check 13 is V4's.
+// Numerics and development evidence only: no physical or validation claim.
+
+/** Item 2's x_s and a, restated from the protocol (a test compares them with the solver's): numerical choices, non-transferable. */
+export const HARNESS_SLOPE_SURFACE_DIFFUSION_LENGTH_M = 1e-8;
+export const HARNESS_SLOPE_STEP_HEIGHT_BASAL_M = 3.7e-10;
+export const HARNESS_SLOPE_STEP_HEIGHT_PRISM_M = 3.9e-10;
+
+function harnessFacingBasal(cellClass: number): boolean {
+  const { classes } = HARNESS_TERRACE_CODES;
+  return cellClass === classes.basalUp || cellClass === classes.basalDown;
+}
+
+function harnessFacingPrism(cellClass: number): boolean {
+  const { classes } = HARNESS_TERRACE_CODES;
+  return cellClass === classes.prismOut || cellClass === classes.prismIn;
+}
+
+/**
+ * all-top's classification (item 2): V4's classification (harnessClassifyTerraces) with every run a
+ * top terrace, V4's control 1 classifier. Every basal- or prism-facing cell lies in a run, so every
+ * one takes its facing's law (basal on basal-facing cells of either sense, prism on prism-facing
+ * cells); kink and concave cells take coefficient one. It reads no run end.
+ */
+export function harnessAllTopClassification(nr: number, nz: number, occupancy: ArrayLike<number>): HarnessTerraceClassification {
+  const registered = harnessClassifyTerraces(nr, nz, occupancy);
+  const { laws } = HARNESS_TERRACE_CODES;
+  const runs = registered.runs.map((run) => ({ ...run, top: true }));
+  const topTerrace = new Uint8Array(nr * nz);
+  const law = new Uint8Array(nr * nz);
+  for (const run of runs) {
+    const basal = harnessFacingBasal(run.kind);
+    for (let k = run.first; k <= run.last; k++) {
+      const p = basal ? k + nr * run.line : run.line + nr * k;
+      topTerrace[p] = 1;
+      law[p] = basal ? laws.basal : laws.prism;
+    }
+  }
+  return { ...registered, runs, topTerrace, law };
+}
+
+/** slope's law codes by class (item 2): basal-facing cells the basal law, prism-facing cells the prism law, inside the composite; every other cell one. */
+export function harnessSlopeLawCodes(cellClass: ArrayLike<number>): Uint8Array {
+  const { laws } = HARNESS_TERRACE_CODES;
+  const law = new Uint8Array(cellClass.length);
+  for (let p = 0; p < cellClass.length; p++) {
+    const kind = cellClass[p] as number;
+    law[p] = harnessFacingBasal(kind) ? laws.basal : harnessFacingPrism(kind) ? laws.prism : laws.one;
+  }
+  return law;
+}
+
+/** slope's classification: V4's classes and runs (a record) with slope's law codes by class and no top-terrace cell. */
+export function harnessSlopeClassification(nr: number, nz: number, occupancy: ArrayLike<number>): HarnessTerraceClassification {
+  const registered = harnessClassifyTerraces(nr, nz, occupancy);
+  return { ...registered, topTerrace: new Uint8Array(nr * nz), law: harnessSlopeLawCodes(registered.cellClass) };
+}
+
+/** K = floor(R_w / h + 1e-9) (item 2). */
+export function harnessSlopeWindowCells(cellSizeM: number, tiltWindowM: number): number {
+  return Math.floor(tiltWindowM / cellSizeM + 1e-9);
+}
+
+/** Why one side of a window stopped: K steps reached, a convex edge, the axis or mirror plane, or the grid's edge. */
+export type HarnessWalkStop = "reach" | "convex" | "axis" | "edge";
+
+export interface HarnessSlopeWindow {
+  /** Along the face, m, the cell centre: the grid's rc on basal-facing, zc on prism-facing cells. */
+  readonly x: readonly number[];
+  /** The surface point in the start cell's sense, m. Points in the walk's order: own, toward, away. */
+  readonly y: readonly number[];
+  /** How the side toward the axis or mirror plane stopped, then the side away. */
+  readonly stops: readonly [HarnessWalkStop, HarnessWalkStop];
+}
+
+/**
+ * The window of facing cell `p` (item 3, "Surface point" and "Window"), written from the text:
+ *  - The surface point of facing cell (i, j) with fill f: basal-up ze[j] + h f, basal-down
+ *    ze[j+1] - h f, prism-out re[i] + h f, prism-in re[i+1] - h f, at the cell centre along the face
+ *    (the grid's rc on basal and zc on prism faces).
+ *  - From the cell, walk one column (basal) or row (prism) at a time, at most K steps toward the
+ *    axis or mirror plane, then at most K away. At each step read the supporting layer's cell in the
+ *    next column or row: below the current point for basal-up, above for basal-down, at smaller r for
+ *    prism-out, at larger r for prism-in. Empty: a convex edge, and the walk stops. Filled: the next
+ *    point is the first empty cell reached by climbing from the current point's level (up, down,
+ *    outward or inward by sense), the level cell itself when that is empty. The walk also stops at
+ *    the axis, the mirror plane (no mirrored points) and the grid's edge. Every point reached counts,
+ *    whatever its class, with its surface point in the start cell's sense.
+ */
+export function harnessSlopeWindow(
+  grid: Pick<HarnessGrid, "nr" | "nz" | "re" | "ze" | "rc" | "zc" | "cellSizeM">,
+  occupancy: ArrayLike<number>,
+  fill: ArrayLike<number>,
+  p: number,
+  cellClass: number,
+  windowCells: number,
+): HarnessSlopeWindow {
+  const { nr, nz, re, ze, rc, zc } = grid;
+  const h = grid.cellSizeM;
+  const { classes } = HARNESS_TERRACE_CODES;
+  const basal = harnessFacingBasal(cellClass);
+  if (!basal && !harnessFacingPrism(cellClass)) throw new Error(`harness slope window: class ${String(cellClass)} at cell ${p} is not a facing class`);
+  const ice = (i: number, j: number): boolean => i >= 0 && j >= 0 && i < nr && j < nz && occupancy[i + nr * j] === 1;
+  // The surface point in the start cell's sense, at (i, j) with that cell's own fill.
+  const point = (i: number, j: number): number => {
+    const f = fill[i + nr * j] as number;
+    if (cellClass === classes.basalUp) return (ze[j] as number) + h * f;
+    if (cellClass === classes.basalDown) return (ze[j + 1] as number) - h * f;
+    if (cellClass === classes.prismOut) return (re[i] as number) + h * f;
+    return (re[i + 1] as number) - h * f;
+  };
+  const along = (i: number, j: number): number => (basal ? (rc[i] as number) : (zc[j] as number));
+  // The supporting layer relative to the next column or row at the current level, and the climbing direction.
+  const supportDi = cellClass === classes.prismOut ? -1 : cellClass === classes.prismIn ? 1 : 0;
+  const supportDj = cellClass === classes.basalUp ? -1 : cellClass === classes.basalDown ? 1 : 0;
+  const climbDi = -supportDi;
+  const climbDj = -supportDj;
+  const i0 = p % nr;
+  const j0 = (p - i0) / nr;
+  const x: number[] = [along(i0, j0)];
+  const y: number[] = [point(i0, j0)];
+  const stops: HarnessWalkStop[] = [];
+  for (const direction of [-1, 1]) {
+    let ic = i0;
+    let jc = j0;
+    let stop: HarnessWalkStop = "reach";
+    for (let step = 1; step <= windowCells; step++) {
+      const ni = basal ? ic + direction : ic;
+      const nj = basal ? jc : jc + direction;
+      if (ni < 0 || nj < 0) {
+        stop = "axis";
+        break;
+      }
+      if (ni >= nr || nj >= nz) {
+        stop = "edge";
+        break;
+      }
+      if (!ice(ni + supportDi, nj + supportDj)) {
+        stop = "convex";
+        break;
+      }
+      let li = ni;
+      let lj = nj;
+      while (ice(li, lj)) {
+        li += climbDi;
+        lj += climbDj;
+      }
+      if (li < 0 || lj < 0) {
+        stop = "axis";
+        break;
+      }
+      if (li >= nr || lj >= nz) {
+        stop = "edge";
+        break;
+      }
+      x.push(along(li, lj));
+      y.push(point(li, lj));
+      ic = li;
+      jc = lj;
+    }
+    stops.push(stop);
+  }
+  return { x, y, stops: [stops[0] as HarnessWalkStop, stops[1] as HarnessWalkStop] };
+}
+
+/**
+ * t (item 3, "Tilt"): |sxy / sxx| of the unweighted least-squares line through the window's points,
+ * in metres, coordinates relative to the cell's own point (the first), means taken first; zero for one point.
+ */
+export function harnessSlopeTilt(window: Pick<HarnessSlopeWindow, "x" | "y">): number {
+  const { x, y } = window;
+  const n = x.length;
+  if (n < 2) return 0;
+  const x0 = x[0] as number;
+  const y0 = y[0] as number;
+  let xMean = 0;
+  let yMean = 0;
+  for (let k = 0; k < n; k++) {
+    xMean += (x[k] as number) - x0;
+    yMean += (y[k] as number) - y0;
+  }
+  xMean /= n;
+  yMean /= n;
+  let sxx = 0;
+  let sxy = 0;
+  for (let k = 0; k < n; k++) {
+    const dx = (x[k] as number) - x0 - xMean;
+    sxx += dx * dx;
+    sxy += dx * ((y[k] as number) - y0 - yMean);
+  }
+  return Math.abs(sxy / sxx);
+}
+
+/**
+ * g (item 2): u = x_s t / a and g = u tanh(1 / u), g(0) = 0, x_s 10 nm, a 0.37 nm on basal-facing and
+ * 0.39 nm on prism-facing cells. A non-finite or negative t is refused (item 3 stops the run there).
+ */
+export function harnessSlopeG(t: number, cellClass: number): number {
+  if (!Number.isFinite(t) || !(t >= 0)) throw new Error(`harness slope: the tilt ${String(t)} is not finite and non-negative (item 3 stops the run)`);
+  const a = harnessFacingBasal(cellClass) ? HARNESS_SLOPE_STEP_HEIGHT_BASAL_M : harnessFacingPrism(cellClass) ? HARNESS_SLOPE_STEP_HEIGHT_PRISM_M : Number.NaN;
+  if (!(a > 0)) throw new Error(`harness slope: class ${String(cellClass)} is not a facing class`);
+  if (!(t > 0)) return 0;
+  const u = (HARNESS_SLOPE_SURFACE_DIFFUSION_LENGTH_M * t) / a;
+  return u * Math.tanh(1 / u);
+}
+
+/** Every facing boundary cell of an occupancy under slope, in index order, with its window, t and g (from the given fills). */
+export interface HarnessSlopeCells {
+  readonly windowCells: number;
+  readonly cells: Int32Array;
+  readonly classes: Uint8Array;
+  /** The window's points (the cell's own included). */
+  readonly points: Uint16Array;
+  readonly tilt: Float64Array;
+  readonly g: Float64Array;
+  /** 1 when a convex edge stopped a side of the window before K steps. */
+  readonly convex: Uint8Array;
+  /** g on every grid cell, zero off the facing cells (the copy's closure reads it). */
+  readonly gByCell: Float64Array;
+}
+
+/** slope's cells at one solve (items 2 and 3): each facing boundary cell's window, t and g from the occupancy and these fills. */
+export function harnessSlopeCells(
+  grid: Pick<HarnessGrid, "nr" | "nz" | "re" | "ze" | "rc" | "zc" | "cellSizeM">,
+  occupancy: ArrayLike<number>,
+  fill: ArrayLike<number>,
+  classification: Pick<HarnessTerraceClassification, "boundary" | "cellClass">,
+  windowCells: number,
+): HarnessSlopeCells {
+  const n = grid.nr * grid.nz;
+  const cells: number[] = [];
+  for (let p = 0; p < n; p++) {
+    if (classification.boundary[p] !== 1) continue;
+    const kind = classification.cellClass[p] as number;
+    if (harnessFacingBasal(kind) || harnessFacingPrism(kind)) cells.push(p);
+  }
+  const classes = new Uint8Array(cells.length);
+  const points = new Uint16Array(cells.length);
+  const tilt = new Float64Array(cells.length);
+  const g = new Float64Array(cells.length);
+  const convex = new Uint8Array(cells.length);
+  const gByCell = new Float64Array(n);
+  cells.forEach((p, k) => {
+    const kind = classification.cellClass[p] as number;
+    const window = harnessSlopeWindow(grid, occupancy, fill, p, kind, windowCells);
+    const t = harnessSlopeTilt(window);
+    classes[k] = kind;
+    points[k] = window.x.length;
+    tilt[k] = t;
+    g[k] = harnessSlopeG(t, kind);
+    convex[k] = window.stops[0] === "convex" || window.stops[1] === "convex" ? 1 : 0;
+    gByCell[p] = g[k] as number;
+  });
+  return { windowCells, cells: Int32Array.from(cells), classes, points, tilt, g, convex, gByCell };
+}
+
+/** c(s) = g + (1 - g) alphaHK(facet, T, s, M1), slope's composite (item 2), in the solver's order; core's alphaHK called unprepared. */
+export function harnessCompositeCoefficient(facet: "basal" | "prism", tempC: number, g: number, s: number): number {
+  return g + (1 - g) * alphaHK(facet, tempC, s, "M1");
+}
+
+/**
+ * The copy's composite surface value (item 3, "Closure"): V1b item 2's bisection on
+ * (sigma_P - s) / (h/2) = c(s) s / (F X0) over [0, sigma_P] to adjacent doubles, keeping the end with
+ * the smaller residual (the lower on a tie); zero when sigma_P <= 0. The copy's own bisection.
+ */
+export function harnessCompositeSurfaceValue(
+  facet: "basal" | "prism",
+  tempC: number,
+  g: number,
+  sigmaP: number,
+  areaFactor: number,
+  halfWidthM: number,
+  kineticLengthM: number,
+): number {
+  if (!(sigmaP > 0)) return 0;
+  const kinetic = areaFactor * kineticLengthM;
+  const residual = (s: number): number => (sigmaP - s) / halfWidthM - (harnessCompositeCoefficient(facet, tempC, g, s) * s) / kinetic;
+  let low = 0;
+  let high = sigmaP;
+  for (let step = 0; ; step++) {
+    if (step > 4096) throw new Error("harness composite closure: bisection did not reach adjacent doubles");
+    const middle = 0.5 * (low + high);
+    if (middle === low || middle === high) break;
+    if (residual(middle) > 0) low = middle;
+    else high = middle;
+  }
+  return Math.abs(residual(low)) <= Math.abs(residual(high)) ? low : high;
+}
+
+/** The arm a stepped copy closes: all-top (its own classification) or slope with g per cell (harnessSlopeCells' gByCell). */
+export type HarnessSteppedArm = { readonly kind: "all-top" } | { readonly kind: "slope"; readonly gByCell: ArrayLike<number> };
+
+/**
+ * The copy of January's closure at a field (items 2 and 3). all-top: its own classification (every
+ * run a top terrace); a facing cell takes core's alphaHK of its facing at its own surface value (the
+ * copy's bisection of V1b item 2) with F = 1; kink and concave cells coefficient one with the window
+ * F. slope: V4's classes; a facing cell takes c(s) = g + (1 - g) alphaHK(facet, T, s, M1) with its g
+ * and the window F (the copy's composite bisection); kink and concave cells coefficient one with the
+ * window F. A coefficient-one cell's surface value is the linear closure's (reported only). Faces,
+ * signs, sums and order are harnessTopTerraceOperator's, so the entries read what the solver read.
+ */
+export function harnessSteppedOperator(
+  grid: HarnessGrid,
+  occupancy: Uint8Array,
+  physics: HarnessPhysics,
+  outer: AxiOuter,
+  sigmaInfinity: number,
+  closure: HarnessClosureField,
+  arm: HarnessSteppedArm,
+): HarnessTopTerraceOperator {
+  const { nr, nz, re, ze, rc, zc } = grid;
+  const n = nr * nz;
+  if (closure.u.length !== n) throw new Error("harness stepped operator: the closure's field does not match the grid");
+  if (arm.kind === "slope" && arm.gByCell.length !== n) throw new Error("harness stepped operator: g does not match the grid");
+  const classification = arm.kind === "all-top" ? harnessAllTopClassification(nr, nz, occupancy) : harnessSlopeClassification(nr, nz, occupancy);
+  const { laws } = HARNESS_TERRACE_CODES;
+  const D = physics.diffusivityM2S;
+  const half = 0.5 * grid.cellSizeM;
+  const kineticLength = physics.kineticLengthM;
+  const volume = new Float64Array(n);
+  const areaR = new Float64Array((nr + 1) * nz);
+  const areaZ = new Float64Array(nr);
+  for (let i = 0; i < nr; i++) {
+    const r0 = re[i] as number;
+    const r1 = re[i + 1] as number;
+    areaZ[i] = Math.PI * (r1 * r1 - r0 * r0);
+  }
+  for (let j = 0; j < nz; j++) {
+    const dz = (ze[j + 1] as number) - (ze[j] as number);
+    for (let i = 0; i <= nr; i++) areaR[i + (nr + 1) * j] = 2 * Math.PI * (re[i] as number) * dz;
+    for (let i = 0; i < nr; i++) {
+      const r0 = re[i] as number;
+      const r1 = re[i + 1] as number;
+      volume[i + nr * j] = Math.PI * (r1 * r1 - r0 * r0) * dz;
+    }
+  }
+  const crystalFace = (area: number, factor: number, coefficient: number): number => (D * area) / (half + (factor * kineticLength) / coefficient);
+  const monopole = (area: number, halfCell: number, rhoSquared: number, extent: number): number => (D * area) / (halfCell + rhoSquared / extent);
+  const basalArm = { kind: "uniform-facet", facet: "basal", set: "M1" } as const;
+  const prismArm = { kind: "uniform-facet", facet: "prism", set: "M1" } as const;
+
+  const active = new Uint8Array(n);
+  const crystalFaces = new Uint8Array(n);
+  const areaFactor = new Float64Array(n).fill(1);
+  const windowAreaFactor = new Float64Array(n).fill(1);
+  const surface = new Float64Array(n);
+  const coefficients = new Float64Array(n);
+  const diag = new Float64Array(n);
+  const offW = new Float64Array(n);
+  const offE = new Float64Array(n);
+  const offS = new Float64Array(n);
+  const offN = new Float64Array(n);
+  const crystalG = new Float64Array(n);
+  const outerG = new Float64Array(n);
+  const rhs = new Float64Array(n);
+  const rOut = re[nr] as number;
+  const zOut = ze[nz] as number;
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nr; i++) {
+      const p = i + nr * j;
+      if (occupancy[p] === 1) {
+        diag[p] = 1;
+        continue;
+      }
+      active[p] = 1;
+      const faces = harnessCrystalFaces(grid, occupancy, i, j);
+      crystalFaces[p] = faces;
+      const window = faces === 0 ? 1 : harnessAreaFactor(grid, occupancy, outer, i, j);
+      windowAreaFactor[p] = window;
+      const law = classification.law[p] as number;
+      // all-top: F = 1 on its facing cells (every run a top terrace), the window F elsewhere; slope: the window F everywhere.
+      const factor = arm.kind === "all-top" && faces !== 0 && law !== laws.one ? 1 : window;
+      areaFactor[p] = factor;
+      let coefficient = 1;
+      if (faces !== 0) {
+        const sigmaP = (closure.u[p] as number) + sigmaInfinity;
+        if (law === laws.one) {
+          surface[p] = (sigmaP * (factor * kineticLength)) / (factor * kineticLength + 1 * half);
+        } else if (arm.kind === "all-top") {
+          const facetArm = law === laws.basal ? basalArm : prismArm;
+          const s = harnessSurfaceValue(facetArm, closure.tempC, sigmaP, factor, half, kineticLength);
+          coefficient = alphaHK(facetArm.facet, closure.tempC, s, facetArm.set);
+          surface[p] = s;
+        } else {
+          const facet = law === laws.basal ? "basal" : "prism";
+          const g = arm.gByCell[p] as number;
+          if (!(g >= 0 && g <= 1)) throw new Error(`harness stepped operator: g ${String(g)} at cell ${p} lies outside [0, 1]`);
+          const s = harnessCompositeSurfaceValue(facet, closure.tempC, g, sigmaP, factor, half, kineticLength);
+          coefficient = harnessCompositeCoefficient(facet, closure.tempC, g, s);
+          surface[p] = s;
+        }
+        coefficients[p] = coefficient;
+      }
+      let coupling = 0;
+      let crystal = 0;
+      let outerSum = 0;
+      if (i > 0) {
+        const area = areaR[i + (nr + 1) * j] as number;
+        if (occupancy[p - 1] === 1) crystal += crystalFace(area, factor, coefficient);
+        else {
+          const g = (D * area) / ((rc[i] as number) - (rc[i - 1] as number));
+          offW[p] = -g;
+          coupling += g;
+        }
+      }
+      if (i + 1 < nr) {
+        const area = areaR[i + 1 + (nr + 1) * j] as number;
+        if (occupancy[p + 1] === 1) crystal += crystalFace(area, factor, coefficient);
+        else {
+          const g = (D * area) / ((rc[i + 1] as number) - (rc[i] as number));
+          offE[p] = -g;
+          coupling += g;
+        }
+      } else if (outer.side !== "noflux") {
+        const area = areaR[nr + (nr + 1) * j] as number;
+        const halfCell = rOut - (rc[i] as number);
+        const z = zc[j] as number;
+        outerSum += outer.side === "dirichlet" ? (D * area) / halfCell : monopole(area, halfCell, rOut * rOut + z * z, rOut);
+      }
+      if (j > 0) {
+        const area = areaZ[i] as number;
+        if (occupancy[p - nr] === 1) crystal += crystalFace(area, factor, coefficient);
+        else {
+          const g = (D * area) / ((zc[j] as number) - (zc[j - 1] as number));
+          offS[p] = -g;
+          coupling += g;
+        }
+      }
+      if (j + 1 < nz) {
+        const area = areaZ[i] as number;
+        if (occupancy[p + nr] === 1) crystal += crystalFace(area, factor, coefficient);
+        else {
+          const g = (D * area) / ((zc[j + 1] as number) - (zc[j] as number));
+          offN[p] = -g;
+          coupling += g;
+        }
+      } else if (outer.top !== "noflux") {
+        const area = areaZ[i] as number;
+        const halfCell = zOut - (zc[j] as number);
+        const r = rc[i] as number;
+        outerSum += outer.top === "dirichlet" ? (D * area) / halfCell : monopole(area, halfCell, r * r + zOut * zOut, zOut);
+      }
+      crystalG[p] = crystal;
+      outerG[p] = outerSum;
+      diag[p] = coupling + crystal + outerSum;
+      rhs[p] = -crystal * sigmaInfinity;
+    }
+  }
+  return {
+    nr,
+    nz,
+    n,
+    sigmaInfinity,
+    cSatPerM3: physics.cSatPerM3,
+    active,
+    crystalFaces,
+    diag,
+    offW,
+    offE,
+    offS,
+    offN,
+    crystalG,
+    outerG,
+    rhs,
+    areaFactor,
+    volume,
+    areaR,
+    areaZ,
+    classification,
+    windowAreaFactor,
+    surface,
+    coefficient: coefficients,
+  };
+}
+
+/**
+ * January check 12 from its parts (item 8): the copy's classes and laws against the solver's at
+ * every published state; all-top's runs against the solver's at every solve (occupancy rebuilt from
+ * the recorded completions); slope's t and g against the solver's at every solve, bit for bit, from
+ * that occupancy and the recorded fills. The value is the count of disagreements.
+ */
+export function check12Stepped(
+  states: ReadonlyArray<{ readonly label: string; readonly agreement: ReturnType<typeof harnessClassAgreement> }>,
+  runs: null | { readonly compared: number; readonly disagreeing: number; readonly first: string | null },
+  slope: null | { readonly solves: number; readonly cells: number; readonly disagreeing: number; readonly first: string | null },
+): CheckResult {
+  let disagreements = 0;
+  const parts: string[] = [];
+  for (const { label, agreement } of states) {
+    disagreements += agreement.classDisagreements + agreement.lawDisagreements;
+    parts.push(
+      `${label}: ${agreement.boundaryCells} boundary cells, ${agreement.classDisagreements} class and ${agreement.lawDisagreements} law disagreements` +
+        (agreement.first === null ? "" : ` (first ${agreement.first})`),
+    );
+  }
+  if (runs !== null) {
+    disagreements += runs.disagreeing;
+    parts.push(`all-top runs at ${runs.compared} solves (occupancy rebuilt from the recorded completions): ${runs.disagreeing} disagree` + (runs.first === null ? "" : ` (first ${runs.first})`));
+  }
+  if (slope !== null) {
+    disagreements += slope.disagreeing;
+    parts.push(
+      `slope t and g at ${slope.solves} solves (${slope.cells} facing cells, from the rebuilt occupancy and the recorded fills): ${slope.disagreeing} disagree` +
+        (slope.first === null ? "" : ` (first ${slope.first})`),
+    );
+  }
+  const compared = (runs?.compared ?? 0) + (slope?.solves ?? 0);
+  return result(12, disagreements, 0, parts.join("; "), states.length > 0 && compared > 0 && (runs === null) !== (slope === null));
 }

@@ -22,6 +22,20 @@
 // "Closure"). `cellClosure` below is that per-cell closure: V1b item 2's closure with the cell's
 // own law and F, or the linear coefficient-one closure G = D A / (h/2 + F X0), which holds for
 // either sign of the cell value; one coefficient per cell, shared by its crystal faces.
+//
+// The WP4 January protocol (registered 2026-12-01, items 1 to 3) adds two named arms for stepped
+// surfaces, both set M1: `all-top`, every run a top terrace (its classification is stepped.ts's),
+// and `slope`, whose basal- and prism-facing cells take the composite coefficient
+// c(s) = g + (1 - g) alphaHK(facet, T, s, M1), with g from the tilt of the fill-corrected surface over
+// a window of `tiltWindowM` (4e-7 m, or 8e-7 m for the second window; nothing else), and whose kink
+// and concave cells take coefficient one. Its three constants are this plan's numerical choices
+// (January item 2, "design"): the surface diffusion length x_s, 10 nm on both facets, and the step
+// heights a, 0.37 nm basal-facing and 0.39 nm prism-facing. This module holds the composite closure
+// (January item 3, "Closure"): V1b item 2's bisection with c(s) in place of alphaHK(facet, T, s), and
+// the Jacobian coefficient c(s) + ((1 - g) alphaHK(facet, T, s)) (sigma0 / s) in that grouping, or
+// c(s) where alphaHK(facet, T, s) is zero. For fixed g, s c(s) is convex and nondecreasing. The
+// conditional floor arm (`all-top-floor`, January item 5) is built only if its trigger fires; it is
+// not built here. Numerics and development evidence only: no physical or validation claim.
 
 import {
   C_ICE,
@@ -43,20 +57,48 @@ export const AXI_UNIFORM_FACET_SET = "M1" as const;
 /** The kinetic parameter set of the top-terrace arm: core's frozen M1 (V4 item 1). */
 export const AXI_TOP_TERRACE_SET = "M1" as const;
 
+/** The kinetic parameter sets of January's two arms: core's frozen M1 (January item 1). */
+export const AXI_ALL_TOP_SET = "M1" as const;
+export const AXI_SLOPE_SET = "M1" as const;
+/** The slope arm's tilt windows R_w, m: 0.4 um, and 0.8 um for the second window (January items 1 and 5). */
+export const AXI_SLOPE_TILT_WINDOWS_M: readonly number[] = [4e-7, 8e-7];
+/** x_s, the surface diffusion length of the slope arm's g, m, on both facets (January item 2, design). */
+export const AXI_SLOPE_SURFACE_DIFFUSION_LENGTH_M = 1e-8;
+/** a, the step height of the slope arm's g on basal-facing cells, m (January item 2, design). */
+export const AXI_SLOPE_STEP_HEIGHT_BASAL_M = 3.7e-10;
+/** a, the step height of the slope arm's g on prism-facing cells, m (January item 2, design). */
+export const AXI_SLOPE_STEP_HEIGHT_PRISM_M = 3.9e-10;
+
 export type AxiArm =
   | { readonly kind: "perfect-absorber" }
   | { readonly kind: "constant"; readonly alphaHK: number }
   | { readonly kind: "uniform-facet"; readonly facet: AxiFacet; readonly set: typeof AXI_UNIFORM_FACET_SET }
-  | { readonly kind: "top-terrace"; readonly set: typeof AXI_TOP_TERRACE_SET };
+  | { readonly kind: "top-terrace"; readonly set: typeof AXI_TOP_TERRACE_SET }
+  | { readonly kind: "all-top"; readonly set: typeof AXI_ALL_TOP_SET }
+  | { readonly kind: "slope"; readonly set: typeof AXI_SLOPE_SET; readonly tiltWindowM: number };
 
 /** The V1-V3 arms, whose crystal conductance does not depend on the field. */
-export type AxiLinearArm = Exclude<AxiArm, { readonly kind: "uniform-facet" } | { readonly kind: "top-terrace" }>;
+export type AxiLinearArm = Exclude<
+  AxiArm,
+  { readonly kind: "uniform-facet" } | { readonly kind: "top-terrace" } | { readonly kind: "all-top" } | { readonly kind: "slope" }
+>;
 /** The V1b arm: one core facet law on every crystal face, at each face's own surface value. */
 export type AxiUniformFacetArm = Extract<AxiArm, { readonly kind: "uniform-facet" }>;
 /** The V4 arm: the design note's rule for stepped surfaces, by terrace.ts's classification. */
 export type AxiTopTerraceArm = Extract<AxiArm, { readonly kind: "top-terrace" }>;
+/** January's first arm: every run a top terrace (stepped.ts's all-top classification). */
+export type AxiAllTopArm = Extract<AxiArm, { readonly kind: "all-top" }>;
+/** January's second arm: the composite coefficient with g from the tilt over the window (stepped.ts). */
+export type AxiSlopeArm = Extract<AxiArm, { readonly kind: "slope" }>;
+/** January's two arms, solved by newton.ts's stepped entry. */
+export type AxiSteppedArm = AxiAllTopArm | AxiSlopeArm;
 
-export const AXI_ARM_KINDS = ["perfect-absorber", "constant", "uniform-facet", "top-terrace"] as const;
+export const AXI_ARM_KINDS = ["perfect-absorber", "constant", "uniform-facet", "top-terrace", "all-top", "slope"] as const;
+
+/** True for January's two arms, all-top and slope. */
+export function isSteppedArm(arm: AxiArm): arm is AxiSteppedArm {
+  return arm.kind === "all-top" || arm.kind === "slope";
+}
 
 export interface AxiConditions {
   readonly tempC: number;
@@ -112,6 +154,24 @@ export function validateArm(arm: AxiArm): void {
     const set = (arm as { set?: unknown }).set;
     if (set !== AXI_TOP_TERRACE_SET) {
       throw new Error(`solver-axi: unknown arm top-terrace with set ${String(set)}; the registered arm takes set M1`);
+    }
+    return;
+  }
+  if (arm.kind === "all-top") {
+    const set = (arm as { set?: unknown }).set;
+    if (set !== AXI_ALL_TOP_SET) {
+      throw new Error(`solver-axi: unknown arm all-top with set ${String(set)}; the registered arm takes set M1`);
+    }
+    return;
+  }
+  if (arm.kind === "slope") {
+    const set = (arm as { set?: unknown }).set;
+    const window = (arm as { tiltWindowM?: unknown }).tiltWindowM;
+    if (set !== AXI_SLOPE_SET || typeof window !== "number" || !AXI_SLOPE_TILT_WINDOWS_M.includes(window)) {
+      throw new Error(
+        `solver-axi: unknown arm slope with set ${String(set)} and tiltWindowM ${String(window)}; ` +
+          "the registered arm takes set M1 and tiltWindowM 4e-7 or 8e-7",
+      );
     }
     return;
   }
@@ -302,4 +362,92 @@ export function cellClosure(
   }
   const s = surfaceValue(law, sigmaP, areaFactor, halfWidthM, kineticLengthM);
   return { surface: s, coefficient: facetCoefficient(law, s), derivative: jacobianCoefficient(law, s) };
+}
+
+// ---------------------------------------------------------------------------------------------
+// January's arms (WP4 January protocol, registered 2026-12-01, items 1 to 3).
+
+/**
+ * The two M1 laws a facing cell of January's arms takes, by its facing, prepared once at T: the same
+ * prepared laws as topTerraceLaws (both build them with facetLaw on set M1).
+ */
+export function steppedLaws(arm: AxiSteppedArm, tempC: number): AxiTopTerraceLaws {
+  validateArm(arm);
+  if (!isSteppedArm(arm)) throw new Error("solver-axi: the stepped laws need the all-top or slope arm");
+  return {
+    basal: facetLaw({ kind: "uniform-facet", facet: "basal", set: arm.set }, tempC),
+    prism: facetLaw({ kind: "uniform-facet", facet: "prism", set: arm.set }, tempC),
+  };
+}
+
+/**
+ * The composite attachment coefficient of a slope facing cell (January items 2 and 3):
+ * c(s) = g + (1 - g) alphaHK(facet, T, s, M1), the design note's 1 - (1 - alphaHK)(1 - g) evaluated
+ * without cancellation; exactly alphaHK(facet, T, s) at g = 0 and exactly one at g = 1. The note's
+ * literal order would round an alphaHK under 1.1e-16 to a zero coefficient at g = 0.
+ */
+export function alphaHKComposite(law: AxiFacetLaw, g: number, s: number): number {
+  return g + (1 - g) * facetCoefficient(law, s);
+}
+
+/**
+ * The surface value s_P of a slope facing cell (January item 3, "Closure"): V1b item 2's bisection
+ * (surfaceValue's algorithm, line for line) on
+ *   (sigma_P - s) / (h/2) = c(s) s / (F X0),  c(s) = alphaHKComposite(law, g, s),
+ * over [0, sigma_P] to adjacent doubles, keeping the end with the smaller residual (the lower end on a
+ * tie); s_P = 0 when sigma_P <= 0. At g = 0 it is surfaceValue's, bit for bit.
+ */
+export function compositeSurfaceValue(
+  law: AxiFacetLaw,
+  g: number,
+  sigmaP: number,
+  areaFactor: number,
+  halfWidthM: number,
+  kineticLengthM: number,
+): number {
+  if (!Number.isFinite(sigmaP)) throw new Error(`solver-axi closure: cell value ${String(sigmaP)} is not finite`);
+  if (!(sigmaP > 0)) return 0;
+  const kinetic = areaFactor * kineticLengthM;
+  const residual = (s: number): number => (sigmaP - s) / halfWidthM - (alphaHKComposite(law, g, s) * s) / kinetic;
+  let low = 0;
+  let high = sigmaP;
+  for (let step = 0; ; step++) {
+    if (step > SURFACE_BISECTION_GUARD) throw new Error("solver-axi closure: bisection did not reach adjacent doubles");
+    const middle = 0.5 * (low + high);
+    if (middle === low || middle === high) break;
+    if (residual(middle) > 0) low = middle;
+    else high = middle;
+  }
+  return Math.abs(residual(low)) <= Math.abs(residual(high)) ? low : high;
+}
+
+/**
+ * The Jacobian coefficient of a slope facing cell (January item 3): the derivative of s c(s) under
+ * M1's A exp(-sigma0 / s), c(s) + ((1 - g) alphaHK(facet, T, s)) (sigma0 / s), in that grouping; c(s)
+ * where alphaHK(facet, T, s) is zero (s <= 0, or an exponential that underflows), where sigma0 / s may
+ * be infinite. At g = 0 this grouping differs from jacobianCoefficient's by a few ulps.
+ */
+export function compositeJacobianCoefficient(law: AxiFacetLaw, g: number, s: number): number {
+  const alphaHKFacet = facetCoefficient(law, s);
+  const alphaHKCell = g + (1 - g) * alphaHKFacet;
+  if (alphaHKFacet === 0) return alphaHKCell;
+  return alphaHKCell + ((1 - g) * alphaHKFacet) * (law.sigma0 / s);
+}
+
+/**
+ * The closure of one slope facing cell at its cell value, with its g held fixed (January item 3):
+ * s_P from compositeSurfaceValue, the coefficient c(s_P) and the Jacobian coefficient; one coefficient
+ * per cell, shared by its crystal faces. g must lie in [0, 1].
+ */
+export function compositeCellClosure(
+  law: AxiFacetLaw,
+  g: number,
+  sigmaP: number,
+  areaFactor: number,
+  halfWidthM: number,
+  kineticLengthM: number,
+): AxiCellClosure {
+  if (!(g >= 0 && g <= 1)) throw new Error(`solver-axi closure: g ${String(g)} lies outside [0, 1]`);
+  const s = compositeSurfaceValue(law, g, sigmaP, areaFactor, halfWidthM, kineticLengthM);
+  return { surface: s, coefficient: alphaHKComposite(law, g, s), derivative: compositeJacobianCoefficient(law, g, s) };
 }

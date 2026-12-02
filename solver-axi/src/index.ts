@@ -1,9 +1,10 @@
 // solver-axi: the axisymmetric float64 reference solver of decision 0063 item 3, built to the WP4
 // V1-V3 protocol of docs/plans/phase10-two-month-program-nov30.md, with the uniform-facet arm and its
-// Newton solver of the WP4 V1b protocol (registered 2026-12-01), and the top-terrace arm, its
+// Newton solver of the WP4 V1b protocol (registered 2026-12-01), the top-terrace arm, its
 // classification, sibling Newton entry and end-time growth of the WP4 V4 protocol (registered
-// 2026-12-01). It imports only @vcc/core and its own files, uses no Node API, and never replaces
-// the CPU oracle.
+// 2026-12-01), and January's all-top and slope arms, their stepped.ts rules, composite closure and
+// stepped Newton entry (WP4 January protocol, registered 2026-12-01). It imports only @vcc/core and
+// its own files, uses no Node API, and never replaces the CPU oracle.
 
 export { axialFaceArea, radialFaceArea, ringVolume } from "./rings.ts";
 export {
@@ -34,22 +35,35 @@ export {
   type WindowMirrors,
 } from "./body.ts";
 export {
+  AXI_ALL_TOP_SET,
   AXI_ARM_KINDS,
   AXI_FACETS,
+  AXI_SLOPE_SET,
+  AXI_SLOPE_STEP_HEIGHT_BASAL_M,
+  AXI_SLOPE_STEP_HEIGHT_PRISM_M,
+  AXI_SLOPE_SURFACE_DIFFUSION_LENGTH_M,
+  AXI_SLOPE_TILT_WINDOWS_M,
   AXI_TOP_TERRACE_SET,
   AXI_UNIFORM_FACET_SET,
+  alphaHKComposite,
   axiPhysics,
   cellClosure,
+  compositeCellClosure,
+  compositeJacobianCoefficient,
+  compositeSurfaceValue,
   crystalFaceConductance,
   crystalFaceConductanceAt,
   facetCoefficient,
   facetLaw,
+  isSteppedArm,
   jacobianCoefficient,
   linearSurfaceValue,
+  steppedLaws,
   surfaceValue,
   topTerraceLaws,
   validateArm,
   validateConditions,
+  type AxiAllTopArm,
   type AxiArm,
   type AxiCellClosure,
   type AxiConditions,
@@ -57,10 +71,23 @@ export {
   type AxiFacetLaw,
   type AxiLinearArm,
   type AxiPhysics,
+  type AxiSlopeArm,
+  type AxiSteppedArm,
   type AxiTopTerraceArm,
   type AxiTopTerraceLaws,
   type AxiUniformFacetArm,
 } from "./kinetics.ts";
+export {
+  AXI_SLOPE_NON_FINITE_TILT,
+  allTopClassification,
+  slopeG,
+  slopeLaws,
+  slopeStepHeightM,
+  slopeTilt,
+  slopeWindow,
+  slopeWindowCells,
+  type SlopeWindow,
+} from "./stepped.ts";
 export {
   TERRACE_BASAL_DOWN,
   TERRACE_BASAL_UP,
@@ -137,7 +164,12 @@ export {
   outerTestHolds,
   picardOperator,
   solveNewton,
+  solveStepped,
   solveTopTerrace,
+  steppedClosure,
+  steppedNewtonSystem,
+  steppedPicardOperator,
+  steppedProblem,
   topTerraceBalanceFloor,
   topTerraceClosure,
   topTerraceInnerTargets,
@@ -150,6 +182,10 @@ export {
   type NewtonProblem,
   type NewtonResult,
   type NewtonStepRecord,
+  type SteppedNewtonOptions,
+  type SteppedNewtonResult,
+  type SteppedProblem,
+  type SteppedSlopeCells,
   type TopTerraceNewtonOptions,
   type TopTerraceNewtonResult,
   type TopTerraceProblem,
@@ -171,6 +207,7 @@ export {
   AXI_COMPLETION_FILL,
   growCrystal,
   growToTime,
+  steppedStartCheck,
   topTerraceStartCheck,
   type GrowthEvent,
   type GrowthFailure,
@@ -180,11 +217,15 @@ export {
   type GrowthResult,
   type GrowthSolveRecord,
   type GrowthStatus,
+  type SteppedStartCheck,
   type TimedGrowthEvent,
   type TimedGrowthProblem,
   type TimedGrowthResult,
   type TimedGrowthState,
   type TimedRimTop,
+  type TimedSlopeRecord,
   type TimedStartCheck,
+  type TimedSteppedStartCheck,
+  type TimedSteppedState,
   type TopTerraceStartCheck,
 } from "./growth.ts";

@@ -20,6 +20,7 @@
 // side; with one constant coefficient on every cell it reproduces the constant arm bit for bit.
 // The V4 arm, top-terrace, is refused by assembleOperator for the same reason: its operators are
 // built the same way, from a geometry whose area factor is the rule's (newton.ts, topTerraceProblem).
+// January's arms, all-top and slope, are refused likewise (newton.ts, steppedProblem).
 // Pure module: no Node APIs.
 
 import { areaFactors, crystalFaceMask, FACE_EAST, FACE_NORTH, FACE_SOUTH, FACE_WEST } from "./body.ts";
@@ -115,6 +116,12 @@ export function assembleOperator(
     throw new Error(
       "solver-axi operator: a top-terrace operator depends on the field and on terrace.ts's classification; " +
         "build it with topTerraceProblem and operatorFromCrystal",
+    );
+  }
+  if (arm.kind === "all-top" || arm.kind === "slope") {
+    throw new Error(
+      `solver-axi operator: the ${arm.kind} arm's operator depends on the field and on stepped.ts's laws; ` +
+        "build it with steppedProblem and operatorFromCrystal",
     );
   }
   validateOuter(outer);

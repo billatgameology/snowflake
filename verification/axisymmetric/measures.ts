@@ -22,7 +22,7 @@
 //
 // Pure module: no Node APIs; nothing from solver-axi at run time.
 
-import { V4_START_HALF_LENGTH_M, V4_START_RADIUS_M, type V4Measure } from "./cases.ts";
+import { JAN_G_BIN_EDGES, V4_START_HALF_LENGTH_M, V4_START_RADIUS_M, type JanMeasure, type V4Measure } from "./cases.ts";
 
 /** What the measures read of a grid: its dimensions, core and edges (the harness's own grid). */
 export interface MeasureGrid {
@@ -407,4 +407,85 @@ export function v4CoreMargin(grid: MeasureGrid, occupancy: ArrayLike<number>, fi
     marginRCells: grid.coreCellsR - outerI,
     marginZCells: grid.coreCellsZ - outerJ,
   };
+}
+
+// ---------------------------------------------------------------------------------------------
+// January (WP4 January protocol, registered 2026-12-01, item 6): V4 item 5's measures with
+// H0 - 4 um beside L - 4 um and R0 - 2 um, the readings' time weighting over 4 to 8 s, the g bins,
+// and the isolation reading's nearness rule. The V4 functions above are unchanged. Numerics and
+// development evidence only: no physical or validation claim.
+
+/** Item 6's pair measures: V4 item 5's, then H0 - 4 um. */
+export const JAN_PAIR_MEASURES: readonly JanMeasure[] = [...V4_PAIR_MEASURES, "H0-4um"];
+
+/** One measure of a shape: V4 item 5's, and H0 - 4 um, the axis column's growth. */
+export function janMeasureValue(shape: V4Shape, measure: JanMeasure): number {
+  if (measure === "H0-4um") return shape.axisHeightM - V4_START_HALF_LENGTH_M;
+  return v4MeasureValue(shape, measure);
+}
+
+/** The bin of a g (item 6): the largest lower edge of 0, 0.01, 0.1, 0.5, 0.9 and 0.99 at or below it (the probe's gBin). */
+export function janGBin(g: number): number {
+  let bin = 0;
+  for (let k = 0; k < JAN_G_BIN_EDGES.length; k++) if (g >= (JAN_G_BIN_EDGES[k] as number)) bin = k;
+  return bin;
+}
+
+/** A time-weighted mean over a window; null when no solve counts inside it. */
+export interface JanWindowMean {
+  readonly fromS: number;
+  readonly toS: number;
+  /** Time inside the window covered by the solves, s. */
+  readonly coveredS: number;
+  readonly mean: number | null;
+}
+
+/**
+ * The time-weighted mean over [fromS, toS] of one value per solve: each solve counts from its time
+ * until the next solve, the last until the end time (V4 item 5's weighting; the probe's windowMeans,
+ * in its order of arithmetic). A solve whose value is null (a rim top's g where there is no rim top)
+ * is not counted, and its time is not covered.
+ */
+export function janWindowMean(timesS: readonly number[], values: ReadonlyArray<number | null>, endTimeS: number, fromS: number, toS: number): JanWindowMean {
+  if (timesS.length !== values.length) throw new Error("January readings: one value per solve");
+  let covered = 0;
+  let sum = 0;
+  for (let k = 0; k < timesS.length; k++) {
+    const value = values[k];
+    if (value === null || value === undefined) continue;
+    const next = k + 1 < timesS.length ? (timesS[k + 1] as number) : endTimeS;
+    const low = Math.max(timesS[k] as number, fromS);
+    const high = Math.min(next, toS);
+    if (!(high > low)) continue;
+    const dt = high - low;
+    covered += dt;
+    sum += value * dt;
+  }
+  return { fromS, toS, coveredS: covered, mean: covered > 0 ? sum / covered : null };
+}
+
+/** Item 6, "Isolation reading": which control's pair a candidate's pair is nearer, by the absolute difference between unrounded pairs. */
+export interface JanNearness {
+  readonly pair: number;
+  readonly first: number;
+  readonly second: number;
+  /** |pair - first| and |pair - second|, in percentage points (100 times the fractions' difference). */
+  readonly toFirstPoints: number;
+  readonly toSecondPoints: number;
+  /** The midpoint of the two controls' pairs, as a fraction. */
+  readonly midpoint: number;
+  /** "first" or "second" by the smaller absolute difference; an exact tie is called "neither". */
+  readonly call: "first" | "second" | "neither";
+}
+
+/**
+ * The nearness call of item 6's isolation reading: the candidate's pair is nearer the control whose
+ * pair it differs from by the smaller absolute difference, compared between the unrounded fractions;
+ * an exact tie is called neither. The differences are reported in percentage points.
+ */
+export function janNearness(pair: number, first: number, second: number): JanNearness {
+  const toFirst = Math.abs(pair - first);
+  const toSecond = Math.abs(pair - second);
+  const call = toFirst < toSecond ? "first" : toSecond < toFirst ? "second" : "neither";
+  return { pair, first, second, toFirstPoints: 100 * toFirst, toSecondPoints: 100 * toSecond, midpoint: 0.5 * (first + second), call };
 }

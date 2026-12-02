@@ -65,16 +65,38 @@
 // fill changes the stepping only. growCrystal refuses a start fill by name, since its radius rule's
 // R0 excludes the fill.
 //
+// January's arms, all-top and slope (WP4 January protocol, registered 2026-12-01, items 3 and 4),
+// take branches of their own beside top-terrace's; every other arm's path and V5's start-fill code are
+// unchanged:
+//  - Before every solve the occupancy is reclassified and the event's problem rebuilt (newton.ts,
+//    steppedProblem): faces, classes, the arm's law and F per cell and, under slope, every facing
+//    cell's t and g from the occupancy and the fills at that solve. g is computed once per event,
+//    before the solve, and held through the solve, the step and any readout in it; it never reads the
+//    field, so a published state's g is its last solve's. The field comes from the stepped entry,
+//    solveStepped, warm from the previous event's as for top-terrace. A boundary cell with zero
+//    conductance stops the run, as under top-terrace; a non-finite t stops it by name (stepped.ts).
+//  - Records: each event's top runs are the law-bearing classification's under all-top (every run),
+//    and V4's under slope (a record, as for uniform-facet); the rim top is V4 item 5's on V4's
+//    classification under both, its outer cell's surface value from the solver's closure. Under slope
+//    each event also records every facing cell's fill, t and g at its solve (January check 12), and
+//    each published state carries its solve's law per cell and, under slope, its t and g.
+//  - Check 5's second start (January item 4): the start body's converged field under the constant arm
+//    at coefficient one, then the stepped solve of that body from it, beside the first event's solve
+//    from u = 0 (steppedStartCheck); recorded as steppedStartCheck, startCheck staying top-terrace's.
+// growCrystal refuses both arms by name: they grow to an end time.
+//
 // Pure module: no Node APIs.
 
 import {
   axiPhysics,
   facetLaw,
+  isSteppedArm,
   linearSurfaceValue,
   validateArm,
   type AxiArm,
   type AxiConditions,
   type AxiPhysics,
+  type AxiSteppedArm,
   type AxiTopTerraceArm,
   type AxiUniformFacetArm,
 } from "./kinetics.ts";
@@ -82,18 +104,29 @@ import type { AxiGrid } from "./grid.ts";
 import { crystalFaceMask } from "./body.ts";
 import {
   solveNewton,
+  solveStepped,
   solveTopTerrace,
+  steppedProblem,
   topTerraceBalanceFloor,
   topTerraceProblem,
   type AxiNewtonFailure,
   type NewtonResult,
   type NewtonStepRecord,
+  type SteppedNewtonResult,
+  type SteppedProblem,
   type TopTerraceNewtonResult,
   type TopTerraceProblem,
 } from "./newton.ts";
 import { assembleCrystalGeometry, assembleOperator, type AxiOperator, type AxiOuter } from "./operator.ts";
 import { AXI_PCG_ITERATION_LIMIT_FAILURE, solvePcg, type PcgResult } from "./pcg.ts";
-import { classifyTerraces, rimTopRun, topTerraceRuns, type TerraceClassification, type TerraceRun } from "./terrace.ts";
+import {
+  TERRACE_LAW_ONE,
+  classifyTerraces,
+  rimTopRun,
+  topTerraceRuns,
+  type TerraceClassification,
+  type TerraceRun,
+} from "./terrace.ts";
 
 /** A cell completes when its fill reaches 1 - 1e-12 (protocol item 3). */
 export const AXI_COMPLETION_FILL = 1 - 1e-12;
@@ -232,7 +265,7 @@ function solveRecord(result: PcgResult): GrowthSolveRecord {
   };
 }
 
-function newtonSolveRecord(result: NewtonResult | TopTerraceNewtonResult): GrowthSolveRecord {
+function newtonSolveRecord(result: NewtonResult | TopTerraceNewtonResult | SteppedNewtonResult): GrowthSolveRecord {
   return {
     converged: result.converged,
     failure: result.failure,
@@ -307,6 +340,28 @@ export interface TimedGrowthEvent {
   readonly rimTop: TimedRimTop | null;
   /** Each Newton step of the solve (V1b item 3, "Reported"); null for the V1-V3 arms. */
   readonly newtonSteps: readonly NewtonStepRecord[] | null;
+  /** slope only (January check 12): every facing cell's fill, t and g at this solve; absent for every other arm. */
+  readonly slope?: TimedSlopeRecord;
+}
+
+/** Every facing boundary cell of a slope solve, in index order, with its fill, t and g at the solve (January item 1). */
+export interface TimedSlopeRecord {
+  readonly cells: Int32Array;
+  /** The cell's own fill at the solve, before the step. */
+  readonly fills: Float64Array;
+  /** t, from the occupancy and fills at the solve. */
+  readonly tilts: Float64Array;
+  /** g(t), held through the solve, the step and any readout in it. */
+  readonly g: Float64Array;
+}
+
+/** A published state's laws under all-top or slope, from the state's solve (January items 2 and 3). */
+export interface TimedSteppedState {
+  /** The arm's law of every boundary cell (TERRACE_LAW_*): all-top's classification's, or slope's by class. */
+  readonly law: Uint8Array;
+  /** slope: t and g of every cell at the state's solve, zero off the facing cells; null under all-top. */
+  readonly tilt: Float64Array | null;
+  readonly g: Float64Array | null;
 }
 
 /** A published state (V4 item 1): at a readout time, or at the end time. */
@@ -318,13 +373,18 @@ export interface TimedGrowthState {
   readonly fill: Float64Array;
   readonly u: Float64Array;
   readonly operator: AxiOperator;
-  /** terrace.ts's classification of this occupancy: the law-bearing one under top-terrace, a record otherwise. */
+  /**
+   * terrace.ts's classification of this occupancy: the law-bearing one under top-terrace and all-top
+   * (stepped.ts's, every run a top terrace), a record otherwise (slope's laws are in `stepped`).
+   */
   readonly classification: TerraceClassification;
   /** Every boundary cell's surface value s_P at the solve, from the solver's closure; zero elsewhere. */
   readonly surface: Float64Array;
   /** Fills held at one when this state's fills were advanced (expected zero). */
   readonly heldAtOne: number;
   readonly ledger: GrowthLedger;
+  /** all-top and slope only: the laws (and slope's t and g) of the state's solve; absent for every other arm. */
+  readonly stepped?: TimedSteppedState;
 }
 
 /** Check 5's two starts of a top-terrace start body (V4 item 3, "Starts"). */
@@ -340,6 +400,19 @@ export interface TimedStartCheck extends TopTerraceStartCheck {
   readonly fromZero: TopTerraceNewtonResult;
 }
 
+/** Check 5's two starts of an all-top or slope start body (January item 4). */
+export interface SteppedStartCheck {
+  /** The constant arm at coefficient one and its own solve from u = 0 (solvePcg on assembleOperator). */
+  readonly constantArm: { readonly arm: { readonly kind: "constant"; readonly alphaHK: number }; readonly result: PcgResult };
+  /** The start body's stepped solve from that field; null when the constant arm's solve did not converge. */
+  readonly fromConstantArm: SteppedNewtonResult | null;
+}
+
+export interface TimedSteppedStartCheck extends SteppedStartCheck {
+  /** The first event's solve, from u = 0, with its converged field as solved (a copy). */
+  readonly fromZero: SteppedNewtonResult;
+}
+
 export interface TimedGrowthProblem {
   readonly grid: AxiGrid;
   /** The start crystal. Not modified. */
@@ -351,7 +424,10 @@ export interface TimedGrowthProblem {
   readonly endTimeS: number;
   /** Readout times inside (0, t_end), strictly increasing; may be empty. */
   readonly readoutTimesS: readonly number[];
-  /** Top-terrace only: the sibling Newton entry's inner sum floor, V1b's 1e-9 or the registered remedy. */
+  /**
+   * Top-terrace, all-top and slope only: the sibling Newton entries' inner sum floor, V1b's 1e-9 or the
+   * registered remedy (V4 item 3; January item 4 extends it to the stepped entry).
+   */
   readonly innerBalanceFloor?: number;
   /**
    * Opt-in start fill (WP4 V5 protocol, registered 2026-12-01, item 1): one partial fill per cell,
@@ -371,7 +447,7 @@ export interface TimedGrowthResult {
   readonly physics: AxiPhysics;
   readonly endTimeS: number;
   readonly readoutTimesS: readonly number[];
-  /** The inner sum floor the top-terrace solves ran with; null for every other arm. */
+  /** The inner sum floor the top-terrace, all-top or slope solves ran with; null for every other arm. */
   readonly innerBalanceFloor: number | null;
   /** Start volume-equivalent radius, m (both halves). */
   readonly startRadiusM: number;
@@ -383,6 +459,8 @@ export interface TimedGrowthResult {
   readonly ledger: GrowthLedger;
   /** Top-terrace only: check 5's starts of the start body; null for every other arm. */
   readonly startCheck: TimedStartCheck | null;
+  /** all-top and slope only: check 5's starts of the start body (January item 4); absent for every other arm. */
+  readonly steppedStartCheck?: TimedSteppedStartCheck;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -409,6 +487,18 @@ interface SolveView {
   readonly classification: TerraceClassification;
   readonly surface: Float64Array;
   readonly newtonSteps: readonly NewtonStepRecord[] | null;
+  /** all-top and slope only (January items 1 and 3); absent for every other arm. */
+  readonly stepped?: SteppedView;
+}
+
+/** The January records of one all-top or slope solve. */
+interface SteppedView {
+  /** V4's classification of the occupancy (terrace.ts), whose rim top the records report (V4 item 5). */
+  readonly registered: TerraceClassification;
+  /** The laws (and slope's t and g) a state of this solve publishes. */
+  readonly state: TimedSteppedState;
+  /** slope: every facing cell's fill, t and g at the solve; null under all-top. */
+  readonly slope: TimedSlopeRecord | null;
 }
 
 interface EventExtras {
@@ -416,6 +506,8 @@ interface EventExtras {
   readonly topRuns: readonly TerraceRun[];
   readonly rimTop: TimedRimTop | null;
   readonly newtonSteps: readonly NewtonStepRecord[] | null;
+  /** slope only: every facing cell's fill, t and g at the solve. */
+  readonly slope?: TimedSlopeRecord;
 }
 
 interface EngineOutput {
@@ -440,6 +532,8 @@ interface EngineOutput {
   readonly lastView: SolveView | null;
   readonly finalHeldAtOne: number;
   readonly firstTopTerrace: TopTerraceNewtonResult | null;
+  /** all-top and slope: the first event's solve, its field as solved (a copy); null for every other arm. */
+  readonly firstStepped: SteppedNewtonResult | null;
 }
 
 /** The surface values of a V1-V3 arm's linear closure at its field, on boundary cells (reported only). */
@@ -482,6 +576,58 @@ function eventExtras(grid: AxiGrid, fill: Float64Array, view: SolveView): EventE
   };
 }
 
+/**
+ * The records of one all-top or slope solve (January items 1 and 3): its top runs are the
+ * law-bearing classification's under all-top and V4's under slope (`classification`), its rim top is
+ * V4 item 5's on V4's classification, and under slope every facing cell's fill, t and g at the solve.
+ */
+function steppedView(grid: AxiGrid, filled: Uint8Array, fill: Float64Array, problem: SteppedProblem, result: SteppedNewtonResult): SolveView {
+  const registered = classifyTerraces(grid, filled);
+  const slope = problem.slope;
+  let record: TimedSlopeRecord | null = null;
+  if (slope !== null) {
+    const cells: number[] = [];
+    for (const p of problem.geometry.boundaryCells) if (problem.law[p] !== TERRACE_LAW_ONE) cells.push(p);
+    const facing = Int32Array.from(cells);
+    record = {
+      cells: facing,
+      fills: Float64Array.from(cells, (p) => fill[p] as number),
+      tilts: Float64Array.from(cells, (p) => slope.tilt[p] as number),
+      g: Float64Array.from(cells, (p) => slope.g[p] as number),
+    };
+  }
+  return {
+    classification: problem.classification ?? registered,
+    surface: result.surface,
+    newtonSteps: result.steps,
+    stepped: {
+      registered,
+      state: { law: problem.law, tilt: slope === null ? null : slope.tilt, g: slope === null ? null : slope.g },
+      slope: record,
+    },
+  };
+}
+
+/** eventExtras for an all-top or slope solve: the rim top from V4's classification, and slope's record. */
+function steppedEventExtras(grid: AxiGrid, fill: Float64Array, view: SolveView, stepped: SteppedView): EventExtras {
+  const extra = eventExtras(grid, fill, view);
+  const rim = rimTopRun(topTerraceRuns(stepped.registered));
+  return {
+    ...extra,
+    rimTop:
+      rim === null
+        ? null
+        : {
+            line: rim.line,
+            first: rim.first,
+            last: rim.last,
+            outerCell: [rim.last, rim.line],
+            surface: view.surface[rim.last + grid.nr * rim.line] as number,
+          },
+    ...(stepped.slope === null ? {} : { slope: stepped.slope }),
+  };
+}
+
 function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
   const { grid, arm, conditions, outer } = setup;
   const n = grid.nr * grid.nz;
@@ -513,13 +659,20 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
   const terraceArm: AxiTopTerraceArm | null = arm.kind === "top-terrace" ? arm : null;
   let terrace: TopTerraceProblem | null =
     terraceArm === null ? null : topTerraceProblem(grid, filled, physics, outer, sigmaInfinity, terraceArm, conditions.tempC);
+  // January's arms: the event's problem from the occupancy and the fills at its solve (here the start
+  // fills), rebuilt before every later solve; null for every other arm.
+  const steppedArm: AxiSteppedArm | null = isSteppedArm(arm) ? arm : null;
+  let stepped: SteppedProblem | null =
+    steppedArm === null ? null : steppedProblem(grid, filled, fill, physics, outer, sigmaInfinity, steppedArm, conditions.tempC);
   let geometry = uniform === null ? null : assembleCrystalGeometry(grid, filled, physics, outer, sigmaInfinity);
   let operator =
-    terrace !== null
-      ? terrace.geometry.base
-      : geometry === null
-        ? assembleOperator(grid, filled, physics, arm, outer, sigmaInfinity)
-        : geometry.base;
+    stepped !== null
+      ? stepped.geometry.base
+      : terrace !== null
+        ? terrace.geometry.base
+        : geometry === null
+          ? assembleOperator(grid, filled, physics, arm, outer, sigmaInfinity)
+          : geometry.base;
   let startVolumeHalf = 0;
   for (let p = 0; p < n; p++) if (filled[p] === 1) startVolumeHalf += operator.volume[p] as number;
   if (!(startVolumeHalf > 0)) throw new Error("solver-axi growth: the start crystal is empty");
@@ -541,6 +694,7 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
   let lastView: SolveView | null = null;
   let finalHeldAtOne = 0;
   let firstTopTerrace: TopTerraceNewtonResult | null = null;
+  let firstStepped: SteppedNewtonResult | null = null;
   const rate = new Float64Array(n);
   const reached = new Float64Array(n);
   let status: GrowthStatus | null = null;
@@ -566,6 +720,22 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
       converged = result.converged;
       solveFailure = result.failure;
       if (timed) view = { classification: terrace.classification, surface: result.surface, newtonSteps: result.steps };
+    } else if (stepped !== null && steppedArm !== null) {
+      // January items 3 and 4: reclassified, with the faces, the arm's laws and F and, under slope, every
+      // facing cell's t and g from this occupancy and these fills, after every completion event and before
+      // this solve; g is held through the solve, the step and any readout in it.
+      if (index > 0) stepped = steppedProblem(grid, filled, fill, physics, outer, sigmaInfinity, steppedArm, conditions.tempC);
+      // The same warm start; the stepped entry refuses enclosed vapor before it starts.
+      for (let p = 0; p < n; p++) if (filled[p] === 1) field[p] = 0;
+      const result = solveStepped(stepped, field, { innerBalanceFloor: setup.innerBalanceFloor });
+      // The first event's converged field, as solved (completions later zero cells of the live field).
+      if (index === 0) firstStepped = { ...result, u: Float64Array.from(result.u) };
+      operator = result.operator;
+      field = result.u;
+      solve = newtonSolveRecord(result);
+      converged = result.converged;
+      solveFailure = result.failure;
+      if (timed) view = steppedView(grid, filled, fill, stepped, result);
     } else if (geometry === null || uniform === null || law === null) {
       if (index > 0) operator = assembleOperator(grid, filled, physics, arm, outer, sigmaInfinity);
       // Warm start: the previous field, zero on filled cells (the first solve starts from zero).
@@ -598,7 +768,8 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
     const partialHalf = partialVolume(operator, fill);
     let boundaryCells = 0;
     for (let p = 0; p < n; p++) if (operator.active[p] === 1 && (operator.crystalG[p] as number) > 0) boundaryCells++;
-    const extra = view === null ? null : eventExtras(grid, fill, view);
+    const extra =
+      view === null ? null : view.stepped === undefined ? eventExtras(grid, fill, view) : steppedEventExtras(grid, fill, view, view.stepped);
     if (view !== null) lastView = view;
     if (!converged) {
       status = "not-converged";
@@ -632,6 +803,10 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
         // included; the other arms keep their path, which skips such a cell.
         if (terraceArm !== null && (operator.crystalFaces[p] as number) !== 0) {
           throw new Error(`solver-axi growth: non-positive uptake 0 at cell ${p} (a top-terrace boundary cell with zero conductance)`);
+        }
+        // January item 3 ("Engine"): the same stop under all-top and slope.
+        if (steppedArm !== null && (operator.crystalFaces[p] as number) !== 0) {
+          throw new Error(`solver-axi growth: non-positive uptake 0 at cell ${p} (a boundary cell of the ${steppedArm.kind} arm with zero conductance)`);
         }
         continue;
       }
@@ -708,6 +883,8 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
             suppliedHalfM3: supplied,
             imbalanceOverStart: imbalance / startVolumeHalf,
           },
+          // January: the solve's laws and g, held through this readout (absent for every other arm).
+          ...(view.stepped === undefined ? {} : { stepped: view.stepped.state }),
         });
         nextReadout++;
       }
@@ -831,6 +1008,7 @@ function stepGrowth(setup: EngineSetup, end: GrowthEnd): EngineOutput {
     lastView,
     finalHeldAtOne,
     firstTopTerrace,
+    firstStepped,
   };
 }
 
@@ -839,6 +1017,9 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
   validateArm(problem.arm);
   if (problem.arm.kind === "top-terrace") {
     throw new Error("solver-axi growth: the top-terrace arm grows to an end time (growToTime), not by growCrystal's radius rule");
+  }
+  if (problem.arm.kind === "all-top" || problem.arm.kind === "slope") {
+    throw new Error(`solver-axi growth: the ${problem.arm.kind} arm grows to an end time (growToTime), not by growCrystal's radius rule`);
   }
   // V5 item 1: a start fill is growToTime's input. GrowthProblem has no such field, but a caller
   // holding a wider object could hand one over; it is refused by name, never ignored, since the
@@ -903,6 +1084,35 @@ export function topTerraceStartCheck(
   };
 }
 
+/**
+ * Check 5's second start under all-top or slope (January item 4): the start body's converged field
+ * under the constant arm at coefficient one (the window F on every boundary cell, solvePcg from u = 0,
+ * as that arm's own path), and the stepped solve of the same body, with the fills `fill` at its first
+ * solve (zero on every registered row), from that field. On the start body all-top is top-terrace and
+ * every slope facing cell has t = 0 and g = 0.
+ */
+export function steppedStartCheck(
+  grid: AxiGrid,
+  filled: Uint8Array,
+  fill: Float64Array,
+  conditions: AxiConditions,
+  outer: AxiOuter,
+  arm: AxiSteppedArm,
+  innerBalanceFloor?: number,
+): SteppedStartCheck {
+  validateArm(arm);
+  if (!isSteppedArm(arm)) throw new Error("solver-axi growth: this check 5 second start is the all-top and slope arms'");
+  const physics = axiPhysics(conditions);
+  const constantArm = { kind: "constant", alphaHK: 1 } as const;
+  const operator = assembleOperator(grid, filled, physics, constantArm, outer, conditions.sigmaInfinity);
+  const linear = solvePcg(operator, new Float64Array(operator.n));
+  const problem = steppedProblem(grid, filled, fill, physics, outer, conditions.sigmaInfinity, arm, conditions.tempC);
+  return {
+    constantArm: { arm: constantArm, result: linear },
+    fromConstantArm: linear.converged ? solveStepped(problem, linear.u, { innerBalanceFloor }) : null,
+  };
+}
+
 function requireTimes(endTimeS: number, readoutTimesS: readonly number[]): void {
   if (!Number.isFinite(endTimeS) || endTimeS <= 0) throw new Error("solver-axi growth: the end time must be finite and positive");
   let previous = 0;
@@ -946,8 +1156,9 @@ function requireInitialFill(grid: AxiGrid, filled: Uint8Array, initialFill: Floa
 /**
  * Grow the crystal by event stepping to `endTimeS`, with a state at each readout time (V4 item 3,
  * "Growth"). Every arm takes its own solve path; the top-terrace arm is reclassified before every
- * solve and solved by the sibling Newton entry. An opt-in start fill (V5 item 1) sets the fills at
- * the start.
+ * solve and solved by the sibling Newton entry, and January's all-top and slope arms likewise by the
+ * stepped entry, with slope's g from the fills at each solve. An opt-in start fill (V5 item 1) sets
+ * the fills at the start.
  */
 export function growToTime(problem: TimedGrowthProblem): TimedGrowthResult {
   validateArm(problem.arm);
@@ -955,15 +1166,24 @@ export function growToTime(problem: TimedGrowthProblem): TimedGrowthResult {
   requireTimes(problem.endTimeS, problem.readoutTimesS);
   const n = grid.nr * grid.nz;
   if (problem.filled.length !== n) throw new Error("solver-axi growth: occupancy does not match the grid");
-  if (arm.kind !== "top-terrace" && problem.innerBalanceFloor !== undefined) {
-    throw new Error("solver-axi growth: the inner sum floor is the top-terrace entry's parameter; the other arms keep their paths");
+  const steppedArm: AxiSteppedArm | null = isSteppedArm(arm) ? arm : null;
+  if (arm.kind !== "top-terrace" && steppedArm === null && problem.innerBalanceFloor !== undefined) {
+    throw new Error(
+      "solver-axi growth: the inner sum floor is the top-terrace entry's parameter (and the stepped entry's, under all-top and slope); " +
+        "the other arms keep their paths",
+    );
   }
-  const innerBalanceFloor = arm.kind === "top-terrace" ? topTerraceBalanceFloor(problem.innerBalanceFloor) : null;
+  const innerBalanceFloor = arm.kind === "top-terrace" || steppedArm !== null ? topTerraceBalanceFloor(problem.innerBalanceFloor) : null;
   // V5 item 1: refused after the earlier refusals and before any solve; absent, the engine starts
   // from zero fills as before.
   const initialFill = problem.initialFill === undefined ? undefined : requireInitialFill(grid, problem.filled, problem.initialFill);
   const readoutTimesS = [...problem.readoutTimesS];
   const starts = arm.kind === "top-terrace" ? topTerraceStartCheck(grid, problem.filled, conditions, outer, arm, innerBalanceFloor ?? undefined) : null;
+  // January item 4: check 5's second start, on the start body with the fills of the first solve.
+  const steppedStarts =
+    steppedArm === null
+      ? null
+      : steppedStartCheck(grid, problem.filled, initialFill ?? new Float64Array(n), conditions, outer, steppedArm, innerBalanceFloor ?? undefined);
   const grown = stepGrowth(
     { grid, filled: problem.filled, arm, conditions, outer, innerBalanceFloor: innerBalanceFloor ?? undefined, initialFill },
     { kind: "time", endTimeS: problem.endTimeS, readoutTimesS },
@@ -990,10 +1210,14 @@ export function growToTime(problem: TimedGrowthProblem): TimedGrowthResult {
       topRuns: extra.topRuns,
       rimTop: extra.rimTop,
       newtonSteps: extra.newtonSteps,
+      // January check 12: slope's facing cells with their fill, t and g (absent for every other arm).
+      ...(extra.slope === undefined ? {} : { slope: extra.slope }),
     };
   });
   const lastEvent = events[events.length - 1] as TimedGrowthEvent;
   const first = grown.firstTopTerrace;
+  const firstStepped = grown.firstStepped;
+  if (steppedStarts !== null && firstStepped === null) throw new Error("solver-axi growth: an all-top or slope growth lost its first solve");
   return {
     status: grown.status,
     failure: grown.failure,
@@ -1018,8 +1242,10 @@ export function growToTime(problem: TimedGrowthProblem): TimedGrowthResult {
       surface: lastView.surface,
       heldAtOne: grown.finalHeldAtOne,
       ledger: grown.ledger,
+      ...(lastView.stepped === undefined ? {} : { stepped: lastView.stepped.state }),
     },
     ledger: grown.ledger,
     startCheck: starts === null || first === null ? null : { fromZero: first, ...starts },
+    ...(steppedStarts === null || firstStepped === null ? {} : { steppedStartCheck: { fromZero: firstStepped, ...steppedStarts } }),
   };
 }

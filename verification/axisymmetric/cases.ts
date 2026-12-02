@@ -1777,3 +1777,370 @@ export function v5Selection(only: string | undefined, cases: readonly V5Case[] =
   }
   return selected;
 }
+
+// ---------------------------------------------------------------------------------------------
+// The WP4 January roster (January protocol, registered 2026-12-01 before any January code; items 1
+// and 5 to 7, with item 7's forecasts F51-F58). V4 item 4's case, unchanged: -5 C, 101325 Pa,
+// sigma_inf 0.01, M1, the cylinder of radius 2 um and half-length 4 um, V4 item 2's grids (core
+// 6.4 x 10.4 um, monopole at 1,200 um) at 0.4, 0.2, 0.1 and 0.05 um, every row grown to 8 s with a
+// 4 s readout. The candidates are jat-<h> (`all-top`) and jsl-<h> (`slope`, R_w 0.4 um), eight
+// rows; the controls are V4's twelve rows v4t-, v4u- and v4k-<h>, rerun at January's commit by
+// `rows --set v4` (V4's roster and producer, unchanged). Named now and run only on their trigger:
+// the floor arm jaf-<h> (not built) and the second window jsw-<h> (slope at R_w 0.8 um). Its own
+// types: the earlier rosters are unchanged. Numerics and development evidence only: no physical or
+// validation claim.
+
+export const JAN_LABEL = "numerics verification: WP4 axisymmetric reference solver, January" as const;
+export const JAN_CLAIM_BOUNDARY =
+  "Numerics and development evidence about two lattice rules for stepped surfaces on one case (decision 0063 item 3; " +
+  "WP4 January protocol, registered 2026-12-01): grid agreement of each rule at one temperature and one far field, " +
+  "not an error against a reference and not a mechanism. No physical claim, no validation claim, no test hook; " +
+  "probe values are scratch values, not solver results. A rule that converges is a numerical finding for G6.";
+
+/** Check 13: at 8 s every filled or partly filled cell lies 2 um inside the uniform core, on every candidate and conditional row. */
+export const JAN_CORE_MARGIN_M = 2e-6;
+/** Item 6: the converged test's fraction, "under 5% of its 0.05 um value" (strict), and the labels' "5% or more" (inclusive). */
+export const JAN_CONVERGENCE_FRACTION = 0.05;
+/** Item 6: a slope facing cell is a facet-law cell when its g is under 0.1. */
+export const JAN_FACET_LAW_G = 0.1;
+/** Item 6: g by facing in bins from 0, 0.01, 0.1, 0.5, 0.9 and 0.99 (lower edges; the last bin is [0.99, 1]). */
+export const JAN_G_BIN_EDGES: readonly number[] = [0, 0.01, 0.1, 0.5, 0.9, 0.99];
+/** Item 6: the readings' window and the precondition's, 4 to 8 s. */
+export const JAN_WINDOW_FROM_S = 4;
+export const JAN_WINDOW_TO_S = 8;
+/** Item 7: a difference above 1e-6 relative from the probe is diagnosed before the table is read. */
+export const JAN_PROBE_DIAGNOSE_RELATIVE = 1e-6;
+
+/** Item 1's arms: all-top, slope at R_w 0.4 um, and the second window's slope at 0.8 um. */
+export const JAN_ALL_TOP_ARM: AxiArm = { kind: "all-top", set: "M1" };
+export const JAN_SLOPE_ARM: AxiArm = { kind: "slope", set: "M1", tiltWindowM: 4e-7 };
+export const JAN_SECOND_WINDOW_ARM: AxiArm = { kind: "slope", set: "M1", tiltWindowM: 8e-7 };
+/** Item 5's floor arm, named and built only on its trigger (it is not built): all-top with a floor over 0.8 um near step ends. */
+export interface JanFloorArm {
+  readonly kind: "all-top-floor";
+  readonly set: "M1";
+  readonly floorLengthM: number;
+}
+export const JAN_FLOOR_ARM: JanFloorArm = { kind: "all-top-floor", set: "M1", floorLengthM: 8e-7 };
+
+export type JanFamily = "jat" | "jsl" | "jaf" | "jsw";
+/** Item 6's measures: V4 item 5's, with H0 - 4 um beside L - 4 um and R0 - 2 um. */
+export type JanMeasure = V4Measure | "H0-4um";
+
+export interface JanCase {
+  readonly id: string;
+  readonly set: "jan";
+  readonly family: JanFamily;
+  /** Item 5: the eight candidate rows, and the conditional rows named now. */
+  readonly role: "candidate" | "conditional";
+  readonly cellTag: V4CellTag;
+  /** Uniform core cell size h, metres. */
+  readonly cellSizeM: number;
+  /** The solver's arm; the floor arm's is named but not built. */
+  readonly arm: AxiArm | JanFloorArm;
+  /** False for the floor arm, whose arm is built only on its trigger. */
+  readonly built: boolean;
+  /** V4 item 2's grid: the core in cells and the outer extent. */
+  readonly grid: {
+    readonly coreCellsR: number;
+    readonly coreCellsZ: number;
+    readonly extentRM: number;
+    readonly extentZM: number;
+  };
+  readonly coreRM: number;
+  readonly coreZM: number;
+  /** V4 item 2, "Start": the cylinder, in core cells (the harness's disc body, strict <). */
+  readonly body: Extract<AxiNominalBody, { readonly kind: "disc" }>;
+  readonly outer: AxiOuter;
+  readonly endTimeS: number;
+  readonly readoutTimesS: readonly number[];
+  /** Slope arms: K = floor(R_w / h + 1e-9), the window's reach in cells; null otherwise. */
+  readonly windowCells: number | null;
+  /** Check 13's margin, metres. */
+  readonly coreMarginM: number;
+  /** Item 8's checks for this row (9 and 11 are checks of the package and of the table). */
+  readonly checks: readonly number[];
+  /** Item 7: the committed probe record this row is compared with bit for bit; null for a row with no scratch counterpart. */
+  readonly probe: null | { readonly file: string };
+  /** True for a row no scratch run has seen (the two 0.05 um candidates, and conditional rows without a probe record). */
+  readonly heldOut: boolean;
+  /** A conditional row's trigger (item 5); null on a candidate row. */
+  readonly trigger: null | "floor" | "second-window";
+  readonly description: string;
+}
+
+/** A ladder: one rule's rows from the coarsest grid to the finest (item 6 reads its two finest). */
+export interface JanLadder {
+  readonly name: string;
+  readonly family: string;
+  readonly role: "candidate" | "conditional" | "control";
+  readonly ids: readonly string[];
+}
+
+export type JanForecastRule =
+  /** F51, F53: the measure's pair between two rows differs by the fraction or more (inclusive). */
+  | { readonly kind: "pair-at-least"; readonly fine: string; readonly coarse: string; readonly measure: JanMeasure; readonly fraction: number }
+  /** F52, F54: each measure's pair (fine - coarse) / fine at the end time in an inclusive range. */
+  | { readonly kind: "pair-ranges"; readonly fine: string; readonly coarse: string; readonly ranges: ReadonlyArray<{ readonly measure: JanMeasure; readonly low: number; readonly high: number }> }
+  /** F55: facet-law cells over facing cells, as the ratio of their time-weighted means over the window, in an inclusive range. */
+  | { readonly kind: "facet-law-share"; readonly row: string; readonly fromS: number; readonly toS: number; readonly low: number; readonly high: number }
+  /** F56: each row's rim-top width in metres, time-weighted over the window, in an inclusive range. */
+  | { readonly kind: "rim-width"; readonly fromS: number; readonly toS: number; readonly clauses: ReadonlyArray<{ readonly row: string; readonly low: number; readonly high: number }> }
+  /** F57: neither conditional arm's trigger fires. */
+  | { readonly kind: "untriggered" }
+  /** F58: every registered row under the per-row wall time (strict), and the rows' sum under the total (strict). */
+  | { readonly kind: "wall-time"; readonly perRowSeconds: number; readonly totalSeconds: number };
+
+export interface JanForecast {
+  readonly id: string;
+  readonly statement: string;
+  readonly rule: JanForecastRule;
+}
+
+export interface JanRoster {
+  /** The eight candidate rows (item 5). */
+  readonly cases: readonly JanCase[];
+  /** The conditional rows named now (item 5): the floor arm and the second window. */
+  readonly conditional: readonly JanCase[];
+  /** The twelve control rows, V4's own cases, rerun by `rows --set v4` (item 5). */
+  readonly controls: readonly V4Case[];
+  /** Coarse to fine: the candidates (all-top, slope), the conditional arms (floor, second window) and the controls (v4t, v4u, v4k). */
+  readonly ladders: { readonly candidates: readonly JanLadder[]; readonly conditional: readonly JanLadder[]; readonly controls: readonly JanLadder[] };
+  /** Item 6: the converged test, its labels and the precondition. */
+  readonly g5: {
+    readonly endTimeS: number;
+    readonly readoutTimeS: number;
+    readonly measures: readonly JanMeasure[];
+    readonly growthMeasures: readonly JanMeasure[];
+    readonly fraction: number;
+    /** The slope ladder and its second window: "depends on R_w" when the second window's finest row differs from the slope's at the end time by 5% or more. */
+    readonly secondWindow: { readonly ladder: string; readonly against: string; readonly measures: readonly JanMeasure[]; readonly fraction: number };
+  };
+  /** Item 6, "Isolation reading": the all-top ladder against the v4t and v4u ladders, on three measures' finest pairs at the end time. */
+  readonly isolation: { readonly candidate: string; readonly like: readonly [string, string]; readonly measures: readonly JanMeasure[] };
+  /** Item 5's triggers. */
+  readonly triggers: {
+    /** The floor arm: a candidate whose finest pairs at the end time have L - 4 um under 5%, D and H0 - 4 um at 5% or more in magnitude. */
+    readonly floor: {
+      readonly ladder: string;
+      readonly candidates: readonly string[];
+      readonly under: readonly JanMeasure[];
+      readonly atLeast: readonly JanMeasure[];
+      readonly fraction: number;
+    };
+    /** The second window: slope reads "converged". */
+    readonly secondWindow: { readonly ladder: string; readonly candidate: string };
+  };
+  /** V4 item 6's control clause on v4k, reported through check 11: L, R0, L - 4 um and R0 - 2 um under 5% between the two finest. */
+  readonly controlClause: { readonly fine: string; readonly coarse: string; readonly measures: readonly JanMeasure[]; readonly fraction: number };
+  readonly forecasts: readonly JanForecast[];
+}
+
+/** The committed probe records of item 7: probe/runs/at-<h>.json and sl-<h>.json at 0.4 to 0.1 um, sl-rw0p8-<h>.json for jsw at 0.2 and 0.1 um. */
+const JAN_PROBE_RUNS = "evidence/phase10-axisymmetric-jan/probe/runs";
+const JAN_PROBE_FILES: Readonly<Record<string, string>> = {
+  "jat-0p4": `${JAN_PROBE_RUNS}/at-0p4.json`,
+  "jat-0p2": `${JAN_PROBE_RUNS}/at-0p2.json`,
+  "jat-0p1": `${JAN_PROBE_RUNS}/at-0p1.json`,
+  "jsl-0p4": `${JAN_PROBE_RUNS}/sl-0p4.json`,
+  "jsl-0p2": `${JAN_PROBE_RUNS}/sl-0p2.json`,
+  "jsl-0p1": `${JAN_PROBE_RUNS}/sl-0p1.json`,
+  "jsw-0p2": `${JAN_PROBE_RUNS}/sl-rw0p8-0p2.json`,
+  "jsw-0p1": `${JAN_PROBE_RUNS}/sl-rw0p8-0p1.json`,
+};
+
+const JAN_FAMILY: Readonly<Record<JanFamily, { readonly role: JanCase["role"]; readonly arm: AxiArm | JanFloorArm; readonly trigger: JanCase["trigger"]; readonly description: string }>> = {
+  jat: {
+    role: "candidate",
+    arm: JAN_ALL_TOP_ARM,
+    trigger: null,
+    description: "all-top (candidate 1): every run a top terrace; facing cells their facing's M1 law with F = 1, kink and concave cells one with the window F",
+  },
+  jsl: {
+    role: "candidate",
+    arm: JAN_SLOPE_ARM,
+    trigger: null,
+    description: "slope (candidate 2), R_w 0.4 um: facing cells g + (1 - g) alphaHK_facet(s) with the window F, g from the tilt; kink and concave cells one",
+  },
+  jaf: {
+    role: "conditional",
+    arm: JAN_FLOOR_ARM,
+    trigger: "floor",
+    description: "the floor arm (conditional, not built): all-top with b = b1 + b2 - b1 b2 near step ends, b_end = exp(-d / 0.8 um)",
+  },
+  jsw: {
+    role: "conditional",
+    arm: JAN_SECOND_WINDOW_ARM,
+    trigger: "second-window",
+    description: "the second window (conditional): slope at R_w 0.8 um",
+  },
+};
+
+function buildJanCase(family: JanFamily, cell: { readonly tag: V4CellTag; readonly cellSizeM: number }): JanCase {
+  const id = `${family}-${cell.tag}`;
+  const h = cell.cellSizeM;
+  const spec = JAN_FAMILY[family];
+  const arm = spec.arm;
+  const probeFile = JAN_PROBE_FILES[id];
+  return {
+    id,
+    set: "jan",
+    family,
+    role: spec.role,
+    cellTag: cell.tag,
+    cellSizeM: h,
+    arm,
+    built: arm.kind !== "all-top-floor",
+    grid: { coreCellsR: v4WholeCells(V4_CORE_R_M, h), coreCellsZ: v4WholeCells(V4_CORE_Z_M, h), extentRM: V4_EXTENT_M, extentZM: V4_EXTENT_M },
+    coreRM: V4_CORE_R_M,
+    coreZM: V4_CORE_Z_M,
+    body: { kind: "disc", radiusCells: v4WholeCells(V4_START_RADIUS_M, h), halfThicknessCells: v4WholeCells(V4_START_HALF_LENGTH_M, h) },
+    outer: MONOPOLE,
+    endTimeS: V4_END_TIME_S,
+    readoutTimesS: V4_READOUT_TIMES_S,
+    windowCells: arm.kind === "slope" ? Math.floor(arm.tiltWindowM / h + 1e-9) : null,
+    coreMarginM: JAN_CORE_MARGIN_M,
+    checks: [1, 2, 3, 5, 7, 8, 12, 13],
+    probe: probeFile === undefined ? null : { file: probeFile },
+    heldOut: probeFile === undefined,
+    trigger: spec.trigger,
+    description: `${spec.description}; h ${cell.tag.replace("p", ".")} um; start cylinder r 2 um, half-length 4 um; to 8 s with a 4 s readout`,
+  };
+}
+
+function janLadder(name: string, family: string, role: JanLadder["role"]): JanLadder {
+  return { name, family, role, ids: V4_CELL_SIZES.map((cell) => `${family}-${cell.tag}`) };
+}
+
+function buildJan(): JanRoster {
+  const cases = (["jat", "jsl"] as const).flatMap((family) => V4_CELL_SIZES.map((cell) => buildJanCase(family, cell)));
+  const conditional = (["jaf", "jsw"] as const).flatMap((family) => V4_CELL_SIZES.map((cell) => buildJanCase(family, cell)));
+  const controls = (["v4t", "v4u", "v4k"] as const).flatMap((family) => V4_CELL_SIZES.map((cell) => v4Case(`${family}-${cell.tag}`)));
+  const forecasts: JanForecast[] = [
+    {
+      id: "F51",
+      statement: "all-top reads \"not converged\": its D pair between 0.1 and 0.05 um at 8 s is 5% or more",
+      rule: { kind: "pair-at-least", fine: "jat-0p05", coarse: "jat-0p1", measure: "D", fraction: 0.05 },
+    },
+    {
+      id: "F52",
+      statement: "jat-0p05: D pair 12% to 20%, L - 4 um pair 10% to 18%, H0 - 4 um pair -12% to -1%",
+      rule: {
+        kind: "pair-ranges",
+        fine: "jat-0p05",
+        coarse: "jat-0p1",
+        ranges: [
+          { measure: "D", low: 0.12, high: 0.2 },
+          { measure: "L-4um", low: 0.1, high: 0.18 },
+          { measure: "H0-4um", low: -0.12, high: -0.01 },
+        ],
+      },
+    },
+    {
+      id: "F53",
+      statement: "slope reads \"not converged\": its D pair is 5% or more",
+      rule: { kind: "pair-at-least", fine: "jsl-0p05", coarse: "jsl-0p1", measure: "D", fraction: 0.05 },
+    },
+    {
+      id: "F54",
+      statement: "jsl-0p05: D pair 10% to 45%, L - 4 um pair 8% to 35%, H0 - 4 um pair -12% to -2%",
+      rule: {
+        kind: "pair-ranges",
+        fine: "jsl-0p05",
+        coarse: "jsl-0p1",
+        ranges: [
+          { measure: "D", low: 0.1, high: 0.45 },
+          { measure: "L-4um", low: 0.08, high: 0.35 },
+          { measure: "H0-4um", low: -0.12, high: -0.02 },
+        ],
+      },
+    },
+    {
+      id: "F55",
+      statement: "jsl-0p05's facet-law cells, time-weighted over 4 to 8 s, are 1% to 15% of its facing cells, as the ratio of the two time-weighted means",
+      rule: { kind: "facet-law-share", row: "jsl-0p05", fromS: JAN_WINDOW_FROM_S, toS: JAN_WINDOW_TO_S, low: 0.01, high: 0.15 },
+    },
+    {
+      id: "F56",
+      statement: "The rim top's width at 0.05 um, time-weighted over 4 to 8 s: jat 0.15 to 0.25 um, jsl 0.20 to 0.60 um",
+      rule: {
+        kind: "rim-width",
+        fromS: JAN_WINDOW_FROM_S,
+        toS: JAN_WINDOW_TO_S,
+        clauses: [
+          { row: "jat-0p05", low: 0.15e-6, high: 0.25e-6 },
+          { row: "jsl-0p05", low: 0.2e-6, high: 0.6e-6 },
+        ],
+      },
+    },
+    { id: "F57", statement: "Neither conditional arm is triggered", rule: { kind: "untriggered" } },
+    {
+      id: "F58",
+      statement: "Every registered row takes under one hour, and the twenty under 3.5 core-hours",
+      rule: { kind: "wall-time", perRowSeconds: 3600, totalSeconds: 3.5 * 3600 },
+    },
+  ];
+  return {
+    cases,
+    conditional,
+    controls,
+    ladders: {
+      candidates: [janLadder("all-top", "jat", "candidate"), janLadder("slope", "jsl", "candidate")],
+      conditional: [janLadder("floor arm", "jaf", "conditional"), janLadder("second window", "jsw", "conditional")],
+      controls: [janLadder("top-terrace (v4t)", "v4t", "control"), janLadder("uniform-facet (v4u)", "v4u", "control"), janLadder("constant (v4k)", "v4k", "control")],
+    },
+    g5: {
+      endTimeS: V4_END_TIME_S,
+      readoutTimeS: V4_READOUT_TIMES_S[0] as number,
+      measures: ["L", "R0", "D"],
+      growthMeasures: ["L-4um", "R0-2um", "H0-4um"],
+      fraction: JAN_CONVERGENCE_FRACTION,
+      secondWindow: { ladder: "second window", against: "jsl-0p05", measures: ["L", "R0", "D"], fraction: JAN_CONVERGENCE_FRACTION },
+    },
+    isolation: { candidate: "all-top", like: ["top-terrace (v4t)", "uniform-facet (v4u)"], measures: ["D", "L-4um", "H0-4um"] },
+    triggers: {
+      floor: { ladder: "floor arm", candidates: ["all-top", "slope"], under: ["L-4um"], atLeast: ["D", "H0-4um"], fraction: JAN_CONVERGENCE_FRACTION },
+      secondWindow: { ladder: "second window", candidate: "slope" },
+    },
+    controlClause: { fine: "v4k-0p05", coarse: "v4k-0p1", measures: ["L", "R0", "L-4um", "R0-2um"], fraction: JAN_CONVERGENCE_FRACTION },
+    forecasts,
+  };
+}
+
+/** The registered January roster: eight candidate rows, the conditional rows named now, the twelve controls, item 6's rules and F51-F58. */
+export const JAN_ROSTER: JanRoster = buildJan();
+export const JAN_CASES: readonly JanCase[] = JAN_ROSTER.cases;
+
+export function janCase(id: string, roster: JanRoster = JAN_ROSTER): JanCase {
+  const found = [...roster.cases, ...roster.conditional].find((row) => row.id === id);
+  if (found === undefined) throw new Error(`no registered or conditional January row ${id}`);
+  return found;
+}
+
+/**
+ * January's `rows --only` (item 10): a comma-separated list of prefixes, run in the list's order. A
+ * prefix names candidate rows (jat, jsl); a conditional row runs only when its prefix starts with its
+ * own family (jsw-..., after its trigger and a dated plan entry, item 5), never under a shorter prefix;
+ * the floor arm (jaf) is refused by name, since its arm is built only on its trigger; the controls run
+ * under `rows --set v4`. Each prefix must name at least one row, and a row named twice runs once.
+ * Without --only, the eight candidate rows in the roster's order.
+ */
+export function janSelection(only: string | undefined, roster: JanRoster = JAN_ROSTER): JanCase[] {
+  if (only === undefined) return [...roster.cases];
+  const selected: JanCase[] = [];
+  for (const prefix of only.split(",")) {
+    if (prefix === "") throw new Error("--only takes a comma-separated list of non-empty prefixes");
+    const conditional = roster.conditional.filter((row) => prefix.startsWith(row.family) && row.id.startsWith(prefix));
+    const unbuilt = conditional.filter((row) => !row.built);
+    if (unbuilt.length > 0) {
+      throw new Error(`${unbuilt.map((row) => row.id).join(", ")}: the floor arm (${JAN_FLOOR_ARM.kind}) is built only on its trigger (January item 5); it is not built`);
+    }
+    const matched = [...roster.cases.filter((row) => row.id.startsWith(prefix)), ...conditional];
+    if (matched.length === 0) {
+      const control = roster.controls.some((row) => row.id.startsWith(prefix));
+      throw new Error(control ? `"${prefix}" names a control row, which runs under rows --set v4 (January item 5)` : `no registered January row starts with "${prefix}"`);
+    }
+    for (const row of matched) if (!selected.includes(row)) selected.push(row);
+  }
+  return selected;
+}

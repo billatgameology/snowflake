@@ -238,6 +238,36 @@ import {
   type V5OracleReadings,
   type V5Ratio,
 } from "./crosscheck.ts";
+// WP4 January (registered 2026-12-01): its roster, item 6's readings, the copies of items 2 and 3, and checks 12 and 13.
+import type { SteppedNewtonResult } from "@vcc/solver-axi";
+import {
+  JAN_CLAIM_BOUNDARY,
+  JAN_FACET_LAW_G,
+  JAN_G_BIN_EDGES,
+  JAN_LABEL,
+  JAN_PROBE_DIAGNOSE_RELATIVE,
+  JAN_ROSTER,
+  JAN_WINDOW_FROM_S,
+  JAN_WINDOW_TO_S,
+  type JanCase,
+  type JanForecast,
+  type JanLadder,
+  type JanMeasure,
+  type JanRoster,
+} from "./cases.ts";
+import {
+  HARNESS_TERRACE_CODES,
+  check12Stepped,
+  harnessAllTopClassification,
+  harnessSlopeCells,
+  harnessSlopeLawCodes,
+  harnessSlopeWindowCells,
+  harnessSteppedOperator,
+  type HarnessSteppedArm,
+  type RegressionDigest,
+  type RegressionRerun,
+} from "./checks.ts";
+import { JAN_PAIR_MEASURES, janGBin, janMeasureValue, janNearness, janWindowMean, type JanNearness, type JanWindowMean } from "./measures.ts";
 
 export const AXI_ROW_SCHEMA = "phase10-axisymmetric-row-v1" as const;
 export const AXI_WALK_SCHEMA = "phase10-axisymmetric-walk-v1" as const;
@@ -3890,7 +3920,7 @@ export function v4EventsFile(solved: SolvedV4Case): V4EventsFile {
   };
 }
 
-function solveSummary(result: PcgResult | NewtonResult | TopTerraceNewtonResult): V4SolveSummary {
+function solveSummary(result: PcgResult | NewtonResult | TopTerraceNewtonResult | SteppedNewtonResult): V4SolveSummary {
   const newton = (result as { readonly method?: unknown }).method === "newton" ? (result as TopTerraceNewtonResult) : null;
   return {
     converged: result.converged,
@@ -6894,5 +6924,2088 @@ export function assembleV5Table(
     scope: V5_SCOPE,
     checksBySuite: V5_CHECKS_BY_SUITE,
     controlsExecutedBySuite: V5_SUITE_CONTROLS,
+  };
+}
+
+// =============================================================================================
+// January (WP4 January protocol, registered 2026-12-01 before any January code; items 1 and 5 to
+// 10). The producer grows a candidate (or triggered conditional) row by solver-axi's growToTime to
+// 8 s with its 4 s readout and writes V4's three files: the field file (the published states with
+// their classes and laws, and check 5's two start fields), the events file (V4's per-solve records
+// and, under slope, every facing cell's fill, t and g at every solve) and the row record (V4's
+// extract with item 6's readings and V4's run block). The table reads the candidate rows below --in
+// and V4's twelve control rows below --regression-v4, and recomputes every number it reports from
+// the published bytes with checks.ts's copies (Rule 9), reading the probe's side from the committed
+// probe records. Numerics and development evidence only: no physical or validation claim. Pure
+// module: no Node APIs.
+
+export const JAN_ROW_SCHEMA = "phase10-axisymmetric-jan-row-v1" as const;
+export const JAN_EVENTS_SCHEMA = "phase10-axisymmetric-jan-events-v1" as const;
+export const JAN_TABLE_SCHEMA = "phase10-axisymmetric-jan-table-v1" as const;
+
+/** slope's record at one solve (item 1, check 12): every facing cell in index order, with its own fill, t and g at the solve. */
+export interface JanSlopeEventRecord {
+  readonly cells: readonly number[];
+  readonly fills: readonly number[];
+  readonly tilts: readonly number[];
+  readonly g: readonly number[];
+}
+
+/** One solve of a January row in its events file: V4's record, and under slope its facing cells. */
+export interface JanEventRecord extends V4EventRecord {
+  readonly slope?: JanSlopeEventRecord;
+}
+
+export interface JanEventsFile {
+  readonly schema: typeof JAN_EVENTS_SCHEMA;
+  readonly label: typeof JAN_LABEL;
+  readonly id: string;
+  readonly arm: AxiArm;
+  readonly measureOrder: readonly string[];
+  readonly runOrder: readonly string[];
+  readonly stepOrder: readonly string[];
+  readonly events: readonly JanEventRecord[];
+}
+
+/** V4's run block (item 1): command, Node, host, start and end, peak resident memory, the commit and whether the tree was clean. */
+export interface JanRunRecord extends AxiRunRecord {
+  /** Node's resourceUsage().maxRSS at the row's end: the process's peak resident memory so far, KiB. */
+  readonly peakResidentKiB: number;
+  readonly commit: string;
+  readonly clean: boolean;
+  readonly treeAtStart: { readonly commit: string; readonly clean: boolean };
+  readonly treeAtEnd: { readonly commit: string; readonly clean: boolean };
+  /** Wall time of the growth, s (wallSeconds covers the whole row). */
+  readonly growthSeconds: number;
+}
+
+/** Check 5's two starts (item 4): the first event's solve from u = 0, and the stepped solve from the constant arm's field at coefficient one. */
+export interface JanStartCheckRecord {
+  readonly fromZero: V4SolveSummary;
+  readonly constantArm: { readonly arm: { readonly kind: "constant"; readonly alphaHK: number }; readonly solve: V4SolveSummary };
+  readonly fromConstantArm: V4SolveSummary | null;
+}
+
+/** A per-solve count over the window: its time-weighted mean, its value at the 4 s and 8 s states' solves, and its largest value at any solve. */
+export interface JanCountReading {
+  readonly mean: JanWindowMean;
+  readonly atReadout: number | null;
+  readonly atEnd: number | null;
+  readonly largest: number;
+}
+
+/** slope's g bins of one facing (item 6): counts at the 4 s and 8 s states' solves, and time-weighted over the window. */
+export interface JanGBins {
+  readonly atReadout: readonly number[] | null;
+  readonly atEnd: readonly number[] | null;
+  readonly mean: ReadonlyArray<number | null>;
+}
+
+/** Where a slope window lies (item 6): V4's rim top, the basal-up run at the axis, other basal-facing cells, prism-out, prism-in. */
+export type JanLocation = "rim top" | "axis run" | "other basal" | "prism-out" | "prism-in";
+export const JAN_LOCATIONS: readonly JanLocation[] = ["rim top", "axis run", "other basal", "prism-out", "prism-in"];
+
+/** Item 6's readings of one row ("Reported, not deciding"), over 4 to 8 s and at the two states' solves. None decides a reading. */
+export interface JanReadings {
+  readonly fromS: number;
+  readonly toS: number;
+  readonly solves: number;
+  readonly boundary: JanCountReading;
+  readonly facing: JanCountReading;
+  /** slope: facing cells with g under 0.1; all-top: every facing cell (each takes its facet law). */
+  readonly facetLaw: JanCountReading;
+  /** F55's quantity: the facet-law cells' time-weighted mean over the facing cells' (null without facing cells). */
+  readonly facetLawShare: number | null;
+  /** slope: facet-law cells whose window is one point; null under all-top. */
+  readonly facetLawOnePoint: JanCountReading | null;
+  /** Facing cells in runs V4's classification does not call top terraces. */
+  readonly steppedCells: JanCountReading;
+  readonly basalDown: JanCountReading;
+  readonly prismIn: JanCountReading;
+  /** slope: g by facing in bins from 0, 0.01, 0.1, 0.5, 0.9 and 0.99; null under all-top. */
+  readonly gBins: null | { readonly edges: readonly number[]; readonly basal: JanGBins; readonly prism: JanGBins };
+  /** slope: facing cells with g at least 0.1 at the solve's own fills whose g drops below 0.1 with the fills set to zero; null under all-top. */
+  readonly dropWithoutFills: JanCountReading | null;
+  /** slope: the share of windows a convex edge cuts before K, by location, time-weighted; null under all-top. */
+  readonly convexCut: null | ReadonlyArray<{ readonly location: JanLocation; readonly cells: JanWindowMean; readonly cut: JanWindowMean; readonly share: number | null }>;
+  /** V4 item 5's rim top on V4's classification: width in cells and metres, its outer cell's surface value and, on slope, its mean g. */
+  readonly rimTop: V4RimTopWindow & { readonly widthMeanM: number | null; readonly meanG: JanWindowMean | null };
+  /** Law switches between consecutive solves three ways: V4's classification, the arm's own law, and on slope g crossing 0.1. */
+  readonly lawSwitches: { readonly v4: V4LawSwitches; readonly own: V4LawSwitches; readonly gCross: V4LawSwitches | null };
+  /** slope's precondition count: solves starting from 4 to 8 s, and those with a facet-law cell; null under all-top. */
+  readonly precondition: null | { readonly solvesInWindow: number; readonly solvesWithFacetLawCell: number };
+}
+
+export interface JanRowRecord {
+  readonly schema: typeof JAN_ROW_SCHEMA;
+  readonly label: typeof JAN_LABEL;
+  readonly claimBoundary: string;
+  readonly id: string;
+  readonly case: JanCase;
+  readonly kind: "timed-growth";
+  /** The solver's own record of the arm, conditions, constants and outer faces. */
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditionsRecord;
+  readonly physics: AxiPhysicsRecord;
+  readonly outer: AxiOuter;
+  readonly grid: AxiSteadyRow["grid"];
+  readonly startFilledCells: ReadonlyArray<readonly [number, number]>;
+  readonly growth: V4RowRecord["growth"];
+  readonly states: readonly V4StateRecord[];
+  readonly startCheck: JanStartCheckRecord | null;
+  readonly readings: JanReadings | null;
+  readonly field: AxiFieldRecord;
+  readonly events: { readonly file: string; readonly bytes: number; readonly sha256: string; readonly count: number };
+  readonly run: JanRunRecord;
+}
+
+// ---------------------------------------------------------------------------------------------
+// January producer.
+
+export interface SolvedJanCase {
+  readonly case: JanCase;
+  readonly grid: AxiGrid;
+  readonly startFilled: Uint8Array;
+  readonly result: TimedGrowthResult | null;
+  /** A thrown error out of growToTime (a zero conductance, a non-finite tilt): the row's failure. */
+  readonly error: string | null;
+  readonly growthSeconds: number;
+}
+
+/** V4 item 2's grid of a January row (V4's case, item 5). */
+export function janGridSpec(row: Pick<JanCase, "cellSizeM" | "grid">): { readonly cellSizeM: number; readonly coreCellsR: number; readonly coreCellsZ: number; readonly extentRM: number; readonly extentZM: number } {
+  return { cellSizeM: row.cellSizeM, coreCellsR: row.grid.coreCellsR, coreCellsZ: row.grid.coreCellsZ, extentRM: row.grid.extentRM, extentZM: row.grid.extentZM };
+}
+
+/** The solver's arm of a January row; the floor arm is refused by name, since it is built only on its trigger. */
+export function janSolverArm(row: Pick<JanCase, "id" | "arm" | "built">): AxiArm {
+  const arm = row.arm;
+  if (!row.built || arm.kind === "all-top-floor") throw new Error(`${row.id}: the floor arm (all-top-floor) is built only on its trigger (January item 5); it is not built`);
+  return arm;
+}
+
+/** Grow a January row to its end time with its readout (items 3 and 4, V4's engine through growToTime). */
+export function solveJanCase(row: JanCase): SolvedJanCase {
+  const arm = janSolverArm(row);
+  const grid = makeAxiGrid(janGridSpec(row));
+  const startFilled = fillByCentre(grid, (rCells, zCells) => insideNominalBody(row.body, rCells, zCells));
+  const began = performance.now();
+  let result: TimedGrowthResult | null = null;
+  let error: string | null = null;
+  try {
+    result = growToTime({ grid, filled: startFilled, arm, conditions: v4Conditions(), outer: row.outer, endTimeS: row.endTimeS, readoutTimesS: row.readoutTimesS });
+  } catch (thrown) {
+    error = message(thrown);
+  }
+  return { case: row, grid, startFilled, result, error, growthSeconds: (performance.now() - began) / 1000 };
+}
+
+/**
+ * The field file's arrays (item 1): each published state's filled cells, fills, field and operator,
+ * every cell's class and the law of the state's solve, then check 5's two start fields. A row whose
+ * growth threw publishes none.
+ */
+export function janFieldArrays(solved: SolvedJanCase): Array<{ readonly name: string; readonly data: Float64Array }> {
+  const arrays: Array<{ readonly name: string; readonly data: Float64Array }> = [];
+  const result = solved.result;
+  if (result === null) return arrays;
+  for (const { name, state } of v4States(result)) {
+    const stepped = state.stepped;
+    if (stepped === undefined) throw new Error(`${solved.case.id}: the state ${name} carries no laws of its solve (a January state does)`);
+    arrays.push({ name: `${name}.filled`, data: fromBytes(state.filled) });
+    arrays.push({ name: `${name}.fill`, data: state.fill });
+    arrays.push({ name: `${name}.u`, data: state.u });
+    for (const array of V4_OPERATOR_ARRAY_NAMES) arrays.push({ name: `${name}.${array}`, data: state.operator[array] });
+    arrays.push({ name: `${name}.class`, data: fromBytes(state.classification.cellClass) });
+    arrays.push({ name: `${name}.law`, data: fromBytes(stepped.law) });
+  }
+  const start = result.steppedStartCheck;
+  if (start !== undefined) {
+    arrays.push({ name: "start.uFromZero", data: start.fromZero.u });
+    if (start.fromConstantArm !== null) arrays.push({ name: "start.uFromConstantArm", data: start.fromConstantArm.u });
+  }
+  return arrays;
+}
+
+/** The events file of a grown January row: V4's records, with the measures at each solve from the rebuilt occupancy and its fills, and slope's facing cells. */
+export function janEventsFile(solved: SolvedJanCase): JanEventsFile {
+  const { grid } = solved;
+  const result = solved.result;
+  const events: JanEventRecord[] = [];
+  if (result !== null) {
+    const occupancy = Uint8Array.from(solved.startFilled);
+    const fill = new Float64Array(grid.nr * grid.nz);
+    for (const event of result.events) {
+      const cells = Array.from(event.fills.cells);
+      const values = Array.from(event.fills.values);
+      cells.forEach((p, k) => {
+        fill[p] = values[k] as number;
+      });
+      const measures = shapeCodes(v4Shape(grid, occupancy, fill));
+      for (const p of cells) fill[p] = 0;
+      const slope = event.slope;
+      events.push({
+        index: event.index,
+        timeS: event.timeS,
+        stepS: event.stepS,
+        end: event.end,
+        heldAtOne: event.heldAtOne,
+        solve: eventSolveRecord(event.solve),
+        boundaryCells: event.boundaryCells,
+        completedVolumeHalfM3: event.completedVolumeHalfM3,
+        partialVolumeHalfM3: event.partialVolumeHalfM3,
+        creditHalfM3: event.creditHalfM3,
+        completed: event.completed.map(([i, j, f]) => [i, j, f] as const),
+        fills: { cells, values },
+        measures,
+        topRuns: event.topRuns.map((run) => [run.kind, run.line, run.first, run.last, run.firstEnd, run.lastEnd]),
+        rimTop: event.rimTop === null ? null : [event.rimTop.outerCell[0], event.rimTop.outerCell[1], event.rimTop.surface],
+        newtonSteps:
+          event.newtonSteps === null
+            ? null
+            : event.newtonSteps.map((step) => [
+                step.outerMeasure,
+                step.balance,
+                step.uptakeHalf,
+                step.scaledTarget,
+                step.sumTarget,
+                step.innerConverged ? 1 : 0,
+                step.innerIterations,
+                step.innerRestarts,
+                step.innerScaledResidualNorm,
+                step.innerResidualSum,
+              ]),
+        ...(slope === undefined ? {} : { slope: { cells: Array.from(slope.cells), fills: Array.from(slope.fills), tilts: Array.from(slope.tilts), g: Array.from(slope.g) } }),
+      });
+      for (const [i, j] of event.completed) occupancy[i + grid.nr * j] = 1;
+    }
+  }
+  return {
+    schema: JAN_EVENTS_SCHEMA,
+    label: JAN_LABEL,
+    id: solved.case.id,
+    arm: janSolverArm(solved.case),
+    measureOrder: [...V4_MEASURE_ORDER],
+    runOrder: [...V4_RUN_ORDER],
+    stepOrder: [...V4_STEP_ORDER],
+    events,
+  };
+}
+
+/** One solve of a January row as item 6's readings use it, from the harness's own classification and copies. */
+export interface JanSolveSample {
+  readonly timeS: number;
+  readonly boundary: number;
+  readonly facing: number;
+  readonly facetLaw: number;
+  readonly facetLawOnePoint: number;
+  readonly stepped: number;
+  readonly basalDown: number;
+  readonly prismIn: number;
+  /** slope: counts of g by facing in item 6's bins; null under all-top. */
+  readonly gBasal: readonly number[] | null;
+  readonly gPrism: readonly number[] | null;
+  readonly dropWithoutFills: number | null;
+  /** slope: per location, the facing cells and those a convex edge cut before K; null under all-top. */
+  readonly convex: null | ReadonlyArray<readonly [number, number]>;
+  /** V4's rim top: width in cells, outer cell, its surface value from the solver's record (null when the record's outer cell differs) and, on slope, its mean g. */
+  readonly rimTop: null | { readonly width: number; readonly outerCell: readonly [number, number]; readonly surface: number | null; readonly meanG: number | null };
+}
+
+export interface JanTrajectory {
+  readonly samples: readonly JanSolveSample[];
+  /** all-top: every run (each a top terrace) against the solver's recorded runs (check 12); slope: V4's top runs against the recorded ones (a record). */
+  readonly runs: { readonly compared: number; readonly disagreeing: number; readonly first: string | null };
+  readonly measures: { readonly compared: number; readonly disagreeing: number; readonly first: string | null };
+  /** slope: the copy's t and g, and the recorded fills, against the solver's at every solve (check 12); null under all-top. */
+  readonly slope: null | { readonly solves: number; readonly cells: number; readonly disagreeing: number; readonly first: string | null };
+  readonly rimTopDisagreements: number;
+  readonly lawSwitches: JanReadings["lawSwitches"];
+  /** The occupancy at each solve asked for. */
+  readonly occupancyAt: ReadonlyMap<number, Uint8Array>;
+  /** slope: the copy's g on every cell at each solve asked for, from that occupancy and the recorded fills. */
+  readonly gAt: ReadonlyMap<number, Float64Array>;
+  readonly finalOccupancy: Uint8Array;
+  /** A completion that is not an empty cell of the grid, or a non-finite tilt, which stops the reading. */
+  readonly problem: string | null;
+}
+
+/**
+ * Replays a January row's events (items 3, 6 and 8): the occupancy rebuilt from the start cells and
+ * the recorded completions; each solve classified by the harness (V4's classes and runs, all-top's
+ * every run a top terrace, the rim top on V4's classification); under slope every facing cell's
+ * window, t and g from that occupancy and the recorded fills (and again with the fills set to zero),
+ * compared with the solver's record bit for bit; V4 item 5's measures recomputed; and the per-solve
+ * readings of item 6.
+ */
+export function janTrajectory(
+  grid: HarnessGrid,
+  arm: AxiArm,
+  startCells: ReadonlyArray<readonly [number, number]>,
+  events: readonly JanEventRecord[],
+  wantAt: readonly number[],
+): JanTrajectory {
+  if (arm.kind !== "all-top" && arm.kind !== "slope") throw new Error(`January trajectory: the ${arm.kind} arm is not a January arm`);
+  const { nr, nz } = grid;
+  const n = nr * nz;
+  const { classes, laws } = HARNESS_TERRACE_CODES;
+  const slope = arm.kind === "slope";
+  const windowCells = arm.kind === "slope" ? harnessSlopeWindowCells(grid.cellSizeM, arm.tiltWindowM) : 0;
+  const occupancy = new Uint8Array(n);
+  for (const [i, j] of startCells) occupancy[i + nr * j] = 1;
+  const fill = new Float64Array(n);
+  const zero = new Float64Array(n);
+  const samples: JanSolveSample[] = [];
+  const occupancyAt = new Map<number, Uint8Array>();
+  const gAt = new Map<number, Float64Array>();
+  const switchesV4 = new V4LawSwitchCounter();
+  const switchesOwn = new V4LawSwitchCounter();
+  const switchesG = new V4LawSwitchCounter();
+  let runsDisagreeing = 0;
+  let firstRun: string | null = null;
+  let measuresDisagreeing = 0;
+  let firstMeasure: string | null = null;
+  let slopeCells = 0;
+  let slopeDisagreeing = 0;
+  let firstSlope: string | null = null;
+  let rimTopDisagreements = 0;
+  let problem: string | null = null;
+  for (const event of events) {
+    if (wantAt.includes(event.index)) occupancyAt.set(event.index, Uint8Array.from(occupancy));
+    const { cells, values } = event.fills;
+    cells.forEach((p, k) => {
+      fill[p] = values[k] as number;
+    });
+    const measures = shapeCodes(v4Shape(grid, occupancy, fill));
+    if (measures.some((value, k) => !Object.is(value, event.measures[k]))) {
+      measuresDisagreeing++;
+      firstMeasure ??= `solve ${event.index}: recorded ${JSON.stringify(event.measures)}, recomputed ${JSON.stringify(measures)}`;
+    }
+    const registered = harnessClassifyTerraces(nr, nz, occupancy);
+    let boundary = 0;
+    let facing = 0;
+    let basalDown = 0;
+    let prismIn = 0;
+    for (let p = 0; p < n; p++) {
+      if (registered.boundary[p] !== 1) continue;
+      boundary++;
+      const kind = registered.cellClass[p] as number;
+      if (kind === classes.basalUp || kind === classes.basalDown || kind === classes.prismOut || kind === classes.prismIn) facing++;
+      if (kind === classes.basalDown) basalDown++;
+      if (kind === classes.prismIn) prismIn++;
+    }
+    let stepped = 0;
+    for (const run of registered.runs) if (!run.top) stepped += run.last - run.first + 1;
+    // all-top's law-bearing classification is every run a top terrace; slope's runs are V4's, a record.
+    const allTop = slope ? null : harnessAllTopClassification(nr, nz, occupancy);
+    const mine = harnessTopRunCodes(allTop ?? registered);
+    const theirs = event.topRuns.map((run) => [...run]);
+    if (JSON.stringify(mine) !== JSON.stringify(theirs)) {
+      runsDisagreeing++;
+      firstRun ??= `solve ${event.index}: recorded ${JSON.stringify(theirs)}, harness ${JSON.stringify(mine)}`;
+    }
+    const rim = harnessRimTop(registered);
+    let rimSurface: number | null = null;
+    if (rim !== null) {
+      const recorded = event.rimTop;
+      const same = recorded !== null && recorded[0] === rim.last && recorded[1] === rim.line;
+      if (!same) rimTopDisagreements++;
+      rimSurface = same ? (recorded as readonly [number, number, number])[2] : null;
+    } else if (event.rimTop !== null) {
+      rimTopDisagreements++;
+    }
+    const ownLaw = allTop === null ? harnessSlopeLawCodes(registered.cellClass) : allTop.law;
+    switchesV4.add(registered.law, registered.boundary);
+    switchesOwn.add(ownLaw, registered.boundary);
+    let facetLaw = facing;
+    let facetLawOnePoint = 0;
+    let gBasal: number[] | null = null;
+    let gPrism: number[] | null = null;
+    let dropWithoutFills: number | null = null;
+    let convex: Array<[number, number]> | null = null;
+    let rimMeanG: number | null = null;
+    if (slope) {
+      let now: ReturnType<typeof harnessSlopeCells>;
+      let bare: ReturnType<typeof harnessSlopeCells>;
+      try {
+        now = harnessSlopeCells(grid, occupancy, fill, registered, windowCells);
+        bare = harnessSlopeCells(grid, occupancy, zero, registered, windowCells);
+      } catch (thrown) {
+        problem ??= `solve ${event.index}: ${message(thrown)}`;
+        break;
+      }
+      if (wantAt.includes(event.index)) gAt.set(event.index, now.gByCell);
+      // Check 12: the solver's record of every facing cell's fill, t and g at this solve, bit for bit.
+      const recorded = event.slope;
+      const listed = now.cells.length;
+      slopeCells += listed;
+      if (recorded === undefined) {
+        slopeDisagreeing += Math.max(1, listed);
+        firstSlope ??= `solve ${event.index}: the events file records no facing cells`;
+      } else if (recorded.cells.length !== listed || recorded.cells.some((p, k) => p !== now.cells[k])) {
+        slopeDisagreeing += Math.max(1, listed, recorded.cells.length);
+        firstSlope ??= `solve ${event.index}: recorded facing cells ${JSON.stringify(recorded.cells.slice(0, 8))}..., harness ${JSON.stringify(Array.from(now.cells.slice(0, 8)))}...`;
+      } else {
+        for (let k = 0; k < listed; k++) {
+          const p = now.cells[k] as number;
+          const fillSame = Object.is(recorded.fills[k], fill[p]);
+          const tiltSame = Object.is(recorded.tilts[k], now.tilt[k]);
+          const gSame = Object.is(recorded.g[k], now.g[k]);
+          if (fillSame && tiltSame && gSame) continue;
+          slopeDisagreeing++;
+          firstSlope ??=
+            `solve ${event.index}, cell ${p}: recorded fill ${String(recorded.fills[k])}, t ${String(recorded.tilts[k])}, g ${String(recorded.g[k])}; ` +
+            `harness fill ${String(fill[p])}, t ${String(now.tilt[k])}, g ${String(now.g[k])}`;
+        }
+      }
+      // Item 6's per-solve readings under slope.
+      gBasal = [0, 0, 0, 0, 0, 0];
+      gPrism = [0, 0, 0, 0, 0, 0];
+      facetLaw = 0;
+      dropWithoutFills = 0;
+      const rimCells = new Set<number>();
+      if (rim !== null) for (let i = rim.first; i <= rim.last; i++) rimCells.add(i + nr * rim.line);
+      const axisRun = new Set<number>();
+      for (const run of registered.runs) {
+        if (run.kind !== classes.basalUp || run.first !== 0) continue;
+        for (let i = run.first; i <= run.last; i++) axisRun.add(i + nr * run.line);
+      }
+      convex = JAN_LOCATIONS.map(() => [0, 0] as [number, number]);
+      const gLaw = new Uint8Array(n);
+      for (let k = 0; k < listed; k++) {
+        const p = now.cells[k] as number;
+        const kind = now.classes[k] as number;
+        const g = now.g[k] as number;
+        const basal = kind === classes.basalUp || kind === classes.basalDown;
+        (basal ? gBasal : gPrism)[janGBin(g)]++;
+        if (g < JAN_FACET_LAW_G) {
+          facetLaw++;
+          if (now.points[k] === 1) facetLawOnePoint++;
+          gLaw[p] = basal ? laws.basal : laws.prism;
+        } else if ((bare.g[k] as number) < JAN_FACET_LAW_G) {
+          dropWithoutFills++;
+        }
+        const location = rimCells.has(p) ? 0 : axisRun.has(p) ? 1 : basal ? 2 : kind === classes.prismOut ? 3 : 4;
+        const entry = convex[location] as [number, number];
+        entry[0]++;
+        if (now.convex[k] === 1) entry[1]++;
+      }
+      switchesG.add(gLaw, registered.boundary);
+      if (rim !== null) {
+        let sum = 0;
+        for (let i = rim.first; i <= rim.last; i++) sum += now.gByCell[i + nr * rim.line] as number;
+        rimMeanG = sum / (rim.last - rim.first + 1);
+      }
+    }
+    samples.push({
+      timeS: event.timeS,
+      boundary,
+      facing,
+      facetLaw,
+      facetLawOnePoint,
+      stepped,
+      basalDown,
+      prismIn,
+      gBasal,
+      gPrism,
+      dropWithoutFills,
+      convex,
+      rimTop: rim === null ? null : { width: rim.last - rim.first + 1, outerCell: [rim.last, rim.line], surface: rimSurface, meanG: rimMeanG },
+    });
+    for (const p of cells) fill[p] = 0;
+    for (const [i, j] of event.completed) {
+      const p = i + nr * j;
+      if (!Number.isSafeInteger(i) || !Number.isSafeInteger(j) || i < 0 || j < 0 || i >= nr || j >= nz || occupancy[p] === 1) {
+        problem ??= `completion (${String(i)}, ${String(j)}) at event ${event.index} is not an empty cell`;
+        continue;
+      }
+      occupancy[p] = 1;
+    }
+  }
+  return {
+    samples,
+    runs: { compared: events.length, disagreeing: runsDisagreeing, first: firstRun },
+    measures: { compared: events.length, disagreeing: measuresDisagreeing, first: firstMeasure },
+    slope: slope ? { solves: events.length, cells: slopeCells, disagreeing: slopeDisagreeing, first: firstSlope } : null,
+    rimTopDisagreements,
+    lawSwitches: { v4: switchesV4.result(), own: switchesOwn.result(), gCross: slope ? switchesG.result() : null },
+    occupancyAt,
+    gAt,
+    finalOccupancy: occupancy,
+    problem,
+  };
+}
+
+/**
+ * Item 6's readings of a row from its trajectory: the window from the readout to the end time (4 to
+ * 8 s on every registered row), and the readout's and the end time's solves.
+ */
+export function janReadingsOf(
+  trajectory: JanTrajectory,
+  row: Pick<JanCase, "endTimeS" | "readoutTimesS" | "cellSizeM">,
+  slope: boolean,
+  stateEvents: { readonly readout: number | null; readonly end: number | null },
+): JanReadings {
+  const samples = trajectory.samples;
+  const times = samples.map((sample) => sample.timeS);
+  const fromS = row.readoutTimesS[0] ?? 0;
+  const toS = row.endTimeS;
+  const count = (pick: (sample: JanSolveSample) => number): JanCountReading => {
+    const values = samples.map(pick);
+    return {
+      mean: janWindowMean(times, values, row.endTimeS, fromS, toS),
+      atReadout: stateEvents.readout === null ? null : (values[stateEvents.readout] ?? null),
+      atEnd: stateEvents.end === null ? null : (values[stateEvents.end] ?? null),
+      largest: values.reduce((most, value) => Math.max(most, value), 0),
+    };
+  };
+  const facing = count((sample) => sample.facing);
+  const facetLaw = count((sample) => sample.facetLaw);
+  const bins = (pick: (sample: JanSolveSample) => readonly number[] | null): JanGBins => ({
+    atReadout: stateEvents.readout === null ? null : [...(pick(samples[stateEvents.readout] as JanSolveSample) ?? [])],
+    atEnd: stateEvents.end === null ? null : [...(pick(samples[stateEvents.end] as JanSolveSample) ?? [])],
+    mean: JAN_G_BIN_EDGES.map((_, b) => janWindowMean(times, samples.map((sample) => (pick(sample) as readonly number[])[b] as number), row.endTimeS, fromS, toS).mean),
+  });
+  const rimWindow = v4RimTopWindow(
+    samples.map((sample) => ({ timeS: sample.timeS, width: sample.rimTop === null ? null : sample.rimTop.width, surface: sample.rimTop === null ? null : sample.rimTop.surface })),
+    row.endTimeS,
+    fromS,
+    toS,
+  );
+  let solvesInWindow = 0;
+  let solvesWithFacetLawCell = 0;
+  for (const sample of samples) {
+    if (!(sample.timeS >= fromS && sample.timeS <= toS)) continue;
+    solvesInWindow++;
+    if (sample.facetLaw > 0) solvesWithFacetLawCell++;
+  }
+  return {
+    fromS,
+    toS,
+    solves: samples.length,
+    boundary: count((sample) => sample.boundary),
+    facing,
+    facetLaw,
+    facetLawShare: facing.mean.mean === null || facetLaw.mean.mean === null || !(facing.mean.mean > 0) ? null : facetLaw.mean.mean / facing.mean.mean,
+    facetLawOnePoint: slope ? count((sample) => sample.facetLawOnePoint) : null,
+    steppedCells: count((sample) => sample.stepped),
+    basalDown: count((sample) => sample.basalDown),
+    prismIn: count((sample) => sample.prismIn),
+    gBins: slope ? { edges: [...JAN_G_BIN_EDGES], basal: bins((sample) => sample.gBasal), prism: bins((sample) => sample.gPrism) } : null,
+    dropWithoutFills: slope ? count((sample) => sample.dropWithoutFills ?? 0) : null,
+    convexCut: slope
+      ? JAN_LOCATIONS.map((location, k) => {
+          const cells = janWindowMean(times, samples.map((sample) => (sample.convex?.[k]?.[0] ?? 0)), row.endTimeS, fromS, toS);
+          const cut = janWindowMean(times, samples.map((sample) => (sample.convex?.[k]?.[1] ?? 0)), row.endTimeS, fromS, toS);
+          return { location, cells, cut, share: cells.mean === null || cut.mean === null || !(cells.mean > 0) ? null : cut.mean / cells.mean };
+        })
+      : null,
+    rimTop: {
+      ...rimWindow,
+      widthMeanM: rimWindow.widthMean === null ? null : rimWindow.widthMean * row.cellSizeM,
+      meanG: slope ? janWindowMean(times, samples.map((sample) => (sample.rimTop === null ? null : sample.rimTop.meanG)), row.endTimeS, fromS, toS) : null,
+    },
+    lawSwitches: trajectory.lawSwitches,
+    precondition: slope ? { solvesInWindow, solvesWithFacetLawCell } : null,
+  };
+}
+
+/** Assemble a January row record from a solved row, its events file and the two files' digests (item 1's extract). */
+export function assembleJanRow(
+  solved: SolvedJanCase,
+  eventsFile: JanEventsFile,
+  field: AxiFieldRecord,
+  events: { readonly file: string; readonly bytes: number; readonly sha256: string },
+  run: JanRunRecord,
+): JanRowRecord {
+  const { grid, result } = solved;
+  const row = solved.case;
+  const arm = janSolverArm(row);
+  const records = eventsFile.events;
+  const harness = harnessGrid(janGridSpec(row));
+  const startCells = cellList(grid, solved.startFilled);
+  const states: V4StateRecord[] = [];
+  let readings: JanReadings | null = null;
+  if (result !== null) {
+    const published = v4States(result);
+    const trajectory = janTrajectory(harness, arm, startCells, records, []);
+    readings = janReadingsOf(trajectory, row, arm.kind === "slope", {
+      readout: published.find(({ name }) => name === "readout")?.state.eventIndex ?? null,
+      end: published.find(({ name }) => name === "final")?.state.eventIndex ?? null,
+    });
+    for (const { name, state } of published) {
+      let filledCells = 0;
+      let partialCells = 0;
+      let partialAtOne = 0;
+      for (let p = 0; p < state.fill.length; p++) {
+        if (state.filled[p] === 1) filledCells++;
+        const f = state.fill[p] as number;
+        if (f !== 0) partialCells++;
+        if (f >= 1 - 1e-12) partialAtOne++;
+      }
+      states.push({
+        name,
+        timeS: state.timeS,
+        eventIndex: state.eventIndex,
+        heldAtOne: state.heldAtOne,
+        filledCells,
+        partialCells,
+        partialAtOne,
+        ledger: { ...state.ledger },
+        shape: v4ShapeProfile(grid, state.filled, state.fill),
+        coreMargin: v4CoreMargin(grid, state.filled, state.fill),
+        rimTop: rimTopRecord(harnessClassifyTerraces(grid.nr, grid.nz, state.filled), state.surface),
+      });
+    }
+  }
+  const largest = { outerMeasure: 0, balance: 0, uptakeErrorBound: 0 };
+  let newtonTotal = 0;
+  let newtonLargest = 0;
+  let anyNewton = false;
+  for (const event of records) {
+    if (event.solve.newton !== null) {
+      anyNewton = true;
+      newtonTotal += event.solve.newton.steps;
+      newtonLargest = Math.max(newtonLargest, event.solve.newton.steps);
+    }
+    if (!event.solve.converged) continue;
+    largest.outerMeasure = Math.max(largest.outerMeasure, event.solve.relativeScaledResidual);
+    largest.balance = Math.max(largest.balance, event.solve.balance);
+    largest.uptakeErrorBound = Math.max(largest.uptakeErrorBound, event.solve.uptakeErrorBound);
+  }
+  const start = result?.steppedStartCheck;
+  const startCheck: JanStartCheckRecord | null =
+    start === undefined
+      ? null
+      : {
+          fromZero: solveSummary(start.fromZero),
+          constantArm: { arm: { kind: "constant", alphaHK: start.constantArm.arm.alphaHK }, solve: solveSummary(start.constantArm.result) },
+          fromConstantArm: start.fromConstantArm === null ? null : solveSummary(start.fromConstantArm),
+        };
+  return {
+    schema: JAN_ROW_SCHEMA,
+    label: JAN_LABEL,
+    claimBoundary: JAN_CLAIM_BOUNDARY,
+    id: row.id,
+    case: row,
+    kind: "timed-growth",
+    arm: result === null ? arm : result.arm,
+    conditions: result === null ? v4Conditions() : result.conditions,
+    physics: result === null ? axiPhysics(v4Conditions()) : result.physics,
+    outer: result === null ? row.outer : result.outer,
+    grid: gridRecord(grid),
+    startFilledCells: startCells,
+    growth: {
+      status: result === null ? "error" : result.status,
+      failure: result === null ? solved.error : result.failure,
+      endTimeS: result === null ? row.endTimeS : result.endTimeS,
+      readoutTimesS: result === null ? row.readoutTimesS : result.readoutTimesS,
+      innerBalanceFloor: result === null ? null : result.innerBalanceFloor,
+      startRadiusM: result === null ? null : result.startRadiusM,
+      events: records.length,
+      completions: records.reduce((sum, event) => sum + event.completed.length, 0),
+      heldAtOne: records.reduce((sum, event) => sum + event.heldAtOne, 0),
+      newtonSteps: anyNewton ? { total: newtonTotal, largestPerSolve: newtonLargest } : null,
+      innerIterations: records.reduce((sum, event) => sum + event.solve.iterations, 0),
+      restarts: records.reduce((sum, event) => sum + event.solve.restarts, 0),
+      largest,
+      ledger: result === null ? null : { ...result.ledger },
+    },
+    states,
+    startCheck,
+    readings,
+    field,
+    events: { ...events, count: records.length },
+    run,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// January table: each row scored (identity, files, checks 1, 2, 3, 5, 7, 8, 12 and 13, item 6's
+// readings, item 7's probe agreement), V4's twelve controls scored by V4's own scorer, then G5's
+// reading of each candidate, conditional arm and control (item 6), the isolation reading, the
+// triggers (item 5), check 11, F51-F58 (item 7) and the table's refusals (item 10).
+
+/** A January row record as the table reads it, with its two files as read. */
+export interface JanRowInput {
+  readonly source: string;
+  readonly rowSha256: string;
+  readonly row: JanRowRecord;
+  readonly field: AxiRowInput["field"];
+  readonly events: null | { readonly sha256: string; readonly bytes: number; readonly record: JanEventsFile };
+}
+
+/** Item 7's probe agreement of one row: L, R0, D, H0 and V at 4 s and 8 s, the solve count and event times, bit for bit. */
+export interface JanProbeAgreementRow {
+  readonly id: string;
+  readonly file: string;
+  readonly values: ReadonlyArray<{
+    readonly timeS: number;
+    readonly measure: "L" | "R0" | "D" | "H0" | "V";
+    readonly solver: number | null;
+    readonly probe: number | null;
+    readonly relative: number | null;
+    readonly equal: boolean;
+  }>;
+  readonly solves: { readonly solver: number; readonly probe: number | null; readonly equal: boolean };
+  /** Each event's start time, step and completion count against the probe's; times decide, steps and counts are reported. */
+  readonly events: { readonly compared: number; readonly timesDiffer: number; readonly stepsDiffer: number; readonly completionsDiffer: number; readonly largestTimeRelative: number; readonly first: string | null };
+  readonly allEqual: boolean;
+  readonly largestRelative: number | null;
+  /** A difference above 1e-6 relative, a missing value or a different count: diagnosed before the table is read, both values reported. */
+  readonly diagnose: boolean;
+}
+
+export interface JanTableRow {
+  readonly id: string;
+  readonly family: JanCase["family"];
+  readonly role: JanCase["role"];
+  readonly cellTag: string;
+  readonly cellSizeM: number;
+  readonly heldOut: boolean;
+  readonly description: string;
+  readonly status: V4RowStatus;
+  readonly refusal: string | null;
+  readonly failure: string | null;
+  readonly source: string;
+  readonly rowSha256: string;
+  readonly states: readonly V4TableState[];
+  readonly checks: readonly CheckResult[];
+  readonly checksPassed: boolean;
+  readonly solves: V4TableRow["solves"];
+  /**
+   * Check 5's two starts (item 4), each uptake recomputed with the copy at its own field, and the order
+   * argument's quantity at the solution from u = 0: on all-top the largest alphaHK(s*) F over its facing
+   * cells (F their window F, V4 item 3), on slope the largest c(s*), which is at most one.
+   */
+  readonly startCheck: null | {
+    readonly uptakeFromZero: number;
+    readonly uptakeFromConstantArm: number | null;
+    readonly relativeDifference: number | null;
+    readonly orderArgument: { readonly quantity: string; readonly largest: number | null; readonly cell: readonly [number, number] | null; readonly atMostOne: boolean | null };
+  };
+  readonly readings: JanReadings | null;
+  readonly probe: JanProbeAgreementRow | null;
+  readonly stall: null | { readonly signature: boolean; readonly detail: string };
+  readonly wallSeconds: number;
+  readonly peakResidentKiB: number | null;
+}
+
+function janBase(registered: JanCase): Pick<JanTableRow, "id" | "family" | "role" | "cellTag" | "cellSizeM" | "heldOut" | "description"> {
+  return {
+    id: registered.id,
+    family: registered.family,
+    role: registered.role,
+    cellTag: registered.cellTag,
+    cellSizeM: registered.cellSizeM,
+    heldOut: registered.heldOut,
+    description: registered.description,
+  };
+}
+
+function janUnscored(registered: JanCase, input: JanRowInput, status: V4RowStatus, refusal: string | null, failure: string | null): JanTableRow {
+  const run = input.row?.run;
+  return {
+    ...janBase(registered),
+    status,
+    refusal,
+    failure,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    states: [],
+    checks: [],
+    checksPassed: false,
+    solves: null,
+    startCheck: null,
+    readings: null,
+    probe: null,
+    stall: null,
+    wallSeconds: Number.isFinite(run?.wallSeconds) ? run.wallSeconds : Number.NaN,
+    peakResidentKiB: Number.isFinite(run?.peakResidentKiB) ? run.peakResidentKiB : null,
+  };
+}
+
+/** The arrays a January row's field file must hold, in order, with their lengths (item 1). */
+function janExpectedLayout(row: JanRowRecord, grid: HarnessGrid): Array<{ readonly name: string; readonly length: number }> {
+  const n = grid.nr * grid.nz;
+  const layout: Array<{ readonly name: string; readonly length: number }> = [];
+  for (const state of row.states) {
+    for (const name of ["filled", "fill", "u"]) layout.push({ name: `${state.name}.${name}`, length: n });
+    for (const name of V4_OPERATOR_ARRAY_NAMES) {
+      layout.push({ name: `${state.name}.${name}`, length: name === "areaR" ? (grid.nr + 1) * grid.nz : name === "areaZ" ? grid.nr : n });
+    }
+    layout.push({ name: `${state.name}.class`, length: n });
+    layout.push({ name: `${state.name}.law`, length: n });
+  }
+  if (row.startCheck !== null) {
+    layout.push({ name: "start.uFromZero", length: n });
+    if (row.startCheck.fromConstantArm !== null) layout.push({ name: "start.uFromConstantArm", length: n });
+  }
+  return layout;
+}
+
+function janCheckField(input: JanRowInput, layout: ReadonlyArray<{ readonly name: string; readonly length: number }>): void {
+  const { row, field } = input;
+  if (field === null) throw new Error(`refusing to assemble: ${row.id}'s field file is missing, so its checks cannot be computed`);
+  if (field.sha256 !== row.field.sha256 || field.bytes !== row.field.bytes) throw new Error(`refusing to assemble: ${row.id}'s field file is not the one its row records`);
+  const recorded = row.field.layout;
+  if (recorded.length !== layout.length || recorded.some((entry, k) => entry.name !== layout[k]?.name || entry.length !== layout[k]?.length)) {
+    throw new Error(`refusing to assemble: ${row.id}'s field layout is not the registered one`);
+  }
+  for (const entry of layout) {
+    const array = field.arrays.get(entry.name);
+    if (array === undefined || array.length !== entry.length) throw new Error(`refusing to assemble: ${row.id}'s field array ${entry.name} is missing or of the wrong length`);
+  }
+}
+
+function janArray(input: JanRowInput, name: string): Float64Array {
+  const array = input.field?.arrays.get(name);
+  if (array === undefined) throw new Error(`${input.row.id}: field array ${name} is missing`);
+  return array;
+}
+
+/** A published state's operator arrays, as checks 1, 2 and 7 read them. */
+function janSolverArrays(input: JanRowInput, prefix: string): SolverArrays {
+  const of = (name: string): Float64Array => janArray(input, `${prefix}.${name}`);
+  return {
+    volume: of("volume"),
+    areaR: of("areaR"),
+    areaZ: of("areaZ"),
+    diag: of("diag"),
+    offW: of("offW"),
+    offE: of("offE"),
+    offS: of("offS"),
+    offN: of("offN"),
+    crystalG: of("crystalG"),
+    outerG: of("outerG"),
+    rhs: of("rhs"),
+    areaFactor: of("areaFactor"),
+  };
+}
+
+/** Problems with a January row's identity and its own records; a reason refuses the row. */
+function janIdentityProblem(registered: JanCase, input: JanRowInput, grid: HarnessGrid): string | null {
+  const row = input.row;
+  if (!registered.built) return "the floor arm is built only on its trigger (item 5); a row of it cannot be read";
+  if (row.schema !== JAN_ROW_SCHEMA) return "schema is missing or unknown";
+  if (row.label !== JAN_LABEL) return "label is missing";
+  if (row.id !== registered.id) return "row belongs to another id";
+  if (!sameJson(row.case, registered)) return "row's case differs from the registered roster";
+  if (row.kind !== "timed-growth") return "row is not a timed-growth row";
+  if (!sameJson(row.arm, registered.arm)) return "the solver's arm differs from the registered one";
+  if (!sameJson(row.conditions, v4Conditions())) return "conditions differ from the registered ones";
+  if (!sameJson(row.physics, harnessPhysics(V4_TEMP_C, V4_PRESSURE_PA))) return "physics differ from core's";
+  if (!sameJson(row.outer, registered.outer)) return "outer faces differ from the registered ones";
+  if (
+    row.grid === undefined ||
+    row.grid.nr !== grid.nr ||
+    row.grid.nz !== grid.nz ||
+    row.grid.coreCellsR !== grid.coreCellsR ||
+    row.grid.coreCellsZ !== grid.coreCellsZ ||
+    row.grid.cellSizeM !== grid.cellSizeM
+  ) {
+    return "grid dimensions differ from V4 item 2's grid";
+  }
+  if (!sameJson(row.startFilledCells, nominalCells(registered.body, registered.grid.coreCellsR, registered.grid.coreCellsZ))) return "start cells are not the registered cylinder's";
+  const growth = row.growth;
+  if (growth === undefined || growth.endTimeS !== registered.endTimeS || !sameJson(growth.readoutTimesS, registered.readoutTimesS)) return "end or readout times are not the registered ones";
+  if (growth.status !== "error" && growth.innerBalanceFloor !== 1e-9 && growth.innerBalanceFloor !== 0.5e-9) return "the inner sum floor is neither V1b's 1e-9 nor the registered remedy";
+  if (growth.status === "error") return null;
+  if (input.events === null) return "its events file is missing";
+  if (input.events.sha256 !== row.events?.sha256 || input.events.bytes !== row.events.bytes) return "its events file is not the one its row records";
+  const file = input.events.record;
+  if (file.schema !== JAN_EVENTS_SCHEMA || file.id !== registered.id || !sameJson(file.arm, registered.arm)) return "its events file belongs to another row";
+  if (!Array.isArray(file.events) || file.events.length !== growth.events || file.events.length !== row.events.count) return "its events file does not hold the row's events";
+  const readouts = row.states.filter((state) => state.name !== "final");
+  const final = row.states[row.states.length - 1];
+  if (final === undefined || final.name !== "final") return "the final state is missing";
+  if (growth.status === "reached") {
+    if (final.timeS !== registered.endTimeS) return "the final state is not at the end time";
+    if (readouts.length !== registered.readoutTimesS.length || readouts.some((state, k) => state.timeS !== registered.readoutTimesS[k])) return "the readouts are not at the registered times";
+  }
+  if (row.startCheck === null) return "a January row records no start check (check 5)";
+  return null;
+}
+
+/** Item 7's agreement of one row with its committed probe record. */
+function janProbeAgreement(registered: JanCase, states: readonly V4TableState[], events: readonly JanEventRecord[], scratch: ReadonlyMap<string, unknown>): JanProbeAgreementRow | null {
+  if (registered.probe === null) return null;
+  const record = scratch.get(registered.probe.file) as Record<string, unknown> | undefined;
+  const probeStates = (Array.isArray(record?.["states"]) ? record["states"] : []) as ReadonlyArray<{ readonly timeS?: unknown; readonly shape?: Record<string, unknown> }>;
+  const values: Array<JanProbeAgreementRow["values"][number]> = [];
+  for (const timeS of [...registered.readoutTimesS, registered.endTimeS]) {
+    const mine = states.find((state) => state.timeS === timeS);
+    const theirs = probeStates.find((state) => state.timeS === timeS)?.shape;
+    const pairs: Array<readonly ["L" | "R0" | "D" | "H0" | "V", number | null]> = [
+      ["L", mine === undefined ? null : mine.shape.halfLengthM],
+      ["R0", mine === undefined ? null : mine.shape.equatorRadiusM],
+      ["D", mine === undefined ? null : mine.shape.hollowDepthM],
+      ["H0", mine === undefined ? null : mine.shape.axisHeightM],
+      ["V", mine === undefined ? null : mine.shape.volumeM3],
+    ];
+    for (const [measure, solver] of pairs) {
+      const value = theirs?.[measure];
+      const probe = typeof value === "number" ? value : null;
+      const relative = solver === null || probe === null ? null : solver === probe ? 0 : Math.abs(solver - probe) / Math.abs(probe);
+      values.push({ timeS, measure, solver, probe, relative, equal: solver !== null && probe !== null && solver === probe });
+    }
+  }
+  const probeSolves = typeof record?.["solves"] === "number" ? (record["solves"] as number) : null;
+  const probeEvents = (Array.isArray(record?.["events"]) ? record["events"] : []) as ReadonlyArray<readonly unknown[]>;
+  let compared = 0;
+  let timesDiffer = 0;
+  let stepsDiffer = 0;
+  let completionsDiffer = 0;
+  let largestTimeRelative = 0;
+  let first: string | null = null;
+  for (let k = 0; k < Math.min(events.length, probeEvents.length); k++) {
+    const entry = probeEvents[k] as readonly unknown[];
+    const event = events[k] as JanEventRecord;
+    compared++;
+    const [timeS, stepS, completions] = entry;
+    if (timeS !== event.timeS) {
+      timesDiffer++;
+      const relative = typeof timeS === "number" && timeS !== 0 ? Math.abs(event.timeS - timeS) / Math.abs(timeS) : Number.POSITIVE_INFINITY;
+      largestTimeRelative = Math.max(largestTimeRelative, relative);
+      first ??= `event ${k}: start time ${String(event.timeS)} s, probe ${String(timeS)} s`;
+    }
+    if (stepS !== event.stepS) stepsDiffer++;
+    // The probe records a completion event's count, and the cut's (empty) list itself.
+    if ((Array.isArray(completions) ? completions.length : completions) !== event.completed.length) completionsDiffer++;
+  }
+  const solvesEqual = probeSolves === events.length && probeEvents.length === events.length;
+  const relatives = values.map((value) => value.relative).filter((value): value is number => value !== null);
+  const largestRelative = relatives.length === 0 ? null : relatives.reduce((most, value) => Math.max(most, value), 0);
+  return {
+    id: registered.id,
+    file: registered.probe.file,
+    values,
+    solves: { solver: events.length, probe: probeSolves, equal: solvesEqual },
+    events: { compared, timesDiffer, stepsDiffer, completionsDiffer, largestTimeRelative, first },
+    allEqual: values.every((value) => value.equal) && solvesEqual && timesDiffer === 0,
+    largestRelative,
+    diagnose:
+      values.some((value) => value.relative === null || value.relative > JAN_PROBE_DIAGNOSE_RELATIVE) || !solvesEqual || largestTimeRelative > JAN_PROBE_DIAGNOSE_RELATIVE,
+  };
+}
+
+/** Score one January row: identity, files, the published states, checks, item 6's readings and item 7's probe agreement. */
+export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: ReadonlyMap<string, unknown>): JanTableRow {
+  const grid = harnessGrid(janGridSpec(registered));
+  const problem = janIdentityProblem(registered, input, grid);
+  if (problem !== null) return janUnscored(registered, input, "refused", problem, null);
+  const row = input.row;
+  const growth = row.growth;
+  if (growth.status === "error") return janUnscored(registered, input, "failed", null, growth.failure ?? "the growth threw");
+  janCheckField(input, janExpectedLayout(row, grid));
+  const arm = janSolverArm(registered);
+  const slope = arm.kind === "slope";
+  const events = (input.events as NonNullable<JanRowInput["events"]>).record.events;
+  const physics = harnessPhysics(V4_TEMP_C, V4_PRESSURE_PA);
+  const allConverged = events.every((event) => event.solve.converged);
+  const stateIndices = row.states.map((state) => state.eventIndex);
+  const trajectory = janTrajectory(grid, arm, row.startFilledCells, events, [0, ...stateIndices]);
+  if (trajectory.problem !== null) return janUnscored(registered, input, "refused", trajectory.problem, null);
+  if (trajectory.measures.disagreeing > 0) {
+    return janUnscored(registered, input, "refused", `the events file's measures do not follow from its fills and completions (${trajectory.measures.first ?? ""})`, null);
+  }
+  // The copy's arm at a solve: all-top's own classification, or slope's g from that solve's occupancy and recorded fills.
+  const copyArm = (eventIndex: number): HarnessSteppedArm => {
+    if (!slope) return { kind: "all-top" };
+    const gByCell = trajectory.gAt.get(eventIndex);
+    if (gByCell === undefined) throw new Error(`${registered.id}: no g at solve ${eventIndex}`);
+    return { kind: "slope", gByCell };
+  };
+
+  interface StateInput {
+    readonly record: V4StateRecord;
+    readonly occupancy: Uint8Array;
+    readonly fill: Float64Array;
+    readonly u: Float64Array;
+    readonly copy: HarnessTopTerraceOperator;
+    readonly solver: SolverArrays;
+    readonly registered: HarnessTerraceClassification;
+  }
+  const stateInputs: StateInput[] = [];
+  for (const record of row.states) {
+    const occupancy = v4Occupancy(janArray(input, `${record.name}.filled`));
+    if (occupancy === null) return janUnscored(registered, input, "refused", `${record.name}: the published filled cells are not 0/1`, null);
+    const rebuilt = record.name === "final" && growth.status === "reached" ? trajectory.finalOccupancy : trajectory.occupancyAt.get(record.eventIndex);
+    if (rebuilt === undefined || !occupancy.every((value, p) => value === rebuilt[p])) {
+      return janUnscored(registered, input, "refused", `${record.name}: the published crystal is not the start cells plus the recorded completions`, null);
+    }
+    const u = janArray(input, `${record.name}.u`);
+    stateInputs.push({
+      record,
+      occupancy,
+      fill: janArray(input, `${record.name}.fill`),
+      u,
+      // Check 3: on slope rows g comes from the occupancy and fills recorded at the state's solve, never the state's advanced fills.
+      copy: harnessSteppedOperator(grid, occupancy, physics, registered.outer, V4_SIGMA_INFINITY, { tempC: V4_TEMP_C, u }, copyArm(record.eventIndex)),
+      solver: janSolverArrays(input, record.name),
+      registered: harnessClassifyTerraces(grid.nr, grid.nz, occupancy),
+    });
+  }
+  const states: V4TableState[] = stateInputs.map(({ record, occupancy, fill, copy, registered: classification }) => {
+    const rim = harnessRimTop(classification);
+    const event = events[record.eventIndex];
+    let partialAtOne = 0;
+    for (const f of fill) if (f >= 1 - 1e-12) partialAtOne++;
+    return {
+      name: record.name,
+      timeS: record.timeS,
+      eventIndex: record.eventIndex,
+      shape: v4ShapeProfile(grid, occupancy, fill),
+      coreMargin: v4CoreMargin(grid, occupancy, fill),
+      heldAtOne: record.heldAtOne,
+      partialAtOne,
+      topRuns: harnessTopRunCodes(classification)
+        .map((run) => run.join(","))
+        .join(";"),
+      rimTop:
+        rim === null
+          ? null
+          : {
+              width: rim.last - rim.first + 1,
+              outerCell: [rim.last, rim.line],
+              surfaceHarness: copy.surface[rim.last + grid.nr * rim.line] as number,
+              surfaceSolver: event?.rimTop !== null && event?.rimTop?.[0] === rim.last && event.rimTop[1] === rim.line ? event.rimTop[2] : null,
+            },
+    };
+  });
+  // The row record's measures follow from the published state (Rule 9).
+  for (const [k, state] of states.entries()) {
+    if (!sameJson(state.shape, row.states[k]?.shape)) {
+      return janUnscored(registered, input, "refused", `${state.name}: the recorded measures do not follow from the published state`, null);
+    }
+  }
+  const ledgerEvents: TimedLedgerEvent[] = events.map((event) => ({
+    index: event.index,
+    timeS: event.timeS,
+    stepS: event.stepS,
+    uptakeHalf: event.solve.uptakeHalf,
+    converged: event.solve.converged,
+    end: event.end,
+    completed: event.completed,
+    fills: event.fills,
+  }));
+
+  // Check 5's two starts (item 4) on the start body, g from the first solve's occupancy and recorded fills.
+  const startOccupancy = harnessOccupancy(grid, row.startFilledCells);
+  const startCopies: Array<{ readonly label: string; readonly u: Float64Array; readonly copy: HarnessTopTerraceOperator; readonly reported: V4SolveSummary }> = [];
+  if (row.startCheck !== null) {
+    const fromZero = janArray(input, "start.uFromZero");
+    startCopies.push({
+      label: "start from u = 0",
+      u: fromZero,
+      copy: harnessSteppedOperator(grid, startOccupancy, physics, registered.outer, V4_SIGMA_INFINITY, { tempC: V4_TEMP_C, u: fromZero }, copyArm(0)),
+      reported: row.startCheck.fromZero,
+    });
+    if (row.startCheck.fromConstantArm !== null) {
+      const second = janArray(input, "start.uFromConstantArm");
+      startCopies.push({
+        label: "start from the constant arm at coefficient one",
+        u: second,
+        copy: harnessSteppedOperator(grid, startOccupancy, physics, registered.outer, V4_SIGMA_INFINITY, { tempC: V4_TEMP_C, u: second }, copyArm(0)),
+        reported: row.startCheck.fromConstantArm,
+      });
+    }
+  }
+
+  const checks: CheckResult[] = [];
+  for (const check of registered.checks) {
+    switch (check) {
+      case 1:
+        checks.push(v4CombineChecks(1, stateInputs.map((state) => ({ label: state.record.name, result: check1Geometry(grid, { re: row.grid.re, ze: row.grid.ze }, state.solver, state.copy) })), stateInputs[0] === undefined ? null : 1e-12));
+        break;
+      case 2:
+        checks.push(v4CombineChecks(2, stateInputs.map((state) => ({ label: state.record.name, result: check2Matrix(grid, state.occupancy, state.solver, state.copy) })), 1e-12));
+        break;
+      case 3: {
+        // Every solve's own record (item 8: "every other solve from its record"): reported converged,
+        // its outer measure within 1e-11, the balance within 1e-9 and a finite one-norm bound.
+        let recordFailures = 0;
+        const recordProblems: string[] = [];
+        for (const event of events) {
+          const solve = event.solve;
+          const holds = solve.converged === true && solve.relativeScaledResidual <= V1B_OUTER_LIMIT && solve.balance <= BALANCE_LIMIT && Number.isFinite(solve.uptakeErrorBound) && solve.uptakeErrorBound >= 0;
+          if (holds) continue;
+          recordFailures++;
+          if (recordProblems.length < 5) recordProblems.push(`solve ${event.index}: reported converged ${String(solve.converged)}, measure ${String(solve.relativeScaledResidual)}, balance ${String(solve.balance)}`);
+        }
+        const parts: Array<{ readonly label: string; readonly result: CheckResult }> = [];
+        for (const state of stateInputs) {
+          const event = events[state.record.eventIndex] as JanEventRecord;
+          parts.push({
+            label: state.record.name,
+            result: check3FacetConvergence([{ reported: { start: state.record.name, converged: event.solve.converged, uptakeHalf: event.solve.uptakeHalf }, u: state.u, copy: state.copy }]),
+          });
+        }
+        for (const start of startCopies) {
+          parts.push({ label: start.label, result: check3FacetConvergence([{ reported: { start: start.label, converged: start.reported.converged, uptakeHalf: start.reported.uptakeHalf }, u: start.u, copy: start.copy }]) });
+        }
+        const combined = v4CombineChecks(3, parts, V1B_OUTER_LIMIT);
+        checks.push({
+          ...combined,
+          passed: combined.passed && recordFailures === 0,
+          detail:
+            `${combined.detail} | every solve's record tested (${events.length} solves: reported converged, measure <= ${String(V1B_OUTER_LIMIT)}, balance <= ${String(BALANCE_LIMIT)}, ` +
+            `finite uptake error bound): ${recordFailures === 0 ? "all hold" : `${recordFailures} FAIL (${recordProblems.join("; ")})`}`,
+        });
+        break;
+      }
+      case 5: {
+        const [zero, second] = startCopies;
+        checks.push(
+          zero === undefined || second === undefined
+            ? v4FailedCheck(5, "the start body's second start (the constant arm at coefficient one) did not converge or is missing")
+            : check5FacetStarts({ copy: zero.copy, u: zero.u }, { copy: second.copy, u: second.u }),
+        );
+        break;
+      }
+      case 7:
+        checks.push(
+          v4CombineChecks(
+            7,
+            stateInputs.map((state) => ({
+              label: state.record.name,
+              // F = 1 on all-top's facing cells and the window F on its other boundary cells; the window F on every slope boundary cell.
+              result: slope ? check7AreaFactor(state.copy, state.solver.areaFactor, false) : check7TopTerraceAreaFactor(state.copy, state.solver.areaFactor),
+            })),
+            1e-12,
+          ),
+        );
+        break;
+      case 8: {
+        const parts = stateInputs.map((state) => {
+          const ledgerState: TimedLedgerState = {
+            label: state.record.name,
+            timeS: state.record.timeS,
+            eventIndex: state.record.eventIndex,
+            occupancy: state.occupancy,
+            fill: state.fill,
+            crystalFaces: state.copy.crystalFaces,
+          };
+          return { state: ledgerState, ledger: harnessTimedLedger(state.copy.volume, grid.nr, row.startFilledCells, ledgerState, ledgerEvents, physics.cIcePerM3) };
+        });
+        checks.push(check8TimedGrowth(parts, ledgerEvents, registered.endTimeS));
+        break;
+      }
+      case 12: {
+        const agreements = stateInputs.map((state) => ({
+          label: state.record.name,
+          agreement: harnessClassAgreement(state.copy.classification, janArray(input, `${state.record.name}.class`), janArray(input, `${state.record.name}.law`)),
+        }));
+        checks.push(check12Stepped(agreements, slope ? null : trajectory.runs, trajectory.slope));
+        break;
+      }
+      case 13: {
+        const final = stateInputs.find((state) => state.record.name === "final");
+        checks.push(final === undefined ? v4FailedCheck(13, "no final state") : check13CoreMargin(v4CoreMargin(grid, final.occupancy, final.fill), registered.coreMarginM, grid.cellSizeM));
+        break;
+      }
+      default:
+        throw new Error(`refusing to assemble: ${registered.id} names check ${String(check)}, which a January row cannot compute`);
+    }
+  }
+  finiteChecks(registered.id, checks);
+  const checksPassed = checks.length === registered.checks.length && checks.every((entry) => entry.passed);
+  const status: V4RowStatus = growth.status === "reached" && allConverged ? "scored" : "not-converged";
+
+  let startCheck: JanTableRow["startCheck"] = null;
+  const zero = startCopies[0];
+  if (zero !== undefined) {
+    const uptakeFromZero = harnessFluxTotals(zero.copy, zero.u).uptake;
+    const second = startCopies[1];
+    const uptakeFromConstantArm = second === undefined ? null : harnessFluxTotals(second.copy, second.u).uptake;
+    // The order argument (item 4): all-top's largest alphaHK(s*) F over its facing cells, F the window F; slope's largest c(s*).
+    let largest: number | null = null;
+    let cell: readonly [number, number] | null = null;
+    for (let p = 0; p < zero.copy.n; p++) {
+      if (zero.copy.crystalFaces[p] === 0 || zero.copy.classification.law[p] === HARNESS_TERRACE_CODES.laws.one) continue;
+      const value = slope ? (zero.copy.coefficient[p] as number) : (zero.copy.coefficient[p] as number) * (zero.copy.windowAreaFactor[p] as number);
+      if (largest === null || value > largest) {
+        largest = value;
+        cell = [p % grid.nr, Math.floor(p / grid.nr)];
+      }
+    }
+    startCheck = {
+      uptakeFromZero,
+      uptakeFromConstantArm,
+      relativeDifference: uptakeFromConstantArm === null ? null : Math.abs(uptakeFromConstantArm / uptakeFromZero - 1),
+      orderArgument: { quantity: slope ? "c(s*)" : "alphaHK(s*) F (window F)", largest, cell, atMostOne: largest === null ? null : largest <= 1 },
+    };
+  }
+  const newtonEvents = events.filter((event) => event.solve.newton !== null);
+  const largest = { outerMeasure: 0, balance: 0, uptakeErrorBound: 0 };
+  for (const event of events) {
+    if (!event.solve.converged) continue;
+    largest.outerMeasure = Math.max(largest.outerMeasure, event.solve.relativeScaledResidual);
+    largest.balance = Math.max(largest.balance, event.solve.balance);
+    largest.uptakeErrorBound = Math.max(largest.uptakeErrorBound, event.solve.uptakeErrorBound);
+  }
+  const readout = row.states.find((state) => state.name === "readout");
+  const final = row.states.find((state) => state.name === "final");
+  return {
+    ...janBase(registered),
+    status,
+    refusal: null,
+    failure: growth.failure,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    states,
+    checks,
+    checksPassed,
+    solves: {
+      count: events.length,
+      completions: events.reduce((sum, event) => sum + event.completed.length, 0),
+      newtonStepsTotal: newtonEvents.length === 0 ? null : newtonEvents.reduce((sum, event) => sum + (event.solve.newton?.steps ?? 0), 0),
+      newtonStepsLargest: newtonEvents.length === 0 ? null : newtonEvents.reduce((most, event) => Math.max(most, event.solve.newton?.steps ?? 0), 0),
+      innerIterations: events.reduce((sum, event) => sum + event.solve.iterations, 0),
+      restarts: events.reduce((sum, event) => sum + event.solve.restarts, 0),
+      largestOuterMeasure: largest.outerMeasure,
+      largestBalance: largest.balance,
+      largestUptakeErrorBound: largest.uptakeErrorBound,
+      innerBalanceFloor: growth.innerBalanceFloor,
+      heldAtOne: events.reduce((sum, event) => sum + event.heldAtOne, 0),
+    },
+    startCheck,
+    readings: janReadingsOf(trajectory, registered, slope, { readout: readout?.eventIndex ?? null, end: final?.eventIndex ?? null }),
+    probe: janProbeAgreement(registered, states, events, scratch),
+    stall: growth.failure === "newton-step-limit" ? v4StallSignature(events[events.length - 1]?.newtonSteps ?? null, growth.innerBalanceFloor) : null,
+    wallSeconds: row.run.wallSeconds,
+    peakResidentKiB: Number.isFinite(row.run.peakResidentKiB) ? row.run.peakResidentKiB : null,
+  };
+}
+
+/** A ladder's row as item 6 reads it: a candidate's, a conditional arm's or a control's. */
+export interface JanReadable {
+  readonly id: string;
+  readonly status: V4RowStatus;
+  readonly refusal: string | null;
+  readonly failure: string | null;
+  readonly checksPassed: boolean;
+  readonly failing: readonly number[];
+  readonly states: ReadonlyArray<{ readonly timeS: number; readonly shape: V4Shape }>;
+  /** slope: some facing cell has g under 0.1 at a solve starting from 4 to 8 s (item 6's precondition); null on every other arm. */
+  readonly exercised: boolean | null;
+  readonly facetLawSolves: number | null;
+  /** slope: the facet-law share and g bins (G5's slope line); null otherwise. */
+  readonly facetLaw: null | { readonly share: number | null; readonly gBins: JanReadings["gBins"] };
+}
+
+export function janReadableOf(row: JanTableRow): JanReadable {
+  const precondition = row.readings?.precondition ?? null;
+  return {
+    id: row.id,
+    status: row.status,
+    refusal: row.refusal,
+    failure: row.failure,
+    checksPassed: row.checksPassed,
+    failing: row.checks.filter((check) => !check.passed).map((check) => check.check),
+    states: row.states,
+    exercised: precondition === null ? null : precondition.solvesWithFacetLawCell > 0,
+    facetLawSolves: precondition === null ? null : precondition.solvesWithFacetLawCell,
+    facetLaw: precondition === null ? null : { share: row.readings?.facetLawShare ?? null, gBins: row.readings?.gBins ?? null },
+  };
+}
+
+export function janReadableOfControl(row: V4TableRow): JanReadable {
+  return {
+    id: row.id,
+    status: row.status,
+    refusal: row.refusal,
+    failure: row.failure,
+    checksPassed: row.checksPassed,
+    failing: row.checks.filter((check) => !check.passed).map((check) => check.check),
+    states: row.states,
+    exercised: null,
+    facetLawSolves: null,
+    facetLaw: null,
+  };
+}
+
+/** A state's measure on a scored row; null when the row is missing, not scored or has no state at that time. */
+function janValueAt(rows: ReadonlyMap<string, JanReadable>, id: string, timeS: number, measure: JanMeasure): number | null {
+  const row = rows.get(id);
+  if (row === undefined || row.status !== "scored") return null;
+  const state = row.states.find((entry) => entry.timeS === timeS);
+  return state === undefined ? null : janMeasureValue(state.shape, measure);
+}
+
+export interface JanG5Clause {
+  readonly measure: JanMeasure;
+  readonly fine: number | null;
+  readonly coarse: number | null;
+  readonly difference: number | null;
+  readonly bound: number | null;
+  readonly pair: number | null;
+  readonly under: boolean;
+}
+
+/** Item 6's grid error, measured, not extrapolated (V5 item 5's form): per measure, the three increments, two observed orders and the last increment. */
+export interface JanGridErrorRecord {
+  readonly measure: JanMeasure;
+  readonly timeS: number;
+  readonly rows: readonly string[];
+  readonly values: ReadonlyArray<number | null>;
+  readonly increments: ReadonlyArray<number | null>;
+  readonly orders: ReadonlyArray<V4ObservedOrder | null>;
+  readonly lastIncrement: number | null;
+}
+
+/** G5's reading of one rule (item 6): "converged" with its labels, "not converged", "not read" with its reasons; a conditional arm "dropped by name" or "owed". */
+export interface JanG5Reading {
+  readonly ladder: string;
+  readonly family: string;
+  readonly role: JanLadder["role"];
+  readonly rows: readonly string[];
+  readonly reading: "converged" | "not converged" | "not read" | "dropped by name" | "owed";
+  readonly labels: readonly string[];
+  readonly notReadBecause: readonly string[];
+  readonly precondition: null | {
+    readonly holds: boolean;
+    readonly rows: ReadonlyArray<{ readonly id: string; readonly hollowDepthM: number | null; readonly positive: boolean; readonly facetLawSolves: number | null; readonly exercised: boolean | null }>;
+  };
+  /** The converged test at the end time and the same test at the readout (the "at 8 s only" label). */
+  readonly clauses: readonly JanG5Clause[];
+  readonly clausesAtReadout: readonly JanG5Clause[];
+  /** The growth pairs at the end time and whether each is 5% or more in magnitude (the "growth not converged" label). */
+  readonly growthPairs: ReadonlyArray<{ readonly measure: JanMeasure; readonly fine: number | null; readonly coarse: number | null; readonly pair: number | null; readonly fractionOrMore: boolean }>;
+  readonly gridError: readonly JanGridErrorRecord[];
+  /** slope: its facet-law share and g bins at the finest grid; null otherwise. */
+  readonly facetLaw: null | { readonly row: string; readonly share: number | null; readonly gBins: JanReadings["gBins"] };
+  readonly detail: string;
+}
+
+export const JAN_G5_LABEL_GROWTH = "passes V4's test, growth not converged";
+export const JAN_G5_LABEL_END_ONLY = "at 8 s only";
+export const JAN_G5_LABEL_DEPENDS = "depends on R_w";
+export const JAN_G5_LABEL_UNTESTED = "R_w not tested";
+
+/** Item 6's grid error of a ladder at the end time, per measure. */
+export function janGridError(ladder: JanLadder, rows: ReadonlyMap<string, JanReadable>, timeS: number, measures: readonly JanMeasure[]): JanGridErrorRecord[] {
+  return measures.map((measure) => {
+    const values = ladder.ids.map((id) => janValueAt(rows, id, timeS, measure));
+    const increments = values.slice(1).map((fine, k) => (fine === null || values[k] === null ? null : v4Increment(fine, values[k] as number)));
+    const orders = values.slice(2).map((fine, k) => (fine === null || values[k] === null || values[k + 1] === null ? null : v4ObservedOrder(values[k] as number, values[k + 1] as number, fine)));
+    return { measure, timeS, rows: ladder.ids, values, increments, orders, lastIncrement: increments[increments.length - 1] ?? null };
+  });
+}
+
+function janClauses(rows: ReadonlyMap<string, JanReadable>, fine: string, coarse: string, timeS: number, measures: readonly JanMeasure[], fraction: number): JanG5Clause[] {
+  return measures.map((measure) => {
+    const fineValue = janValueAt(rows, fine, timeS, measure);
+    const coarseValue = janValueAt(rows, coarse, timeS, measure);
+    const both = fineValue !== null && coarseValue !== null;
+    return {
+      measure,
+      fine: fineValue,
+      coarse: coarseValue,
+      difference: both ? Math.abs(fineValue - coarseValue) : null,
+      bound: fineValue === null ? null : fraction * Math.abs(fineValue),
+      pair: both ? v4Pair(fineValue, coarseValue) : null,
+      under: both && v4DiffersUnder(fineValue, coarseValue, fraction),
+    };
+  });
+}
+
+/**
+ * G5's reading of one ladder by item 6: not read when a row has a named failure, a refusal or a failed
+ * check, or when the precondition fails ("not exercised": D at the end time not positive on a finest
+ * row, or on slope no facing cell with g under 0.1 at a solve from 4 to 8 s); otherwise converged when
+ * each of L, R0 and D at the end time differs between the two finest grids by under 5% of the finest
+ * value, with the labels "passes V4's test, growth not converged" and "at 8 s only"; otherwise not
+ * converged. slope's R_w labels are added by janSecondWindowLabel.
+ */
+export function janG5Reading(ladder: JanLadder, rows: ReadonlyMap<string, JanReadable>, rule: JanRoster["g5"], slope: boolean): JanG5Reading {
+  const ids = ladder.ids;
+  const fine = ids[ids.length - 1] as string;
+  const coarse = ids[ids.length - 2] as string;
+  const notRead: string[] = [];
+  for (const id of ids) {
+    const row = rows.get(id);
+    if (row === undefined) notRead.push(`${id} is missing`);
+    else if (row.status === "refused") notRead.push(`${id} is refused (${row.refusal ?? ""})`);
+    else if (row.status === "failed" || row.status === "not-converged") notRead.push(`${id} has a named failure (${row.failure ?? row.status})`);
+    else if (!row.checksPassed) notRead.push(`${id} fails check(s) ${row.failing.join(", ")}`);
+  }
+  const preconditionRows = [coarse, fine].map((id) => {
+    const depth = janValueAt(rows, id, rule.endTimeS, "D");
+    const row = rows.get(id);
+    const exercised = slope ? (row?.exercised ?? null) : null;
+    return { id, hollowDepthM: depth, positive: depth !== null && depth > 0, facetLawSolves: slope ? (row?.facetLawSolves ?? null) : null, exercised };
+  });
+  const holds = preconditionRows.every((entry) => entry.positive && (!slope || entry.exercised === true));
+  if (!holds) {
+    // A finest row that is not scored leaves the precondition unread (its reason is listed above); a scored one that fails it is not exercised.
+    const unread: string[] = [];
+    const failing: string[] = [];
+    for (const entry of preconditionRows) {
+      if (entry.hollowDepthM === null) {
+        unread.push(entry.id);
+        continue;
+      }
+      if (!entry.positive) failing.push(`D at ${String(rule.endTimeS)} s is not positive on ${entry.id}`);
+      if (slope && entry.exercised !== true) failing.push(`no facing cell of ${entry.id} has g under ${String(JAN_FACET_LAW_G)} at a solve from ${String(JAN_WINDOW_FROM_S)} to ${String(JAN_WINDOW_TO_S)} s`);
+    }
+    if (unread.length > 0) notRead.push(`the precondition is not read on ${unread.join(" and ")}`);
+    if (failing.length > 0) notRead.push(`not exercised: ${failing.join("; ")}`);
+  }
+  const clauses = janClauses(rows, fine, coarse, rule.endTimeS, rule.measures, rule.fraction);
+  const clausesAtReadout = janClauses(rows, fine, coarse, rule.readoutTimeS, rule.measures, rule.fraction);
+  const growthPairs = rule.growthMeasures.map((measure) => {
+    const fineValue = janValueAt(rows, fine, rule.endTimeS, measure);
+    const coarseValue = janValueAt(rows, coarse, rule.endTimeS, measure);
+    const both = fineValue !== null && coarseValue !== null;
+    return { measure, fine: fineValue, coarse: coarseValue, pair: both ? v4Pair(fineValue, coarseValue) : null, fractionOrMore: both && v4DiffersAtLeast(fineValue, coarseValue, rule.fraction) };
+  });
+  const read = notRead.length === 0;
+  const converged = read && clauses.every((clause) => clause.under);
+  const labels: string[] = [];
+  if (converged) {
+    if (growthPairs.some((pair) => pair.fractionOrMore)) labels.push(JAN_G5_LABEL_GROWTH);
+    if (!clausesAtReadout.every((clause) => clause.under)) labels.push(JAN_G5_LABEL_END_ONLY);
+  }
+  const reading: JanG5Reading["reading"] = !read ? "not read" : converged ? "converged" : "not converged";
+  const fineRow = rows.get(fine);
+  return {
+    ladder: ladder.name,
+    family: ladder.family,
+    role: ladder.role,
+    rows: ids,
+    reading,
+    labels,
+    notReadBecause: notRead,
+    precondition: { holds, rows: preconditionRows },
+    clauses,
+    clausesAtReadout,
+    growthPairs,
+    gridError: janGridError(ladder, rows, rule.endTimeS, [...rule.measures, ...rule.growthMeasures]),
+    facetLaw: slope ? { row: fine, share: fineRow?.facetLaw?.share ?? null, gBins: fineRow?.facetLaw?.gBins ?? null } : null,
+    detail: read
+      ? `${reading}${labels.length === 0 ? "" : ` (${labels.join("; ")})`}: ${clauses.map((clause) => `${clause.measure} pair ${clause.pair === null ? "none" : String(clause.pair)}`).join(", ")}`
+      : `not read (${notRead.join("; ")})`,
+  };
+}
+
+/** A conditional arm G5 drops by name (untriggered) or whose rows are owed (triggered, not all run). */
+function janConditionalReading(ladder: JanLadder, reading: "dropped by name" | "owed", because: string): JanG5Reading {
+  return {
+    ladder: ladder.name,
+    family: ladder.family,
+    role: ladder.role,
+    rows: ladder.ids,
+    reading,
+    labels: [],
+    notReadBecause: [because],
+    precondition: null,
+    clauses: [],
+    clausesAtReadout: [],
+    growthPairs: [],
+    gridError: [],
+    facetLaw: null,
+    detail: `${reading}: ${because}`,
+  };
+}
+
+/**
+ * slope's R_w label (item 6), given the second window's reading: "depends on R_w" when the second
+ * window reads "not converged", or its finest row differs from slope's finest at the end time by 5% or
+ * more in L, R0 or D (relative to slope's value); "R_w not tested" when the second window is dropped,
+ * unfinished (owed) or not read; none when it converges within 5% of slope's.
+ */
+export function janSecondWindowLabel(
+  secondWindow: JanG5Reading,
+  rows: ReadonlyMap<string, JanReadable>,
+  rule: JanRoster["g5"],
+): { readonly label: string | null; readonly comparisons: ReadonlyArray<{ readonly measure: JanMeasure; readonly secondWindow: number | null; readonly slope: number | null; readonly fractionOrMore: boolean }> } {
+  if (secondWindow.reading === "dropped by name" || secondWindow.reading === "owed" || secondWindow.reading === "not read") return { label: JAN_G5_LABEL_UNTESTED, comparisons: [] };
+  const fine = secondWindow.rows[secondWindow.rows.length - 1] as string;
+  const comparisons = rule.secondWindow.measures.map((measure) => {
+    const value = janValueAt(rows, fine, rule.endTimeS, measure);
+    const against = janValueAt(rows, rule.secondWindow.against, rule.endTimeS, measure);
+    const both = value !== null && against !== null;
+    return { measure, secondWindow: value, slope: against, fractionOrMore: !both || v4DiffersAtLeast(against, value, rule.secondWindow.fraction) };
+  });
+  if (secondWindow.reading === "not converged" || comparisons.some((entry) => entry.fractionOrMore)) return { label: JAN_G5_LABEL_DEPENDS, comparisons };
+  return { label: null, comparisons };
+}
+
+/** Item 5's triggers, read from the candidates' finest pairs and readings. */
+export interface JanTriggerReading {
+  readonly ladder: string;
+  readonly fired: boolean;
+  readonly detail: string;
+  /** The floor arm's test per candidate (L - 4 um under 5%, D and H0 - 4 um at 5% or more in magnitude); empty for the second window. */
+  readonly candidates: ReadonlyArray<{
+    readonly ladder: string;
+    readonly meets: boolean;
+    readonly pairs: ReadonlyArray<{ readonly measure: JanMeasure; readonly test: "under" | "at least"; readonly pair: number | null; readonly holds: boolean }>;
+  }>;
+  /** The arm's rows read below --in, and, when it fired, those not yet run (owed). */
+  readonly rowsPresent: readonly string[];
+  readonly owed: readonly string[];
+}
+
+function janLadderNamed(roster: JanRoster, name: string): JanLadder {
+  const found = [...roster.ladders.candidates, ...roster.ladders.conditional, ...roster.ladders.controls].find((ladder) => ladder.name === name);
+  if (found === undefined) throw new Error(`January roster: no ladder ${name}`);
+  return found;
+}
+
+/** The floor arm's trigger (item 5): a candidate whose finest pairs at the end time have L - 4 um under 5%, D at 5% or more and H0 - 4 um at 5% or more in magnitude. */
+export function janFloorTrigger(rows: ReadonlyMap<string, JanReadable>, roster: JanRoster, present: readonly string[]): JanTriggerReading {
+  const rule = roster.triggers.floor;
+  const candidates = rule.candidates.map((name) => {
+    const ladder = janLadderNamed(roster, name);
+    const fine = ladder.ids[ladder.ids.length - 1] as string;
+    const coarse = ladder.ids[ladder.ids.length - 2] as string;
+    const pair = (measure: JanMeasure, test: "under" | "at least") => {
+      const fineValue = janValueAt(rows, fine, roster.g5.endTimeS, measure);
+      const coarseValue = janValueAt(rows, coarse, roster.g5.endTimeS, measure);
+      const both = fineValue !== null && coarseValue !== null;
+      const holds = both && (test === "under" ? v4DiffersUnder(fineValue, coarseValue, rule.fraction) : v4DiffersAtLeast(fineValue, coarseValue, rule.fraction));
+      return { measure, test, pair: both ? v4Pair(fineValue, coarseValue) : null, holds };
+    };
+    const pairs = [...rule.under.map((measure) => pair(measure, "under")), ...rule.atLeast.map((measure) => pair(measure, "at least"))];
+    return { ladder: name, meets: pairs.every((entry) => entry.holds), pairs };
+  });
+  const fired = candidates.some((candidate) => candidate.meets);
+  const ladder = janLadderNamed(roster, rule.ladder);
+  return {
+    ladder: rule.ladder,
+    fired,
+    detail: fired
+      ? `fired by ${candidates.filter((candidate) => candidate.meets).map((candidate) => candidate.ladder).join(" and ")}`
+      : "not fired: no candidate has L - 4 um under 5% with D and H0 - 4 um at 5% or more in magnitude between the two finest grids at the end time",
+    candidates,
+    rowsPresent: present,
+    owed: fired ? ladder.ids.filter((id) => !present.includes(id)) : [],
+  };
+}
+
+/** The second window's trigger (item 5): slope reads "converged". */
+export function janSecondWindowTrigger(slopeReading: JanG5Reading, roster: JanRoster, present: readonly string[]): JanTriggerReading {
+  const fired = slopeReading.reading === "converged";
+  const ladder = janLadderNamed(roster, roster.triggers.secondWindow.ladder);
+  return {
+    ladder: ladder.name,
+    fired,
+    detail: fired ? `fired: ${roster.triggers.secondWindow.candidate} reads "converged"` : `not fired: ${roster.triggers.secondWindow.candidate} reads "${slopeReading.reading}"`,
+    candidates: [],
+    rowsPresent: present,
+    owed: fired ? ladder.ids.filter((id) => !present.includes(id)) : [],
+  };
+}
+
+/** Item 6's isolation reading: all-top's finest pairs of D, L - 4 um and H0 - 4 um at the end time called nearer v4t's or v4u's. */
+export interface JanIsolationReading {
+  readonly read: boolean;
+  readonly notReadBecause: readonly string[];
+  readonly calls: ReadonlyArray<{
+    readonly measure: JanMeasure;
+    readonly candidate: number | null;
+    readonly first: number | null;
+    readonly second: number | null;
+    readonly nearness: JanNearness | null;
+    /** The control family the pair is nearer, or "neither" on an exact tie; null when not read. */
+    readonly call: string | null;
+  }>;
+  readonly reading: string;
+  readonly statement: string;
+}
+
+export function janIsolationReading(rows: ReadonlyMap<string, JanReadable>, roster: JanRoster): JanIsolationReading {
+  const rule = roster.isolation;
+  const candidate = janLadderNamed(roster, rule.candidate);
+  const first = janLadderNamed(roster, rule.like[0]);
+  const second = janLadderNamed(roster, rule.like[1]);
+  const pairOf = (ladder: JanLadder, measure: JanMeasure): number | null => {
+    const fine = janValueAt(rows, ladder.ids[ladder.ids.length - 1] as string, roster.g5.endTimeS, measure);
+    const coarse = janValueAt(rows, ladder.ids[ladder.ids.length - 2] as string, roster.g5.endTimeS, measure);
+    return fine === null || coarse === null ? null : v4Pair(fine, coarse);
+  };
+  const notRead: string[] = [];
+  const calls = rule.measures.map((measure) => {
+    const candidatePair = pairOf(candidate, measure);
+    const firstPair = pairOf(first, measure);
+    const secondPair = pairOf(second, measure);
+    if (candidatePair === null || firstPair === null || secondPair === null) {
+      notRead.push(`a ${measure} pair is not read (a row is missing or not scored)`);
+      return { measure, candidate: candidatePair, first: firstPair, second: secondPair, nearness: null, call: null };
+    }
+    const nearness = janNearness(candidatePair, firstPair, secondPair);
+    return { measure, candidate: candidatePair, first: firstPair, second: secondPair, nearness, call: nearness.call === "first" ? first.family : nearness.call === "second" ? second.family : "neither" };
+  });
+  const read = notRead.length === 0;
+  const allFirst = read && calls.every((entry) => entry.call === first.family);
+  const allSecond = read && calls.every((entry) => entry.call === second.family);
+  const reading = !read ? "not read" : allFirst ? `like ${first.family}` : allSecond ? `like ${second.family}` : "mixed";
+  const each = calls.map((entry) => `${entry.measure} nearer ${entry.call ?? "none"}${entry.nearness === null ? "" : ` (${String(entry.nearness.toFirstPoints)} against ${String(entry.nearness.toSecondPoints)} points)`}`).join("; ");
+  return {
+    read,
+    notReadBecause: notRead,
+    calls,
+    reading,
+    statement: !read
+      ? `not read: ${notRead.join("; ")}`
+      : allFirst
+        ? `like ${first.family} (${each}): in this implementation, on this case, the top-terrace test does not carry the non-convergence; the effect of one matched code change, not a mechanism (Rule 13)`
+        : allSecond
+          ? `like ${second.family} (${each}): in this implementation, on this case, the top-terrace test carries the non-convergence; the effect of one matched code change, not a mechanism (Rule 13)`
+          : `mixed (${each}); the effect of one matched code change in this implementation, not a mechanism (Rule 13)`,
+  };
+}
+
+export interface JanPairRecord {
+  readonly ladder: string;
+  readonly timeS: number;
+  readonly measure: JanMeasure;
+  readonly coarse: string;
+  readonly fine: string;
+  readonly coarseValue: number | null;
+  readonly fineValue: number | null;
+  readonly pair: number | null;
+  readonly increment: number | null;
+}
+
+export interface JanOrderRecord {
+  readonly ladder: string;
+  readonly timeS: number;
+  readonly measure: JanMeasure;
+  readonly rows: readonly [string, string, string];
+  readonly threeFinest: boolean;
+  readonly order: V4ObservedOrder | null;
+}
+
+/** Item 6's pairs, increments and observed orders, unrounded, per ladder, time and measure (V4 item 5's forms, with H0 - 4 um). */
+export function janPairsAndOrders(rows: ReadonlyMap<string, JanReadable>, ladders: readonly JanLadder[], times: readonly number[]): { readonly pairs: JanPairRecord[]; readonly orders: JanOrderRecord[] } {
+  const pairs: JanPairRecord[] = [];
+  const orders: JanOrderRecord[] = [];
+  for (const ladder of ladders) {
+    const ids = ladder.ids;
+    for (const timeS of times) {
+      for (const measure of JAN_PAIR_MEASURES) {
+        for (let k = 1; k < ids.length; k++) {
+          const coarse = ids[k - 1] as string;
+          const fine = ids[k] as string;
+          const coarseValue = janValueAt(rows, coarse, timeS, measure);
+          const fineValue = janValueAt(rows, fine, timeS, measure);
+          const both = coarseValue !== null && fineValue !== null;
+          pairs.push({ ladder: ladder.name, timeS, measure, coarse, fine, coarseValue, fineValue, pair: both ? v4Pair(fineValue, coarseValue) : null, increment: both ? v4Increment(fineValue, coarseValue) : null });
+        }
+        for (let k = 2; k < ids.length; k++) {
+          const triple = [ids[k - 2], ids[k - 1], ids[k]] as [string, string, string];
+          const values = triple.map((id) => janValueAt(rows, id, timeS, measure));
+          orders.push({
+            ladder: ladder.name,
+            timeS,
+            measure,
+            rows: triple,
+            threeFinest: k === ids.length - 1,
+            order: values.every((value) => value !== null) ? v4ObservedOrder(values[0] as number, values[1] as number, values[2] as number) : null,
+          });
+        }
+      }
+    }
+  }
+  return { pairs, orders };
+}
+
+export interface JanForecastMark extends AxiForecastMark {
+  readonly clauses: number;
+  readonly clausesInside: number;
+}
+
+const JAN_FORECAST_READING =
+  "a forecast hits only when every clause holds on every row it names, a row counting only when every growth solve it reports converged " +
+  "(and it is not refused); ranges inclusive, \"under\" strict, \"or more\" inclusive; values unrounded at 8 s; pairs from 0.1 to 0.05 um; " +
+  "F58 sums the twenty rows' wall times from their run blocks (a stopped attempt is in no row record), and a load-check stop is a miss of its first clause";
+
+/** Item 7's forecasts F51-F58, marked by the protocol's rules. */
+export function janMarkForecast(
+  forecast: JanForecast,
+  rows: ReadonlyMap<string, JanReadable>,
+  scored: ReadonlyMap<string, { readonly status: V4RowStatus; readonly wallSeconds: number; readonly readings: JanReadings | null }>,
+  triggers: { readonly floor: JanTriggerReading; readonly secondWindow: JanTriggerReading },
+  roster: JanRoster,
+): JanForecastMark {
+  const rule = forecast.rule;
+  const endTime = roster.g5.endTimeS;
+  const mark = (clauses: number, inside: number, detail: string): JanForecastMark => ({
+    id: forecast.id,
+    statement: forecast.statement,
+    outcome: inside === clauses ? "hit" : "miss",
+    reading: JAN_FORECAST_READING,
+    detail: `${inside} of ${clauses} clause(s) inside: ${detail}`,
+    clauses,
+    clausesInside: inside,
+  });
+  const show = (value: number | null): string => (value === null ? "not counted" : String(value));
+  const countedReadings = (id: string): JanReadings | null => {
+    const row = scored.get(id);
+    return row !== undefined && row.status === "scored" ? row.readings : null;
+  };
+  switch (rule.kind) {
+    case "pair-at-least": {
+      const fine = janValueAt(rows, rule.fine, endTime, rule.measure);
+      const coarse = janValueAt(rows, rule.coarse, endTime, rule.measure);
+      const inside = fine !== null && coarse !== null && v4DiffersAtLeast(fine, coarse, rule.fraction) ? 1 : 0;
+      return mark(1, inside, `${rule.measure} pair ${fine === null || coarse === null ? "not counted" : String(v4Pair(fine, coarse))}`);
+    }
+    case "pair-ranges": {
+      const parts = rule.ranges.map(({ measure, low, high }) => {
+        const fine = janValueAt(rows, rule.fine, endTime, measure);
+        const coarse = janValueAt(rows, rule.coarse, endTime, measure);
+        const pair = fine === null || coarse === null ? null : v4Pair(fine, coarse);
+        return { inside: pair !== null && pair >= low && pair <= high, text: `${measure} pair ${show(pair)} in [${String(low)}, ${String(high)}]` };
+      });
+      return mark(parts.length, parts.filter((part) => part.inside).length, parts.map((part) => part.text).join("; "));
+    }
+    case "facet-law-share": {
+      const readings = countedReadings(rule.row);
+      const windowMatches = readings !== null && readings.fromS === rule.fromS && readings.toS === rule.toS;
+      const share = readings === null ? null : readings.facetLawShare;
+      const inside = windowMatches && share !== null && share >= rule.low && share <= rule.high ? 1 : 0;
+      return mark(1, inside, `${rule.row}'s facet-law share ${show(share)} over ${String(rule.fromS)} to ${String(rule.toS)} s in [${String(rule.low)}, ${String(rule.high)}]`);
+    }
+    case "rim-width": {
+      const parts = rule.clauses.map(({ row, low, high }) => {
+        const readings = countedReadings(row);
+        const windowMatches = readings !== null && readings.rimTop.fromS === rule.fromS && readings.rimTop.toS === rule.toS;
+        const width = readings === null ? null : readings.rimTop.widthMeanM;
+        return { inside: windowMatches && width !== null && width >= low && width <= high, text: `${row}'s rim-top width ${show(width)} m in [${String(low)}, ${String(high)}] (no rim top in the window misses)` };
+      });
+      return mark(parts.length, parts.filter((part) => part.inside).length, parts.map((part) => part.text).join("; "));
+    }
+    case "untriggered": {
+      const parts = [triggers.floor, triggers.secondWindow].map((trigger) => ({ inside: !trigger.fired, text: `${trigger.ladder} ${trigger.fired ? "triggered" : "not triggered"}` }));
+      return mark(parts.length, parts.filter((part) => part.inside).length, parts.map((part) => part.text).join("; "));
+    }
+    case "wall-time": {
+      let total = 0;
+      const ids = [...roster.cases.map((row) => row.id), ...roster.controls.map((row) => row.id)];
+      const parts = ids.map((id) => {
+        const row = scored.get(id);
+        const counted = row !== undefined && row.status === "scored" && Number.isFinite(row.wallSeconds);
+        if (counted) total += row.wallSeconds;
+        return { counted, inside: counted && row.wallSeconds < rule.perRowSeconds, text: `${id} ${counted ? `${row.wallSeconds.toFixed(1)} s` : "not counted"}` };
+      });
+      const totalInside = parts.every((part) => part.counted) && total < rule.totalSeconds;
+      return mark(
+        parts.length + 1,
+        parts.filter((part) => part.inside).length + (totalInside ? 1 : 0),
+        `${parts.map((part) => part.text).join("; ")}; sum ${total.toFixed(1)} s (${(total / 3600).toFixed(3)} core-hours) under ${String(rule.totalSeconds)} s: ${String(totalInside)}`,
+      );
+    }
+  }
+}
+
+/** The table's refusals of its input (item 10): duplicates, unregistered and missing ids, unclean trees, other commits. */
+export function janInputProblems(candidates: readonly JanRowInput[], controls: readonly V4RowInput[], roster: JanRoster): string[] {
+  const problems: string[] = [];
+  const candidateIds = new Set(roster.cases.map((row) => row.id));
+  const conditionalIds = new Set(roster.conditional.map((row) => row.id));
+  const controlIds = new Set(roster.controls.map((row) => row.id));
+  const group = <T extends { readonly source: string; readonly row: { readonly id: string } }>(inputs: readonly T[]): Map<string, T[]> => {
+    const byId = new Map<string, T[]>();
+    for (const input of inputs) {
+      const id = String(input.row?.id);
+      byId.set(id, [...(byId.get(id) ?? []), input]);
+    }
+    return byId;
+  };
+  const candidateById = group(candidates);
+  for (const [id, list] of candidateById) {
+    if (!candidateIds.has(id) && !conditionalIds.has(id)) problems.push(`${id} is not a registered January row (${list.map((input) => input.source).join(", ")})`);
+    else if (list.length > 1) problems.push(`${id} appears ${list.length} times (${list.map((input) => input.source).join(", ")})`);
+  }
+  const missingCandidates = roster.cases.filter((row) => !candidateById.has(row.id)).map((row) => row.id);
+  if (missingCandidates.length > 0) problems.push(`${missingCandidates.length} registered candidate row(s) missing (${missingCandidates.join(", ")})`);
+  const controlById = group(controls);
+  for (const [id, list] of controlById) {
+    if (!controlIds.has(id)) problems.push(`${id} is not one of the twelve control rows (${list.map((input) => input.source).join(", ")})`);
+    else if (list.length > 1) problems.push(`${id} appears ${list.length} times (${list.map((input) => input.source).join(", ")})`);
+  }
+  const missingControls = roster.controls.filter((row) => !controlById.has(row.id)).map((row) => row.id);
+  if (missingControls.length > 0) problems.push(`${missingControls.length} control row(s) missing (${missingControls.join(", ")})`);
+  const all: ReadonlyArray<{ readonly row: { readonly id: string; readonly run?: { readonly clean?: unknown; readonly commit?: unknown } } }> = [...candidates, ...controls];
+  const unclean = all.filter((input) => input.row?.run?.clean !== true).map((input) => String(input.row?.id));
+  if (unclean.length > 0) problems.push(`row(s) whose run block names a tree that was not clean (${unclean.join(", ")})`);
+  const commits = new Map<string, string[]>();
+  for (const input of all) {
+    const commit = String(input.row?.run?.commit);
+    commits.set(commit, [...(commits.get(commit) ?? []), String(input.row?.id)]);
+  }
+  if (commits.size > 1) problems.push(`rows ran at different commits (${[...commits].map(([commit, ids]) => `${commit}: ${ids.join(", ")}`).join("; ")})`);
+  return problems;
+}
+
+/** The committed probe records the table reads (item 7): one per probe-known candidate or conditional row. */
+export function janScratchFiles(roster: JanRoster = JAN_ROSTER): string[] {
+  return [...new Set([...roster.cases, ...roster.conditional].flatMap((row) => (row.probe === null ? [] : [row.probe.file])))].sort();
+}
+
+/** A row's probe record must be read and hold its states, solve count and events (item 7). */
+function janScratchProblems(rows: readonly JanCase[], scratch: ReadonlyMap<string, unknown>): string[] {
+  const problems: string[] = [];
+  for (const row of rows) {
+    if (row.probe === null) continue;
+    const record = scratch.get(row.probe.file) as Record<string, unknown> | undefined;
+    if (record === undefined) problems.push(`${row.id}: the committed probe record ${row.probe.file} was not read`);
+    else if (!Array.isArray(record["states"]) || typeof record["solves"] !== "number" || !Array.isArray(record["events"])) problems.push(`${row.id}: ${row.probe.file} holds no states, solve count or events`);
+  }
+  return problems;
+}
+
+/** Check 11 over V4's twelve control rows (item 8): each row's field and events files, as read and as recorded, against the committed digests. */
+export function janControlRegression(
+  controls: readonly V4RowInput[],
+  committed: ReadonlyMap<string, { readonly field: RegressionDigest; readonly events: RegressionDigest }>,
+): { readonly fields: RegressionInput; readonly events: RegressionInput } {
+  const digestOf = (value: unknown): RegressionDigest | null => {
+    const entry = value as { sha256?: unknown; bytes?: unknown } | null | undefined;
+    return typeof entry?.sha256 === "string" && typeof entry.bytes === "number" ? { sha256: entry.sha256, bytes: entry.bytes } : null;
+  };
+  const committedFields = new Map<string, RegressionDigest>();
+  const committedEvents = new Map<string, RegressionDigest>();
+  for (const [id, digest] of committed) {
+    committedFields.set(id, digest.field);
+    committedEvents.set(id, digest.events);
+  }
+  const fields = new Map<string, RegressionRerun>();
+  const events = new Map<string, RegressionRerun>();
+  for (const input of controls) {
+    const id = String(input.row?.id);
+    fields.set(id, { recorded: digestOf(input.row?.field), file: input.field === null ? null : { sha256: input.field.sha256, bytes: input.field.bytes } });
+    events.set(id, { recorded: digestOf(input.row?.events), file: input.events === null ? null : { sha256: input.events.sha256, bytes: input.events.bytes } });
+  }
+  return { fields: { committed: committedFields, rerun: fields }, events: { committed: committedEvents, rerun: events } };
+}
+
+export interface JanReadingsSummary {
+  readonly rows: ReadonlyArray<{
+    readonly id: string;
+    readonly rimTopWidthCells: number | null;
+    readonly rimTopWidthM: number | null;
+    readonly rimTopSurfaceMean: number | null;
+    readonly rimTopMeanG: number | null;
+    readonly facetLawShare: number | null;
+    readonly steppedCellsMean: number | null;
+    readonly oneCell: ReadonlyArray<{ readonly state: string; readonly timeS: number; readonly rims: number; readonly plates: number }>;
+  }>;
+}
+
+export interface JanTable {
+  readonly schema: typeof JAN_TABLE_SCHEMA;
+  readonly label: typeof JAN_LABEL;
+  readonly claimBoundary: string;
+  readonly registeredRows: number;
+  readonly commit: string;
+  readonly clean: boolean;
+  readonly node: { readonly pinned: string | null; readonly table: string | null; readonly rows: readonly string[]; readonly regression: readonly string[]; readonly allOnPinned: boolean };
+  /** Every consumed record: where it was read, its sha256 and its files' digests. */
+  readonly consumed: ReadonlyArray<{ readonly id: string; readonly role: string; readonly source: string; readonly rowSha256: string; readonly fieldSha256: string; readonly eventsSha256: string; readonly commit: string }>;
+  readonly rows: readonly JanTableRow[];
+  /** V4's twelve controls, scored by V4's own scorer (V4's checks hold through check 11). */
+  readonly controls: readonly V4TableRow[];
+  readonly pairs: readonly JanPairRecord[];
+  readonly orders: readonly JanOrderRecord[];
+  readonly g5: {
+    readonly candidates: readonly JanG5Reading[];
+    readonly conditional: readonly JanG5Reading[];
+    readonly controls: readonly JanG5Reading[];
+    /** V4 item 6's control clause on v4k, reported through check 11. */
+    readonly controlClause: { readonly passes: boolean; readonly clauses: ReadonlyArray<{ readonly measure: JanMeasure; readonly fine: number | null; readonly coarse: number | null; readonly pair: number | null; readonly under: boolean }> };
+  };
+  readonly isolation: JanIsolationReading;
+  readonly triggers: { readonly floor: JanTriggerReading; readonly secondWindow: JanTriggerReading };
+  readonly forecasts: readonly JanForecastMark[];
+  readonly agreement: { readonly rows: readonly JanProbeAgreementRow[]; readonly allEqual: boolean; readonly diagnose: readonly string[] };
+  readonly readings: JanReadingsSummary;
+  readonly regression: { readonly v1v3: RegressionReading; readonly v1b: RegressionReading; readonly v4Fields: RegressionReading; readonly v4Events: RegressionReading };
+  readonly scope: string;
+  readonly checksBySuite: readonly string[];
+  readonly controlsExecutedBySuite: readonly string[];
+}
+
+export const JAN_CHECKS_BY_SUITE: readonly string[] = [
+  "check 9: the import-boundary test, unchanged (solver-axi/test/import-boundary.test.ts); stepped.ts is reached from index.ts (solver-axi/test/stepped.test.ts)",
+];
+
+export const JAN_SUITE_CONTROLS: readonly string[] = [
+  "all-top with the top-terrace test restored (module replacement of stepped.ts) on jat-0p2 grown to 8 s: must fail checks 3 and 12",
+  "slope with surface points read without fills (module replacement of stepped.ts) on jsl-0p4 grown to 8 s: must fail checks 3 and 12",
+  "slope with the no-barrier g, both steps capturing (module replacement of stepped.ts) on jsl-0p4: must fail checks 3 and 12",
+  "slope with a walk that does not stop at convex edges (module replacement of stepped.ts) on jsl-0p4 grown to 8 s: must fail checks 3 and 12",
+];
+
+export const JAN_SCOPE =
+  "Grid agreement of two rules on one case, temperature and far field: no reference error, no transferred mark (Rule 11), no physical claim. " +
+  "A slope reading, either way, cannot separate R_w from the occupancy's convex-edge spacing (Rule 13); the second window and \"depends on R_w\" vary R_w only.";
+
+/**
+ * The January table (items 5 to 10). `candidates` are every row record below --in with its two files as
+ * read (the eight candidate rows and any conditional rows); `controls` every row record below
+ * --regression-v4 (V4's twelve control rows); `regression` check 11's V1-V3 and V1b inputs and the
+ * committed V4 digests of the twelve controls; `scratch` the committed probe records by repository path
+ * (janScratchFiles); `v4Scratch` V4's committed scratch records for V4's scorer; `own` the table's
+ * commit, tree state and Node versions. A unit test may pass a synthetic roster; the command line has
+ * no option to change it.
+ */
+export function assembleJanTable(
+  candidates: readonly JanRowInput[],
+  controls: readonly V4RowInput[],
+  regression: null | {
+    readonly v1v3: RegressionInput;
+    readonly v1b: RegressionInput;
+    readonly v4Committed: ReadonlyMap<string, { readonly field: RegressionDigest; readonly events: RegressionDigest }>;
+  },
+  scratch: ReadonlyMap<string, unknown>,
+  v4Scratch: ReadonlyMap<string, unknown>,
+  own: { readonly commit: string; readonly clean: boolean; readonly node?: string; readonly pinnedNode?: string; readonly regressionNodes?: readonly string[] },
+  roster: JanRoster = JAN_ROSTER,
+): JanTable {
+  const problems = janInputProblems(candidates, controls, roster);
+  if (regression === null) problems.push("the regression comparison (check 11) is missing");
+  if (problems.length > 0) throw new Error(`refusing to assemble the January table: ${problems.join("; ")}`);
+  const check11 = regression as NonNullable<typeof regression>;
+  const controlIds = roster.controls.map((row) => row.id);
+  const v1v3 = check11Regression(AXI_CASES.map((row) => row.id), check11.v1v3);
+  const v1b = check11Regression(V1B_CASES.map((row) => row.id), check11.v1b);
+  const committedControls = new Map([...check11.v4Committed].filter(([id]) => controlIds.includes(id)));
+  const v4Inputs = janControlRegression(controls, committedControls);
+  const v4Fields = check11Regression(controlIds, v4Inputs.fields);
+  const v4Events = check11Regression(controlIds, v4Inputs.events);
+  if (!v1v3.passed || !v1b.passed || !v4Fields.passed || !v4Events.passed) {
+    throw new Error(
+      `refusing to assemble the January table: check 11 does not hold (${v1v3.equal} of ${v1v3.registeredRows} V1-V3, ${v1b.equal} of ${v1b.registeredRows} V1b, ` +
+        `${v4Fields.equal} and ${v4Events.equal} of ${v4Fields.registeredRows} V4 control field and events files reproduce their committed digests): ` +
+        `${[...v1v3.problems, ...v1b.problems, ...v4Fields.problems, ...v4Events.problems].slice(0, 5).join("; ")}`,
+    );
+  }
+  const presentConditional = roster.conditional.filter((row) => candidates.some((input) => input.row.id === row.id));
+  const scratchProblems = janScratchProblems([...roster.cases, ...presentConditional], scratch);
+  if (scratchProblems.length > 0) throw new Error(`refusing to assemble the January table: ${scratchProblems.join("; ")}`);
+
+  // The eight candidates and the twelve controls, scored.
+  const inputOf = (id: string): JanRowInput => candidates.find((input) => input.row.id === id) as JanRowInput;
+  const scoredCandidates = roster.cases.map((registered) => scoreJanRow(registered, inputOf(registered.id), scratch));
+  const scoredControls = roster.controls.map((registered) => scoreV4Row(registered, controls.find((input) => input.row.id === registered.id) as V4RowInput, v4Scratch));
+  const readable = new Map<string, JanReadable>();
+  for (const row of scoredCandidates) readable.set(row.id, janReadableOf(row));
+  for (const row of scoredControls) readable.set(row.id, janReadableOfControl(row));
+  const candidateReadings = new Map(roster.ladders.candidates.map((ladder) => [ladder.name, janG5Reading(ladder, readable, roster.g5, ladder.family === "jsl")]));
+
+  // Item 5's triggers, then the conditional rows: a row whose trigger did not fire refuses the table; a fired trigger's missing rows are owed.
+  const presentOf = (ladderName: string): string[] => janLadderNamed(roster, ladderName).ids.filter((id) => presentConditional.some((row) => row.id === id));
+  const floor = janFloorTrigger(readable, roster, presentOf(roster.triggers.floor.ladder));
+  const slopeReading = candidateReadings.get(roster.triggers.secondWindow.candidate) as JanG5Reading;
+  const secondWindow = janSecondWindowTrigger(slopeReading, roster, presentOf(roster.triggers.secondWindow.ladder));
+  const conditionalProblems: string[] = [];
+  for (const trigger of [floor, secondWindow]) {
+    if (trigger.rowsPresent.length > 0 && !trigger.fired) conditionalProblems.push(`${trigger.rowsPresent.join(", ")} ran, but the ${trigger.ladder}'s trigger did not fire (${trigger.detail})`);
+  }
+  for (const row of presentConditional) if (!row.built) conditionalProblems.push(`${row.id}: the floor arm is not built, so no row of it can be read`);
+  if (conditionalProblems.length > 0) throw new Error(`refusing to assemble the January table: ${conditionalProblems.join("; ")}`);
+  const scoredConditional = presentConditional.map((registered) => scoreJanRow(registered, inputOf(registered.id), scratch));
+  for (const row of scoredConditional) readable.set(row.id, janReadableOf(row));
+  const conditionalReadings = roster.ladders.conditional.map((ladder) => {
+    const trigger = ladder.name === floor.ladder ? floor : secondWindow;
+    if (!trigger.fired) return janConditionalReading(ladder, "dropped by name", `untriggered (${trigger.detail})`);
+    if (trigger.owed.length > 0) return janConditionalReading(ladder, "owed", `triggered; rows owed: ${trigger.owed.join(", ")} (G5 drops it by name if unfinished by 2027-01-10)`);
+    return janG5Reading(ladder, readable, roster.g5, ladder.family === "jsw");
+  });
+  // slope's R_w label, from the second window's reading (item 6).
+  const secondWindowReading = conditionalReadings.find((reading) => reading.ladder === roster.g5.secondWindow.ladder) as JanG5Reading;
+  const candidateList = roster.ladders.candidates.map((ladder) => {
+    const reading = candidateReadings.get(ladder.name) as JanG5Reading;
+    if (ladder.name !== roster.triggers.secondWindow.candidate || reading.reading !== "converged") return reading;
+    const { label } = janSecondWindowLabel(secondWindowReading, readable, roster.g5);
+    return label === null ? reading : { ...reading, labels: [...reading.labels, label], detail: `${reading.detail} (${label})` };
+  });
+  const controlReadings = roster.ladders.controls.map((ladder) => janG5Reading(ladder, readable, roster.g5, false));
+  const clauseRule = roster.controlClause;
+  const controlClauses = clauseRule.measures.map((measure) => {
+    const fine = janValueAt(readable, clauseRule.fine, roster.g5.endTimeS, measure);
+    const coarse = janValueAt(readable, clauseRule.coarse, roster.g5.endTimeS, measure);
+    const both = fine !== null && coarse !== null;
+    return { measure, fine, coarse, pair: both ? v4Pair(fine, coarse) : null, under: both && v4DiffersUnder(fine, coarse, clauseRule.fraction) };
+  });
+
+  const allRows = [...scoredCandidates, ...scoredConditional];
+  const ladders = [
+    ...roster.ladders.candidates,
+    ...roster.ladders.conditional.filter((ladder) => ladder.ids.some((id) => presentConditional.some((row) => row.id === id))),
+    ...roster.ladders.controls,
+  ];
+  const { pairs, orders } = janPairsAndOrders(readable, ladders, [roster.g5.readoutTimeS, roster.g5.endTimeS]);
+  const scoredForForecasts = new Map<string, { readonly status: V4RowStatus; readonly wallSeconds: number; readonly readings: JanReadings | null }>();
+  for (const row of allRows) scoredForForecasts.set(row.id, row);
+  for (const row of scoredControls) scoredForForecasts.set(row.id, { status: row.status, wallSeconds: row.wallSeconds, readings: null });
+  const triggers = { floor, secondWindow };
+  const agreementRows = allRows.map((row) => row.probe).filter((row): row is JanProbeAgreementRow => row !== null);
+  const pinned = own.pinnedNode === undefined ? null : own.pinnedNode.trim().replace(/^v?/, "v");
+  const rowNodes = [...new Set([...candidates, ...controls].map((input) => String(input.row.run?.node)))].sort();
+  const regressionNodes = [...new Set(own.regressionNodes ?? [])].sort();
+  const consumedOf = (role: string, input: { readonly source: string; readonly rowSha256: string; readonly row: { readonly id: string; readonly run: { readonly commit: string } }; readonly field: AxiRowInput["field"]; readonly events: null | { readonly sha256: string } }) => ({
+    id: input.row.id,
+    role,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    fieldSha256: input.field?.sha256 ?? "",
+    eventsSha256: input.events?.sha256 ?? "",
+    commit: input.row.run.commit,
+  });
+  return {
+    schema: JAN_TABLE_SCHEMA,
+    label: JAN_LABEL,
+    claimBoundary: JAN_CLAIM_BOUNDARY,
+    registeredRows: roster.cases.length + roster.controls.length,
+    commit: own.commit,
+    clean: own.clean,
+    node: {
+      pinned,
+      table: own.node ?? null,
+      rows: rowNodes,
+      regression: regressionNodes,
+      allOnPinned: pinned !== null && own.node === pinned && rowNodes.every((node) => node === pinned) && regressionNodes.length > 0 && regressionNodes.every((node) => node === pinned),
+    },
+    consumed: [
+      ...roster.cases.map((registered) => consumedOf("candidate", inputOf(registered.id))),
+      ...presentConditional.map((registered) => consumedOf("conditional", inputOf(registered.id))),
+      ...roster.controls.map((registered) => consumedOf("control", controls.find((input) => input.row.id === registered.id) as V4RowInput)),
+    ],
+    rows: allRows,
+    controls: scoredControls,
+    pairs,
+    orders,
+    g5: {
+      candidates: candidateList,
+      conditional: conditionalReadings,
+      controls: controlReadings,
+      controlClause: { passes: controlClauses.every((clause) => clause.under), clauses: controlClauses },
+    },
+    isolation: janIsolationReading(readable, roster),
+    triggers,
+    forecasts: roster.forecasts.map((forecast) => janMarkForecast(forecast, readable, scoredForForecasts, triggers, roster)),
+    agreement: { rows: agreementRows, allEqual: agreementRows.every((row) => row.allEqual), diagnose: agreementRows.filter((row) => row.diagnose).map((row) => row.id) },
+    readings: {
+      rows: allRows.map((row) => ({
+        id: row.id,
+        rimTopWidthCells: row.readings?.rimTop.widthMean ?? null,
+        rimTopWidthM: row.readings?.rimTop.widthMeanM ?? null,
+        rimTopSurfaceMean: row.readings?.rimTop.surfaceMean ?? null,
+        rimTopMeanG: row.readings?.rimTop.meanG?.mean ?? null,
+        facetLawShare: row.readings?.facetLawShare ?? null,
+        steppedCellsMean: row.readings?.steppedCells.mean.mean ?? null,
+        oneCell: row.states.map((state) => ({ state: state.name, timeS: state.timeS, rims: state.shape.oneCellRimCells, plates: state.shape.oneCellPlateCells })),
+      })),
+    },
+    regression: { v1v3, v1b, v4Fields, v4Events },
+    scope: JAN_SCOPE,
+    checksBySuite: JAN_CHECKS_BY_SUITE,
+    controlsExecutedBySuite: JAN_SUITE_CONTROLS,
   };
 }

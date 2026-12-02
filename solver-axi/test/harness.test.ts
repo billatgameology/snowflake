@@ -188,6 +188,67 @@ import { SHAPES, expectedClasses, expectedLaws, occupancyOf, runOf } from "./ter
 // The WP4 V5 protocol (registered 2026-12-01): its roster.
 import { V5_CASES, V5_INTERVALS, V5_ROSTER, v5Selection, type V5AxiCase, type V5OracleCase } from "../../verification/axisymmetric/cases.ts";
 import { v5OracleOptions } from "../../verification/axisymmetric/oracle.ts";
+// The WP4 January protocol (registered 2026-12-01): its roster, readings, copies and table.
+import {
+  AXI_SLOPE_STEP_HEIGHT_BASAL_M,
+  AXI_SLOPE_STEP_HEIGHT_PRISM_M,
+  AXI_SLOPE_SURFACE_DIFFUSION_LENGTH_M,
+  alphaHKComposite,
+  allTopClassification,
+  compositeSurfaceValue,
+  slopeG,
+  slopeTilt,
+  slopeWindow,
+  steppedLaws,
+  steppedProblem,
+  solveStepped,
+  terraceCellClasses,
+  type AxiArm,
+} from "../src/index.ts";
+import {
+  JAN_CASES,
+  JAN_CORE_MARGIN_M,
+  JAN_LABEL,
+  JAN_ROSTER,
+  janSelection,
+  type JanCase,
+  type JanRoster,
+} from "../../verification/axisymmetric/cases.ts";
+import {
+  HARNESS_SLOPE_STEP_HEIGHT_BASAL_M,
+  HARNESS_SLOPE_STEP_HEIGHT_PRISM_M,
+  HARNESS_SLOPE_SURFACE_DIFFUSION_LENGTH_M,
+  harnessAllTopClassification,
+  harnessCompositeCoefficient,
+  harnessCompositeSurfaceValue,
+  harnessSlopeCells,
+  harnessSlopeG,
+  harnessSlopeTilt,
+  harnessSlopeWindow,
+  harnessSteppedOperator,
+} from "../../verification/axisymmetric/checks.ts";
+import { JAN_PAIR_MEASURES, janGBin, janMeasureValue, janNearness, janWindowMean } from "../../verification/axisymmetric/measures.ts";
+import {
+  assembleJanRow,
+  assembleJanTable,
+  janEventsFile,
+  janFieldArrays,
+  janFloorTrigger,
+  janG5Reading,
+  janInputProblems,
+  janIsolationReading,
+  janMarkForecast,
+  janScratchFiles,
+  janSecondWindowLabel,
+  janSecondWindowTrigger,
+  scoreJanRow,
+  solveJanCase,
+  type JanEventsFile,
+  type JanReadable,
+  type JanReadings,
+  type JanRowInput,
+  type JanRowRecord,
+} from "../../verification/axisymmetric/table.ts";
 
 const REPO_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const T = -15;
@@ -2878,5 +2939,814 @@ describe("V5 roster (V5 protocol items 2 to 7)", () => {
     }
     expect(records).toBe(extract.recordCount);
     expect(records).toBe(781);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// WP4 January protocol (registered 2026-12-01), items 1 and 5 to 10, read through the harness: the
+// roster pinned here from the protocol's text; the harness's copies of items 2 and 3 against the
+// solver's, bit for bit, on hand-built shapes with fills and on grown states; G5's reading, the
+// isolation reading, the triggers and F51-F58 on constructed records (pairs of exactly 5% and 4.999%,
+// D <= 0, no facet-law cell, a pass at 8 s only, a mixed isolation reading and a tie); the table's
+// refusals; item 7's probe agreement on the registered 0.4 um rows; and the pipeline over a cheap
+// synthetic roster. No 0.05 um row runs here. Numerics and development evidence only.
+
+/** January item 5's ids, transcribed here independently of cases.ts. */
+const JAN_TAGS = ["0p4", "0p2", "0p1", "0p05"] as const;
+const JAN_CANDIDATE_IDS = [...JAN_TAGS.map((tag) => `jat-${tag}`), ...JAN_TAGS.map((tag) => `jsl-${tag}`)];
+const JAN_CONTROL_IDS = V4_REGISTERED_IDS.filter((id) => id !== "v4d-0p1");
+const JAN_CONDITIONAL_IDS = [...JAN_TAGS.map((tag) => `jaf-${tag}`), ...JAN_TAGS.map((tag) => `jsw-${tag}`)];
+const JAN_PROBE_DIR = "evidence/phase10-axisymmetric-jan/probe/runs";
+
+describe("January roster (January protocol items 1, 5 and 7)", () => {
+  it("registers the eight candidate rows, the twelve controls and the conditional rows named now, on V4's case", () => {
+    expect(JAN_CASES.map((row) => row.id)).toEqual(JAN_CANDIDATE_IDS);
+    expect(JAN_ROSTER.controls.map((row) => row.id)).toEqual(JAN_CONTROL_IDS);
+    expect(JAN_ROSTER.conditional.map((row) => row.id)).toEqual(JAN_CONDITIONAL_IDS);
+    const sizes: Record<string, number> = { "0p4": 4e-7, "0p2": 2e-7, "0p1": 1e-7, "0p05": 5e-8 };
+    for (const row of [...JAN_ROSTER.cases, ...JAN_ROSTER.conditional]) {
+      const h = sizes[row.cellTag] as number;
+      expect(row.cellSizeM, row.id).toBe(h);
+      expect(row.grid, row.id).toEqual({ coreCellsR: Math.round(6.4e-6 / h), coreCellsZ: Math.round(10.4e-6 / h), extentRM: 1.2e-3, extentZM: 1.2e-3 });
+      expect(row.body, row.id).toEqual({ kind: "disc", radiusCells: Math.round(2e-6 / h), halfThicknessCells: Math.round(4e-6 / h) });
+      expect([row.endTimeS, row.readoutTimesS, row.outer], row.id).toEqual([8, [4], { side: "monopole", top: "monopole" }]);
+      expect(row.checks, row.id).toEqual([1, 2, 3, 5, 7, 8, 12, 13]);
+      expect(row.coreMarginM, row.id).toBe(2e-6);
+    }
+    expect(JAN_CORE_MARGIN_M).toBe(2e-6);
+    const arm = (id: string) => [...JAN_ROSTER.cases, ...JAN_ROSTER.conditional].find((row) => row.id === id)!.arm;
+    expect(arm("jat-0p1")).toEqual({ kind: "all-top", set: "M1" });
+    expect(arm("jsl-0p1")).toEqual({ kind: "slope", set: "M1", tiltWindowM: 4e-7 });
+    expect(arm("jsw-0p1")).toEqual({ kind: "slope", set: "M1", tiltWindowM: 8e-7 });
+    expect(arm("jaf-0p1")).toEqual({ kind: "all-top-floor", set: "M1", floorLengthM: 8e-7 });
+    // K = floor(R_w / h + 1e-9): 1, 2, 4 and 8 at R_w 0.4 um, 2 to 16 at 0.8 um.
+    expect(JAN_CASES.map((row) => row.windowCells)).toEqual([null, null, null, null, 1, 2, 4, 8]);
+    expect(JAN_ROSTER.conditional.map((row) => row.windowCells)).toEqual([null, null, null, null, 2, 4, 8, 16]);
+    // Item 7: the probe records at 0.4 to 0.1 um, and for the second window at 0.2 and 0.1 um only.
+    const probe = Object.fromEntries([...JAN_ROSTER.cases, ...JAN_ROSTER.conditional].map((row) => [row.id, row.probe?.file ?? null]));
+    expect(probe).toEqual({
+      "jat-0p4": `${JAN_PROBE_DIR}/at-0p4.json`,
+      "jat-0p2": `${JAN_PROBE_DIR}/at-0p2.json`,
+      "jat-0p1": `${JAN_PROBE_DIR}/at-0p1.json`,
+      "jat-0p05": null,
+      "jsl-0p4": `${JAN_PROBE_DIR}/sl-0p4.json`,
+      "jsl-0p2": `${JAN_PROBE_DIR}/sl-0p2.json`,
+      "jsl-0p1": `${JAN_PROBE_DIR}/sl-0p1.json`,
+      "jsl-0p05": null,
+      "jaf-0p4": null,
+      "jaf-0p2": null,
+      "jaf-0p1": null,
+      "jaf-0p05": null,
+      "jsw-0p4": null,
+      "jsw-0p2": `${JAN_PROBE_DIR}/sl-rw0p8-0p2.json`,
+      "jsw-0p1": `${JAN_PROBE_DIR}/sl-rw0p8-0p1.json`,
+      "jsw-0p05": null,
+    });
+    expect(JAN_CASES.filter((row) => row.heldOut).map((row) => row.id)).toEqual(["jat-0p05", "jsl-0p05"]);
+    expect(JAN_ROSTER.conditional.filter((row) => !row.built).map((row) => row.id)).toEqual(JAN_CONDITIONAL_IDS.slice(0, 4));
+    expect(JAN_ROSTER.conditional.map((row) => row.trigger)).toEqual([..."ffff"].map(() => "floor").concat([..."ssss"].map(() => "second-window")));
+    expect(JAN_CASES.every((row) => row.role === "candidate" && row.trigger === null && row.built)).toBe(true);
+    // Item 6's rules and the ladders, coarse to fine.
+    expect(JAN_ROSTER.g5).toEqual({
+      endTimeS: 8,
+      readoutTimeS: 4,
+      measures: ["L", "R0", "D"],
+      growthMeasures: ["L-4um", "R0-2um", "H0-4um"],
+      fraction: 0.05,
+      secondWindow: { ladder: "second window", against: "jsl-0p05", measures: ["L", "R0", "D"], fraction: 0.05 },
+    });
+    expect([...JAN_ROSTER.ladders.candidates, ...JAN_ROSTER.ladders.conditional, ...JAN_ROSTER.ladders.controls].map((ladder) => [ladder.name, ladder.ids.join(",")])).toEqual([
+      ["all-top", "jat-0p4,jat-0p2,jat-0p1,jat-0p05"],
+      ["slope", "jsl-0p4,jsl-0p2,jsl-0p1,jsl-0p05"],
+      ["floor arm", "jaf-0p4,jaf-0p2,jaf-0p1,jaf-0p05"],
+      ["second window", "jsw-0p4,jsw-0p2,jsw-0p1,jsw-0p05"],
+      ["top-terrace (v4t)", "v4t-0p4,v4t-0p2,v4t-0p1,v4t-0p05"],
+      ["uniform-facet (v4u)", "v4u-0p4,v4u-0p2,v4u-0p1,v4u-0p05"],
+      ["constant (v4k)", "v4k-0p4,v4k-0p2,v4k-0p1,v4k-0p05"],
+    ]);
+    expect(JAN_ROSTER.isolation).toEqual({ candidate: "all-top", like: ["top-terrace (v4t)", "uniform-facet (v4u)"], measures: ["D", "L-4um", "H0-4um"] });
+    expect(JAN_ROSTER.triggers.floor).toEqual({ ladder: "floor arm", candidates: ["all-top", "slope"], under: ["L-4um"], atLeast: ["D", "H0-4um"], fraction: 0.05 });
+    expect(JAN_ROSTER.controlClause).toEqual({ fine: "v4k-0p05", coarse: "v4k-0p1", measures: ["L", "R0", "L-4um", "R0-2um"], fraction: 0.05 });
+  });
+
+  it("selects rows --only by prefixes in the list's order; a conditional row only by its own prefix; the floor arm and the controls refused by name", () => {
+    expect(janSelection(undefined).map((row) => row.id)).toEqual(JAN_CANDIDATE_IDS);
+    expect(janSelection("jat-0p4,jsl-0p4,jat-0p2,jsl-0p2").map((row) => row.id)).toEqual(["jat-0p4", "jsl-0p4", "jat-0p2", "jsl-0p2"]);
+    // Item 10's sixth process, then its two 0.05 um processes.
+    expect(janSelection("jat-0p1,jsl-0p1,jat-0p4,jat-0p2,jsl-0p4,jsl-0p2").map((row) => row.id)).toEqual(["jat-0p1", "jsl-0p1", "jat-0p4", "jat-0p2", "jsl-0p4", "jsl-0p2"]);
+    expect(janSelection("jat-0p05").map((row) => row.id)).toEqual(["jat-0p05"]);
+    expect(janSelection("jsl-0p05").map((row) => row.id)).toEqual(["jsl-0p05"]);
+    // A short prefix never reaches a conditional row; its own does.
+    expect(janSelection("j").map((row) => row.id)).toEqual(JAN_CANDIDATE_IDS);
+    expect(janSelection("js").map((row) => row.id)).toEqual(JAN_CANDIDATE_IDS.slice(4));
+    expect(janSelection("jsw-0p2,jsw-0p1").map((row) => row.id)).toEqual(["jsw-0p2", "jsw-0p1"]);
+    expect(() => janSelection("jaf-0p1")).toThrow(/jaf-0p1: the floor arm \(all-top-floor\) is built only on its trigger/);
+    expect(() => janSelection("jaf")).toThrow(/is built only on its trigger/);
+    expect(() => janSelection("v4t-0p4")).toThrow(/names a control row, which runs under rows --set v4/);
+    expect(() => janSelection("x")).toThrow(/no registered January row starts with "x"/);
+    expect(() => janSelection("jat-0p4,")).toThrow(/non-empty prefixes/);
+  });
+
+  it("reads item 7's committed probe records: each the probe's rule on its grid, with its states at 4 s and 8 s, its solve count and its events", () => {
+    const files = janScratchFiles();
+    expect(files).toEqual(
+      ["at-0p1", "at-0p2", "at-0p4", "sl-0p1", "sl-0p2", "sl-0p4", "sl-rw0p8-0p1", "sl-rw0p8-0p2"].map((name) => `${JAN_PROBE_DIR}/${name}.json`),
+    );
+    const expected: Record<string, readonly [string, number, number | null]> = {
+      "at-0p1": ["all-top", 0.1, null],
+      "at-0p2": ["all-top", 0.2, null],
+      "at-0p4": ["all-top", 0.4, null],
+      "sl-0p1": ["slope", 0.1, 0.4],
+      "sl-0p2": ["slope", 0.2, 0.4],
+      "sl-0p4": ["slope", 0.4, 0.4],
+      "sl-rw0p8-0p1": ["slope", 0.1, 0.8],
+      "sl-rw0p8-0p2": ["slope", 0.2, 0.8],
+    };
+    for (const file of files) {
+      const record = JSON.parse(readFileSync(`${REPO_ROOT}${file}`, "utf8")) as Record<string, unknown> & {
+        states: ReadonlyArray<{ name: string; timeS: number; shape: Record<string, number> }>;
+        events: readonly unknown[];
+      };
+      const name = file.slice(JAN_PROBE_DIR.length + 1, -".json".length);
+      expect([record["rule"], record["hUm"], record["rwUm"], record["status"], record["time"]], file).toEqual([...(expected[name] as readonly unknown[]), "reached", 8]);
+      expect(record.states.map((state) => [state.name, state.timeS]), file).toEqual([["readout", 4], ["final", 8]]);
+      for (const state of record.states) for (const key of ["L", "R0", "D", "H0", "V"]) expect(Number.isFinite(state.shape[key]), `${file} ${key}`).toBe(true);
+      expect(record.events, file).toHaveLength(record["solves"] as number);
+    }
+  });
+
+  it("transcribes F51 to F58 from item 7's table", () => {
+    const rules = Object.fromEntries(JAN_ROSTER.forecasts.map((forecast) => [forecast.id, forecast.rule]));
+    expect(Object.keys(rules)).toEqual(["F51", "F52", "F53", "F54", "F55", "F56", "F57", "F58"]);
+    expect(rules["F51"]).toEqual({ kind: "pair-at-least", fine: "jat-0p05", coarse: "jat-0p1", measure: "D", fraction: 0.05 });
+    expect(rules["F52"]).toEqual({
+      kind: "pair-ranges",
+      fine: "jat-0p05",
+      coarse: "jat-0p1",
+      ranges: [
+        { measure: "D", low: 0.12, high: 0.2 },
+        { measure: "L-4um", low: 0.1, high: 0.18 },
+        { measure: "H0-4um", low: -0.12, high: -0.01 },
+      ],
+    });
+    expect(rules["F53"]).toEqual({ kind: "pair-at-least", fine: "jsl-0p05", coarse: "jsl-0p1", measure: "D", fraction: 0.05 });
+    expect(rules["F54"]).toEqual({
+      kind: "pair-ranges",
+      fine: "jsl-0p05",
+      coarse: "jsl-0p1",
+      ranges: [
+        { measure: "D", low: 0.1, high: 0.45 },
+        { measure: "L-4um", low: 0.08, high: 0.35 },
+        { measure: "H0-4um", low: -0.12, high: -0.02 },
+      ],
+    });
+    expect(rules["F55"]).toEqual({ kind: "facet-law-share", row: "jsl-0p05", fromS: 4, toS: 8, low: 0.01, high: 0.15 });
+    expect(rules["F56"]).toEqual({ kind: "rim-width", fromS: 4, toS: 8, clauses: [{ row: "jat-0p05", low: 1.5e-7, high: 2.5e-7 }, { row: "jsl-0p05", low: 2e-7, high: 6e-7 }] });
+    expect(rules["F57"]).toEqual({ kind: "untriggered" });
+    expect(rules["F58"]).toEqual({ kind: "wall-time", perRowSeconds: 3600, totalSeconds: 12600 });
+  });
+});
+
+/** A uniform grid of nr x nz cells of 0.1 um with no stretched cells: the hand-built shapes' grid. */
+function janShapeGrid(nr: number, nz: number) {
+  return harnessGrid({ cellSizeM: 1e-7, coreCellsR: nr, coreCellsZ: nz, extentRM: nr * 1e-7, extentZM: nz * 1e-7 });
+}
+
+/** Deterministic fills on every empty cell, in [0, 0.95): the walk reads only empty cells' fills. */
+function janShapeFills(nr: number, nz: number, filled: Uint8Array): Float64Array {
+  const fill = new Float64Array(nr * nz);
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nr; i++) if (filled[i + nr * j] !== 1) fill[i + nr * j] = (((7 * i + 13 * j + 3) % 19) / 19) * 0.95;
+  return fill;
+}
+
+describe("January copies of items 2 and 3 (checks 3, 7 and 12)", () => {
+  it("restates x_s and a as the solver's constants, and refuses the new arms in the V1-V3 copy by name", () => {
+    expect(HARNESS_SLOPE_SURFACE_DIFFUSION_LENGTH_M).toBe(AXI_SLOPE_SURFACE_DIFFUSION_LENGTH_M);
+    expect(HARNESS_SLOPE_STEP_HEIGHT_BASAL_M).toBe(AXI_SLOPE_STEP_HEIGHT_BASAL_M);
+    expect(HARNESS_SLOPE_STEP_HEIGHT_PRISM_M).toBe(AXI_SLOPE_STEP_HEIGHT_PRISM_M);
+    expect([HARNESS_SLOPE_SURFACE_DIFFUSION_LENGTH_M, HARNESS_SLOPE_STEP_HEIGHT_BASAL_M, HARNESS_SLOPE_STEP_HEIGHT_PRISM_M]).toEqual([1e-8, 3.7e-10, 3.9e-10]);
+    const grid = janShapeGrid(4, 4);
+    const occupancy = harnessOccupancy(grid, [[0, 0]]);
+    for (const arm of [{ kind: "all-top", set: "M1" }, { kind: "slope", set: "M1", tiltWindowM: 4e-7 }] as const) {
+      expect(() => harnessOperator(grid, occupancy, harnessPhysics(V4_T, V4_P), arm, { side: "monopole", top: "monopole" }, V4_SIGMA)).toThrow(
+        new RegExp(`the ${arm.kind} arm's copy is harnessSteppedOperator`),
+      );
+    }
+  });
+
+  it("classifies all-top as the solver does, every run a top terrace with its facing's law, on every hand-built shape", () => {
+    for (const shape of SHAPES) {
+      const { nr, nz, filled } = occupancyOf(shape);
+      const mine = harnessAllTopClassification(nr, nz, filled);
+      const theirs = allTopClassification({ nr, nz }, filled);
+      expect(Array.from(mine.cellClass), shape.name).toEqual(Array.from(theirs.cellClass));
+      expect(Array.from(mine.law), shape.name).toEqual(Array.from(theirs.law));
+      expect(Array.from(mine.topTerrace), shape.name).toEqual(Array.from(theirs.topTerrace));
+      expect(mine.runs.map((run) => [run.kind, run.line, run.first, run.last, run.firstEnd, run.lastEnd, run.top]), shape.name).toEqual(
+        theirs.runs.map((run) => [run.kind, run.line, run.first, run.last, run.firstEnd, run.lastEnd, run.top]),
+      );
+      expect(mine.runs.every((run) => run.top), shape.name).toBe(true);
+      // Every facing cell of either sense takes its facing's law; kink and concave cells one.
+      for (let p = 0; p < nr * nz; p++) {
+        const kind = mine.cellClass[p] as number;
+        const law = kind === TERRACE_BASAL_UP || kind === TERRACE_BASAL_DOWN ? TERRACE_LAW_BASAL : kind === TERRACE_PRISM_OUT || kind === TERRACE_PRISM_IN ? TERRACE_LAW_PRISM : TERRACE_LAW_ONE;
+        expect(mine.law[p], `${shape.name} cell ${p}`).toBe(law);
+      }
+    }
+  });
+
+  it("walks, tilts and gives g as the solver does, bit for bit, on every hand-built shape with fills and every reach", () => {
+    let compared = 0;
+    let senses = new Set<number>();
+    let convex = 0;
+    for (const shape of SHAPES) {
+      const { nr, nz, filled } = occupancyOf(shape);
+      const grid = janShapeGrid(nr, nz);
+      const classes = terraceCellClasses({ nr, nz }, filled);
+      for (const fill of [new Float64Array(nr * nz), janShapeFills(nr, nz, filled)]) {
+        for (const reach of [0, 1, 2, 3, 8]) {
+          for (let p = 0; p < nr * nz; p++) {
+            const kind = classes[p] as number;
+            if (kind !== TERRACE_BASAL_UP && kind !== TERRACE_BASAL_DOWN && kind !== TERRACE_PRISM_OUT && kind !== TERRACE_PRISM_IN) continue;
+            const mine = harnessSlopeWindow(grid, filled, fill, p, kind, reach);
+            const theirs = slopeWindow(grid, filled, fill, p, kind, reach);
+            expect(mine.x, `${shape.name} cell ${p} K ${reach}`).toEqual(theirs.x);
+            expect(mine.y, `${shape.name} cell ${p} K ${reach}`).toEqual(theirs.y);
+            const t = harnessSlopeTilt(mine);
+            expect(Object.is(t, slopeTilt(theirs)), `${shape.name} cell ${p} K ${reach}`).toBe(true);
+            expect(Object.is(harnessSlopeG(t, kind), slopeG(slopeTilt(theirs), kind === TERRACE_BASAL_UP || kind === TERRACE_BASAL_DOWN ? 3.7e-10 : 3.9e-10)), `${shape.name} cell ${p}`).toBe(true);
+            if (mine.stops.includes("convex")) convex++;
+            senses.add(kind);
+            compared++;
+          }
+        }
+      }
+    }
+    // Every sense is walked, and convex edges stop some windows.
+    expect([...senses].sort()).toEqual([TERRACE_BASAL_UP, TERRACE_BASAL_DOWN, TERRACE_PRISM_OUT, TERRACE_PRISM_IN].sort());
+    expect(convex).toBeGreaterThan(0);
+    expect(compared).toBeGreaterThan(500);
+    senses = new Set();
+  });
+
+  it("solves the composite closure to the solver's own double: c(s) = g + (1 - g) alphaHK(facet, T, s, M1), the surface value and the coefficient", () => {
+    const laws = steppedLaws({ kind: "slope", set: "M1", tiltWindowM: 4e-7 }, V4_T);
+    const X0 = kineticLength(V4_T, V4_P);
+    let compared = 0;
+    for (const facet of ["basal", "prism"] as const) {
+      const law = facet === "basal" ? laws.basal : laws.prism;
+      for (const g of [0, 1e-3, 0.05, 0.0999, 0.5, 0.94, 1]) {
+        for (const sigmaP of [-1e-3, 0, 2e-4, 1.2e-3, 4.5e-3, 1e-2]) {
+          for (const [factor, half] of [[1, 2e-7], [Math.SQRT2, 5e-8], [1.25, 2.5e-8]] as const) {
+            const s = harnessCompositeSurfaceValue(facet, V4_T, g, sigmaP, factor, half, X0);
+            expect(Object.is(s, compositeSurfaceValue(law, g, sigmaP, factor, half, X0)), `${facet} g ${g} sigma ${sigmaP}`).toBe(true);
+            expect(Object.is(harnessCompositeCoefficient(facet, V4_T, g, s), alphaHKComposite(law, g, s)), `${facet} g ${g} sigma ${sigmaP}`).toBe(true);
+            compared++;
+          }
+        }
+      }
+    }
+    expect(compared).toBe(252);
+    // At g = 0 the composite is core's alphaHK itself; at g = 1 it is one.
+    expect(harnessCompositeCoefficient("basal", V4_T, 0, 1.2e-3)).toBe(alphaHK("basal", V4_T, 1.2e-3, "M1"));
+    expect(harnessCompositeCoefficient("prism", V4_T, 1, 1.2e-3)).toBe(1);
+  });
+
+  it("gives each start body's facing cells t = 0 and g = 0, and rebuilds the solver's operator there bit for bit under both arms (check 5's second start)", () => {
+    const row = JAN_CASES.find((entry) => entry.id === "jsl-0p4") as JanCase;
+    const grid = makeAxiGrid({ cellSizeM: row.cellSizeM, ...row.grid });
+    const harness = harnessGrid({ cellSizeM: row.cellSizeM, ...row.grid });
+    const filled = fillByCentre(grid, (rCells, zCells) => rCells < row.body.radiusCells && zCells < row.body.halfThicknessCells);
+    const physics = axiPhysics({ tempC: V4_T, pressurePa: V4_P, sigmaInfinity: V4_SIGMA });
+    const zero = new Float64Array(grid.nr * grid.nz);
+    for (const arm of [{ kind: "all-top", set: "M1" }, { kind: "slope", set: "M1", tiltWindowM: 4e-7 }] as const) {
+      const problem = steppedProblem(grid, filled, zero, physics, row.outer, V4_SIGMA, arm, V4_T);
+      const result = solveStepped(problem, new Float64Array(grid.nr * grid.nz));
+      expect(result.converged, arm.kind).toBe(true);
+      const classification = harnessAllTopClassification(grid.nr, grid.nz, filled);
+      const cells = harnessSlopeCells(harness, filled, zero, classification, 1);
+      expect(cells.cells.length).toBeGreaterThan(10);
+      expect([...cells.tilt].every((t) => t === 0) && [...cells.g].every((g) => g === 0)).toBe(true);
+      const copy = harnessSteppedOperator(harness, filled, harnessPhysics(V4_T, V4_P), row.outer, V4_SIGMA, { tempC: V4_T, u: result.u }, arm.kind === "all-top" ? { kind: "all-top" } : { kind: "slope", gByCell: cells.gByCell });
+      for (const name of ["diag", "offW", "offE", "offS", "offN", "crystalG", "outerG", "rhs", "areaFactor"] as const) {
+        expect(Array.from(copy[name]), `${arm.kind} ${name}`).toEqual(Array.from(result.operator[name]));
+      }
+      expect(Array.from(copy.surface).filter((_, p) => copy.crystalFaces[p] !== 0), arm.kind).toEqual(Array.from(result.surface).filter((_, p) => copy.crystalFaces[p] !== 0));
+      expect(check3FacetConvergence([{ reported: { start: arm.kind, converged: true, uptakeHalf: result.uptake }, u: result.u, copy }]).passed, arm.kind).toBe(true);
+    }
+  });
+});
+
+/** A constructed row as item 6 reads it: its 4 s and 8 s measures, and only what G5, the triggers and the isolation reading read. */
+function janFake(id: string, end: { L: number; R0: number; D: number }, extras: Partial<JanReadable> & { readonly early?: { L: number; R0: number; D: number } } = {}): JanReadable {
+  const shape = (value: { L: number; R0: number; D: number }) => ({
+    halfLengthM: value.L,
+    axisHeightM: value.L - value.D,
+    hollowDepthM: value.D,
+    rimColumn: 0,
+    equatorRadiusM: value.R0,
+    maxRadiusM: value.R0,
+    volumeM3: 1,
+    columns: 1,
+    rows: 1,
+    oneCellRimCells: 0,
+    oneCellPlateCells: 0,
+  });
+  const { early, ...rest } = extras;
+  const slope = id.startsWith("jsl") || id.startsWith("jsw");
+  return {
+    id,
+    status: "scored",
+    refusal: null,
+    failure: null,
+    checksPassed: true,
+    failing: [],
+    states: [
+      { timeS: 4, shape: shape(early ?? end) },
+      { timeS: 8, shape: shape(end) },
+    ],
+    exercised: slope ? true : null,
+    facetLawSolves: slope ? 5 : null,
+    facetLaw: slope ? { share: 0.05, gBins: null } : null,
+    ...rest,
+  };
+}
+
+/** A ladder's four constructed rows: the two finest as given, the two coarser rows inside the rules. */
+function janFakeLadder(family: string, fine: { L: number; R0: number; D: number }, coarse: { L: number; R0: number; D: number }, extras: { fine?: Partial<JanReadable> & { early?: { L: number; R0: number; D: number } }; coarse?: Partial<JanReadable> & { early?: { L: number; R0: number; D: number } } } = {}): Array<[string, JanReadable]> {
+  return [
+    [`${family}-0p4`, janFake(`${family}-0p4`, { L: 6e-6, R0: 3e-6, D: 1e-6 })],
+    [`${family}-0p2`, janFake(`${family}-0p2`, { L: 6e-6, R0: 3e-6, D: 1e-6 })],
+    [`${family}-0p1`, janFake(`${family}-0p1`, coarse, extras.coarse)],
+    [`${family}-0p05`, janFake(`${family}-0p05`, fine, extras.fine)],
+  ];
+}
+
+const JAN_ALL_TOP = JAN_ROSTER.ladders.candidates[0]!;
+const JAN_SLOPE = JAN_ROSTER.ladders.candidates[1]!;
+
+describe("G5's reading on constructed records (January item 6)", () => {
+  // In units of 1: 0.05 x 20 is 1 exactly in float64, so D of 20 against 19 is a pair of exactly 5%.
+  const read = (fine: { L: number; R0: number; D: number }, coarse: { L: number; R0: number; D: number }, slope = false, extras = {}) =>
+    janG5Reading(slope ? JAN_SLOPE : JAN_ALL_TOP, new Map(janFakeLadder(slope ? "jsl" : "jat", fine, coarse, extras)), JAN_ROSTER.g5, slope);
+
+  it("reads a pair of exactly 5% as not converged and one of 4.999% as converged, on L, R0 and D alike", () => {
+    expect(0.05 * 20).toBe(1);
+    const exactly = read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19 });
+    expect(exactly.reading).toBe("not converged");
+    expect(exactly.clauses.find((clause) => clause.measure === "D")).toMatchObject({ difference: 1, bound: 1, under: false });
+    expect(exactly.labels).toEqual([]);
+    const inside = read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.0002 });
+    expect(inside.clauses.find((clause) => clause.measure === "D")!.pair).toBeCloseTo(0.04999, 12);
+    expect(inside.reading).toBe("converged");
+    // H0 - 4 um's pair is -4.999% there: under 5% in magnitude, so no label.
+    expect(inside.growthPairs.map((pair) => [pair.measure, pair.fractionOrMore])).toEqual([["L-4um", false], ["R0-2um", false], ["H0-4um", false]]);
+    expect(inside.labels).toEqual([]);
+    // L and R0 decide too: 38 against 40 is exactly 5%.
+    expect(read({ L: 40, R0: 40, D: 20 }, { L: 38, R0: 40, D: 20 }).reading).toBe("not converged");
+    expect(read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 38, D: 20 }).reading).toBe("not converged");
+    // The fine value below the coarse one, by magnitude: |20 - 21| = 1 is not under 0.05 x 20.
+    expect(read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 21 }).reading).toBe("not converged");
+    // The grid error: three increments, two orders and the last increment, per measure.
+    const error = inside.gridError.find((entry) => entry.measure === "D")!;
+    expect(error.values).toEqual([1e-6, 1e-6, 19.0002, 20]);
+    expect(error.increments).toEqual([0, 19.0002 - 1e-6, 20 - 19.0002]);
+    expect(error.orders.map((order) => order?.notComputed ?? null)).toEqual(["an increment is zero", null]);
+    expect(error.lastIncrement).toBe(20 - 19.0002);
+    expect(inside.gridError.map((entry) => entry.measure)).toEqual(["L", "R0", "D", "L-4um", "R0-2um", "H0-4um"]);
+  });
+
+  it("reads D <= 0 on a finest row, and on slope no facet-law cell from 4 to 8 s, as not read (not exercised)", () => {
+    for (const depth of [0, -1e-9]) {
+      const flat = read({ L: 40, R0: 40, D: depth }, { L: 40, R0: 40, D: 19.5 });
+      expect(flat.reading, String(depth)).toBe("not read");
+      expect(flat.precondition!.holds).toBe(false);
+      expect(flat.notReadBecause).toEqual(["not exercised: D at 8 s is not positive on jat-0p05"]);
+    }
+    expect(read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 0 }).notReadBecause).toEqual(["not exercised: D at 8 s is not positive on jat-0p1"]);
+    const unexercised = read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 }, true, { fine: { exercised: false, facetLawSolves: 0 } });
+    expect(unexercised.reading).toBe("not read");
+    expect(unexercised.notReadBecause).toEqual(["not exercised: no facing cell of jsl-0p05 has g under 0.1 at a solve from 4 to 8 s"]);
+    expect(unexercised.precondition!.rows.map((entry) => [entry.id, entry.positive, entry.exercised])).toEqual([["jsl-0p1", true, true], ["jsl-0p05", true, false]]);
+    // The same rows on slope with a facet-law cell read converged, with the facet-law share beside the reading.
+    const exercised = read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 }, true);
+    expect([exercised.reading, exercised.facetLaw]).toEqual(["converged", { row: "jsl-0p05", share: 0.05, gBins: null }]);
+    // all-top has no facet-law precondition.
+    expect(read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 }, false, { fine: { exercised: false } }).reading).toBe("converged");
+  });
+
+  it("labels a pass at 8 s only, and a pass whose growth pairs are 5% or more, and reads a failed check, a failure or a refusal as not read", () => {
+    // V4's test at 4 s fails (D 10%) and at 8 s holds (D 2.5%): "at 8 s only", as v4u's did.
+    const late = read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 }, false, { fine: { early: { L: 40, R0: 40, D: 20 } }, coarse: { early: { L: 40, R0: 40, D: 18 } } });
+    expect([late.reading, late.labels]).toEqual(["converged", ["at 8 s only"]]);
+    expect(late.clausesAtReadout.find((clause) => clause.measure === "D")!.under).toBe(false);
+    // L 6.0 against 5.8 um passes (3.3%), L - 4 um 2.0 against 1.8 um does not (10%).
+    const growth = read({ L: 6e-6, R0: 3e-6, D: 1e-6 }, { L: 5.8e-6, R0: 3e-6, D: 0.98e-6 });
+    expect([growth.reading, growth.labels]).toEqual(["converged", ["passes V4's test, growth not converged"]]);
+    expect(growth.growthPairs.find((pair) => pair.measure === "L-4um")).toMatchObject({ fractionOrMore: true });
+    // Not read: a failed check, a named failure, a refusal, a missing row.
+    const rows = new Map(janFakeLadder("jat", { L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 }));
+    rows.set("jat-0p2", { ...(rows.get("jat-0p2") as JanReadable), checksPassed: false, failing: [13] });
+    rows.set("jat-0p4", { ...(rows.get("jat-0p4") as JanReadable), status: "not-converged", failure: "newton-step-limit" });
+    rows.set("jat-0p1", { ...(rows.get("jat-0p1") as JanReadable), status: "refused", refusal: "its events file is not the one its row records" });
+    rows.delete("jat-0p05");
+    const unread = janG5Reading(JAN_ALL_TOP, rows, JAN_ROSTER.g5, false);
+    expect(unread.reading).toBe("not read");
+    expect(unread.notReadBecause).toEqual([
+      "jat-0p4 has a named failure (newton-step-limit)",
+      "jat-0p2 fails check(s) 13",
+      "jat-0p1 is refused (its events file is not the one its row records)",
+      "jat-0p05 is missing",
+      "the precondition is not read on jat-0p1 and jat-0p05",
+    ]);
+  });
+
+  it("labels slope by its second window: R_w not tested when dropped, owed or not read; depends on R_w when not converged or 5% or more away", () => {
+    const window = JAN_ROSTER.ladders.conditional[1]!;
+    const rows = new Map([...janFakeLadder("jsl", { L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 }), ...janFakeLadder("jsw", { L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 })]);
+    const converged = janG5Reading(window, rows, JAN_ROSTER.g5, true);
+    expect(converged.reading).toBe("converged");
+    expect(janSecondWindowLabel(converged, rows, JAN_ROSTER.g5).label).toBeNull();
+    for (const reading of ["dropped by name", "owed", "not read"] as const) {
+      expect(janSecondWindowLabel({ ...converged, reading }, rows, JAN_ROSTER.g5).label, reading).toBe("R_w not tested");
+    }
+    expect(janSecondWindowLabel({ ...converged, reading: "not converged" }, rows, JAN_ROSTER.g5).label).toBe("depends on R_w");
+    // D of 21 on jsw-0p05 against jsl-0p05's 20 is exactly 5% of slope's value: depends on R_w; 20.9998 is not.
+    const away = new Map(rows);
+    away.set("jsw-0p05", janFake("jsw-0p05", { L: 40, R0: 40, D: 21 }));
+    const label = janSecondWindowLabel(converged, away, JAN_ROSTER.g5);
+    expect(label.label).toBe("depends on R_w");
+    expect(label.comparisons.map((entry) => [entry.measure, entry.fractionOrMore])).toEqual([["L", false], ["R0", false], ["D", true]]);
+    away.set("jsw-0p05", janFake("jsw-0p05", { L: 40, R0: 40, D: 20.9998 }));
+    expect(janSecondWindowLabel(converged, away, JAN_ROSTER.g5).label).toBeNull();
+  });
+});
+
+/** The three ladders of the isolation reading at their two finest grids: all-top, v4t and v4u, each as (fine, coarse). */
+function janIsolationRows(
+  allTop: readonly [{ L: number; R0: number; D: number }, { L: number; R0: number; D: number }],
+  v4t: readonly [{ L: number; R0: number; D: number }, { L: number; R0: number; D: number }],
+  v4u: readonly [{ L: number; R0: number; D: number }, { L: number; R0: number; D: number }],
+): Map<string, JanReadable> {
+  return new Map([...janFakeLadder("jat", ...allTop), ...janFakeLadder("v4t", ...v4t), ...janFakeLadder("v4u", ...v4u)]);
+}
+
+describe("the isolation reading, the triggers and F51-F58 on constructed records (January items 5 to 7)", () => {
+  // V4's finest pairs, near item 6's: v4t D 18.68%, L - 4 um 11.37%, H0 - 4 um -14.15%; v4u 3.47%, 0.73%, -3.00%.
+  const v4t = [{ L: 6.92e-6, R0: 3.03e-6, D: 2.27e-6 }, { L: 6.588e-6, R0: 3.0166e-6, D: 1.846e-6 }] as const;
+  const v4u = [{ L: 5.7e-6, R0: 3e-6, D: 0.98e-6 }, { L: 5.6876e-6, R0: 3e-6, D: 0.946e-6 }] as const;
+
+  it("reads all-top like v4t, like v4u, or mixed with each call, by the smaller absolute difference in points; an exact tie is neither", () => {
+    // D 16.37% and L - 4 um 13.2% nearer v4t's; H0 - 4 um -8.0% nearer v4u's (5.0 against 6.15 points): mixed, as the probe's 0.2 to 0.1 um pairs would read.
+    const mixed = janIsolationReading(janIsolationRows([{ L: 7.1e-6, R0: 3e-6, D: 2.7e-6 }, { L: 6.69e-6, R0: 3e-6, D: 2.258e-6 }], v4t, v4u), JAN_ROSTER);
+    expect(mixed.read).toBe(true);
+    expect(mixed.calls.map((entry) => [entry.measure, entry.call])).toEqual([["D", "v4t"], ["L-4um", "v4t"], ["H0-4um", "v4u"]]);
+    expect(mixed.reading).toBe("mixed");
+    expect(mixed.statement).toMatch(/^mixed \(D nearer v4t .*not a mechanism \(Rule 13\)$/);
+    const h0 = mixed.calls[2]!.nearness!;
+    expect(h0.toFirstPoints).toBeCloseTo(6.154, 2);
+    expect(h0.toSecondPoints).toBeCloseTo(5.0, 2);
+    expect(h0.midpoint).toBe(0.5 * (h0.first + h0.second));
+    // H0 - 4 um at -12.0%: all three nearer v4t's.
+    const likeT = janIsolationReading(janIsolationRows([{ L: 7.1e-6, R0: 3e-6, D: 2.7e-6 }, { L: 6.69e-6, R0: 3e-6, D: 2.242e-6 }], v4t, v4u), JAN_ROSTER);
+    expect([likeT.reading, likeT.calls.map((entry) => entry.call)]).toEqual(["like v4t", ["v4t", "v4t", "v4t"]]);
+    expect(likeT.statement).toMatch(/does not carry the non-convergence/);
+    const likeU = janIsolationReading(janIsolationRows([{ L: 5.71e-6, R0: 3e-6, D: 0.99e-6 }, { L: 5.69e-6, R0: 3e-6, D: 0.95e-6 }], v4t, v4u), JAN_ROSTER);
+    expect([likeU.reading, likeU.calls.map((entry) => entry.call)]).toEqual(["like v4u", ["v4u", "v4u", "v4u"]]);
+    expect(likeU.statement).toMatch(/carries it|carries the non-convergence/);
+    // A tie, exact in float64: D pairs 0.1875 against 0.25 and 0.125.
+    expect(janNearness(0.1875, 0.25, 0.125)).toMatchObject({ call: "neither", toFirstPoints: 6.25, toSecondPoints: 6.25, midpoint: 0.1875 });
+    const tie = janIsolationReading(
+      janIsolationRows([{ L: 7.1e-6, R0: 3e-6, D: 1 }, { L: 6.69e-6, R0: 3e-6, D: 0.8125 }], [{ ...v4t[0], D: 1 }, { ...v4t[1], D: 0.75 }], [{ ...v4u[0], D: 1 }, { ...v4u[1], D: 0.875 }]),
+      JAN_ROSTER,
+    );
+    expect(tie.calls[0]).toMatchObject({ measure: "D", candidate: 0.1875, first: 0.25, second: 0.125, call: "neither" });
+    expect(tie.reading).toBe("mixed");
+    // Not read when a row is not scored.
+    const rows = janIsolationRows([{ L: 7.1e-6, R0: 3e-6, D: 2.7e-6 }, { L: 6.69e-6, R0: 3e-6, D: 2.242e-6 }], v4t, v4u);
+    rows.set("v4u-0p05", { ...(rows.get("v4u-0p05") as JanReadable), status: "not-converged" });
+    expect(janIsolationReading(rows, JAN_ROSTER).reading).toBe("not read");
+  });
+
+  it("fires the floor arm on L - 4 um under 5% with D and H0 - 4 um at 5% or more, and the second window on slope's converged reading; a fired trigger's rows are owed", () => {
+    const rows = new Map([
+      // all-top: L - 4 um 2.0 against 1.96 um (2%), D 1.0 against 0.9 um (10%), H0 - 4 um 1.0 against 1.06 um (-6%): fires.
+      ...janFakeLadder("jat", { L: 6e-6, R0: 3e-6, D: 1e-6 }, { L: 5.96e-6, R0: 3e-6, D: 0.9e-6 }),
+      ...janFakeLadder("jsl", { L: 6e-6, R0: 3e-6, D: 1e-6 }, { L: 5.5e-6, R0: 3e-6, D: 0.9e-6 }),
+    ]);
+    const floor = janFloorTrigger(rows, JAN_ROSTER, []);
+    expect(floor.fired).toBe(true);
+    // slope: L - 4 um 2.0 against 1.5 um (25%) is not under 5%, though D (10%) and H0 - 4 um (40%) are at 5% or more.
+    expect(floor.candidates.map((candidate) => [candidate.ladder, candidate.meets, candidate.pairs.map((pair) => pair.holds)])).toEqual([
+      ["all-top", true, [true, true, true]],
+      ["slope", false, [false, true, true]],
+    ]);
+    expect(floor.owed).toEqual(["jaf-0p4", "jaf-0p2", "jaf-0p1", "jaf-0p05"]);
+    // L - 4 um at 5% or more: not fired.
+    rows.set("jat-0p1", janFake("jat-0p1", { L: 5.9e-6, R0: 3e-6, D: 0.9e-6 }));
+    expect(janFloorTrigger(rows, JAN_ROSTER, []).fired).toBe(false);
+    const slope = janG5Reading(JAN_SLOPE, new Map(janFakeLadder("jsl", { L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 })), JAN_ROSTER.g5, true);
+    const window = janSecondWindowTrigger(slope, JAN_ROSTER, ["jsw-0p4"]);
+    expect([window.fired, window.owed]).toEqual([true, ["jsw-0p2", "jsw-0p1", "jsw-0p05"]]);
+    expect(janSecondWindowTrigger({ ...slope, reading: "not converged" }, JAN_ROSTER, []).fired).toBe(false);
+  });
+
+  it("marks F51 to F58 by their rules, with the count of clauses inside", () => {
+    const readings = (share: number | null, widthM: number | null) => ({ fromS: 4, toS: 8, facetLawShare: share, rimTop: { fromS: 4, toS: 8, widthMeanM: widthM } }) as unknown as JanReadings;
+    const rows = new Map([
+      // all-top: D 2.70 against 2.258 um (16.4%), L - 4 um 13.2%, H0 - 4 um -8.0%.
+      ...janFakeLadder("jat", { L: 7.1e-6, R0: 3e-6, D: 2.7e-6 }, { L: 6.69e-6, R0: 3e-6, D: 2.258e-6 }),
+      // slope: D 2.4884 against 1.8837 um (24.3%), L - 4 um 2.9 against 2.32 um (20.0%), H0 - 4 um 0.4116 against 0.4363 um (-6.0%).
+      ...janFakeLadder("jsl", { L: 6.9e-6, R0: 3e-6, D: 2.4884e-6 }, { L: 6.32e-6, R0: 3e-6, D: 1.8837e-6 }),
+    ]);
+    const scored = new Map<string, { status: "scored"; wallSeconds: number; readings: JanReadings | null }>();
+    for (const id of [...JAN_CANDIDATE_IDS, ...JAN_CONTROL_IDS]) scored.set(id, { status: "scored", wallSeconds: 60, readings: null });
+    scored.set("jat-0p05", { status: "scored", wallSeconds: 60, readings: readings(1, 0.2e-6) });
+    scored.set("jsl-0p05", { status: "scored", wallSeconds: 60, readings: readings(0.05, 0.4e-6) });
+    const quiet = { fired: false, ladder: "floor arm", detail: "", candidates: [], rowsPresent: [], owed: [] };
+    const triggers = { floor: quiet, secondWindow: { ...quiet, ladder: "second window" } };
+    const mark = (id: string, rowsNow = rows, scoredNow = scored, triggersNow = triggers) =>
+      janMarkForecast(JAN_ROSTER.forecasts.find((forecast) => forecast.id === id)!, rowsNow, scoredNow, triggersNow, JAN_ROSTER);
+    const outcome = (id: string, ...rest: Parameters<typeof mark> extends [string, ...infer R] ? R : never) => {
+      const result = mark(id, ...rest);
+      return [result.outcome, result.clauses, result.clausesInside];
+    };
+    expect(outcome("F51")).toEqual(["hit", 1, 1]);
+    expect(outcome("F52")).toEqual(["hit", 3, 3]);
+    expect(outcome("F53")).toEqual(["hit", 1, 1]);
+    expect(outcome("F54")).toEqual(["hit", 3, 3]);
+    expect(outcome("F55")).toEqual(["hit", 1, 1]);
+    expect(outcome("F56")).toEqual(["hit", 2, 2]);
+    expect(outcome("F57")).toEqual(["hit", 2, 2]);
+    expect(outcome("F58")).toEqual(["hit", 21, 21]);
+    // F51 at a D pair of 4.9%: a miss; F52 with H0 - 4 um at -0.5%: 2 of 3.
+    const near = new Map(rows);
+    near.set("jat-0p1", janFake("jat-0p1", { L: 6.69e-6, R0: 3e-6, D: 2.7e-6 * 0.951 }));
+    expect(outcome("F51", near)).toEqual(["miss", 1, 0]);
+    // H0 4.402 um at 0.1 um against 4.4 um: H0 - 4 um's pair -0.5%, outside -12% to -1%; D (15.3%) and L - 4 um stay inside.
+    near.set("jat-0p1", janFake("jat-0p1", { L: 6.69e-6, R0: 3e-6, D: 2.288e-6 }));
+    expect(mark("F52", near).clausesInside).toBe(2);
+    expect(mark("F52", near).detail).toMatch(/H0-4um pair -0\.00[0-9]+ in \[-0\.12, -0\.01\]/);
+    // F55 and F56 at their inclusive ends hit; just outside misses; no rim top misses.
+    const edge = new Map(scored);
+    edge.set("jsl-0p05", { status: "scored", wallSeconds: 60, readings: readings(0.15, 0.6e-6) });
+    edge.set("jat-0p05", { status: "scored", wallSeconds: 60, readings: readings(1, 0.15e-6) });
+    expect([outcome("F55", rows, edge), outcome("F56", rows, edge)]).toEqual([["hit", 1, 1], ["hit", 2, 2]]);
+    edge.set("jsl-0p05", { status: "scored", wallSeconds: 60, readings: readings(0.15 * (1 + 2 ** -52), 0.6e-6 * (1 + 2 ** -52)) });
+    edge.set("jat-0p05", { status: "scored", wallSeconds: 60, readings: readings(1, null) });
+    expect([outcome("F55", rows, edge), outcome("F56", rows, edge)]).toEqual([["miss", 1, 0], ["miss", 2, 0]]);
+    // F57 misses a clause per fired trigger; F58 misses a row of an hour, and one not counted.
+    expect(outcome("F57", rows, scored, { ...triggers, floor: { ...quiet, fired: true } })).toEqual(["miss", 2, 1]);
+    const slow = new Map(scored);
+    slow.set("v4u-0p05", { status: "scored", wallSeconds: 3600, readings: null });
+    expect(outcome("F58", rows, slow)).toEqual(["miss", 21, 20]);
+    slow.set("jsl-0p05", { status: "not-converged" as never, wallSeconds: 60, readings: null });
+    expect(outcome("F58", rows, slow)).toEqual(["miss", 21, 18]);
+    expect(mark("F58").reading).toMatch(/stopped attempt is in no row record/);
+  });
+});
+
+/** A constructed January table input: only what the table's refusals read (id, run block, source). */
+function janFakeInput(id: string, run: { commit: string; clean: boolean }, source = `rows/x/${id}.row.json`): JanRowInput {
+  return { source, rowSha256: "", row: { id, run } as unknown as JanRowRecord, field: null, events: null };
+}
+
+describe("January table refusals (item 10)", () => {
+  const clean = { commit: "a".repeat(40), clean: true };
+  const candidates = (): JanRowInput[] => JAN_CANDIDATE_IDS.map((id) => janFakeInput(id, clean));
+  const controls = (): V4RowInput[] => JAN_CONTROL_IDS.map((id) => v4FakeInput(id, clean, `controls/x/${id}.row.json`));
+
+  it("refuses a duplicate, an unregistered or a missing id, an unclean tree and another commit, naming each", () => {
+    expect(janInputProblems(candidates(), controls(), JAN_ROSTER)).toEqual([]);
+    expect(janInputProblems([...candidates(), janFakeInput("jat-0p1", clean, "rows/y/jat-0p1.row.json")], controls(), JAN_ROSTER)).toEqual([
+      "jat-0p1 appears 2 times (rows/x/jat-0p1.row.json, rows/y/jat-0p1.row.json)",
+    ]);
+    expect(janInputProblems([...candidates(), janFakeInput("v4t-0p4", clean)], controls(), JAN_ROSTER)).toEqual(["v4t-0p4 is not a registered January row (rows/x/v4t-0p4.row.json)"]);
+    expect(janInputProblems(candidates(), [...controls(), v4FakeInput("v4d-0p1", clean)], JAN_ROSTER)).toEqual(["v4d-0p1 is not one of the twelve control rows (rows/x/v4d-0p1.row.json)"]);
+    expect(janInputProblems(candidates().filter((input) => !input.row.id.endsWith("0p05")), controls().slice(1), JAN_ROSTER)).toEqual([
+      "2 registered candidate row(s) missing (jat-0p05, jsl-0p05)",
+      "1 control row(s) missing (v4t-0p4)",
+    ]);
+    const unclean = candidates().map((input) => (input.row.id === "jsl-0p2" ? janFakeInput("jsl-0p2", { ...clean, clean: false }) : input));
+    expect(janInputProblems(unclean, controls(), JAN_ROSTER)).toEqual(["row(s) whose run block names a tree that was not clean (jsl-0p2)"]);
+    const other = controls().map((input) => (input.row.id === "v4k-0p1" ? v4FakeInput("v4k-0p1", { commit: "b".repeat(40), clean: true }) : input));
+    expect(janInputProblems(candidates(), other, JAN_ROSTER)).toEqual([
+      `rows ran at different commits (${"a".repeat(40)}: ${[...JAN_CANDIDATE_IDS, ...JAN_CONTROL_IDS.filter((id) => id !== "v4k-0p1")].join(", ")}; ${"b".repeat(40)}: v4k-0p1)`,
+    ]);
+    // A conditional row read below --in is not unregistered; its trigger decides (the pipeline below).
+    expect(janInputProblems([...candidates(), janFakeInput("jsw-0p2", clean)], controls(), JAN_ROSTER)).toEqual([]);
+  });
+
+  it("refuses to assemble with every reason at once and without the regression comparison", () => {
+    const own = { commit: "a".repeat(40), clean: true };
+    expect(() => assembleJanTable(candidates().slice(1), controls(), null, new Map(), new Map(), own)).toThrow(
+      /^refusing to assemble the January table: 1 registered candidate row\(s\) missing \(jat-0p4\); the regression comparison \(check 11\) is missing$/,
+    );
+  });
+});
+
+/** The producer path of `main.ts rows --set jan`, without the files: row record, field and events, through JSON and bytes. */
+function produceJan(row: JanCase): JanRowInput {
+  const solved = solveJanCase(row);
+  const arrays = janFieldArrays(solved);
+  const bytes = encode(arrays);
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const field = { file: `${row.id}.field.f64`, bytes: bytes.length, sha256, layout: arrays.map((array) => ({ name: array.name, length: array.data.length })) };
+  const eventsFile = janEventsFile(solved);
+  const eventsBytes = Buffer.from(JSON.stringify(eventsFile), "utf8");
+  const events = { file: `${row.id}.events.json`, bytes: eventsBytes.length, sha256: createHash("sha256").update(eventsBytes).digest("hex") };
+  const commit = "c".repeat(40);
+  const record = assembleJanRow(solved, eventsFile, field, events, {
+    ...RUN(solved.growthSeconds),
+    peakResidentKiB: 0,
+    commit,
+    clean: true,
+    treeAtStart: { commit, clean: true },
+    treeAtEnd: { commit, clean: true },
+    growthSeconds: solved.growthSeconds,
+  });
+  const rowBytes = JSON.stringify(record);
+  return {
+    source: `synthetic/${row.id}.row.json`,
+    rowSha256: createHash("sha256").update(rowBytes).digest("hex"),
+    row: JSON.parse(rowBytes) as JanRowRecord,
+    field: { sha256, bytes: bytes.length, arrays: new Map(arrays.map((array) => [array.name, array.data])) },
+    events: { sha256: events.sha256, bytes: eventsBytes.length, record: JSON.parse(eventsBytes.toString("utf8")) as JanEventsFile },
+  };
+}
+
+describe("item 7's probe agreement on the registered 0.4 um rows, through the producer and the table's scorer", () => {
+  const scratch = new Map(janScratchFiles().map((file) => [file, JSON.parse(readFileSync(`${REPO_ROOT}${file}`, "utf8")) as unknown]));
+  for (const id of ["jat-0p4", "jsl-0p4"]) {
+    it(`${id}: every check passes, and L, R0, D, H0 and V at 4 s and 8 s, the solve count and the event times equal the probe's bit for bit`, () => {
+      const registered = JAN_CASES.find((row) => row.id === id) as JanCase;
+      const input = produceJan(registered);
+      const row = scoreJanRow(registered, input, scratch);
+      expect(row.status).toBe("scored");
+      expect(row.checksPassed, JSON.stringify(row.checks.filter((check) => !check.passed))).toBe(true);
+      expect(row.checks.map((check) => check.check)).toEqual([1, 2, 3, 5, 7, 8, 12, 13]);
+      expect(row.probe!.values).toHaveLength(10);
+      expect(row.probe!.allEqual).toBe(true);
+      expect([row.probe!.diagnose, row.probe!.largestRelative, row.probe!.events.timesDiffer, row.probe!.events.stepsDiffer, row.probe!.events.completionsDiffer]).toEqual([false, 0, 0, 0, 0]);
+      // Item 6's readings equal the probe's own (it used V4's weighting and the harness's measures).
+      const record = scratch.get(registered.probe!.file) as { rimTop: { window4to8: Record<string, unknown> }; windows: { late: { means: Record<string, number> } }; switches: Record<string, unknown> };
+      const readings = row.readings!;
+      expect(readings.rimTop.widthMean).toBe(record.rimTop.window4to8["widthMean"]);
+      expect(readings.rimTop.surfaceMean).toBe(record.rimTop.window4to8["surfaceMean"]);
+      expect(readings.facing.mean.mean).toBe(record.windows.late.means["facing"]);
+      expect(readings.facetLaw.mean.mean).toBe(record.windows.late.means["facetLawCells"]);
+      expect(readings.steppedCells.mean.mean).toBe(record.windows.late.means["steppedCells"]);
+      expect(readings.boundary.mean.mean).toBe(record.windows.late.means["boundary"]);
+      expect(readings.lawSwitches.v4).toEqual(record.switches["v4"]);
+      expect(readings.lawSwitches.own).toEqual(record.switches["own"]);
+      expect(readings.lawSwitches.gCross).toEqual(record.switches["g"]);
+      // A probe value moved by 2e-6 relative is diagnosed, with both values reported.
+      const moved = JSON.parse(JSON.stringify(scratch.get(registered.probe!.file))) as { states: Array<{ shape: { L: number } }> };
+      moved.states[1]!.shape.L *= 1 + 2e-6;
+      const diagnosed = scoreJanRow(registered, input, new Map(scratch).set(registered.probe!.file, moved)).probe!;
+      expect([diagnosed.allEqual, diagnosed.diagnose]).toEqual([false, true]);
+      const value = diagnosed.values.find((entry) => entry.timeS === 8 && entry.measure === "L")!;
+      expect([value.equal, value.probe, value.solver]).toEqual([false, moved.states[1]!.shape.L, row.states[1]!.shape.halfLengthM]);
+      expect(value.relative).toBeGreaterThan(1e-6);
+    });
+  }
+});
+
+// The January pipeline over a cheap synthetic roster: the candidate ladders, both conditional
+// ladders and the twelve controls at 0.4 um grown to 3 s with a readout at 1.5 s, under ids of their
+// own, through the producers, the files' JSON and bytes, and the table.
+function syntheticJanRoster(): JanRoster {
+  const make = (family: JanCase["family"], k: number): JanCase => {
+    const registered = [...JAN_ROSTER.cases, ...JAN_ROSTER.conditional].find((row) => row.family === family && row.cellTag === "0p4") as JanCase;
+    return { ...registered, id: `syn-${family}-${k}`, endTimeS: 3, readoutTimesS: [1.5], probe: null, heldOut: false, description: `synthetic ${family} ${k}` };
+  };
+  const control = (family: "v4t" | "v4u" | "v4k", k: number): V4Case => {
+    const registered = V4_CASES.find((row) => row.id === `${family}-0p4`) as V4Case;
+    return { ...registered, id: `syn-${family}-${k}`, endTimeS: 3, readoutTimesS: [1.5], fixedShapeSplits: [], probeKnownTimesS: [], heldOut: false, probe: [], scratchRuns: [], description: `synthetic ${family} ${k}` };
+  };
+  const ks = [1, 2, 3, 4];
+  const ladder = (name: string, family: string, role: "candidate" | "conditional" | "control") => ({ name, family, role, ids: ks.map((k) => `syn-${family}-${k}`) });
+  return {
+    cases: [...ks.map((k) => make("jat", k)), ...ks.map((k) => make("jsl", k))],
+    conditional: [...ks.map((k) => make("jaf", k)), ...ks.map((k) => make("jsw", k))],
+    controls: [...ks.map((k) => control("v4t", k)), ...ks.map((k) => control("v4u", k)), ...ks.map((k) => control("v4k", k))],
+    ladders: {
+      candidates: [ladder("all-top", "jat", "candidate"), ladder("slope", "jsl", "candidate")],
+      conditional: [ladder("floor arm", "jaf", "conditional"), ladder("second window", "jsw", "conditional")],
+      controls: [ladder("top-terrace (v4t)", "v4t", "control"), ladder("uniform-facet (v4u)", "v4u", "control"), ladder("constant (v4k)", "v4k", "control")],
+    },
+    g5: { ...JAN_ROSTER.g5, endTimeS: 3, readoutTimeS: 1.5, secondWindow: { ...JAN_ROSTER.g5.secondWindow, against: "syn-jsl-4" } },
+    isolation: JAN_ROSTER.isolation,
+    triggers: JAN_ROSTER.triggers,
+    controlClause: { ...JAN_ROSTER.controlClause, fine: "syn-v4k-4", coarse: "syn-v4k-3" },
+    forecasts: [
+      { id: "S51", statement: "all-top's D pair 5% or more", rule: { kind: "pair-at-least", fine: "syn-jat-4", coarse: "syn-jat-3", measure: "D", fraction: 0.05 } },
+      { id: "S57", statement: "neither conditional arm triggered", rule: { kind: "untriggered" } },
+      { id: "S58", statement: "every row under an hour", rule: { kind: "wall-time", perRowSeconds: 3600, totalSeconds: 12600 } },
+    ],
+  };
+}
+
+describe("January table over a synthetic roster (items 5 to 10)", () => {
+  const roster = syntheticJanRoster();
+  const candidates = roster.cases.map((row) => produceJan(row));
+  const secondWindowRows = roster.conditional.filter((row) => row.family === "jsw").map((row) => produceJan(row));
+  const controls = roster.controls.map((row) => produceV4(row));
+  const digest = (id: string) => ({ sha256: createHash("sha256").update(id).digest("hex"), bytes: 64 });
+  const equal = (ids: readonly string[]): RegressionInput => ({ committed: new Map(ids.map((id) => [id, digest(id)])), rerun: new Map(ids.map((id) => [id, { recorded: digest(id), file: digest(id) }])) });
+  const committed = new Map(controls.map((input) => [input.row.id, { field: { sha256: input.field!.sha256, bytes: input.field!.bytes }, events: { sha256: input.events!.sha256, bytes: input.events!.bytes } }]));
+  const regression = { v1v3: equal(AXI_CASES.map((row) => row.id)), v1b: equal(V1B_CASES.map((row) => row.id)), v4Committed: committed };
+  const own = { commit: "d".repeat(40), clean: true };
+
+  it("assembles with every row scored and every check passing, reads G5, the triggers and the isolation reading, and owes a fired trigger's rows", () => {
+    const table = assembleJanTable(candidates, controls, regression, new Map(), new Map(), own, roster);
+    expect(table.label).toBe(JAN_LABEL);
+    expect(table.registeredRows).toBe(20);
+    expect(table.consumed.map((entry) => [entry.id, entry.role, entry.rowSha256])).toEqual([
+      ...candidates.map((input) => [input.row.id, "candidate", input.rowSha256]),
+      ...controls.map((input) => [input.row.id, "control", input.rowSha256]),
+    ]);
+    for (const row of [...table.rows, ...table.controls]) {
+      expect(row.status, row.id).toBe("scored");
+      expect(row.checksPassed, `${row.id}: ${JSON.stringify(row.checks.filter((check) => !check.passed))}`).toBe(true);
+      expect(row.states.map((state) => [state.name, state.timeS]), row.id).toEqual([["readout", 1.5], ["final", 3]]);
+    }
+    expect(table.rows.map((row) => row.checks.map((check) => check.check).join(","))).toEqual(Array(8).fill("1,2,3,5,7,8,12,13"));
+    // Each ladder is one grid: every pair zero. D at 3 s is positive and slope has facet-law cells from 1.5 to 3 s: both read converged.
+    for (const pair of table.pairs) expect(pair.pair, `${pair.ladder} ${pair.measure}`).toBe(0);
+    expect(table.g5.candidates.map((reading) => [reading.ladder, reading.reading])).toEqual([["all-top", "converged"], ["slope", "converged"]]);
+    expect(table.g5.controls.map((reading) => reading.reading)).toEqual(["converged", "converged", "converged"]);
+    expect(table.g5.controlClause.passes).toBe(true);
+    // slope converged: the second window fires and its rows are owed; the floor arm is dropped by name.
+    expect([table.triggers.floor.fired, table.triggers.secondWindow.fired]).toEqual([false, true]);
+    expect(table.triggers.secondWindow.owed).toEqual(["syn-jsw-1", "syn-jsw-2", "syn-jsw-3", "syn-jsw-4"]);
+    expect(table.g5.conditional.map((reading) => [reading.ladder, reading.reading])).toEqual([["floor arm", "dropped by name"], ["second window", "owed"]]);
+    expect(table.g5.candidates[1]!.labels).toContain("R_w not tested");
+    // Every pair zero on all three ladders: exact ties, called neither, so mixed.
+    expect([table.isolation.reading, table.isolation.calls.map((entry) => entry.call)]).toEqual(["mixed", ["neither", "neither", "neither"]]);
+    expect(table.forecasts.map((mark) => [mark.id, mark.outcome, mark.clausesInside])).toEqual([["S51", "miss", 0], ["S57", "miss", 1], ["S58", "hit", 21]]);
+    expect([table.regression.v1v3.equal, table.regression.v1b.equal, table.regression.v4Fields.equal, table.regression.v4Events.equal]).toEqual([46, 20, 12, 12]);
+    // Item 6's readings, recomputed from the files: slope's facet-law share and g bins, and its convex-edge cuts by location.
+    const slope = table.rows.find((row) => row.id === "syn-jsl-4")!;
+    expect(slope.readings!.facetLawShare).toBeGreaterThan(0);
+    expect(slope.readings!.precondition!.solvesWithFacetLawCell).toBeGreaterThan(0);
+    expect(slope.readings!.convexCut!.map((entry) => entry.location)).toEqual(["rim top", "axis run", "other basal", "prism-out", "prism-in"]);
+    expect(table.g5.candidates[1]!.facetLaw!.share).toBe(slope.readings!.facetLawShare);
+    // Check 5's order argument: all-top's largest alphaHK(s*) F under one; slope's c(s*) at most one.
+    const allTop = table.rows.find((row) => row.id === "syn-jat-1")!;
+    expect(allTop.startCheck!.orderArgument.atMostOne).toBe(true);
+    expect(allTop.startCheck!.relativeDifference!).toBeLessThan(1e-9);
+    expect(slope.startCheck!.orderArgument.quantity).toBe("c(s*)");
+  });
+
+  it("reads a triggered second window's rows and labels slope by them; refuses a conditional row whose trigger did not fire, and the floor arm", () => {
+    const table = assembleJanTable([...candidates, ...secondWindowRows], controls, regression, new Map(), new Map(), own, roster);
+    expect(table.rows.map((row) => row.id)).toEqual([...roster.cases.map((row) => row.id), "syn-jsw-1", "syn-jsw-2", "syn-jsw-3", "syn-jsw-4"]);
+    for (const row of table.rows) expect(row.checksPassed, row.id).toBe(true);
+    const window = table.g5.conditional[1]!;
+    expect(window.reading).toBe("converged");
+    expect(table.triggers.secondWindow.owed).toEqual([]);
+    // slope's label follows its second window's finest row against slope's finest at the end time.
+    const label = janSecondWindowLabel(window, new Map([...table.rows.map((row) => [row.id, { ...row, failing: [], exercised: null, facetLawSolves: null, facetLaw: null } as JanReadable] as const)]), roster.g5).label;
+    expect(table.g5.candidates[1]!.labels.filter((entry) => entry.includes("R_w"))).toEqual(label === null ? [] : [label]);
+    // The floor arm is not built, and its trigger did not fire.
+    expect(() => assembleJanTable([...candidates, janFakeInput("syn-jaf-1", { commit: "c".repeat(40), clean: true })], controls, regression, new Map(), new Map(), own, roster)).toThrow(
+      /syn-jaf-1 ran, but the floor arm's trigger did not fire .*syn-jaf-1: the floor arm is not built/,
+    );
+    // check 11: a control's events file that is not the committed one refuses the table.
+    const moved = new Map(committed);
+    moved.set("syn-v4u-2", { ...committed.get("syn-v4u-2")!, events: digest("x") });
+    expect(() => assembleJanTable(candidates, controls, { ...regression, v4Committed: moved }, new Map(), new Map(), own, roster)).toThrow(
+      /check 11 does not hold \(46 of 46 V1-V3, 20 of 20 V1b, 12 and 11 of 12 V4 control field and events files reproduce their committed digests\): syn-v4u-2: re-run field/,
+    );
+  });
+
+  it("fails check 12 on an edited t or g, an edited all-top run or a published law, and refuses a row whose files do not follow from each other", () => {
+    const slope = candidates.find((input) => input.row.id === "syn-jsl-1")!;
+    const allTop = candidates.find((input) => input.row.id === "syn-jat-1")!;
+    const score = (input: JanRowInput) => scoreJanRow(roster.cases.find((row) => row.id === input.row.id)!, input, new Map());
+    expect(score(slope).checksPassed).toBe(true);
+    // One cell's g moved by one ulp at one solve: check 12 fails, the other checks hold.
+    const events = slope.events!.record.events;
+    const k = events.findIndex((event) => (event.slope?.g.length ?? 0) > 0 && event.index > 0);
+    const edited = events.map((event, q) => (q === k ? { ...event, slope: { ...event.slope!, g: event.slope!.g.map((g, c) => (c === 0 ? g * (1 + 2 ** -52) + 2 ** -1074 : g)) } } : event));
+    const gEdited = score({ ...slope, events: { ...slope.events!, record: { ...slope.events!.record, events: edited } } });
+    const check12 = gEdited.checks.find((check) => check.check === 12)!;
+    expect([gEdited.status, check12.passed, check12.value]).toEqual(["scored", false, 1]);
+    expect(check12.detail).toMatch(new RegExp(`slope t and g at \\d+ solves .*: 1 disagree \\(first solve ${k}, cell`));
+    // An all-top run's end edited at one solve: check 12 fails.
+    const runs = allTop.events!.record.events.map((event, q) => (q === 2 ? { ...event, topRuns: event.topRuns.map((run, c) => (c === 0 ? [run[0]!, run[1]!, run[2]!, run[3]!, run[4]!, run[5] === TERRACE_END_STEP ? TERRACE_END_EDGE : TERRACE_END_STEP] : run)) } : event));
+    const runsEdited = score({ ...allTop, events: { ...allTop.events!, record: { ...allTop.events!.record, events: runs } } });
+    expect(runsEdited.checks.find((check) => check.check === 12)!.detail).toMatch(/all-top runs at \d+ solves .*: 1 disagree \(first solve 2:/);
+    // A published law edited at one facing cell: check 12 fails on that state.
+    const law = Float64Array.from(slope.field!.arrays.get("final.law")!);
+    law[law.findIndex((value) => value === TERRACE_LAW_BASAL)] = TERRACE_LAW_ONE;
+    const lawEdited = score({ ...slope, field: { ...slope.field!, arrays: new Map(slope.field!.arrays).set("final.law", law) } });
+    expect(lawEdited.checks.find((check) => check.check === 12)!.detail).toMatch(/final: \d+ boundary cells, 0 class and 1 law disagreements/);
+    // A recorded measure that does not follow from the published state, and an events file that is not the row's.
+    const states = slope.row.states.map((state, q) => (q === 1 ? { ...state, shape: { ...state.shape, axisHeightM: state.shape.axisHeightM * (1 + 2 ** -52) } } : state));
+    expect(score({ ...slope, row: { ...slope.row, states } }).refusal).toMatch(/final: the recorded measures do not follow from the published state/);
+    expect(score({ ...slope, events: { ...slope.events!, sha256: "0".repeat(64) } }).refusal).toBe("its events file is not the one its row records");
+    expect(() => score({ ...slope, field: { ...slope.field!, sha256: "0".repeat(64) } })).toThrow(/field file is not the one its row records/);
   });
 });
