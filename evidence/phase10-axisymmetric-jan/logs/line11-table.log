@@ -1,0 +1,16 @@
+January table: 8 candidate and conditional rows, 12 controls; isolation reading mixed; probe agreement all equal; check 11 46 + 20 + 12/12 equal; triggers: floor not fired, second window not fired
+  all-top: not converged
+  slope: not converged
+  floor arm: dropped by name [untriggered (not fired: no candidate has L - 4 um under 5% with D and H0 - 4 um at 5% or more in magnitude between the two finest grids at the end time)]
+  second window: dropped by name [untriggered (not fired: slope reads "not converged")]
+  top-terrace (v4t): not converged
+  uniform-facet (v4u): converged (at 8 s only)
+  constant (v4k): not converged
+  F51: hit (1 of 1 clause(s) inside: D pair 0.16126632942199573)
+  F52: hit (3 of 3 clause(s) inside: D pair 0.16126632942199573 in [0.12, 0.2]; L-4um pair 0.13102655012843945 in [0.1, 0.18]; H0-4um pair -0.07031628688494523 in [-0.12, -0.01])
+  F53: hit (1 of 1 clause(s) inside: D pair 0.35840766295299703)
+  F54: miss (2 of 3 clause(s) inside: D pair 0.35840766295299703 in [0.1, 0.45]; L-4um pair 0.25303195573232323 in [0.08, 0.35]; H0-4um pair -0.16359614773349399 in [-0.12, -0.02])
+  F55: hit (1 of 1 clause(s) inside: jsl-0p05's facet-law share 0.11294296393915783 over 4 to 8 s in [0.01, 0.15])
+  F56: hit (2 of 2 clause(s) inside: jat-0p05's rim-top width 1.922935611804724e-7 m in [1.5e-7, 2.5e-7] (no rim top in the window misses); jsl-0p05's rim-top width 2.6640795099517736e-7 m in [2e-7, 6e-7] (no rim top in the window misses))
+  F57: hit (2 of 2 clause(s) inside: floor arm not triggered; second window not triggered)
+  F58: hit (21 of 21 clause(s) inside: jat-0p4 1.4 s; jat-0p2 12.2 s; jat-0p1 135.2 s; jat-0p05 1809.0 s; jsl-0p4 1.2 s; jsl-0p2 11.3 s; jsl-0p1 135.5 s; jsl-0p05 1906.6 s; v4t-0p4 1.6 s; v4t-0p2 13.8 s; v4t-0p1 150.5 s; v4t-0p05 2003.9 s; v4u-0p4 1.5 s; v4u-0p2 12.3 s; v4u-0p1 126.6 s; v4u-0p05 1775.6 s; v4k-0p4 0.6 s; v4k-0p2 4.4 s; v4k-0p1 62.6 s; v4k-0p05 1058.7 s; sum 9224.6 s (2.562 core-hours) under 12600 s: true)

@@ -62,7 +62,7 @@ silently.
 | G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% at the marked resolutions of the diffusion-limited cases (K1 at 12 cells, K2 at 8 cells on the short axis, K3) and under 1% domain change in K4. Above 10% at a marked resolution, stop 3D science for a repair of at most one week. From 5% to 10%, no stop: the error is recorded and every later 3D result carries it. Read on both totals of the [WP1 protocol](#wp1-protocol-registered-2026-11-30-before-any-harness-code-or-solve); the verdict at each mark is the worse of the two. **Reported 2026-11-30: at the six marks the transport total is +4.3% to +8.2% and the growth total -31.6% to -18.2%; by the registered rule G2 reads stop for repair. The decision is the maker's** ([results page](../../evidence/phase10-known-answer-v1/README.md)). **Decided 2026-11-30 on the WP1b table: G2 does not pass.** Under `balance-hv-facet-v7` the six marks read +4.3% to +8.2% on its single total, so the band is recorded and nothing stops, and two K4 pairs change by more than one point. The maker took the reading as computed; every later 3D result carries its policy's recorded error, and WP8 stays closed ([results](../../evidence/phase10-known-answer-balance-v1/README.md); Plan changes). |
 | G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows; the ratio is the one decision 0065's test (ii) defines, total plain over total accelerated wall time | Field difference at most 1e-6 of the far-field value. The ratio opens nothing while G2 has not passed (test (ii)); with G2 passed, a ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. **Reported 2026-12-01, early, from WP3's committed table:** on test (ii)'s three archived N64 rows plain over accelerated relaxation wall time is 6.464029465563995 (202.1 s over 31.3 s, 157 relaxations each) and plain over accelerated sweeps 17.09; accelerated and plain fields agree within 5.3e-10 of `sigmaInfinity` at every matched tick, and the plain runs reproduce the archived batches. The six timing runs shared the host, and contention, if it acted, lowers the ratio. The ratio lies from 3 to under 10 and G2 has not passed, so it opens nothing: WP8 stays closed unless the maker opens it. Test (iii) did not match on c00625, so K5 waits for the maker ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md), with its one non-author review, G3's). |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. **Reported 2026-12-01, early, from the four committed tables: V1–V3 are not all at their marks, V4 reads "not converged" and V5 is met.** V1 growing at 16 cells per radius reads +2.50% and +3.27% against 2%, while V2 and V3 are met and V1b is met at 32 cells ([V1–V3](../../evidence/phase10-axisymmetric-v1/README.md), [V1b](../../evidence/phase10-axisymmetric-v1b/README.md)). Hollow depth differs by 18.69% between 0.1 and 0.05 µm at 8 s, while `L`, `R0` and the control pass ([V4](../../evidence/phase10-axisymmetric-v4/README.md)). On marked case C v7 (-8 C) at 0.04375 µm, `solver-axi`'s `uniform-facet` arms grow 1.0242 and 1.0154 of the oracle's geometric mass growth ([V5](../../evidence/phase10-axisymmetric-v5/README.md)); V5 does not test the rule V4 found not to converge, "matched cross-check" is the agent's reading, and an overrule of the marked case could make V5 unmet (case A's basal arm reads 1.138). By the rule January narrows as WP4 states: WP5 and WP6 are dropped by name and January holds one question, which rule for stepped surfaces converges (Plan changes). K5, which was to report with G4, is decided at G3 (WP3 item 10 step 6). One non-author gate review found no blocker ([review](../../evidence/phase10-gate-g4/review.md)). |
-| G5 | 2027-01-15 | The stepped-surface question's candidate rules (re-targeted at G4 on 2026-12-01; it read each WP5 comparison before, Plan changes) | Each candidate rule the question's protocol registers is read "converged", "not converged" or "not read" by the converged test and thresholds that protocol registers, with its grid error, or dropped by name. Unfinished candidates are cut, not extended. A rule that converges is reported to G6 as a numerical finding, not a lead and not a physical identification. |
+| G5 | 2027-01-15 | The stepped-surface question's candidate rules (re-targeted at G4 on 2026-12-01; it read each WP5 comparison before, Plan changes) | Each candidate rule the question's protocol registers is read "converged", "not converged" or "not read" by the converged test and thresholds that protocol registers, with its grid error, or dropped by name. Unfinished candidates are cut, not extended. A rule that converges is reported to G6 as a numerical finding, not a lead and not a physical identification. **Reported 2026-12-01, early, from January's committed table: both registered candidates read "not converged".** Between 0.1 and 0.05 µm at 8 s hollow depth differs by 16.13% under `all-top` and 35.84% under `slope`, with `L` at 5.72% and 10.44%; grid error at 8 s, `D`'s increments 0.4519, 0.4506 and 0.4341 µm under `all-top` and 0.1207, 0.4266 and 0.8035 µm under `slope`, measured, not extrapolated. The floor arm and the second window are dropped by name, untriggered. No registered rule converges: a numerical finding for G6 about these lattice rules in `solver-axi`, not a lead ([results](../../evidence/phase10-axisymmetric-jan/README.md), [review](../../evidence/phase10-axisymmetric-jan/review.md)). |
 | G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. |
 
 ## Approach
@@ -164,14 +164,14 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F48 | The case C v6 uniform arms at 0.04375 µm each read 1.15 to 1.20 | 80% | WP4 | **Hit**: 1.1756 and 1.1654 |
 | F49 | The case A v6 uniform arms at 0.04375 µm read 1.38 to 1.44 (basal) and 1.12 to 1.17 (prism) | 75% | WP4 | **Hit**: 1.4058 and 1.1447 |
 | F50 | Every V5 row takes under one hour, and the 42 take under 4 core-hours | 80% | WP4 | **Hit**: longest 1,264.4 s; 2.566 core-hours |
-| F51 | `all-top` reads "not converged" by V4's test: its `D` pair between 0.1 and 0.05 µm at 8 s is 5% or more | 90% | WP4, G5 | open |
-| F52 | `jat-0p05`'s pairs at 8 s: `D` 12% to 20%, `L - 4 µm` 10% to 18%, `H0 - 4 µm` -12% to -1% | 55% | WP4 | open |
-| F53 | `slope` reads "not converged": its `D` pair is 5% or more | 85% | WP4, G5 | open |
-| F54 | `jsl-0p05`'s pairs at 8 s: `D` 10% to 45%, `L - 4 µm` 8% to 35%, `H0 - 4 µm` -12% to -2% | 55% | WP4 | open |
-| F55 | `jsl-0p05`'s facet-law cells (`g` under 0.1), time-weighted over 4 to 8 s, are 1% to 15% of its facing cells | 70% | WP4 | open |
-| F56 | The rim top's width at 0.05 µm, time-weighted over 4 to 8 s: `jat` 0.15 to 0.25 µm, `jsl` 0.20 to 0.60 µm | 60% | WP4 | open |
-| F57 | Neither conditional January arm is triggered | 85% | WP4 | open |
-| F58 | Every registered January row takes under one hour, and the twenty under 3.5 core-hours | 85% | WP4 | open |
+| F51 | `all-top` reads "not converged" by V4's test: its `D` pair between 0.1 and 0.05 µm at 8 s is 5% or more | 90% | WP4, G5 | **Hit**, 2026-12-01: 16.13% ([January results](../../evidence/phase10-axisymmetric-jan/README.md)) |
+| F52 | `jat-0p05`'s pairs at 8 s: `D` 12% to 20%, `L - 4 µm` 10% to 18%, `H0 - 4 µm` -12% to -1% | 55% | WP4 | **Hit**: 16.13%, 13.10% and -7.03% |
+| F53 | `slope` reads "not converged": its `D` pair is 5% or more | 85% | WP4, G5 | **Hit**: 35.84% |
+| F54 | `jsl-0p05`'s pairs at 8 s: `D` 10% to 45%, `L - 4 µm` 8% to 35%, `H0 - 4 µm` -12% to -2% | 55% | WP4 | **Miss**, 2 of 3 clauses: `D` 35.84% and `L - 4 µm` 25.30% inside; `H0 - 4 µm` -16.36% |
+| F55 | `jsl-0p05`'s facet-law cells (`g` under 0.1), time-weighted over 4 to 8 s, are 1% to 15% of its facing cells | 70% | WP4 | **Hit**: 11.29% |
+| F56 | The rim top's width at 0.05 µm, time-weighted over 4 to 8 s: `jat` 0.15 to 0.25 µm, `jsl` 0.20 to 0.60 µm | 60% | WP4 | **Hit**: 0.192 and 0.266 µm |
+| F57 | Neither conditional January arm is triggered | 85% | WP4 | **Hit**: neither triggered |
+| F58 | Every registered January row takes under one hour, and the twenty under 3.5 core-hours | 85% | WP4 | **Hit**: longest 2,003.9 s (`v4t-0p05`); 9,224.6 s, 2.562 core-hours |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -1990,7 +1990,7 @@ Traps for whoever implements it (Rule 2):
       2026-12-24 and January's plan be rewritten then; G4 was reported early, on 2026-12-01, and
       January's plan is rewritten below (Plan changes). WP8 is already closed, since G2 did not
       pass.
-- [ ] January's question, from G4 (2026-12-01): which rule for stepped surfaces converges, tried
+- [x] January's question, from G4 (2026-12-01): which rule for stepped surfaces converges, tried
       first in two dimensions, in `solver-axi`. Order: a design note from V4's finding and the
       sources, then a protocol registered in this plan before any code (case, candidate rules,
       grids, the converged test and its thresholds, controls, forecasts, commands), then the
@@ -2010,8 +2010,9 @@ Traps for whoever implements it (Rule 2):
       controls on V4's case, grids and test. The scratch probe found that neither converges on
       0.4 to 0.1 µm, and the
       [protocol](#wp4-january-protocol-registered-2026-12-01-before-any-january-code) is
-      registered below the note, with F51 to F58 (Plan changes). Next: the build, in its item 10's
-      order; rows by 2027-01-10.
+      registered below the note, with F51 to F58 (Plan changes). Built at `4096f4a` and run there
+      on 2026-12-01: both candidates read "not converged", and G5 is reported early
+      ([results](../../evidence/phase10-axisymmetric-jan/README.md)). Done.
 
 #### WP4 design note (2026-11-29, session 1)
 
@@ -2903,6 +2904,18 @@ are kept as registered.
   - *-6 C as the marked case.* The probe first chose it (c/a_c 0.82 to 1.18), but M1's `sigma0` is 0.2310% basal and 0.5475% prism there, and the two uniform arms read 1.139588 and 0.930629 at 0.04375 µm (centre start), 21 points apart, neither standing for both facet classes. -8 C at `sigma_inf` 0.02 is compact over 1012 to 3676 sites (c/a_c 0.599556 to 0.789109), but the probe stopped it there, short of a fourfold interval from 1000 sites, and its higher supersaturation lowers the kinetic share (0.20 to 0.31 against 0.31 to 0.43 at 0.01 on spheres of 1 to 3 µm, `probe/regime.log`; compactness from `drafter/revise/revise-derived.log`). -10 C at 0.015 grew a plate (c/a_c 0.11 to 0.38, `probe/summary.txt` section 1).
   - *Instantaneous rates as the readout.* Along the t0 run the solver-axi to oracle rate ratio at matched states scattered with a standard deviation of 0.05, because the oracle's rate moves with each layer's nucleation and spreading (`probe/cmp/ratecurve-t0-topup.log`); integrated growth over a fourfold mass is stable.
   - *An N64 oracle row.* Over case A's interval the N64 run's geometric growth was 0.9977 of N48's and its demand 0.9998 (`probe/domain.log`), at 4.3 to 4.4 times the cost (`probe/summary.txt` section 4); measured at -6 C under v7 only, and not registered.
+- **Two lattice rules for stepped surfaces, `all-top` and `slope` (January, 2026-12-01).** On V4's
+  case and grids neither converges by V4's test: between 0.1 and 0.05 µm at 8 s hollow depth
+  differs by 16.13% under `all-top` (every run a top terrace, which removes V4's top-terrace test)
+  and by 35.84% under `slope` (core's facet law blended toward one by a step factor from the
+  fill-corrected tilt over 0.4 µm, at a 10 nm surface diffusion length), against 5%
+  ([January results](../../evidence/phase10-axisymmetric-jan/README.md)). `all-top`'s increments
+  do not shrink; `slope`'s grow with each halving, its window widening in cells, and on its
+  recorded states the fill correction, more than resolved steps, keeps cells off the facet law.
+  Both are dropped as candidates. Both keep kink and concave cells at one, as `top-terrace` does,
+  where `uniform-facet`, which converges at 8 s only, gives every cell core's basal law; no
+  January reading isolates that difference, so a rule that changes those cells is untested, not
+  rejected (Open questions).
 
 Append as work proceeds.
 
@@ -3831,6 +3844,51 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     build starts without the answer, at the agent's risk, as for V1b.
   - *Checks.* Evidence and plan text only: the evidence-integrity suite and Rule 7 on every new
     file; exact `npm.cmd test` runs at the build's named commit (protocol item 10).
+- **2026-12-01, January's build (the agent's).** One sequential workflow on Claude Opus 5.5
+  (`wf_29fa24c8-b01`: solver, harness, negative controls, integration; no stage committed or ran
+  a held-out row) built the protocol, committed at `4096f4a`. Its acceptance, each run by its
+  stage and again by the integration stage: `jat` and `jsl` at 0.4, 0.2 and 0.1 µm equal the
+  probe's records bit for bit, through the solver, through the harness's probe agreement and
+  through a byte-level comparison that imports no harness code; the V1–V3 (46) and V1b (20) field
+  digests and nine V4 control rows' field and events digests reproduce; the four negative controls
+  fail checks 3 and 12 with the challenge proxies' changed-cell counts and values; the solver-axi
+  suite, both typechecks and Rule 7 pass. The author read the stages' reports and the changed lines
+  in shared code (dispatch only; the existing arms' expressions are unchanged, as check 11 shows)
+  and ruled on their open points:
+  - Item 8's "control result" is read as the twelve control rows, which the table refuses
+    without; the four negative controls' receipt is the exact suite at the named commit, as V4's
+    table names its suite receipt for V4's controls.
+  - A failed check reads "not read" (item 6), not a table refusal; the table refuses a missing or
+    non-finite check result, a moved check 11 digest and item 10's input faults.
+  - Kept as built, beyond the text and unreachable on a registered row: a negative tilt and a step
+    factor outside [0, 1] are refused by name beside the registered non-finite stop; V5's start
+    fill is not refused on the new arms; a per-cell window-point count is recorded for item 6's
+    one-point-window reading.
+  - Readings as built: the precondition's window is the solves starting in [4, 8] s; "depends on
+    `R_w`" is measured relative to `jsl-0p05`; "changed cells" counts a law, `F` or `g` that
+    differs from the unmutated problem at the same state; control 4's walk is the proxy's, without
+    the supporting-layer test; peak memory accumulates within a process, as in V4.
+- **2026-12-01, January's rows, table and review (the agent's).** At `4096f4a` on a clean tree the
+  registered commands ran in their registered order and concurrency (2026-12-02 05:07:47Z to
+  05:48:11Z UTC): the solver-axi tests, check 11's two regression processes, then six processes
+  for the twenty rows, then the table. The load check read `jat-0p1` at 169.474 ms a solve
+  against the probe's 168.509 ms, a ratio of 1.0057, so no process was stopped; the longest row,
+  `v4t-0p05`, took 2,003.9 s, and the twenty 2.562 core-hours. Exact `npm.cmd test` passed there
+  afterwards (285 of 285 files; 3,789 tests passed, 23 skipped). The table reads `all-top` and
+  `slope` "not converged" (hollow depth 16.13% and 35.84% between 0.1 and 0.05 µm at 8 s), drops
+  both conditional arms by name, reads the isolation "mixed", finds the six probe-known rows equal
+  to the probe bit for bit and check 11 equal on 46, 20 and 12 rows; F51 to F53 and F55 to F58
+  hit, and F54 misses on one clause
+  ([results](../../evidence/phase10-axisymmetric-jan/README.md)). One non-author review on Claude
+  Sonnet 5.5 ([review](../../evidence/phase10-axisymmetric-jan/review.md)): a blind step derived
+  the window points, `t` and `g` of four shapes from item 3's text alone, and `stepped.ts` matched
+  them exactly; the reviewer recomputed G5's readings and F51 to F58's marks from the row records
+  without the harness, matched every row record's sha256 to the table and reran two rows to the
+  same digests. No blocker. Its nine should-fix items, all wording or completeness on the results
+  page, are applied; one Limits suggestion is rephrased, because the fill correction raises `g`
+  rather than meeting the precondition (review, "Author's disposition"). G5 is reported early
+  (gates table). The bulk field and events files, 142,317,262 bytes, stay in the ignored
+  `out/phase10-axisymmetric-jan/` until this worktree's NAS closeout (decision 0061).
 
 ## Open questions
 
@@ -3924,14 +3982,23 @@ For the maker:
   along a run over 0.4 to 0.8 µm, or keep January to the two registered rules? The agent
   recommends keeping to them: transport changes the note's rule that no mass moves, its reach is
   40 to 80 times the sourced surface diffusion length, and the registered floor arm carries a
-  0.8 µm reach without moving mass if its trigger fires. The build has started on that
+  0.8 µm reach without moving mass if its trigger fires. January was built and run on that
   recommendation
   ([protocol](#wp4-january-protocol-registered-2026-12-01-before-any-january-code),
-  introduction). If you want transport, it gets its own registration and nothing registered
-  changes; if you hold that no January code precedes your answer, no January row is cited before
-  it. Also yours to overrule: the protocol reads `slope`'s step factor as a lattice rule within
-  decision 0063 item 3, not new attachment kinetics; read the other way, `slope` waits for an
-  amendment.
+  introduction): both registered rules read "not converged", the floor arm's trigger did not fire,
+  and G5 is reported early. If you want transport, it gets its own registration and nothing
+  registered changes; if you hold that no January code should have preceded your answer, G5's
+  reading is withdrawn until you give it. Also yours to overrule: the protocol reads `slope`'s
+  step factor as a lattice rule within decision 0063 item 3, not new attachment kinetics; read
+  the other way, `slope`'s reading is withdrawn pending an amendment.
+- After G5 (2026-12-01): no registered rule converges. Both January rules and `top-terrace` keep
+  kink and concave cells at coefficient one, while `uniform-facet`, which gives every boundary
+  cell core's basal law, converges at 8 s only. Register a follow-up question for G6, a rule that
+  changes only the coefficient of kink and concave cells, to see whether that difference carries
+  the non-convergence in this solver? It bears on the 3D oracle, whose rough pixels also take one.
+  The agent recommends it: about 3 core-hours of rows plus one design note, protocol, build and
+  review, reusing January's code, well before G6 on 2027-01-29. Otherwise G6 receives January's
+  finding as it stands.
 - Readings you may overrule, each with the numbers an overrule would read on its results page:
   V4's forecast counting (growth solves only; F39, F40, F44 and F45), and V5's "matched
   cross-check" for case C only, with its marked case, compactness bound and denominator. None

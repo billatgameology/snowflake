@@ -1,0 +1,17 @@
+down-step    basal-up    n 4 t 0.1625 same as basal-up
+down-step    basal-down  n 4 t 0.1625 same as basal-up
+down-step    prism-out   n 4 t 0.1625 same as basal-up
+down-step    prism-in    n 4 t 0.1625 same as basal-up
+rising-step  basal-up    n 5 t 0.1125 same as basal-up
+rising-step  basal-down  n 5 t 0.1125 same as basal-up
+rising-step  prism-out   n 5 t 0.1125 same as basal-up
+rising-step  prism-in    n 5 t 0.1125 same as basal-up
+mesa         basal-up    n 3 t 0.3125 same as basal-up
+mesa         basal-down  n 3 t 0.3125 same as basal-up
+mesa         prism-out   n 3 t 0.3125 same as basal-up
+mesa         prism-in    n 3 t 0.3125 same as basal-up
+overhang     basal-up    n 5 t 0.025000000000000005 same as basal-up
+overhang     basal-down  n 5 t 0.025000000000000005 same as basal-up
+overhang     prism-out   n 5 t 0.025000000000000005 same as basal-up
+overhang     prism-in    n 5 t 0.025000000000000005 same as basal-up
+orientation disagreements: 0

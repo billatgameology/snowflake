@@ -1,0 +1,6 @@
+label: line7-d
+command: node verification/axisymmetric/main.ts rows --set v4 --only v4u-0p05 --out out/phase10-axisymmetric-jan/controls/d
+start: 2026-12-02T05:14:05.858Z
+end: 2026-12-02T05:43:44.701Z
+wall_s: 1778811e-3
+exit: 0

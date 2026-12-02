@@ -1,0 +1,6 @@
+label: line1-vitest
+command: npx.cmd vitest run solver-axi/test
+start: 2026-12-02T05:07:47.532Z
+end: 2026-12-02T05:09:11.031Z
+wall_s: 83471e-3
+exit: 0

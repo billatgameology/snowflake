@@ -1,0 +1,32 @@
+{
+ "schema": "phase10-axisymmetric-verification-v1",
+ "scope": "exact full repository check of the WP4 January package (the all-top and slope arms, the stepped Newton entry and growth branch, and the January harness and table): Rule 7 lint, both typechecks and every Vitest suite. It is the receipt for the four module-replacement controls in solver-axi/test/negative-controls.test.ts, whose values the log prints. It is not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "at January's implementation commit 4096f4a, after its twenty rows, check 11's reruns and the table ran there (WP4 January protocol item 10)",
+   "command": "npm.cmd test",
+   "checkout": "the task worktree .claude/worktrees/phase10-two-month-kickoff-2a4432 at 4096f4a, clean, no tracked edit during the run",
+   "head": "4096f4aad874151266999c3506ae467420756ea1",
+   "tree": "d38fd7f86394b6d68537d371453361eee09377f6",
+   "node": "v24.13.1",
+   "started": "2026-12-02T05:48:31Z",
+   "finished": "2026-12-02T06:12:10Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 285,
+   "testFilesTotal": 285,
+   "testsPassed": 3789,
+   "testsSkipped": 23,
+   "testsTotal": 3812,
+   "durationSeconds": 1403.98,
+   "wallSeconds": 1419,
+   "lintRule7": "clean (4689 files scanned)",
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "log": "npm-test-4096f4a.log",
+   "logSha256": "c01e60b747a246cc171694b4c94cd98d691a5f96ee95c4f8c0f312c270894c77",
+   "logBytes": 175420
+  }
+ ]
+}

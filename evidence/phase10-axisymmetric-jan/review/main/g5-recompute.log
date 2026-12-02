@@ -1,0 +1,55 @@
+row sha256 checks: 20 rows, differences = 0
+
+all-top (jat) 8 s pairs: L 5.7167 R0 -0.5457 D 16.1266 | L-4 13.1027 R0-2 -1.8697 H0-4 -7.0316
+   4 s pairs: L 3.6344 R0 -0.0918 D 17.3863 | L-4 12.4373 R0-2 -0.4814 H0-4 -4.5103
+   converged@8=false converged@4=false labels=[]
+   8 s values 0.1/0.05 um: L 0.0000066903513141636185 / 0.000007096010947815803 R0 0.0000028397748854315457 / 0.0000028243618869643614 D 0.000002257650927920004 / 0.0000026917375647554106
+
+slope (jsl) 8 s pairs: L 10.4384 R0 2.4353 D 35.8408 | L-4 25.3032 R0-2 7.0739 H0-4 -16.3596
+   4 s pairs: L 5.6982 R0 1.4908 D 31.3779 | L-4 20.8772 R0-2 6.7168 H0-4 -6.1909
+   converged@8=false converged@4=false labels=[]
+   8 s values 0.1/0.05 um: L 0.000006098136576304275 / 0.000006808870596815526 R0 0.0000029757463764430895 / 0.0000030500243603029776 D 0.000001438354010212841 / 0.000002241850357554173
+
+top-terrace (v4t) 8 s pairs: L 4.8043 R0 0.4411 D 18.6861 | L-4 11.3844 R0-2 1.2977 H0-4 -14.1164
+   4 s pairs: L 2.8951 R0 0.6205 D 18.4781 | L-4 10.3694 R0-2 2.8371 H0-4 -6.0044
+   converged@8=false converged@4=false labels=[]
+   8 s values 0.1/0.05 um: L 0.000006587991875518454 / 0.0000069204701725650335 R0 0.000003016596225299059 / 0.0000030299619805963535 D 0.0000018461360481147013 / 0.0000022703831795286523
+
+uniform-facet (v4u) 8 s pairs: L 0.2184 R0 -0.1692 D 3.4713 | L-4 0.7304 R0-2 -0.5094 H0-4 -2.9519
+   4 s pairs: L 0.4270 R0 -0.0573 D 6.3795 | L-4 2.1384 R0-2 -0.2622 H0-4 -2.6570
+   converged@8=true converged@4=false labels=["at 8 s only"]
+   8 s values 0.1/0.05 um: L 0.00000569354456370605 / 0.00000570600497614658 R0 0.0000029999276093859704 / 0.000002994859410669024 D 9.440567452830573e-7 / 9.78006693903111e-7
+
+constant (v4k) 8 s pairs: L 0.2401 R0 0.0180 D 12.6239 | L-4 1.0347 R0-2 0.0560 H0-4 -1.8166
+   4 s pairs: L 0.1370 R0 0.0484 D 11.9393 | L-4 0.9785 R0-2 0.2389 H0-4 -1.5740
+   converged@8=false converged@4=false labels=[]
+   8 s values 0.1/0.05 um: L 0.000005195974420796009 / 0.000005208478778951557 R0 0.0000029485959674828913 / 0.0000029491275359126584 D 2.0849612943338317e-7 / 2.386190596043194e-7
+table reading jat: not converged labels=[] notRead=[]
+table reading jsl: not converged labels=[] notRead=[]
+table reading v4t: not converged labels=[] notRead=[]
+table reading v4u: converged labels=["at 8 s only"] notRead=[]
+table reading v4k: not converged labels=[] notRead=[]
+max |mine - table| over clause/growth pairs: 0
+D>0 jat-0p1 true
+D>0 jat-0p05 true
+D>0 jsl-0p1 true
+D>0 jsl-0p05 true
+jsl-0p1 events sha matches row record: true
+slope keys: cells,fills,tilts,g
+jsl-0p1 solves with some g<0.1 at time in [4,8]: 419  in (4,8]: 419  table: 419
+jsl-0p1 forward-held time-weighted facet-law share: 0.054379644604651174 table 0.1129 (jsl-0p05), 0.0544 (jsl-0p1)
+jsl-0p05 events sha matches row record: true
+jsl-0p05 solves with some g<0.1 at time in [4,8]: 1789  in (4,8]: 1789  table: 1789
+jsl-0p05 forward-held time-weighted facet-law share: 0.11294296393915783 table 0.1129 (jsl-0p05), 0.0544 (jsl-0p1)
+isolation (pp to v4t, pp to v4u, call): [["D","2.5595","12.6553","v4t"],["Lg","1.7182","12.3723","v4t"],["H0g","7.0848","4.0798","v4u"]]
+floor-arm trigger for jat: false
+floor-arm trigger for jsl: false
+F51 true
+F52 true true true
+F53 true
+F54 true true false H0g= -0.16359614773349399
+F58 sum wall 9224.6184886 s = 2.5623940246111108 core-h; longest v4t-0p05 2003.9212385 all <3600: true  <12600: true
+F55 jsl-0p05 facetLawShare (row record): 0.11294296393915783
+rimTop time-weighted widths from row records (um):
+jat-0p05 ["fromS","toS","solves","boundary","facing","facetLaw","facetLawShare","facetLawOnePoint","steppedCells","basalDown","prismIn","gBins","dropWithoutFills","convexCut","rimTop","lawSwitches","precondition"]
+jsl-0p05 ["fromS","toS","solves","boundary","facing","facetLaw","facetLawShare","facetLawOnePoint","steppedCells","basalDown","prismIn","gBins","dropWithoutFills","convexCut","rimTop","lawSwitches","precondition"]

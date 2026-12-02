@@ -1,0 +1,6 @@
+label: line2-v1v3
+command: node verification/axisymmetric/main.ts rows --out out/phase10-axisymmetric-jan/v1v3-regression
+start: 2026-12-02T05:09:11.067Z
+end: 2026-12-02T05:11:38.376Z
+wall_s: 147279e-3
+exit: 0

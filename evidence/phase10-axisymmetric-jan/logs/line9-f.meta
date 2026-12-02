@@ -1,0 +1,6 @@
+label: line9-f
+command: node verification/axisymmetric/main.ts rows --set jan --only jat-0p1,jsl-0p1,jat-0p4,jat-0p2,jsl-0p4,jsl-0p2 --out out/phase10-axisymmetric-jan/rows/f
+start: 2026-12-02T05:14:05.872Z
+end: 2026-12-02T05:19:04.797Z
+wall_s: 298889e-3
+exit: 0
