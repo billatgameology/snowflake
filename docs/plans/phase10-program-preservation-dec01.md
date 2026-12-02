@@ -3,8 +3,9 @@
 - **Phase:** Phase 10, two-month program (WP3 and WP4 evidence-run outputs; the program's sources)
 - **Status:** all three collections published, fresh-restored by the transaction and by the
   catalogue CLI, and registered active (2026-12-02 UTC, 2026-12-01 Pacific); the owner manifests,
-  receipts, verification records and catalogue are committed. The exact suite at that commit is
-  owed.
+  receipts, verification records and catalogue are committed (`d45f734`), and exact `npm.cmd
+  test` passed there. Done, except the detached worktree's removal, which is a separate prune
+  decision (below).
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -193,8 +194,13 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
   2026-12-01: WP3's results commit `eca13f1` carries `collection.md` with A's locator and binding,
   and the binding commit, the one that ticks this box, adds WP3's results page and table to A's
   `claimRefs`. The exact suite's receipt is recorded below once it has run.
-- [ ] Exact `npm.cmd test` at the binding commit, on a clean tree; its receipt committed beside
-  this plan's records.
+- [x] Exact `npm.cmd test` at the binding commit, on a clean tree; its receipt committed beside
+  this plan's records. Done 2026-12-02 UTC at `d45f734`: exit 0, 284 of 284 test files, 3,736
+  tests passed and 23 skipped, Rule 7 clean on 4,555 files, the tree clean before and after and
+  HEAD unchanged, from 00:54:46Z to 01:17:35Z
+  ([receipt](../../evidence/phase10-program-preservation-dec01/verification.json),
+  [log](../../evidence/phase10-program-preservation-dec01/npm-test-d45f734.log)). The catalogue
+  test passed 9 of 9 and the evidence integrity test 7 of 7 within it.
 
 ## Exact bounded lifecycle commands
 

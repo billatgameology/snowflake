@@ -1,0 +1,39 @@
+{
+ "schema": "phase10-program-preservation-verification-v1",
+ "scope": "exact full repository check at the binding commit of the NAS preservation plan docs/plans/phase10-program-preservation-dec01.md (Rule 6: evidence integrity and publication): Rule 7 lint, both typechecks and every Vitest suite. It covers the three active catalogue entries and their census lines, the tracked owner manifests and receipts, and the 108 WP3 evidence files pinned at eca13f1. It is not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "at the binding commit d45f734, after WP3's results commit eca13f1 and the publication, fresh restores and registration of phase10-oracle-modes-runs, phase10-axisymmetric-runs and phase10-program-sources, all @2026-12-01",
+   "command": "npm.cmd test",
+   "checkout": "the task worktree .claude/worktrees/phase10-two-month-kickoff-2a4432, clean before and after",
+   "head": "d45f73415d406de4c12b7dfee46512f9cd1524a4",
+   "tree": "34601b005dd254284b54549a3c0d23dcf7a4e867",
+   "node": "v24.13.1",
+   "started": "2026-12-02T00:54:46Z",
+   "finished": "2026-12-02T01:17:35Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 284,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 284,
+   "testsFailed": 0,
+   "testsPassed": 3736,
+   "testsSkipped": 23,
+   "testsTotal": 3759,
+   "durationSeconds": 1354.11,
+   "wallSeconds": 1369,
+   "lintRule7": "clean (4555 files scanned)",
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "namedTestFiles": {
+    "runner/test/nas-assets-catalog.test.ts": 9,
+    "runner/test/evidence-integrity.test.ts": 7,
+    "runner/test/progress-index.test.ts": 11
+   },
+   "log": "npm-test-d45f734.log",
+   "logSha256": "ebf16628aef4688d3b3a23937cafb6fa81d93975af63f28fdead5a9710bb9062",
+   "logBytes": 162667
+  }
+ ]
+}
