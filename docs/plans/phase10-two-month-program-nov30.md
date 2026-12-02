@@ -3744,6 +3744,16 @@ For the maker:
   `node_modules/` and declared-scratch inputs. Remove it now, or keep it until the program's final
   closeout? The agent recommends removing it now, after an exact-target check that every file it
   deletes has a byte-identical copy in the staging; nothing else depends on it.
+- The 2016 levitation paper (Harrison et al., J. Atmos. Sci. 73, 2743-2758, DOI
+  10.1175/JAS-D-15-0234.1), 2026-12-01: it is the missing source for the owed correction of
+  `research/pokrifka-2020.md` and `research/harrison-2016.md`, which call the 2020 table corrected
+  conditions. AMS lists the journal as free to read a year after publication, but its site
+  answers automated access with HTTP 403 (curl and the in-app browser), and OpenAlex, Semantic
+  Scholar, Crossref, NSF's repository and Penn State's records hold no open copy (an agent's
+  search, notes in the session scratch). If you save the PDF from
+  `https://journals.ametsoc.org/view/journals/atsc/73/7/jas-d-15-0234.1.xml` into a new folder
+  `research/intake-harrison-2016/` of this worktree, the agent records it and completes the
+  correction before WP7's levitation draft leans on the stated supersaturations.
 - Readings you may overrule, each with the numbers an overrule would read on its results page:
   V4's forecast counting (growth solves only; F39, F40, F44 and F45), and V5's "matched
   cross-check" for case C only, with its marked case, compactness bound and denominator. None
