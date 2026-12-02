@@ -1,0 +1,19 @@
+{
+  "format": "snowflake-nas-restore-receipt-v1",
+  "transactionId": "phase10-oracle-modes-runs-20261201-restore",
+  "identity": "phase10-oracle-modes-runs@2026-12-01",
+  "locator": "collections/phase10-oracle-modes-runs/2026-12-01/payload",
+  "publicationTransactionId": "phase10-oracle-modes-runs-20261201-publish",
+  "publicationReceiptPath": "_control/receipts/publication/phase10-oracle-modes-runs/2026-12-01/phase10-oracle-modes-runs-20261201-publish.json",
+  "publicationReceiptSha256": "c7343cef640eed1faa1268176447d68fb8d0a8b0b85e23e7f513f2dea5124eee",
+  "restored": {
+    "fileCount": 1019,
+    "totalBytes": 1188116660,
+    "treeSha256": "7ff5df132c302f901780e11fc7a7a03fc5ab8389048ffeeb4fe0983804a0bcbb"
+  },
+  "verifiedAt": "2026-12-02T00:29:57.519Z",
+  "limits": [
+    "The receipt binds exact restored bytes but omits the host destination and all private filenames.",
+    "Claim-specific verifier adapters and tracked catalogue registration are outside this fixture core."
+  ]
+}

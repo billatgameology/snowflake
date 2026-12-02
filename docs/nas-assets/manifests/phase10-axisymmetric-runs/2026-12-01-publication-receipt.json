@@ -1,0 +1,26 @@
+{
+  "format": "snowflake-nas-publication-receipt-v1",
+  "transactionId": "phase10-axisymmetric-runs-20261201-publish",
+  "identity": "phase10-axisymmetric-runs@2026-12-01",
+  "locator": "collections/phase10-axisymmetric-runs/2026-12-01/payload",
+  "source": {
+    "fileCount": 773,
+    "totalBytes": 720682558,
+    "treeSha256": "30381b70b1f46a4f820490977fa236de76015daa70dd1cc9aa3899f0c74f3bf8"
+  },
+  "staged": {
+    "fileCount": 773,
+    "totalBytes": 720682558,
+    "treeSha256": "30381b70b1f46a4f820490977fa236de76015daa70dd1cc9aa3899f0c74f3bf8"
+  },
+  "final": {
+    "fileCount": 773,
+    "totalBytes": 720682558,
+    "treeSha256": "30381b70b1f46a4f820490977fa236de76015daa70dd1cc9aa3899f0c74f3bf8"
+  },
+  "verifiedAt": "2026-12-02T00:32:51.108Z",
+  "limits": [
+    "This receipt contains aggregate digests only; private filenames and host paths are intentionally omitted.",
+    "Tracked catalogue registration and a committed Git binding are outside this fixture transaction core."
+  ]
+}

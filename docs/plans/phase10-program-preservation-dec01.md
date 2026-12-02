@@ -1,8 +1,10 @@
 # Plan — Preserve the Phase 10 program's run outputs and downloaded sources on the NAS
 
 - **Phase:** Phase 10, two-month program (WP3 and WP4 evidence-run outputs; the program's sources)
-- **Status:** registered (phase A, 2026-12-01): three provisional catalogue entries, their census
-  lines and three preserve scripts. Nothing is copied, published or restored yet.
+- **Status:** all three collections published, fresh-restored by the transaction and by the
+  catalogue CLI, and registered active (2026-12-02 UTC, 2026-12-01 Pacific); the owner manifests,
+  receipts, verification records and catalogue are committed. The exact suite at that commit is
+  owed.
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -178,16 +180,21 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
   their `["provisional", 0, 0]` census lines in `runner/test/nas-assets-catalog.test.ts`, and the
   three scripts; each `check` run, the focused catalogue test and Rule 7 on the changed files.
 - [x] Commit the registration before any placement (2026-12-01, the commit that adds this plan).
-- [ ] A: the lifecycle commands below; record the results here.
-- [ ] B: the same.
-- [ ] C: the same.
-- [ ] After each `register`: change its census line to `["active", <files>, <bytes>]` (and add C's
+- [x] A: the lifecycle commands below; record the results here (2026-12-02 UTC; record below).
+- [x] B: the same.
+- [x] C: the same.
+- [x] After each `register`: change its census line to `["active", <files>, <bytes>]` (and add C's
   identity to the private-manifest list in the same test file), then run
   `npx.cmd vitest run runner/test/nas-assets-catalog.test.ts` and Rule 7 on the new files.
-- [ ] Commit the owner manifests (A, B), receipt copies, verification records and catalogue as one
+- [x] Commit the owner manifests (A, B), receipt copies, verification records and catalogue as one
   unit, and record it here. Exact `npm.cmd test` (Rule 6: evidence integrity and publication) runs
   once at that commit; tell the maker before it starts. The owners of the program plan, PROGRESS and
-  `evidence/phase10-oracle-modes-v1/collection.md` then add the locators and bindings there.
+  `evidence/phase10-oracle-modes-v1/collection.md` then add the locators and bindings there. Done
+  2026-12-01: WP3's results commit `eca13f1` carries `collection.md` with A's locator and binding,
+  and the binding commit, the one that ticks this box, adds WP3's results page and table to A's
+  `claimRefs`. The exact suite's receipt is recorded below once it has run.
+- [ ] Exact `npm.cmd test` at the binding commit, on a clean tree; its receipt committed beside
+  this plan's records.
 
 ## Exact bounded lifecycle commands
 
@@ -238,7 +245,132 @@ already-written private owner manifest only if its bytes are identical.
 
 ## Executed preservation record
 
-None yet.
+Run on 2026-12-02 UTC (2026-12-01 Pacific) from the task worktree root on this host (Node v24.13.1,
+`VCC_NAS_ROOT=Z:/`), by Claude Opus 5.5 under the program session's go-ahead, after the registration
+commit `4b8a2b8`. No process was writing to the source trees. Each step is exactly the command in
+the lifecycle list above, wrapped only to write its stdout, stderr, exit code and UTC start and end
+as `<step>.log`, `.err`, `.exit` and `.times` under `out/nas-save-<asset-id>-2026-12-01/logs/`.
+Every stderr file is empty. After each `register` the three catalogue-CLI results (exact command,
+times, exit, stdout and stderr SHA-256, parsed report) were appended to the collection's
+verification record as `existingCliChecks`, as in the warm-switch precedent. The tracked receipt
+copies are byte-identical to the NAS receipts (equal SHA-256).
+
+### A. `phase10-oracle-modes-runs@2026-12-01`
+
+| Step | Start (UTC) | End (UTC) | Exit |
+|---|---|---|---:|
+| `check` | 00:27:26.241 | 00:27:27.736 | 0 |
+| `prepare` | 00:27:32.080 | 00:27:36.974 | 0 |
+| `publish` | 00:28:15.842 | 00:29:11.103 | 0 |
+| `restore` | 00:29:20.583 | 00:30:00.801 | 0 |
+| `register` | 00:30:08.837 | 00:30:10.353 | 0 |
+| `assets:verify --full` | 00:30:29.413 | 00:30:42.741 | 0 |
+| `assets:restore` (CLI) | 00:30:50.300 | 00:31:11.660 | 0 |
+| `assets:verify-restored` (CLI) | 00:31:21.271 | 00:31:23.153 | 0 |
+
+- Source, local staging, NAS staging, NAS final, transaction restore and CLI restore: each
+  **1,019 files, 1,188,116,660 bytes**, tree SHA-256
+  `7ff5df132c302f901780e11fc7a7a03fc5ab8389048ffeeb4fe0983804a0bcbb`. `assets:verify --full`:
+  manifest, aggregate and payload verified in full (1,019 files, 1,188,116,660 bytes), no defect.
+- Publication receipt `_control/receipts/publication/phase10-oracle-modes-runs/2026-12-01/phase10-oracle-modes-runs-20261201-publish.json`,
+  SHA-256 `c7343cef640eed1faa1268176447d68fb8d0a8b0b85e23e7f513f2dea5124eee` (tracked copy
+  `docs/nas-assets/manifests/phase10-oracle-modes-runs/2026-12-01-publication-receipt.json`, 1,001 bytes).
+- Restore receipt `_control/receipts/restore/phase10-oracle-modes-runs/2026-12-01/phase10-oracle-modes-runs-20261201-restore.json`,
+  SHA-256 `30c0f234fcfacb35ab74693b2512f16453443937bf959d62806675ec1ad5e440` (tracked copy
+  `docs/nas-assets/manifests/phase10-oracle-modes-runs/2026-12-01-restore-receipt.json`, 994 bytes).
+- Owner manifest [`2026-12-01.json`](../nas-assets/manifests/phase10-oracle-modes-runs/2026-12-01.json),
+  236,184 bytes, SHA-256 `781d037837b8de02dd842b17a7366a7bcbc1ac01676c291e30c4b4657b70dfa2`, bound in
+  the catalogue: active, full-hash verification dated 2026-12-02, backup verified.
+- Verification record [`2026-12-01-verification.json`](../nas-assets/manifests/phase10-oracle-modes-runs/2026-12-01-verification.json),
+  6,499 bytes, SHA-256 `76d15f56a4848b348e0db8f35642166612eb85f838cd6d318bbcef7a11ec4523` (with the
+  CLI results).
+- Fresh restores: transaction `out/restores/phase10-oracle-modes-runs-2026-12-01/`, CLI
+  `out/restores/phase10-oracle-modes-runs-2026-12-01-cli/`. Census line
+  `["active", 1_019, 1_188_116_660]`; the catalogue test passed 9 of 9.
+
+### B. `phase10-axisymmetric-runs@2026-12-01`
+
+| Step | Start (UTC) | End (UTC) | Exit |
+|---|---|---|---:|
+| `check` | 00:32:01.731 | 00:32:02.819 | 0 |
+| `prepare` | 00:32:06.078 | 00:32:09.537 | 0 |
+| `publish` | 00:32:15.791 | 00:32:52.104 | 0 |
+| `restore` | 00:33:03.263 | 00:33:29.822 | 0 |
+| `register` | 00:33:36.206 | 00:33:37.311 | 0 |
+| `assets:verify --full` | 00:33:52.480 | 00:34:01.937 | 0 |
+| `assets:restore` (CLI) | 00:34:09.022 | 00:34:22.131 | 0 |
+| `assets:verify-restored` (CLI) | 00:34:28.007 | 00:34:29.443 | 0 |
+
+- Completeness at `check` and `prepare`: 193 of 193 named files present with equal bytes and SHA-256,
+  none missing; unnamed 196, 187 and 197 as registered.
+- Source, local staging, NAS staging, NAS final, transaction restore and CLI restore: each
+  **773 files, 720,682,558 bytes**, tree SHA-256
+  `30381b70b1f46a4f820490977fa236de76015daa70dd1cc9aa3899f0c74f3bf8`. `assets:verify --full`:
+  manifest, aggregate and payload verified in full (773 files, 720,682,558 bytes), no defect.
+- Publication receipt `_control/receipts/publication/phase10-axisymmetric-runs/2026-12-01/phase10-axisymmetric-runs-20261201-publish.json`,
+  SHA-256 `07c5a9620b2e35591be23542f0a15bc1539afa03bf736ad9414b39d3a6cd6e79` (tracked copy
+  `docs/nas-assets/manifests/phase10-axisymmetric-runs/2026-12-01-publication-receipt.json`, 995 bytes).
+- Restore receipt `_control/receipts/restore/phase10-axisymmetric-runs/2026-12-01/phase10-axisymmetric-runs-20261201-restore.json`,
+  SHA-256 `2c729f746c5a3e9bb828b401ad92e8d4bbdc449d252fab9338a585ebd900aa5f` (tracked copy
+  `docs/nas-assets/manifests/phase10-axisymmetric-runs/2026-12-01-restore-receipt.json`, 992 bytes).
+- Owner manifest [`2026-12-01.json`](../nas-assets/manifests/phase10-axisymmetric-runs/2026-12-01.json),
+  176,966 bytes, SHA-256 `4177fbbb0a9998edfe6e0c06522a140d271e6782852afd925b19211d0b5f925e`, bound in
+  the catalogue: active, full-hash verification dated 2026-12-02, backup verified.
+- Verification record [`2026-12-01-verification.json`](../nas-assets/manifests/phase10-axisymmetric-runs/2026-12-01-verification.json),
+  6,725 bytes, SHA-256 `35393b6d6d35d289fda9a76ad78f8707a856f3a326700ef2d970f9959be31f5a` (with the
+  completeness summary and the CLI results).
+- Fresh restores: transaction `out/restores/phase10-axisymmetric-runs-2026-12-01/`, CLI
+  `out/restores/phase10-axisymmetric-runs-2026-12-01-cli/`. Census line
+  `["active", 773, 720_682_558]`; the catalogue test passed 9 of 9.
+
+### C. `phase10-program-sources@2026-12-01`
+
+| Step | Start (UTC) | End (UTC) | Exit |
+|---|---|---|---:|
+| `check` | 00:34:51.581 | 00:34:51.715 | 0 |
+| `prepare` | 00:34:55.539 | 00:34:55.684 | 0 |
+| `publish` | 00:35:02.017 | 00:35:02.605 | 0 |
+| `restore` | 00:35:10.235 | 00:35:10.670 | 0 |
+| `register` | 00:35:17.159 | 00:35:17.297 | 0 |
+| `assets:verify --full` | 00:35:39.192 | 00:35:39.725 | 0 |
+| `assets:restore` (CLI) | 00:35:46.656 | 00:35:47.233 | 0 |
+| `assets:verify-restored` (CLI) | 00:35:53.582 | 00:35:54.057 | 0 |
+
+- At `check` and `prepare` all eight files equal their records' bytes and SHA-256, and the excluded
+  monograph's local bytes still equal the preserved row.
+- Source, local staging, NAS staging, NAS final, transaction restore and CLI restore: each
+  **8 files, 5,643,854 bytes**, tree SHA-256
+  `9f02388d411321c797329e0a93a17aceaebd1f57072bf1f0062e324436931f2d`. `assets:verify --full`:
+  the NAS-private owner manifest, aggregate and payload verified in full (8 files, 5,643,854 bytes),
+  no defect.
+- Publication receipt `_control/receipts/publication/phase10-program-sources/2026-12-01/phase10-program-sources-20261201-publish.json`,
+  SHA-256 `b81276b0752cd1d35b50e15ad2a623126b7982c540e5251941721e0ca54cd898` (tracked copy
+  `docs/nas-assets/manifests/phase10-program-sources/2026-12-01-publication-receipt.json`, 977 bytes).
+- Restore receipt `_control/receipts/restore/phase10-program-sources/2026-12-01/phase10-program-sources-20261201-restore.json`,
+  SHA-256 `854d20feb93fcdab9e039cf8e24af3039f21065d30ba715d02f693bae25a903f` (tracked copy
+  `docs/nas-assets/manifests/phase10-program-sources/2026-12-01-restore-receipt.json`, 976 bytes).
+- Private owner manifest `collections/phase10-program-sources/2026-12-01/manifest.private.jsonl` on
+  the NAS, written once by `register`: 2,044 bytes, SHA-256
+  `a1d8cc693861ac96d10fd1983c93c02876f5a8c8101e4b8f0a107dd29eb8fd45` (a header and 8 file rows, which
+  stay on the NAS), bound in the catalogue as `nas-private` with the identity selector: active,
+  full-hash verification dated 2026-12-02, backup verified.
+- Verification record [`2026-12-01-verification.json`](../nas-assets/manifests/phase10-program-sources/2026-12-01-verification.json),
+  5,851 bytes, SHA-256 `a902bd22f5ea4e8dff120953c97bbfd43488140728f4298a24bcf163df613dc2`
+  (aggregates, the source record paths, the excluded duplicate and the CLI results; no payload file
+  name).
+- Fresh restores: transaction `out/restores/phase10-program-sources-2026-12-01/`, CLI
+  `out/restores/phase10-program-sources-2026-12-01-cli/`. Census line `["active", 8, 5_643_854]` and
+  the identity added to the test's private-manifest list; the catalogue test passed 9 of 9.
+
+### Totals and state
+
+The NAS gained 1,800 files, 1,914,443,072 bytes in three immutable collections. Nothing was
+unexpected: no step wrote to stderr or was repeated, and each transaction released its lock and
+removed its NAS staging folder. The catalogue's verification dates read 2026-12-02 (the UTC date of
+the publication receipts); the versions stay `2026-12-01`, the Pacific publication day. Nothing was
+pruned or moved: the sources, the local staging under `out/nas-save-<asset-id>-2026-12-01/` and all
+six restore folders remain. Owed: the binding commit (with WP3's table and results page added to
+A's `claimRefs`) and exact `npm.cmd test` there, both the program session's.
 
 ## The detached worktree and the task worktree's closeout
 

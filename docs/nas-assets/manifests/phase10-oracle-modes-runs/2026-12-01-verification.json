@@ -1,0 +1,157 @@
+{
+  "identity": "phase10-oracle-modes-runs@2026-12-01",
+  "verifiedAt": "2026-12-02T00:30:10.325Z",
+  "payload": {
+    "fileCount": 1019,
+    "totalBytes": 1188116660,
+    "treeSha256": "7ff5df132c302f901780e11fc7a7a03fc5ab8389048ffeeb4fe0983804a0bcbb"
+  },
+  "sourceRoot": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-detached-runs\\out\\phase10-oracle-modes",
+  "included": [
+    "check",
+    "cost",
+    "k-zero-crossing",
+    "logs",
+    "mutants",
+    "runs",
+    "superseded",
+    "table.json"
+  ],
+  "parts": {
+    "check": {
+      "fileCount": 1,
+      "totalBytes": 211727
+    },
+    "cost": {
+      "fileCount": 3,
+      "totalBytes": 238225
+    },
+    "k-zero-crossing": {
+      "fileCount": 137,
+      "totalBytes": 208141
+    },
+    "logs": {
+      "fileCount": 36,
+      "totalBytes": 14102
+    },
+    "mutants": {
+      "fileCount": 24,
+      "totalBytes": 695868
+    },
+    "runs": {
+      "fileCount": 794,
+      "totalBytes": 1186670194
+    },
+    "superseded": {
+      "fileCount": 23,
+      "totalBytes": 14513
+    },
+    "table.json": {
+      "fileCount": 1,
+      "totalBytes": 63890
+    }
+  },
+  "excluded": "inputs/: exact copies of members of hil-front-forecast@2026-11-26 and hil-exploration@2026-11-18 (declared scratch by WP3 item 9) and their receipt, tracked as evidence/phase10-oracle-modes-v1/receipts/inputs/inputs.json",
+  "publicationReceiptPath": "_control/receipts/publication/phase10-oracle-modes-runs/2026-12-01/phase10-oracle-modes-runs-20261201-publish.json",
+  "publicationReceiptSha256": "c7343cef640eed1faa1268176447d68fb8d0a8b0b85e23e7f513f2dea5124eee",
+  "restoreReceiptPath": "_control/receipts/restore/phase10-oracle-modes-runs/2026-12-01/phase10-oracle-modes-runs-20261201-restore.json",
+  "restoreReceiptSha256": "30c0f234fcfacb35ab74693b2512f16453443937bf959d62806675ec1ad5e440",
+  "freshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-oracle-modes-runs-2026-12-01",
+  "manifest": {
+    "path": "docs/nas-assets/manifests/phase10-oracle-modes-runs/2026-12-01.json",
+    "bytes": 236184,
+    "sha256": "781d037837b8de02dd842b17a7366a7bcbc1ac01676c291e30c4b4657b70dfa2"
+  },
+  "allPayloadFilesRestored": true,
+  "originalsRetained": true,
+  "pruningAuthorized": false,
+  "cliFreshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-oracle-modes-runs-2026-12-01-cli",
+  "existingCliChecks": [
+    {
+      "command": "npm.cmd run assets:verify -- --collection phase10-oracle-modes-runs@2026-12-01 --full",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-02T00:30:29.413Z",
+      "finishedAt": "2026-12-02T00:30:42.741Z",
+      "exitCode": 0,
+      "stdoutSha256": "a3105e062a63d35e5843cb46808e8fcd79d39d0924cc07927578084d70ea5564",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-assets-readonly-report-v1",
+        "command": "verify",
+        "ok": true,
+        "scope": "explicit-single-collection-full-hash",
+        "mount": "attached",
+        "collections": [
+          {
+            "identity": "phase10-oracle-modes-runs@2026-12-01",
+            "state": "active",
+            "manifest": "verified",
+            "aggregate": "verified",
+            "payload": "verified-full"
+          }
+        ],
+        "overlays": [],
+        "defects": [],
+        "limitations": [],
+        "fullPayloadTotals": {
+          "files": 1019,
+          "bytes": 1188116660
+        },
+        "limits": [
+          "Payload hashing was limited to the one explicitly selected collection and its registered selector rows.",
+          "No publication, restoration, movement, quarantine, or deletion is available in this command."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:restore -- --collection phase10-oracle-modes-runs@2026-12-01 --to out/restores/phase10-oracle-modes-runs-2026-12-01-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-02T00:30:50.300Z",
+      "finishedAt": "2026-12-02T00:31:11.660Z",
+      "exitCode": 0,
+      "stdoutSha256": "92205ca7fb3921afd2d071f2a9964cad5a839440e15cea1eaf51fba3d847ec8a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "restore",
+        "ok": true,
+        "collection": "phase10-oracle-modes-runs@2026-12-01",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 1019,
+        "totalBytes": 1188116660,
+        "treeSha256": "7ff5df132c302f901780e11fc7a7a03fc5ab8389048ffeeb4fe0983804a0bcbb",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:verify-restored -- --collection phase10-oracle-modes-runs@2026-12-01 --from out/restores/phase10-oracle-modes-runs-2026-12-01-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-02T00:31:21.271Z",
+      "finishedAt": "2026-12-02T00:31:23.153Z",
+      "exitCode": 0,
+      "stdoutSha256": "3e126b206680d9181205a3f510745b7a2b2a8c1d68cb8131d1f543d47f096f02",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "verify",
+        "ok": true,
+        "collection": "phase10-oracle-modes-runs@2026-12-01",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 1019,
+        "totalBytes": 1188116660,
+        "treeSha256": "7ff5df132c302f901780e11fc7a7a03fc5ab8389048ffeeb4fe0983804a0bcbb",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    }
+  ]
+}

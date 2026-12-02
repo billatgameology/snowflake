@@ -1,0 +1,19 @@
+{
+  "format": "snowflake-nas-restore-receipt-v1",
+  "transactionId": "phase10-axisymmetric-runs-20261201-restore",
+  "identity": "phase10-axisymmetric-runs@2026-12-01",
+  "locator": "collections/phase10-axisymmetric-runs/2026-12-01/payload",
+  "publicationTransactionId": "phase10-axisymmetric-runs-20261201-publish",
+  "publicationReceiptPath": "_control/receipts/publication/phase10-axisymmetric-runs/2026-12-01/phase10-axisymmetric-runs-20261201-publish.json",
+  "publicationReceiptSha256": "07c5a9620b2e35591be23542f0a15bc1539afa03bf736ad9414b39d3a6cd6e79",
+  "restored": {
+    "fileCount": 773,
+    "totalBytes": 720682558,
+    "treeSha256": "30381b70b1f46a4f820490977fa236de76015daa70dd1cc9aa3899f0c74f3bf8"
+  },
+  "verifiedAt": "2026-12-02T00:33:27.621Z",
+  "limits": [
+    "The receipt binds exact restored bytes but omits the host destination and all private filenames.",
+    "Claim-specific verifier adapters and tracked catalogue registration are outside this fixture core."
+  ]
+}

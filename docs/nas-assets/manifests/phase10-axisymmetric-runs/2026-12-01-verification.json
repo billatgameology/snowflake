@@ -1,0 +1,148 @@
+{
+  "identity": "phase10-axisymmetric-runs@2026-12-01",
+  "verifiedAt": "2026-12-02T00:33:37.284Z",
+  "payload": {
+    "fileCount": 773,
+    "totalBytes": 720682558,
+    "treeSha256": "30381b70b1f46a4f820490977fa236de76015daa70dd1cc9aa3899f0c74f3bf8"
+  },
+  "parts": {
+    "v1v3": {
+      "root": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-axisymmetric",
+      "ranAt": "e0af620",
+      "fileCount": 112,
+      "totalBytes": 57267438
+    },
+    "v1b": {
+      "root": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-axisymmetric-v1b",
+      "ranAt": "6c2ad4f",
+      "fileCount": 141,
+      "totalBytes": 85349391
+    },
+    "v4": {
+      "root": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-detached-runs\\out\\phase10-axisymmetric-v4",
+      "ranAt": "f6842e5",
+      "fileCount": 190,
+      "totalBytes": 266500658
+    },
+    "v5": {
+      "root": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-axisymmetric-v5",
+      "ranAt": "2ea9558 (probe runs 1fa4b6b)",
+      "fileCount": 330,
+      "totalBytes": 311565071
+    }
+  },
+  "completeness": {
+    "named": 193,
+    "namedPresent": 193,
+    "missing": 0,
+    "unnamedCounts": {
+      "sameBytesAsANamedFile": 196,
+      "sameBytesAsATrackedEvidenceFile": 187,
+      "other": 197
+    }
+  },
+  "excluded": "the development runs in out/phase10-axisymmetric-dev*/ of the task worktree; they stay there for its later closeout",
+  "publicationReceiptPath": "_control/receipts/publication/phase10-axisymmetric-runs/2026-12-01/phase10-axisymmetric-runs-20261201-publish.json",
+  "publicationReceiptSha256": "07c5a9620b2e35591be23542f0a15bc1539afa03bf736ad9414b39d3a6cd6e79",
+  "restoreReceiptPath": "_control/receipts/restore/phase10-axisymmetric-runs/2026-12-01/phase10-axisymmetric-runs-20261201-restore.json",
+  "restoreReceiptSha256": "2c729f746c5a3e9bb828b401ad92e8d4bbdc449d252fab9338a585ebd900aa5f",
+  "freshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-axisymmetric-runs-2026-12-01",
+  "manifest": {
+    "path": "docs/nas-assets/manifests/phase10-axisymmetric-runs/2026-12-01.json",
+    "bytes": 176966,
+    "sha256": "4177fbbb0a9998edfe6e0c06522a140d271e6782852afd925b19211d0b5f925e"
+  },
+  "allPayloadFilesRestored": true,
+  "originalsRetained": true,
+  "pruningAuthorized": false,
+  "cliFreshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-axisymmetric-runs-2026-12-01-cli",
+  "existingCliChecks": [
+    {
+      "command": "npm.cmd run assets:verify -- --collection phase10-axisymmetric-runs@2026-12-01 --full",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-02T00:33:52.480Z",
+      "finishedAt": "2026-12-02T00:34:01.937Z",
+      "exitCode": 0,
+      "stdoutSha256": "63795cf7dbf7218e04f7c8b9cb264047710ff34fbdfd78e98bbeb23a14e98219",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-assets-readonly-report-v1",
+        "command": "verify",
+        "ok": true,
+        "scope": "explicit-single-collection-full-hash",
+        "mount": "attached",
+        "collections": [
+          {
+            "identity": "phase10-axisymmetric-runs@2026-12-01",
+            "state": "active",
+            "manifest": "verified",
+            "aggregate": "verified",
+            "payload": "verified-full"
+          }
+        ],
+        "overlays": [],
+        "defects": [],
+        "limitations": [],
+        "fullPayloadTotals": {
+          "files": 773,
+          "bytes": 720682558
+        },
+        "limits": [
+          "Payload hashing was limited to the one explicitly selected collection and its registered selector rows.",
+          "No publication, restoration, movement, quarantine, or deletion is available in this command."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:restore -- --collection phase10-axisymmetric-runs@2026-12-01 --to out/restores/phase10-axisymmetric-runs-2026-12-01-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-02T00:34:09.022Z",
+      "finishedAt": "2026-12-02T00:34:22.131Z",
+      "exitCode": 0,
+      "stdoutSha256": "d929231b54c98d268c8799e48385e539c81c36cc402b7b3616e9829814820544",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "restore",
+        "ok": true,
+        "collection": "phase10-axisymmetric-runs@2026-12-01",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 773,
+        "totalBytes": 720682558,
+        "treeSha256": "30381b70b1f46a4f820490977fa236de76015daa70dd1cc9aa3899f0c74f3bf8",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:verify-restored -- --collection phase10-axisymmetric-runs@2026-12-01 --from out/restores/phase10-axisymmetric-runs-2026-12-01-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-02T00:34:28.007Z",
+      "finishedAt": "2026-12-02T00:34:29.443Z",
+      "exitCode": 0,
+      "stdoutSha256": "e8b62c986c094330c96ff20a5c316f037a18ab772724b902b39db3af169ae9ed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "verify",
+        "ok": true,
+        "collection": "phase10-axisymmetric-runs@2026-12-01",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 773,
+        "totalBytes": 720682558,
+        "treeSha256": "30381b70b1f46a4f820490977fa236de76015daa70dd1cc9aa3899f0c74f3bf8",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    }
+  ]
+}

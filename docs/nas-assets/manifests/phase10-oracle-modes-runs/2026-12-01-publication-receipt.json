@@ -1,0 +1,26 @@
+{
+  "format": "snowflake-nas-publication-receipt-v1",
+  "transactionId": "phase10-oracle-modes-runs-20261201-publish",
+  "identity": "phase10-oracle-modes-runs@2026-12-01",
+  "locator": "collections/phase10-oracle-modes-runs/2026-12-01/payload",
+  "source": {
+    "fileCount": 1019,
+    "totalBytes": 1188116660,
+    "treeSha256": "7ff5df132c302f901780e11fc7a7a03fc5ab8389048ffeeb4fe0983804a0bcbb"
+  },
+  "staged": {
+    "fileCount": 1019,
+    "totalBytes": 1188116660,
+    "treeSha256": "7ff5df132c302f901780e11fc7a7a03fc5ab8389048ffeeb4fe0983804a0bcbb"
+  },
+  "final": {
+    "fileCount": 1019,
+    "totalBytes": 1188116660,
+    "treeSha256": "7ff5df132c302f901780e11fc7a7a03fc5ab8389048ffeeb4fe0983804a0bcbb"
+  },
+  "verifiedAt": "2026-12-02T00:29:09.703Z",
+  "limits": [
+    "This receipt contains aggregate digests only; private filenames and host paths are intentionally omitted.",
+    "Tracked catalogue registration and a committed Git binding are outside this fixture transaction core."
+  ]
+}

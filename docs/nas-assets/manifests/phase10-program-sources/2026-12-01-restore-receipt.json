@@ -1,0 +1,19 @@
+{
+  "format": "snowflake-nas-restore-receipt-v1",
+  "transactionId": "phase10-program-sources-20261201-restore",
+  "identity": "phase10-program-sources@2026-12-01",
+  "locator": "collections/phase10-program-sources/2026-12-01/payload",
+  "publicationTransactionId": "phase10-program-sources-20261201-publish",
+  "publicationReceiptPath": "_control/receipts/publication/phase10-program-sources/2026-12-01/phase10-program-sources-20261201-publish.json",
+  "publicationReceiptSha256": "b81276b0752cd1d35b50e15ad2a623126b7982c540e5251941721e0ca54cd898",
+  "restored": {
+    "fileCount": 8,
+    "totalBytes": 5643854,
+    "treeSha256": "9f02388d411321c797329e0a93a17aceaebd1f57072bf1f0062e324436931f2d"
+  },
+  "verifiedAt": "2026-12-02T00:35:10.594Z",
+  "limits": [
+    "The receipt binds exact restored bytes but omits the host destination and all private filenames.",
+    "Claim-specific verifier adapters and tracked catalogue registration are outside this fixture core."
+  ]
+}

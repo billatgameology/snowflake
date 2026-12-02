@@ -1,0 +1,121 @@
+{
+  "identity": "phase10-program-sources@2026-12-01",
+  "verifiedAt": "2026-12-02T00:35:17.270Z",
+  "payload": {
+    "fileCount": 8,
+    "totalBytes": 5643854,
+    "treeSha256": "9f02388d411321c797329e0a93a17aceaebd1f57072bf1f0062e324436931f2d"
+  },
+  "sourceRoot": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\research",
+  "sourceRecords": [
+    "research/0807.2616v1.md",
+    "research/1509.08543v1.md",
+    "research/1801.08202v1.md",
+    "research/libbrecht-2013-174806.md",
+    "research/westbrook-2008.md"
+  ],
+  "excluded": "1910.06389v2.pdf: identical bytes (25611913 bytes, SHA-256 f6cd58ab841f841bcc310d2f722459122f7850cda9681ae0c7d1877bf21ef471) in research-private-freeze@2026-08-11",
+  "publicationReceiptPath": "_control/receipts/publication/phase10-program-sources/2026-12-01/phase10-program-sources-20261201-publish.json",
+  "publicationReceiptSha256": "b81276b0752cd1d35b50e15ad2a623126b7982c540e5251941721e0ca54cd898",
+  "restoreReceiptPath": "_control/receipts/restore/phase10-program-sources/2026-12-01/phase10-program-sources-20261201-restore.json",
+  "restoreReceiptSha256": "854d20feb93fcdab9e039cf8e24af3039f21065d30ba715d02f693bae25a903f",
+  "freshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-program-sources-2026-12-01",
+  "manifest": {
+    "storage": "nas-private",
+    "path": "collections/phase10-program-sources/2026-12-01/manifest.private.jsonl",
+    "bytes": 2044,
+    "sha256": "a1d8cc693861ac96d10fd1983c93c02876f5a8c8101e4b8f0a107dd29eb8fd45"
+  },
+  "allPayloadFilesRestored": true,
+  "originalsRetained": true,
+  "pruningAuthorized": false,
+  "cliFreshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-program-sources-2026-12-01-cli",
+  "existingCliChecks": [
+    {
+      "command": "npm.cmd run assets:verify -- --collection phase10-program-sources@2026-12-01 --full",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-02T00:35:39.192Z",
+      "finishedAt": "2026-12-02T00:35:39.725Z",
+      "exitCode": 0,
+      "stdoutSha256": "eadc76c2c88e4eaf0ccaef5c6722a4ada382453a9745de6ea3341af184509219",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-assets-readonly-report-v1",
+        "command": "verify",
+        "ok": true,
+        "scope": "explicit-single-collection-full-hash",
+        "mount": "attached",
+        "collections": [
+          {
+            "identity": "phase10-program-sources@2026-12-01",
+            "state": "active",
+            "manifest": "verified",
+            "aggregate": "verified",
+            "payload": "verified-full"
+          }
+        ],
+        "overlays": [],
+        "defects": [],
+        "limitations": [],
+        "fullPayloadTotals": {
+          "files": 8,
+          "bytes": 5643854
+        },
+        "limits": [
+          "Payload hashing was limited to the one explicitly selected collection and its registered selector rows.",
+          "No publication, restoration, movement, quarantine, or deletion is available in this command."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:restore -- --collection phase10-program-sources@2026-12-01 --to out/restores/phase10-program-sources-2026-12-01-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-02T00:35:46.656Z",
+      "finishedAt": "2026-12-02T00:35:47.233Z",
+      "exitCode": 0,
+      "stdoutSha256": "e1c0647697aa6e70dcad5f2f198652c10feb6ac0af80079156bb27bdd0bd80b6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "restore",
+        "ok": true,
+        "collection": "phase10-program-sources@2026-12-01",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 8,
+        "totalBytes": 5643854,
+        "treeSha256": "9f02388d411321c797329e0a93a17aceaebd1f57072bf1f0062e324436931f2d",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:verify-restored -- --collection phase10-program-sources@2026-12-01 --from out/restores/phase10-program-sources-2026-12-01-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-02T00:35:53.582Z",
+      "finishedAt": "2026-12-02T00:35:54.057Z",
+      "exitCode": 0,
+      "stdoutSha256": "603e50a4f705d8947f7b94df445ce2c00ec9df3f88d7e713459b7802d794f56d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "verify",
+        "ok": true,
+        "collection": "phase10-program-sources@2026-12-01",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 8,
+        "totalBytes": 5643854,
+        "treeSha256": "9f02388d411321c797329e0a93a17aceaebd1f57072bf1f0062e324436931f2d",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    }
+  ]
+}
