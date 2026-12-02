@@ -1995,7 +1995,12 @@ Traps for whoever implements it (Rule 2):
       inherited (Plan changes, V4 run). No code or run of this question touches the 3D oracle.
       Decision 0063 says the finding bears on the oracle; a rule that converges reaches the oracle
       only through a new decision record. Check: protocol committed before any code; each
-      candidate read by G5 on 2027-01-15.
+      candidate read by G5 on 2027-01-15. Status 2026-12-01: the
+      [January design note](#january-design-note-2026-12-01-before-any-january-code) is written,
+      below the V5 protocol: two candidates, `all-top` (every run a top terrace) and `slope` (the
+      monograph's facet-vicinal rule over a tilt window of 0.4 µm), with V4's three arms rerun as
+      controls on V4's case, grids and test. Next: the scratch probe of `all-top` at 0.4 to 0.1 µm,
+      then the protocol (Plan changes).
 
 #### WP4 design note (2026-11-29, session 1)
 
@@ -2534,6 +2539,48 @@ npm.cmd test
 ```
 
 Lines 2 to 4 run as three processes. Lines 5 to 8 then run as four; lines 9 to 11 start once lines 6 to 8 have ended, and line 12 once line 5 has. `rows` never overwrites a finished file, and rows and table are separate steps, so no step supplies both sides of its own comparison (Rule 9). The table reads exactly the 42 registered ids, each once, below `--oracle` and `--in`, records each consumed record's sha256, and reads the probe's side from the committed probe records.
+
+#### January design note (2026-12-01, before any January code)
+
+Keys: P, this plan as committed at `d45f734` (its line numbers there; later insertions shift them); E, `evidence/phase10-axisymmetric-v4/README.md` (T, its `table.json`); NC, `solver-axi/test/negative-controls.test.ts`; [P15], `research/1509.08543v1.md` by line (:n); [M], `research/1910.06389v2.pdf`, PDF pages. *Design* marks this plan's choices; "computed" is this note's arithmetic; reasoning is untested. Numerics and development evidence: no physical or validation claim.
+
+**What V4 found, and the question.** Under `top-terrace`, hollow depth `D` differs by 18.69% between 0.1 and 0.05 µm at 8 s; `L` and `R0` pass (E:35-37). Neither growth converges: `L - 4 µm` pairs 12.59, 14.08, 11.38% (E:74), `H0 - 4 µm` -9.65, -13.10, -14.12% (T; computed); the rim's height carries 78% of `D`'s last increment (E:82-84; computed). The rim top stays a few cells wide (E:104); its outer cell's surface value rises with each halving (E:105, 113-124), associated with the first failure mode (P:2070-2071). `uniform-facet` passes at 8 s only, differing from the rule in three ways (E:77, 86-90). The question is which rule for stepped surfaces converges, in `solver-axi` (P:1985-1998). Sent with it: `top-terrace` as control, every run a top terrace, a stated physical reach and the monograph's untried facet-vicinal rule (P:2303).
+
+**Candidate 1, `all-top`**: every run a top terrace. Basal- and prism-facing cells take core's M1 law for their facet (sigma0 0.0987% basal, 0.4155% prism at -5 C; E's `probe/constants.log`) with `F = 1`; kink and concave cells take one with the window `F`. No new parameter: control 1's classifier (NC:73-76), [P15]'s rule at `A_SD = 0` (:44-48). *Might converge* (reasoning): no whole run changes law on one cell (P:2071-2072), and floors keep their facet law. *Can fail*: kinks still take one, so the corner cell's completion still starts each layer, leaving `L - 4 µm` near `v4t`'s (reasoning); the rim's inner wall, at one under the rule, takes the prism law, 0.016 to 0.063 at s 0.10 to 0.15% (computed), and may grow one-cell rims (P:2076-2080).
+
+*Physical reach.* At the source-current `x_s`, about 10 nm (:146-149, 219; [M] p.213), [P15]'s boost `exp(-d/x_s)` (:43) adds at most 0.0067 next to a rising step at 0.05 µm (computed), so with `F = 1` on runs (*design*) `all-top`'s rows read it within that bound. Dropped by name: 5 µm, whose step velocities may have met a lower supersaturation ([M] p.232); unsourced 0.4 to 1 µm; and the reach in cells, `x_s/a` ([M] p.212), 10.8 to 1.35 µm on V4's grids (computed), whose grid limit is `all-top`.
+
+**Candidate 2, `slope`**, the facet-vicinal rule ([M] pp.196-198). Basal- and prism-facing cells take `alphaHK = 1 - (1 - alphaHK_facet(s))(1 - g(t))` ([P15] :46-48) with the window `F`, as in `v4u`; kink and concave cells take one. `t` is the least-squares tilt of the fill-corrected surface (P:2344, 2347) over the face's cells within `R_w`, stopping at convex edges; `g(t) = (x_s t/a) tanh(a/(x_s t))`, the textbook Burton-Cabrera-Frank terrace mean with only the rising step capturing ([P15]'s Ehrlich-Schwoebel assumption, :38-40). `x_s` 10 nm on both facets; `a` 0.37 nm basal, 0.39 nm prism ([M] p.54); `R_w` 0.4 µm, numerical, 4 and 8 cells on the finest grids, non-transferable (Rule 11). *Might converge* (reasoning): a layer starts where the surface near an edge tilts past about `a/x_s` (0.037) over `R_w`, a test in metres, not one cell's completion; elsewhere cells grow by their own laws, as in `v4u`, whose `L - 4 µm` pair was 0.73% while its rim corner's `s exp(-sigma0/s)` moved -6.76% (computed). *Can fail*: `g` is 0.5 at `t` 0.019 and at least 0.94 at a centred one-cell step (computed), so the facet law may barely act; the limit may depend on `R_w`; its start-body corner still moves 5.3 and 3.5% to 0.025 µm (E's `challenge/numerics/start-corner-isolate.log`:3-5). `g` holds within each event step, so V1b's convexity argument should carry (P:2326; reasoning).
+
+**Not proposed.** Moving top-terrace uptake along a run (the design note moves no mass, P:2047, 2087); `top-terrace` on `v4u`'s closure and `v4u` with kinks at one (basal law on prism faces, not -5 C physics); tilt over a fixed baseline without fills (`g` 0.89 or more at every resolvable tilt, computed).
+
+**Controls.** `v4t` (18.69%), `v4u` (3.47%) and `v4k` (`constant` 0.1, the control on `L`, `R0` and their growth; E:39-41), rerun at January's commit, field digests equal to V4's (check 11's pattern), 1.37 core-hours (computed, E:236-239).
+
+**Case, grids and test.** V4's, unchanged (P:2312-2314, 2333, 2364-2365): one yardstick with the controls. No 0.025 µm grid: at the last halving's 12.75 to 16.06 times (E:236-239), 6.7 to 8.4 hours a row (both computed), past the one-hour rule (P:2412). No second temperature until a candidate passes.
+
+**First probe** (scratch). `all-top` at 0.4, 0.2 and 0.1 µm to 8 s with control 1's classifier, about 163 s (E:239). Checks 3 and 12 fail there by construction (E:173-174); read `D > 0`, stepped cells, rim width in µm and the 0.2 to 0.1 µm pairs of `D`, `L - 4 µm` and `H0 - 4 µm` against `v4t`'s 25.00, 14.08, -13.10% and `v4u`'s 4.60, 0.77, -4.06% (E:76-77; computed). Near `v4u`'s, the top-terrace test carries the failure in this solver; near `v4t`'s, it does not. A scratch `slope` follows; both set forecasts, not the build order (`all-top` first). Candidates' 0.05 µm rows stay held out until registration, as in V4 (P:3260).
+
+**Not covered.** Curvature, facet-width dependence, surface mass transport and heat (P:2087-2088); a second temperature or far field; the 3D oracle (P:1995-1997). A converged rule is a numerical finding for G6 (P:3523-3525).
+
+
+**For the protocol** (written before any run; the protocol itself is not yet registered)
+
+1. *Rows.* `all-top` and `slope` at 0.4, 0.2, 0.1 and 0.05 µm to 8 s with the 4 s readout, the 0.05 µm rows held out; the twelve control rows; each row's time projected from the probes against the one-hour rule, with V4's commands, concurrency and load check as the pattern (P:2410-2412).
+2. *Conditional rows, named now.* Judge 1's numerical floor arm, `all-top` plus `exp(-d/0.8 µm)` near rising steps, runs only if a candidate passes `L - 4 µm` but fails `D` with `H0 - 4 µm` pairs of 5% or more; a second `R_w` runs only after `slope` passes. Otherwise G5 drops each by name (P:3520-3522).
+3. *Text to pin.* The tilt estimator (window membership and weights, the convex-edge stop, basal-down and prism-in faces), `F` per class, and the arm names in `kinetics.ts`'s validation (46-119). Neither candidate's law reads run ends, so the basal-down open point (P:3459-3463) is moot for both; the floor arm reads them and must say how.
+4. *Readings.* `L - 4 µm`, `R0 - 2 µm` and `H0 - 4 µm` pairs, a pass with any at 5% or more reading "passes V4's test, growth not converged"; facet-law cells (`g` under 0.1 on `slope`), with none, or `D <= 0`, reading "not exercised"; rim width in µm; one-cell features; law switches; the 4 s pairs, and how a pass at 8 s only reads (`v4u`'s case, E:86-88).
+5. *Checks.* V4's set, with the harness's own copy of each new law (classifier, tilt estimator, closure) for checks 3, 7 and 12 and a start check for check 5; check 8; check 13 with each arm's margin; check 11 extended to V4's twelve rows; the `solver-axi` suite floor from 10 to 11 if a test file is added (`runner/test/suite-integrity.test.ts:31`); exact `npm test`; Rule 7 names (`alphaHK`).
+6. *Negative controls*, by module replacement on a stepped row, each void at zero changed cells (E:169-178): `all-top` with the top-terrace test restored; `slope` with heights read without fills, and with the no-barrier `g`. Each must fail check 3 or check 12's counterpart.
+7. *Forecasts*, from the probes and before any code: per candidate, the 0.1 to 0.05 µm pairs of `D`, `L - 4 µm` and `H0 - 4 µm`, the rim width at 0.05 µm, and the cost.
+
+**Disagreements between the two judges, with the resolution the author accepted**
+
+1. *Second candidate.* Judge 1: `top-terrace` plus a transport kernel at 0.8 µm, with `slope` registered but not run. Judge 2: `slope` at 10 nm and `R_w` 0.4 µm, with transport scored lowest. Resolution: `slope`. The plan sent the facet-vicinal rule here (P:2303) and invited slope rules (P:1993-1994); transport needs the design note's no-mass rule changed (P:2047, 2087) and a reach 40 to 80 times the source-current `x_s`; and `slope` keeps `v4u`'s cell-local structure. Judge 1's objection, that a saturated `g` may leave the facet law untested, becomes the facet-law-cell reading. If both probes read like `v4t`, transport goes to the maker before any code.
+2. *Physical reach.* Judge 1: step capture at 0.8 µm, run on a named outcome. Judge 2: at 10 nm it is `all-top`, so drop the other settings. Resolution: Judge 2's for the physical reach (at most 0.0067 apart, computed); Judge 1's arm stays as a named numerical floor arm under Judge 1's own condition (protocol item 2).
+3. *Deciding measures.* Judge 2: add `L - 4 µm` and `R0 - 2 µm` to the verdict. Judge 1: V4's test decides, and a pass with a growth pair of 5% or more is labelled. Resolution: Judge 1's, which keeps one yardstick with the committed controls while the label bars an unqualified "converged". No control's reading changes either way (`v4u` 0.73% and -0.51%, `v4k` 1.03% and 0.06%; computed).
+4. *Controls.* Judge 1: reuse the committed rows, rerunning 0.4 to 0.1 µm (372 s) only if shared code changes. Judge 2: rerun all at January's commit (1.37 core-hours). Resolution: Judge 2's. Both builds change files every control path runs through (`kinetics.ts`, `growth.ts`), and `v4k`'s control clause reads its 0.05 µm row.
+5. *Finest rows.* Judge 2 adds `all-top`'s 0.05 µm row before registering if it reads like `v4u`; Judge 1 leaves the timing open. Resolution: held out until registration, as in V4 (P:3260), so the verdict and its forecasts stay out of sample.
+6. *The control crystal with no stepped run* (NC:605-608). Judge 2, with the physics and numerics designs, reads a risk that `D` goes unread; Judge 1 notes that a one-cell staircase is all kink cells (`solver-axi/src/terrace.ts:124`), so it does not imply `D <= 0`. Resolution: Judge 1's reading; `D > 0` and the stepped-cell count are registered separately, with `D <= 0` read as "not exercised".
 
 ### WP5 — Resolved science on the axisymmetric solver (Dec 28 to Jan 22)
 
@@ -3594,6 +3641,31 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     rerun of one row, which the review names as a way to measure that bias, is outside the
     registered protocol and was not run. No finding needed a code change or a rerun, so the
     suite receipts at `8aa9d7a` and `3759550` stand.
+- **2026-12-01, the program's run outputs and sources preserved on the NAS (the agent's).** Under
+  [the preservation plan](phase10-program-preservation-dec01.md), registered at `4b8a2b8` before
+  any placement, `phase10-oracle-modes-runs`, `phase10-axisymmetric-runs` and
+  `phase10-program-sources`, all `@2026-12-01`, are published, freshly restored twice, verified in
+  full and bound active (`d45f734`); exact `npm.cmd test` passed there (`8bbd06e`). WP3's item 9
+  collection is the first; the second holds every V1 to V5 field and events file the committed
+  row records name; the third holds the downloaded papers not already on the NAS, private. The
+  detached worktree's useful output is therefore preserved, and byte-identical staged copies sit
+  in this worktree's `out/nas-save-*`. Removing that worktree deletes its originals, a local prune
+  under Rule 15, so it is kept until the maker decides (Open questions); its purpose, WP3's and
+  V4's runs, is complete.
+- **2026-12-01, January's design note (the agent's).** One workflow on Claude Opus 5.5 wrote it
+  from V4's records, the sources and the `solver-axi` code, read-only: three readers (V4's
+  evidence; the stepped-surface sources, the monograph read from its PDF; the code), three
+  designers (physics-first, numerics-first, isolation-first), two judges scoring every candidate
+  (convergence and test; grounding, cost and risk) and one synthesis. Nothing was run. The author,
+  the main session on the same model, accepted the synthesis and its resolutions of the judges'
+  six disagreements, spot-checked its arithmetic (the 0.0067 reach bound, the 10.8 to 1.35 µm
+  cell reach, the 1.37 core-hour control rerun) and placed the note below the V5 protocol. Its
+  physical reach follows the source-current surface diffusion length of about 10 nm: the 2015
+  paper's reanalysis value, the monograph's, and arXiv 1509.06609's on basal ice at -8.4 C, as
+  [the 2015 paper's record](../../research/1509.08543v1.md) lists them, with the dropped 5 µm
+  value; Rule 12's check for the protocol's freeze is still owed. Next: the scratch probe of
+  `all-top` at 0.4 to 0.1 µm, then the protocol, registered with forecasts before any January
+  code, by 2026-12-18.
 
 ## Open questions
 
@@ -3665,6 +3737,13 @@ For the maker:
   closed unless you open it. The agent recommends leaving it closed: January's one question runs
   in `solver-axi`, and WP8's warm pair needs decision 0059's width option, which the balance
   policy refuses.
+- The detached worktree `.claude/worktrees/phase10-detached-runs` (2026-12-01): its useful output,
+  WP3's runs and V4's rows, is on the NAS (restored twice and verified) and staged byte for byte
+  in this worktree's `out/nas-save-*`. Removing it deletes its original copies, a local prune that
+  Rule 15 makes your decision; the rest of it is a clean checkout at `3759550`, rebuildable
+  `node_modules/` and declared-scratch inputs. Remove it now, or keep it until the program's final
+  closeout? The agent recommends removing it now, after an exact-target check that every file it
+  deletes has a byte-identical copy in the staging; nothing else depends on it.
 - Readings you may overrule, each with the numbers an overrule would read on its results page:
   V4's forecast counting (growth solves only; F39, F40, F44 and F45), and V5's "matched
   cross-check" for case C only, with its marked case, compactness bound and denominator. None
