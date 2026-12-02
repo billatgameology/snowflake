@@ -4114,6 +4114,255 @@
       },
       "supersedes": [],
       "unresolved": []
+    },
+    {
+      "assetId": "phase10-oracle-modes-runs",
+      "version": "2026-12-01",
+      "state": "provisional",
+      "ownerWorkstream": "phase10-two-month-program-nov30",
+      "locator": "collections/phase10-oracle-modes-runs/2026-12-01/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/phase10-program-preservation-dec01.md",
+          "docs/plans/phase10-two-month-program-nov30.md"
+        ],
+        "claimRefs": [
+          "docs/plans/phase10-two-month-program-nov30.md"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/phase10-program-preservation-dec01.md",
+        "producerCommit": "3759550246868e8e6b67b4929b201b51799e9226",
+        "command": "node docs/nas-assets/manifests/phase10-oracle-modes-runs/2026-12-01-preserve.mjs prepare"
+      },
+      "reproducibility": {
+        "kind": "exact-recipe",
+        "record": "docs/plans/phase10-two-month-program-nov30.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection phase10-oracle-modes-runs@2026-12-01 --to out/restores/phase10-oracle-modes-runs-2026-12-01",
+        "verifyCommand": "npm run assets:verify-restored -- --collection phase10-oracle-modes-runs@2026-12-01 --from out/restores/phase10-oracle-modes-runs-2026-12-01",
+        "record": "docs/plans/phase10-program-preservation-dec01.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Pending stable-source inventory, publication and fresh restore.",
+          "WP3 evidence-run outputs at 3759550 (stage 1 at f6842e5) except inputs/, which holds exact copies of members of two immutable collections."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "Publication and fresh-stage recovery pending; originals retained."
+      ]
+    },
+    {
+      "assetId": "phase10-axisymmetric-runs",
+      "version": "2026-12-01",
+      "state": "provisional",
+      "ownerWorkstream": "phase10-two-month-program-nov30",
+      "locator": "collections/phase10-axisymmetric-runs/2026-12-01/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/phase10-program-preservation-dec01.md",
+          "docs/plans/phase10-two-month-program-nov30.md"
+        ],
+        "claimRefs": [
+          "evidence/phase10-axisymmetric-v1/README.md",
+          "evidence/phase10-axisymmetric-v1b/README.md",
+          "evidence/phase10-axisymmetric-v4/README.md",
+          "evidence/phase10-axisymmetric-v5/README.md"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/phase10-program-preservation-dec01.md",
+        "producerCommit": null,
+        "command": "node docs/nas-assets/manifests/phase10-axisymmetric-runs/2026-12-01-preserve.mjs prepare"
+      },
+      "reproducibility": {
+        "kind": "exact-recipe",
+        "record": "docs/plans/phase10-two-month-program-nov30.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection phase10-axisymmetric-runs@2026-12-01 --to out/restores/phase10-axisymmetric-runs-2026-12-01",
+        "verifyCommand": "npm run assets:verify-restored -- --collection phase10-axisymmetric-runs@2026-12-01 --from out/restores/phase10-axisymmetric-runs-2026-12-01",
+        "record": "docs/plans/phase10-program-preservation-dec01.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Pending stable-source inventory, publication and fresh restore.",
+          "WP4 evidence-run outputs: V1-V3 rows at e0af620, V1b at 6c2ad4f, V4 at f6842e5, V5 at 2ea9558 (code 8a27652), V5 probe runs at 1fa4b6b."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "Publication and fresh-stage recovery pending; originals retained."
+      ]
+    },
+    {
+      "assetId": "phase10-program-sources",
+      "version": "2026-12-01",
+      "state": "provisional",
+      "ownerWorkstream": "phase10-two-month-program-nov30",
+      "locator": "collections/phase10-program-sources/2026-12-01/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "private-source",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "restricted-third-party",
+        "redistribution": "restricted"
+      },
+      "privacy": "private",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "maker-approved-delete-only",
+        "garbageCollection": {
+          "policy": "plan-only",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": null,
+      "provenance": {
+        "record": "docs/plans/phase10-program-preservation-dec01.md",
+        "producerCommit": null,
+        "command": "node docs/nas-assets/manifests/phase10-program-sources/2026-12-01-preserve.mjs prepare"
+      },
+      "reproducibility": {
+        "kind": "source-origin",
+        "record": "docs/plans/phase10-program-preservation-dec01.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection phase10-program-sources@2026-12-01 --to out/restores/phase10-program-sources-2026-12-01",
+        "verifyCommand": "npm run assets:verify-restored -- --collection phase10-program-sources@2026-12-01 --from out/restores/phase10-program-sources-2026-12-01",
+        "record": "docs/plans/phase10-program-preservation-dec01.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Pending stable-source inventory, publication, private owner manifest and fresh restore."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "Publication, private owner manifest and fresh-stage recovery pending; originals retained."
+      ]
     }
   ],
   "overlays": [

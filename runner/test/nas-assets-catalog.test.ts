@@ -197,6 +197,10 @@ describe("tracked NAS asset catalogue", () => {
       "hil-onset-followup@2026-11-13": ["active", 4, 240_789_173],
       "hil-transfer@2026-11-22": ["active", 8, 3_305_372_868],
       "hil-front-forecast@2026-11-26": ["active", 8, 195_162_421],
+      // Registered 2026-12-01 before placement (docs/plans/phase10-program-preservation-dec01.md).
+      "phase10-oracle-modes-runs@2026-12-01": ["provisional", 0, 0],
+      "phase10-axisymmetric-runs@2026-12-01": ["provisional", 0, 0],
+      "phase10-program-sources@2026-12-01": ["provisional", 0, 0],
     } as const;
 
     expect(Object.fromEntries(CATALOG.collections.map((collection) => [
