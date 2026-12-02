@@ -20,7 +20,9 @@ numbers an outside scientist can check:
    histories in the Phase 8B corpus (a fitted arm, where one appears, is a labelled descriptive
    baseline and is reported separately);
 3. the range of supersaturation over which a hollow survives a step down, on a grid that resolves
-   the kinetic length, against a control grown at the lower value throughout.
+   the kinetic length, against a control grown at the lower value throughout. *Dropped at G4 on
+   2026-12-01 with WP5b:* hollow depth under the design note's rule did not converge (V4), so
+   January asks which rule for stepped surfaces converges instead (Plan changes).
 
 Three recorded facts motivate it. Phase 9 checked the permanent operators against all 51
 selections and authorized zero solver runs and zero scores, because `LibbrechtKinetics` lacked the
@@ -36,7 +38,9 @@ coarse width-3 against width-4 split between survival and loss did not carry acr
 halving the timestep preserved the endpoint class in all 72 pairs
 ([review, November 26](phase10-review-nov26.md)).
 Each is a property of the instrument, so December changes the instrument and runs the WP2 sphere
-comparison, and January asks the resolved-geometry science questions. Once this lands, every later 3D result carries a stated numerical error, the
+comparison, and January asks the resolved-geometry science questions. (G4 narrowed January on
+2026-12-01 to one question about the instrument, which rule for stepped surfaces converges; Plan
+changes.) Once this lands, every later 3D result carries a stated numerical error, the
 project has its first scores of the published attachment kinetics against measured growth
 histories (Phase 9 scored bulk-transfer rules on six of them and ran no solver), and the warm
 history lead is stated as a quantity a laboratory could test.
@@ -57,8 +61,8 @@ silently.
 | G1 | 2026-12-04 | Equal-history MSE of the M1 kinetic sphere on the six registered levitation histories | No threshold; this measures the model. Both facet scores are read. From 20 to 50 the cold regime becomes a named lead. Under 5 the forecast below is wrong and the Phase 9 reading of this family is revised. At 87 or above, check the comparator before concluding anything. **Reported 2026-11-29: 43.61 and 29.55; the cold regime is a named lead** ([results page](../../evidence/phase10-kinetic-sphere-v1/README.md)). |
 | G2 | 2026-12-11 | Relative error of the 3D oracle's total vapor flux in K1–K4 | Pass at 5% at the marked resolutions of the diffusion-limited cases (K1 at 12 cells, K2 at 8 cells on the short axis, K3) and under 1% domain change in K4. Above 10% at a marked resolution, stop 3D science for a repair of at most one week. From 5% to 10%, no stop: the error is recorded and every later 3D result carries it. Read on both totals of the [WP1 protocol](#wp1-protocol-registered-2026-11-30-before-any-harness-code-or-solve); the verdict at each mark is the worse of the two. **Reported 2026-11-30: at the six marks the transport total is +4.3% to +8.2% and the growth total -31.6% to -18.2%; by the registered rule G2 reads stop for repair. The decision is the maker's** ([results page](../../evidence/phase10-known-answer-v1/README.md)). **Decided 2026-11-30 on the WP1b table: G2 does not pass.** Under `balance-hv-facet-v7` the six marks read +4.3% to +8.2% on its single total, so the band is recorded and nothing stops, and two K4 pairs change by more than one point. The maker took the reading as computed; every later 3D result carries its policy's recorded error, and WP8 stays closed ([results](../../evidence/phase10-known-answer-balance-v1/README.md); Plan changes). |
 | G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows; the ratio is the one decision 0065's test (ii) defines, total plain over total accelerated wall time | Field difference at most 1e-6 of the far-field value. The ratio opens nothing while G2 has not passed (test (ii)); with G2 passed, a ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. |
-| G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. |
-| G5 | 2027-01-15 | Each WP5 comparison | Fair and run with its score and grid error, or dropped by name. Unfinished comparisons are cut, not extended. 5d, which may run to Jan 22, is admitted or dropped by name at G5 and its score goes to G6. |
+| G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. **Reported 2026-12-01, early, from the four committed tables: V1–V3 are not all at their marks, V4 reads "not converged" and V5 is met.** V1 growing at 16 cells per radius reads +2.50% and +3.27% against 2%, while V2 and V3 are met and V1b is met at 32 cells ([V1–V3](../../evidence/phase10-axisymmetric-v1/README.md), [V1b](../../evidence/phase10-axisymmetric-v1b/README.md)). Hollow depth differs by 18.69% between 0.1 and 0.05 µm at 8 s, while `L`, `R0` and the control pass ([V4](../../evidence/phase10-axisymmetric-v4/README.md)). On marked case C v7 (-8 C) at 0.04375 µm, `solver-axi`'s `uniform-facet` arms grow 1.0242 and 1.0154 of the oracle's geometric mass growth ([V5](../../evidence/phase10-axisymmetric-v5/README.md)); V5 does not test the rule V4 found not to converge, "matched cross-check" is the agent's reading, and an overrule of the marked case could make V5 unmet (case A's basal arm reads 1.138). By the rule January narrows as WP4 states: WP5 and WP6 are dropped by name and January holds one question, which rule for stepped surfaces converges (Plan changes). K5, which was to report with G4, is decided at G3 (WP3 item 10 step 6). One non-author gate review found no blocker ([review](../../evidence/phase10-gate-g4/review.md)). |
+| G5 | 2027-01-15 | The stepped-surface question's candidate rules (re-targeted at G4 on 2026-12-01; it read each WP5 comparison before, Plan changes) | Each candidate rule the question's protocol registers is read "converged", "not converged" or "not read" by the converged test and thresholds that protocol registers, with its grid error, or dropped by name. Unfinished candidates are cut, not extended. A rule that converges is reported to G6 as a numerical finding, not a lead and not a physical identification. |
 | G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. |
 
 ## Approach
@@ -119,9 +123,9 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F7 | Accelerated relaxation needs 10 to 30 times fewer sweeps at N64 | 65% | WP3, G3 | open |
 | F8 | The axisymmetric solver passes V1–V3 at the stated marks | 85% | WP4 | **Miss**, 2026-12-01 V1–V3 table (G4 reads it on 2026-12-24): V1 growing at 16 cells reads +2.50% and +3.27% against 2%; V2 and V3 met ([results](../../evidence/phase10-axisymmetric-v1/README.md)) |
 | F9 | Hollow depth converges only at cells of 0.1 µm or smaller | 60% | WP4, G4 | **Miss**, 2026-12-01: hollow depth's pair from 0.1 to 0.05 µm at 8 s is 18.69% ([V4 results](../../evidence/phase10-axisymmetric-v4/README.md)) |
-| F10 | Faceted levitation runs land within 15% of the sphere bracket | 75% | WP5a | open |
-| F11 | A hollow deeper than its width survives a twofold step down in supersaturation | 60% | WP5b | open |
-| F12 | Neither M1 nor the no-dip set reproduces the onset of fast edge growth in the -15 C plates | 55% | WP5c | open |
+| F10 | Faceted levitation runs land within 15% of the sphere bracket | 75% | WP5a | **Not tested**: WP5 dropped by name at G4, 2026-12-01 |
+| F11 | A hollow deeper than its width survives a twofold step down in supersaturation | 60% | WP5b | **Not tested**: WP5 dropped by name at G4 |
+| F12 | Neither M1 nor the no-dip set reproduces the onset of fast edge growth in the -15 C plates | 55% | WP5c | **Not tested**: WP5 dropped by name at G4 |
 | F13 | The transport total of the radius-12 ball at `alphaHK` 1 is 3% to 8% above its reference | 70% | WP1, G2 | **Hit**: +7.0% |
 | F14 | For that ball the growth total is 0.65 to 0.90 of the transport total | 70% | WP1, G2 | **Miss**: 0.639 |
 | F15 | At `alphaHK` 0.01 the radius-12 ball's transport total is 20% to 45% high and its growth total 5% to 20% low | 70% | WP1 | **Hit**: +28.3% and -11.8% |
@@ -438,7 +442,8 @@ largest ratio of cell size to kinetic length that converges.
 - [ ] Commit the error table and one results page (K1–K4 by Dec 11; K5 with the G4 table on
       Dec 24). Check: page committed and pinned in `evidence/MANIFEST.json`. The K1–K4 table,
       rows, review and [results page](../../evidence/phase10-known-answer-v1/README.md) were committed on 2026-11-30;
-      this box closes with K5.
+      this box closes with K5. G4 was read early, on 2026-12-01, without K5, whose trigger is read
+      at G3 (Plan changes).
 
 #### WP1 protocol (registered 2026-11-30, before any harness code or solve)
 
@@ -1883,7 +1888,7 @@ Traps for whoever implements it (Rule 2):
 | Mixing modes silently | Charter Phase 10 clause | Decision 0063 item 5 | Records carry modes; tables refuse unnamed mixes |
 | Other work in this worktree | WP4 commits `solver-axi/` and `verification/axisymmetric/` work in this worktree | Rule 16 | WP3 commits stage named paths only; futureCheck 4 on a clean tree or in one recorded detached worktree (R-iv2) |
 
-### WP4 — Axisymmetric reference solver (Nov 30 to Dec 24; code needs 0063)
+### WP4 — Axisymmetric reference solver (Nov 30 to Dec 24, and January's question to Jan 15; code needs 0063)
 
 - [x] Read Libbrecht's cellular-automaton papers ("Quantitative Modeling of Faceted Ice Crystal
       Growth from Water Vapor Using Cellular Automata", 2013, and "Incorporating Surface Diffusion
@@ -1957,8 +1962,24 @@ Traps for whoever implements it (Rule 2):
       facet-and-step lattice rules. January then holds WP2's note, WP8 and one question: which rule
       for stepped surfaces converges, tried first in two dimensions. Done 2026-12-01: V4 did not
       converge with both finest grids below the kinetic length (`h/X0` 0.70 and 0.35), and the
-      finding is recorded on [V4's results page](../../evidence/phase10-axisymmetric-v4/README.md). G4 reads it on 2026-12-24.
-      January's plan is rewritten then; WP8 is already closed, since G2 did not pass.
+      finding is recorded on [V4's results page](../../evidence/phase10-axisymmetric-v4/README.md). G4 was to read it on
+      2026-12-24 and January's plan be rewritten then; G4 was reported early, on 2026-12-01, and
+      January's plan is rewritten below (Plan changes). WP8 is already closed, since G2 did not
+      pass.
+- [ ] January's question, from G4 (2026-12-01): which rule for stepped surfaces converges, tried
+      first in two dimensions, in `solver-axi`. Order: a design note from V4's finding and the
+      sources, then a protocol registered in this plan before any code (case, candidate rules,
+      grids, the converged test and its thresholds, controls, forecasts, commands), then the
+      build, the rows and one results page.
+      Candidates already sent here: the design note's `top-terrace` rule, which V4 found not to
+      converge, as the control; the arm a V4 challenger proposed to isolate the top-terrace test,
+      every run a top terrace; and a rule with a stated physical reach, which the V4 protocol moved
+      here. The design note may add others, among them rules whose step density follows the local
+      slope over a physical length rather than the cell. V4's open point on basal-down runs is
+      inherited (Plan changes, V4 run). No code or run of this question touches the 3D oracle.
+      Decision 0063 says the finding bears on the oracle; a rule that converges reaches the oracle
+      only through a new decision record. Check: protocol committed before any code; each
+      candidate read by G5 on 2027-01-15.
 
 #### WP4 design note (2026-11-29, session 1)
 
@@ -2500,6 +2521,11 @@ Lines 2 to 4 run as three processes. Lines 5 to 8 then run as four; lines 9 to 1
 
 ### WP5 — Resolved science on the axisymmetric solver (Dec 28 to Jan 22)
 
+**Dropped by name at G4, 2026-12-01.** V4 read "not converged", so, as the WP4 list and decision
+0063's Consequences state, the main January science does not happen: 5a to 5d below are dropped
+by name, F10 to F12 close as not tested, and G5 reads January's question instead (Plan changes).
+The text below is kept as registered.
+
 Each comparison starts with a one-page fairness check: does the solver represent what the
 experiment did. A comparison that fails is dropped by name, not approximated.
 
@@ -2518,6 +2544,9 @@ experiment did. A comparison that fails is dropped by name, not approximated.
 - [ ] 5d Needles at -5 C (Jan 11 to Jan 22), only if WP6 passes. Check: scores, or the named drop.
 
 ### WP6 — Latent heat in the axisymmetric solver (Dec 28 to Jan 10)
+
+**Dropped by name at G4, 2026-12-01,** with WP5: January holds only the WP4 list's one question,
+and WP6's first use was 5d's needles. The step below is kept as registered.
 
 - [ ] Temperature field in air with surface heating from growth; conduction into a substrate or
       along a needle as options. Check: a growing sphere with heat matches the exact resistance
@@ -3449,6 +3478,46 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   - *Owed.* The rows' events and field files (90,236,458 and 77,121,376 bytes) and the probe runs'
     files stay in `out/phase10-axisymmetric-v5/` until the worktree's NAS closeout (Rules 15 and
     16).
+- **2026-12-01, G4 reported early and January narrowed (the agent's).**
+  - *Why early.* All four tables G4 reads are committed (V1–V3, V1b, V4 and V5), as G1 and G2
+    were reported before their dates. Reading now lets January's question be designed and
+    registered in December instead of after 2026-12-24. The dated gate stays; nothing it reads
+    can change before then unless the maker overrules a reading.
+  - *The reading.* V1–V3 are not all at their marks, V4 reads "not converged" and V5 is met
+    (gates table). G4's consequence rests on V4's verdict alone, so it holds under every overrule
+    named on the V4 and V5 pages, with the V1–V3 readings the maker kept on 2026-12-01. Those
+    overrules can change what V5 and the V4 forecasts are called; an overrule of V5's marked case
+    could make V5 unmet (case A's basal arm reads 1.138); none changes V4's verdict.
+  - *January.* As the WP4 list registered ("January then holds WP2's note, WP8 and one question:
+    which rule for stepped surfaces converges, tried first in two dimensions") and decision 0063's
+    Consequences state ("If gate G4 shows that, the main January science does not happen"), WP5's
+    four comparisons are dropped by name, goal 3 with WP5b, and F10 to F12 close as not tested.
+    WP2's note is done. WP8 stays closed: G2 did not pass, and G3's ratio opens nothing while it
+    has not. January's one question is a new item in the WP4 list, kept inside WP4 so that the
+    program stays within decision 0063's WP0–WP8. Three readings here are the agent's, of a list
+    that names only WP2's note, WP8 and one question: WP6 drops with WP5, and WP7 and G6 stay as
+    they are.
+  - *G5.* With WP5 dropped G5 has nothing to read, so it is re-targeted to January's question on
+    its date, before any protocol, code or run of that question exists. The rule keeps G5's form:
+    each candidate is read or dropped by name, and unfinished work is cut, not extended. Its
+    converged test and thresholds are the question's protocol's, registered before any code, and
+    a rule that converges goes to G6 as a numerical finding: by itself it has none of what the
+    Phase 10 criterion asks of a lead.
+  - *Budget and dates.* WP5's 250 and WP6's 20 estimated core-hours are released; the question's
+    estimate goes in its protocol, and the 1,500 core-hour ceiling is unchanged. Target dates: the
+    design note and protocol by 2026-12-18, the build and rows by 2027-01-10, the results page
+    for G5 on 2027-01-15.
+  - *K5.* K5 was to report with G4. Its trigger, decision 0065's test (i) passing and test (iii)
+    matching, is read at G3 (WP3 protocol, item 10 step 6), so G4 reports without it.
+  - *Review.* One non-author gate review on Claude Sonnet 5.5, decision 0063 item 7's, recomputed
+    the verdicts from the four tables and found no blocker
+    ([review](../../evidence/phase10-gate-g4/review.md)). Its five should-fix findings are applied:
+    K5 is decided at G3, not here; the description of test (iii) moves to G3's record; V5's
+    reading names its case and arms and what an overrule could change; the overrule scope is
+    stated; and G5's rule names its protocol's test and calls a converged rule a numerical
+    finding. Its notes are applied: the goal's January sentence, stale dates in the V4 item, the
+    WP1 K5 box and the WP4 heading, the oracle wording, the agent's readings labelled, and the
+    review cited. PROGRESS records the reading.
 
 ## Open questions
 
@@ -3505,6 +3574,10 @@ For the maker:
   maker holds either, V1b is not run or cited, its code path is removed or left unreachable, and
   F34–F36 close as not tested. Answered 2026-12-01 with the same words: keep both calls, so V1b
   is not held.
+- Readings you may overrule, each with the numbers an overrule would read on its results page:
+  V4's forecast counting (growth solves only; F39, F40, F44 and F45), and V5's "matched
+  cross-check" for case C only, with its marked case, compactness bound and denominator. None
+  changes G4's consequence for January.
 
 For the next session:
 
@@ -3512,6 +3585,7 @@ For the next session:
   the first WP0 step.
 - Answered 2026-11-29 for the 2008 and 2015 papers: neither reports grid convergence for a
   facet-and-step rule (WP4 design note). The 2013 paper is still unread.
-- What was the vapor source geometry in the supported-crystal experiments (WP5c fairness)?
+- What was the vapor source geometry in the supported-crystal experiments (WP5c fairness)? Moot
+  since 2026-12-01: WP5 was dropped at G4.
 - Answered 2026-11-29: the measurement paper fits the shape of each growth curve and this
   program fits the absolute rate; see the reconciliation on the WP2 results page.
