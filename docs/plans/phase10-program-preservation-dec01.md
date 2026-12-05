@@ -1,11 +1,12 @@
 # Plan — Preserve the Phase 10 program's run outputs and downloaded sources on the NAS
 
 - **Phase:** Phase 10, two-month program (WP3 and WP4 evidence-run outputs; the program's sources)
-- **Status:** all three collections published, fresh-restored by the transaction and by the
-  catalogue CLI, and registered active (2026-12-02 UTC, 2026-12-01 Pacific); the owner manifests,
-  receipts, verification records and catalogue are committed (`d45f734`), and exact `npm.cmd
-  test` passed there. Done, except the detached worktree's removal, which is a separate prune
-  decision (below).
+- **Status:** A, B and C published, fresh-restored by the transaction and by the catalogue CLI,
+  and registered active (2026-12-02 UTC, 2026-12-01 Pacific); their owner manifests, receipts,
+  verification records and catalogue are committed (`d45f734`), and exact `npm.cmd test` passed
+  there. D, the stepped-surface runs of January and the corner-cell follow-up, registered
+  2026-12-05 (section D); its lifecycle follows the registration commit. The detached worktree's
+  removal stays a separate prune decision (below).
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -137,6 +138,40 @@ Rights and names: one rights policy for the collection, the stricter one (the 20
 the others are not redistributable). The file names are already public in the tracked records; the
 tracked receipts carry aggregates and record paths only.
 
+### D. `phase10-stepped-surface-runs@2026-12-05` (added 2026-12-05)
+
+WP4's stepped-surface evidence-run outputs, those of the
+[January protocol](phase10-two-month-program-nov30.md#wp4-january-protocol-registered-2026-12-01-before-any-january-code)
+and of the
+[corner-cell follow-up](phase10-two-month-program-nov30.md#wp4-follow-up-protocol-corner-cells-registered-2026-12-05-before-any-follow-up-code).
+Same class and policy as A and B. It is a new asset, not a second version of B: a catalogue
+version is an immutable snapshot of one collection, and these runs are new content. Each
+package's whole run folder maps to one payload folder, as in B. Registered by the program session
+(Claude Opus 5.5) on 2026-12-05, after both packages' results commits; the counts are the
+script's read-only `check` output that day.
+
+| Payload folder | Source | Files | Bytes | Ran at | Records committed |
+|---|---|---:|---:|---|---|
+| `jan/` (with check 11's reruns and V4's controls) | task `out/phase10-axisymmetric-jan/` | 193 | 397,350,332 | `4096f4a` | `7ce17b9` |
+| `corner/` (with check 11's reruns, January's and V4's) | task `out/phase10-axisymmetric-corner/` | 205 | 449,642,931 | `84d74e4` | `91ef310` |
+| **Selection** | | **398** | **846,993,263** | tree SHA-256 `52fc213a7cd3fc04ef1a66715634febd1801cdab6182188e9fbbed160968518f` | |
+
+The completeness check reads the 44 committed row records (January's 20, the follow-up's 24),
+each record's `field` and `events` located by the `--out` of its `run.command`. They name 88
+files: **all 88 are present with equal bytes and SHA-256; none is missing.** Of the 310 files no
+record names, 132 have the bytes of a field file the V1–V3 and V1b records name (check 11's
+reruns, whose originals are in B), 46 the bytes of a tracked file in the two evidence folders (44
+row records and 2 tables), and 132 match neither: the row records of check 11's reruns, whose run
+blocks differ. Only January's sixteen candidate field and events files (142,317,262 bytes) and the
+follow-up's eight (52,098,844 bytes) are new bytes; the controls' and reruns' files repeat bytes
+already in B or in this selection.
+
+Excluded: the development runs in `out/phase10-axisymmetric-dev*/`, as in B, and the build
+acceptance runs in the session scratchpad (declared scratch). Both packages' run logs are tracked
+in their evidence folders. The script is B's with the two packages and one more listing category
+(files with the bytes of a file the V1–V3, V1b and V4 records name); it adds no refusal (Rule 14A:
+the guards are A to C's).
+
 ### Layout, guards and the existing checks
 
 - Local operation directory: task `out/nas-save-<asset-id>-2026-12-01/` (prepared `payload/`,
@@ -169,8 +204,9 @@ tracked receipts carry aggregates and record paths only.
 
 ## Done when
 
-Each of the three collections has a copy-first immutable NAS publication, verified final bytes, a
-tracked owner manifest (A, B) or a NAS-private owner manifest (C) bound in the catalogue, and a
+Each collection (A to C, and D from 2026-12-05) has a copy-first immutable NAS publication,
+verified final bytes, a tracked owner manifest (A, B, D) or a NAS-private owner manifest (C) bound
+in the catalogue, and a
 successful fresh-stage restore of every payload file, by the transaction and by the catalogue CLI.
 This plan records the exact commands, counts and receipts, and the manifests, receipts and
 catalogue are committed. No local or NAS bytes are pruned and no worktree is closed by this plan.
@@ -201,6 +237,15 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
   ([receipt](../../evidence/phase10-program-preservation-dec01/verification.json),
   [log](../../evidence/phase10-program-preservation-dec01/npm-test-d45f734.log)). The catalogue
   test passed 9 of 9 and the evidence integrity test 7 of 7 within it.
+- [x] D, register (2026-12-05): section D, the provisional entry in `docs/nas-assets.json`, its
+  `["provisional", 0, 0]` census line and the script; `check`, the focused catalogue test and
+  Rule 7 on the changed files; committed before any placement.
+- [ ] D, the lifecycle commands below; record the results here.
+- [ ] D, its census line to `["active", <files>, <bytes>]`, the focused catalogue test and Rule 7;
+  commit the owner manifest, receipt copies, verification record and catalogue as one unit, with
+  the locator in the program plan and PROGRESS.
+- [ ] D, exact `npm.cmd test` at that commit on a clean tree (it also covers both packages'
+  results files, pinned after their build commits' suites); its receipt committed beside A to C's.
 
 ## Exact bounded lifecycle commands
 
@@ -238,6 +283,17 @@ node docs/nas-assets/manifests/phase10-program-sources/2026-12-01-preserve.mjs r
 npm.cmd run assets:verify -- --collection phase10-program-sources@2026-12-01 --full
 npm.cmd run assets:restore -- --collection phase10-program-sources@2026-12-01 --to out/restores/phase10-program-sources-2026-12-01-cli
 npm.cmd run assets:verify-restored -- --collection phase10-program-sources@2026-12-01 --from out/restores/phase10-program-sources-2026-12-01-cli
+```
+
+```powershell
+node docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-preserve.mjs check
+node docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-preserve.mjs prepare
+node docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-preserve.mjs publish
+node docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-preserve.mjs restore
+node docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-preserve.mjs register
+npm.cmd run assets:verify -- --collection phase10-stepped-surface-runs@2026-12-05 --full
+npm.cmd run assets:restore -- --collection phase10-stepped-surface-runs@2026-12-05 --to out/restores/phase10-stepped-surface-runs-2026-12-05-cli
+npm.cmd run assets:verify-restored -- --collection phase10-stepped-surface-runs@2026-12-05 --from out/restores/phase10-stepped-surface-runs-2026-12-05-cli
 ```
 
 The catalogue's declared restore uses `out/restores/<asset-id>-2026-12-01`, the destination the

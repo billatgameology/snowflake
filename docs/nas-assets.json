@@ -4413,6 +4413,94 @@
       },
       "supersedes": [],
       "unresolved": []
+    },
+    {
+      "assetId": "phase10-stepped-surface-runs",
+      "version": "2026-12-05",
+      "state": "provisional",
+      "ownerWorkstream": "phase10-two-month-program-nov30",
+      "locator": "collections/phase10-stepped-surface-runs/2026-12-05/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/phase10-program-preservation-dec01.md",
+          "docs/plans/phase10-two-month-program-nov30.md"
+        ],
+        "claimRefs": [
+          "evidence/phase10-axisymmetric-jan/README.md",
+          "evidence/phase10-axisymmetric-corner/README.md"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/phase10-program-preservation-dec01.md",
+        "producerCommit": null,
+        "command": "node docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-preserve.mjs prepare"
+      },
+      "reproducibility": {
+        "kind": "exact-recipe",
+        "record": "docs/plans/phase10-two-month-program-nov30.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection phase10-stepped-surface-runs@2026-12-05 --to out/restores/phase10-stepped-surface-runs-2026-12-05",
+        "verifyCommand": "npm run assets:verify-restored -- --collection phase10-stepped-surface-runs@2026-12-05 --from out/restores/phase10-stepped-surface-runs-2026-12-05",
+        "record": "docs/plans/phase10-program-preservation-dec01.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Pending stable-source inventory, publication and fresh restore.",
+          "WP4 stepped-surface evidence-run outputs: January's rows at 4096f4a, the corner-cell follow-up's at 84d74e4."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "Publication and fresh-stage recovery pending; originals retained."
+      ]
     }
   ],
   "overlays": [
