@@ -1,0 +1,39 @@
+{
+ "schema": "phase10-program-preservation-verification-v1",
+ "scope": "exact full repository check at the binding commit of section D of the NAS preservation plan docs/plans/phase10-program-preservation-dec01.md (Rule 6: evidence integrity and publication): Rule 7 lint, both typechecks and every Vitest suite. It covers the active catalogue entry phase10-stepped-surface-runs@2026-12-05 and its census line, its tracked owner manifest and receipts, and the results files of the January protocol and the corner-cell follow-up pinned after their build commits' suites (4096f4a, 84d74e4). It is not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "at the binding commit 1cc2f11, after the registration commit 6b350d7 and the publication, fresh restores and registration of phase10-stepped-surface-runs@2026-12-05",
+   "command": "npm.cmd test",
+   "checkout": "the task worktree .claude/worktrees/phase10-two-month-kickoff-2a4432, clean before and after",
+   "head": "1cc2f11ea5b10c3ade6b85658ff260e85a58ca29",
+   "tree": "50d427b3a012a5144a09867c063a3ca19ef8cf90",
+   "node": "v24.13.1",
+   "started": "2026-12-05T22:22:27Z",
+   "finished": "2026-12-05T22:47:19Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 285,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 285,
+   "testsFailed": 0,
+   "testsPassed": 3826,
+   "testsSkipped": 23,
+   "testsTotal": 3849,
+   "durationSeconds": 1477.82,
+   "wallSeconds": 1492.284,
+   "lintRule7": "clean (5004 files scanned)",
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "namedTestFiles": {
+    "runner/test/nas-assets-catalog.test.ts": 9,
+    "runner/test/evidence-integrity.test.ts": 7,
+    "runner/test/progress-index.test.ts": 11
+   },
+   "log": "npm-test-1cc2f11.log",
+   "logSha256": "93768a1edade68215875815cedb410124337b6743f8cd208ce360b23bbc833bd",
+   "logBytes": 149893
+  }
+ ]
+}

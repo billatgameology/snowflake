@@ -3,7 +3,7 @@
 - **Phase:** Phase 10 — Continuing exploration toward multiple promising leads (decision 0062), with the scope added by decision 0063
 - **Status:** in progress
 - **Started:** 2026-11-29 (session 1 began the evening before the dated schedule, which still counts from Monday 2026-11-30)
-- **Last touched:** 2026-12-01 by Claude Opus 5.5 (local session 1)
+- **Last touched:** 2026-12-05 by Claude Opus 5.5 (local session 1)
 
 Decision [0063](../decisions/0063-adopt-phase10-instrument-and-measurement-program.md) carries the
 charter amendment this plan depends on. The maker accepted it on 2026-11-29 and the charter is at

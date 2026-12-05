@@ -6,8 +6,9 @@
   verification records and catalogue are committed (`d45f734`), and exact `npm.cmd test` passed
   there. D, the stepped-surface runs of January and the corner-cell follow-up, registered
   2026-12-05 (`6b350d7`), then published, fresh-restored by the transaction and by the catalogue
-  CLI and registered active the same day; its exact suite runs at its binding commit. The detached
-  worktree's removal stays a separate prune decision (below).
+  CLI and registered active the same day; its bindings are committed (`1cc2f11`), and exact
+  `npm.cmd test` passed there. Done, except the detached worktree's removal, which stays a
+  separate prune decision (below).
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -245,8 +246,14 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
 - [x] D, its census line to `["active", 398, 846_993_263]`, the focused catalogue test (9 of 9) and
   Rule 7; the owner manifest, receipt copies, verification record and catalogue committed as one
   unit, with the locator in the program plan and PROGRESS (the commit that ticks this box).
-- [ ] D, exact `npm.cmd test` at that commit on a clean tree (it also covers both packages'
+- [x] D, exact `npm.cmd test` at that commit on a clean tree (it also covers both packages'
   results files, pinned after their build commits' suites); its receipt committed beside A to C's.
+  Done 2026-12-05 at the binding commit `1cc2f11`: exit 0, 285 of 285 test files, 3,826 tests
+  passed and 23 skipped, Rule 7 clean on 5,004 files, the tree clean before and after and HEAD
+  unchanged, from 22:22:27Z to 22:47:19Z
+  ([receipt](../../evidence/phase10-program-preservation-dec01/verification-2026-12-05.json),
+  [log](../../evidence/phase10-program-preservation-dec01/npm-test-1cc2f11.log)). The catalogue
+  test passed 9 of 9 and the evidence integrity test 7 of 7 within it.
 
 ## Exact bounded lifecycle commands
 
