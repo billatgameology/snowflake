@@ -4049,6 +4049,37 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     follow-up's item 10 registers that scan for its own files.
   - *Checks.* Evidence and plan text only: the evidence-integrity test and Rule 7; the exact suite
     runs at the follow-up's build commit (its item 10).
+- **2026-12-05, the corner-cell follow-up's build (the agent's).** One sequential workflow on
+  Claude Opus 5.5 (`wf_ff3f4f6d-75a`: build, then integration; neither committed, wrote into
+  `out/` or ran `fcb-0p05`) built items 1 to 4 and the harness, and one more agent on the same
+  model added the forecast marks below; committed with this entry, the commit at which item 10's
+  commands run. Acceptance, run by the build stage and again by the integration stage: `fcb-0p4`,
+  `fcb-0p2` and `fcb-0p1` equal the probe's `corner-basal` records bit for bit in every item 7
+  value and field digest; January's six coarse rows' and V4's nine coarse controls' field and
+  events digests, and the V1–V3 (46) and V1b (20) field digests, reproduce; the first control
+  (corner cells back at one) changes 6 and 9 cells at 4 s and 8 s and fails checks 3 and 12, the
+  second (`F = 1` on corner cells) changes 5 and 7 and fails checks 7 and 3; the solver-axi suite,
+  both typechecks, `lint:rule7` and the whole-word scan pass. The author read both reports and the
+  changed lines in `solver-axi/src` (the new export, `steppedProblem`'s branch and the refusals;
+  `allTopClassification`, `solveNewton`, `solveTopTerrace` and `solveStepped` unchanged) and ruled
+  on their open points:
+  - *Added after the workflow:* the table marks F59 to F63 from the published bytes by item 7's
+    rule, as every earlier table marks its forecasts, F61 closing as not scored when the isolation
+    is not read and F62's second clause counting kink cells alone; `janSolverArm` refuses any arm
+    but `all-top` and `slope` by name, so a `corner-basal` arm cannot fall through January's
+    producer, which reads every other arm as `all-top`.
+  - *Readings as built:* item 1's "adds no constant" is read as no numerical constant or
+    parameter, so a set-name constant, `AXI_CORNER_BASAL_SET`, mirrors `AXI_ALL_TOP_SET`; the
+    byte-pinned `solveNewton` and `solveTopTerrace` refuse the arm with their existing messages,
+    which name the arm they need; error text on paths that accept it (`steppedProblem`,
+    `requireStepped`, `steppedStartCheck`, `growToTime`) still says "all-top and slope", left so
+    those functions' bytes stay unchanged.
+  - The row record and the events file's header carry the follow-up's own schema names, label and
+    arm; the events body is January's per-solve records and the field file January's layout,
+    whose digests item 7 compares. The precondition's window is the solves starting in [4, 8] s,
+    as registered (22 of 22 at 0.4 µm, where the probe's interval-overlap count gave 23); check 7
+    is a new class-based function; the reruns are read by January's rules, `slope`'s facet-law
+    precondition included, and January's `R_w` labels and triggers are not re-read.
 
 ## Open questions
 

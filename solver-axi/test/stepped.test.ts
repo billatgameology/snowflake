@@ -61,6 +61,18 @@ import {
   type TimedGrowthResult,
 } from "../src/index.ts";
 import { v4ShapeProfile } from "../../verification/axisymmetric/measures.ts";
+// The follow-up on corner cells (registered 2026-12-05): its arm, classification and producer.
+import { createHash } from "node:crypto";
+import {
+  AXI_CORNER_BASAL_SET,
+  cornerBasalClassification,
+  facetLaw,
+  isSteppedArm,
+  steppedClosure,
+  steppedStartCheck,
+} from "../src/index.ts";
+import { cornerCase } from "../../verification/axisymmetric/cases.ts";
+import { cornerFieldArrays, solveCornerCase } from "../../verification/axisymmetric/table.ts";
 
 const UM = 1e-6;
 const CONDITIONS = { tempC: -5, pressurePa: 101325, sigmaInfinity: 0.01 };
@@ -600,5 +612,252 @@ describe("each arm at 0.4 um to 8 s with the 4 s readout against the probe's rec
       vi.doUnmock("../src/stepped.ts");
       vi.resetModules();
     }
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05), items 1 to 4 and 7: the arm
+// corner-basal, all-top except that kink and concave cells take core's M1 basal law at their own
+// surface value with the window F they have under all-top. Item 1's tests: the hand-built shapes, a
+// staircase with kink cells and a one-cell slot two cells deep whose upper cell is concave and lower
+// cell a kink, on which kink and concave cells take the basal law with the window F, facing cells
+// all-top's law with F = 1, and allTopClassification's result is unchanged bit for bit; the arm's
+// validation; and fcb-0p4 against the probe's corner-basal record (probe/corner-basal/jat-0p4.row.json,
+// written under the jat id by a module replacement beneath the all-top arm). Every expected class below
+// was derived by hand from V4 item 2's clauses and is written out here. Numerics and development
+// evidence only: no physical or validation claim.
+
+const CORNER_BASAL: AxiArm = { kind: "corner-basal", set: "M1" };
+
+describe("the follow-up's corner-basal arm (follow-up item 1)", () => {
+  it("is named, accepts set M1 and nothing else, and takes all-top's stepped path (isSteppedArm, steppedLaws)", () => {
+    expect(AXI_ARM_KINDS).toContain("corner-basal");
+    expect(AXI_CORNER_BASAL_SET).toBe("M1");
+    expect(() => validateArm(CORNER_BASAL)).not.toThrow();
+    for (const set of ["CAK", "m1", "M1 ", undefined, null, 1]) {
+      expect(() => validateArm({ kind: "corner-basal", set } as unknown as AxiArm), String(set)).toThrow(/unknown arm corner-basal with set .*; the registered arm takes set M1/);
+    }
+    expect(isSteppedArm(CORNER_BASAL)).toBe(true);
+    const laws = steppedLaws(CORNER_BASAL as never, -5);
+    expect([laws.basal.facet, laws.prism.facet, laws.basal.set, laws.prism.set]).toEqual(["basal", "prism", "M1", "M1"]);
+    // The same prepared laws as all-top's.
+    const allTop = steppedLaws(ALL_TOP as never, -5);
+    expect([laws.basal.sigma0, laws.prism.sigma0]).toEqual([allTop.basal.sigma0, allTop.prism.sigma0]);
+  });
+
+  it("is refused by name where an existing path cannot take it: assembleOperator, solveSteady, growCrystal and topTerraceProblem", () => {
+    const { grid, filled } = v4Case(0.4);
+    expect(() => assembleOperator(grid, filled, PHYSICS, CORNER_BASAL, OUTER, 0.01)).toThrow(/the corner-basal arm's operator/);
+    expect(() => solveSteady({ grid, filled, arm: CORNER_BASAL, conditions: CONDITIONS, outer: OUTER })).toThrow(/the corner-basal arm's operator/);
+    expect(() => growCrystal({ grid, filled, arm: CORNER_BASAL, conditions: CONDITIONS, outer: OUTER, endRadiusFactor: 1.1 })).toThrow(/the corner-basal arm grows to an end time/);
+    expect(() => topTerraceProblem(grid, filled, PHYSICS, OUTER, 0.01, CORNER_BASAL as never, -5)).toThrow(/top-terrace arm/);
+  });
+});
+
+describe("the corner-basal classification on hand-built shapes (follow-up items 1 to 3)", () => {
+  // V4's 0.4 um grid with its 5 x 10-cell start cylinder (cells i < 5, j < 10), shapes built inside the uniform core.
+  const { grid, filled } = v4Case(0.4);
+  const nr = grid.nr;
+  const at = (i: number, j: number): number => i + nr * j;
+  const zeros = new Float64Array(grid.nr * grid.nz);
+  const shape = (cells: ReadonlyArray<readonly [number, number]>): Uint8Array => {
+    const occupancy = Uint8Array.from(filled);
+    for (const [i, j] of cells) occupancy[at(i, j)] = 1;
+    return occupancy;
+  };
+  // A staircase falling outward from the axis on the end face: row 10 filled at i = 0 to 2, row 11 at i = 0.
+  // (3, 10) has ice west (2, 10) and below (3, 9): a kink; (1, 11) has ice west (0, 11) and below (1, 10): a kink.
+  const staircase = shape([[0, 10], [1, 10], [2, 10], [0, 11]]);
+  // A ring two cells high on the end face (rows 10 and 11) with a one-cell slot at i = 2: the slot's upper cell
+  // (2, 11) has ice west and east only, a concave cell; its lower cell (2, 10) has ice west, east and below, a kink.
+  const slot = shape([[0, 10], [1, 10], [3, 10], [4, 10], [0, 11], [1, 11], [3, 11], [4, 11]]);
+  const shapes = [
+    { name: "the staircase", occupancy: staircase, kink: [at(3, 10), at(1, 11)], concave: [] as number[] },
+    { name: "the one-cell slot two cells deep", occupancy: slot, kink: [at(2, 10)], concave: [at(2, 11)] },
+  ] as const;
+
+  it("builds the shapes as written: the staircase's two kink cells, the slot's concave upper cell and kink lower cell, and no other corner cell", () => {
+    for (const { name, occupancy, kink, concave } of shapes) {
+      const classes = terraceCellClasses(grid, occupancy);
+      const kinks: number[] = [];
+      const concaves: number[] = [];
+      classes.forEach((kind, p) => {
+        if (kind === TERRACE_KINK) kinks.push(p);
+        if (kind === TERRACE_CONCAVE) concaves.push(p);
+      });
+      expect(kinks.sort((x, y) => x - y), name).toEqual([...kink].sort((x, y) => x - y));
+      expect(concaves, name).toEqual([...concave]);
+    }
+    // The start cylinder has no corner cell (item 4): there corner-basal is all-top.
+    expect([...terraceCellClasses(grid, filled)].filter((kind) => kind === TERRACE_KINK || kind === TERRACE_CONCAVE)).toEqual([]);
+  });
+
+  for (const { name, occupancy, kink, concave } of shapes) {
+    it(`${name}: kink and concave cells take the basal law with the window F, facing cells all-top's law with F = 1; all-top's result is unchanged bit for bit`, () => {
+      const allTopBefore = allTopClassification(grid, occupancy);
+      const snapshot = {
+        cellClass: Array.from(allTopBefore.cellClass),
+        law: Array.from(allTopBefore.law),
+        topTerrace: Array.from(allTopBefore.topTerrace),
+        runs: JSON.stringify(allTopBefore.runs),
+      };
+      const corner = cornerBasalClassification(grid, occupancy);
+      // A new law array; classes, runs and top flags all-top's.
+      expect(corner.law).not.toBe(allTopBefore.law);
+      expect(Array.from(corner.cellClass)).toEqual(snapshot.cellClass);
+      expect(Array.from(corner.topTerrace)).toEqual(snapshot.topTerrace);
+      expect(JSON.stringify(corner.runs)).toEqual(snapshot.runs);
+      // all-top's result is unchanged bit for bit, the one it returned before and a fresh one after.
+      const allTopAfter = allTopClassification(grid, occupancy);
+      for (const result of [allTopBefore, allTopAfter]) {
+        expect(Array.from(result.cellClass)).toEqual(snapshot.cellClass);
+        expect(Array.from(result.law)).toEqual(snapshot.law);
+        expect(Array.from(result.topTerrace)).toEqual(snapshot.topTerrace);
+        expect(JSON.stringify(result.runs)).toEqual(snapshot.runs);
+      }
+      const cornerProblem = steppedProblem(grid, occupancy, zeros, PHYSICS, OUTER, 0.01, CORNER_BASAL as never, -5);
+      const allTopProblem = steppedProblem(grid, occupancy, zeros, PHYSICS, OUTER, 0.01, ALL_TOP as never, -5);
+      expect(Array.from(cornerProblem.windowAreaFactor)).toEqual(Array.from(allTopProblem.windowAreaFactor));
+      let corners = 0;
+      let facing = 0;
+      let windowNotOne = 0;
+      for (const p of cornerProblem.geometry.boundaryCells) {
+        const kind = cornerProblem.cellClass[p]!;
+        expect(kind, `cell ${p}`).toBe(allTopProblem.cellClass[p]);
+        const window = cornerProblem.windowAreaFactor[p]!;
+        if (kind === TERRACE_KINK || kind === TERRACE_CONCAVE) {
+          corners++;
+          if (window !== 1) windowNotOne++;
+          expect(cornerProblem.law[p], `corner cell ${p}`).toBe(TERRACE_LAW_BASAL);
+          expect(cornerProblem.geometry.base.areaFactor[p], `corner cell ${p}`).toBe(window);
+          // Under all-top the same cell takes coefficient one with the same window F.
+          expect(allTopProblem.law[p], `corner cell ${p}`).toBe(TERRACE_LAW_ONE);
+          expect(allTopProblem.geometry.base.areaFactor[p], `corner cell ${p}`).toBe(window);
+        } else {
+          facing++;
+          const expected = kind === TERRACE_BASAL_UP || kind === TERRACE_BASAL_DOWN ? TERRACE_LAW_BASAL : kind === TERRACE_PRISM_OUT || kind === TERRACE_PRISM_IN ? TERRACE_LAW_PRISM : -1;
+          expect(cornerProblem.law[p], `facing cell ${p}`).toBe(expected);
+          expect(allTopProblem.law[p], `facing cell ${p}`).toBe(expected);
+          expect(cornerProblem.geometry.base.areaFactor[p], `facing cell ${p}`).toBe(1);
+        }
+      }
+      expect(corners).toBe(kink.length + concave.length);
+      expect(facing).toBeGreaterThan(10);
+      // Non-vacuous: at least one corner cell's window F is not one, so F read from the law would move it.
+      expect(windowNotOne).toBeGreaterThan(0);
+      // Only the corner cells' laws differ from all-top's; every F is all-top's.
+      expect(Array.from(cornerProblem.geometry.base.areaFactor)).toEqual(Array.from(allTopProblem.geometry.base.areaFactor));
+      expect(Array.from(cornerProblem.law).flatMap((law, p) => (law === allTopProblem.law[p] ? [] : [p])).sort((x, y) => x - y)).toEqual([...kink, ...concave].sort((x, y) => x - y));
+    });
+  }
+
+  it("closes a kink or concave cell with core's M1 basal law at its own surface value and the window F (V1b item 2's closure), where all-top closes it at one", () => {
+    const problem = steppedProblem(grid, slot, zeros, PHYSICS, OUTER, 0.01, CORNER_BASAL as never, -5);
+    const solved = solveStepped(problem, new Float64Array(grid.nr * grid.nz));
+    expect(solved.converged).toBe(true);
+    const closure = steppedClosure(problem, solved.u);
+    const basal = facetLaw({ kind: "uniform-facet", facet: "basal", set: "M1" }, -5);
+    const allTop = steppedClosure(steppedProblem(grid, slot, zeros, PHYSICS, OUTER, 0.01, ALL_TOP as never, -5), solved.u);
+    const half = 0.5 * grid.cellSizeM;
+    for (const p of [at(2, 10), at(2, 11)]) {
+      const window = problem.windowAreaFactor[p]!;
+      const s = surfaceValue(basal, solved.u[p]! + 0.01, window, half, PHYSICS.kineticLengthM);
+      expect(Object.is(closure.surface[p], s), `cell ${p}`).toBe(true);
+      expect(Object.is(closure.coefficient[p], facetCoefficient(basal, s)), `cell ${p}`).toBe(true);
+      expect(Object.is(closure.derivative[p], jacobianCoefficient(basal, s)), `cell ${p}`).toBe(true);
+      expect(closure.coefficient[p]!).toBeLessThan(1);
+      expect([allTop.coefficient[p], allTop.derivative[p]], `cell ${p}`).toEqual([1, 1]);
+    }
+  });
+});
+
+describe("fcb-0p4 to 8 s with the 4 s readout against the probe's corner-basal record (follow-up items 4 and 7)", () => {
+  interface CornerProbeRecord {
+    readonly id: string;
+    readonly arm: unknown;
+    readonly growth: {
+      readonly status: string;
+      readonly events: number;
+      readonly completions: number;
+      readonly newtonSteps: { readonly total: number; readonly largestPerSolve: number };
+      readonly innerIterations: number;
+      readonly restarts: number;
+      readonly largest: { readonly outerMeasure: number; readonly balance: number };
+    };
+    readonly states: ReadonlyArray<{ readonly timeS: number; readonly shape: Record<string, number> }>;
+    readonly field: { readonly sha256: string; readonly bytes: number };
+  }
+  const record = JSON.parse(readFileSync(new URL("../../evidence/phase10-axisymmetric-corner/probe/corner-basal/jat-0p4.row.json", import.meta.url), "utf8")) as CornerProbeRecord;
+
+  it("equals the probe bit for bit: L, R0, D, H0 and V at 4 s and 8 s, the solve and completion counts, Newton steps, inner iterations, restarts, the largest outer measure and balance, and the field file", () => {
+    // The probe replaced the module beneath an unchanged arm: its record carries the jat id and the all-top arm.
+    expect([record.id, record.arm]).toEqual(["jat-0p4", { kind: "all-top", set: "M1" }]);
+    const solved = solveCornerCase(cornerCase("fcb-0p4"));
+    const run = solved.result!;
+    expect([solved.error, run.status, run.arm]).toEqual([null, record.growth.status, CORNER_BASAL]);
+    const states = [run.readouts[0]!, run.final];
+    expect(states.map((state) => state.timeS)).toEqual(record.states.map((state) => state.timeS));
+    states.forEach((state, k) => {
+      const shape = v4ShapeProfile(solved.grid, state.filled, state.fill);
+      for (const key of ["halfLengthM", "equatorRadiusM", "hollowDepthM", "axisHeightM", "volumeM3"] as const) {
+        expect(Object.is(shape[key], record.states[k]!.shape[key]), `${key} at ${String(state.timeS)} s`).toBe(true);
+      }
+    });
+    const events = run.events;
+    const newton = events.map((event) => event.solve.newton?.steps ?? 0);
+    const converged = events.filter((event) => event.solve.converged);
+    expect([
+      events.length,
+      events.reduce((sum, event) => sum + event.completed.length, 0),
+      newton.reduce((sum, steps) => sum + steps, 0),
+      Math.max(...newton),
+      events.reduce((sum, event) => sum + event.solve.iterations, 0),
+      events.reduce((sum, event) => sum + event.solve.restarts, 0),
+    ]).toEqual([
+      record.growth.events,
+      record.growth.completions,
+      record.growth.newtonSteps.total,
+      record.growth.newtonSteps.largestPerSolve,
+      record.growth.innerIterations,
+      record.growth.restarts,
+    ]);
+    expect([43, 42, 172, 5, 9584, 0]).toEqual([record.growth.events, record.growth.completions, record.growth.newtonSteps.total, record.growth.newtonSteps.largestPerSolve, record.growth.innerIterations, record.growth.restarts]);
+    expect(Object.is(Math.max(...converged.map((event) => event.solve.relativeScaledResidual)), record.growth.largest.outerMeasure)).toBe(true);
+    expect(Object.is(Math.max(...converged.map((event) => event.solve.balance)), record.growth.largest.balance)).toBe(true);
+    // The field file in January's layout: both published states and both start fields, bit for bit (item 7: 8b7216c9...).
+    const arrays = cornerFieldArrays(solved);
+    const bytes = Buffer.alloc(8 * arrays.reduce((sum, array) => sum + array.data.length, 0));
+    let offset = 0;
+    for (const { data } of arrays) {
+      for (const value of data) {
+        bytes.writeDoubleLE(value, offset);
+        offset += 8;
+      }
+    }
+    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    expect([sha256, bytes.length]).toEqual([record.field.sha256, record.field.bytes]);
+    expect([sha256.slice(0, 8), bytes.length]).toEqual(["8b7216c9", 1736560]);
+    // Its published laws: the basal law on every kink and concave cell, which corner-basal's states carry.
+    for (const state of states) {
+      const classes = terraceCellClasses(solved.grid, state.filled);
+      let corners = 0;
+      classes.forEach((kind, p) => {
+        if (kind !== TERRACE_KINK && kind !== TERRACE_CONCAVE) return;
+        corners++;
+        expect(state.stepped!.law[p], `cell ${p} at ${String(state.timeS)} s`).toBe(TERRACE_LAW_BASAL);
+      });
+      expect(corners, `corner cells at ${String(state.timeS)} s`).toBeGreaterThan(0);
+    }
+  });
+
+  it("has check 5's two starts of all-top on the start body, which has no corner cell (item 4)", () => {
+    const { grid, filled } = v4Case(0.4);
+    const zeros = new Float64Array(grid.nr * grid.nz);
+    const corner = steppedStartCheck(grid, filled, zeros, CONDITIONS, OUTER, CORNER_BASAL as never);
+    const allTop = steppedStartCheck(grid, filled, zeros, CONDITIONS, OUTER, ALL_TOP as never);
+    expect(corner.fromConstantArm!.converged).toBe(true);
+    expect(Object.is(corner.fromConstantArm!.uptake, allTop.fromConstantArm!.uptake)).toBe(true);
+    expect(Array.from(corner.fromConstantArm!.u)).toEqual(Array.from(allTop.fromConstantArm!.u));
+    expect(Array.from(corner.fromConstantArm!.law)).toEqual(Array.from(allTop.fromConstantArm!.law));
   });
 });

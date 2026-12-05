@@ -1873,7 +1873,8 @@ export interface JanCase {
 export interface JanLadder {
   readonly name: string;
   readonly family: string;
-  readonly role: "candidate" | "conditional" | "control";
+  /** "rerun": a January candidate ladder rerun at the corner-cell follow-up's commit (its item 5). */
+  readonly role: "candidate" | "conditional" | "control" | "rerun";
   readonly ids: readonly string[];
 }
 
@@ -2139,6 +2140,239 @@ export function janSelection(only: string | undefined, roster: JanRoster = JAN_R
     if (matched.length === 0) {
       const control = roster.controls.some((row) => row.id.startsWith(prefix));
       throw new Error(control ? `"${prefix}" names a control row, which runs under rows --set v4 (January item 5)` : `no registered January row starts with "${prefix}"`);
+    }
+    for (const row of matched) if (!selected.includes(row)) selected.push(row);
+  }
+  return selected;
+}
+
+// ---------------------------------------------------------------------------------------------
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05, before any follow-up code; items
+// 1 and 5 to 10). January item 5's case, unchanged: -5 C, 101325 Pa, sigma_inf 0.01, M1, the cylinder
+// of radius 2 um and half-length 4 um, V4 item 2's grids at 0.4, 0.2, 0.1 and 0.05 um, every row grown
+// to 8 s with a 4 s readout. The candidate is fcb-<h> (corner-basal: all-top with core's M1 basal law
+// on kink and concave cells, their window F kept), four rows, fcb-0p05 held out until the registration
+// was committed. The reruns at the follow-up's commit are January's eight candidate rows (jat-<h>,
+// jsl-<h>; rows --set jan) and V4's twelve control rows (v4t-, v4u-, v4k-<h>; rows --set v4), each
+// read through check 11 against the committed digests. No conditional arm (item 5). Its own types: the
+// earlier rosters are unchanged. Numerics and development evidence only: no physical or validation
+// claim.
+
+export const CORNER_LABEL = "numerics verification: WP4 axisymmetric reference solver, corner-cell follow-up" as const;
+export const CORNER_CLAIM_BOUNDARY =
+  "Numerics and development evidence about one lattice rule for stepped surfaces on one case (decision 0063 item 3; " +
+  "WP4 follow-up protocol on corner cells, registered 2026-12-05): grid agreement of corner-basal at one temperature and one far field, " +
+  "not an error against a reference and not a mechanism. Core's M1 basal law on kink and concave cells is the plan's isolation device, " +
+  "not a sourced law for kink or concave sites, and the isolation reading is the effect of one matched code change in this implementation. " +
+  "No physical claim, no validation claim, no test hook; probe values are scratch values, not solver results. A rule that converges is a numerical finding for G6.";
+
+/** Item 1's arm: corner-basal, set M1 and nothing else. */
+export const CORNER_BASAL_ARM: AxiArm = { kind: "corner-basal", set: "M1" };
+/** Check 13 (item 8): January's 2 um in r and z on fcb rows. */
+export const CORNER_CORE_MARGIN_M = 2e-6;
+/** Item 7: a difference above 1e-6 relative from the probe, or any digest difference, is diagnosed before the table is read. */
+export const CORNER_PROBE_DIAGNOSE_RELATIVE = 1e-6;
+
+export interface CornerCase {
+  readonly id: string;
+  readonly set: "corner";
+  readonly family: "fcb";
+  /** Item 5: the four candidate rows. */
+  readonly role: "candidate";
+  readonly cellTag: V4CellTag;
+  /** Uniform core cell size h, metres. */
+  readonly cellSizeM: number;
+  readonly arm: AxiArm;
+  /** V4 item 2's grid: the core in cells and the outer extent. */
+  readonly grid: {
+    readonly coreCellsR: number;
+    readonly coreCellsZ: number;
+    readonly extentRM: number;
+    readonly extentZM: number;
+  };
+  readonly coreRM: number;
+  readonly coreZM: number;
+  /** V4 item 2, "Start": the cylinder, in core cells (the harness's disc body, strict <). */
+  readonly body: Extract<AxiNominalBody, { readonly kind: "disc" }>;
+  readonly outer: AxiOuter;
+  readonly endTimeS: number;
+  readonly readoutTimesS: readonly number[];
+  /** Check 13's margin, metres. */
+  readonly coreMarginM: number;
+  /** Item 8's checks for this row (January item 8's, corner-basal in place of all-top; 9 and 11 are checks of the package and of the table). */
+  readonly checks: readonly number[];
+  /** Item 7: the committed probe record this row is compared with bit for bit (it carries a jat id and the all-top arm); null at 0.05 um. */
+  readonly probe: null | { readonly file: string };
+  /** True for fcb-0p05, which no scratch run has seen. */
+  readonly heldOut: boolean;
+  readonly description: string;
+}
+
+/** Item 6, "Isolation reading": the candidate ladder, its two comparators (all-top, then uniform-facet) and the three measures, with the names the reading calls. */
+export interface CornerIsolationRule {
+  readonly candidate: string;
+  readonly like: readonly [string, string];
+  readonly names: readonly [string, string];
+  readonly measures: readonly JanMeasure[];
+}
+
+/** Item 7's forecasts F59-F63, marked by January item 7's rule: a row counts only when every growth solve it reports converged. */
+export type CornerForecastRule =
+  /** F59, as January's F51: the measure's pair between two rows differs by the fraction or more (inclusive). */
+  | Extract<JanForecastRule, { readonly kind: "pair-at-least" }>
+  /** F60, as January's F52: each measure's pair (fine - coarse) / fine at the end time in an inclusive range. */
+  | Extract<JanForecastRule, { readonly kind: "pair-ranges" }>
+  /** F61: the isolation reading (item 6) is the one named; not scored when the isolation is not read. */
+  | { readonly kind: "isolation"; readonly reading: "like all-top" | "like uniform-facet" | "mixed" }
+  /**
+   * F62, on one row: no concave cell at any solve; a kink cell at every solve starting in the window
+   * (the precondition's count); the kink cells' time-weighted mean over the window in an inclusive range.
+   */
+  | { readonly kind: "kink-cells"; readonly row: string; readonly fromS: number; readonly toS: number; readonly low: number; readonly high: number }
+  /** F63, as January's F58: every registered row under the per-row wall time (strict), and the rows' sum under the total (strict). */
+  | Extract<JanForecastRule, { readonly kind: "wall-time" }>;
+
+export interface CornerForecast {
+  readonly id: string;
+  readonly statement: string;
+  readonly rule: CornerForecastRule;
+}
+
+export interface CornerRoster {
+  /** The four candidate rows (item 5). */
+  readonly cases: readonly CornerCase[];
+  /** January's eight candidate rows, January's own cases, rerun by `rows --set jan` (item 5). */
+  readonly reruns: readonly JanCase[];
+  /** V4's twelve control rows, V4's own cases, rerun by `rows --set v4` (item 5). */
+  readonly controls: readonly V4Case[];
+  /** Coarse to fine: the candidate (corner-basal), the January reruns (all-top, slope) and the controls (v4t, v4u, v4k). */
+  readonly ladders: { readonly candidate: JanLadder; readonly reruns: readonly JanLadder[]; readonly controls: readonly JanLadder[] };
+  /** Item 6: January item 6's converged test and labels, unchanged (slope's second window is January's and is not read here). */
+  readonly g6: JanRoster["g5"];
+  readonly isolation: CornerIsolationRule;
+  /** V4 item 6's control clause on v4k, reported through check 11. */
+  readonly controlClause: JanRoster["controlClause"];
+  /** Item 7's forecasts, F59-F63. */
+  readonly forecasts: readonly CornerForecast[];
+}
+
+/** Item 7's committed probe records: probe/corner-basal/jat-<h>.row.json at 0.4 to 0.1 um, records of the probe's corner-basal under the jat ids. */
+const CORNER_PROBE_DIR = "evidence/phase10-axisymmetric-corner/probe/corner-basal";
+const CORNER_PROBE_FILES: Readonly<Record<string, string>> = {
+  "fcb-0p4": `${CORNER_PROBE_DIR}/jat-0p4.row.json`,
+  "fcb-0p2": `${CORNER_PROBE_DIR}/jat-0p2.row.json`,
+  "fcb-0p1": `${CORNER_PROBE_DIR}/jat-0p1.row.json`,
+};
+
+function buildCornerCase(cell: { readonly tag: V4CellTag; readonly cellSizeM: number }): CornerCase {
+  const id = `fcb-${cell.tag}`;
+  const h = cell.cellSizeM;
+  const probeFile = CORNER_PROBE_FILES[id];
+  return {
+    id,
+    set: "corner",
+    family: "fcb",
+    role: "candidate",
+    cellTag: cell.tag,
+    cellSizeM: h,
+    arm: CORNER_BASAL_ARM,
+    grid: { coreCellsR: v4WholeCells(V4_CORE_R_M, h), coreCellsZ: v4WholeCells(V4_CORE_Z_M, h), extentRM: V4_EXTENT_M, extentZM: V4_EXTENT_M },
+    coreRM: V4_CORE_R_M,
+    coreZM: V4_CORE_Z_M,
+    body: { kind: "disc", radiusCells: v4WholeCells(V4_START_RADIUS_M, h), halfThicknessCells: v4WholeCells(V4_START_HALF_LENGTH_M, h) },
+    outer: MONOPOLE,
+    endTimeS: V4_END_TIME_S,
+    readoutTimesS: V4_READOUT_TIMES_S,
+    coreMarginM: CORNER_CORE_MARGIN_M,
+    checks: [1, 2, 3, 5, 7, 8, 12, 13],
+    probe: probeFile === undefined ? null : { file: probeFile },
+    heldOut: probeFile === undefined,
+    description:
+      "corner-basal (the candidate): all-top, except that kink and concave cells take core's M1 basal law at their own surface value with the window F; " +
+      `facing cells their facing's M1 law with F = 1; h ${cell.tag.replace("p", ".")} um; start cylinder r 2 um, half-length 4 um; to 8 s with a 4 s readout`,
+  };
+}
+
+function buildCorner(): CornerRoster {
+  const cases = V4_CELL_SIZES.map((cell) => buildCornerCase(cell));
+  const reruns = JAN_ROSTER.cases;
+  const controls = JAN_ROSTER.controls;
+  const forecasts: CornerForecast[] = [
+    {
+      id: "F59",
+      statement: "corner-basal reads \"not converged\": its D pair between 0.1 and 0.05 um at 8 s is 5% or more",
+      rule: { kind: "pair-at-least", fine: "fcb-0p05", coarse: "fcb-0p1", measure: "D", fraction: 0.05 },
+    },
+    {
+      id: "F60",
+      statement: "fcb-0p05's pairs at 8 s: D 10% to 30%, L - 4 um 8% to 24%, H0 - 4 um -12% to -3%",
+      rule: {
+        kind: "pair-ranges",
+        fine: "fcb-0p05",
+        coarse: "fcb-0p1",
+        ranges: [
+          { measure: "D", low: 0.1, high: 0.3 },
+          { measure: "L-4um", low: 0.08, high: 0.24 },
+          { measure: "H0-4um", low: -0.12, high: -0.03 },
+        ],
+      },
+    },
+    { id: "F61", statement: "The isolation reading is \"like all-top\"", rule: { kind: "isolation", reading: "like all-top" } },
+    {
+      id: "F62",
+      statement: "fcb-0p05: no concave cell at any solve, a kink cell at every solve between 4 and 8 s, and 15 to 40 kink cells a solve, time-weighted over 4 to 8 s",
+      rule: { kind: "kink-cells", row: "fcb-0p05", fromS: JAN_WINDOW_FROM_S, toS: JAN_WINDOW_TO_S, low: 15, high: 40 },
+    },
+    {
+      id: "F63",
+      statement: "Every registered follow-up row takes under one hour, and the twenty-four under 4 core-hours",
+      rule: { kind: "wall-time", perRowSeconds: 3600, totalSeconds: 4 * 3600 },
+    },
+  ];
+  return {
+    cases,
+    reruns,
+    controls,
+    ladders: {
+      candidate: janLadder("corner-basal", "fcb", "candidate"),
+      reruns: [janLadder("all-top", "jat", "rerun"), janLadder("slope", "jsl", "rerun")],
+      controls: [janLadder("top-terrace (v4t)", "v4t", "control"), janLadder("uniform-facet (v4u)", "v4u", "control"), janLadder("constant (v4k)", "v4k", "control")],
+    },
+    g6: JAN_ROSTER.g5,
+    isolation: { candidate: "corner-basal", like: ["all-top", "uniform-facet (v4u)"], names: ["all-top", "uniform-facet"], measures: ["D", "L-4um", "H0-4um"] },
+    controlClause: JAN_ROSTER.controlClause,
+    forecasts,
+  };
+}
+
+/** The registered follow-up roster: four candidate rows, January's eight and V4's twelve reruns, item 6's rules and F59-F63. */
+export const CORNER_ROSTER: CornerRoster = buildCorner();
+export const CORNER_CASES: readonly CornerCase[] = CORNER_ROSTER.cases;
+
+export function cornerCase(id: string, roster: CornerRoster = CORNER_ROSTER): CornerCase {
+  const found = roster.cases.find((row) => row.id === id);
+  if (found === undefined) throw new Error(`no registered corner-basal row ${id}`);
+  return found;
+}
+
+/**
+ * The follow-up's `rows --only` (item 10): a comma-separated list of prefixes, run in the list's order.
+ * A prefix names fcb rows only; one naming a January row (rerun by rows --set jan) or a V4 control
+ * (rerun by rows --set v4) is refused by name, as is any other. Each prefix must name at least one
+ * row, and a row named twice runs once. Without --only, the four fcb rows in the roster's order.
+ */
+export function cornerSelection(only: string | undefined, roster: CornerRoster = CORNER_ROSTER): CornerCase[] {
+  if (only === undefined) return [...roster.cases];
+  const selected: CornerCase[] = [];
+  for (const prefix of only.split(",")) {
+    if (prefix === "") throw new Error("--only takes a comma-separated list of non-empty prefixes");
+    const matched = roster.cases.filter((row) => row.id.startsWith(prefix));
+    if (matched.length === 0) {
+      const january = roster.reruns.filter((row) => row.id.startsWith(prefix)).map((row) => row.id);
+      const control = roster.controls.filter((row) => row.id.startsWith(prefix)).map((row) => row.id);
+      if (january.length > 0) throw new Error(`"${prefix}" names January's row(s) ${january.join(", ")}, which rerun under rows --set jan (follow-up item 5); rows --set corner runs fcb rows only`);
+      if (control.length > 0) throw new Error(`"${prefix}" names V4's control row(s) ${control.join(", ")}, which rerun under rows --set v4 (follow-up item 5); rows --set corner runs fcb rows only`);
+      throw new Error(`no registered corner-basal row starts with "${prefix}"`);
     }
     for (const row of matched) if (!selected.includes(row)) selected.push(row);
   }

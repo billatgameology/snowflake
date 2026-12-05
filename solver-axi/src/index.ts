@@ -3,8 +3,10 @@
 // Newton solver of the WP4 V1b protocol (registered 2026-12-01), the top-terrace arm, its
 // classification, sibling Newton entry and end-time growth of the WP4 V4 protocol (registered
 // 2026-12-01), and January's all-top and slope arms, their stepped.ts rules, composite closure and
-// stepped Newton entry (WP4 January protocol, registered 2026-12-01). It imports only @vcc/core and
-// its own files, uses no Node API, and never replaces the CPU oracle.
+// stepped Newton entry (WP4 January protocol, registered 2026-12-01), and the follow-up's corner-basal
+// arm and its stepped.ts classification (WP4 follow-up protocol on corner cells, registered
+// 2026-12-05). It imports only @vcc/core and its own files, uses no Node API, and never replaces the
+// CPU oracle.
 
 export { axialFaceArea, radialFaceArea, ringVolume } from "./rings.ts";
 export {
@@ -37,6 +39,7 @@ export {
 export {
   AXI_ALL_TOP_SET,
   AXI_ARM_KINDS,
+  AXI_CORNER_BASAL_SET,
   AXI_FACETS,
   AXI_SLOPE_SET,
   AXI_SLOPE_STEP_HEIGHT_BASAL_M,
@@ -67,6 +70,7 @@ export {
   type AxiArm,
   type AxiCellClosure,
   type AxiConditions,
+  type AxiCornerBasalArm,
   type AxiFacet,
   type AxiFacetLaw,
   type AxiLinearArm,
@@ -80,6 +84,7 @@ export {
 export {
   AXI_SLOPE_NON_FINITE_TILT,
   allTopClassification,
+  cornerBasalClassification,
   slopeG,
   slopeLaws,
   slopeStepHeightM,

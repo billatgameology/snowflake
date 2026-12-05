@@ -250,6 +250,34 @@ import {
   type JanRowRecord,
 } from "../../verification/axisymmetric/table.ts";
 
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05): its roster, copy, readings and table.
+import { cornerBasalClassification } from "../src/index.ts";
+import { CORNER_CASES, CORNER_LABEL, CORNER_ROSTER, cornerCase, cornerSelection, type CornerCase, type CornerRoster } from "../../verification/axisymmetric/cases.ts";
+import { check7CornerBasalAreaFactor, harnessCornerBasalClassification, harnessFacingClass } from "../../verification/axisymmetric/checks.ts";
+import {
+  assembleCornerRow,
+  assembleCornerTable,
+  cornerEventsFile,
+  cornerFieldArrays,
+  cornerG6Reading,
+  cornerInputProblems,
+  cornerIsolationReading,
+  cornerMarkForecast,
+  cornerScratchFiles,
+  janGridSpec,
+  janSolverArm,
+  janTrajectory,
+  scoreCornerRow,
+  solveCornerCase,
+  type CornerEventsFile,
+  type CornerExercise,
+  type CornerG6Reading,
+  type CornerIsolationReading,
+  type CornerReadings,
+  type CornerRowInput,
+  type CornerRowRecord,
+} from "../../verification/axisymmetric/table.ts";
+
 const REPO_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const T = -15;
 const P = 101325;
@@ -3748,5 +3776,706 @@ describe("January table over a synthetic roster (items 5 to 10)", () => {
     expect(score({ ...slope, row: { ...slope.row, states } }).refusal).toMatch(/final: the recorded measures do not follow from the published state/);
     expect(score({ ...slope, events: { ...slope.events!, sha256: "0".repeat(64) } }).refusal).toBe("its events file is not the one its row records");
     expect(() => score({ ...slope, field: { ...slope.field!, sha256: "0".repeat(64) } })).toThrow(/field file is not the one its row records/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05), items 1 and 5 to 10, read through
+// the harness: the roster pinned here from the protocol's text; the harness's copy of item 2 against the
+// solver's on hand-built shapes, with corner-basal taken explicitly by harnessSteppedOperator, January's
+// trajectory and the shared scorer (a test per site, the challenge's should-fix 1); G6's reading and the
+// isolation reading on constructed records (pairs of exactly 5% and 4.999%, D <= 0, no corner cell, each
+// isolation outcome and an exact tie); the table's refusals; item 7's probe agreement on fcb-0p4 through
+// the producer and the scorer; and the pipeline over a cheap synthetic roster. No 0.05 um row runs here.
+// Numerics and development evidence only.
+
+/** The follow-up's ids, transcribed here independently of cases.ts. */
+const CORNER_IDS = JAN_TAGS.map((tag) => `fcb-${tag}`);
+const CORNER_PROBE_DIR = "evidence/phase10-axisymmetric-corner/probe/corner-basal";
+const CORNER_ARM = { kind: "corner-basal", set: "M1" } as const;
+
+describe("the follow-up's roster (follow-up items 1, 5 and 7)", () => {
+  it("registers the four fcb rows on January's case, January's eight and V4's twelve reruns, item 6's rules and item 7's probe records", () => {
+    expect(CORNER_CASES.map((row) => row.id)).toEqual(CORNER_IDS);
+    expect(CORNER_ROSTER.reruns.map((row) => row.id)).toEqual(JAN_CANDIDATE_IDS);
+    expect(CORNER_ROSTER.controls.map((row) => row.id)).toEqual(JAN_CONTROL_IDS);
+    for (const row of CORNER_CASES) {
+      // January item 5's case, unchanged: the jat row of the same grid differs only in id, family, arm and description.
+      const jan = JAN_CASES.find((entry) => entry.id === `jat-${row.cellTag}`) as JanCase;
+      expect([row.cellSizeM, row.grid, row.body, row.outer, row.endTimeS, row.readoutTimesS, row.coreRM, row.coreZM], row.id).toEqual([
+        jan.cellSizeM,
+        jan.grid,
+        jan.body,
+        jan.outer,
+        jan.endTimeS,
+        jan.readoutTimesS,
+        jan.coreRM,
+        jan.coreZM,
+      ]);
+      expect([row.set, row.family, row.role, row.arm, row.checks, row.coreMarginM], row.id).toEqual(["corner", "fcb", "candidate", CORNER_ARM, [1, 2, 3, 5, 7, 8, 12, 13], 2e-6]);
+    }
+    expect(Object.fromEntries(CORNER_CASES.map((row) => [row.id, row.probe?.file ?? null]))).toEqual({
+      "fcb-0p4": `${CORNER_PROBE_DIR}/jat-0p4.row.json`,
+      "fcb-0p2": `${CORNER_PROBE_DIR}/jat-0p2.row.json`,
+      "fcb-0p1": `${CORNER_PROBE_DIR}/jat-0p1.row.json`,
+      "fcb-0p05": null,
+    });
+    expect(CORNER_CASES.filter((row) => row.heldOut).map((row) => row.id)).toEqual(["fcb-0p05"]);
+    // Item 6: January item 6's test and labels, unchanged; the ladders coarse to fine; the isolation against jat and v4u.
+    expect(CORNER_ROSTER.g6).toEqual(JAN_ROSTER.g5);
+    expect([CORNER_ROSTER.ladders.candidate, ...CORNER_ROSTER.ladders.reruns, ...CORNER_ROSTER.ladders.controls].map((ladder) => [ladder.name, ladder.role, ladder.ids.join(",")])).toEqual([
+      ["corner-basal", "candidate", CORNER_IDS.join(",")],
+      ["all-top", "rerun", "jat-0p4,jat-0p2,jat-0p1,jat-0p05"],
+      ["slope", "rerun", "jsl-0p4,jsl-0p2,jsl-0p1,jsl-0p05"],
+      ["top-terrace (v4t)", "control", "v4t-0p4,v4t-0p2,v4t-0p1,v4t-0p05"],
+      ["uniform-facet (v4u)", "control", "v4u-0p4,v4u-0p2,v4u-0p1,v4u-0p05"],
+      ["constant (v4k)", "control", "v4k-0p4,v4k-0p2,v4k-0p1,v4k-0p05"],
+    ]);
+    expect(CORNER_ROSTER.isolation).toEqual({ candidate: "corner-basal", like: ["all-top", "uniform-facet (v4u)"], names: ["all-top", "uniform-facet"], measures: ["D", "L-4um", "H0-4um"] });
+    expect(CORNER_ROSTER.controlClause).toEqual(JAN_ROSTER.controlClause);
+  });
+
+  it("selects rows --only by prefixes in the list's order, fcb rows only; January's and V4's ids refused by name", () => {
+    expect(cornerSelection(undefined).map((row) => row.id)).toEqual(CORNER_IDS);
+    // Item 10's seventh process: fcb-0p1 first.
+    expect(cornerSelection("fcb-0p1,fcb-0p4,fcb-0p2").map((row) => row.id)).toEqual(["fcb-0p1", "fcb-0p4", "fcb-0p2"]);
+    expect(cornerSelection("fcb-0p05").map((row) => row.id)).toEqual(["fcb-0p05"]);
+    expect(cornerSelection("f,fcb-0p4").map((row) => row.id)).toEqual(CORNER_IDS);
+    expect(() => cornerSelection("jat-0p4")).toThrow(/"jat-0p4" names January's row\(s\) jat-0p4, which rerun under rows --set jan/);
+    expect(() => cornerSelection("fcb-0p4,jsl")).toThrow(/names January's row\(s\) jsl-0p4, jsl-0p2, jsl-0p1, jsl-0p05/);
+    expect(() => cornerSelection("v4u-0p05")).toThrow(/names V4's control row\(s\) v4u-0p05, which rerun under rows --set v4/);
+    expect(() => cornerSelection("x")).toThrow(/no registered corner-basal row starts with "x"/);
+    expect(() => cornerSelection("fcb-0p4,")).toThrow(/non-empty prefixes/);
+  });
+
+  it("reads item 7's committed probe records: the probe's corner-basal record of each grid under the jat id and the all-top arm, with the field digests item 7 lists", () => {
+    const files = cornerScratchFiles();
+    expect(files).toEqual(["jat-0p1", "jat-0p2", "jat-0p4"].map((name) => `${CORNER_PROBE_DIR}/${name}.row.json`));
+    const expected: Record<string, readonly [string, number]> = { "jat-0p4": ["8b7216c9", 1736560], "jat-0p2": ["a1ded494", 3207920], "jat-0p1": ["e0b9ba0f", 6686464] };
+    for (const file of files) {
+      const record = JSON.parse(readFileSync(`${REPO_ROOT}${file}`, "utf8")) as { id: string; arm: unknown; field: { sha256: string; bytes: number }; states: ReadonlyArray<{ timeS: number }> };
+      const [prefix, bytes] = expected[record.id] as readonly [string, number];
+      expect([record.arm, record.field.sha256.slice(0, 8), record.field.bytes, record.states.map((state) => state.timeS)], file).toEqual([{ kind: "all-top", set: "M1" }, prefix, bytes, [4, 8]]);
+    }
+  });
+});
+
+/** The follow-up's two hand-built shapes on V4's 0.4 um grid: the staircase with two kink cells, and the one-cell slot two cells deep. */
+function cornerShapes(): { readonly grid: ReturnType<typeof makeAxiGrid>; readonly harness: ReturnType<typeof harnessGrid>; readonly shapes: ReadonlyArray<{ readonly name: string; readonly occupancy: Uint8Array; readonly corners: readonly number[] }> } {
+  const row = cornerCase("fcb-0p4");
+  const grid = makeAxiGrid({ cellSizeM: row.cellSizeM, ...row.grid });
+  const harness = harnessGrid({ cellSizeM: row.cellSizeM, ...row.grid });
+  const filled = fillByCentre(grid, (rCells, zCells) => rCells < row.body.radiusCells && zCells < row.body.halfThicknessCells);
+  const at = (i: number, j: number): number => i + grid.nr * j;
+  const shape = (cells: ReadonlyArray<readonly [number, number]>): Uint8Array => {
+    const occupancy = Uint8Array.from(filled);
+    for (const [i, j] of cells) occupancy[at(i, j)] = 1;
+    return occupancy;
+  };
+  return {
+    grid,
+    harness,
+    shapes: [
+      { name: "the staircase", occupancy: shape([[0, 10], [1, 10], [2, 10], [0, 11]]), corners: [at(3, 10), at(1, 11)] },
+      { name: "the one-cell slot", occupancy: shape([[0, 10], [1, 10], [3, 10], [4, 10], [0, 11], [1, 11], [3, 11], [4, 11]]), corners: [at(2, 10), at(2, 11)] },
+    ],
+  };
+}
+
+describe("the follow-up's copy of item 2 (checks 2, 3, 7 and 12), corner-basal taken explicitly", () => {
+  it("classifies corner-basal as the solver does: all-top's classes, runs and top flags, the basal law on kink and concave cells, on every hand-built shape", () => {
+    const { grid, shapes } = cornerShapes();
+    const all = [...SHAPES.map((shape) => ({ name: shape.name, ...occupancyOf(shape) })), ...shapes.map((shape) => ({ name: shape.name, nr: grid.nr, nz: grid.nz, filled: shape.occupancy }))];
+    let corners = 0;
+    for (const { name, nr, nz, filled } of all) {
+      const mine = harnessCornerBasalClassification(nr, nz, filled);
+      const theirs = cornerBasalClassification({ nr, nz }, filled);
+      const allTop = harnessAllTopClassification(nr, nz, filled);
+      expect(Array.from(mine.cellClass), name).toEqual(Array.from(theirs.cellClass));
+      expect(Array.from(mine.law), name).toEqual(Array.from(theirs.law));
+      expect(Array.from(mine.topTerrace), name).toEqual(Array.from(theirs.topTerrace));
+      expect(mine.runs.map((run) => [run.kind, run.line, run.first, run.last, run.firstEnd, run.lastEnd, run.top]), name).toEqual(
+        theirs.runs.map((run) => [run.kind, run.line, run.first, run.last, run.firstEnd, run.lastEnd, run.top]),
+      );
+      // all-top's copy is untouched: its laws are one on the corner cells, and its classes, runs and top flags are corner-basal's.
+      expect(Array.from(allTop.topTerrace), name).toEqual(Array.from(mine.topTerrace));
+      for (let p = 0; p < nr * nz; p++) {
+        const kind = mine.cellClass[p] as number;
+        if (kind !== TERRACE_KINK && kind !== TERRACE_CONCAVE) {
+          expect(mine.law[p], `${name} cell ${p}`).toBe(allTop.law[p]);
+          continue;
+        }
+        corners++;
+        expect([mine.law[p], allTop.law[p]], `${name} cell ${p}`).toEqual([TERRACE_LAW_BASAL, TERRACE_LAW_ONE]);
+      }
+    }
+    expect(corners).toBeGreaterThan(4);
+  });
+
+  it("harnessSteppedOperator: corner-basal's copy rebuilds the solver's operator bit for bit (F from the class, the basal law on corner cells); all-top's copy differs there and fails check 3; another kind is refused by name", () => {
+    const { grid, harness, shapes } = cornerShapes();
+    const physics = axiPhysics({ tempC: V4_T, pressurePa: V4_P, sigmaInfinity: V4_SIGMA });
+    const outer = { side: "monopole", top: "monopole" } as const;
+    const zero = new Float64Array(grid.nr * grid.nz);
+    for (const { name, occupancy, corners } of shapes) {
+      const problem = steppedProblem(grid, occupancy, zero, physics, outer, V4_SIGMA, CORNER_ARM, V4_T);
+      const result = solveStepped(problem, new Float64Array(grid.nr * grid.nz));
+      expect(result.converged, name).toBe(true);
+      const copy = harnessSteppedOperator(harness, occupancy, harnessPhysics(V4_T, V4_P), outer, V4_SIGMA, { tempC: V4_T, u: result.u }, { kind: "corner-basal" });
+      for (const array of ["diag", "offW", "offE", "offS", "offN", "crystalG", "outerG", "rhs", "areaFactor"] as const) {
+        expect(Array.from(copy[array]), `${name} ${array}`).toEqual(Array.from(result.operator[array]));
+      }
+      expect(Array.from(copy.surface).filter((_, p) => copy.crystalFaces[p] !== 0), name).toEqual(Array.from(result.surface).filter((_, p) => copy.crystalFaces[p] !== 0));
+      expect(check3FacetConvergence([{ reported: { start: name, converged: true, uptakeHalf: result.uptake }, u: result.u, copy }]).passed, name).toBe(true);
+      // F from the class: the window F on the corner cells, where all-top's copy has law one and corner-basal's the basal law.
+      const allTopCopy = harnessSteppedOperator(harness, occupancy, harnessPhysics(V4_T, V4_P), outer, V4_SIGMA, { tempC: V4_T, u: result.u }, { kind: "all-top" });
+      for (const p of corners) {
+        expect(copy.areaFactor[p], `${name} cell ${p}`).toBe(copy.windowAreaFactor[p]);
+        expect([copy.classification.law[p], allTopCopy.classification.law[p]], `${name} cell ${p}`).toEqual([HARNESS_TERRACE_CODES.laws.basal, HARNESS_TERRACE_CODES.laws.one]);
+        expect(copy.coefficient[p]!, `${name} cell ${p}`).toBeLessThan(1);
+        expect(allTopCopy.coefficient[p], `${name} cell ${p}`).toBe(1);
+      }
+      // Scored with all-top's copy, corner-basal's converged field fails the outer test (the probe's score.log saw the same).
+      const wrong = check3FacetConvergence([{ reported: { start: name, converged: true, uptakeHalf: result.uptake }, u: result.u, copy: allTopCopy }]);
+      expect(wrong.passed, name).toBe(false);
+      expect(wrong.value!, name).toBeGreaterThan(1e-6);
+      // Check 7 reads F from the class: the solver's F passes; F = 1 on a corner cell whose window F is not one fails, as does F off one on a facing cell.
+      expect(check7CornerBasalAreaFactor(copy, result.operator.areaFactor).passed, name).toBe(true);
+      const corner = corners.find((p) => (copy.windowAreaFactor[p] as number) !== 1) as number;
+      const unit = Float64Array.from(result.operator.areaFactor);
+      unit[corner] = 1;
+      const unitCheck = check7CornerBasalAreaFactor(copy, unit);
+      expect([unitCheck.passed, unitCheck.detail], name).toEqual([false, expect.stringMatching(new RegExp(`F 1 is not the window F .* on the copy's (kink|concave) cell ${corner}`))]);
+      const facing = Array.from(copy.crystalFaces).findIndex((faces, p) => faces !== 0 && harnessFacingClass(copy.classification.cellClass[p] as number) && (copy.windowAreaFactor[p] as number) !== 1);
+      expect(facing, name).toBeGreaterThanOrEqual(0);
+      const off = Float64Array.from(result.operator.areaFactor);
+      off[facing] = copy.windowAreaFactor[facing] as number;
+      expect(check7CornerBasalAreaFactor(copy, off).detail, name).toMatch(new RegExp(`is not 1 on the copy's facing cell ${facing}`));
+    }
+    // Another kind never falls through to a copy: it is refused by name, here and in the V1-V3 copy.
+    const { occupancy } = shapes[0]!;
+    expect(() => harnessSteppedOperator(harness, occupancy, harnessPhysics(V4_T, V4_P), outer, V4_SIGMA, { tempC: V4_T, u: zero }, { kind: "top-terrace" } as never)).toThrow(/there is no copy of the top-terrace arm/);
+    expect(() => harnessOperator(harness, occupancy, harnessPhysics(V4_T, V4_P), CORNER_ARM, outer, V4_SIGMA)).toThrow(/the corner-basal arm's copy is harnessSteppedOperator/);
+  });
+});
+
+/** The producer path of `main.ts rows --set corner`, without the files: row record, field and events, through JSON and bytes. */
+function produceCorner(row: CornerCase): CornerRowInput {
+  const solved = solveCornerCase(row);
+  const arrays = cornerFieldArrays(solved);
+  const bytes = encode(arrays);
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const field = { file: `${row.id}.field.f64`, bytes: bytes.length, sha256, layout: arrays.map((array) => ({ name: array.name, length: array.data.length })) };
+  const eventsFile = cornerEventsFile(solved);
+  const eventsBytes = Buffer.from(JSON.stringify(eventsFile), "utf8");
+  const events = { file: `${row.id}.events.json`, bytes: eventsBytes.length, sha256: createHash("sha256").update(eventsBytes).digest("hex") };
+  const commit = "c".repeat(40);
+  const record = assembleCornerRow(solved, eventsFile, field, events, {
+    ...RUN(solved.growthSeconds),
+    peakResidentKiB: 0,
+    commit,
+    clean: true,
+    treeAtStart: { commit, clean: true },
+    treeAtEnd: { commit, clean: true },
+    growthSeconds: solved.growthSeconds,
+  });
+  const rowBytes = JSON.stringify(record);
+  return {
+    source: `synthetic/${row.id}.row.json`,
+    rowSha256: createHash("sha256").update(rowBytes).digest("hex"),
+    row: JSON.parse(rowBytes) as CornerRowRecord,
+    field: { sha256, bytes: bytes.length, arrays: new Map(arrays.map((array) => [array.name, array.data])) },
+    events: { sha256: events.sha256, bytes: eventsBytes.length, record: JSON.parse(eventsBytes.toString("utf8")) as CornerEventsFile },
+  };
+}
+
+describe("fcb-0p4 through January's trajectory and the shared scorer, corner-basal taken explicitly (follow-up items 1, 6 and 7)", () => {
+  const scratch = new Map(cornerScratchFiles().map((file) => [file, JSON.parse(readFileSync(`${REPO_ROOT}${file}`, "utf8")) as unknown]));
+  const registered = cornerCase("fcb-0p4");
+  const input = produceCorner(registered);
+  const events = input.events!.record.events;
+  const grid = harnessGrid(janGridSpec(registered));
+
+  it("January's trajectory: corner-basal's runs are all-top's, its own law the basal law on kink cells; another kind is refused by name", () => {
+    expect(input.events!.record).toMatchObject({ schema: "phase10-axisymmetric-corner-events-v1", id: "fcb-0p4", arm: CORNER_ARM });
+    const corner = janTrajectory(grid, registered.arm, input.row.startFilledCells, events, []);
+    expect([corner.problem, corner.runs.compared, corner.runs.disagreeing, corner.measures.disagreeing]).toEqual([null, events.length, 0, 0]);
+    // The kink cells per solve (no concave cell on this grid, item 2): at least one at every solve from 4 to 8 s.
+    const window = corner.samples.filter((sample) => sample.timeS >= 4 && sample.timeS <= 8);
+    expect(window.every((sample) => sample.kink > 0)).toBe(true);
+    expect(corner.samples.every((sample) => sample.concave === 0)).toBe(true);
+    // The same events read as all-top: the same runs, but its own law is one on the kink cells, so its own-law switches differ.
+    const asAllTop = janTrajectory(grid, { kind: "all-top", set: "M1" }, input.row.startFilledCells, events, []);
+    expect(asAllTop.runs.disagreeing).toBe(0);
+    expect(asAllTop.lawSwitches.v4).toEqual(corner.lawSwitches.v4);
+    expect(asAllTop.lawSwitches.own).not.toEqual(corner.lawSwitches.own);
+    expect(() => janTrajectory(grid, { kind: "top-terrace", set: "M1" }, input.row.startFilledCells, events, [])).toThrow(
+      /the top-terrace arm is neither a January arm nor the follow-up's corner-basal/,
+    );
+  });
+
+  it("the shared scorer: every check passes with corner-basal's own check 7, 12 and order argument, and item 7's values, counts and field digest equal the probe's bit for bit", () => {
+    const row = scoreCornerRow(registered, input, scratch);
+    expect([row.status, row.refusal]).toEqual(["scored", null]);
+    expect(row.checksPassed, JSON.stringify(row.checks.filter((check) => !check.passed))).toBe(true);
+    expect(row.checks.map((check) => check.check)).toEqual([1, 2, 3, 5, 7, 8, 12, 13]);
+    // Each switch took corner-basal: check 7 read F from the class, check 12 compared all-top's runs, check 5's order argument is all-top's.
+    expect(row.checks.find((check) => check.check === 7)!.detail).toMatch(/facing cells \(F = 1\), \d+ kink and 0 concave cells \(the window F, read from the class; 0 with a window F of one\)/);
+    expect(row.checks.find((check) => check.check === 12)!.detail).toMatch(new RegExp(`all-top runs at ${events.length} solves .*: 0 disagree`));
+    expect(row.startCheck!.orderArgument.quantity).toBe("alphaHK(s*) F (window F)");
+    expect(row.startCheck!.relativeDifference!).toBeLessThan(1e-9);
+    // Item 7: L, R0, D, H0 and V at 4 s and 8 s; solves, completions, Newton steps, inner iterations, restarts; the largest outer measure and balance; the field.
+    const probe = row.probe!;
+    expect([probe.values.length, probe.counts.length, probe.largest.length]).toEqual([10, 6, 2]);
+    expect([probe.allEqual, probe.diagnose, probe.largestRelative, probe.field.equal, probe.field.solver!.sha256.slice(0, 8)]).toEqual([true, false, 0, true, "8b7216c9"]);
+    expect(probe.counts.map((count) => [count.name, count.solver])).toEqual([
+      ["solves", 43],
+      ["completions", 42],
+      ["Newton steps", 172],
+      ["largest Newton steps in a solve", 5],
+      ["inner iterations", 9584],
+      ["restarts", 0],
+    ]);
+    // Item 6's readings: kink cells at every solve from 4 to 8 s, none concave; the corner cells' closure at both states below one.
+    const readings = row.readings!;
+    expect(readings.precondition.solvesWithNone).toBe(0);
+    expect(readings.precondition.solvesWithCornerCell).toBe(readings.precondition.solvesInWindow);
+    expect(readings.precondition.solvesWithKinkCell).toBe(readings.precondition.solvesInWindow);
+    expect([readings.solvesWithConcaveCell, readings.concave.largest]).toEqual([0, 0]);
+    expect(readings.kink.mean.mean!).toBeCloseTo(4.364, 3);
+    expect(row.cornerClosure.map((state) => [state.state, state.kink, state.concave])).toEqual([["readout", 3, 0], ["final", 4, 0]]);
+    for (const state of row.cornerClosure) expect(state.coefficient!.largest).toBeLessThan(1);
+    // A probe value moved by 2e-6 relative, and a probe field digest changed, are diagnosed with both values reported.
+    const moved = JSON.parse(JSON.stringify(scratch.get(registered.probe!.file))) as { states: Array<{ shape: { halfLengthM: number } }>; field: { sha256: string } };
+    moved.states[1]!.shape.halfLengthM *= 1 + 2e-6;
+    const diagnosed = scoreCornerRow(registered, input, new Map(scratch).set(registered.probe!.file, moved)).probe!;
+    expect([diagnosed.allEqual, diagnosed.diagnose]).toEqual([false, true]);
+    const value = diagnosed.values.find((entry) => entry.timeS === 8 && entry.measure === "L")!;
+    expect([value.equal, value.probe, value.solver]).toEqual([false, moved.states[1]!.shape.halfLengthM, row.states[1]!.shape.halfLengthM]);
+    const digest = JSON.parse(JSON.stringify(scratch.get(registered.probe!.file))) as { field: { sha256: string } };
+    digest.field.sha256 = "0".repeat(64);
+    const byDigest = scoreCornerRow(registered, input, new Map(scratch).set(registered.probe!.file, digest)).probe!;
+    expect([byDigest.allEqual, byDigest.diagnose, byDigest.field.equal, byDigest.largestRelative]).toEqual([false, true, false, 0]);
+  });
+
+  it("January's scorer refuses a case naming corner-basal by name, never reading it as all-top", () => {
+    const allTop = JAN_CASES.find((row) => row.id === "jat-0p4") as JanCase;
+    const jan = { ...allTop, arm: CORNER_ARM };
+    // January's producer refuses the arm (janSolverArm, below), so the scorer reads jat-0p4's own record relabelled with the corner-basal arm.
+    const produced = produceJan(allTop);
+    const relabelled: JanRowInput = { ...produced, row: { ...produced.row, case: jan, arm: CORNER_ARM }, events: { ...produced.events!, record: { ...produced.events!.record, arm: CORNER_ARM } } };
+    expect(() => scoreJanRow(jan, relabelled, new Map())).toThrow(/^jat-0p4: a January row grows the all-top or slope arm, not the corner-basal arm/);
+  });
+
+  it("janSolverArm refuses a corner-basal arm by name, after the floor arm's refusal, so January's producer never grows it; January's all-top and slope rows keep their arms", () => {
+    for (const row of [...JAN_CASES, ...JAN_ROSTER.conditional.filter((entry) => entry.built)]) expect(janSolverArm(row), row.id).toBe(row.arm);
+    const jan = { ...(JAN_CASES.find((row) => row.id === "jat-0p4") as JanCase), arm: CORNER_ARM };
+    expect(() => janSolverArm(jan)).toThrow(/^jat-0p4: a January row grows the all-top or slope arm, not the corner-basal arm/);
+    expect(() => solveJanCase(jan)).toThrow(/^jat-0p4: a January row grows the all-top or slope arm, not the corner-basal arm/);
+    // The floor arm's refusal keeps its message and comes first.
+    expect(() => janSolverArm({ ...jan, built: false })).toThrow(/^jat-0p4: the floor arm \(all-top-floor\) is built only on its trigger \(January item 5\); it is not built$/);
+    expect(() => janSolverArm(JAN_ROSTER.conditional.find((row) => row.id === "jaf-0p1")!)).toThrow(/^jaf-0p1: the floor arm \(all-top-floor\) is built only on its trigger/);
+  });
+});
+
+describe("G6's reading of corner-basal on constructed records (follow-up item 6)", () => {
+  const ladder = CORNER_ROSTER.ladders.candidate;
+  const exercised = (overrides: Record<string, { solvesInWindow: number; solvesWithCornerCell: number } | null> = {}): Map<string, CornerExercise | null> =>
+    new Map(CORNER_IDS.map((id) => [id, id in overrides ? (overrides[id] ?? null) : { solvesInWindow: 20, solvesWithCornerCell: 20 }]));
+  const read = (fine: { L: number; R0: number; D: number }, coarse: { L: number; R0: number; D: number }, extras = {}, exercise = exercised()) =>
+    cornerG6Reading(ladder, new Map(janFakeLadder("fcb", fine, coarse, extras)), exercise, CORNER_ROSTER.g6);
+
+  it("reads a pair of exactly 5% as not converged and one of 4.999% as converged, on L, R0 and D alike", () => {
+    expect(0.05 * 20).toBe(1);
+    const exactly = read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19 });
+    expect(exactly.reading).toBe("not converged");
+    expect(exactly.clauses.find((clause) => clause.measure === "D")).toMatchObject({ difference: 1, bound: 1, under: false });
+    const inside = read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.0002 });
+    expect(inside.clauses.find((clause) => clause.measure === "D")!.pair).toBeCloseTo(0.04999, 12);
+    expect([inside.reading, inside.labels]).toEqual(["converged", []]);
+    expect(read({ L: 40, R0: 40, D: 20 }, { L: 38, R0: 40, D: 20 }).reading).toBe("not converged");
+    expect(read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 38, D: 20 }).reading).toBe("not converged");
+    expect(read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 21 }).reading).toBe("not converged");
+    expect(inside.gridError.map((entry) => entry.measure)).toEqual(["L", "R0", "D", "L-4um", "R0-2um", "H0-4um"]);
+    expect(inside.gridError.find((entry) => entry.measure === "D")!.lastIncrement).toBe(20 - 19.0002);
+  });
+
+  it("reads D <= 0 on a finest row, and no kink or concave cell at a solve from 4 to 8 s, as not read (not exercised)", () => {
+    for (const depth of [0, -1e-9]) {
+      const flat = read({ L: 40, R0: 40, D: depth }, { L: 40, R0: 40, D: 19.5 });
+      expect([flat.reading, flat.precondition.holds, flat.notReadBecause], String(depth)).toEqual(["not read", false, ["not exercised: D at 8 s is not positive on fcb-0p05"]]);
+    }
+    const noCorner = read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 }, {}, exercised({ "fcb-0p1": { solvesInWindow: 400, solvesWithCornerCell: 0 } }));
+    expect([noCorner.reading, noCorner.notReadBecause]).toEqual(["not read", ["not exercised: no kink or concave cell of fcb-0p1 at a solve from 4 to 8 s"]]);
+    expect(noCorner.precondition.rows.map((entry) => [entry.id, entry.positive, entry.exercised, entry.solvesWithCornerCell])).toEqual([
+      ["fcb-0p1", true, false, 0],
+      ["fcb-0p05", true, true, 20],
+    ]);
+    const both = read({ L: 40, R0: 40, D: 0 }, { L: 40, R0: 40, D: 19.5 }, {}, exercised({ "fcb-0p05": { solvesInWindow: 400, solvesWithCornerCell: 0 } }));
+    expect(both.notReadBecause).toEqual(["not exercised: D at 8 s is not positive on fcb-0p05; no kink or concave cell of fcb-0p05 at a solve from 4 to 8 s"]);
+    // A finest row not scored leaves the precondition unread.
+    const unscored = read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 }, {}, exercised({ "fcb-0p05": null }));
+    expect(unscored.notReadBecause).toEqual(["the precondition is not read on fcb-0p05"]);
+  });
+
+  it("labels a pass at 8 s only and a pass whose growth pairs are 5% or more, and reads a failed check, a failure or a refusal as not read; slope's labels do not apply", () => {
+    const late = read({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 }, { fine: { early: { L: 40, R0: 40, D: 20 } }, coarse: { early: { L: 40, R0: 40, D: 18 } } });
+    expect([late.reading, late.labels]).toEqual(["converged", ["at 8 s only"]]);
+    const growth = read({ L: 6e-6, R0: 3e-6, D: 1e-6 }, { L: 5.8e-6, R0: 3e-6, D: 0.98e-6 });
+    expect([growth.reading, growth.labels]).toEqual(["converged", ["passes V4's test, growth not converged"]]);
+    const rows = new Map(janFakeLadder("fcb", { L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.5 }));
+    rows.set("fcb-0p2", { ...(rows.get("fcb-0p2") as JanReadable), checksPassed: false, failing: [7] });
+    rows.set("fcb-0p4", { ...(rows.get("fcb-0p4") as JanReadable), status: "not-converged", failure: "newton-step-limit" });
+    rows.set("fcb-0p1", { ...(rows.get("fcb-0p1") as JanReadable), status: "refused", refusal: "its events file is not the one its row records" });
+    rows.delete("fcb-0p05");
+    const unread = cornerG6Reading(ladder, rows, exercised({ "fcb-0p1": null, "fcb-0p05": null }), CORNER_ROSTER.g6);
+    expect(unread.reading).toBe("not read");
+    expect(unread.notReadBecause).toEqual([
+      "fcb-0p4 has a named failure (newton-step-limit)",
+      "fcb-0p2 fails check(s) 7",
+      "fcb-0p1 is refused (its events file is not the one its row records)",
+      "fcb-0p05 is missing",
+      "the precondition is not read on fcb-0p1 and fcb-0p05",
+    ]);
+  });
+});
+
+describe("the isolation reading on constructed records (follow-up item 6)", () => {
+  // all-top's finest pairs near January's (D 16.37%, L - 4 um 13.23%, H0 - 4 um -8.0%) and uniform-facet's (3.47%, 0.73%, -3.00%).
+  type Pair = readonly [{ L: number; R0: number; D: number }, { L: number; R0: number; D: number }];
+  const allTop: Pair = [{ L: 7.1e-6, R0: 3e-6, D: 2.7e-6 }, { L: 6.69e-6, R0: 3e-6, D: 2.258e-6 }];
+  const v4u: Pair = [{ L: 5.7e-6, R0: 3e-6, D: 0.98e-6 }, { L: 5.6876e-6, R0: 3e-6, D: 0.946e-6 }];
+  const rows = (candidate: Pair, first: Pair = allTop, second: Pair = v4u): Map<string, JanReadable> =>
+    new Map([...janFakeLadder("fcb", ...candidate), ...janFakeLadder("jat", ...first), ...janFakeLadder("v4u", ...second)]);
+  const g6 = (reading: CornerG6Reading["reading"]): CornerG6Reading => ({ ...cornerG6Reading(CORNER_ROSTER.ladders.candidate, new Map(), new Map(), CORNER_ROSTER.g6), reading, notReadBecause: reading === "not read" ? ["fcb-0p05 is missing"] : [] });
+
+  it("reads like all-top, like uniform-facet or mixed with each call, by the smaller absolute difference in points; an exact tie is neither; G6's reading beside it", () => {
+    const likeAllTop = cornerIsolationReading(rows(allTop), CORNER_ROSTER, g6("not converged"));
+    expect([likeAllTop.reading, likeAllTop.calls.map((entry) => entry.call), likeAllTop.converged]).toEqual(["like all-top", ["all-top", "all-top", "all-top"], "not converged"]);
+    expect(likeAllTop.statement).toMatch(/^like all-top \(D nearer all-top .*does not move them, and uniform-facet's other two differences from all-top .* stay untested\. .*corner-basal reads "not converged"/);
+    const likeUniform = cornerIsolationReading(rows(v4u), CORNER_ROSTER, g6("not converged"));
+    expect([likeUniform.reading, likeUniform.calls.map((entry) => entry.call)]).toEqual(["like uniform-facet", ["uniform-facet", "uniform-facet", "uniform-facet"]]);
+    // "like uniform-facet" beside "not converged" says that the pairs moved, not that corner-basal converges.
+    expect(likeUniform.statement).toMatch(/moves the three pairs to uniform-facet's side, the effect of one matched code change.*corner-basal reads "not converged", so the pairs moved, not that corner-basal converges/);
+    expect(cornerIsolationReading(rows(v4u), CORNER_ROSTER, g6("converged")).statement).not.toMatch(/so the pairs moved/);
+    // D near all-top's, L - 4 um and H0 - 4 um near uniform-facet's: mixed, with each call.
+    const mixed = cornerIsolationReading(rows([{ L: 5.71e-6, R0: 3e-6, D: 2.7e-6 }, { L: 5.69e-6, R0: 3e-6, D: 2.258e-6 }]), CORNER_ROSTER, g6("not converged"));
+    expect([mixed.reading, mixed.calls.map((entry) => entry.call)]).toEqual(["mixed", ["all-top", "uniform-facet", "uniform-facet"]]);
+    expect(mixed.statement).toMatch(/^mixed \(D nearer all-top \(/);
+    // A tie, exact in float64: D pairs 0.1875 against 0.25 and 0.125, called neither.
+    const tie = cornerIsolationReading(
+      rows([{ L: 7.1e-6, R0: 3e-6, D: 1 }, { L: 6.69e-6, R0: 3e-6, D: 0.8125 }], [{ ...allTop[0], D: 1 }, { ...allTop[1], D: 0.75 }], [{ ...v4u[0], D: 1 }, { ...v4u[1], D: 0.875 }]),
+      CORNER_ROSTER,
+      g6("not converged"),
+    );
+    expect(tie.calls[0]).toMatchObject({ measure: "D", candidate: 0.1875, first: 0.25, second: 0.125, call: "neither" });
+    expect(tie.calls[0]!.nearness).toMatchObject({ toFirstPoints: 6.25, toSecondPoints: 6.25, midpoint: 0.1875 });
+    expect(tie.reading).toBe("mixed");
+  });
+
+  it("is made only when corner-basal is read, and not read when a pair is missing", () => {
+    const unread = cornerIsolationReading(rows(allTop), CORNER_ROSTER, g6("not read"));
+    expect([unread.read, unread.reading]).toEqual([false, "not read"]);
+    expect(unread.notReadBecause[0]).toMatch(/corner-basal is not read \(fcb-0p05 is missing\), and the isolation reading is made only when it is read/);
+    const missing = rows(allTop);
+    missing.set("v4u-0p05", { ...(missing.get("v4u-0p05") as JanReadable), status: "not-converged" });
+    expect(cornerIsolationReading(missing, CORNER_ROSTER, g6("not converged")).reading).toBe("not read");
+  });
+});
+
+describe("F59 to F63 on constructed records (follow-up item 7)", () => {
+  type Status = "scored" | "not-converged" | "failed" | "refused";
+  type Scored = { status: Status; wallSeconds: number; readings: CornerReadings | null };
+  // corner-basal's finest pairs at 8 s: D 2.5 against 2.0 um (20%), L - 4 um 3.0 against 2.55 um (15%), H0 - 4 um 0.5 against 0.55 um (-10%).
+  const rows = (fine = { L: 7e-6, R0: 3e-6, D: 2.5e-6 }, coarse = { L: 6.55e-6, R0: 3e-6, D: 2e-6 }): Map<string, JanReadable> => new Map(janFakeLadder("fcb", fine, coarse));
+  // fcb-0p05's corner-cell readings over 4 to 8 s: no concave cell, a kink cell at each of 400 solves, 20 kink cells a solve.
+  const readings = (change: { concave?: number; kinkSolves?: number; inWindow?: number; kinkMean?: number | null; fromS?: number } = {}): CornerReadings => {
+    const inWindow = change.inWindow ?? 400;
+    return {
+      fromS: change.fromS ?? 4,
+      toS: 8,
+      solvesWithConcaveCell: change.concave ?? 0,
+      precondition: { solvesInWindow: inWindow, solvesWithCornerCell: inWindow, solvesWithNone: 0, solvesWithKinkCell: change.kinkSolves ?? inWindow },
+      kink: { mean: { fromS: 4, toS: 8, coveredS: 4, mean: change.kinkMean === undefined ? 20 : change.kinkMean }, atReadout: 12, atEnd: 28, largest: 40 },
+    } as unknown as CornerReadings;
+  };
+  const ALL_IDS = [...CORNER_IDS, ...JAN_CANDIDATE_IDS, ...JAN_CONTROL_IDS];
+  const scoredWith = (changes: Record<string, Partial<Scored>> = {}): Map<string, Scored> => {
+    const scored = new Map<string, Scored>(ALL_IDS.map((id) => [id, { status: "scored", wallSeconds: 60, readings: id === "fcb-0p05" ? readings() : null }]));
+    for (const [id, change] of Object.entries(changes)) scored.set(id, { ...(scored.get(id) as Scored), ...change });
+    return scored;
+  };
+  type Isolation = Pick<CornerIsolationReading, "read" | "reading" | "notReadBecause">;
+  const isolationRead = (reading: "like all-top" | "like uniform-facet" | "mixed"): Isolation => ({ read: true, reading, notReadBecause: [] });
+  const mark = (id: string, rowsNow = rows(), scoredNow = scoredWith(), isolation: Isolation = isolationRead("like all-top")) =>
+    cornerMarkForecast(CORNER_ROSTER.forecasts.find((forecast) => forecast.id === id)!, rowsNow, scoredNow, isolation, CORNER_ROSTER);
+  const outcome = (...args: Parameters<typeof mark>) => {
+    const result = mark(...args);
+    return [result.outcome, result.clauses, result.clausesInside];
+  };
+
+  it("transcribes F59 to F63 from item 7's table", () => {
+    const rules = Object.fromEntries(CORNER_ROSTER.forecasts.map((forecast) => [forecast.id, forecast.rule]));
+    expect(Object.keys(rules)).toEqual(["F59", "F60", "F61", "F62", "F63"]);
+    expect(rules["F59"]).toEqual({ kind: "pair-at-least", fine: "fcb-0p05", coarse: "fcb-0p1", measure: "D", fraction: 0.05 });
+    expect(rules["F60"]).toEqual({
+      kind: "pair-ranges",
+      fine: "fcb-0p05",
+      coarse: "fcb-0p1",
+      ranges: [
+        { measure: "D", low: 0.1, high: 0.3 },
+        { measure: "L-4um", low: 0.08, high: 0.24 },
+        { measure: "H0-4um", low: -0.12, high: -0.03 },
+      ],
+    });
+    expect(rules["F61"]).toEqual({ kind: "isolation", reading: "like all-top" });
+    expect(rules["F62"]).toEqual({ kind: "kink-cells", row: "fcb-0p05", fromS: 4, toS: 8, low: 15, high: 40 });
+    expect(rules["F63"]).toEqual({ kind: "wall-time", perRowSeconds: 3600, totalSeconds: 14400 });
+  });
+
+  it("marks F59 a hit at a D pair of exactly 5% and a miss at 4.999%, and F60 a hit at a range's edge and a miss just outside it", () => {
+    // In units of 1: D 20 against 19 is a pair of exactly 5%, 19.0002 one of 4.999%.
+    expect(outcome("F59", rows({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19 }))).toEqual(["hit", 1, 1]);
+    expect(mark("F59", rows({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19 })).detail).toBe("1 of 1 clause(s) inside: D pair 0.05");
+    expect(outcome("F59", rows({ L: 40, R0: 40, D: 20 }, { L: 40, R0: 40, D: 19.0002 }))).toEqual(["miss", 1, 0]);
+    expect(outcome("F60")).toEqual(["hit", 3, 3]);
+    // D 20 against 14 is a pair of exactly 30%, the upper edge (inclusive); L - 4 um (10%) and H0 - 4 um (-10%) stay inside.
+    expect(v4Pair(20, 14)).toBe(0.3);
+    expect(outcome("F60", rows({ L: 40, R0: 40, D: 20 }, { L: 36, R0: 40, D: 14 }))).toEqual(["hit", 3, 3]);
+    // The next double below 14 puts D's pair just above 30%: that clause alone misses.
+    const outside = mark("F60", rows({ L: 40, R0: 40, D: 20 }, { L: 36, R0: 40, D: 14 - 2 ** -49 }));
+    expect([outside.outcome, outside.clauses, outside.clausesInside]).toEqual(["miss", 3, 2]);
+    expect(outside.detail).toMatch(/^2 of 3 clause\(s\) inside: D pair 0\.3000000000000001 in \[0\.1, 0\.3\]; L-4um pair 0\.1000000\d+ in \[0\.08, 0\.24\]; H0-4um pair -0\.1000000\d+ in \[-0\.12, -0\.03\]$/);
+  });
+
+  it("marks F61 a hit on \"like all-top\", a miss on any other reading, and not scored when the isolation is not read", () => {
+    expect(outcome("F61", rows(), scoredWith(), isolationRead("like all-top"))).toEqual(["hit", 1, 1]);
+    expect(outcome("F61", rows(), scoredWith(), isolationRead("mixed"))).toEqual(["miss", 1, 0]);
+    expect(outcome("F61", rows(), scoredWith(), isolationRead("like uniform-facet"))).toEqual(["miss", 1, 0]);
+    const unread = mark("F61", rows(), scoredWith(), { read: false, reading: "not read", notReadBecause: ["corner-basal is not read (fcb-0p05 is missing)"] });
+    expect([unread.outcome, unread.clauses, unread.clausesInside]).toEqual(["not-scored", 1, 0]);
+    expect(unread.detail).toBe("0 of 1 clause(s) inside: the isolation reading is not read (corner-basal is not read (fcb-0p05 is missing)): not scored");
+    expect(unread.reading).toMatch(/F61 closes as not scored when the isolation is not read/);
+  });
+
+  it("marks F62 on fcb-0p05 by its three clauses, each failing alone: a concave cell, a solve from 4 to 8 s without a kink cell, the kink mean outside 15 to 40", () => {
+    expect(outcome("F62")).toEqual(["hit", 3, 3]);
+    expect(mark("F62").detail).toBe(
+      "3 of 3 clause(s) inside: fcb-0p05's solves with a concave cell 0 (none at any solve); solves with a kink cell 400 of 400 starting from 4 to 8 s (every one); " +
+        "kink cells a solve, time-weighted over 4 to 8 s, 20 in [15, 40]",
+    );
+    // The band's edges are inclusive.
+    for (const kinkMean of [15, 40]) expect(outcome("F62", rows(), scoredWith({ "fcb-0p05": { readings: readings({ kinkMean }) } })), String(kinkMean)).toEqual(["hit", 3, 3]);
+    // Each clause failing alone: a concave cell at one solve; one solve from 4 to 8 s without a kink cell; the next doubles outside the band, and no mean.
+    const concave = mark("F62", rows(), scoredWith({ "fcb-0p05": { readings: readings({ concave: 1 }) } }));
+    expect([concave.outcome, concave.clausesInside, concave.detail]).toEqual(["miss", 2, expect.stringMatching(/: fcb-0p05's solves with a concave cell 1 \(none at any solve\); /)]);
+    const gap = mark("F62", rows(), scoredWith({ "fcb-0p05": { readings: readings({ kinkSolves: 399 }) } }));
+    expect([gap.outcome, gap.clausesInside, gap.detail]).toEqual(["miss", 2, expect.stringMatching(/; solves with a kink cell 399 of 400 starting from 4 to 8 s \(every one\); /)]);
+    for (const kinkMean of [15 - 2 ** -49, 40 + 2 ** -47, null]) {
+      expect(outcome("F62", rows(), scoredWith({ "fcb-0p05": { readings: readings({ kinkMean }) } })), String(kinkMean)).toEqual(["miss", 3, 2]);
+    }
+    // No solve in the window misses the second clause; a window other than the rule's misses both window clauses.
+    expect(outcome("F62", rows(), scoredWith({ "fcb-0p05": { readings: readings({ inWindow: 0 }) } }))).toEqual(["miss", 3, 2]);
+    expect(outcome("F62", rows(), scoredWith({ "fcb-0p05": { readings: readings({ fromS: 1.5 }) } }))).toEqual(["miss", 3, 1]);
+  });
+
+  it("marks F63 over the twenty-four registered rows: each under an hour (strict), the sum under 4 core-hours (strict)", () => {
+    expect(outcome("F63")).toEqual(["hit", 25, 25]);
+    expect(mark("F63").detail).toMatch(/^25 of 25 clause\(s\) inside: fcb-0p4 60\.0 s; fcb-0p2 60\.0 s; .*; jsl-0p05 60\.0 s; v4t-0p4 60\.0 s; .*; v4k-0p05 60\.0 s; sum 1440\.0 s \(0\.400 core-hours\) under 14400 s: true$/);
+    // A row at exactly an hour misses its clause.
+    expect(outcome("F63", rows(), scoredWith({ "v4t-0p05": { wallSeconds: 3600 } }))).toEqual(["miss", 25, 24]);
+    // Every row at 600 s, each under an hour: the sum is exactly 14,400 s, not under it.
+    const sum = mark("F63", rows(), scoredWith(Object.fromEntries(ALL_IDS.map((id) => [id, { wallSeconds: 600 }]))));
+    expect([sum.outcome, sum.clauses, sum.clausesInside]).toEqual(["miss", 25, 24]);
+    expect(sum.detail).toMatch(/; sum 14400\.0 s \(4\.000 core-hours\) under 14400 s: false$/);
+    expect(mark("F63").reading).toMatch(/F63 sums the twenty-four rows' wall times from their run blocks \(a stopped attempt is in no row record; the results page adds any\), and a load-check stop is a miss of its first clause$/);
+  });
+
+  it("misses every clause on a row that is not counted (a growth solve not converged, a refusal), and the sum's", () => {
+    const uncounted = rows();
+    uncounted.set("fcb-0p05", { ...(uncounted.get("fcb-0p05") as JanReadable), status: "not-converged", failure: "newton-step-limit" });
+    expect([outcome("F59", uncounted), outcome("F60", uncounted)]).toEqual([["miss", 1, 0], ["miss", 3, 0]]);
+    expect(mark("F59", uncounted).detail).toBe("0 of 1 clause(s) inside: D pair not counted");
+    expect(mark("F60", uncounted).detail).toBe("0 of 3 clause(s) inside: D pair not counted in [0.1, 0.3]; L-4um pair not counted in [0.08, 0.24]; H0-4um pair not counted in [-0.12, -0.03]");
+    for (const status of ["not-converged", "failed", "refused"] as const) {
+      expect(outcome("F62", rows(), scoredWith({ "fcb-0p05": { status } })), status).toEqual(["miss", 3, 0]);
+      // Its F63 clause and the sum's miss; the other twenty-three hold.
+      expect(outcome("F63", rows(), scoredWith({ "fcb-0p05": { status } })), status).toEqual(["miss", 25, 23]);
+    }
+    expect(mark("F62", rows(), scoredWith({ "fcb-0p05": { status: "refused" } })).detail).toMatch(/: fcb-0p05's solves with a concave cell not counted .*kink cell not counted .*, not counted in \[15, 40\]$/);
+  });
+});
+
+/** A constructed corner-basal table input: only what the table's refusals read (id, run block, source). */
+function cornerFakeInput(id: string, run: { commit: string; clean: boolean }, source = `rows/x/${id}.row.json`): CornerRowInput {
+  return { source, rowSha256: "", row: { id, run } as unknown as CornerRowRecord, field: null, events: null };
+}
+
+describe("the follow-up's table refusals (follow-up item 10)", () => {
+  const clean = { commit: "a".repeat(40), clean: true };
+  const candidates = (): CornerRowInput[] => CORNER_IDS.map((id) => cornerFakeInput(id, clean));
+  const reruns = (): JanRowInput[] => JAN_CANDIDATE_IDS.map((id) => janFakeInput(id, clean, `jan/x/${id}.row.json`));
+  const controls = (): V4RowInput[] => JAN_CONTROL_IDS.map((id) => v4FakeInput(id, clean, `controls/x/${id}.row.json`));
+
+  it("refuses a duplicate, an unregistered or a missing id in each set, an unclean tree and another commit, naming each", () => {
+    expect(cornerInputProblems(candidates(), reruns(), controls(), CORNER_ROSTER)).toEqual([]);
+    expect(cornerInputProblems([...candidates(), cornerFakeInput("fcb-0p1", clean, "rows/y/fcb-0p1.row.json")], reruns(), controls(), CORNER_ROSTER)).toEqual([
+      "fcb-0p1 appears 2 times (rows/x/fcb-0p1.row.json, rows/y/fcb-0p1.row.json)",
+    ]);
+    // January's and V4's ids read below --in are unregistered there.
+    expect(cornerInputProblems([...candidates(), cornerFakeInput("jat-0p4", clean)], reruns(), controls(), CORNER_ROSTER)).toEqual(["jat-0p4 is not a registered corner-basal row (rows/x/jat-0p4.row.json)"]);
+    expect(cornerInputProblems(candidates(), [...reruns(), janFakeInput("jaf-0p1", clean)], controls(), CORNER_ROSTER)).toEqual(["jaf-0p1 is not one of January's eight candidate rows (rows/x/jaf-0p1.row.json)"]);
+    expect(cornerInputProblems(candidates(), reruns(), [...controls(), v4FakeInput("v4d-0p1", clean)], CORNER_ROSTER)).toEqual(["v4d-0p1 is not one of V4's twelve control rows (rows/x/v4d-0p1.row.json)"]);
+    expect(cornerInputProblems(candidates().slice(0, 3), reruns().slice(1), controls().slice(0, 11), CORNER_ROSTER)).toEqual([
+      "1 registered candidate row(s) missing (fcb-0p05)",
+      "1 registered January rerun row(s) missing (jat-0p4)",
+      "1 registered V4 control rerun row(s) missing (v4k-0p05)",
+    ]);
+    const unclean = reruns().map((input) => (input.row.id === "jsl-0p2" ? janFakeInput("jsl-0p2", { ...clean, clean: false }) : input));
+    expect(cornerInputProblems(candidates(), unclean, controls(), CORNER_ROSTER)).toEqual(["row(s) whose run block names a tree that was not clean (jsl-0p2)"]);
+    const other = candidates().map((input) => (input.row.id === "fcb-0p05" ? cornerFakeInput("fcb-0p05", { commit: "b".repeat(40), clean: true }) : input));
+    expect(cornerInputProblems(other, reruns(), controls(), CORNER_ROSTER)).toEqual([
+      `rows ran at different commits (${"a".repeat(40)}: ${[...CORNER_IDS.slice(0, 3), ...JAN_CANDIDATE_IDS, ...JAN_CONTROL_IDS].join(", ")}; ${"b".repeat(40)}: fcb-0p05)`,
+    ]);
+  });
+
+  it("refuses to assemble with every reason at once and without the regression comparison", () => {
+    const own = { commit: "a".repeat(40), clean: true };
+    expect(() => assembleCornerTable(candidates().slice(1), reruns(), controls(), null, new Map(), new Map(), new Map(), own)).toThrow(
+      /^refusing to assemble the corner-cell table: 1 registered candidate row\(s\) missing \(fcb-0p4\); the regression comparison \(check 11\) is missing$/,
+    );
+  });
+});
+
+// The follow-up's pipeline over a cheap synthetic roster: four corner-basal rows, January's two ladders
+// and V4's three at 0.4 um grown to 3 s with a readout at 1.5 s, under ids of their own, through the
+// producers, the files' JSON and bytes, and the table.
+function syntheticCornerRoster(): CornerRoster {
+  const ks = [1, 2, 3, 4];
+  const candidate = (k: number): CornerCase => ({ ...cornerCase("fcb-0p4"), id: `syn-fcb-${k}`, endTimeS: 3, readoutTimesS: [1.5], probe: null, heldOut: false, description: `synthetic fcb ${k}` });
+  const rerun = (family: "jat" | "jsl", k: number): JanCase => {
+    const registered = JAN_CASES.find((row) => row.family === family && row.cellTag === "0p4") as JanCase;
+    return { ...registered, id: `syn-${family}-${k}`, endTimeS: 3, readoutTimesS: [1.5], probe: null, heldOut: false, description: `synthetic ${family} ${k}` };
+  };
+  const control = (family: "v4t" | "v4u" | "v4k", k: number): V4Case => {
+    const registered = V4_CASES.find((row) => row.id === `${family}-0p4`) as V4Case;
+    return { ...registered, id: `syn-${family}-${k}`, endTimeS: 3, readoutTimesS: [1.5], fixedShapeSplits: [], probeKnownTimesS: [], heldOut: false, probe: [], scratchRuns: [], description: `synthetic ${family} ${k}` };
+  };
+  const ladder = (name: string, family: string, role: "candidate" | "rerun" | "control") => ({ name, family, role, ids: ks.map((k) => `syn-${family}-${k}`) });
+  return {
+    cases: ks.map((k) => candidate(k)),
+    reruns: [...ks.map((k) => rerun("jat", k)), ...ks.map((k) => rerun("jsl", k))],
+    controls: [...ks.map((k) => control("v4t", k)), ...ks.map((k) => control("v4u", k)), ...ks.map((k) => control("v4k", k))],
+    ladders: {
+      candidate: ladder("corner-basal", "fcb", "candidate"),
+      reruns: [ladder("all-top", "jat", "rerun"), ladder("slope", "jsl", "rerun")],
+      controls: [ladder("top-terrace (v4t)", "v4t", "control"), ladder("uniform-facet (v4u)", "v4u", "control"), ladder("constant (v4k)", "v4k", "control")],
+    },
+    g6: { ...JAN_ROSTER.g5, endTimeS: 3, readoutTimeS: 1.5, secondWindow: { ...JAN_ROSTER.g5.secondWindow, against: "syn-jsl-4" } },
+    isolation: CORNER_ROSTER.isolation,
+    controlClause: { ...JAN_ROSTER.controlClause, fine: "syn-v4k-4", coarse: "syn-v4k-3" },
+    // Item 7's forecasts on the synthetic ids: the pairs between the two finest rows, F62 on the finest over its readout to its end time.
+    forecasts: CORNER_ROSTER.forecasts.map((forecast) => {
+      const rule = forecast.rule;
+      if (rule.kind === "pair-at-least" || rule.kind === "pair-ranges") return { ...forecast, rule: { ...rule, fine: "syn-fcb-4", coarse: "syn-fcb-3" } };
+      if (rule.kind === "kink-cells") return { ...forecast, rule: { ...rule, row: "syn-fcb-4", fromS: 1.5, toS: 3 } };
+      return forecast;
+    }),
+  };
+}
+
+describe("the follow-up's table over a synthetic roster (follow-up items 5 to 10)", () => {
+  const roster = syntheticCornerRoster();
+  const candidates = roster.cases.map((row) => produceCorner(row));
+  const reruns = roster.reruns.map((row) => produceJan(row));
+  const controls = roster.controls.map((row) => produceV4(row));
+  const digest = (id: string) => ({ sha256: createHash("sha256").update(id).digest("hex"), bytes: 64 });
+  const equal = (ids: readonly string[]): RegressionInput => ({ committed: new Map(ids.map((id) => [id, digest(id)])), rerun: new Map(ids.map((id) => [id, { recorded: digest(id), file: digest(id) }])) });
+  const committedOf = (inputs: ReadonlyArray<{ readonly row: { readonly id: string }; readonly field: { readonly sha256: string; readonly bytes: number } | null; readonly events: { readonly sha256: string; readonly bytes: number } | null }>) =>
+    inputs.map((input) => [input.row.id, { field: { sha256: input.field!.sha256, bytes: input.field!.bytes }, events: { sha256: input.events!.sha256, bytes: input.events!.bytes } }] as const);
+  const committed = new Map([...committedOf(reruns), ...committedOf(controls)]);
+  const regression = { v1v3: equal(AXI_CASES.map((row) => row.id)), v1b: equal(V1B_CASES.map((row) => row.id)), committed };
+  const own = { commit: "d".repeat(40), clean: true };
+
+  it("assembles with every row scored and every check passing; reads G6, the reruns by January's rules and the isolation reading; check 11 over the twenty reruns", () => {
+    const table = assembleCornerTable(candidates, reruns, controls, regression, new Map(), new Map(), new Map(), own, roster);
+    expect([table.schema, table.label, table.registeredRows]).toEqual(["phase10-axisymmetric-corner-table-v1", CORNER_LABEL, 24]);
+    expect(table.consumed.map((entry) => [entry.id, entry.role, entry.rowSha256])).toEqual([
+      ...candidates.map((input) => [input.row.id, "candidate", input.rowSha256]),
+      ...reruns.map((input) => [input.row.id, "rerun", input.rowSha256]),
+      ...controls.map((input) => [input.row.id, "control", input.rowSha256]),
+    ]);
+    for (const row of [...table.rows, ...table.reruns, ...table.controls]) {
+      expect(row.status, row.id).toBe("scored");
+      expect(row.checksPassed, `${row.id}: ${JSON.stringify(row.checks.filter((check) => !check.passed))}`).toBe(true);
+      expect(row.states.map((state) => [state.name, state.timeS]), row.id).toEqual([["readout", 1.5], ["final", 3]]);
+    }
+    expect(table.rows.map((row) => row.checks.map((check) => check.check).join(","))).toEqual(Array(4).fill("1,2,3,5,7,8,12,13"));
+    // Each ladder is one grid: every pair zero. D at 3 s is positive and kink cells are present from 1.5 to 3 s: corner-basal reads converged.
+    for (const pair of table.pairs) expect(pair.pair, `${pair.ladder} ${pair.measure}`).toBe(0);
+    expect(table.g6.candidate.precondition.rows.map((entry) => [entry.id, entry.positive, entry.exercised])).toEqual([["syn-fcb-3", true, true], ["syn-fcb-4", true, true]]);
+    expect([table.g6.candidate.reading, table.g6.candidate.labels]).toEqual(["converged", []]);
+    expect(table.g6.reruns.map((reading) => [reading.ladder, reading.role, reading.reading])).toEqual([["all-top", "rerun", "converged"], ["slope", "rerun", "converged"]]);
+    expect(table.g6.controls.map((reading) => reading.reading)).toEqual(["converged", "converged", "converged"]);
+    expect(table.g6.controlClause.passes).toBe(true);
+    // Every pair zero on all three ladders: exact ties, called neither, so mixed, with G6's reading beside it.
+    expect([table.isolation.reading, table.isolation.calls.map((entry) => entry.call), table.isolation.converged]).toEqual(["mixed", ["neither", "neither", "neither"], "converged"]);
+    expect([table.regression.v1v3.equal, table.regression.v1b.equal, table.regression.janFields.equal, table.regression.janEvents.equal, table.regression.v4Fields.equal, table.regression.v4Events.equal]).toEqual([46, 20, 8, 8, 12, 12]);
+    // No concave cell on the two finest rows: every reading concerns kink cells only (item 6, Scope).
+    expect([table.readings.kinkOnly, table.readings.kinkOnlyStatement]).toEqual([true, "no concave cell formed at any solve of syn-fcb-3 or syn-fcb-4: every reading concerns kink cells only"]);
+    const fcb = table.readings.rows.find((row) => row.id === "syn-fcb-4")!;
+    expect(fcb.kinkMean!).toBeGreaterThan(0);
+    expect(fcb.cornerClosure.map((state) => state.state)).toEqual(["readout", "final"]);
+    // No concave cell, so every solve in the window with a corner cell has a kink cell.
+    expect(fcb.solvesWithKinkCell).toBe(fcb.solvesInWindow! - fcb.solvesWithNone!);
+    expect(table.agreement).toEqual({ rows: [], allEqual: true, diagnose: [] });
+    // Item 7's five forecasts, marked after the isolation reading: every pair zero misses F59 and F60, the reading "mixed" misses F61,
+    // F62's three clauses follow syn-fcb-4's own readings, and twenty-four short rows hit F63.
+    expect(table.forecasts.map((mark) => mark.id)).toEqual(["F59", "F60", "F61", "F62", "F63"]);
+    const [f59, f60, f61, f62, f63] = table.forecasts;
+    expect([f59!.outcome, f59!.detail]).toEqual(["miss", "0 of 1 clause(s) inside: D pair 0"]);
+    expect([f60!.outcome, f60!.detail]).toEqual(["miss", "0 of 3 clause(s) inside: D pair 0 in [0.1, 0.3]; L-4um pair 0 in [0.08, 0.24]; H0-4um pair 0 in [-0.12, -0.03]"]);
+    expect([f61!.outcome, f61!.detail]).toEqual(["miss", "0 of 1 clause(s) inside: the isolation reading is \"mixed\", against \"like all-top\""]);
+    const kinkInside = [
+      fcb.solvesWithConcaveCell === 0,
+      fcb.solvesInWindow! > 0 && fcb.solvesWithKinkCell === fcb.solvesInWindow,
+      fcb.kinkMean !== null && fcb.kinkMean >= 15 && fcb.kinkMean <= 40,
+    ].filter(Boolean).length;
+    expect([f62!.outcome, f62!.clauses, f62!.clausesInside]).toEqual([kinkInside === 3 ? "hit" : "miss", 3, kinkInside]);
+    expect(f62!.detail).toContain(`solves with a kink cell ${String(fcb.solvesWithKinkCell)} of ${String(fcb.solvesInWindow)} starting from 1.5 to 3 s (every one); kink cells a solve, time-weighted over 1.5 to 3 s, ${String(fcb.kinkMean)} in [15, 40]`);
+    const wall = [...table.rows, ...table.reruns, ...table.controls].reduce((sum, row) => sum + row.wallSeconds, 0);
+    expect([f63!.outcome, f63!.clauses, f63!.clausesInside]).toEqual(["hit", 25, 25]);
+    expect(f63!.detail.endsWith(`; sum ${wall.toFixed(1)} s (${(wall / 3600).toFixed(3)} core-hours) under 14400 s: true`)).toBe(true);
+  });
+
+  it("refuses a rerun whose events file is not the committed one (check 11), and a probe record that is not the probe's (item 7)", () => {
+    const moved = new Map(committed);
+    moved.set("syn-jat-2", { ...committed.get("syn-jat-2")!, events: digest("x") });
+    expect(() => assembleCornerTable(candidates, reruns, controls, { ...regression, committed: moved }, new Map(), new Map(), new Map(), own, roster)).toThrow(
+      /check 11 does not hold \(46 of 46 V1-V3, 20 of 20 V1b, 8 and 7 of 8 January field and events files, 12 and 12 of 12 V4 control field and events files reproduce their committed digests\): syn-jat-2: re-run field/,
+    );
+    const probed: CornerRoster = { ...roster, cases: roster.cases.map((row, k) => (k === 0 ? { ...row, probe: { file: `${CORNER_PROBE_DIR}/jat-0p2.row.json` } } : row)) };
+    const record = JSON.parse(readFileSync(`${REPO_ROOT}${CORNER_PROBE_DIR}/jat-0p2.row.json`, "utf8")) as unknown;
+    expect(() => assembleCornerTable(candidates, reruns, controls, regression, new Map([[`${CORNER_PROBE_DIR}/jat-0p2.row.json`, record]]), new Map(), new Map(), own, probed)).toThrow(
+      /syn-fcb-1: evidence\/phase10-axisymmetric-corner\/probe\/corner-basal\/jat-0p2\.row\.json is not the probe's record of the jat-0p4 grid under the all-top arm/,
+    );
+  });
+
+  it("fails check 12 on an edited law at a kink cell, and refuses a row whose files do not follow from each other", () => {
+    const input = candidates.find((entry) => entry.row.id === "syn-fcb-4")!;
+    const registered = roster.cases.find((row) => row.id === "syn-fcb-4")!;
+    expect(scoreCornerRow(registered, input, new Map()).checksPassed).toBe(true);
+    const classes = input.field!.arrays.get("final.class")!;
+    const law = Float64Array.from(input.field!.arrays.get("final.law")!);
+    const kink = classes.findIndex((value) => value === TERRACE_KINK);
+    expect(law[kink]).toBe(TERRACE_LAW_BASAL);
+    law[kink] = TERRACE_LAW_ONE;
+    const edited = scoreCornerRow(registered, { ...input, field: { ...input.field!, arrays: new Map(input.field!.arrays).set("final.law", law) } }, new Map());
+    const check12 = edited.checks.find((check) => check.check === 12)!;
+    expect([check12.passed, check12.value]).toEqual([false, 1]);
+    expect(check12.detail).toMatch(/final: \d+ boundary cells, 0 class and 1 law disagreements/);
+    expect(scoreCornerRow(registered, { ...input, events: { ...input.events!, sha256: "0".repeat(64) } }, new Map()).refusal).toBe("its events file is not the one its row records");
+    expect(scoreCornerRow(registered, { ...input, row: { ...input.row, schema: "phase10-axisymmetric-jan-row-v1" as never } }, new Map()).refusal).toBe("schema is missing or unknown");
+    expect(() => scoreCornerRow(registered, { ...input, field: { ...input.field!, sha256: "0".repeat(64) } }, new Map())).toThrow(/field file is not the one its row records/);
   });
 });

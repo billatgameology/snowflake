@@ -32,6 +32,13 @@
 // Each piece is a separate export, and newton.ts's steppedProblem calls each through this module's
 // exports, so that a module replacement of one of them (January item 8's controls) reaches the
 // solver. The x_s, a and R_w are this plan's numerical choices, R_w non-transferable (Rule 11).
+//
+// corner-basal (WP4 follow-up protocol on corner cells, registered 2026-12-05, items 1 to 3): one more
+// export, the corner-basal classification: allTopClassification's result with TERRACE_LAW_BASAL on
+// every cell whose class is TERRACE_KINK or TERRACE_CONCAVE, in a new law array; runs, top flags and
+// classes are all-top's, so terraceAreaFactors keeps the window F on those cells, and all-top's own
+// result is never written. It reads the occupancy only (no fill, no field), and it is a separate export
+// so that the follow-up's module replacements (its item 8) reach the solver through newton.ts.
 // Numerics and development evidence only: no physical or validation claim. Pure module: no Node APIs.
 
 import type { AxiGrid } from "./grid.ts";
@@ -43,6 +50,8 @@ import {
 import {
   TERRACE_BASAL_DOWN,
   TERRACE_BASAL_UP,
+  TERRACE_CONCAVE,
+  TERRACE_KINK,
   TERRACE_LAW_BASAL,
   TERRACE_LAW_ONE,
   TERRACE_LAW_PRISM,
@@ -74,6 +83,25 @@ export function allTopClassification(grid: GridShape, filled: Uint8Array): Terra
   const registered = classifyTerraces(grid, filled);
   const runs = registered.runs.map((run) => ({ ...run, top: true }));
   return { ...registered, runs, ...terraceLaws(grid, registered.cellClass, runs) };
+}
+
+// ---------------------------------------------------------------------------------------------
+// corner-basal (WP4 follow-up protocol on corner cells, registered 2026-12-05).
+
+/**
+ * The corner-basal classification of an occupancy (follow-up items 1 to 3): allTopClassification's
+ * result with TERRACE_LAW_BASAL on every cell whose class is TERRACE_KINK or TERRACE_CONCAVE, in a new
+ * law array. Runs, top flags and classes are all-top's, so terraceAreaFactors keeps the window F on
+ * those cells; facing cells keep all-top's law with F = 1. all-top's result is never written.
+ */
+export function cornerBasalClassification(grid: GridShape, filled: Uint8Array): TerraceClassification {
+  const allTop = allTopClassification(grid, filled);
+  const law = Uint8Array.from(allTop.law);
+  for (let p = 0; p < law.length; p++) {
+    const kind = allTop.cellClass[p] as number;
+    if (kind === TERRACE_KINK || kind === TERRACE_CONCAVE) law[p] = TERRACE_LAW_BASAL;
+  }
+  return { ...allTop, law };
 }
 
 // ---------------------------------------------------------------------------------------------

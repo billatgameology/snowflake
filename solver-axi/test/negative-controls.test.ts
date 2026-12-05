@@ -53,6 +53,19 @@
 // mutation changed at the 4 s and 8 s states (void at zero). As for V4, the table lists them as run by
 // the suite (JAN_SUITE_CONTROLS), and the exact suite run is their receipt. Numerics and development
 // evidence only: no physical or validation claim.
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05) item 8 adds two, by the same module
+// replacement of stepped.ts: newton.ts's steppedProblem builds every corner-basal problem through
+// stepped.ts's cornerBasalClassification, so the replacements reach the solver, and the harness's copy of
+// corner-basal (checks.ts) imports nothing from solver-axi at run time. Each row runs through the
+// follow-up's producer and is scored with its table's row function (scoreCornerRow):
+//   - corner-basal with kink and concave cells restored to coefficient one (cornerBasalClassification
+//     returning its result with TERRACE_LAW_ONE on those cells, which is all-top's), on fcb-0p2 grown to
+//     8 s: must fail checks 3 and 12; the mutated run is all-top and grows jat-0p2's crystal;
+//   - corner-basal with F = 1 on kink and concave cells (their top flags set, so terraceAreaFactors gives
+//     them F = 1; laws unchanged), on fcb-0p2 grown to 8 s: must fail checks 7 and 3.
+// Each first runs unmutated on fcb-0p2, equals the probe's committed record bit for bit and passes every
+// check, and each reports the boundary cells whose law or F its mutation changed at the 4 s and 8 s states
+// (void at zero). The table lists them as run by the suite (CORNER_SUITE_CONTROLS).
 
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -74,6 +87,9 @@ const mutation = vi.hoisted(() => ({
   slopeWithoutFills: false,
   slopeNoBarrier: false,
   slopeWalkPastConvexEdges: false,
+  // The follow-up's item 8, in stepped.ts.
+  cornerAtOne: false,
+  cornerUnitF: false,
 }));
 
 vi.mock("../../verification/axisymmetric/oracle-mass.ts", async (importOriginal) => {
@@ -222,6 +238,24 @@ vi.mock("../src/stepped.ts", async (importOriginal) => {
       if (mutation.slopeWalkPastConvexEdges) return walkPastConvexEdges(...args);
       return original.slopeWindow(...args);
     },
+    cornerBasalClassification: (...args: Parameters<typeof original.cornerBasalClassification>): ReturnType<typeof original.cornerBasalClassification> => {
+      const registered = original.cornerBasalClassification(...args);
+      const corner = (p: number): boolean => registered.cellClass[p] === terrace.TERRACE_KINK || registered.cellClass[p] === terrace.TERRACE_CONCAVE;
+      if (mutation.cornerAtOne) {
+        // The follow-up's control 1: kink and concave cells restored to coefficient one; runs, top flags and classes kept.
+        const law = Uint8Array.from(registered.law);
+        for (let p = 0; p < law.length; p++) if (corner(p)) law[p] = terrace.TERRACE_LAW_ONE;
+        return { ...registered, law };
+      }
+      if (mutation.cornerUnitF) {
+        // The follow-up's control 2: F = 1 on kink and concave cells, their top flags set so that terraceAreaFactors
+        // resets their F to one; laws, runs and classes kept.
+        const topTerrace = Uint8Array.from(registered.topTerrace);
+        for (let p = 0; p < topTerrace.length; p++) if (corner(p)) topTerrace[p] = 1;
+        return { ...registered, topTerrace };
+      }
+      return registered;
+    },
     slopeG: (...args: Parameters<typeof original.slopeG>): number => {
       // The registered g, with its refusal of a non-finite tilt.
       const registered = original.slopeG(...args);
@@ -338,6 +372,24 @@ import {
   type SolvedJanCase,
 } from "../../verification/axisymmetric/table.ts";
 import { isSteppedArm, steppedProblem } from "../src/index.ts";
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05): its producer and row scorer.
+import { cornerCase, type CornerCase } from "../../verification/axisymmetric/cases.ts";
+import {
+  assembleCornerRow,
+  cornerEventsFile,
+  cornerFieldArrays,
+  scoreCornerRow,
+  solveCornerCase,
+  type CornerEventsFile,
+  type CornerRowInput,
+  type CornerRowRecord,
+  type CornerTableRow,
+  type SolvedCornerCase,
+} from "../../verification/axisymmetric/table.ts";
+import { TERRACE_CONCAVE, TERRACE_KINK, TERRACE_LAW_BASAL } from "../src/index.ts";
+
+/** Counted when the follow-up's second control was written: the corner cells whose F its mutation changes at 4 s and 8 s. */
+const CORNER_CONTROL_2_CELLS: readonly number[] = [5, 7];
 
 /** Placeholder walk records: the controls read errors and checks, not the walk. */
 const NO_ESTIMATE = { value: Number.NaN, standardError: Number.NaN, walkers: 0 };
@@ -1126,5 +1178,204 @@ describe("solver-axi January negative controls (WP4 January protocol item 8)", (
       expect(scored.checksPassed, id).toBe(true);
       expect(scored.probe!.allEqual, id).toBe(true);
     }
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// The follow-up's controls (WP4 follow-up protocol on corner cells, registered 2026-12-05, item 8). Each
+// row runs through the follow-up's producer (solveCornerCase, the field and events files and the row
+// record, as `main.ts rows --set corner` writes them, through JSON and bytes) and is scored with the
+// follow-up table's scoreCornerRow, whose checks use the harness's copy of corner-basal. fcb-0p2 is
+// probe-known; no held-out row runs here.
+
+/** The committed January row record of jat-0p2: control 1's mutated run is all-top and grows that crystal (item 8). */
+const JAN_COMMITTED_JAT_0P2 = "evidence/phase10-axisymmetric-jan/rows/jat-0p2.row.json";
+
+interface ScoredCorner {
+  readonly registered: CornerCase;
+  readonly solved: SolvedCornerCase;
+  readonly input: CornerRowInput;
+  readonly scored: CornerTableRow;
+}
+
+/** An fcb row through the producer path of `main.ts rows --set corner` and the table's scoreCornerRow, read against its committed probe record. */
+function scoreCornerControlRow(id: string): ScoredCorner {
+  const registered = cornerCase(id);
+  const probeRecord = registered.probe;
+  if (registered.heldOut || probeRecord === null) throw new Error(`${id} is held out or has no probe record: it does not run here`);
+  const solved = solveCornerCase(registered);
+  const arrays = cornerFieldArrays(solved);
+  const bytes = Buffer.alloc(8 * arrays.reduce((sum, array) => sum + array.data.length, 0));
+  let offset = 0;
+  for (const { data } of arrays) {
+    for (const value of data) {
+      bytes.writeDoubleLE(value, offset);
+      offset += 8;
+    }
+  }
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const eventsFile = cornerEventsFile(solved);
+  const eventsBytes = Buffer.from(JSON.stringify(eventsFile), "utf8");
+  const eventsSha256 = createHash("sha256").update(eventsBytes).digest("hex");
+  const commit = "0".repeat(40);
+  const row = assembleCornerRow(
+    solved,
+    eventsFile,
+    { file: `${id}.field.f64`, bytes: bytes.length, sha256, layout: arrays.map((array) => ({ name: array.name, length: array.data.length })) },
+    { file: `${id}.events.json`, bytes: eventsBytes.length, sha256: eventsSha256 },
+    {
+      command: "negative-controls.test.ts",
+      node: process.version,
+      host: { platform: process.platform, arch: process.arch, cpuModel: "test" },
+      startedAt: "",
+      finishedAt: "",
+      wallSeconds: solved.growthSeconds,
+      peakResidentKiB: 0,
+      commit,
+      clean: true,
+      treeAtStart: { commit, clean: true },
+      treeAtEnd: { commit, clean: true },
+      growthSeconds: solved.growthSeconds,
+    },
+  );
+  const rowBytes = JSON.stringify(row);
+  const input: CornerRowInput = {
+    source: "negative-controls.test.ts",
+    rowSha256: createHash("sha256").update(rowBytes).digest("hex"),
+    row: JSON.parse(rowBytes) as CornerRowRecord,
+    field: { sha256, bytes: bytes.length, arrays: new Map(arrays.map((array) => [array.name, array.data])) },
+    events: { sha256: eventsSha256, bytes: eventsBytes.length, record: JSON.parse(eventsBytes.toString("utf8")) as CornerEventsFile },
+  };
+  const probe = JSON.parse(readFileSync(`${REPO_ROOT}${probeRecord.file}`, "utf8")) as unknown;
+  return { registered, solved, input, scored: scoreCornerRow(registered, input, new Map([[probeRecord.file, probe]])) };
+}
+
+function cornerCheck(row: CornerTableRow, number: number): { readonly passed: boolean; readonly value: number | null; readonly detail: string } {
+  const found = row.checks.find((entry) => entry.check === number);
+  if (found === undefined) throw new Error(`${row.id} has no check ${number}`);
+  return found;
+}
+
+function cornerCheckLine(row: CornerTableRow): string {
+  return row.checks.map((check) => `${check.check} ${check.passed ? "passes" : "FAILS"} (${String(check.value)})`).join("; ");
+}
+
+type CornerFlag = "cornerAtOne" | "cornerUnitF";
+
+/**
+ * What the stepped.ts mutation `flag` changes at each published state of an fcb row (4 s, then 8 s): the
+ * solver's own problem (newton.ts's steppedProblem) at the state's occupancy and the fills recorded at
+ * the state's solve, built with the mutation off and on. The one built with it on must be the one the
+ * mutated solver published at that state (its laws and F, bit for bit), so the count is the run's own:
+ * boundary cells whose law or F the mutation changes (void at zero).
+ */
+function cellsChangedByCornerMutation(result: ScoredCorner, flag: CornerFlag): number[] {
+  const grown = result.solved.result;
+  if (grown === null) throw new Error(`${result.registered.id}: the growth threw (${String(result.solved.error)})`);
+  const arm = grown.arm;
+  if (arm.kind !== "corner-basal") throw new Error(`${result.registered.id}: the ${arm.kind} arm is not corner-basal`);
+  const was = mutation[flag];
+  try {
+    return [...grown.readouts, grown.final].map((state) => {
+      const event = grown.events[state.eventIndex];
+      const published = state.stepped;
+      if (event === undefined || published === undefined) throw new Error(`${result.registered.id}: the state at ${String(state.timeS)} s has no solve record or no laws`);
+      const fill = new Float64Array(state.fill.length);
+      event.fills.cells.forEach((p, k) => {
+        fill[p] = event.fills.values[k] as number;
+      });
+      const build = (on: boolean): ReturnType<typeof steppedProblem> => {
+        mutation[flag] = on;
+        return steppedProblem(result.solved.grid, state.filled, fill, grown.physics, grown.outer, grown.conditions.sigmaInfinity, arm, grown.conditions.tempC);
+      };
+      const registered = build(false);
+      const mutated = build(true);
+      const at = `${flag} at ${String(state.timeS)} s`;
+      expect(Array.from(mutated.law), `${at}: the published laws`).toEqual(Array.from(published.law));
+      expect(Array.from(mutated.geometry.base.areaFactor), `${at}: the published F`).toEqual(Array.from(state.operator.areaFactor));
+      let cells = 0;
+      for (const p of registered.geometry.boundaryCells) {
+        if (registered.law[p] !== mutated.law[p] || !Object.is(registered.geometry.base.areaFactor[p], mutated.geometry.base.areaFactor[p])) cells++;
+      }
+      return cells;
+    });
+  } finally {
+    mutation[flag] = was;
+  }
+}
+
+describe("solver-axi corner-cell negative controls (WP4 follow-up protocol item 8)", () => {
+  it("the registered solver passes every check, 3, 7 and 12 among them, on fcb-0p2 grown to 8 s, equal to the probe bit for bit", () => {
+    const { scored } = scoreCornerControlRow("fcb-0p2");
+    expect(scored.status).toBe("scored");
+    expect(scored.checksPassed, JSON.stringify(scored.checks.filter((check) => !check.passed))).toBe(true);
+    for (const number of [3, 7, 12]) expect(cornerCheck(scored, number).passed, `check ${number}`).toBe(true);
+    // Item 7: L, R0, D, H0 and V at 4 s and 8 s, the counts, the largest outer measure and balance, and the field file equal the probe's record bit for bit.
+    const probe = scored.probe!;
+    expect([probe.allEqual, probe.diagnose, probe.largestRelative, probe.field.equal, probe.field.solver!.sha256.slice(0, 8), probe.field.solver!.bytes]).toEqual([true, false, 0, true, "a1ded494", 3207920]);
+    console.log(`corner-cell controls, fcb-0p2 unmutated: ${String(scored.solves?.count)} solves, equal to ${probe.file} bit for bit; checks: ${cornerCheckLine(scored)}`);
+  });
+
+  it("FAILS checks 3 and 12 with corner-basal's kink and concave cells restored to coefficient one, on fcb-0p2 grown to 8 s: the mutated run is all-top", () => {
+    mutation.cornerAtOne = true;
+    try {
+      const result = scoreCornerControlRow("fcb-0p2");
+      const cells = cellsChangedByCornerMutation(result, "cornerAtOne");
+      console.log(`corner-cell control 1, kink and concave cells restored to coefficient one, fcb-0p2: boundary cells changed at 4 s and 8 s ${JSON.stringify(cells)}`);
+      // The mutation acts at the checked states (void at zero).
+      expect(cells.reduce((sum, count) => sum + count, 0), `cells changed at 4 s and 8 s: ${cells.join(", ")}`).toBeGreaterThan(0);
+      // Item 8: the mutated run grows jat-0p2's crystal, whose 6 and 9 kink cells at 4 s and 8 s each carry a law the copy sets to basal (D:73).
+      expect(cells).toEqual([6, 9]);
+      // It is all-top bit for bit: the field file is the committed jat-0p2's (both states, their classes and laws, and both start fields).
+      const committed = JSON.parse(readFileSync(`${REPO_ROOT}${JAN_COMMITTED_JAT_0P2}`, "utf8")) as { field: { sha256: string; bytes: number } };
+      expect([result.input.field!.sha256, result.input.field!.bytes]).toEqual([committed.field.sha256, committed.field.bytes]);
+      expect(result.scored.status).toBe("scored");
+      console.log(`  checks: ${cornerCheckLine(result.scored)}`);
+      console.log(`  check 3: ${cornerCheck(result.scored, 3).detail}`);
+      console.log(`  check 12: ${cornerCheck(result.scored, 12).detail}`);
+      expect(cornerCheck(result.scored, 3).passed).toBe(false);
+      expect(cornerCheck(result.scored, 12).passed).toBe(false);
+      // Check 12's law disagreements at the two states are the changed cells.
+      expect(cornerCheck(result.scored, 12).detail).toMatch(/readout: \d+ boundary cells, 0 class and 6 law disagreements.*final: \d+ boundary cells, 0 class and 9 law disagreements/);
+      expect(result.scored.checksPassed).toBe(false);
+    } finally {
+      mutation.cornerAtOne = false;
+    }
+  });
+
+  it("FAILS checks 7 and 3 with F = 1 on corner-basal's kink and concave cells, on fcb-0p2 grown to 8 s", () => {
+    mutation.cornerUnitF = true;
+    try {
+      const result = scoreCornerControlRow("fcb-0p2");
+      const cells = cellsChangedByCornerMutation(result, "cornerUnitF");
+      console.log(`corner-cell control 2, F = 1 on kink and concave cells, fcb-0p2: boundary cells changed at 4 s and 8 s ${JSON.stringify(cells)}`);
+      // The mutation acts at the checked states (void at zero): every corner cell whose window F is not one.
+      expect(cells.reduce((sum, count) => sum + count, 0), `cells changed at 4 s and 8 s: ${cells.join(", ")}`).toBeGreaterThan(0);
+      expect(cells).toEqual(CORNER_CONTROL_2_CELLS);
+      // The laws are untouched: the published laws keep the basal law on every kink and concave cell.
+      const grown = result.solved.result!;
+      for (const state of [...grown.readouts, grown.final]) {
+        const classes = classifyTerraces(result.solved.grid, state.filled).cellClass;
+        classes.forEach((kind, p) => {
+          if (kind === TERRACE_KINK || kind === TERRACE_CONCAVE) expect(state.stepped!.law[p], `cell ${p}`).toBe(TERRACE_LAW_BASAL);
+        });
+      }
+      expect(result.scored.status).toBe("scored");
+      console.log(`  checks: ${cornerCheckLine(result.scored)}`);
+      console.log(`  check 7: ${cornerCheck(result.scored, 7).detail}`);
+      console.log(`  check 3: ${cornerCheck(result.scored, 3).detail}`);
+      expect(cornerCheck(result.scored, 7).passed).toBe(false);
+      expect(cornerCheck(result.scored, 7).detail).toMatch(/is not the window F/);
+      expect(cornerCheck(result.scored, 3).passed).toBe(false);
+      expect(result.scored.checksPassed).toBe(false);
+    } finally {
+      mutation.cornerUnitF = false;
+    }
+  });
+
+  it("restores the registered corner-basal solver after the mutations", () => {
+    const { scored } = scoreCornerControlRow("fcb-0p4");
+    expect(scored.checksPassed).toBe(true);
+    expect(scored.probe!.allEqual).toBe(true);
   });
 });

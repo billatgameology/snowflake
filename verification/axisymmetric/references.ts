@@ -56,6 +56,7 @@ export function kineticResistanceLength(arm: AxiArm, physics: ReferencePhysics):
   if (arm.kind === "all-top" || arm.kind === "slope") {
     throw new Error(`the ${arm.kind} arm has no constant kinetic resistance (January has no reference)`);
   }
+  if (arm.kind === "corner-basal") throw new Error("the corner-basal arm has no constant kinetic resistance (the corner-cell follow-up has no reference)");
   requirePositive(arm.alphaHK, "alphaHK");
   return physics.kineticLengthM / arm.alphaHK;
 }
@@ -73,6 +74,7 @@ export function sphereFreeSpaceCapacitance(radiusM: number, arm: AxiArm, conditi
   if (arm.kind === "all-top" || arm.kind === "slope") {
     throw new Error(`the ${arm.kind} arm has no sphere reference (January compares grids, not a reference)`);
   }
+  if (arm.kind === "corner-basal") throw new Error("the corner-basal arm has no sphere reference (the corner-cell follow-up compares grids, not a reference)");
   const physics = referencePhysics(conditions);
   const analytic = sphericalAnalytic(
     {

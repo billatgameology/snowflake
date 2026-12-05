@@ -36,6 +36,14 @@
 // c(s) where alphaHK(facet, T, s) is zero. For fixed g, s c(s) is convex and nondecreasing. The
 // conditional floor arm (`all-top-floor`, January item 5) is built only if its trigger fires; it is
 // not built here. Numerics and development evidence only: no physical or validation claim.
+//
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05, items 1 and 2) adds one named
+// arm, `corner-basal` (set M1): all-top, except that kink and concave cells take core's M1 basal law
+// at their own surface value, by V1b item 2's closure (cellClosure below, with the basal law), with
+// the window F they have under all-top. Its classification is stepped.ts's; it takes all-top's
+// stepped path (isSteppedArm, steppedLaws, newton.ts's stepped entry, check 5's second start) and
+// adds no constant and no parameter. The basal law on those cells is the plan's isolation device, not
+// a sourced law for kink or concave sites.
 
 import {
   C_ICE,
@@ -69,18 +77,26 @@ export const AXI_SLOPE_STEP_HEIGHT_BASAL_M = 3.7e-10;
 /** a, the step height of the slope arm's g on prism-facing cells, m (January item 2, design). */
 export const AXI_SLOPE_STEP_HEIGHT_PRISM_M = 3.9e-10;
 
+/** The kinetic parameter set of the corner-basal arm: core's frozen M1 (follow-up protocol item 1). */
+export const AXI_CORNER_BASAL_SET = "M1" as const;
+
 export type AxiArm =
   | { readonly kind: "perfect-absorber" }
   | { readonly kind: "constant"; readonly alphaHK: number }
   | { readonly kind: "uniform-facet"; readonly facet: AxiFacet; readonly set: typeof AXI_UNIFORM_FACET_SET }
   | { readonly kind: "top-terrace"; readonly set: typeof AXI_TOP_TERRACE_SET }
   | { readonly kind: "all-top"; readonly set: typeof AXI_ALL_TOP_SET }
-  | { readonly kind: "slope"; readonly set: typeof AXI_SLOPE_SET; readonly tiltWindowM: number };
+  | { readonly kind: "slope"; readonly set: typeof AXI_SLOPE_SET; readonly tiltWindowM: number }
+  | { readonly kind: "corner-basal"; readonly set: typeof AXI_CORNER_BASAL_SET };
 
 /** The V1-V3 arms, whose crystal conductance does not depend on the field. */
 export type AxiLinearArm = Exclude<
   AxiArm,
-  { readonly kind: "uniform-facet" } | { readonly kind: "top-terrace" } | { readonly kind: "all-top" } | { readonly kind: "slope" }
+  | { readonly kind: "uniform-facet" }
+  | { readonly kind: "top-terrace" }
+  | { readonly kind: "all-top" }
+  | { readonly kind: "slope" }
+  | { readonly kind: "corner-basal" }
 >;
 /** The V1b arm: one core facet law on every crystal face, at each face's own surface value. */
 export type AxiUniformFacetArm = Extract<AxiArm, { readonly kind: "uniform-facet" }>;
@@ -90,14 +106,16 @@ export type AxiTopTerraceArm = Extract<AxiArm, { readonly kind: "top-terrace" }>
 export type AxiAllTopArm = Extract<AxiArm, { readonly kind: "all-top" }>;
 /** January's second arm: the composite coefficient with g from the tilt over the window (stepped.ts). */
 export type AxiSlopeArm = Extract<AxiArm, { readonly kind: "slope" }>;
-/** January's two arms, solved by newton.ts's stepped entry. */
-export type AxiSteppedArm = AxiAllTopArm | AxiSlopeArm;
+/** The follow-up's arm: all-top with core's M1 basal law on kink and concave cells (stepped.ts's corner-basal classification). */
+export type AxiCornerBasalArm = Extract<AxiArm, { readonly kind: "corner-basal" }>;
+/** January's two arms and the follow-up's corner-basal, solved by newton.ts's stepped entry. */
+export type AxiSteppedArm = AxiAllTopArm | AxiSlopeArm | AxiCornerBasalArm;
 
-export const AXI_ARM_KINDS = ["perfect-absorber", "constant", "uniform-facet", "top-terrace", "all-top", "slope"] as const;
+export const AXI_ARM_KINDS = ["perfect-absorber", "constant", "uniform-facet", "top-terrace", "all-top", "slope", "corner-basal"] as const;
 
-/** True for January's two arms, all-top and slope. */
+/** True for January's two arms, all-top and slope, and for the follow-up's corner-basal, which takes all-top's stepped path. */
 export function isSteppedArm(arm: AxiArm): arm is AxiSteppedArm {
-  return arm.kind === "all-top" || arm.kind === "slope";
+  return arm.kind === "all-top" || arm.kind === "slope" || arm.kind === "corner-basal";
 }
 
 export interface AxiConditions {
@@ -172,6 +190,13 @@ export function validateArm(arm: AxiArm): void {
         `solver-axi: unknown arm slope with set ${String(set)} and tiltWindowM ${String(window)}; ` +
           "the registered arm takes set M1 and tiltWindowM 4e-7 or 8e-7",
       );
+    }
+    return;
+  }
+  if (arm.kind === "corner-basal") {
+    const set = (arm as { set?: unknown }).set;
+    if (set !== AXI_CORNER_BASAL_SET) {
+      throw new Error(`solver-axi: unknown arm corner-basal with set ${String(set)}; the registered arm takes set M1`);
     }
     return;
   }
@@ -369,11 +394,12 @@ export function cellClosure(
 
 /**
  * The two M1 laws a facing cell of January's arms takes, by its facing, prepared once at T: the same
- * prepared laws as topTerraceLaws (both build them with facetLaw on set M1).
+ * prepared laws as topTerraceLaws (both build them with facetLaw on set M1). Under corner-basal the
+ * kink and concave cells take the basal one too (follow-up protocol item 2).
  */
 export function steppedLaws(arm: AxiSteppedArm, tempC: number): AxiTopTerraceLaws {
   validateArm(arm);
-  if (!isSteppedArm(arm)) throw new Error("solver-axi: the stepped laws need the all-top or slope arm");
+  if (!isSteppedArm(arm)) throw new Error("solver-axi: the stepped laws need the all-top, slope or corner-basal arm");
   return {
     basal: facetLaw({ kind: "uniform-facet", facet: "basal", set: arm.set }, tempC),
     prism: facetLaw({ kind: "uniform-facet", facet: "prism", set: arm.set }, tempC),

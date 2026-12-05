@@ -46,6 +46,11 @@
 // with steppedProblem building each event's problem from stepped.ts's exports. solveNewton and
 // solveTopTerrace are not changed.
 //
+// The follow-up's corner-basal arm (WP4 follow-up protocol on corner cells, registered 2026-12-05,
+// items 1 to 4) takes all-top's path: steppedProblem gains one branch, all-top's with stepped.ts's
+// cornerBasalClassification in place of allTopClassification, terraceAreaFactors unchanged (so kink
+// and concave cells keep the window F), and solveStepped solves it unchanged.
+//
 // Pure module: no Node APIs.
 
 import {
@@ -88,6 +93,7 @@ import {
 } from "./terrace.ts";
 import {
   allTopClassification,
+  cornerBasalClassification,
   slopeG,
   slopeLaws,
   slopeStepHeightM,
@@ -647,9 +653,9 @@ export interface SteppedProblem {
   readonly cellClass: Uint8Array;
   /** The arm's law of every boundary cell (TERRACE_LAW_*); TERRACE_LAW_ONE elsewhere, where it is never used. */
   readonly law: Uint8Array;
-  /** all-top: its classification (every run a top terrace), whose law is `law`; null under slope. */
+  /** all-top and corner-basal: its classification (every run a top terrace), whose law is `law`; null under slope. */
   readonly classification: TerraceClassification | null;
-  /** slope: each facing cell's t and g from this occupancy and these fills; null under all-top. */
+  /** slope: each facing cell's t and g from this occupancy and these fills; null under all-top and corner-basal. */
   readonly slope: SteppedSlopeCells | null;
 }
 
@@ -658,7 +664,8 @@ export interface SteppedProblem {
  * under slope, the fills at that event's solve: the crystal's geometry (faces, areas, the window F),
  * the classes, the arm's law and F per cell, and under slope every facing cell's window, t and g,
  * each through stepped.ts's exports. Called before every solve, so the classes, faces, area factors
- * and g follow every completion and the fills at each solve; it never reads the field.
+ * and g follow every completion and the fills at each solve; it never reads the field. corner-basal
+ * (follow-up item 1) is all-top's branch with stepped.ts's cornerBasalClassification in its place.
  */
 export function steppedProblem(
   grid: AxiGrid,
@@ -678,6 +685,23 @@ export function steppedProblem(
   const laws = steppedLaws(arm, tempC);
   if (arm.kind === "all-top") {
     const classification = allTopClassification(grid, filled);
+    const areaFactor = terraceAreaFactors(classification, geometry.base.areaFactor);
+    return {
+      geometry: { ...geometry, base: { ...geometry.base, areaFactor } },
+      windowAreaFactor: geometry.base.areaFactor,
+      physics,
+      arm,
+      laws,
+      cellClass: classification.cellClass,
+      law: classification.law,
+      classification,
+      slope: null,
+    };
+  }
+  if (arm.kind === "corner-basal") {
+    // The follow-up's branch: all-top's, with the corner-basal classification (the basal law on kink and
+    // concave cells, all-top's runs, top flags and classes); terraceAreaFactors keeps their window F.
+    const classification = cornerBasalClassification(grid, filled);
     const areaFactor = terraceAreaFactors(classification, geometry.base.areaFactor);
     return {
       geometry: { ...geometry, base: { ...geometry.base, areaFactor } },

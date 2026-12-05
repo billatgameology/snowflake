@@ -268,6 +268,9 @@ import {
   type RegressionRerun,
 } from "./checks.ts";
 import { JAN_PAIR_MEASURES, janGBin, janMeasureValue, janNearness, janWindowMean, type JanNearness, type JanWindowMean } from "./measures.ts";
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05): its roster, the corner-basal copy and its check 7.
+import { CORNER_CLAIM_BOUNDARY, CORNER_LABEL, CORNER_PROBE_DIAGNOSE_RELATIVE, CORNER_ROSTER, type CornerCase, type CornerForecast, type CornerRoster } from "./cases.ts";
+import { check7CornerBasalAreaFactor, harnessCornerBasalClassification, harnessCornerClass } from "./checks.ts";
 
 export const AXI_ROW_SCHEMA = "phase10-axisymmetric-row-v1" as const;
 export const AXI_WALK_SCHEMA = "phase10-axisymmetric-walk-v1" as const;
@@ -7077,10 +7080,17 @@ export function janGridSpec(row: Pick<JanCase, "cellSizeM" | "grid">): { readonl
   return { cellSizeM: row.cellSizeM, coreCellsR: row.grid.coreCellsR, coreCellsZ: row.grid.coreCellsZ, extentRM: row.grid.extentRM, extentZM: row.grid.extentZM };
 }
 
-/** The solver's arm of a January row; the floor arm is refused by name, since it is built only on its trigger. */
+/**
+ * The solver's arm of a January row; the floor arm is refused by name, since it is built only on its
+ * trigger, and so is any arm but all-top and slope, so that a corner-basal arm never falls through
+ * January's producer, which reads every arm but slope as all-top (follow-up item 1).
+ */
 export function janSolverArm(row: Pick<JanCase, "id" | "arm" | "built">): AxiArm {
   const arm = row.arm;
   if (!row.built || arm.kind === "all-top-floor") throw new Error(`${row.id}: the floor arm (all-top-floor) is built only on its trigger (January item 5); it is not built`);
+  if (arm.kind !== "all-top" && arm.kind !== "slope") {
+    throw new Error(`${row.id}: a January row grows the all-top or slope arm, not the ${arm.kind} arm (January item 1; a corner-basal row is solveCornerCase's, follow-up item 1)`);
+  }
   return arm;
 }
 
@@ -7105,7 +7115,7 @@ export function solveJanCase(row: JanCase): SolvedJanCase {
  * every cell's class and the law of the state's solve, then check 5's two start fields. A row whose
  * growth threw publishes none.
  */
-export function janFieldArrays(solved: SolvedJanCase): Array<{ readonly name: string; readonly data: Float64Array }> {
+export function janFieldArrays(solved: { readonly case: { readonly id: string }; readonly result: TimedGrowthResult | null }): Array<{ readonly name: string; readonly data: Float64Array }> {
   const arrays: Array<{ readonly name: string; readonly data: Float64Array }> = [];
   const result = solved.result;
   if (result === null) return arrays;
@@ -7129,11 +7139,28 @@ export function janFieldArrays(solved: SolvedJanCase): Array<{ readonly name: st
 
 /** The events file of a grown January row: V4's records, with the measures at each solve from the rebuilt occupancy and its fills, and slope's facing cells. */
 export function janEventsFile(solved: SolvedJanCase): JanEventsFile {
-  const { grid } = solved;
-  const result = solved.result;
+  const events = steppedEventRecords(solved.grid, solved.startFilled, solved.result);
+  return {
+    schema: JAN_EVENTS_SCHEMA,
+    label: JAN_LABEL,
+    id: solved.case.id,
+    arm: janSolverArm(solved.case),
+    measureOrder: [...V4_MEASURE_ORDER],
+    runOrder: [...V4_RUN_ORDER],
+    stepOrder: [...V4_STEP_ORDER],
+    events,
+  };
+}
+
+/**
+ * A grown stepped row's per-solve records (January's events-file body, shared by the follow-up's
+ * corner-basal rows): V4's records, with the measures at each solve from the occupancy rebuilt from the
+ * start cells and the recorded completions and its fills, and slope's facing cells.
+ */
+function steppedEventRecords(grid: AxiGrid, startFilled: Uint8Array, result: TimedGrowthResult | null): JanEventRecord[] {
   const events: JanEventRecord[] = [];
   if (result !== null) {
-    const occupancy = Uint8Array.from(solved.startFilled);
+    const occupancy = Uint8Array.from(startFilled);
     const fill = new Float64Array(grid.nr * grid.nz);
     for (const event of result.events) {
       const cells = Array.from(event.fills.cells);
@@ -7180,16 +7207,7 @@ export function janEventsFile(solved: SolvedJanCase): JanEventsFile {
       for (const [i, j] of event.completed) occupancy[i + grid.nr * j] = 1;
     }
   }
-  return {
-    schema: JAN_EVENTS_SCHEMA,
-    label: JAN_LABEL,
-    id: solved.case.id,
-    arm: janSolverArm(solved.case),
-    measureOrder: [...V4_MEASURE_ORDER],
-    runOrder: [...V4_RUN_ORDER],
-    stepOrder: [...V4_STEP_ORDER],
-    events,
-  };
+  return events;
 }
 
 /** One solve of a January row as item 6's readings use it, from the harness's own classification and copies. */
@@ -7202,6 +7220,9 @@ export interface JanSolveSample {
   readonly stepped: number;
   readonly basalDown: number;
   readonly prismIn: number;
+  /** Kink and concave cells by V4's classes (the follow-up's item 6 readings; January's readings do not read them). */
+  readonly kink: number;
+  readonly concave: number;
   /** slope: counts of g by facing in item 6's bins; null under all-top. */
   readonly gBasal: readonly number[] | null;
   readonly gPrism: readonly number[] | null;
@@ -7245,7 +7266,10 @@ export function janTrajectory(
   events: readonly JanEventRecord[],
   wantAt: readonly number[],
 ): JanTrajectory {
-  if (arm.kind !== "all-top" && arm.kind !== "slope") throw new Error(`January trajectory: the ${arm.kind} arm is not a January arm`);
+  // January's two arms and the follow-up's corner-basal, each named; any other kind is refused by name.
+  if (arm.kind !== "all-top" && arm.kind !== "slope" && arm.kind !== "corner-basal") {
+    throw new Error(`January trajectory: the ${arm.kind} arm is neither a January arm nor the follow-up's corner-basal`);
+  }
   const { nr, nz } = grid;
   const n = nr * nz;
   const { classes, laws } = HARNESS_TERRACE_CODES;
@@ -7286,6 +7310,8 @@ export function janTrajectory(
     let facing = 0;
     let basalDown = 0;
     let prismIn = 0;
+    let kink = 0;
+    let concave = 0;
     for (let p = 0; p < n; p++) {
       if (registered.boundary[p] !== 1) continue;
       boundary++;
@@ -7293,12 +7319,16 @@ export function janTrajectory(
       if (kind === classes.basalUp || kind === classes.basalDown || kind === classes.prismOut || kind === classes.prismIn) facing++;
       if (kind === classes.basalDown) basalDown++;
       if (kind === classes.prismIn) prismIn++;
+      if (kind === classes.kink) kink++;
+      if (kind === classes.concave) concave++;
     }
     let stepped = 0;
     for (const run of registered.runs) if (!run.top) stepped += run.last - run.first + 1;
-    // all-top's law-bearing classification is every run a top terrace; slope's runs are V4's, a record.
-    const allTop = slope ? null : harnessAllTopClassification(nr, nz, occupancy);
-    const mine = harnessTopRunCodes(allTop ?? registered);
+    // The law-bearing classification, every arm named: all-top's is every run a top terrace; the
+    // follow-up's corner-basal is all-top's with the basal law on kink and concave cells (the same runs);
+    // slope's runs are V4's, a record.
+    const lawBearing = janLawBearingClassification(arm.kind, nr, nz, occupancy);
+    const mine = harnessTopRunCodes(lawBearing ?? registered);
     const theirs = event.topRuns.map((run) => [...run]);
     if (JSON.stringify(mine) !== JSON.stringify(theirs)) {
       runsDisagreeing++;
@@ -7314,7 +7344,7 @@ export function janTrajectory(
     } else if (event.rimTop !== null) {
       rimTopDisagreements++;
     }
-    const ownLaw = allTop === null ? harnessSlopeLawCodes(registered.cellClass) : allTop.law;
+    const ownLaw = lawBearing === null ? harnessSlopeLawCodes(registered.cellClass) : lawBearing.law;
     switchesV4.add(registered.law, registered.boundary);
     switchesOwn.add(ownLaw, registered.boundary);
     let facetLaw = facing;
@@ -7406,6 +7436,8 @@ export function janTrajectory(
       stepped,
       basalDown,
       prismIn,
+      kink,
+      concave,
       gBasal,
       gPrism,
       dropWithoutFills,
@@ -7434,6 +7466,24 @@ export function janTrajectory(
     finalOccupancy: occupancy,
     problem,
   };
+}
+
+/**
+ * The law-bearing classification of a stepped arm at an occupancy, every arm named (follow-up item 1):
+ * all-top's (every run a top terrace), corner-basal's (all-top's with the basal law on kink and concave
+ * cells), and none under slope, whose runs are V4's, a record. Any other kind is refused by name.
+ */
+function janLawBearingClassification(kind: string, nr: number, nz: number, occupancy: ArrayLike<number>): HarnessTerraceClassification | null {
+  switch (kind) {
+    case "all-top":
+      return harnessAllTopClassification(nr, nz, occupancy);
+    case "corner-basal":
+      return harnessCornerBasalClassification(nr, nz, occupancy);
+    case "slope":
+      return null;
+    default:
+      throw new Error(`January trajectory: the ${kind} arm has no law-bearing classification`);
+  }
 }
 
 /**
@@ -7518,21 +7568,75 @@ export function assembleJanRow(
   events: { readonly file: string; readonly bytes: number; readonly sha256: string },
   run: JanRunRecord,
 ): JanRowRecord {
-  const { grid, result } = solved;
   const row = solved.case;
   const arm = janSolverArm(row);
   const records = eventsFile.events;
+  const parts = steppedRowParts(solved, row, arm, records);
+  const readings = parts.trajectory === null ? null : janReadingsOf(parts.trajectory, row, arm.kind === "slope", parts.stateEvents);
+  return {
+    schema: JAN_ROW_SCHEMA,
+    label: JAN_LABEL,
+    claimBoundary: JAN_CLAIM_BOUNDARY,
+    id: row.id,
+    case: row,
+    kind: "timed-growth",
+    arm: parts.arm,
+    conditions: parts.conditions,
+    physics: parts.physics,
+    outer: parts.outer,
+    grid: parts.grid,
+    startFilledCells: parts.startFilledCells,
+    growth: parts.growth,
+    states: parts.states,
+    startCheck: parts.startCheck,
+    readings,
+    field,
+    events: { ...events, count: records.length },
+    run,
+  };
+}
+
+/**
+ * The parts of a stepped row record that January's rows and the follow-up's corner-basal rows share
+ * (January item 1's extract): the solver's own record of the arm, conditions, constants and outer
+ * faces, the grid, the start cells, the growth summary, the published states and check 5's two starts,
+ * and the replay of the events from which each protocol's own readings are computed.
+ */
+interface SteppedRowParts {
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditionsRecord;
+  readonly physics: AxiPhysicsRecord;
+  readonly outer: AxiOuter;
+  readonly grid: AxiSteadyRow["grid"];
+  readonly startFilledCells: Array<[number, number]>;
+  readonly growth: V4RowRecord["growth"];
+  readonly states: V4StateRecord[];
+  readonly startCheck: JanStartCheckRecord | null;
+  /** The replay of the events (January's trajectory); null when the growth threw. */
+  readonly trajectory: JanTrajectory | null;
+  /** The solves of the readout and the final state. */
+  readonly stateEvents: { readonly readout: number | null; readonly end: number | null };
+}
+
+function steppedRowParts(
+  solved: { readonly grid: AxiGrid; readonly startFilled: Uint8Array; readonly result: TimedGrowthResult | null; readonly error: string | null },
+  row: Pick<JanCase, "cellSizeM" | "grid" | "outer" | "endTimeS" | "readoutTimesS">,
+  arm: AxiArm,
+  records: readonly JanEventRecord[],
+): SteppedRowParts {
+  const { grid, result } = solved;
   const harness = harnessGrid(janGridSpec(row));
   const startCells = cellList(grid, solved.startFilled);
   const states: V4StateRecord[] = [];
-  let readings: JanReadings | null = null;
+  let trajectory: JanTrajectory | null = null;
+  let stateEvents: SteppedRowParts["stateEvents"] = { readout: null, end: null };
   if (result !== null) {
     const published = v4States(result);
-    const trajectory = janTrajectory(harness, arm, startCells, records, []);
-    readings = janReadingsOf(trajectory, row, arm.kind === "slope", {
+    trajectory = janTrajectory(harness, arm, startCells, records, []);
+    stateEvents = {
       readout: published.find(({ name }) => name === "readout")?.state.eventIndex ?? null,
       end: published.find(({ name }) => name === "final")?.state.eventIndex ?? null,
-    });
+    };
     for (const { name, state } of published) {
       let filledCells = 0;
       let partialCells = 0;
@@ -7583,12 +7687,6 @@ export function assembleJanRow(
           fromConstantArm: start.fromConstantArm === null ? null : solveSummary(start.fromConstantArm),
         };
   return {
-    schema: JAN_ROW_SCHEMA,
-    label: JAN_LABEL,
-    claimBoundary: JAN_CLAIM_BOUNDARY,
-    id: row.id,
-    case: row,
-    kind: "timed-growth",
     arm: result === null ? arm : result.arm,
     conditions: result === null ? v4Conditions() : result.conditions,
     physics: result === null ? axiPhysics(v4Conditions()) : result.physics,
@@ -7613,10 +7711,8 @@ export function assembleJanRow(
     },
     states,
     startCheck,
-    readings,
-    field,
-    events: { ...events, count: records.length },
-    run,
+    trajectory,
+    stateEvents,
   };
 }
 
@@ -7726,7 +7822,7 @@ function janUnscored(registered: JanCase, input: JanRowInput, status: V4RowStatu
 }
 
 /** The arrays a January row's field file must hold, in order, with their lengths (item 1). */
-function janExpectedLayout(row: JanRowRecord, grid: HarnessGrid): Array<{ readonly name: string; readonly length: number }> {
+function janExpectedLayout(row: Pick<SteppedRowRecord, "states" | "startCheck">, grid: HarnessGrid): Array<{ readonly name: string; readonly length: number }> {
   const n = grid.nr * grid.nz;
   const layout: Array<{ readonly name: string; readonly length: number }> = [];
   for (const state of row.states) {
@@ -7744,7 +7840,7 @@ function janExpectedLayout(row: JanRowRecord, grid: HarnessGrid): Array<{ readon
   return layout;
 }
 
-function janCheckField(input: JanRowInput, layout: ReadonlyArray<{ readonly name: string; readonly length: number }>): void {
+function janCheckField(input: SteppedRowInput, layout: ReadonlyArray<{ readonly name: string; readonly length: number }>): void {
   const { row, field } = input;
   if (field === null) throw new Error(`refusing to assemble: ${row.id}'s field file is missing, so its checks cannot be computed`);
   if (field.sha256 !== row.field.sha256 || field.bytes !== row.field.bytes) throw new Error(`refusing to assemble: ${row.id}'s field file is not the one its row records`);
@@ -7758,14 +7854,14 @@ function janCheckField(input: JanRowInput, layout: ReadonlyArray<{ readonly name
   }
 }
 
-function janArray(input: JanRowInput, name: string): Float64Array {
+function janArray(input: SteppedRowInput, name: string): Float64Array {
   const array = input.field?.arrays.get(name);
   if (array === undefined) throw new Error(`${input.row.id}: field array ${name} is missing`);
   return array;
 }
 
 /** A published state's operator arrays, as checks 1, 2 and 7 read them. */
-function janSolverArrays(input: JanRowInput, prefix: string): SolverArrays {
+function janSolverArrays(input: SteppedRowInput, prefix: string): SolverArrays {
   const of = (name: string): Float64Array => janArray(input, `${prefix}.${name}`);
   return {
     volume: of("volume"),
@@ -7783,12 +7879,60 @@ function janSolverArrays(input: JanRowInput, prefix: string): SolverArrays {
   };
 }
 
-/** Problems with a January row's identity and its own records; a reason refuses the row. */
-function janIdentityProblem(registered: JanCase, input: JanRowInput, grid: HarnessGrid): string | null {
+/** A stepped row record as the shared scorer reads it: January's (JanRowRecord) or the follow-up's (CornerRowRecord), one layout. */
+export interface SteppedRowRecord {
+  readonly schema: string;
+  readonly label: string;
+  readonly id: string;
+  readonly case: unknown;
+  readonly kind: string;
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditionsRecord;
+  readonly physics: AxiPhysicsRecord;
+  readonly outer: AxiOuter;
+  readonly grid: AxiSteadyRow["grid"];
+  readonly startFilledCells: ReadonlyArray<readonly [number, number]>;
+  readonly growth: V4RowRecord["growth"];
+  readonly states: readonly V4StateRecord[];
+  readonly startCheck: JanStartCheckRecord | null;
+  readonly field: AxiFieldRecord;
+  readonly events: { readonly file: string; readonly bytes: number; readonly sha256: string; readonly count: number };
+  readonly run: JanRunRecord;
+}
+
+/** A stepped row's events file as the shared scorer reads it: January's per-solve records under each protocol's own header. */
+export interface SteppedEventsFile {
+  readonly schema: string;
+  readonly id: string;
+  readonly arm: AxiArm;
+  readonly events: readonly JanEventRecord[];
+}
+
+/** A stepped row record as the table reads it, with its two files as read: January's (JanRowInput) or the follow-up's (CornerRowInput). */
+export interface SteppedRowInput {
+  readonly source: string;
+  readonly rowSha256: string;
+  readonly row: SteppedRowRecord;
+  readonly field: AxiRowInput["field"];
+  readonly events: null | { readonly sha256: string; readonly bytes: number; readonly record: SteppedEventsFile };
+}
+
+/** A registered stepped row as the shared scorer reads it: January's case or the follow-up's. */
+type SteppedCase = Pick<JanCase, "id" | "cellSizeM" | "grid" | "body" | "outer" | "endTimeS" | "readoutTimesS" | "coreMarginM" | "checks">;
+
+/**
+ * Problems with a stepped row's identity and its own records (January's rule, shared by the
+ * follow-up with its own schemas, label and start-check name); a reason refuses the row.
+ */
+function steppedIdentityProblem(
+  registered: SteppedCase & { readonly arm: unknown },
+  input: SteppedRowInput,
+  grid: HarnessGrid,
+  spec: { readonly rowSchema: string; readonly label: string; readonly eventsSchema: string; readonly noStartCheck: string },
+): string | null {
   const row = input.row;
-  if (!registered.built) return "the floor arm is built only on its trigger (item 5); a row of it cannot be read";
-  if (row.schema !== JAN_ROW_SCHEMA) return "schema is missing or unknown";
-  if (row.label !== JAN_LABEL) return "label is missing";
+  if (row.schema !== spec.rowSchema) return "schema is missing or unknown";
+  if (row.label !== spec.label) return "label is missing";
   if (row.id !== registered.id) return "row belongs to another id";
   if (!sameJson(row.case, registered)) return "row's case differs from the registered roster";
   if (row.kind !== "timed-growth") return "row is not a timed-growth row";
@@ -7814,7 +7958,7 @@ function janIdentityProblem(registered: JanCase, input: JanRowInput, grid: Harne
   if (input.events === null) return "its events file is missing";
   if (input.events.sha256 !== row.events?.sha256 || input.events.bytes !== row.events.bytes) return "its events file is not the one its row records";
   const file = input.events.record;
-  if (file.schema !== JAN_EVENTS_SCHEMA || file.id !== registered.id || !sameJson(file.arm, registered.arm)) return "its events file belongs to another row";
+  if (file.schema !== spec.eventsSchema || file.id !== registered.id || !sameJson(file.arm, registered.arm)) return "its events file belongs to another row";
   if (!Array.isArray(file.events) || file.events.length !== growth.events || file.events.length !== row.events.count) return "its events file does not hold the row's events";
   const readouts = row.states.filter((state) => state.name !== "final");
   const final = row.states[row.states.length - 1];
@@ -7823,8 +7967,19 @@ function janIdentityProblem(registered: JanCase, input: JanRowInput, grid: Harne
     if (final.timeS !== registered.endTimeS) return "the final state is not at the end time";
     if (readouts.length !== registered.readoutTimesS.length || readouts.some((state, k) => state.timeS !== registered.readoutTimesS[k])) return "the readouts are not at the registered times";
   }
-  if (row.startCheck === null) return "a January row records no start check (check 5)";
+  if (row.startCheck === null) return spec.noStartCheck;
   return null;
+}
+
+/** Problems with a January row's identity and its own records; a reason refuses the row. */
+function janIdentityProblem(registered: JanCase, input: JanRowInput, grid: HarnessGrid): string | null {
+  if (!registered.built) return "the floor arm is built only on its trigger (item 5); a row of it cannot be read";
+  return steppedIdentityProblem(registered, input, grid, {
+    rowSchema: JAN_ROW_SCHEMA,
+    label: JAN_LABEL,
+    eventsSchema: JAN_EVENTS_SCHEMA,
+    noStartCheck: "a January row records no start check (check 5)",
+  });
 }
 
 /** Item 7's agreement of one row with its committed probe record. */
@@ -7894,27 +8049,149 @@ export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: Re
   const grid = harnessGrid(janGridSpec(registered));
   const problem = janIdentityProblem(registered, input, grid);
   if (problem !== null) return janUnscored(registered, input, "refused", problem, null);
+  const arm = janSolverArm(registered);
+  // January's scorer reads January's two arms; any other kind is refused by name (the follow-up's
+  // corner-basal rows are scoreCornerRow's), never read as all-top or slope.
+  if (arm.kind !== "all-top" && arm.kind !== "slope") {
+    throw new Error(`refusing to assemble: ${registered.id} names the ${arm.kind} arm, which January's scorer does not read (a follow-up corner-basal row is scoreCornerRow's)`);
+  }
+  const score = scoreSteppedRow(registered, input, grid, arm);
+  if (!score.scored) return janUnscored(registered, input, score.status, score.refusal, score.failure);
   const row = input.row;
   const growth = row.growth;
-  if (growth.status === "error") return janUnscored(registered, input, "failed", null, growth.failure ?? "the growth threw");
+  const readout = row.states.find((state) => state.name === "readout");
+  const final = row.states.find((state) => state.name === "final");
+  return {
+    ...janBase(registered),
+    status: score.status,
+    refusal: null,
+    failure: growth.failure,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    states: score.states,
+    checks: score.checks,
+    checksPassed: score.checksPassed,
+    solves: score.solves,
+    startCheck: score.startCheck,
+    readings: janReadingsOf(score.trajectory, registered, arm.kind === "slope", { readout: readout?.eventIndex ?? null, end: final?.eventIndex ?? null }),
+    probe: janProbeAgreement(registered, score.states, score.events, scratch),
+    stall: growth.failure === "newton-step-limit" ? v4StallSignature(score.events[score.events.length - 1]?.newtonSteps ?? null, growth.innerBalanceFloor) : null,
+    wallSeconds: row.run.wallSeconds,
+    peakResidentKiB: Number.isFinite(row.run.peakResidentKiB) ? row.run.peakResidentKiB : null,
+  };
+}
+
+/** One published state of a scored stepped row with the harness's copy at it (the follow-up's corner-cell readings read the copy's closure). */
+export interface SteppedStateCopy {
+  readonly name: string;
+  readonly timeS: number;
+  readonly copy: HarnessTopTerraceOperator;
+}
+
+/** The shared scorer's result: the row unscored with its reason, or scored with its states, checks, solves, start check, trajectory and published copies. */
+type SteppedScore =
+  | { readonly scored: false; readonly status: V4RowStatus; readonly refusal: string | null; readonly failure: string | null }
+  | {
+      readonly scored: true;
+      readonly status: V4RowStatus;
+      readonly states: V4TableState[];
+      readonly checks: CheckResult[];
+      readonly checksPassed: boolean;
+      readonly solves: JanTableRow["solves"];
+      readonly startCheck: JanTableRow["startCheck"];
+      readonly trajectory: JanTrajectory;
+      readonly events: readonly JanEventRecord[];
+      readonly copies: readonly SteppedStateCopy[];
+    };
+
+/**
+ * Check 7 by the arm, every stepped arm named (follow-up item 1): all-top's F = 1 on its facing cells
+ * and the window F on its other boundary cells (V4's check 7 on its top terraces); corner-basal's F read
+ * from the class, F = 1 on facing cells and the window F on kink and concave cells (follow-up item 8);
+ * slope's window F on every boundary cell (V1-V3's check 7). Any other kind is refused by name.
+ */
+function steppedCheck7(arm: AxiArm, copy: HarnessTopTerraceOperator, solverFactors: Float64Array): CheckResult {
+  switch (arm.kind) {
+    case "all-top":
+      return check7TopTerraceAreaFactor(copy, solverFactors);
+    case "corner-basal":
+      return check7CornerBasalAreaFactor(copy, solverFactors);
+    case "slope":
+      return check7AreaFactor(copy, solverFactors, false);
+    default:
+      throw new Error(`check 7: the ${arm.kind} arm is not a stepped arm`);
+  }
+}
+
+/**
+ * Check 12's runs by the arm, every stepped arm named: all-top's and corner-basal's runs (every run a top
+ * terrace) against the solver's record at every solve; none under slope, whose runs are V4's, a record.
+ */
+function steppedRuns(arm: AxiArm, trajectory: JanTrajectory): JanTrajectory["runs"] | null {
+  switch (arm.kind) {
+    case "all-top":
+    case "corner-basal":
+      return trajectory.runs;
+    case "slope":
+      return null;
+    default:
+      throw new Error(`check 12: the ${arm.kind} arm is not a stepped arm`);
+  }
+}
+
+/**
+ * Check 5's order argument by the arm (January item 4), every stepped arm named: all-top's and
+ * corner-basal's largest alphaHK(s*) F over their facet-law cells, F the window F; slope's largest c(s*).
+ */
+function steppedOrderArgument(arm: AxiArm): { readonly quantity: string; readonly composite: boolean } {
+  switch (arm.kind) {
+    case "all-top":
+    case "corner-basal":
+      return { quantity: "alphaHK(s*) F (window F)", composite: false };
+    case "slope":
+      return { quantity: "c(s*)", composite: true };
+    default:
+      throw new Error(`check 5: the ${arm.kind} arm is not a stepped arm`);
+  }
+}
+
+/**
+ * The scorer January's rows and the follow-up's corner-basal rows share, after the identity check:
+ * the files, the replay of the events, the published states, checks 1, 2, 3, 5, 7, 8, 12 and 13 with
+ * the harness's copy of the row's arm (every stepped arm named, never by fall-through; follow-up item
+ * 1), check 5's order argument and the solves' summary.
+ */
+function scoreSteppedRow(registered: SteppedCase, input: SteppedRowInput, grid: HarnessGrid, arm: AxiArm): SteppedScore {
+  const unscored = (status: V4RowStatus, refusal: string | null, failure: string | null): SteppedScore => ({ scored: false, status, refusal, failure });
+  const row = input.row;
+  const growth = row.growth;
+  if (growth.status === "error") return unscored("failed", null, growth.failure ?? "the growth threw");
   janCheckField(input, janExpectedLayout(row, grid));
-  const arm = janSolverArm(registered);
-  const slope = arm.kind === "slope";
-  const events = (input.events as NonNullable<JanRowInput["events"]>).record.events;
+  const events = (input.events as NonNullable<SteppedRowInput["events"]>).record.events;
   const physics = harnessPhysics(V4_TEMP_C, V4_PRESSURE_PA);
   const allConverged = events.every((event) => event.solve.converged);
   const stateIndices = row.states.map((state) => state.eventIndex);
   const trajectory = janTrajectory(grid, arm, row.startFilledCells, events, [0, ...stateIndices]);
-  if (trajectory.problem !== null) return janUnscored(registered, input, "refused", trajectory.problem, null);
+  if (trajectory.problem !== null) return unscored("refused", trajectory.problem, null);
   if (trajectory.measures.disagreeing > 0) {
-    return janUnscored(registered, input, "refused", `the events file's measures do not follow from its fills and completions (${trajectory.measures.first ?? ""})`, null);
+    return unscored("refused", `the events file's measures do not follow from its fills and completions (${trajectory.measures.first ?? ""})`, null);
   }
-  // The copy's arm at a solve: all-top's own classification, or slope's g from that solve's occupancy and recorded fills.
+  // The copy's arm at a solve, every stepped arm named: all-top's and corner-basal's own classifications,
+  // or slope's g from that solve's occupancy and recorded fills.
   const copyArm = (eventIndex: number): HarnessSteppedArm => {
-    if (!slope) return { kind: "all-top" };
-    const gByCell = trajectory.gAt.get(eventIndex);
-    if (gByCell === undefined) throw new Error(`${registered.id}: no g at solve ${eventIndex}`);
-    return { kind: "slope", gByCell };
+    switch (arm.kind) {
+      case "all-top":
+        return { kind: "all-top" };
+      case "corner-basal":
+        return { kind: "corner-basal" };
+      case "slope": {
+        const gByCell = trajectory.gAt.get(eventIndex);
+        if (gByCell === undefined) throw new Error(`${registered.id}: no g at solve ${eventIndex}`);
+        return { kind: "slope", gByCell };
+      }
+      default:
+        throw new Error(`${registered.id}: the ${arm.kind} arm has no stepped copy`);
+    }
   };
 
   interface StateInput {
@@ -7929,10 +8206,10 @@ export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: Re
   const stateInputs: StateInput[] = [];
   for (const record of row.states) {
     const occupancy = v4Occupancy(janArray(input, `${record.name}.filled`));
-    if (occupancy === null) return janUnscored(registered, input, "refused", `${record.name}: the published filled cells are not 0/1`, null);
+    if (occupancy === null) return unscored("refused", `${record.name}: the published filled cells are not 0/1`, null);
     const rebuilt = record.name === "final" && growth.status === "reached" ? trajectory.finalOccupancy : trajectory.occupancyAt.get(record.eventIndex);
     if (rebuilt === undefined || !occupancy.every((value, p) => value === rebuilt[p])) {
-      return janUnscored(registered, input, "refused", `${record.name}: the published crystal is not the start cells plus the recorded completions`, null);
+      return unscored("refused", `${record.name}: the published crystal is not the start cells plus the recorded completions`, null);
     }
     const u = janArray(input, `${record.name}.u`);
     stateInputs.push({
@@ -7976,7 +8253,7 @@ export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: Re
   // The row record's measures follow from the published state (Rule 9).
   for (const [k, state] of states.entries()) {
     if (!sameJson(state.shape, row.states[k]?.shape)) {
-      return janUnscored(registered, input, "refused", `${state.name}: the recorded measures do not follow from the published state`, null);
+      return unscored("refused", `${state.name}: the recorded measures do not follow from the published state`, null);
     }
   }
   const ledgerEvents: TimedLedgerEvent[] = events.map((event) => ({
@@ -8069,8 +8346,9 @@ export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: Re
             7,
             stateInputs.map((state) => ({
               label: state.record.name,
-              // F = 1 on all-top's facing cells and the window F on its other boundary cells; the window F on every slope boundary cell.
-              result: slope ? check7AreaFactor(state.copy, state.solver.areaFactor, false) : check7TopTerraceAreaFactor(state.copy, state.solver.areaFactor),
+              // all-top: F = 1 on its facing cells and the window F on its other boundary cells; corner-basal: F from
+              // the class, F = 1 on facing and the window F on kink and concave cells; slope: the window F everywhere.
+              result: steppedCheck7(arm, state.copy, state.solver.areaFactor),
             })),
             1e-12,
           ),
@@ -8096,7 +8374,7 @@ export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: Re
           label: state.record.name,
           agreement: harnessClassAgreement(state.copy.classification, janArray(input, `${state.record.name}.class`), janArray(input, `${state.record.name}.law`)),
         }));
-        checks.push(check12Stepped(agreements, slope ? null : trajectory.runs, trajectory.slope));
+        checks.push(check12Stepped(agreements, steppedRuns(arm, trajectory), trajectory.slope));
         break;
       }
       case 13: {
@@ -8105,7 +8383,7 @@ export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: Re
         break;
       }
       default:
-        throw new Error(`refusing to assemble: ${registered.id} names check ${String(check)}, which a January row cannot compute`);
+        throw new Error(`refusing to assemble: ${registered.id} names check ${String(check)}, which a January or follow-up row cannot compute`);
     }
   }
   finiteChecks(registered.id, checks);
@@ -8118,12 +8396,13 @@ export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: Re
     const uptakeFromZero = harnessFluxTotals(zero.copy, zero.u).uptake;
     const second = startCopies[1];
     const uptakeFromConstantArm = second === undefined ? null : harnessFluxTotals(second.copy, second.u).uptake;
-    // The order argument (item 4): all-top's largest alphaHK(s*) F over its facing cells, F the window F; slope's largest c(s*).
+    // The order argument (item 4): all-top's and corner-basal's largest alphaHK(s*) F over their facet-law cells, F the window F; slope's largest c(s*).
+    const order = steppedOrderArgument(arm);
     let largest: number | null = null;
     let cell: readonly [number, number] | null = null;
     for (let p = 0; p < zero.copy.n; p++) {
       if (zero.copy.crystalFaces[p] === 0 || zero.copy.classification.law[p] === HARNESS_TERRACE_CODES.laws.one) continue;
-      const value = slope ? (zero.copy.coefficient[p] as number) : (zero.copy.coefficient[p] as number) * (zero.copy.windowAreaFactor[p] as number);
+      const value = order.composite ? (zero.copy.coefficient[p] as number) : (zero.copy.coefficient[p] as number) * (zero.copy.windowAreaFactor[p] as number);
       if (largest === null || value > largest) {
         largest = value;
         cell = [p % grid.nr, Math.floor(p / grid.nr)];
@@ -8133,7 +8412,7 @@ export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: Re
       uptakeFromZero,
       uptakeFromConstantArm,
       relativeDifference: uptakeFromConstantArm === null ? null : Math.abs(uptakeFromConstantArm / uptakeFromZero - 1),
-      orderArgument: { quantity: slope ? "c(s*)" : "alphaHK(s*) F (window F)", largest, cell, atMostOne: largest === null ? null : largest <= 1 },
+      orderArgument: { quantity: order.quantity, largest, cell, atMostOne: largest === null ? null : largest <= 1 },
     };
   }
   const newtonEvents = events.filter((event) => event.solve.newton !== null);
@@ -8144,15 +8423,9 @@ export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: Re
     largest.balance = Math.max(largest.balance, event.solve.balance);
     largest.uptakeErrorBound = Math.max(largest.uptakeErrorBound, event.solve.uptakeErrorBound);
   }
-  const readout = row.states.find((state) => state.name === "readout");
-  const final = row.states.find((state) => state.name === "final");
   return {
-    ...janBase(registered),
+    scored: true,
     status,
-    refusal: null,
-    failure: growth.failure,
-    source: input.source,
-    rowSha256: input.rowSha256,
     states,
     checks,
     checksPassed,
@@ -8170,11 +8443,9 @@ export function scoreJanRow(registered: JanCase, input: JanRowInput, scratch: Re
       heldAtOne: events.reduce((sum, event) => sum + event.heldAtOne, 0),
     },
     startCheck,
-    readings: janReadingsOf(trajectory, registered, slope, { readout: readout?.eventIndex ?? null, end: final?.eventIndex ?? null }),
-    probe: janProbeAgreement(registered, states, events, scratch),
-    stall: growth.failure === "newton-step-limit" ? v4StallSignature(events[events.length - 1]?.newtonSteps ?? null, growth.innerBalanceFloor) : null,
-    wallSeconds: row.run.wallSeconds,
-    peakResidentKiB: Number.isFinite(row.run.peakResidentKiB) ? row.run.peakResidentKiB : null,
+    trajectory,
+    events,
+    copies: stateInputs.map((state) => ({ name: state.record.name, timeS: state.record.timeS, copy: state.copy })),
   };
 }
 
@@ -8761,7 +9032,11 @@ function janScratchProblems(rows: readonly JanCase[], scratch: ReadonlyMap<strin
 
 /** Check 11 over V4's twelve control rows (item 8): each row's field and events files, as read and as recorded, against the committed digests. */
 export function janControlRegression(
-  controls: readonly V4RowInput[],
+  controls: ReadonlyArray<{
+    readonly row: { readonly id: string; readonly field?: unknown; readonly events?: unknown };
+    readonly field: { readonly sha256: string; readonly bytes: number } | null;
+    readonly events: { readonly sha256: string; readonly bytes: number } | null;
+  }>,
   committed: ReadonlyMap<string, { readonly field: RegressionDigest; readonly events: RegressionDigest }>,
 ): { readonly fields: RegressionInput; readonly events: RegressionInput } {
   const digestOf = (value: unknown): RegressionDigest | null => {
@@ -9007,5 +9282,1122 @@ export function assembleJanTable(
     scope: JAN_SCOPE,
     checksBySuite: JAN_CHECKS_BY_SUITE,
     controlsExecutedBySuite: JAN_SUITE_CONTROLS,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05 before any follow-up code; items 1
+// and 5 to 10). The producer grows a corner-basal row (fcb-<h>) by solver-axi's growToTime to 8 s
+// with its 4 s readout and writes January's three files: the field file in January's layout (the
+// published states with their classes and laws, and check 5's two start fields; item 7 compares its
+// bytes with the probe's), the events file (January's per-solve records under this protocol's own
+// header, which names the fcb id and the corner-basal arm) and the row record (January's extract with
+// item 6's corner-cell readings and V4's run block). The table reads the four candidate rows below
+// --in, January's eight reruns below --regression-jan and V4's twelve reruns below --regression-v4,
+// refuses to assemble while any registered row, reading, check or check 11's comparison is missing or
+// fails, and recomputes every number it reports from the published bytes with checks.ts's copies,
+// corner-basal's among them (Rule 9), reading the probe's side from the committed probe records.
+// Numerics and development evidence only: no physical or validation claim. Pure module: no Node APIs.
+
+export const CORNER_ROW_SCHEMA = "phase10-axisymmetric-corner-row-v1" as const;
+export const CORNER_EVENTS_SCHEMA = "phase10-axisymmetric-corner-events-v1" as const;
+export const CORNER_TABLE_SCHEMA = "phase10-axisymmetric-corner-table-v1" as const;
+
+/** A corner-basal row's events file: January's per-solve records (no slope cells) under the follow-up's header. */
+export interface CornerEventsFile {
+  readonly schema: typeof CORNER_EVENTS_SCHEMA;
+  readonly label: typeof CORNER_LABEL;
+  readonly id: string;
+  readonly arm: AxiArm;
+  readonly measureOrder: readonly string[];
+  readonly runOrder: readonly string[];
+  readonly stepOrder: readonly string[];
+  readonly events: readonly JanEventRecord[];
+}
+
+/**
+ * Item 6's readings of a corner-basal row ("Reported, not deciding", and the precondition's count), over
+ * 4 to 8 s and at the two states' solves, every solve's classes from the occupancy rebuilt from the
+ * recorded completions. None decides a reading but the precondition's.
+ */
+export interface CornerReadings {
+  readonly fromS: number;
+  readonly toS: number;
+  readonly solves: number;
+  readonly boundary: JanCountReading;
+  readonly facing: JanCountReading;
+  readonly kink: JanCountReading;
+  readonly concave: JanCountReading;
+  /** Kink and concave cells together (the corner cells). */
+  readonly corner: JanCountReading;
+  /** The corner cells' time-weighted mean over the boundary cells', 4 to 8 s; null without boundary cells. */
+  readonly cornerShareOfBoundary: number | null;
+  /** Facing cells in runs V4's classification does not call top terraces. */
+  readonly steppedCells: JanCountReading;
+  readonly basalDown: JanCountReading;
+  readonly prismIn: JanCountReading;
+  /** V4 item 5's rim top on V4's classification: width in cells and metres, its outer cell's surface value. */
+  readonly rimTop: V4RimTopWindow & { readonly widthMeanM: number | null };
+  /** Law switches between consecutive solves by V4's classification and by the arm's own law (corner-basal's). */
+  readonly lawSwitches: { readonly v4: V4LawSwitches; readonly own: V4LawSwitches };
+  /**
+   * The precondition's count, read as January's build reads its window (the solves starting in [4, 8] s): those with a kink or concave
+   * cell, those with none, and those with a kink cell (F62's second clause, item 7).
+   */
+  readonly precondition: { readonly solvesInWindow: number; readonly solvesWithCornerCell: number; readonly solvesWithNone: number; readonly solvesWithKinkCell: number };
+  /** Solves, at any time, with a concave cell (item 2, "Concave cells"; item 6, "Scope"). */
+  readonly solvesWithConcaveCell: number;
+}
+
+export interface CornerRowRecord {
+  readonly schema: typeof CORNER_ROW_SCHEMA;
+  readonly label: typeof CORNER_LABEL;
+  readonly claimBoundary: string;
+  readonly id: string;
+  readonly case: CornerCase;
+  readonly kind: "timed-growth";
+  /** The solver's own record of the arm, conditions, constants and outer faces. */
+  readonly arm: AxiArm;
+  readonly conditions: AxiConditionsRecord;
+  readonly physics: AxiPhysicsRecord;
+  readonly outer: AxiOuter;
+  readonly grid: AxiSteadyRow["grid"];
+  readonly startFilledCells: ReadonlyArray<readonly [number, number]>;
+  readonly growth: V4RowRecord["growth"];
+  readonly states: readonly V4StateRecord[];
+  readonly startCheck: JanStartCheckRecord | null;
+  readonly readings: CornerReadings | null;
+  readonly field: AxiFieldRecord;
+  readonly events: { readonly file: string; readonly bytes: number; readonly sha256: string; readonly count: number };
+  readonly run: JanRunRecord;
+}
+
+// ---------------------------------------------------------------------------------------------
+// The follow-up's producer.
+
+export interface SolvedCornerCase {
+  readonly case: CornerCase;
+  readonly grid: AxiGrid;
+  readonly startFilled: Uint8Array;
+  readonly result: TimedGrowthResult | null;
+  /** A thrown error out of growToTime (a zero conductance): the row's failure. */
+  readonly error: string | null;
+  readonly growthSeconds: number;
+}
+
+/** The solver's arm of a follow-up row: corner-basal, refused by name if a case names any other. */
+export function cornerSolverArm(row: Pick<CornerCase, "id" | "arm">): AxiArm {
+  if (row.arm.kind !== "corner-basal") throw new Error(`${row.id}: a follow-up row grows the corner-basal arm, not the ${row.arm.kind} arm (follow-up item 1)`);
+  return row.arm;
+}
+
+/** Grow a follow-up row to its end time with its readout (items 3 and 4: January's engine through growToTime). */
+export function solveCornerCase(row: CornerCase): SolvedCornerCase {
+  const arm = cornerSolverArm(row);
+  const grid = makeAxiGrid(janGridSpec(row));
+  const startFilled = fillByCentre(grid, (rCells, zCells) => insideNominalBody(row.body, rCells, zCells));
+  const began = performance.now();
+  let result: TimedGrowthResult | null = null;
+  let error: string | null = null;
+  try {
+    result = growToTime({ grid, filled: startFilled, arm, conditions: v4Conditions(), outer: row.outer, endTimeS: row.endTimeS, readoutTimesS: row.readoutTimesS });
+  } catch (thrown) {
+    error = message(thrown);
+  }
+  return { case: row, grid, startFilled, result, error, growthSeconds: (performance.now() - began) / 1000 };
+}
+
+/** The field file's arrays in January's layout (item 1; item 7 compares the file's bytes with the probe's). */
+export function cornerFieldArrays(solved: SolvedCornerCase): Array<{ readonly name: string; readonly data: Float64Array }> {
+  return janFieldArrays(solved);
+}
+
+/** The events file of a grown corner-basal row: January's per-solve records under the follow-up's header. */
+export function cornerEventsFile(solved: SolvedCornerCase): CornerEventsFile {
+  const events = steppedEventRecords(solved.grid, solved.startFilled, solved.result);
+  return {
+    schema: CORNER_EVENTS_SCHEMA,
+    label: CORNER_LABEL,
+    id: solved.case.id,
+    arm: cornerSolverArm(solved.case),
+    measureOrder: [...V4_MEASURE_ORDER],
+    runOrder: [...V4_RUN_ORDER],
+    stepOrder: [...V4_STEP_ORDER],
+    events,
+  };
+}
+
+/**
+ * Item 6's readings of a corner-basal row from its trajectory (January's replay, corner-basal taken
+ * explicitly): the window from the readout to the end time (4 to 8 s on every registered row), and the
+ * readout's and the end time's solves.
+ */
+export function cornerReadingsOf(
+  trajectory: JanTrajectory,
+  row: Pick<CornerCase, "endTimeS" | "readoutTimesS" | "cellSizeM">,
+  stateEvents: { readonly readout: number | null; readonly end: number | null },
+): CornerReadings {
+  const samples = trajectory.samples;
+  const times = samples.map((sample) => sample.timeS);
+  const fromS = row.readoutTimesS[0] ?? 0;
+  const toS = row.endTimeS;
+  const count = (pick: (sample: JanSolveSample) => number): JanCountReading => {
+    const values = samples.map(pick);
+    return {
+      mean: janWindowMean(times, values, row.endTimeS, fromS, toS),
+      atReadout: stateEvents.readout === null ? null : (values[stateEvents.readout] ?? null),
+      atEnd: stateEvents.end === null ? null : (values[stateEvents.end] ?? null),
+      largest: values.reduce((most, value) => Math.max(most, value), 0),
+    };
+  };
+  const boundary = count((sample) => sample.boundary);
+  const corner = count((sample) => sample.kink + sample.concave);
+  const rimWindow = v4RimTopWindow(
+    samples.map((sample) => ({ timeS: sample.timeS, width: sample.rimTop === null ? null : sample.rimTop.width, surface: sample.rimTop === null ? null : sample.rimTop.surface })),
+    row.endTimeS,
+    fromS,
+    toS,
+  );
+  let solvesInWindow = 0;
+  let solvesWithCornerCell = 0;
+  let solvesWithKinkCell = 0;
+  for (const sample of samples) {
+    // January's build reads the window as the solves starting in [4, 8] s.
+    if (!(sample.timeS >= fromS && sample.timeS <= toS)) continue;
+    solvesInWindow++;
+    if (sample.kink + sample.concave > 0) solvesWithCornerCell++;
+    if (sample.kink > 0) solvesWithKinkCell++;
+  }
+  return {
+    fromS,
+    toS,
+    solves: samples.length,
+    boundary,
+    facing: count((sample) => sample.facing),
+    kink: count((sample) => sample.kink),
+    concave: count((sample) => sample.concave),
+    corner,
+    cornerShareOfBoundary: corner.mean.mean === null || boundary.mean.mean === null || !(boundary.mean.mean > 0) ? null : corner.mean.mean / boundary.mean.mean,
+    steppedCells: count((sample) => sample.stepped),
+    basalDown: count((sample) => sample.basalDown),
+    prismIn: count((sample) => sample.prismIn),
+    rimTop: { ...rimWindow, widthMeanM: rimWindow.widthMean === null ? null : rimWindow.widthMean * row.cellSizeM },
+    lawSwitches: { v4: trajectory.lawSwitches.v4, own: trajectory.lawSwitches.own },
+    precondition: { solvesInWindow, solvesWithCornerCell, solvesWithNone: solvesInWindow - solvesWithCornerCell, solvesWithKinkCell },
+    solvesWithConcaveCell: samples.filter((sample) => sample.concave > 0).length,
+  };
+}
+
+/** Assemble a corner-basal row record from a solved row, its events file and the two files' digests (item 1: January's extract). */
+export function assembleCornerRow(
+  solved: SolvedCornerCase,
+  eventsFile: CornerEventsFile,
+  field: AxiFieldRecord,
+  events: { readonly file: string; readonly bytes: number; readonly sha256: string },
+  run: JanRunRecord,
+): CornerRowRecord {
+  const row = solved.case;
+  const arm = cornerSolverArm(row);
+  const records = eventsFile.events;
+  const parts = steppedRowParts(solved, row, arm, records);
+  const readings = parts.trajectory === null ? null : cornerReadingsOf(parts.trajectory, row, parts.stateEvents);
+  return {
+    schema: CORNER_ROW_SCHEMA,
+    label: CORNER_LABEL,
+    claimBoundary: CORNER_CLAIM_BOUNDARY,
+    id: row.id,
+    case: row,
+    kind: "timed-growth",
+    arm: parts.arm,
+    conditions: parts.conditions,
+    physics: parts.physics,
+    outer: parts.outer,
+    grid: parts.grid,
+    startFilledCells: parts.startFilledCells,
+    growth: parts.growth,
+    states: parts.states,
+    startCheck: parts.startCheck,
+    readings,
+    field,
+    events: { ...events, count: records.length },
+    run,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// The follow-up's table: each fcb row scored by the scorer January's rows share (identity, files,
+// checks 1, 2, 3, 5, 7, 8, 12 and 13 with corner-basal's copy), item 6's corner-cell readings and item
+// 7's probe agreement; January's eight reruns by January's scorer and V4's twelve by V4's; then G6's
+// reading of corner-basal (item 6), the reruns' readings by January's rules, the isolation reading,
+// check 11 and the table's refusals (item 10).
+
+/** A corner-basal row record as the table reads it, with its two files as read. */
+export interface CornerRowInput {
+  readonly source: string;
+  readonly rowSha256: string;
+  readonly row: CornerRowRecord;
+  readonly field: AxiRowInput["field"];
+  readonly events: null | { readonly sha256: string; readonly bytes: number; readonly record: CornerEventsFile };
+}
+
+/**
+ * Item 7's probe agreement of one fcb row with the probe's corner-basal record (probe/corner-basal/
+ * jat-<h>.row.json): L, R0, D, H0 and V at 4 s and 8 s, the solve and completion counts, Newton steps,
+ * inner iterations, restarts, the largest outer measure and balance, and the field file's sha256 and
+ * bytes, bit for bit. The probe's side is read from the committed record; the solver's is recomputed from
+ * the published bytes (the states from the field file, the counts and maxima from the events file, the
+ * digest from the field file as read).
+ */
+export interface CornerProbeAgreementRow {
+  readonly id: string;
+  readonly file: string;
+  readonly values: ReadonlyArray<{
+    readonly timeS: number;
+    readonly measure: "L" | "R0" | "D" | "H0" | "V";
+    readonly solver: number | null;
+    readonly probe: number | null;
+    readonly relative: number | null;
+    readonly equal: boolean;
+  }>;
+  readonly counts: ReadonlyArray<{ readonly name: string; readonly solver: number | null; readonly probe: number | null; readonly equal: boolean }>;
+  readonly largest: ReadonlyArray<{ readonly name: "outer measure" | "balance"; readonly solver: number | null; readonly probe: number | null; readonly relative: number | null; readonly equal: boolean }>;
+  readonly field: { readonly solver: RegressionDigest | null; readonly probe: RegressionDigest | null; readonly equal: boolean };
+  readonly allEqual: boolean;
+  readonly largestRelative: number | null;
+  /** A difference above 1e-6 relative, a missing value, a different count or any digest difference: diagnosed before the table is read, both values reported. */
+  readonly diagnose: boolean;
+}
+
+/** The kink and concave cells' coefficient and surface value at one published state, from the copy's closure (item 6, reported). */
+export interface CornerClosureReading {
+  readonly state: string;
+  readonly timeS: number;
+  readonly kink: number;
+  readonly concave: number;
+  readonly coefficient: null | { readonly smallest: number; readonly mean: number; readonly largest: number };
+  readonly surface: null | { readonly smallest: number; readonly mean: number; readonly largest: number };
+}
+
+export interface CornerTableRow {
+  readonly id: string;
+  readonly family: CornerCase["family"];
+  readonly role: CornerCase["role"];
+  readonly cellTag: string;
+  readonly cellSizeM: number;
+  readonly heldOut: boolean;
+  readonly description: string;
+  readonly status: V4RowStatus;
+  readonly refusal: string | null;
+  readonly failure: string | null;
+  readonly source: string;
+  readonly rowSha256: string;
+  readonly states: readonly V4TableState[];
+  readonly checks: readonly CheckResult[];
+  readonly checksPassed: boolean;
+  readonly solves: V4TableRow["solves"];
+  /** Check 5's two starts (item 4: on the start body corner-basal is all-top), each uptake recomputed with the copy, and the order argument's largest alphaHK(s*) F (F the window F). */
+  readonly startCheck: JanTableRow["startCheck"];
+  readonly readings: CornerReadings | null;
+  readonly cornerClosure: readonly CornerClosureReading[];
+  readonly probe: CornerProbeAgreementRow | null;
+  readonly stall: null | { readonly signature: boolean; readonly detail: string };
+  readonly wallSeconds: number;
+  readonly peakResidentKiB: number | null;
+}
+
+function cornerBase(registered: CornerCase): Pick<CornerTableRow, "id" | "family" | "role" | "cellTag" | "cellSizeM" | "heldOut" | "description"> {
+  return {
+    id: registered.id,
+    family: registered.family,
+    role: registered.role,
+    cellTag: registered.cellTag,
+    cellSizeM: registered.cellSizeM,
+    heldOut: registered.heldOut,
+    description: registered.description,
+  };
+}
+
+function cornerUnscored(registered: CornerCase, input: CornerRowInput, status: V4RowStatus, refusal: string | null, failure: string | null): CornerTableRow {
+  const run = input.row?.run;
+  return {
+    ...cornerBase(registered),
+    status,
+    refusal,
+    failure,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    states: [],
+    checks: [],
+    checksPassed: false,
+    solves: null,
+    startCheck: null,
+    readings: null,
+    cornerClosure: [],
+    probe: null,
+    stall: null,
+    wallSeconds: Number.isFinite(run?.wallSeconds) ? run.wallSeconds : Number.NaN,
+    peakResidentKiB: Number.isFinite(run?.peakResidentKiB) ? run.peakResidentKiB : null,
+  };
+}
+
+/** The kink and concave cells' closure at each published state, from the copy (item 6: smallest, mean, largest). */
+export function cornerClosureAtStates(copies: readonly SteppedStateCopy[]): CornerClosureReading[] {
+  const { classes } = HARNESS_TERRACE_CODES;
+  return copies.map(({ name, timeS, copy }) => {
+    let kink = 0;
+    let concave = 0;
+    const coefficients: number[] = [];
+    const surfaces: number[] = [];
+    for (let p = 0; p < copy.n; p++) {
+      if (copy.active[p] !== 1 || copy.crystalFaces[p] === 0) continue;
+      const kind = copy.classification.cellClass[p] as number;
+      if (!harnessCornerClass(kind)) continue;
+      if (kind === classes.kink) kink++;
+      else concave++;
+      coefficients.push(copy.coefficient[p] as number);
+      surfaces.push(copy.surface[p] as number);
+    }
+    const summary = (values: readonly number[]): CornerClosureReading["coefficient"] =>
+      values.length === 0
+        ? null
+        : {
+            smallest: values.reduce((least, value) => Math.min(least, value), Number.POSITIVE_INFINITY),
+            mean: values.reduce((sum, value) => sum + value, 0) / values.length,
+            largest: values.reduce((most, value) => Math.max(most, value), Number.NEGATIVE_INFINITY),
+          };
+    return { state: name, timeS, kink, concave, coefficient: summary(coefficients), surface: summary(surfaces) };
+  });
+}
+
+/** Item 7's agreement of one fcb row with its committed probe record. */
+function cornerProbeAgreement(
+  registered: CornerCase,
+  states: readonly V4TableState[],
+  solves: NonNullable<V4TableRow["solves"]>,
+  field: RegressionDigest | null,
+  scratch: ReadonlyMap<string, unknown>,
+): CornerProbeAgreementRow | null {
+  if (registered.probe === null) return null;
+  const record = scratch.get(registered.probe.file) as Record<string, unknown> | undefined;
+  const probeStates = (Array.isArray(record?.["states"]) ? record["states"] : []) as ReadonlyArray<{ readonly timeS?: unknown; readonly shape?: Record<string, unknown> }>;
+  const relativeOf = (solver: number | null, probe: number | null): number | null =>
+    solver === null || probe === null ? null : solver === probe ? 0 : Math.abs(solver - probe) / Math.abs(probe);
+  const numberOf = (value: unknown): number | null => (typeof value === "number" ? value : null);
+  const values: Array<CornerProbeAgreementRow["values"][number]> = [];
+  for (const timeS of [...registered.readoutTimesS, registered.endTimeS]) {
+    const mine = states.find((state) => state.timeS === timeS);
+    const theirs = probeStates.find((state) => state.timeS === timeS)?.shape;
+    const pairs: Array<readonly ["L" | "R0" | "D" | "H0" | "V", "halfLengthM" | "equatorRadiusM" | "hollowDepthM" | "axisHeightM" | "volumeM3"]> = [
+      ["L", "halfLengthM"],
+      ["R0", "equatorRadiusM"],
+      ["D", "hollowDepthM"],
+      ["H0", "axisHeightM"],
+      ["V", "volumeM3"],
+    ];
+    for (const [measure, key] of pairs) {
+      const solver = mine === undefined ? null : mine.shape[key];
+      const probe = numberOf(theirs?.[key]);
+      values.push({ timeS, measure, solver, probe, relative: relativeOf(solver, probe), equal: solver !== null && probe !== null && solver === probe });
+    }
+  }
+  const growth = (record?.["growth"] ?? null) as null | Record<string, unknown>;
+  const newton = (growth?.["newtonSteps"] ?? null) as null | Record<string, unknown>;
+  const largestRecord = (growth?.["largest"] ?? null) as null | Record<string, unknown>;
+  const counts = (
+    [
+      ["solves", solves.count, numberOf(growth?.["events"])],
+      ["completions", solves.completions, numberOf(growth?.["completions"])],
+      ["Newton steps", solves.newtonStepsTotal, numberOf(newton?.["total"])],
+      ["largest Newton steps in a solve", solves.newtonStepsLargest, numberOf(newton?.["largestPerSolve"])],
+      ["inner iterations", solves.innerIterations, numberOf(growth?.["innerIterations"])],
+      ["restarts", solves.restarts, numberOf(growth?.["restarts"])],
+    ] as const
+  ).map(([name, solver, probe]) => ({ name, solver, probe, equal: solver !== null && probe !== null && solver === probe }));
+  const largest = (
+    [
+      ["outer measure", solves.largestOuterMeasure, numberOf(largestRecord?.["outerMeasure"])],
+      ["balance", solves.largestBalance, numberOf(largestRecord?.["balance"])],
+    ] as const
+  ).map(([name, solver, probe]) => ({ name, solver, probe, relative: relativeOf(solver, probe), equal: solver !== null && probe !== null && solver === probe }));
+  const probeField = (record?.["field"] ?? null) as null | Record<string, unknown>;
+  const probeDigest: RegressionDigest | null =
+    typeof probeField?.["sha256"] === "string" && typeof probeField["bytes"] === "number" ? { sha256: probeField["sha256"], bytes: probeField["bytes"] } : null;
+  const fieldEqual = field !== null && probeDigest !== null && field.sha256 === probeDigest.sha256 && field.bytes === probeDigest.bytes;
+  const relatives = [...values, ...largest].map((entry) => entry.relative).filter((value): value is number => value !== null);
+  const largestRelative = relatives.length === 0 ? null : relatives.reduce((most, value) => Math.max(most, value), 0);
+  return {
+    id: registered.id,
+    file: registered.probe.file,
+    values,
+    counts,
+    largest,
+    field: { solver: field, probe: probeDigest, equal: fieldEqual },
+    allEqual: values.every((entry) => entry.equal) && counts.every((entry) => entry.equal) && largest.every((entry) => entry.equal) && fieldEqual,
+    largestRelative,
+    diagnose:
+      [...values, ...largest].some((entry) => entry.relative === null || entry.relative > CORNER_PROBE_DIAGNOSE_RELATIVE) || counts.some((entry) => !entry.equal) || !fieldEqual,
+  };
+}
+
+/** Score one fcb row: identity, files, the published states, checks with corner-basal's copy, item 6's readings and item 7's probe agreement. */
+export function scoreCornerRow(registered: CornerCase, input: CornerRowInput, scratch: ReadonlyMap<string, unknown>): CornerTableRow {
+  const grid = harnessGrid(janGridSpec(registered));
+  const problem = steppedIdentityProblem(registered, input, grid, {
+    rowSchema: CORNER_ROW_SCHEMA,
+    label: CORNER_LABEL,
+    eventsSchema: CORNER_EVENTS_SCHEMA,
+    noStartCheck: "a corner-basal row records no start check (check 5)",
+  });
+  if (problem !== null) return cornerUnscored(registered, input, "refused", problem, null);
+  const arm = cornerSolverArm(registered);
+  const score = scoreSteppedRow(registered, input, grid, arm);
+  if (!score.scored) return cornerUnscored(registered, input, score.status, score.refusal, score.failure);
+  const row = input.row;
+  const growth = row.growth;
+  const readout = row.states.find((state) => state.name === "readout");
+  const final = row.states.find((state) => state.name === "final");
+  return {
+    ...cornerBase(registered),
+    status: score.status,
+    refusal: null,
+    failure: growth.failure,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    states: score.states,
+    checks: score.checks,
+    checksPassed: score.checksPassed,
+    solves: score.solves,
+    startCheck: score.startCheck,
+    readings: cornerReadingsOf(score.trajectory, registered, { readout: readout?.eventIndex ?? null, end: final?.eventIndex ?? null }),
+    cornerClosure: cornerClosureAtStates(score.copies),
+    probe: score.solves === null ? null : cornerProbeAgreement(registered, score.states, score.solves, input.field === null ? null : { sha256: input.field.sha256, bytes: input.field.bytes }, scratch),
+    stall: growth.failure === "newton-step-limit" ? v4StallSignature(score.events[score.events.length - 1]?.newtonSteps ?? null, growth.innerBalanceFloor) : null,
+    wallSeconds: row.run.wallSeconds,
+    peakResidentKiB: Number.isFinite(row.run.peakResidentKiB) ? row.run.peakResidentKiB : null,
+  };
+}
+
+/** An fcb row as G6's reading reads it (January's readable form; corner-basal has no facet-law precondition of slope's). */
+export function cornerReadableOf(row: CornerTableRow): JanReadable {
+  return {
+    id: row.id,
+    status: row.status,
+    refusal: row.refusal,
+    failure: row.failure,
+    checksPassed: row.checksPassed,
+    failing: row.checks.filter((check) => !check.passed).map((check) => check.check),
+    states: row.states,
+    exercised: null,
+    facetLawSolves: null,
+    facetLaw: null,
+  };
+}
+
+/** The precondition's corner-cell count of an fcb row (item 6): the solves starting from 4 to 8 s, and those with a kink or concave cell; null when the row is not scored. */
+export interface CornerExercise {
+  readonly solvesInWindow: number;
+  readonly solvesWithCornerCell: number;
+}
+
+/** G6's reading of corner-basal (item 6): "converged" with its labels, "not converged", or "not read" with its reasons. */
+export interface CornerG6Reading {
+  readonly ladder: string;
+  readonly family: string;
+  readonly role: JanLadder["role"];
+  readonly rows: readonly string[];
+  readonly reading: "converged" | "not converged" | "not read";
+  readonly labels: readonly string[];
+  readonly notReadBecause: readonly string[];
+  readonly precondition: {
+    readonly holds: boolean;
+    readonly rows: ReadonlyArray<{
+      readonly id: string;
+      readonly hollowDepthM: number | null;
+      readonly positive: boolean;
+      readonly solvesInWindow: number | null;
+      readonly solvesWithCornerCell: number | null;
+      readonly exercised: boolean | null;
+    }>;
+  };
+  /** The converged test at the end time and the same test at the readout (the "at 8 s only" label). */
+  readonly clauses: readonly JanG5Clause[];
+  readonly clausesAtReadout: readonly JanG5Clause[];
+  /** The growth pairs at the end time and whether each is 5% or more in magnitude (the "growth not converged" label). */
+  readonly growthPairs: ReadonlyArray<{ readonly measure: JanMeasure; readonly fine: number | null; readonly coarse: number | null; readonly pair: number | null; readonly fractionOrMore: boolean }>;
+  readonly gridError: readonly JanGridErrorRecord[];
+  readonly detail: string;
+}
+
+/**
+ * G6's reading of corner-basal by item 6 (January item 6's test, thresholds and labels, unchanged): not
+ * read when a row has a named failure, a refusal or a failed check, or when the precondition fails
+ * ("not exercised": D at 8 s not positive on fcb-0p1 or fcb-0p05, or no kink or concave cell on one of
+ * them at a solve starting from 4 to 8 s); otherwise converged when each of L, R0 and D at 8 s differs
+ * between 0.1 and 0.05 um by under 5% of its 0.05 um value, with "passes V4's test, growth not converged"
+ * and "at 8 s only" as there (slope's labels do not apply); otherwise not converged.
+ */
+export function cornerG6Reading(ladder: JanLadder, rows: ReadonlyMap<string, JanReadable>, exercise: ReadonlyMap<string, CornerExercise | null>, rule: JanRoster["g5"]): CornerG6Reading {
+  const ids = ladder.ids;
+  const fine = ids[ids.length - 1] as string;
+  const coarse = ids[ids.length - 2] as string;
+  const notRead: string[] = [];
+  for (const id of ids) {
+    const row = rows.get(id);
+    if (row === undefined) notRead.push(`${id} is missing`);
+    else if (row.status === "refused") notRead.push(`${id} is refused (${row.refusal ?? ""})`);
+    else if (row.status === "failed" || row.status === "not-converged") notRead.push(`${id} has a named failure (${row.failure ?? row.status})`);
+    else if (!row.checksPassed) notRead.push(`${id} fails check(s) ${row.failing.join(", ")}`);
+  }
+  const preconditionRows = [coarse, fine].map((id) => {
+    const depth = janValueAt(rows, id, rule.endTimeS, "D");
+    const count = exercise.get(id) ?? null;
+    return {
+      id,
+      hollowDepthM: depth,
+      positive: depth !== null && depth > 0,
+      solvesInWindow: count === null ? null : count.solvesInWindow,
+      solvesWithCornerCell: count === null ? null : count.solvesWithCornerCell,
+      exercised: count === null ? null : count.solvesWithCornerCell > 0,
+    };
+  });
+  const holds = preconditionRows.every((entry) => entry.positive && entry.exercised === true);
+  if (!holds) {
+    // A finest row that is not scored leaves the precondition unread (its reason is listed above); a scored one that fails it is not exercised.
+    const unread: string[] = [];
+    const failing: string[] = [];
+    for (const entry of preconditionRows) {
+      if (entry.hollowDepthM === null || entry.exercised === null) {
+        unread.push(entry.id);
+        continue;
+      }
+      if (!entry.positive) failing.push(`D at ${String(rule.endTimeS)} s is not positive on ${entry.id}`);
+      if (entry.exercised !== true) failing.push(`no kink or concave cell of ${entry.id} at a solve from ${String(JAN_WINDOW_FROM_S)} to ${String(JAN_WINDOW_TO_S)} s`);
+    }
+    if (unread.length > 0) notRead.push(`the precondition is not read on ${unread.join(" and ")}`);
+    if (failing.length > 0) notRead.push(`not exercised: ${failing.join("; ")}`);
+  }
+  const clauses = janClauses(rows, fine, coarse, rule.endTimeS, rule.measures, rule.fraction);
+  const clausesAtReadout = janClauses(rows, fine, coarse, rule.readoutTimeS, rule.measures, rule.fraction);
+  const growthPairs = rule.growthMeasures.map((measure) => {
+    const fineValue = janValueAt(rows, fine, rule.endTimeS, measure);
+    const coarseValue = janValueAt(rows, coarse, rule.endTimeS, measure);
+    const both = fineValue !== null && coarseValue !== null;
+    return { measure, fine: fineValue, coarse: coarseValue, pair: both ? v4Pair(fineValue, coarseValue) : null, fractionOrMore: both && v4DiffersAtLeast(fineValue, coarseValue, rule.fraction) };
+  });
+  const read = notRead.length === 0;
+  const converged = read && clauses.every((clause) => clause.under);
+  const labels: string[] = [];
+  if (converged) {
+    if (growthPairs.some((pair) => pair.fractionOrMore)) labels.push(JAN_G5_LABEL_GROWTH);
+    if (!clausesAtReadout.every((clause) => clause.under)) labels.push(JAN_G5_LABEL_END_ONLY);
+  }
+  const reading: CornerG6Reading["reading"] = !read ? "not read" : converged ? "converged" : "not converged";
+  return {
+    ladder: ladder.name,
+    family: ladder.family,
+    role: ladder.role,
+    rows: ids,
+    reading,
+    labels,
+    notReadBecause: notRead,
+    precondition: { holds, rows: preconditionRows },
+    clauses,
+    clausesAtReadout,
+    growthPairs,
+    gridError: janGridError(ladder, rows, rule.endTimeS, [...rule.measures, ...rule.growthMeasures]),
+    detail: read
+      ? `${reading}${labels.length === 0 ? "" : ` (${labels.join("; ")})`}: ${clauses.map((clause) => `${clause.measure} pair ${clause.pair === null ? "none" : String(clause.pair)}`).join(", ")}`
+      : `not read (${notRead.join("; ")})`,
+  };
+}
+
+/** Item 6's isolation reading: corner-basal's finest pairs of D, L - 4 um and H0 - 4 um at 8 s called nearer all-top's or uniform-facet's. */
+export interface CornerIsolationReading {
+  readonly read: boolean;
+  readonly notReadBecause: readonly string[];
+  readonly calls: ReadonlyArray<{
+    readonly measure: JanMeasure;
+    readonly candidate: number | null;
+    /** all-top's pair (jat), then uniform-facet's (v4u). */
+    readonly first: number | null;
+    readonly second: number | null;
+    readonly nearness: JanNearness | null;
+    /** The rule the pair is nearer ("all-top" or "uniform-facet"), or "neither" on an exact tie; null when not read. */
+    readonly call: string | null;
+  }>;
+  readonly reading: "like uniform-facet" | "like all-top" | "mixed" | "not read";
+  /** G6's reading of corner-basal, which the results page states beside this one (item 6). */
+  readonly converged: CornerG6Reading["reading"];
+  readonly statement: string;
+}
+
+/**
+ * Item 6's isolation reading, made only when corner-basal is read, on the reruns' pairs: each 0.1 to
+ * 0.05 um pair at 8 s of D, L - 4 um and H0 - 4 um is called nearer all-top's or uniform-facet's by
+ * January's rule, the smaller absolute difference in percentage points between unrounded pairs, an exact
+ * tie called neither. All three nearer uniform-facet's reads "like uniform-facet", all three nearer
+ * all-top's "like all-top", anything else "mixed", with each call. It concerns the nearness of pairs and
+ * never stands in for the converged test; its statement carries G6's reading beside it.
+ */
+export function cornerIsolationReading(rows: ReadonlyMap<string, JanReadable>, roster: CornerRoster, candidateReading: CornerG6Reading): CornerIsolationReading {
+  const rule = roster.isolation;
+  const ladders = [roster.ladders.candidate, ...roster.ladders.reruns, ...roster.ladders.controls];
+  const named = (name: string): JanLadder => {
+    const found = ladders.find((ladder) => ladder.name === name);
+    if (found === undefined) throw new Error(`corner-cell roster: no ladder ${name}`);
+    return found;
+  };
+  const candidate = named(rule.candidate);
+  const first = named(rule.like[0]);
+  const second = named(rule.like[1]);
+  const [firstName, secondName] = rule.names;
+  const pairOf = (ladder: JanLadder, measure: JanMeasure): number | null => {
+    const fine = janValueAt(rows, ladder.ids[ladder.ids.length - 1] as string, roster.g6.endTimeS, measure);
+    const coarse = janValueAt(rows, ladder.ids[ladder.ids.length - 2] as string, roster.g6.endTimeS, measure);
+    return fine === null || coarse === null ? null : v4Pair(fine, coarse);
+  };
+  const notRead: string[] = [];
+  if (candidateReading.reading === "not read") notRead.push(`corner-basal is not read (${candidateReading.notReadBecause.join("; ")}), and the isolation reading is made only when it is read`);
+  const calls = rule.measures.map((measure) => {
+    const candidatePair = pairOf(candidate, measure);
+    const firstPair = pairOf(first, measure);
+    const secondPair = pairOf(second, measure);
+    if (candidatePair === null || firstPair === null || secondPair === null) {
+      notRead.push(`a ${measure} pair is not read (a row is missing or not scored)`);
+      return { measure, candidate: candidatePair, first: firstPair, second: secondPair, nearness: null, call: null };
+    }
+    const nearness = janNearness(candidatePair, firstPair, secondPair);
+    return { measure, candidate: candidatePair, first: firstPair, second: secondPair, nearness, call: nearness.call === "first" ? firstName : nearness.call === "second" ? secondName : "neither" };
+  });
+  const read = notRead.length === 0;
+  const allFirst = read && calls.every((entry) => entry.call === firstName);
+  const allSecond = read && calls.every((entry) => entry.call === secondName);
+  const reading: CornerIsolationReading["reading"] = !read ? "not read" : allSecond ? "like uniform-facet" : allFirst ? "like all-top" : "mixed";
+  const each = calls.map((entry) => `${entry.measure} nearer ${entry.call ?? "none"}${entry.nearness === null ? "" : ` (${String(entry.nearness.toFirstPoints)} against ${String(entry.nearness.toSecondPoints)} points)`}`).join("; ");
+  const beside =
+    `This reading concerns the nearness of pairs and never stands in for the converged test: corner-basal reads "${candidateReading.reading}"` +
+    (reading === "like uniform-facet" && candidateReading.reading === "not converged" ? ", so the pairs moved, not that corner-basal converges" : "") +
+    ". It concerns one replacement law, core's M1 basal law: whether the corner cells' coefficient matters under another law stays open (Rule 13).";
+  const statement = !read
+    ? `not read: ${notRead.join("; ")}`
+    : reading === "like uniform-facet"
+      ? `like uniform-facet (${each}): in this implementation, on this case, giving kink and concave cells core's M1 basal law in place of coefficient one moves the three pairs to uniform-facet's side, the effect of one matched code change, not a mechanism. ${beside}`
+      : reading === "like all-top"
+        ? `like all-top (${each}): giving kink and concave cells core's M1 basal law in place of coefficient one does not move them, and uniform-facet's other two differences from all-top (the window F and the basal law on facing cells) stay untested. ${beside}`
+        : `mixed (${each}); the effect of one matched code change in this implementation, not a mechanism. ${beside}`;
+  return { read, notReadBecause: notRead, calls, reading, converged: candidateReading.reading, statement };
+}
+
+const CORNER_FORECAST_READING =
+  "a forecast hits only when every clause holds on every row it names, a row counting only when every growth solve it reports converged " +
+  "(and it is not refused); ranges inclusive, \"under\" strict, \"or more\" inclusive; values unrounded at 8 s; pairs from 0.1 to 0.05 um; " +
+  "F61 closes as not scored when the isolation is not read; " +
+  "F63 sums the twenty-four rows' wall times from their run blocks (a stopped attempt is in no row record; the results page adds any), " +
+  "and a load-check stop is a miss of its first clause";
+
+/**
+ * Item 7's forecasts F59-F63, marked from the published bytes by January item 7's rules, as
+ * janMarkForecast marks F51-F58: F59 and F60 on the fcb rows' pairs, F61 on the isolation reading (not
+ * scored when it is not read), F62 on fcb-0p05's corner-cell readings, F63 on the twenty-four rows' run
+ * blocks. A clause on a row that is missing or not scored misses.
+ */
+export function cornerMarkForecast(
+  forecast: CornerForecast,
+  rows: ReadonlyMap<string, JanReadable>,
+  scored: ReadonlyMap<string, { readonly status: V4RowStatus; readonly wallSeconds: number; readonly readings: CornerReadings | null }>,
+  isolation: Pick<CornerIsolationReading, "read" | "reading" | "notReadBecause">,
+  roster: CornerRoster,
+): JanForecastMark {
+  const rule = forecast.rule;
+  const endTime = roster.g6.endTimeS;
+  const mark = (clauses: number, inside: number, detail: string, outcome: ForecastOutcome = inside === clauses ? "hit" : "miss"): JanForecastMark => ({
+    id: forecast.id,
+    statement: forecast.statement,
+    outcome,
+    reading: CORNER_FORECAST_READING,
+    detail: `${inside} of ${clauses} clause(s) inside: ${detail}`,
+    clauses,
+    clausesInside: inside,
+  });
+  const show = (value: number | null): string => (value === null ? "not counted" : String(value));
+  switch (rule.kind) {
+    case "pair-at-least": {
+      const fine = janValueAt(rows, rule.fine, endTime, rule.measure);
+      const coarse = janValueAt(rows, rule.coarse, endTime, rule.measure);
+      const inside = fine !== null && coarse !== null && v4DiffersAtLeast(fine, coarse, rule.fraction) ? 1 : 0;
+      return mark(1, inside, `${rule.measure} pair ${fine === null || coarse === null ? "not counted" : String(v4Pair(fine, coarse))}`);
+    }
+    case "pair-ranges": {
+      const parts = rule.ranges.map(({ measure, low, high }) => {
+        const fine = janValueAt(rows, rule.fine, endTime, measure);
+        const coarse = janValueAt(rows, rule.coarse, endTime, measure);
+        const pair = fine === null || coarse === null ? null : v4Pair(fine, coarse);
+        return { inside: pair !== null && pair >= low && pair <= high, text: `${measure} pair ${show(pair)} in [${String(low)}, ${String(high)}]` };
+      });
+      return mark(parts.length, parts.filter((part) => part.inside).length, parts.map((part) => part.text).join("; "));
+    }
+    case "isolation": {
+      if (!isolation.read || isolation.reading === "not read") {
+        return mark(1, 0, `the isolation reading is not read (${isolation.notReadBecause.join("; ")}): not scored`, "not-scored");
+      }
+      return mark(1, isolation.reading === rule.reading ? 1 : 0, `the isolation reading is "${isolation.reading}", against "${rule.reading}"`);
+    }
+    case "kink-cells": {
+      const row = scored.get(rule.row);
+      const readings = row !== undefined && row.status === "scored" ? row.readings : null;
+      // The window is the readings' own (the readout to the end time): both window clauses hold only on the rule's window.
+      const windowMatches = readings !== null && readings.fromS === rule.fromS && readings.toS === rule.toS;
+      const window = `${String(rule.fromS)} to ${String(rule.toS)} s${readings !== null && !windowMatches ? ` (the readings' window is ${String(readings.fromS)} to ${String(readings.toS)} s)` : ""}`;
+      const concave = readings === null ? null : readings.solvesWithConcaveCell;
+      const count = readings === null ? null : readings.precondition;
+      const mean = readings === null ? null : readings.kink.mean.mean;
+      const parts = [
+        { inside: concave === 0, text: `${rule.row}'s solves with a concave cell ${show(concave)} (none at any solve)` },
+        {
+          inside: windowMatches && count !== null && count.solvesInWindow > 0 && count.solvesWithKinkCell === count.solvesInWindow,
+          text: `solves with a kink cell ${count === null ? "not counted" : `${String(count.solvesWithKinkCell)} of ${String(count.solvesInWindow)}`} starting from ${window} (every one)`,
+        },
+        {
+          inside: windowMatches && mean !== null && mean >= rule.low && mean <= rule.high,
+          text: `kink cells a solve, time-weighted over ${window}, ${readings === null ? "not counted" : mean === null ? "none" : String(mean)} in [${String(rule.low)}, ${String(rule.high)}]`,
+        },
+      ];
+      return mark(parts.length, parts.filter((part) => part.inside).length, parts.map((part) => part.text).join("; "));
+    }
+    case "wall-time": {
+      let total = 0;
+      const ids = [...roster.cases.map((row) => row.id), ...roster.reruns.map((row) => row.id), ...roster.controls.map((row) => row.id)];
+      const parts = ids.map((id) => {
+        const row = scored.get(id);
+        const counted = row !== undefined && row.status === "scored" && Number.isFinite(row.wallSeconds);
+        if (counted) total += row.wallSeconds;
+        return { counted, inside: counted && row.wallSeconds < rule.perRowSeconds, text: `${id} ${counted ? `${row.wallSeconds.toFixed(1)} s` : "not counted"}` };
+      });
+      const totalInside = parts.every((part) => part.counted) && total < rule.totalSeconds;
+      return mark(
+        parts.length + 1,
+        parts.filter((part) => part.inside).length + (totalInside ? 1 : 0),
+        `${parts.map((part) => part.text).join("; ")}; sum ${total.toFixed(1)} s (${(total / 3600).toFixed(3)} core-hours) under ${String(rule.totalSeconds)} s: ${String(totalInside)}`,
+      );
+    }
+  }
+}
+
+/** The table's refusals of its input (item 10): duplicates, unregistered and missing ids among the four candidates, January's eight and V4's twelve reruns, unclean trees and other commits. */
+export function cornerInputProblems(candidates: readonly CornerRowInput[], reruns: readonly JanRowInput[], controls: readonly V4RowInput[], roster: CornerRoster): string[] {
+  const problems: string[] = [];
+  type Input = { readonly source: string; readonly row: { readonly id: string; readonly run?: { readonly clean?: unknown; readonly commit?: unknown } } };
+  const group = (inputs: readonly Input[]): Map<string, Input[]> => {
+    const byId = new Map<string, Input[]>();
+    for (const input of inputs) {
+      const id = String(input.row?.id);
+      byId.set(id, [...(byId.get(id) ?? []), input]);
+    }
+    return byId;
+  };
+  const sets: ReadonlyArray<{ readonly inputs: readonly Input[]; readonly ids: readonly string[]; readonly what: string; readonly where: string }> = [
+    { inputs: candidates, ids: roster.cases.map((row) => row.id), what: "candidate", where: "a registered corner-basal row" },
+    { inputs: reruns, ids: roster.reruns.map((row) => row.id), what: "January rerun", where: "one of January's eight candidate rows" },
+    { inputs: controls, ids: roster.controls.map((row) => row.id), what: "V4 control rerun", where: "one of V4's twelve control rows" },
+  ];
+  for (const set of sets) {
+    const byId = group(set.inputs);
+    for (const [id, list] of byId) {
+      if (!set.ids.includes(id)) problems.push(`${id} is not ${set.where} (${list.map((input) => input.source).join(", ")})`);
+      else if (list.length > 1) problems.push(`${id} appears ${list.length} times (${list.map((input) => input.source).join(", ")})`);
+    }
+    const missing = set.ids.filter((id) => !byId.has(id));
+    if (missing.length > 0) problems.push(`${missing.length} registered ${set.what} row(s) missing (${missing.join(", ")})`);
+  }
+  const all: readonly Input[] = [...candidates, ...reruns, ...controls];
+  const unclean = all.filter((input) => input.row?.run?.clean !== true).map((input) => String(input.row?.id));
+  if (unclean.length > 0) problems.push(`row(s) whose run block names a tree that was not clean (${unclean.join(", ")})`);
+  const commits = new Map<string, string[]>();
+  for (const input of all) {
+    const commit = String(input.row?.run?.commit);
+    commits.set(commit, [...(commits.get(commit) ?? []), String(input.row?.id)]);
+  }
+  if (commits.size > 1) problems.push(`rows ran at different commits (${[...commits].map(([commit, ids]) => `${commit}: ${ids.join(", ")}`).join("; ")})`);
+  return problems;
+}
+
+/** The committed probe records the table reads (item 7): one per probe-known fcb row. */
+export function cornerScratchFiles(roster: CornerRoster = CORNER_ROSTER): string[] {
+  return [...new Set(roster.cases.flatMap((row) => (row.probe === null ? [] : [row.probe.file])))].sort();
+}
+
+/** A row's probe record must be read and be the probe's corner-basal record of that grid: a jat id and the all-top arm (the module was replaced beneath it), its states, growth and field digest (item 7). */
+function cornerScratchProblems(rows: readonly CornerCase[], scratch: ReadonlyMap<string, unknown>): string[] {
+  const problems: string[] = [];
+  for (const row of rows) {
+    if (row.probe === null) continue;
+    const record = scratch.get(row.probe.file) as Record<string, unknown> | undefined;
+    if (record === undefined) {
+      problems.push(`${row.id}: the committed probe record ${row.probe.file} was not read`);
+      continue;
+    }
+    const field = record["field"] as Record<string, unknown> | undefined;
+    if (!Array.isArray(record["states"]) || typeof record["growth"] !== "object" || record["growth"] === null || typeof field?.["sha256"] !== "string") {
+      problems.push(`${row.id}: ${row.probe.file} holds no states, growth or field digest`);
+      continue;
+    }
+    if (record["id"] !== `jat-${row.cellTag}` || !sameJson(record["arm"], { kind: "all-top", set: "M1" })) {
+      problems.push(`${row.id}: ${row.probe.file} is not the probe's record of the jat-${row.cellTag} grid under the all-top arm (item 7)`);
+    }
+  }
+  return problems;
+}
+
+export interface CornerReadingsSummary {
+  readonly rows: ReadonlyArray<{
+    readonly id: string;
+    readonly kinkMean: number | null;
+    readonly concaveMean: number | null;
+    readonly cornerAtReadout: number | null;
+    readonly cornerAtEnd: number | null;
+    readonly cornerLargest: number | null;
+    readonly cornerShareOfBoundary: number | null;
+    readonly solvesInWindow: number | null;
+    readonly solvesWithNone: number | null;
+    readonly solvesWithKinkCell: number | null;
+    readonly solvesWithConcaveCell: number | null;
+    readonly rimTopWidthCells: number | null;
+    readonly rimTopWidthM: number | null;
+    readonly rimTopSurfaceMean: number | null;
+    readonly steppedCellsMean: number | null;
+    readonly oneCell: ReadonlyArray<{ readonly state: string; readonly timeS: number; readonly rims: number; readonly plates: number }>;
+    readonly cornerClosure: readonly CornerClosureReading[];
+  }>;
+  /** Item 6, "Scope": true when no concave cell formed at any solve of fcb-0p1 and fcb-0p05, so every reading concerns kink cells only; null when either is not scored. */
+  readonly kinkOnly: boolean | null;
+  readonly kinkOnlyStatement: string;
+}
+
+export interface CornerTable {
+  readonly schema: typeof CORNER_TABLE_SCHEMA;
+  readonly label: typeof CORNER_LABEL;
+  readonly claimBoundary: string;
+  readonly registeredRows: number;
+  readonly commit: string;
+  readonly clean: boolean;
+  readonly node: { readonly pinned: string | null; readonly table: string | null; readonly rows: readonly string[]; readonly regression: readonly string[]; readonly allOnPinned: boolean };
+  /** Every consumed record: where it was read, its sha256 and its files' digests. */
+  readonly consumed: ReadonlyArray<{ readonly id: string; readonly role: string; readonly source: string; readonly rowSha256: string; readonly fieldSha256: string; readonly eventsSha256: string; readonly commit: string }>;
+  readonly rows: readonly CornerTableRow[];
+  /** January's eight reruns, scored by January's own scorer (January's checks hold through check 11). */
+  readonly reruns: readonly JanTableRow[];
+  /** V4's twelve reruns, scored by V4's own scorer (V4's checks hold through check 11). */
+  readonly controls: readonly V4TableRow[];
+  readonly pairs: readonly JanPairRecord[];
+  readonly orders: readonly JanOrderRecord[];
+  readonly g6: {
+    readonly candidate: CornerG6Reading;
+    /** The reruns, reported by January's rules, not as candidates (slope's R_w labels are January's table's). */
+    readonly reruns: readonly JanG5Reading[];
+    readonly controls: readonly JanG5Reading[];
+    /** V4 item 6's control clause on v4k, reported through check 11. */
+    readonly controlClause: { readonly passes: boolean; readonly clauses: ReadonlyArray<{ readonly measure: JanMeasure; readonly fine: number | null; readonly coarse: number | null; readonly pair: number | null; readonly under: boolean }> };
+  };
+  readonly isolation: CornerIsolationReading;
+  /** Item 7's forecasts F59-F63, marked from the published bytes after the isolation reading (F61 reads it). */
+  readonly forecasts: readonly JanForecastMark[];
+  readonly agreement: { readonly rows: readonly CornerProbeAgreementRow[]; readonly allEqual: boolean; readonly diagnose: readonly string[] };
+  readonly readings: CornerReadingsSummary;
+  readonly regression: {
+    readonly v1v3: RegressionReading;
+    readonly v1b: RegressionReading;
+    readonly janFields: RegressionReading;
+    readonly janEvents: RegressionReading;
+    readonly v4Fields: RegressionReading;
+    readonly v4Events: RegressionReading;
+  };
+  readonly scope: string;
+  readonly checksBySuite: readonly string[];
+  readonly controlsExecutedBySuite: readonly string[];
+}
+
+export const CORNER_CHECKS_BY_SUITE: readonly string[] = [
+  "check 9: the import-boundary test, unchanged (solver-axi/test/import-boundary.test.ts); stepped.ts, cornerBasalClassification among its exports, is reached from index.ts (solver-axi/test/stepped.test.ts)",
+];
+
+export const CORNER_SUITE_CONTROLS: readonly string[] = [
+  "corner-basal with kink and concave cells restored to coefficient one (module replacement of stepped.ts) on fcb-0p2 grown to 8 s: must fail checks 3 and 12",
+  "corner-basal with F = 1 on kink and concave cells (module replacement of stepped.ts) on fcb-0p2 grown to 8 s: must fail checks 7 and 3",
+];
+
+export const CORNER_SCOPE =
+  "Grid agreement of one rule on one case, temperature and far field: no reference error, no transferred mark (Rule 11), no physical claim. " +
+  "The isolation reading is one matched code change's effect in this implementation, not a mechanism (Rule 13); it says nothing about attachment at kinks on ice, " +
+  "nor about the 3D oracle's rough pixels, which no follow-up code or run touches. Every reading concerns one replacement law, core's M1 basal law: " +
+  "whether the corner cells' coefficient matters under another law stays open.";
+
+/**
+ * The follow-up's table (items 5 to 10). `candidates` are every row record below --in with its two files
+ * as read (the four fcb rows), `reruns` every row record below --regression-jan (January's eight candidate
+ * rows) and `controls` every row record below --regression-v4 (V4's twelve control rows); `regression`
+ * check 11's V1-V3 and V1b inputs and the committed field and events digests of the twenty records
+ * January's table consumed; `scratch` the committed corner-basal probe records by repository path
+ * (cornerScratchFiles), `janScratch` January's committed probe records for January's scorer, `v4Scratch`
+ * V4's for V4's scorer; `own` the table's commit, tree state and Node versions. A unit test may pass a
+ * synthetic roster; the command line has no option to change it.
+ */
+export function assembleCornerTable(
+  candidates: readonly CornerRowInput[],
+  reruns: readonly JanRowInput[],
+  controls: readonly V4RowInput[],
+  regression: null | {
+    readonly v1v3: RegressionInput;
+    readonly v1b: RegressionInput;
+    readonly committed: ReadonlyMap<string, { readonly field: RegressionDigest; readonly events: RegressionDigest }>;
+  },
+  scratch: ReadonlyMap<string, unknown>,
+  janScratch: ReadonlyMap<string, unknown>,
+  v4Scratch: ReadonlyMap<string, unknown>,
+  own: { readonly commit: string; readonly clean: boolean; readonly node?: string; readonly pinnedNode?: string; readonly regressionNodes?: readonly string[] },
+  roster: CornerRoster = CORNER_ROSTER,
+): CornerTable {
+  const problems = cornerInputProblems(candidates, reruns, controls, roster);
+  if (regression === null) problems.push("the regression comparison (check 11) is missing");
+  if (problems.length > 0) throw new Error(`refusing to assemble the corner-cell table: ${problems.join("; ")}`);
+  const check11 = regression as NonNullable<typeof regression>;
+  // Check 11 (item 8): V1-V3 (46) and V1b (20) fields, and January's eight and V4's twelve reruns' field and events files.
+  const rerunIds = roster.reruns.map((row) => row.id);
+  const controlIds = roster.controls.map((row) => row.id);
+  const v1v3 = check11Regression(AXI_CASES.map((row) => row.id), check11.v1v3);
+  const v1b = check11Regression(V1B_CASES.map((row) => row.id), check11.v1b);
+  const janInputs = janControlRegression(reruns, new Map([...check11.committed].filter(([id]) => rerunIds.includes(id))));
+  const janFields = check11Regression(rerunIds, janInputs.fields);
+  const janEvents = check11Regression(rerunIds, janInputs.events);
+  const v4Inputs = janControlRegression(controls, new Map([...check11.committed].filter(([id]) => controlIds.includes(id))));
+  const v4Fields = check11Regression(controlIds, v4Inputs.fields);
+  const v4Events = check11Regression(controlIds, v4Inputs.events);
+  if (!v1v3.passed || !v1b.passed || !janFields.passed || !janEvents.passed || !v4Fields.passed || !v4Events.passed) {
+    throw new Error(
+      `refusing to assemble the corner-cell table: check 11 does not hold (${v1v3.equal} of ${v1v3.registeredRows} V1-V3, ${v1b.equal} of ${v1b.registeredRows} V1b, ` +
+        `${janFields.equal} and ${janEvents.equal} of ${janFields.registeredRows} January field and events files, ` +
+        `${v4Fields.equal} and ${v4Events.equal} of ${v4Fields.registeredRows} V4 control field and events files reproduce their committed digests): ` +
+        `${[...v1v3.problems, ...v1b.problems, ...janFields.problems, ...janEvents.problems, ...v4Fields.problems, ...v4Events.problems].slice(0, 5).join("; ")}`,
+    );
+  }
+  const scratchProblems = cornerScratchProblems(roster.cases, scratch);
+  if (scratchProblems.length > 0) throw new Error(`refusing to assemble the corner-cell table: ${scratchProblems.join("; ")}`);
+
+  // The four candidates, January's eight and V4's twelve reruns, scored.
+  const scoredCandidates = roster.cases.map((registered) => scoreCornerRow(registered, candidates.find((input) => input.row.id === registered.id) as CornerRowInput, scratch));
+  const scoredReruns = roster.reruns.map((registered) => scoreJanRow(registered, reruns.find((input) => input.row.id === registered.id) as JanRowInput, janScratch));
+  const scoredControls = roster.controls.map((registered) => scoreV4Row(registered, controls.find((input) => input.row.id === registered.id) as V4RowInput, v4Scratch));
+  const readable = new Map<string, JanReadable>();
+  for (const row of scoredCandidates) readable.set(row.id, cornerReadableOf(row));
+  for (const row of scoredReruns) readable.set(row.id, janReadableOf(row));
+  for (const row of scoredControls) readable.set(row.id, janReadableOfControl(row));
+  const exercise = new Map<string, CornerExercise | null>();
+  for (const row of scoredCandidates) {
+    const count = row.status === "scored" ? (row.readings?.precondition ?? null) : null;
+    exercise.set(row.id, count === null ? null : { solvesInWindow: count.solvesInWindow, solvesWithCornerCell: count.solvesWithCornerCell });
+  }
+  const candidateReading = cornerG6Reading(roster.ladders.candidate, readable, exercise, roster.g6);
+  const rerunReadings = roster.ladders.reruns.map((ladder) => janG5Reading(ladder, readable, roster.g6, ladder.family === "jsl"));
+  const controlReadings = roster.ladders.controls.map((ladder) => janG5Reading(ladder, readable, roster.g6, false));
+  const clauseRule = roster.controlClause;
+  const controlClauses = clauseRule.measures.map((measure) => {
+    const fine = janValueAt(readable, clauseRule.fine, roster.g6.endTimeS, measure);
+    const coarse = janValueAt(readable, clauseRule.coarse, roster.g6.endTimeS, measure);
+    const both = fine !== null && coarse !== null;
+    return { measure, fine, coarse, pair: both ? v4Pair(fine, coarse) : null, under: both && v4DiffersUnder(fine, coarse, clauseRule.fraction) };
+  });
+  const ladders = [roster.ladders.candidate, ...roster.ladders.reruns, ...roster.ladders.controls];
+  const { pairs, orders } = janPairsAndOrders(readable, ladders, [roster.g6.readoutTimeS, roster.g6.endTimeS]);
+  const isolation = cornerIsolationReading(readable, roster, candidateReading);
+  // Item 7's forecasts, after the isolation reading: each row's status and wall time from its run block, the fcb rows' corner-cell readings.
+  const scoredForForecasts = new Map<string, { readonly status: V4RowStatus; readonly wallSeconds: number; readonly readings: CornerReadings | null }>();
+  for (const row of scoredCandidates) scoredForForecasts.set(row.id, row);
+  for (const row of [...scoredReruns, ...scoredControls]) scoredForForecasts.set(row.id, { status: row.status, wallSeconds: row.wallSeconds, readings: null });
+  const forecasts = roster.forecasts.map((forecast) => cornerMarkForecast(forecast, readable, scoredForForecasts, isolation, roster));
+  const agreementRows = scoredCandidates.map((row) => row.probe).filter((row): row is CornerProbeAgreementRow => row !== null);
+  // Item 6, "Scope": kink cells only when no concave cell formed at any solve of the two finest rows.
+  const finest = roster.ladders.candidate.ids.slice(-2);
+  const concaveCounts = finest.map((id) => {
+    const row = scoredCandidates.find((entry) => entry.id === id);
+    return { id, solves: row === undefined || row.status !== "scored" || row.readings === null ? null : row.readings.solvesWithConcaveCell };
+  });
+  const kinkOnly = concaveCounts.some((entry) => entry.solves === null) ? null : concaveCounts.every((entry) => entry.solves === 0);
+  const kinkOnlyStatement =
+    kinkOnly === null
+      ? `not read: ${concaveCounts.filter((entry) => entry.solves === null).map((entry) => entry.id).join(" and ")} not scored`
+      : kinkOnly
+        ? `no concave cell formed at any solve of ${finest.join(" or ")}: every reading concerns kink cells only`
+        : `a concave cell formed on ${concaveCounts.filter((entry) => (entry.solves ?? 0) > 0).map((entry) => `${entry.id} (${String(entry.solves)} solves)`).join(" and ")}: the readings concern kink and concave cells`;
+  const pinned = own.pinnedNode === undefined ? null : own.pinnedNode.trim().replace(/^v?/, "v");
+  const rowNodes = [...new Set([...candidates, ...reruns, ...controls].map((input) => String(input.row.run?.node)))].sort();
+  const regressionNodes = [...new Set(own.regressionNodes ?? [])].sort();
+  const consumedOf = (role: string, input: { readonly source: string; readonly rowSha256: string; readonly row: { readonly id: string; readonly run: { readonly commit: string } }; readonly field: AxiRowInput["field"]; readonly events: null | { readonly sha256: string } }) => ({
+    id: input.row.id,
+    role,
+    source: input.source,
+    rowSha256: input.rowSha256,
+    fieldSha256: input.field?.sha256 ?? "",
+    eventsSha256: input.events?.sha256 ?? "",
+    commit: input.row.run.commit,
+  });
+  return {
+    schema: CORNER_TABLE_SCHEMA,
+    label: CORNER_LABEL,
+    claimBoundary: CORNER_CLAIM_BOUNDARY,
+    registeredRows: roster.cases.length + roster.reruns.length + roster.controls.length,
+    commit: own.commit,
+    clean: own.clean,
+    node: {
+      pinned,
+      table: own.node ?? null,
+      rows: rowNodes,
+      regression: regressionNodes,
+      allOnPinned: pinned !== null && own.node === pinned && rowNodes.every((node) => node === pinned) && regressionNodes.length > 0 && regressionNodes.every((node) => node === pinned),
+    },
+    consumed: [
+      ...roster.cases.map((registered) => consumedOf("candidate", candidates.find((input) => input.row.id === registered.id) as CornerRowInput)),
+      ...roster.reruns.map((registered) => consumedOf("rerun", reruns.find((input) => input.row.id === registered.id) as JanRowInput)),
+      ...roster.controls.map((registered) => consumedOf("control", controls.find((input) => input.row.id === registered.id) as V4RowInput)),
+    ],
+    rows: scoredCandidates,
+    reruns: scoredReruns,
+    controls: scoredControls,
+    pairs,
+    orders,
+    g6: {
+      candidate: candidateReading,
+      reruns: rerunReadings,
+      controls: controlReadings,
+      controlClause: { passes: controlClauses.every((clause) => clause.under), clauses: controlClauses },
+    },
+    isolation,
+    forecasts,
+    agreement: { rows: agreementRows, allEqual: agreementRows.every((row) => row.allEqual), diagnose: agreementRows.filter((row) => row.diagnose).map((row) => row.id) },
+    readings: {
+      rows: scoredCandidates.map((row) => ({
+        id: row.id,
+        kinkMean: row.readings?.kink.mean.mean ?? null,
+        concaveMean: row.readings?.concave.mean.mean ?? null,
+        cornerAtReadout: row.readings?.corner.atReadout ?? null,
+        cornerAtEnd: row.readings?.corner.atEnd ?? null,
+        cornerLargest: row.readings?.corner.largest ?? null,
+        cornerShareOfBoundary: row.readings?.cornerShareOfBoundary ?? null,
+        solvesInWindow: row.readings?.precondition.solvesInWindow ?? null,
+        solvesWithNone: row.readings?.precondition.solvesWithNone ?? null,
+        solvesWithKinkCell: row.readings?.precondition.solvesWithKinkCell ?? null,
+        solvesWithConcaveCell: row.readings?.solvesWithConcaveCell ?? null,
+        rimTopWidthCells: row.readings?.rimTop.widthMean ?? null,
+        rimTopWidthM: row.readings?.rimTop.widthMeanM ?? null,
+        rimTopSurfaceMean: row.readings?.rimTop.surfaceMean ?? null,
+        steppedCellsMean: row.readings?.steppedCells.mean.mean ?? null,
+        oneCell: row.states.map((state) => ({ state: state.name, timeS: state.timeS, rims: state.shape.oneCellRimCells, plates: state.shape.oneCellPlateCells })),
+        cornerClosure: row.cornerClosure,
+      })),
+      kinkOnly,
+      kinkOnlyStatement,
+    },
+    regression: { v1v3, v1b, janFields, janEvents, v4Fields, v4Events },
+    scope: CORNER_SCOPE,
+    checksBySuite: CORNER_CHECKS_BY_SUITE,
+    controlsExecutedBySuite: CORNER_SUITE_CONTROLS,
   };
 }

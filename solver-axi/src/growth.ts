@@ -85,6 +85,12 @@
 //    from u = 0 (steppedStartCheck); recorded as steppedStartCheck, startCheck staying top-terrace's.
 // growCrystal refuses both arms by name: they grow to an end time.
 //
+// The follow-up's corner-basal arm (WP4 follow-up protocol on corner cells, registered 2026-12-05,
+// items 1 and 4) is admitted where all-top is: isSteppedArm takes it down all-top's branch, its
+// problem rebuilt before every solve by steppedProblem's corner-basal branch, its records all-top's
+// (every run a top terrace, from the law-bearing classification), and check 5's second start. No
+// arithmetic of this module changes; growCrystal refuses it by name.
+//
 // Pure module: no Node APIs.
 
 import {
@@ -1018,7 +1024,7 @@ export function growCrystal(problem: GrowthProblem): GrowthResult {
   if (problem.arm.kind === "top-terrace") {
     throw new Error("solver-axi growth: the top-terrace arm grows to an end time (growToTime), not by growCrystal's radius rule");
   }
-  if (problem.arm.kind === "all-top" || problem.arm.kind === "slope") {
+  if (problem.arm.kind === "all-top" || problem.arm.kind === "slope" || problem.arm.kind === "corner-basal") {
     throw new Error(`solver-axi growth: the ${problem.arm.kind} arm grows to an end time (growToTime), not by growCrystal's radius rule`);
   }
   // V5 item 1: a start fill is growToTime's input. GrowthProblem has no such field, but a caller

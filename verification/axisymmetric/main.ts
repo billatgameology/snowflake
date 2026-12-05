@@ -14,6 +14,16 @@
 //   node verification/axisymmetric/main.ts list --set jan
 //   node verification/axisymmetric/main.ts rows --set jan --out <dir> [--only <prefix>,<prefix>,...]
 //   node verification/axisymmetric/main.ts table --set jan --in <dir> --regression <dir> --regression-v1b <dir> --regression-v4 <dir> --out <file>
+//   node verification/axisymmetric/main.ts list --set corner
+//   node verification/axisymmetric/main.ts rows --set corner --out <dir> [--only <prefix>,<prefix>,...]
+//   node verification/axisymmetric/main.ts table --set corner --in <dir> --regression <dir> --regression-v1b <dir> --regression-v4 <dir> --regression-jan <dir> --out <file>
+//
+// Under --set corner (WP4 follow-up protocol on corner cells, registered 2026-12-05, items 1 and 10),
+// `rows` runs the fcb rows only (corner-basal) and refuses January's and V4's ids by name, which rerun
+// under `rows --set jan` and `rows --set v4`; each row writes January's three files. `table --set
+// corner` reads the four fcb rows below --in, January's eight reruns below --regression-jan and V4's
+// twelve below --regression-v4, checks 11 against --regression, --regression-v1b and the twenty records
+// January's table consumed, and reads the committed corner-basal probe records (item 7).
 //
 // Under --set jan (WP4 January protocol, registered 2026-12-01, items 1 and 10), `rows` runs the
 // candidate rows jat-<h> and jsl-<h> (a triggered conditional row only by its own prefix, jsw-...; the
@@ -120,6 +130,20 @@ import {
   type JanRunRecord,
 } from "./table.ts";
 
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05): its roster, producer and table.
+import { CORNER_ROSTER, cornerSelection } from "./cases.ts";
+import {
+  assembleCornerRow,
+  assembleCornerTable,
+  cornerEventsFile,
+  cornerFieldArrays,
+  cornerScratchFiles,
+  solveCornerCase,
+  type CornerEventsFile,
+  type CornerRowInput,
+  type CornerRowRecord,
+} from "./table.ts";
+
 /** The committed V4 row records V5's check 11 compares with (V5 item 7, check 11). */
 const COMMITTED_V4_ROWS = fileURLToPath(new URL("../../evidence/phase10-axisymmetric-v4/rows/", import.meta.url));
 /** V5's check 11 reruns V4's nine rows at 0.4, 0.2 and 0.1 um (V5 item 7, check 11; item 9's command). */
@@ -129,6 +153,9 @@ const V5_V4_REGRESSION_IDS = ["v4t-0p4", "v4t-0p2", "v4t-0p1", "v4u-0p4", "v4u-0
 const COMMITTED_V1V3_ROWS = fileURLToPath(new URL("../../evidence/phase10-axisymmetric-v1/rows/", import.meta.url));
 /** The committed V1b row records V4's check 11 compares with (V4 item 8, check 11). */
 const COMMITTED_V1B_ROWS = fileURLToPath(new URL("../../evidence/phase10-axisymmetric-v1b/rows/", import.meta.url));
+/** January's committed table and row records, whose consumed digests the follow-up's check 11 compares with (follow-up item 8). */
+const COMMITTED_JAN_TABLE = fileURLToPath(new URL("../../evidence/phase10-axisymmetric-jan/table.json", import.meta.url));
+const COMMITTED_JAN_ROWS = fileURLToPath(new URL("../../evidence/phase10-axisymmetric-jan/rows/", import.meta.url));
 /** The repository root, where the committed probe and extension records are read (V4 item 7). */
 const REPOSITORY_ROOT = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -352,15 +379,16 @@ function runWalks(args: readonly string[]): void {
   }
 }
 
-/** `--set`: absent for the V1-V3 roster; `v1b`, `v4`, `v5` or `jan` for those rosters. */
-function rosterSet(args: readonly string[]): "v1v3" | "v1b" | "v4" | "v5" | "jan" {
+/** `--set`: absent for the V1-V3 roster; `v1b`, `v4`, `v5`, `jan` or `corner` for those rosters. */
+function rosterSet(args: readonly string[]): "v1v3" | "v1b" | "v4" | "v5" | "jan" | "corner" {
   const value = option(args, "--set");
   if (value === undefined) return "v1v3";
   if (value === "v1b") return "v1b";
   if (value === "v4") return "v4";
   if (value === "v5") return "v5";
   if (value === "jan") return "jan";
-  throw new Error(`--set takes v1b, v4, v5 or jan (without --set the V1-V3 roster runs), got ${value}`);
+  if (value === "corner") return "corner";
+  throw new Error(`--set takes v1b, v4, v5, jan or corner (without --set the V1-V3 roster runs), got ${value}`);
 }
 
 /** A file of one JSON object whose `key` array holds one item per line. */
@@ -929,6 +957,198 @@ function runJanTable(args: readonly string[]): void {
   );
 }
 
+/**
+ * The follow-up's rows (its item 5) with the registered settings only, in the order --only names them
+ * (cornerSelection: fcb rows only; January's and V4's ids are refused by name, since they rerun under
+ * rows --set jan and rows --set v4). Each row writes January's field file, its events file and, last,
+ * its row record with V4's run block (follow-up item 1).
+ */
+function runCornerRows(args: readonly string[]): void {
+  const directory = resolve(requiredOption(args, "--out"));
+  const selected = cornerSelection(option(args, "--only"));
+  mkdirSync(directory, { recursive: true });
+  const release = acquireLock(join(directory, "rows.lock"));
+  const command = `node verification/axisymmetric/main.ts rows ${args.join(" ")}`;
+  try {
+    for (const registered of selected) {
+      const rowPath = join(directory, `${registered.id}.row.json`);
+      if (existsSync(rowPath)) {
+        process.stdout.write(`${registered.id}: finished, not overwritten\n`);
+        continue;
+      }
+      const startedAt = new Date().toISOString();
+      const treeAtStart = treeState();
+      const began = performance.now();
+      const solved = solveCornerCase(registered);
+      const arrays = cornerFieldArrays(solved);
+      const field = writeField(directory, registered.id, arrays);
+      const eventsFile = cornerEventsFile(solved);
+      const events = writeEvents(directory, registered.id, linesJson(eventsFile as unknown as Record<string, unknown>, "events"));
+      const treeAtEnd = treeState();
+      const wallSeconds = (performance.now() - began) / 1000;
+      const run: JanRunRecord = {
+        ...runRecord(command, startedAt, wallSeconds),
+        peakResidentKiB: process.resourceUsage().maxRSS,
+        commit: treeAtStart.commit,
+        clean: treeAtStart.clean && treeAtEnd.clean && treeAtStart.commit === treeAtEnd.commit,
+        treeAtStart,
+        treeAtEnd,
+        growthSeconds: solved.growthSeconds,
+      };
+      const row = assembleCornerRow(solved, eventsFile, field, events, run);
+      writeNew(rowPath, `${formatJson(row)}\n`);
+      const growth = row.growth;
+      const at = (name: string): string => {
+        const state = row.states.find((entry) => entry.name === name);
+        return state === undefined
+          ? `${name} none`
+          : `${name} ${String(state.timeS)} s: L ${(1e6 * state.shape.halfLengthM).toFixed(5)} R0 ${(1e6 * state.shape.equatorRadiusM).toFixed(5)} ` +
+              `D ${(1e6 * state.shape.hollowDepthM).toFixed(5)} H0 ${(1e6 * state.shape.axisHeightM).toFixed(5)} um, V ${(1e18 * state.shape.volumeM3).toFixed(4)} um3`;
+      };
+      const readings = row.readings;
+      process.stdout.write(
+        `${registered.id}: ${growth.status}${growth.failure === null ? "" : ` (${growth.failure})`}; ${growth.events} solves, ${growth.completions} completions, ` +
+          `${growth.newtonSteps === null ? "no Newton" : `${growth.newtonSteps.total} Newton steps (largest ${growth.newtonSteps.largestPerSolve})`}, ${growth.innerIterations} inner iterations, ` +
+          `${growth.restarts} restarts; largest measure ${growth.largest.outerMeasure.toExponential(3)}, balance ${growth.largest.balance.toExponential(3)}; ` +
+          `${at("readout")}; ${at("final")}; ` +
+          `${
+            readings === null
+              ? "no readings"
+              : `corner cells 4-8 s ${String(readings.corner.mean.mean)} (kink ${String(readings.kink.mean.mean)}, concave ${String(readings.concave.mean.mean)}), ` +
+                `solves 4-8 s with one ${readings.precondition.solvesWithCornerCell} of ${readings.precondition.solvesInWindow}, solves with a concave cell ${readings.solvesWithConcaveCell}; ` +
+                `rim top 4-8 s ${String(readings.rimTop.widthMean)} cells`
+          }; ` +
+          `field ${field.sha256.slice(0, 8)} (${field.bytes} bytes); ` +
+          `${wallSeconds.toFixed(2)} s (growth ${solved.growthSeconds.toFixed(2)} s), peak ${(run.peakResidentKiB / 1024).toFixed(0)} MiB; tree ${run.clean ? "clean" : "NOT CLEAN"} at ${run.commit.slice(0, 12)}\n`,
+      );
+    }
+  } finally {
+    release();
+  }
+}
+
+/** Every corner-basal row record in the tree below `directory`, with its field and events files as read. */
+export function readCornerRowInputs(directory: string): CornerRowInput[] {
+  if (!existsSync(directory)) throw new Error(`refusing to assemble: the row directory ${directory} does not exist`);
+  const inputs: CornerRowInput[] = [];
+  for (const folder of directoriesBelow(directory)) {
+    for (const name of readdirSync(folder).sort()) {
+      if (!name.endsWith(".row.json")) continue;
+      const bytes = readFileSync(join(folder, name));
+      const row = JSON.parse(bytes.toString("utf8")) as CornerRowRecord;
+      if (`${String(row.id)}.row.json` !== name) throw new Error(`${join(folder, name)} holds another row's id`);
+      let field: CornerRowInput["field"] = null;
+      const fieldPath = join(folder, `${row.id}.field.f64`);
+      if (row.field?.file === `${row.id}.field.f64` && existsSync(fieldPath)) {
+        const fieldBytes = readFileSync(fieldPath);
+        field = { sha256: createHash("sha256").update(fieldBytes).digest("hex"), bytes: fieldBytes.length, arrays: decodeLayout(fieldBytes, row.field) };
+      }
+      let events: CornerRowInput["events"] = null;
+      const eventsPath = join(folder, `${row.id}.events.json`);
+      if (row.events?.file === `${row.id}.events.json` && existsSync(eventsPath)) {
+        const eventsBytes = readFileSync(eventsPath);
+        events = { sha256: createHash("sha256").update(eventsBytes).digest("hex"), bytes: eventsBytes.length, record: JSON.parse(eventsBytes.toString("utf8")) as CornerEventsFile };
+      }
+      inputs.push({ source: relative(REPOSITORY_ROOT, join(folder, name)).split("\\").join("/"), rowSha256: createHash("sha256").update(bytes).digest("hex"), row, field, events });
+    }
+  }
+  return inputs;
+}
+
+/**
+ * The committed field and events digests of the twenty records January's table consumed (follow-up
+ * check 11): January's eight candidate rows and V4's twelve control rows, from
+ * evidence/phase10-axisymmetric-jan/table.json's `consumed` (sha256), each checked against its
+ * committed row record in evidence/phase10-axisymmetric-jan/rows/ (sha256 and bytes).
+ */
+function committedJanTableDigests(ids: readonly string[]): Map<string, { readonly field: RegressionDigest; readonly events: RegressionDigest }> {
+  const table = JSON.parse(readFileSync(COMMITTED_JAN_TABLE, "utf8")) as { consumed?: ReadonlyArray<{ id?: unknown; rowSha256?: unknown; fieldSha256?: unknown; eventsSha256?: unknown }> };
+  if (!Array.isArray(table.consumed)) throw new Error(`${COMMITTED_JAN_TABLE} records no consumed list`);
+  const committed = new Map<string, { readonly field: RegressionDigest; readonly events: RegressionDigest }>();
+  for (const id of ids) {
+    const entries = table.consumed.filter((entry) => entry.id === id);
+    if (entries.length !== 1) continue;
+    const entry = entries[0] as { rowSha256?: unknown; fieldSha256?: unknown; eventsSha256?: unknown };
+    const path = join(COMMITTED_JAN_ROWS, `${id}.row.json`);
+    if (!existsSync(path)) throw new Error(`January's table consumed ${id}, but its committed row record ${path} is missing`);
+    const bytes = readFileSync(path);
+    const record = JSON.parse(bytes.toString("utf8")) as { id?: unknown; field?: { sha256?: unknown; bytes?: unknown }; events?: { sha256?: unknown; bytes?: unknown } };
+    const rowSha256 = createHash("sha256").update(bytes).digest("hex");
+    if (
+      record.id !== id ||
+      rowSha256 !== entry.rowSha256 ||
+      typeof entry.fieldSha256 !== "string" ||
+      typeof entry.eventsSha256 !== "string" ||
+      record.field?.sha256 !== entry.fieldSha256 ||
+      record.events?.sha256 !== entry.eventsSha256 ||
+      typeof record.field?.bytes !== "number" ||
+      typeof record.events?.bytes !== "number"
+    ) {
+      throw new Error(`committed January record ${id} does not match the digests January's table consumed`);
+    }
+    committed.set(id, { field: { sha256: entry.fieldSha256, bytes: record.field.bytes }, events: { sha256: entry.eventsSha256, bytes: record.events.bytes } });
+  }
+  return committed;
+}
+
+function runCornerTable(args: readonly string[]): void {
+  if (option(args, "--references") !== undefined) throw new Error("table --set corner takes no --references: the follow-up has no walks");
+  const rowsDirectory = resolve(requiredOption(args, "--in"));
+  const regressionDirectory = resolve(requiredOption(args, "--regression"));
+  const regressionV1bDirectory = resolve(requiredOption(args, "--regression-v1b"));
+  const regressionV4Directory = resolve(requiredOption(args, "--regression-v4"));
+  const regressionJanDirectory = resolve(requiredOption(args, "--regression-jan"));
+  const outputPath = resolve(requiredOption(args, "--out"));
+  if (existsSync(outputPath)) throw new Error(`refusing to overwrite ${outputPath}`);
+  const reruns = readJanRowInputs(regressionJanDirectory);
+  const controls = readV4RowInputs(regressionV4Directory);
+  // Check 11 runs on the pinned Node (.nvmrc): the reruns' Node versions, for the table to report.
+  const regressionNodes: string[] = [...reruns, ...controls].map((input) => String(input.row.run?.node));
+  for (const directory of [regressionDirectory, regressionV1bDirectory]) {
+    if (!existsSync(directory)) continue;
+    for (const name of readdirSync(directory)) {
+      if (!name.endsWith(".row.json")) continue;
+      regressionNodes.push(String((JSON.parse(readFileSync(join(directory, name), "utf8")) as { run?: { node?: unknown } }).run?.node));
+    }
+  }
+  const scratch = new Map<string, unknown>();
+  for (const file of cornerScratchFiles()) scratch.set(file, JSON.parse(readFileSync(join(REPOSITORY_ROOT, file), "utf8")));
+  const janScratch = new Map<string, unknown>();
+  for (const file of janScratchFiles()) janScratch.set(file, JSON.parse(readFileSync(join(REPOSITORY_ROOT, file), "utf8")));
+  const v4Scratch = new Map<string, unknown>();
+  for (const file of v4ScratchFiles()) v4Scratch.set(file, JSON.parse(readFileSync(join(REPOSITORY_ROOT, file), "utf8")));
+  const nvmrc = join(REPOSITORY_ROOT, ".nvmrc");
+  const table = assembleCornerTable(
+    readCornerRowInputs(rowsDirectory),
+    reruns,
+    controls,
+    {
+      v1v3: readRegressionInput(regressionDirectory),
+      v1b: readRegressionInput(regressionV1bDirectory, COMMITTED_V1B_ROWS),
+      committed: committedJanTableDigests([...CORNER_ROSTER.reruns, ...CORNER_ROSTER.controls].map((row) => row.id)),
+    },
+    scratch,
+    janScratch,
+    v4Scratch,
+    { ...treeState(), node: process.version, pinnedNode: existsSync(nvmrc) ? readFileSync(nvmrc, "utf8") : undefined, regressionNodes },
+    CORNER_ROSTER,
+  );
+  writeNew(outputPath, `${formatJson(table)}\n`);
+  const show = (reading: { readonly ladder: string; readonly reading: string; readonly labels: readonly string[]; readonly notReadBecause: readonly string[] }): string =>
+    `  ${reading.ladder}: ${reading.reading}${reading.labels.length === 0 ? "" : ` (${reading.labels.join("; ")})`}${reading.reading === "not read" ? ` [${reading.notReadBecause.join("; ")}]` : ""}\n`;
+  process.stdout.write(
+    `Corner-cell table: ${table.rows.length} candidate rows, ${table.reruns.length} January reruns, ${table.controls.length} V4 reruns; ` +
+      `probe agreement ${table.agreement.allEqual ? "all equal" : `NOT all equal (diagnose: ${table.agreement.diagnose.join(", ") || "none above 1e-6"})`}; ` +
+      `check 11 ${table.regression.v1v3.equal} + ${table.regression.v1b.equal} + ${table.regression.janFields.equal}/${table.regression.janEvents.equal} + ` +
+      `${table.regression.v4Fields.equal}/${table.regression.v4Events.equal} equal\n` +
+      show(table.g6.candidate) +
+      `  isolation: ${table.isolation.statement}\n` +
+      `  kink and concave cells: ${table.readings.kinkOnlyStatement}\n` +
+      [...table.g6.reruns, ...table.g6.controls].map(show).join("") +
+      table.forecasts.map((mark) => `  ${mark.id}: ${mark.outcome} (${mark.detail})\n`).join(""),
+  );
+}
+
 /** The V1b rows (V1b item 4) with the registered settings only, as runRows writes the V1-V3 rows. */
 function runV1bRows(args: readonly string[]): void {
   const directory = resolve(requiredOption(args, "--out"));
@@ -1147,6 +1367,14 @@ export function axisymmetricCli(argv: readonly string[]): void {
   const set = rosterSet(rest);
   switch (command) {
     case "list":
+      if (set === "corner") {
+        for (const row of CORNER_ROSTER.cases) {
+          process.stdout.write(`${row.id}\tcorner\t${row.role}\t${row.heldOut ? "held out" : "probe-known"}\t${row.description}\n`);
+        }
+        for (const row of CORNER_ROSTER.reruns) process.stdout.write(`${row.id}\tcorner\trerun (rows --set jan)\t\t${row.description}\n`);
+        for (const row of CORNER_ROSTER.controls) process.stdout.write(`${row.id}\tcorner\trerun (rows --set v4)\t\t${row.description}\n`);
+        return;
+      }
       if (set === "jan") {
         for (const row of [...JAN_ROSTER.cases, ...JAN_ROSTER.conditional]) {
           process.stdout.write(
@@ -1183,7 +1411,8 @@ export function axisymmetricCli(argv: readonly string[]): void {
       }
       return;
     case "rows":
-      if (set === "jan") runJanRows(rest);
+      if (set === "corner") runCornerRows(rest);
+      else if (set === "jan") runJanRows(rest);
       else if (set === "v5") runV5Rows(rest);
       else if (set === "v4") runV4Rows(rest);
       else if (set === "v1b") runV1bRows(rest);
@@ -1194,10 +1423,12 @@ export function axisymmetricCli(argv: readonly string[]): void {
       if (set === "v4") throw new Error("V4 has no walks (V4 item 1)");
       if (set === "v5") throw new Error("V5 has no walks (V5 item 1)");
       if (set === "jan") throw new Error("January has no walks (January item 1)");
+      if (set === "corner") throw new Error("the corner-cell follow-up has no walks (its item 1)");
       runWalks(rest);
       return;
     case "table":
-      if (set === "jan") runJanTable(rest);
+      if (set === "corner") runCornerTable(rest);
+      else if (set === "jan") runJanTable(rest);
       else if (set === "v5") runV5Table(rest);
       else if (set === "v4") runV4Table(rest);
       else if (set === "v1b") runV1bTable(rest);

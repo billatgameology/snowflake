@@ -364,6 +364,7 @@ export function harnessOperator(
   if (arm.kind === "all-top" || arm.kind === "slope") {
     throw new Error(`harness operator: the ${arm.kind} arm's copy is harnessSteppedOperator (January items 2 and 3)`);
   }
+  if (arm.kind === "corner-basal") throw new Error("harness operator: the corner-basal arm's copy is harnessSteppedOperator (follow-up item 2)");
   const { nr, nz, re, ze, rc, zc } = grid;
   const n = nr * nz;
   const D = physics.diffusivityM2S;
@@ -2576,6 +2577,37 @@ export function harnessSlopeClassification(nr: number, nz: number, occupancy: Ar
   return { ...registered, topTerrace: new Uint8Array(nr * nz), law: harnessSlopeLawCodes(registered.cellClass) };
 }
 
+// The WP4 follow-up protocol on corner cells (registered 2026-12-05), items 1, 2 and 8: the harness's
+// own copy of corner-basal, written from its item 2 with no runtime import from solver-axi. corner-basal
+// is all-top, except that kink and concave cells take core's M1 basal law at their own surface value
+// (V1b item 2's closure, the copy's bisection) with the window F they have under all-top. Every other
+// cell, law and area factor is all-top's: facing cells of either sense take their facing's M1 law with
+// F = 1. F follows the class, never the law. Numerics and development evidence only.
+
+/** True on a facing class: basal-up, basal-down, prism-out or prism-in (V4 item 2, clause 2). */
+export function harnessFacingClass(cellClass: number): boolean {
+  return harnessFacingBasal(cellClass) || harnessFacingPrism(cellClass);
+}
+
+/** True on a corner class: kink or concave (V4 item 2, clause 2). */
+export function harnessCornerClass(cellClass: number): boolean {
+  const { classes } = HARNESS_TERRACE_CODES;
+  return cellClass === classes.kink || cellClass === classes.concave;
+}
+
+/**
+ * corner-basal's classification (follow-up item 2): January's all-top classification (every run a top
+ * terrace) with the basal law on every kink and concave cell, in a new law array; runs, top flags and
+ * classes all-top's, which is never written.
+ */
+export function harnessCornerBasalClassification(nr: number, nz: number, occupancy: ArrayLike<number>): HarnessTerraceClassification {
+  const allTop = harnessAllTopClassification(nr, nz, occupancy);
+  const { laws } = HARNESS_TERRACE_CODES;
+  const law = Uint8Array.from(allTop.law);
+  for (let p = 0; p < law.length; p++) if (harnessCornerClass(allTop.cellClass[p] as number)) law[p] = laws.basal;
+  return { ...allTop, law };
+}
+
 /** K = floor(R_w / h + 1e-9) (item 2). */
 export function harnessSlopeWindowCells(cellSizeM: number, tiltWindowM: number): number {
   return Math.floor(tiltWindowM / cellSizeM + 1e-9);
@@ -2808,8 +2840,29 @@ export function harnessCompositeSurfaceValue(
   return Math.abs(residual(low)) <= Math.abs(residual(high)) ? low : high;
 }
 
-/** The arm a stepped copy closes: all-top (its own classification) or slope with g per cell (harnessSlopeCells' gByCell). */
-export type HarnessSteppedArm = { readonly kind: "all-top" } | { readonly kind: "slope"; readonly gByCell: ArrayLike<number> };
+/**
+ * The arm a stepped copy closes: all-top (its own classification), the follow-up's corner-basal (its own
+ * classification) or slope with g per cell (harnessSlopeCells' gByCell).
+ */
+export type HarnessSteppedArm = { readonly kind: "all-top" } | { readonly kind: "corner-basal" } | { readonly kind: "slope"; readonly gByCell: ArrayLike<number> };
+
+/**
+ * The copy's law-bearing classification of an occupancy under a stepped arm. Every kind is named and
+ * anything else is refused by name, so a new kind never falls through to another arm's classification
+ * (follow-up item 1; the challenge's should-fix 1).
+ */
+export function harnessSteppedClassification(nr: number, nz: number, occupancy: ArrayLike<number>, arm: HarnessSteppedArm): HarnessTerraceClassification {
+  switch (arm.kind) {
+    case "all-top":
+      return harnessAllTopClassification(nr, nz, occupancy);
+    case "corner-basal":
+      return harnessCornerBasalClassification(nr, nz, occupancy);
+    case "slope":
+      return harnessSlopeClassification(nr, nz, occupancy);
+    default:
+      throw new Error(`harness stepped operator: there is no copy of the ${String((arm as { kind?: unknown }).kind)} arm`);
+  }
+}
 
 /**
  * The copy of January's closure at a field (items 2 and 3). all-top: its own classification (every
@@ -2819,6 +2872,10 @@ export type HarnessSteppedArm = { readonly kind: "all-top" } | { readonly kind: 
  * and the window F (the copy's composite bisection); kink and concave cells coefficient one with the
  * window F. A coefficient-one cell's surface value is the linear closure's (reported only). Faces,
  * signs, sums and order are harnessTopTerraceOperator's, so the entries read what the solver read.
+ * corner-basal (follow-up item 2): all-top's classification with the basal law on kink and concave
+ * cells, which take core's basal alphaHK at their own surface value with the window F; facing cells as
+ * all-top's. F is read from the class, never the law: F = 1 on facing cells, the window F on kink and
+ * concave cells. Every arm is named; another kind is refused (harnessSteppedClassification).
  */
 export function harnessSteppedOperator(
   grid: HarnessGrid,
@@ -2833,7 +2890,7 @@ export function harnessSteppedOperator(
   const n = nr * nz;
   if (closure.u.length !== n) throw new Error("harness stepped operator: the closure's field does not match the grid");
   if (arm.kind === "slope" && arm.gByCell.length !== n) throw new Error("harness stepped operator: g does not match the grid");
-  const classification = arm.kind === "all-top" ? harnessAllTopClassification(nr, nz, occupancy) : harnessSlopeClassification(nr, nz, occupancy);
+  const classification = harnessSteppedClassification(nr, nz, occupancy, arm);
   const { laws } = HARNESS_TERRACE_CODES;
   const D = physics.diffusivityM2S;
   const half = 0.5 * grid.cellSizeM;
@@ -2889,26 +2946,41 @@ export function harnessSteppedOperator(
       const window = faces === 0 ? 1 : harnessAreaFactor(grid, occupancy, outer, i, j);
       windowAreaFactor[p] = window;
       const law = classification.law[p] as number;
-      // all-top: F = 1 on its facing cells (every run a top terrace), the window F elsewhere; slope: the window F everywhere.
-      const factor = arm.kind === "all-top" && faces !== 0 && law !== laws.one ? 1 : window;
+      // all-top: F = 1 on its facing cells (every run a top terrace), the window F elsewhere; corner-basal:
+      // F = 1 on facing cells and the window F on kink and concave cells, read from the class, never the law
+      // (its kink and concave cells carry the basal law); slope: the window F everywhere.
+      const factor =
+        arm.kind === "all-top"
+          ? faces !== 0 && law !== laws.one
+            ? 1
+            : window
+          : arm.kind === "corner-basal"
+            ? faces !== 0 && harnessFacingClass(classification.cellClass[p] as number)
+              ? 1
+              : window
+            : window;
       areaFactor[p] = factor;
       let coefficient = 1;
       if (faces !== 0) {
         const sigmaP = (closure.u[p] as number) + sigmaInfinity;
         if (law === laws.one) {
           surface[p] = (sigmaP * (factor * kineticLength)) / (factor * kineticLength + 1 * half);
-        } else if (arm.kind === "all-top") {
+        } else if (arm.kind === "all-top" || arm.kind === "corner-basal") {
+          // A facet law at the cell's own surface value: all-top's facing cells (F = 1), and corner-basal's
+          // facing cells (F = 1) and kink and concave cells (the basal law, the window F).
           const facetArm = law === laws.basal ? basalArm : prismArm;
           const s = harnessSurfaceValue(facetArm, closure.tempC, sigmaP, factor, half, kineticLength);
           coefficient = alphaHK(facetArm.facet, closure.tempC, s, facetArm.set);
           surface[p] = s;
-        } else {
+        } else if (arm.kind === "slope") {
           const facet = law === laws.basal ? "basal" : "prism";
           const g = arm.gByCell[p] as number;
           if (!(g >= 0 && g <= 1)) throw new Error(`harness stepped operator: g ${String(g)} at cell ${p} lies outside [0, 1]`);
           const s = harnessCompositeSurfaceValue(facet, closure.tempC, g, sigmaP, factor, half, kineticLength);
           coefficient = harnessCompositeCoefficient(facet, closure.tempC, g, s);
           surface[p] = s;
+        } else {
+          throw new Error(`harness stepped operator: there is no closure of the ${String((arm as { kind?: unknown }).kind)} arm`);
         }
         coefficients[p] = coefficient;
       }
@@ -2992,6 +3064,56 @@ export function harnessSteppedOperator(
     surface,
     coefficient: coefficients,
   };
+}
+
+/**
+ * Follow-up check 7 on a corner-basal state (follow-up item 8): F read from the copy's class, never the
+ * law. F = 1 on every facing cell; the window F, inside [1, sqrt(2)], on every kink and concave cell; and
+ * the solver's F equal to the copy's on every empty cell (V1-V3 check 7's 1e-12). The kink and concave
+ * cells whose window F is one, which no F = 1 mutation could move, are counted and reported.
+ */
+export function check7CornerBasalAreaFactor(copy: HarnessTopTerraceOperator, solverFactors: Float64Array): CheckResult {
+  const { classes } = HARNESS_TERRACE_CODES;
+  let worst = 0;
+  const problems: string[] = [];
+  let facing = 0;
+  let kink = 0;
+  let concave = 0;
+  let cornerWindowOne = 0;
+  const flag = (message: string): void => {
+    if (problems.length < 5) problems.push(message);
+  };
+  for (let p = 0; p < copy.n; p++) {
+    if (copy.active[p] !== 1) continue;
+    const mine = solverFactors[p] as number;
+    const theirs = copy.areaFactor[p] as number;
+    worst = Math.max(worst, Math.abs(mine - theirs));
+    if (copy.crystalFaces[p] === 0) continue;
+    const kind = copy.classification.cellClass[p] as number;
+    if (harnessCornerClass(kind)) {
+      if (kind === classes.kink) kink++;
+      else concave++;
+      const window = copy.windowAreaFactor[p] as number;
+      if (window === 1) cornerWindowOne++;
+      if (!(Math.abs(mine - window) <= AREA_FACTOR_LIMIT)) flag(`F ${String(mine)} is not the window F ${String(window)} on the copy's ${kind === classes.kink ? "kink" : "concave"} cell ${p}`);
+      if (!(mine >= 1 - AREA_FACTOR_LIMIT && mine <= Math.SQRT2 + AREA_FACTOR_LIMIT)) flag(`F ${String(mine)} outside [1, sqrt(2)] on corner cell ${p}`);
+      continue;
+    }
+    if (harnessFacingClass(kind)) {
+      facing++;
+      if (!(Math.abs(mine - 1) <= AREA_FACTOR_LIMIT)) flag(`F ${String(mine)} is not 1 on the copy's facing cell ${p}`);
+      continue;
+    }
+    flag(`boundary cell ${p} has no facing, kink or concave class in the copy`);
+  }
+  return result(
+    7,
+    worst,
+    AREA_FACTOR_LIMIT,
+    (problems.length === 0 ? "" : `${problems.join("; ")}; `) +
+      `${facing} facing cells (F = 1), ${kink} kink and ${concave} concave cells (the window F, read from the class; ${cornerWindowOne} with a window F of one); largest |F - copy| ${String(worst)}`,
+    problems.length === 0 && facing + kink + concave > 0,
+  );
 }
 
 /**
