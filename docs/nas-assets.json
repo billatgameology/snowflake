@@ -4417,17 +4417,30 @@
     {
       "assetId": "phase10-stepped-surface-runs",
       "version": "2026-12-05",
-      "state": "provisional",
+      "state": "active",
       "ownerWorkstream": "phase10-two-month-program-nov30",
       "locator": "collections/phase10-stepped-surface-runs/2026-12-05/payload",
       "historicalRepoPath": null,
       "legacyAliases": [],
       "storageClass": "external-evidence",
       "aggregate": {
-        "files": 0,
-        "bytes": 0
+        "files": 398,
+        "bytes": 846993263
       },
-      "ownerManifest": null,
+      "ownerManifest": {
+        "storage": "tracked",
+        "path": "docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05.json",
+        "format": "snowflake-nas-ledger-v1",
+        "bytes": 93813,
+        "sha256": "cf0025d81b7cfddfe9784c0466bb0f412f03adc204e29f61f8e393c73850c887",
+        "selector": {
+          "kind": "path-prefixes",
+          "include": [
+            "collections/phase10-stepped-surface-runs/2026-12-05/payload"
+          ],
+          "exclude": []
+        }
+      },
       "rights": {
         "kind": "project-owned",
         "redistribution": "allowed"
@@ -4472,35 +4485,38 @@
         "record": "docs/plans/phase10-two-month-program-nov30.md"
       },
       "restore": {
-        "status": "documented",
+        "status": "tested",
         "command": "npm run assets:restore -- --collection phase10-stepped-surface-runs@2026-12-05 --to out/restores/phase10-stepped-surface-runs-2026-12-05",
         "verifyCommand": "npm run assets:verify-restored -- --collection phase10-stepped-surface-runs@2026-12-05 --from out/restores/phase10-stepped-surface-runs-2026-12-05",
         "record": "docs/plans/phase10-program-preservation-dec01.md"
       },
       "verification": {
-        "status": "unavailable",
-        "at": null,
-        "host": null,
-        "receipt": null,
+        "status": "full-hash",
+        "at": "2026-12-05",
+        "host": "HIL",
+        "receipt": "_control/receipts/publication/phase10-stepped-surface-runs/2026-12-05/phase10-stepped-surface-runs-20261205-publish.json",
         "limits": [
-          "Pending stable-source inventory, publication and fresh restore.",
-          "WP4 stepped-surface evidence-run outputs: January's rows at 4096f4a, the corner-cell follow-up's at 84d74e4."
+          "Publication receipt SHA-256 fe6159a6debd27ecd4df60c7f6baca1f192c49139953449af0d3ec98bc1eb9dd.",
+          "Fresh restore receipt _control/receipts/restore/phase10-stepped-surface-runs/2026-12-05/phase10-stepped-surface-runs-20261205-restore.json SHA-256 c1319380ede74dcb4af7a9761e80ab55787eb9d138ce5ee53920d35dca279b1e.",
+          "Exact scope and verification: docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-verification.json.",
+          "Workstation originals retained and re-verified at registration; NAS and workstation are distinct domains, but no off-site recovery or prune authorization.",
+          "WP4 stepped-surface evidence-run outputs: January's rows at 4096f4a, the corner-cell follow-up's at 84d74e4; all 88 field and events files the committed records name are present."
         ]
       },
       "storageDomains": [
         "snowcrystal-nas"
       ],
       "backup": {
-        "status": "required-missing",
+        "status": "verified",
         "independentDomains": [
           "hil-workstation-c"
         ],
-        "receipts": []
+        "receipts": [
+          "docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-verification.json"
+        ]
       },
       "supersedes": [],
-      "unresolved": [
-        "Publication and fresh-stage recovery pending; originals retained."
-      ]
+      "unresolved": []
     }
   ],
   "overlays": [

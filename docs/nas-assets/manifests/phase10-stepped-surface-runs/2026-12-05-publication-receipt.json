@@ -1,0 +1,26 @@
+{
+  "format": "snowflake-nas-publication-receipt-v1",
+  "transactionId": "phase10-stepped-surface-runs-20261205-publish",
+  "identity": "phase10-stepped-surface-runs@2026-12-05",
+  "locator": "collections/phase10-stepped-surface-runs/2026-12-05/payload",
+  "source": {
+    "fileCount": 398,
+    "totalBytes": 846993263,
+    "treeSha256": "52fc213a7cd3fc04ef1a66715634febd1801cdab6182188e9fbbed160968518f"
+  },
+  "staged": {
+    "fileCount": 398,
+    "totalBytes": 846993263,
+    "treeSha256": "52fc213a7cd3fc04ef1a66715634febd1801cdab6182188e9fbbed160968518f"
+  },
+  "final": {
+    "fileCount": 398,
+    "totalBytes": 846993263,
+    "treeSha256": "52fc213a7cd3fc04ef1a66715634febd1801cdab6182188e9fbbed160968518f"
+  },
+  "verifiedAt": "2026-12-05T22:19:01.305Z",
+  "limits": [
+    "This receipt contains aggregate digests only; private filenames and host paths are intentionally omitted.",
+    "Tracked catalogue registration and a committed Git binding are outside this fixture transaction core."
+  ]
+}

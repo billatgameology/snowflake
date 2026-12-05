@@ -1,0 +1,137 @@
+{
+  "identity": "phase10-stepped-surface-runs@2026-12-05",
+  "verifiedAt": "2026-12-05T22:19:30.025Z",
+  "payload": {
+    "fileCount": 398,
+    "totalBytes": 846993263,
+    "treeSha256": "52fc213a7cd3fc04ef1a66715634febd1801cdab6182188e9fbbed160968518f"
+  },
+  "parts": {
+    "jan": {
+      "root": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-axisymmetric-jan",
+      "ranAt": "4096f4a",
+      "fileCount": 193,
+      "totalBytes": 397350332
+    },
+    "corner": {
+      "root": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-axisymmetric-corner",
+      "ranAt": "84d74e4",
+      "fileCount": 205,
+      "totalBytes": 449642931
+    }
+  },
+  "completeness": {
+    "named": 88,
+    "namedPresent": 88,
+    "missing": 0,
+    "unnamedCounts": {
+      "sameBytesAsANamedFile": 0,
+      "sameBytesAsAFileEarlierRecordsName": 132,
+      "sameBytesAsATrackedEvidenceFile": 46,
+      "other": 132
+    }
+  },
+  "excluded": "the development runs in out/phase10-axisymmetric-dev*/ of the task worktree; they stay there for its later closeout",
+  "publicationReceiptPath": "_control/receipts/publication/phase10-stepped-surface-runs/2026-12-05/phase10-stepped-surface-runs-20261205-publish.json",
+  "publicationReceiptSha256": "fe6159a6debd27ecd4df60c7f6baca1f192c49139953449af0d3ec98bc1eb9dd",
+  "restoreReceiptPath": "_control/receipts/restore/phase10-stepped-surface-runs/2026-12-05/phase10-stepped-surface-runs-20261205-restore.json",
+  "restoreReceiptSha256": "c1319380ede74dcb4af7a9761e80ab55787eb9d138ce5ee53920d35dca279b1e",
+  "freshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-stepped-surface-runs-2026-12-05",
+  "manifest": {
+    "path": "docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05.json",
+    "bytes": 93813,
+    "sha256": "cf0025d81b7cfddfe9784c0466bb0f412f03adc204e29f61f8e393c73850c887"
+  },
+  "allPayloadFilesRestored": true,
+  "originalsRetained": true,
+  "pruningAuthorized": false,
+  "cliFreshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-stepped-surface-runs-2026-12-05-cli",
+  "existingCliChecks": [
+    {
+      "command": "npm.cmd run assets:verify -- --collection phase10-stepped-surface-runs@2026-12-05 --full",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-05T22:19:34.156Z",
+      "finishedAt": "2026-12-05T22:19:40.960Z",
+      "exitCode": 0,
+      "stdoutSha256": "dd4ef602ec7dd337e6cbead703c139c22e20dfb4a7814fb5b32f6a49d5d4a27d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-assets-readonly-report-v1",
+        "command": "verify",
+        "ok": true,
+        "scope": "explicit-single-collection-full-hash",
+        "mount": "attached",
+        "collections": [
+          {
+            "identity": "phase10-stepped-surface-runs@2026-12-05",
+            "state": "active",
+            "manifest": "verified",
+            "aggregate": "verified",
+            "payload": "verified-full"
+          }
+        ],
+        "overlays": [],
+        "defects": [],
+        "limitations": [],
+        "fullPayloadTotals": {
+          "files": 398,
+          "bytes": 846993263
+        },
+        "limits": [
+          "Payload hashing was limited to the one explicitly selected collection and its registered selector rows.",
+          "No publication, restoration, movement, quarantine, or deletion is available in this command."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:restore -- --collection phase10-stepped-surface-runs@2026-12-05 --to out/restores/phase10-stepped-surface-runs-2026-12-05-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-05T22:19:45.527Z",
+      "finishedAt": "2026-12-05T22:19:52.102Z",
+      "exitCode": 0,
+      "stdoutSha256": "6961ad10498327a849d6eefb54cf66270442f3f487cdc785c63a820e4dc0a794",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "restore",
+        "ok": true,
+        "collection": "phase10-stepped-surface-runs@2026-12-05",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 398,
+        "totalBytes": 846993263,
+        "treeSha256": "52fc213a7cd3fc04ef1a66715634febd1801cdab6182188e9fbbed160968518f",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:verify-restored -- --collection phase10-stepped-surface-runs@2026-12-05 --from out/restores/phase10-stepped-surface-runs-2026-12-05-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-05T22:19:52.202Z",
+      "finishedAt": "2026-12-05T22:19:53.539Z",
+      "exitCode": 0,
+      "stdoutSha256": "61dafdbceb8226f3679815c1a0f49f4f3cfc313a45bf0b69ce721d6dc146687c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "verify",
+        "ok": true,
+        "collection": "phase10-stepped-surface-runs@2026-12-05",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 398,
+        "totalBytes": 846993263,
+        "treeSha256": "52fc213a7cd3fc04ef1a66715634febd1801cdab6182188e9fbbed160968518f",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    }
+  ]
+}

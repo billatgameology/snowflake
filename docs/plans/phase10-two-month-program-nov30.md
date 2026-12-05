@@ -4121,6 +4121,15 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   The four `fcb` rows' eight field and events files, 52,098,844 bytes, stay in the ignored
   `out/phase10-axisymmetric-corner/`, with January's, until this worktree's NAS closeout
   (decision 0061); the reruns' forty equal committed digests.
+- **2026-12-05, January's and the follow-up's run outputs on the NAS (the agent's).** Under
+  decision 0061, the whole run folders of January (`out/phase10-axisymmetric-jan/`) and the
+  corner-cell follow-up (`out/phase10-axisymmetric-corner/`) are published as
+  `phase10-stepped-surface-runs@2026-12-05`, external evidence bound to this plan and both results
+  pages: 398 files, 846,993,263 bytes, with all 88 field and events files the 44 committed row
+  records name, verified in full on the NAS and fresh-restored by the transaction and by the
+  catalogue CLI ([preservation plan](phase10-program-preservation-dec01.md), section D;
+  registered at `6b350d7`). It is a new asset, not a version of `phase10-axisymmetric-runs`.
+  Nothing is pruned: the originals stay in `out/` until the worktree's final closeout.
 
 ## Open questions
 

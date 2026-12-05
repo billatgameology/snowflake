@@ -1,0 +1,19 @@
+{
+  "format": "snowflake-nas-restore-receipt-v1",
+  "transactionId": "phase10-stepped-surface-runs-20261205-restore",
+  "identity": "phase10-stepped-surface-runs@2026-12-05",
+  "locator": "collections/phase10-stepped-surface-runs/2026-12-05/payload",
+  "publicationTransactionId": "phase10-stepped-surface-runs-20261205-publish",
+  "publicationReceiptPath": "_control/receipts/publication/phase10-stepped-surface-runs/2026-12-05/phase10-stepped-surface-runs-20261205-publish.json",
+  "publicationReceiptSha256": "fe6159a6debd27ecd4df60c7f6baca1f192c49139953449af0d3ec98bc1eb9dd",
+  "restored": {
+    "fileCount": 398,
+    "totalBytes": 846993263,
+    "treeSha256": "52fc213a7cd3fc04ef1a66715634febd1801cdab6182188e9fbbed160968518f"
+  },
+  "verifiedAt": "2026-12-05T22:19:22.892Z",
+  "limits": [
+    "The receipt binds exact restored bytes but omits the host destination and all private filenames.",
+    "Claim-specific verifier adapters and tracked catalogue registration are outside this fixture core."
+  ]
+}

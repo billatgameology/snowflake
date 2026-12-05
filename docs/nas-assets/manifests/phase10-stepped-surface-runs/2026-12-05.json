@@ -1,0 +1,1998 @@
+{
+  "format": "snowflake-nas-ledger-v1",
+  "collection": "phase10-stepped-surface-runs@2026-12-05",
+  "locator": "collections/phase10-stepped-surface-runs/2026-12-05/payload",
+  "treeSha256": "52fc213a7cd3fc04ef1a66715634febd1801cdab6182188e9fbbed160968518f",
+  "files": [
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/d/v4t-0p05.events.json",
+      "bytes": 20027593,
+      "sha256": "6b4b7ee8c4e52a7609066b05cc6951fb9fa748c6b23cc16fae302f096d73f7e7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/d/v4t-0p05.field.f64",
+      "bytes": 40040240,
+      "sha256": "eb394f905f9a0fd1338b1e1a25c6065455f44d795cbd50671e1d2774453a6b2b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/d/v4t-0p05.row.json",
+      "bytes": 52324,
+      "sha256": "6c1174a15cb5f2388b02c13afc442f8f45b8a63fc1103dc9d3c7c39c4fa3f64f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/e/v4u-0p05.events.json",
+      "bytes": 18344303,
+      "sha256": "cb50d6595b430167630467ea906b8df7d75f898ada84844f363be430aa118633"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/e/v4u-0p05.field.f64",
+      "bytes": 13537792,
+      "sha256": "52a7cb309a393591910cefc0a29ec669557e4c84f3003b1f7c124faa589b587f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/e/v4u-0p05.row.json",
+      "bytes": 48663,
+      "sha256": "0e0ce6f407a13b7718b345565be1c977a8b90581dc4ba8f24c7a204a164f61d6"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/f/v4k-0p05.events.json",
+      "bytes": 12199032,
+      "sha256": "e9bae746f85c750742576d9fd904bf4add4350f514fa0e3bb06c91c1acad3381"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/f/v4k-0p05.field.f64",
+      "bytes": 13537792,
+      "sha256": "2e135643a84e5d33d0ec4062acfb784acb0058dd660222d1156af9f63b690e90"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/f/v4k-0p05.row.json",
+      "bytes": 47606,
+      "sha256": "6ab2b6bf1b330aa09c3fb813cc39911af1dca87b8b56d31437d183dc84da2022"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4k-0p1.events.json",
+      "bytes": 1699110,
+      "sha256": "acda19d0dde3aa9c42e5d1cd5def556e801bab669b7a66c360121018c46ec336"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4k-0p1.field.f64",
+      "bytes": 5507392,
+      "sha256": "f3a19d9f33039e59ee1954dba556a247ac4dab37694682eb9c0717429d46059f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4k-0p1.row.json",
+      "bytes": 23480,
+      "sha256": "c7d10fbdbab9bd56dc6585d416714bf581518adf257d7b132f4a2b3c5cda4cc4"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4k-0p2.events.json",
+      "bytes": 258450,
+      "sha256": "28c7580d3b785337293cb39de05658cf94094c2df0a9688c7d01f18b8438cb32"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4k-0p2.field.f64",
+      "bytes": 2642432,
+      "sha256": "b74ad35e8b3537427310079c4d5bf2bed64ce121fcf4a03006475901d4715b00"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4k-0p2.row.json",
+      "bytes": 15549,
+      "sha256": "97607a3f109e6a3e6e6076b88de66432dd8c97694599ebf2c1705e2c32f545e5"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4k-0p4.events.json",
+      "bytes": 40732,
+      "sha256": "684ba652d4a77f63b3b35ae3e79c6d4f58fb7210c875a54608db262016dcf896"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4k-0p4.field.f64",
+      "bytes": 1430560,
+      "sha256": "36005ff5199f38da702838cf8f159106d0cd1ac619cb40beaf9ad5bdf9290094"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4k-0p4.row.json",
+      "bytes": 12577,
+      "sha256": "e525ee7aae4faf0dcdf2ec0f816b8f63fe2d90d296f3fc15039f01c4caa123ee"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4t-0p1.events.json",
+      "bytes": 3001094,
+      "sha256": "4fb228725b56f249d0c0b99c12abc282818d672c7f9fecba798d33e137f49ce7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4t-0p1.field.f64",
+      "bytes": 14167328,
+      "sha256": "b413b3b800955e3cc80695d64e00ef731fe195394764ace5777ef53019ae294a"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4t-0p1.row.json",
+      "bytes": 26918,
+      "sha256": "feea40c02af4b2c544723ca88e68fbbf67f61e89ad793bda120eff3ceeda23e0"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4t-0p2.events.json",
+      "bytes": 515713,
+      "sha256": "d07a434e7f92117390c3f130c01681eb545ec120b9d0739f92217b8f99754329"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4t-0p2.field.f64",
+      "bytes": 5926800,
+      "sha256": "08c777790fdd434618c725a1a3852430a2f2a37ce1a5477938c5cd2c04c6586e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4t-0p2.row.json",
+      "bytes": 18739,
+      "sha256": "71e6c48b00376bbc7b623716dbfe0de2996b5df662cd0496d3b9b2809a6d9958"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4t-0p4.events.json",
+      "bytes": 90017,
+      "sha256": "3d9f267f509a13010ab9b127a2e98bc0247a332103a2697bd764c0b79595ee02"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4t-0p4.field.f64",
+      "bytes": 2899600,
+      "sha256": "7a04a89d2bb45753022c4c139e0af4059b962e086ad63db7bfdaa4f39ac45a71"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4t-0p4.row.json",
+      "bytes": 15588,
+      "sha256": "2eec6fca53035f3059c20f1e178ae9c5fa4dbabb1526b204ca4ea1665a5b252e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4u-0p1.events.json",
+      "bytes": 2845971,
+      "sha256": "a0bc7b3f7a7d0b186d77e9d221274838faebbf093bacc0740c97b99f835296eb"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4u-0p1.field.f64",
+      "bytes": 5507392,
+      "sha256": "19f4a058c93eb930c7ea7fb223a3d1e61469a12f0290451c69ea3f834faf0ecc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4u-0p1.row.json",
+      "bytes": 24073,
+      "sha256": "bd97b1bce64f19e37e14c072890a95bb597a80360f4affd544ca7591a2b9bda3"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4u-0p2.events.json",
+      "bytes": 509047,
+      "sha256": "03327fa1a561fa6d84dd2e9d78a52536cd68cabc984c4be0f9bffcbab7aac2be"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4u-0p2.field.f64",
+      "bytes": 2642432,
+      "sha256": "d19fbc56655e43ed2126571cac4a4d739dc60a994961048939c0b6cae227f9e7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4u-0p2.row.json",
+      "bytes": 15917,
+      "sha256": "1c9eebc289bc367b570f415c6115186ee0af7e538e8582a0342c67ba2ed56139"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4u-0p4.events.json",
+      "bytes": 95061,
+      "sha256": "5c1285ad6460f0e1c910c1326d8281ce44940c0f48ec2eefe63407ac086be963"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4u-0p4.field.f64",
+      "bytes": 1430560,
+      "sha256": "1249f76e6d6d0a7c1ac9e999509c51ff9049cbbf290a8357e2887e32b38c8b09"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/controls/g/v4u-0p4.row.json",
+      "bytes": 12860,
+      "sha256": "c90b4e2bd2d71a0c0a6741d40711a30e0a5b30ce8f1deddf0023fe44a9acb601"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/b/jat-0p05.events.json",
+      "bytes": 20220233,
+      "sha256": "58c6a22af8399114dad62246620f4b7cf66a096aaef858b94b8fdc2ebda7761b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/b/jat-0p05.field.f64",
+      "bytes": 16437040,
+      "sha256": "1e77d73c6404498020eaa2ba2ce656888fc2db7565cca2b408066caf5f6cfbd5"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/b/jat-0p05.row.json",
+      "bytes": 51323,
+      "sha256": "8e2f082b4eccfc8747e5e5e3dc18aff2933867abe51bef5d61701d121ab58e6f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/c/jsl-0p05.events.json",
+      "bytes": 54586780,
+      "sha256": "202627a3c52bd58010448f0cb9358b90fe9c366e00ebc87f8a0264e6315931d3"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/c/jsl-0p05.field.f64",
+      "bytes": 16437040,
+      "sha256": "de785d4699164c61c1be1633deaf02b9bfb55ee7fe30cdef8eb84672ebda6168"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/c/jsl-0p05.row.json",
+      "bytes": 52982,
+      "sha256": "23e819673e4e5052a193c8ed65f6a244a67a4a8f120c27d1c398bd8c67caec68"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jat-0p1.events.json",
+      "bytes": 2960577,
+      "sha256": "3f4cd377811930f58edf76c8dded1cd1bf3fffbf43fff5f89ea59f930dcd07c8"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jat-0p1.field.f64",
+      "bytes": 6686464,
+      "sha256": "e79359baea69101c9eddb422b6cb7e4fa48666359a9e218ded626d57d2bc1b72"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jat-0p1.row.json",
+      "bytes": 25377,
+      "sha256": "2dc59d2a44ab5fd7528c748a52dfc083532bf2a022f55b9df3f898b9f5b9e30e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jat-0p2.events.json",
+      "bytes": 506318,
+      "sha256": "a1513c13a141c223489c7463256a7f989bb49f8648b4702e611ce1f5c4628a46"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jat-0p2.field.f64",
+      "bytes": 3207920,
+      "sha256": "ddcc105f05a9f5006d2384c0ef082e7ac11b816cf3b1c2b6d207538f74922023"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jat-0p2.row.json",
+      "bytes": 17150,
+      "sha256": "f0d6542b2555a7a01efa5eaae89108d09c8cb6afec09419c6315cd3bde66d2fb"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jat-0p4.events.json",
+      "bytes": 90312,
+      "sha256": "1c21e7d9521525ebc5687cdcafbede9b524212b99617bb7b9f8b06ecee4a861d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jat-0p4.field.f64",
+      "bytes": 1736560,
+      "sha256": "d66fe23216ad748938d9361c2f1fc3b1c1aa3a87b67fec6b1f83994f1bbaa1c2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jat-0p4.row.json",
+      "bytes": 13956,
+      "sha256": "935c1cdbd4173c4900baf8826b07af0a17679a12826f7ae30da8628e49dbc73b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jsl-0p1.events.json",
+      "bytes": 6766614,
+      "sha256": "b268f1b0b9c7988258f0a7cb89443a06a892b334e68cfc932113b28c13bf5b1d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jsl-0p1.field.f64",
+      "bytes": 6686464,
+      "sha256": "a22725d644e2f530bde82d93642038407ef94af4a4759a48276112648c943070"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jsl-0p1.row.json",
+      "bytes": 26956,
+      "sha256": "0d15ef7511587a14eb55df63c0156faf2b9a139e098ef27f010bde804555bc37"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jsl-0p2.events.json",
+      "bytes": 918378,
+      "sha256": "92168e46a6d390283f6abac2cdf950d2bb78a3a7b178f6b761b763b247ea2057"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jsl-0p2.field.f64",
+      "bytes": 3207920,
+      "sha256": "6e27e0953c7757ce0a7fedab8b2fbec7a3e152960d60600f9f5b1fca12b3b7ac"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jsl-0p2.row.json",
+      "bytes": 18885,
+      "sha256": "a59dc09ab796aca7a3c73debb82f2ad86732c92ce470a8f42febeaad5a2a6a6b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jsl-0p4.events.json",
+      "bytes": 132082,
+      "sha256": "ba5f4fbaad1f219ac2c3f180a20691577bfc8e3f3ff47c6162ec520599ecbfbc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jsl-0p4.field.f64",
+      "bytes": 1736560,
+      "sha256": "c308f3a019682ee164eaa8fbbe24b215e4104cad4c05b71d18c5b1103a2aaf9b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/jan/g/jsl-0p4.row.json",
+      "bytes": 15651,
+      "sha256": "09707156a026e83c51f51e357bd31006b0499bf91a6cebb14e80ee4753e5e086"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/a/fcb-0p05.events.json",
+      "bytes": 20441350,
+      "sha256": "b697513350618ceecf3de3bd8b7f5ca972c949379c7d5566b0072175bd3e8bb1"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/a/fcb-0p05.field.f64",
+      "bytes": 16437040,
+      "sha256": "6f6d501a40a311fb7e2d101aa3a32dcb6224c97b3da5eddd1585c5db50432a00"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/a/fcb-0p05.row.json",
+      "bytes": 51886,
+      "sha256": "3a2f91c39946a5b705d7787cd18735c6187b098dc071f9a6e10b5d1faeb68e6f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/g/fcb-0p1.events.json",
+      "bytes": 2992241,
+      "sha256": "b4037b9f5870147529f0bf22712e26b836c852e270b3d91b1559ac1d89eaabac"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/g/fcb-0p1.field.f64",
+      "bytes": 6686464,
+      "sha256": "e0b9ba0fdfc9b90f6b4813ebdcfd071c8a2d44c201a24a27747c47aaa458a7a2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/g/fcb-0p1.row.json",
+      "bytes": 25887,
+      "sha256": "318e9db8e21c60702dc0f8990d80e4b96d12aea6fafa4be5460aca5274bba459"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/g/fcb-0p2.events.json",
+      "bytes": 505763,
+      "sha256": "108535418de06129749871053eecf99549aaa60ea5e254d2af4731e275f06001"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/g/fcb-0p2.field.f64",
+      "bytes": 3207920,
+      "sha256": "a1ded494c61ea466cf7a69f29f6f00dc7364ce9cd578de70a1a3ed1eb827bc71"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/g/fcb-0p2.row.json",
+      "bytes": 17641,
+      "sha256": "6d2d3b960c27033fd51048d7c7912dd7d95a5393206ce03fc54a60d6cc48d078"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/g/fcb-0p4.events.json",
+      "bytes": 91506,
+      "sha256": "4598dacab322a8dbb53b5f4ac25ac1934d218e2a47bf28165db995bcbbf60e34"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/g/fcb-0p4.field.f64",
+      "bytes": 1736560,
+      "sha256": "8b7216c904f0cefb58cf65b1776967e1128599612bbf22189bff310a614a34e7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/rows/g/fcb-0p4.row.json",
+      "bytes": 14539,
+      "sha256": "aa5b12d842ef116a94d0c2a46d7031e8b8de286479f9e33b745ce28e619e7c1b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/table.json",
+      "bytes": 505671,
+      "sha256": "d737392a0252e5ef6bf21d4cc347f6dcbab9539ab0beb5f5fa193c2650e17ae1"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bc-sinf-32-basal.field.f64",
+      "bytes": 1377240,
+      "sha256": "735cdc8afcfbc031968839ee17f53fe537779833f514e0f19868b98564a05d2b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bc-sinf-32-basal.row.json",
+      "bytes": 15951,
+      "sha256": "0e9d15cdd177d7a007bb15b73e3f67f31ba48c052222a220025c75067a6610d7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bc-sinf-32-prism.field.f64",
+      "bytes": 1377240,
+      "sha256": "e41c7699d7a9a9425002bc02380d4d70cc401cf968239cd7746ed48df756f41d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bc-sinf-32-prism.row.json",
+      "bytes": 15946,
+      "sha256": "2966de3b906c666960980b018c4e053d53a3a93100b89840b418548a4aa21cc6"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-16-basal.field.f64",
+      "bytes": 1041600,
+      "sha256": "d143172406d269318b88cc917fb19465235567c69369adb991b8225b88e49b07"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-16-basal.row.json",
+      "bytes": 213363,
+      "sha256": "de9bf70bd3ff235b15ec2506c2a14e61f71997e48779005ff6d4d72707eb7fd8"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-16-prism.field.f64",
+      "bytes": 1041600,
+      "sha256": "f7d2b2939097798004e097c74f28ddda9b385455406adacf3fff72fa6ca29979"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-16-prism.row.json",
+      "bytes": 209569,
+      "sha256": "c788dd5dd63ed8f3e20e79752a5b15fc73729df473c9ec36e343ab8b72a9d1ca"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-32-basal.field.f64",
+      "bytes": 2128984,
+      "sha256": "2bc0c30e3693551584aea92fd61e2fce2bab5edc0e1a75fb4fd8c1d02b58246e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-32-basal.row.json",
+      "bytes": 826276,
+      "sha256": "9eff56eb9086b5b48e65a67691ad5c779f0a15a694def8208316365ab398dab0"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-32-prism.field.f64",
+      "bytes": 2128984,
+      "sha256": "10191da2e4f75a021a78e3ede11a45653290fa43c957c4358feaa18425691190"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-32-prism.row.json",
+      "bytes": 823920,
+      "sha256": "00dce67ba97cdd516fb9090a20dba3f2d8ac93ec1915fca16b40c47ba7c91270"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-8-basal.field.f64",
+      "bytes": 586200,
+      "sha256": "8d78a2272ef1a8e82735b166459d2eca6c359bbfd23a3446b688d759525fd286"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-8-basal.row.json",
+      "bytes": 56039,
+      "sha256": "e3e88253d49d3fd7ff30d2bae081c1fd9a23bc2169cea4e7aef229ce83b4cd78"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-8-prism.field.f64",
+      "bytes": 586200,
+      "sha256": "35cb673dacefec72dedf7a04643b5f8df596c285fb99a37a28163414f584a90b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bg-8-prism.row.json",
+      "bytes": 56758,
+      "sha256": "b7433f482bf29079d9322f211c9307d1dcfd9179ba669fb11bfa9d9f6107f2ef"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhg-24-basal.field.f64",
+      "bytes": 1549888,
+      "sha256": "e939a7e77105616e0e8f000b715a5e14b2db24c30cefd1115d8ce758a18668d8"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhg-24-basal.row.json",
+      "bytes": 459248,
+      "sha256": "4c631ee753204bc6e40239b8efb7cbfce8dee2a32fc9aaddcceed5adc0b674de"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhg-24-prism.field.f64",
+      "bytes": 1549888,
+      "sha256": "5f1cd6ffd3eaa2372cac11bd94fa4a1df446c2d1a4a8d32a207be7fd57578692"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhg-24-prism.row.json",
+      "bytes": 460480,
+      "sha256": "bf8527134bbe62aecf5c3f139fdd5e2304be94b3c9fd17956d302285d02b26d9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhs-24-basal.field.f64",
+      "bytes": 1041600,
+      "sha256": "1e74435648aa7b4a35870f720e9c34f419603a1bb5eb170f28a975304038b4c2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhs-24-basal.row.json",
+      "bytes": 18266,
+      "sha256": "c92c529185cb22dac6d4d4059e4d110e5abdf850e99eaa07d160a835b27b185a"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhs-24-prism.field.f64",
+      "bytes": 1041600,
+      "sha256": "64a547e33f49abbfc1505d4c6f50ee64e9ba7c2b8b5e19b1034fe5064a8a5278"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhs-24-prism.row.json",
+      "bytes": 17900,
+      "sha256": "b63aee0f33e38a138c5348a642bd2df0cee5cda5db08b45aff7db852bb2dd5e9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhs-48-basal.field.f64",
+      "bytes": 2128984,
+      "sha256": "5848a3748f031b9a51bf482dfaa2fe0b68b5569d23dc8a2561fa58e2493de27e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhs-48-basal.row.json",
+      "bytes": 31241,
+      "sha256": "0e7cd995d634eee29278869fa2b47f14cb8ba2f69edd449719327ff6458acc36"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhs-48-prism.field.f64",
+      "bytes": 2128984,
+      "sha256": "6c8a461b0294661bca6471bc084c93614c4d1b46b12a297b000d2b22fb54d896"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bhs-48-prism.row.json",
+      "bytes": 31239,
+      "sha256": "1dedc073443081a5065dd727adb261de4673a1cd22dec8d10b89eb7eb1d4ce0c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-16-basal.field.f64",
+      "bytes": 735168,
+      "sha256": "4cf2e30f23c64e05b6c2c680e50cbff825644367e6f51548ac8a7abf107a14ed"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-16-basal.row.json",
+      "bytes": 15198,
+      "sha256": "48070bacdbb7306abdde13f4df987b2373df327ae75d5d10467bdd5948b767ae"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-16-prism.field.f64",
+      "bytes": 735168,
+      "sha256": "be5fdebd392c465cf11e5bc68ea494960e2be80564011efe38a39443ee75a634"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-16-prism.row.json",
+      "bytes": 14850,
+      "sha256": "7027975eaf9dd9e64d659504b51bd62244c5bc65dd4c5dfb0c200efc1d0a5d4c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-32-basal.field.f64",
+      "bytes": 1377240,
+      "sha256": "77e7d85c8fbc394e46aa7fd68745ffa385170ac84de813ff50d871ff357c7c3b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-32-basal.row.json",
+      "bytes": 21175,
+      "sha256": "8c5e0167a22bced21a40436b550b0c7a0d526099ee74f5d6b01afcdf3721c64f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-32-prism.field.f64",
+      "bytes": 1377240,
+      "sha256": "102ebd2268638eeb3380886fe1ab7a0c3b438d197cbdc3497e9f7ad5dc4b7876"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-32-prism.row.json",
+      "bytes": 20818,
+      "sha256": "0db0d3a14c0b00b9863944c161e375d4eeae5a73cfb81d59d04e3960b86d8650"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-8-basal.field.f64",
+      "bytes": 440440,
+      "sha256": "0f2e36585e002787e15c1bd0ee6f0b8eacac6b49fb84690c59f3ee8197b294e4"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-8-basal.row.json",
+      "bytes": 13279,
+      "sha256": "b2ab7327428d2cc0aea7047bcc1d3c6602cd1343aea1658d923d228c83d78780"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-8-prism.field.f64",
+      "bytes": 440440,
+      "sha256": "f358f6b179b4d5372a939a50534bd2cda432dd6e15a696111caacd1ec1f6706d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1b-regression/v1bs-8-prism.row.json",
+      "bytes": 12246,
+      "sha256": "c00c5206516eb58c3ce46572cef7abe496b2a142142e82718a9925279b0ced3f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1c-box20.field.f64",
+      "bytes": 362968,
+      "sha256": "13c55260d43037942c22b1de541d859eee28b26ea151a1d4b37c564d0344d6af"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1c-box20.row.json",
+      "bytes": 7867,
+      "sha256": "cfa162b680c342503b10f9921393c55215aa08bbc9fc64939b02abdbb24633f2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-16-a0p01.field.f64",
+      "bytes": 1041600,
+      "sha256": "f219d83edac04c756d130113c771e6b538e262cba7afe1bf3fc121a9d0fc47cc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-16-a0p01.row.json",
+      "bytes": 143266,
+      "sha256": "b1571ff821ea0603c68909affbf2224308346d84eded6a470d90a534912dd51f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-16-a0p1.field.f64",
+      "bytes": 1041600,
+      "sha256": "8a110c43b2520662260b7c87ccbfa91cb7854aaee98149015c9cf4b266253417"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-16-a0p1.row.json",
+      "bytes": 143966,
+      "sha256": "e39268448cce8271e6347d026c5dceaf2d5ccd170a5c632adb40e65b8767ae1c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-16-a1.field.f64",
+      "bytes": 1041600,
+      "sha256": "6f2d63a3eb2100b97828b6c19bd39fdb24bc97b583c1929af56a7080f5d7dfe9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-16-a1.row.json",
+      "bytes": 135694,
+      "sha256": "56d0af0c5bd628166950592e4e6468264edc4b518d46ce67501cbd1192e5e95d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-32-a0p01.field.f64",
+      "bytes": 2128984,
+      "sha256": "548722e6851184ae46bbae0833261547693797f15826a1b21e59ad2b36dad0ea"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-32-a0p01.row.json",
+      "bytes": 562901,
+      "sha256": "0501078bff6b8ee744539f27e039c00841f86f5f4c0ea4b1cf6cef92cbd83846"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-32-a0p1.field.f64",
+      "bytes": 2128984,
+      "sha256": "0d230550c23ecf65c13513631c4780ade8eee62fd622fc7c7e34a17c51e08049"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-32-a0p1.row.json",
+      "bytes": 561800,
+      "sha256": "a4e5dd11b41fafec6e2942a6a8f3489f320374474ffa7c48c455a1e6657f2029"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-8-a0p01.field.f64",
+      "bytes": 586200,
+      "sha256": "7bd1c1cd7f9fc80dcbd6d6b7e87a40f7a0871e4541aa9f6b2e72b1523b66ca54"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-8-a0p01.row.json",
+      "bytes": 39036,
+      "sha256": "06f914a0e7045ed7884312cac614296371ea0b961806cbeb57da9706d14d50ec"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-8-a0p1.field.f64",
+      "bytes": 586200,
+      "sha256": "92768d1ab11a59060b40b11c963be8698d868a1bb53297e105af18ca8d56f5fc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1g-8-a0p1.row.json",
+      "bytes": 38961,
+      "sha256": "a541689b86da7cf3f51721547bb779f05f3b01415ced1cdac6282f49bc7e9848"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1h-20-a0p01.field.f64",
+      "bytes": 881728,
+      "sha256": "71de7e169b34e783a9dab88ebc2e82f4b96376348157bcf4a821f9e826206df0"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1h-20-a0p01.row.json",
+      "bytes": 10638,
+      "sha256": "de585f5ba653499cb90156a2b0f05d60a990a5f082f7c628abe97f00b0ca92a9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1h-40-a0p01.field.f64",
+      "bytes": 1759680,
+      "sha256": "ffdc2f1c20a554c1e71d6b4ed8ff7d479d627ee6224d8a9c879551b5e77d414b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1h-40-a0p01.row.json",
+      "bytes": 20100,
+      "sha256": "5ca6e3837ca0520976d5eeeaa77c17ca747c95fab5979d571f80043f49dcc1e6"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1r-2.field.f64",
+      "bytes": 1377240,
+      "sha256": "9f88c3a21e4f5f0d1b30f5efd599b4396614c0f57f4e4134d45f6271e7c1c262"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1r-2.row.json",
+      "bytes": 15083,
+      "sha256": "47233d1b54171ed2e3344e4b05f74735a09b0f4e3f66e42b372e3032ef90a497"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1r-4.field.f64",
+      "bytes": 3008320,
+      "sha256": "944286a315467b0eaec380aa08e32a943b373fd0ebcc8be59e210406aa0a8afc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1r-4.row.json",
+      "bytes": 36875,
+      "sha256": "e0367e60115f598784c041978ed698284f17b64715c389e1b077722acf2664ab"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-16-a0p01.field.f64",
+      "bytes": 735168,
+      "sha256": "1eaca787ac99c6cf48df69a36900822c937e1ff8c7e7cb44c1344d161e4bb98d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-16-a0p01.row.json",
+      "bytes": 8912,
+      "sha256": "f9337b51b32c41f3437c5475650f60da227b399475f98ebe091d716979ef6542"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-16-a0p1.field.f64",
+      "bytes": 735168,
+      "sha256": "f6aa988258003277a5d73d2995d63e8327ecd937fd9bfe06f7879061eb80a83e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-16-a0p1.row.json",
+      "bytes": 8914,
+      "sha256": "c0d6f15c1111c5914d5881e54884a9d21a085ff59c332557242adf82c22b7406"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-16-a1.field.f64",
+      "bytes": 735168,
+      "sha256": "b39d80c26d480ae916f14f634c5597a9b4ce9e92fefa9a6460c58665df050684"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-16-a1.row.json",
+      "bytes": 8895,
+      "sha256": "488b806faab14de248ac20364b2b2b7913e03e92ed416c17ff10eeb457298348"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-16-pa.field.f64",
+      "bytes": 735168,
+      "sha256": "01ea08b305fa33fc4d90acee9e5d9167e95ab92f288ebfb3c85b03688f7aafac"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-16-pa.row.json",
+      "bytes": 8901,
+      "sha256": "731950d5db2599261805c2fd748ca6cef763b1cf2064f73c73df665664cc5c92"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-32-a0p01.field.f64",
+      "bytes": 1377240,
+      "sha256": "f145223753f3f488136c49c6a6e4b2fc00fb3917cf48e59be3b9893e1a92513e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-32-a0p01.row.json",
+      "bytes": 14884,
+      "sha256": "27cfdad15786aeb75892322a4316cf25864a8057eb0221cef9900d6392e3e57d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-32-a0p1.field.f64",
+      "bytes": 1377240,
+      "sha256": "bc5d0f6ad32fc7ed9a1a88841f8b4ca70c0e8e97f3782485cd22b7c1293870b8"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-32-a0p1.row.json",
+      "bytes": 14886,
+      "sha256": "3f9af40aa17b440f6e0646d132818fa2772da97f19eb2d073ba9477567de38e2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-32-a1.field.f64",
+      "bytes": 1377240,
+      "sha256": "710cf803c6d2e45e31c8b9426d2cdf366bee3a616396714edea4971408598cca"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-32-a1.row.json",
+      "bytes": 14871,
+      "sha256": "a11af346a2506c9882e2e34eb23d28c5320b5ab526b389ec8a8a088ef1f0c77d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-32-pa.field.f64",
+      "bytes": 1377240,
+      "sha256": "84251bf29cc616b6359aa2ce45c30ef427245b203eda9d24e8f4b61064381cd2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-32-pa.row.json",
+      "bytes": 14881,
+      "sha256": "9e1d079529e0845fd7f1637a5a723d4895f46a1cd0ce3a8e22ac062efa402cda"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-8-a0p01.field.f64",
+      "bytes": 440440,
+      "sha256": "d72d3315e7a430912ffa3effd12218a2badf24603835c45f7616e6f589ce01b9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-8-a0p01.row.json",
+      "bytes": 6999,
+      "sha256": "671a92a6c374fcce8e537be0b448eed61b2ef8079024bd4e74590c0a93ae6572"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-8-a0p1.field.f64",
+      "bytes": 440440,
+      "sha256": "6350efaa56c5070db50fd104680c54d526d57d3a0af0b2fc24e66c6933490c33"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-8-a0p1.row.json",
+      "bytes": 6995,
+      "sha256": "a4eb45706b92e6e0506ea9dcd3ca960cfeae7226c1c7c1ff95c3ffd61b43d5a1"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-8-a1.field.f64",
+      "bytes": 440440,
+      "sha256": "b425acea01cdb6f6b1efbf8fd12aa1818574986cd699fbaf99b1fcfb653b76d9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-8-a1.row.json",
+      "bytes": 6979,
+      "sha256": "3c55059c49668f802127ff80ad79eaadd856bd88bb1f8f644440132ba9bba902"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-8-pa.field.f64",
+      "bytes": 440440,
+      "sha256": "c9e72085331b332e6a3ee2c686a212b01081e33999673ec0110885a920843255"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v1s-8-pa.row.json",
+      "bytes": 6999,
+      "sha256": "4f78adf98a0e4861155a097a307acfca85b9523b68ea79ef39ebef01d4de72fc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2d-0p01-200.field.f64",
+      "bytes": 7511512,
+      "sha256": "ee28eb39e1b8fdb2bb37a1b9cfb00d10c5df7a66ed84668227b476ea5f5f4691"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2d-0p01-200.row.json",
+      "bytes": 16612,
+      "sha256": "11360fdf72a83bccd14e0f4dec4b89b9e57487fb172cc6e2ab0671200d1351c4"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2d-0p1-20.field.f64",
+      "bytes": 699784,
+      "sha256": "6c08ebc8fa23ffdc39d0e0cafc139af677d7d3070f4c6d5a058b64e070957588"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2d-0p1-20.row.json",
+      "bytes": 7482,
+      "sha256": "3a8964e1990132e1e1b693c1ab49b407d64d212fde952de7d8cbdebc2c9d65c0"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2d-0p1-40.field.f64",
+      "bytes": 1245616,
+      "sha256": "9af4f54d7dc1516b62d5ab8f6ca31527d3ea7511ea486f3f4a00336a97c88a4e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2d-0p1-40.row.json",
+      "bytes": 8898,
+      "sha256": "c4936d01886a2382fc1901a6a113b6b8e6efabcae8e980d8afaf9ce69458541b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2d-0p1-80.field.f64",
+      "bytes": 2481592,
+      "sha256": "32bef6b38a219bdc4fc612cdad69266f823abfa982a79d8c58bc873366861c12"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2d-0p1-80.row.json",
+      "bytes": 12357,
+      "sha256": "770e311c0bfa47e41711a89cf492e6d967c361ac3d058127363ea1f2336906a6"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2o-16.field.f64",
+      "bytes": 2176984,
+      "sha256": "0ccd5b7ea8c4566c244b103cb177a0eca584bf3c220323070738b22738c36766"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2o-16.row.json",
+      "bytes": 15979,
+      "sha256": "5bec35be283945f2f1b615278448828eac4b5f636543eb2fc07ed437a8cf841e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2o-32.field.f64",
+      "bytes": 5075904,
+      "sha256": "81cda7955c264ebdbe62c5ddf2b469f2aece7df5e6a162459b33f7edb116b271"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2o-32.row.json",
+      "bytes": 38630,
+      "sha256": "b891f06ed7915249004da000059558dd2d9739871cf6499fd3630cf1a7f66226"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2o-8.field.f64",
+      "bytes": 1090008,
+      "sha256": "e8448a487b10eb98153c2a1a3b816473d9800605097effbed0adcdb594f45e6d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2o-8.row.json",
+      "bytes": 9662,
+      "sha256": "1ac371e5bfc6fd02f4366bad88ff6e9f167672af74a6736ec2b96e0dc0391a34"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2p-16.field.f64",
+      "bytes": 2176984,
+      "sha256": "0f5769fb23781c9d5739e78114c3cac54a424745d3c2d424e139e5a61c1e1d73"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2p-16.row.json",
+      "bytes": 15982,
+      "sha256": "0d365359c7a041996032cf34a2eff6171569dec02845a095903c48ed72b4e949"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2p-32.field.f64",
+      "bytes": 5075904,
+      "sha256": "94da517e29ef0f466307127bfc790f30fc2d74cb9f477bb2260048c27d5aaa9c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2p-32.row.json",
+      "bytes": 38637,
+      "sha256": "ed9b9d23bd8932a2c9270b3a47f1333cf63caf2c59b5eb9c3a383ac3db0bf181"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2p-8.field.f64",
+      "bytes": 1090008,
+      "sha256": "299c64da1acd89d3e54773568e934517a9dd288aa8bc83bc99119d5410723634"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v2p-8.row.json",
+      "bytes": 9660,
+      "sha256": "0aa4bba048428c1a267a384a34f26574d0deba42780cea26c6634ea4429d92bb"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-10-a0p01.field.f64",
+      "bytes": 22080,
+      "sha256": "275ea10a3d461505f8b3ef3d893f31f64da0b03028163809154896c316afbc77"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-10-a0p01.row.json",
+      "bytes": 5199,
+      "sha256": "7f6128b10af364de4afc073fdfbf34e2f2a60fdf2bbd8e12657c24a33a14d8ef"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-10-a1.field.f64",
+      "bytes": 22080,
+      "sha256": "a39d42911316310f1efa4b70085684f34b97a52577b251c8a24d2796ae0fb642"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-10-a1.row.json",
+      "bytes": 5178,
+      "sha256": "13b66bab5e70604725f6aea77c8b694b631c5288dbcb8139083a30772021a8ed"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-10-pa.field.f64",
+      "bytes": 22080,
+      "sha256": "b7b474222fec747b06ecc3e7236308dd4343c152b2c4affe6a7548a67d1d285a"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-10-pa.row.json",
+      "bytes": 5174,
+      "sha256": "adaa308c5641cd620e03ac67a30c249d5c65be2bbd8ac67b7df6b5f79f0ff95b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-2-a0p01.field.f64",
+      "bytes": 12752,
+      "sha256": "b349a8fbb7d118bf4b265b4cdbda4d317fe02b23ac4e3e711fc77ab812f247ee"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-2-a0p01.row.json",
+      "bytes": 4664,
+      "sha256": "bf7e7bb5150995b0b99802ce47a0fdfdd92b0af93c75326a5f546fb96b9ae342"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-2-a1.field.f64",
+      "bytes": 12752,
+      "sha256": "b72021dc82a52ccdab6161b166339b08fe24ba86f9a5059ab052d98a1693fed0"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-2-a1.row.json",
+      "bytes": 4653,
+      "sha256": "688fec9570d1d01781e4c5d83fd213586796946dd762abd8ff657e7f486e1b39"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-2-pa.field.f64",
+      "bytes": 12752,
+      "sha256": "ad332f3130f52ef4c0ba4ab1560f7b2eb6a31f8d68551608e61fe59fe6678f50"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3c-2-pa.row.json",
+      "bytes": 4649,
+      "sha256": "50f7ff7a56daeadb1ea4778c7547fc26c00194b1f34b1c95c9bffefb7dd41122"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-16-a0p01.field.f64",
+      "bytes": 7664,
+      "sha256": "6b2b0ea765eb40300843dd7f36274eda99083629ab7ed938f7d67de7b4f62923"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-16-a0p01.row.json",
+      "bytes": 4147,
+      "sha256": "2e90bba11a5944be8071afa321ccc6667d38de7437cc1a12a1032028670e8d27"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-16-a1.field.f64",
+      "bytes": 7664,
+      "sha256": "fbeb999753da72ab01d994da42db5b8b8d0e52692f9152c28cc0454ca87a06bf"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-16-a1.row.json",
+      "bytes": 4127,
+      "sha256": "eed840b66a4c233a9b7a4fc1131a648e8fe09b662d4bd482fe0cc2593410804b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-16-pa.field.f64",
+      "bytes": 7664,
+      "sha256": "5f63425b4eb4eb029b48f8b5e5e23321cba2a7a1331e3f93688297c4b0e795d5"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-16-pa.row.json",
+      "bytes": 4125,
+      "sha256": "c97a6c0b53d8f842ffc5e094b5d749d081ec59011c5a9113197f68691675bffb"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-160-a0p01.field.f64",
+      "bytes": 17416,
+      "sha256": "07c19009ab4ab03c6132e788b9664cbad6b64f3d9e1bb2026be3b11016867ccb"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-160-a0p01.row.json",
+      "bytes": 4706,
+      "sha256": "f0d0f3d2305f95021d7bfa9308a9c653c74b1162090c6c34605ae2a216bc041f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-160-a1.field.f64",
+      "bytes": 17416,
+      "sha256": "9ed4441b0f5b454335987dd31b11420ab22f5f319c30b0bdd0e3fb05a32ba070"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-160-a1.row.json",
+      "bytes": 4692,
+      "sha256": "3494cc8d1916f7a139e71c4217dc2d8b0e8bf7c3cb6e6eedc8b238909bf75fcc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-160-pa.field.f64",
+      "bytes": 17416,
+      "sha256": "6a134a7f1ae03cac24221d3dcd0ce695dd3f512633db5252adffd20c1ba9ca0b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/corner/v1v3-regression/v3p-160-pa.row.json",
+      "bytes": 4690,
+      "sha256": "f5f1c0414d881eeaed97cd5a27f7fb1b4fbe1a23e84f8b9c1ec071ae266dd78f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/c/v4t-0p05.events.json",
+      "bytes": 20027593,
+      "sha256": "6b4b7ee8c4e52a7609066b05cc6951fb9fa748c6b23cc16fae302f096d73f7e7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/c/v4t-0p05.field.f64",
+      "bytes": 40040240,
+      "sha256": "eb394f905f9a0fd1338b1e1a25c6065455f44d795cbd50671e1d2774453a6b2b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/c/v4t-0p05.row.json",
+      "bytes": 52322,
+      "sha256": "0fb9a8097f040c20a41d24463933f31dc66b913ddbb8a6f596accb224db0e2f8"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/d/v4u-0p05.events.json",
+      "bytes": 18344303,
+      "sha256": "cb50d6595b430167630467ea906b8df7d75f898ada84844f363be430aa118633"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/d/v4u-0p05.field.f64",
+      "bytes": 13537792,
+      "sha256": "52a7cb309a393591910cefc0a29ec669557e4c84f3003b1f7c124faa589b587f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/d/v4u-0p05.row.json",
+      "bytes": 48660,
+      "sha256": "950dcc47f093befba59c0d0bb6ff2c184028f791473634e7229c3ecd54fdd134"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/e/v4k-0p05.events.json",
+      "bytes": 12199032,
+      "sha256": "e9bae746f85c750742576d9fd904bf4add4350f514fa0e3bb06c91c1acad3381"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/e/v4k-0p05.field.f64",
+      "bytes": 13537792,
+      "sha256": "2e135643a84e5d33d0ec4062acfb784acb0058dd660222d1156af9f63b690e90"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/e/v4k-0p05.row.json",
+      "bytes": 47599,
+      "sha256": "bd943f288ab86483701e9035450b0d701317260f71257e503b9f469260234fcb"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4k-0p1.events.json",
+      "bytes": 1699110,
+      "sha256": "acda19d0dde3aa9c42e5d1cd5def556e801bab669b7a66c360121018c46ec336"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4k-0p1.field.f64",
+      "bytes": 5507392,
+      "sha256": "f3a19d9f33039e59ee1954dba556a247ac4dab37694682eb9c0717429d46059f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4k-0p1.row.json",
+      "bytes": 23478,
+      "sha256": "3625d6f71ea75619240b0b88a1d938ff4d18fba60cab08d6c9e99da9383ea671"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4k-0p2.events.json",
+      "bytes": 258450,
+      "sha256": "28c7580d3b785337293cb39de05658cf94094c2df0a9688c7d01f18b8438cb32"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4k-0p2.field.f64",
+      "bytes": 2642432,
+      "sha256": "b74ad35e8b3537427310079c4d5bf2bed64ce121fcf4a03006475901d4715b00"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4k-0p2.row.json",
+      "bytes": 15548,
+      "sha256": "4ebeef94ea8f1c5cb56af15c0ab3145ab9111a79b153d5d915c4f8f890a78207"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4k-0p4.events.json",
+      "bytes": 40732,
+      "sha256": "684ba652d4a77f63b3b35ae3e79c6d4f58fb7210c875a54608db262016dcf896"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4k-0p4.field.f64",
+      "bytes": 1430560,
+      "sha256": "36005ff5199f38da702838cf8f159106d0cd1ac619cb40beaf9ad5bdf9290094"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4k-0p4.row.json",
+      "bytes": 12573,
+      "sha256": "33081d6268d0a701adbc3e386ddfc8106029ad67ee3dfc1c02bd005d7a6e4bd8"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4t-0p1.events.json",
+      "bytes": 3001094,
+      "sha256": "4fb228725b56f249d0c0b99c12abc282818d672c7f9fecba798d33e137f49ce7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4t-0p1.field.f64",
+      "bytes": 14167328,
+      "sha256": "b413b3b800955e3cc80695d64e00ef731fe195394764ace5777ef53019ae294a"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4t-0p1.row.json",
+      "bytes": 26923,
+      "sha256": "54f17a4110756ed8a1adf083cf6c0f28430d1bf6b1ccf48650e030d13cf920ce"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4t-0p2.events.json",
+      "bytes": 515713,
+      "sha256": "d07a434e7f92117390c3f130c01681eb545ec120b9d0739f92217b8f99754329"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4t-0p2.field.f64",
+      "bytes": 5926800,
+      "sha256": "08c777790fdd434618c725a1a3852430a2f2a37ce1a5477938c5cd2c04c6586e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4t-0p2.row.json",
+      "bytes": 18736,
+      "sha256": "364b115562662415ccea11d1ed6d1ef73084575591c74460a7990ac4765634e2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4t-0p4.events.json",
+      "bytes": 90017,
+      "sha256": "3d9f267f509a13010ab9b127a2e98bc0247a332103a2697bd764c0b79595ee02"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4t-0p4.field.f64",
+      "bytes": 2899600,
+      "sha256": "7a04a89d2bb45753022c4c139e0af4059b962e086ad63db7bfdaa4f39ac45a71"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4t-0p4.row.json",
+      "bytes": 15586,
+      "sha256": "27e3988daea64fe90a779de0535db54548927bd1692efcbdf85df03f4930904c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4u-0p1.events.json",
+      "bytes": 2845971,
+      "sha256": "a0bc7b3f7a7d0b186d77e9d221274838faebbf093bacc0740c97b99f835296eb"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4u-0p1.field.f64",
+      "bytes": 5507392,
+      "sha256": "19f4a058c93eb930c7ea7fb223a3d1e61469a12f0290451c69ea3f834faf0ecc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4u-0p1.row.json",
+      "bytes": 24056,
+      "sha256": "067759384ebabdad36249d3ec20001d69ae967f95654e744f96269a107cafe0f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4u-0p2.events.json",
+      "bytes": 509047,
+      "sha256": "03327fa1a561fa6d84dd2e9d78a52536cd68cabc984c4be0f9bffcbab7aac2be"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4u-0p2.field.f64",
+      "bytes": 2642432,
+      "sha256": "d19fbc56655e43ed2126571cac4a4d739dc60a994961048939c0b6cae227f9e7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4u-0p2.row.json",
+      "bytes": 15915,
+      "sha256": "cf11708c8ff9df5eef78a2aa2280ab975d7e3ae7290afa7a6eee292bbfa65293"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4u-0p4.events.json",
+      "bytes": 95061,
+      "sha256": "5c1285ad6460f0e1c910c1326d8281ce44940c0f48ec2eefe63407ac086be963"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4u-0p4.field.f64",
+      "bytes": 1430560,
+      "sha256": "1249f76e6d6d0a7c1ac9e999509c51ff9049cbbf290a8357e2887e32b38c8b09"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/controls/f/v4u-0p4.row.json",
+      "bytes": 12857,
+      "sha256": "d0bac51c4a6a030f5e729f6ea8a38e6e8a3c1f81552da1690d3cfa38ad106e11"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/a/jat-0p05.events.json",
+      "bytes": 20220233,
+      "sha256": "58c6a22af8399114dad62246620f4b7cf66a096aaef858b94b8fdc2ebda7761b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/a/jat-0p05.field.f64",
+      "bytes": 16437040,
+      "sha256": "1e77d73c6404498020eaa2ba2ce656888fc2db7565cca2b408066caf5f6cfbd5"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/a/jat-0p05.row.json",
+      "bytes": 51316,
+      "sha256": "11bc9403330b1ee5449b04c03284478cfd71b1091a6f2ee723afdcc79c5f6699"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/b/jsl-0p05.events.json",
+      "bytes": 54586780,
+      "sha256": "202627a3c52bd58010448f0cb9358b90fe9c366e00ebc87f8a0264e6315931d3"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/b/jsl-0p05.field.f64",
+      "bytes": 16437040,
+      "sha256": "de785d4699164c61c1be1633deaf02b9bfb55ee7fe30cdef8eb84672ebda6168"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/b/jsl-0p05.row.json",
+      "bytes": 52968,
+      "sha256": "8483ed79b1a89547534e4043753ee2cb30b02157c0375026ea13b2c3961bf16e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jat-0p1.events.json",
+      "bytes": 2960577,
+      "sha256": "3f4cd377811930f58edf76c8dded1cd1bf3fffbf43fff5f89ea59f930dcd07c8"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jat-0p1.field.f64",
+      "bytes": 6686464,
+      "sha256": "e79359baea69101c9eddb422b6cb7e4fa48666359a9e218ded626d57d2bc1b72"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jat-0p1.row.json",
+      "bytes": 25375,
+      "sha256": "44fc5991d61852b2c44257c22effe434874f8c99f6267fac85ad681ddbfabfda"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jat-0p2.events.json",
+      "bytes": 506318,
+      "sha256": "a1513c13a141c223489c7463256a7f989bb49f8648b4702e611ce1f5c4628a46"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jat-0p2.field.f64",
+      "bytes": 3207920,
+      "sha256": "ddcc105f05a9f5006d2384c0ef082e7ac11b816cf3b1c2b6d207538f74922023"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jat-0p2.row.json",
+      "bytes": 17155,
+      "sha256": "7a95088125956ee81b9135acbd453a6362a7a5305826ab9170d2480f1f65131e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jat-0p4.events.json",
+      "bytes": 90312,
+      "sha256": "1c21e7d9521525ebc5687cdcafbede9b524212b99617bb7b9f8b06ecee4a861d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jat-0p4.field.f64",
+      "bytes": 1736560,
+      "sha256": "d66fe23216ad748938d9361c2f1fc3b1c1aa3a87b67fec6b1f83994f1bbaa1c2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jat-0p4.row.json",
+      "bytes": 13963,
+      "sha256": "4c3f3dd71917e58a49c5bc922f04a0ff5282b27a8824e844259a20a63740c166"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jsl-0p1.events.json",
+      "bytes": 6766614,
+      "sha256": "b268f1b0b9c7988258f0a7cb89443a06a892b334e68cfc932113b28c13bf5b1d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jsl-0p1.field.f64",
+      "bytes": 6686464,
+      "sha256": "a22725d644e2f530bde82d93642038407ef94af4a4759a48276112648c943070"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jsl-0p1.row.json",
+      "bytes": 26961,
+      "sha256": "697f889ed935bacc725d95f065fe00b608fdfa674013dedf94b614cdb01e9647"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jsl-0p2.events.json",
+      "bytes": 918378,
+      "sha256": "92168e46a6d390283f6abac2cdf950d2bb78a3a7b178f6b761b763b247ea2057"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jsl-0p2.field.f64",
+      "bytes": 3207920,
+      "sha256": "6e27e0953c7757ce0a7fedab8b2fbec7a3e152960d60600f9f5b1fca12b3b7ac"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jsl-0p2.row.json",
+      "bytes": 18882,
+      "sha256": "986682efc2539464b1087be970760556fb3342deccc2df09113107b2f4514020"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jsl-0p4.events.json",
+      "bytes": 132082,
+      "sha256": "ba5f4fbaad1f219ac2c3f180a20691577bfc8e3f3ff47c6162ec520599ecbfbc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jsl-0p4.field.f64",
+      "bytes": 1736560,
+      "sha256": "c308f3a019682ee164eaa8fbbe24b215e4104cad4c05b71d18c5b1103a2aaf9b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/rows/f/jsl-0p4.row.json",
+      "bytes": 15649,
+      "sha256": "efa5863cb0fe7ec6548e6fc709e2fef753f956fb9f724dd8b865b0672749345c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/table.json",
+      "bytes": 422162,
+      "sha256": "3f3d2bca115f6b2ffde3b4fe7c34b4bcd81a944f7d3b2c39c9bde9c07268efce"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bc-sinf-32-basal.field.f64",
+      "bytes": 1377240,
+      "sha256": "735cdc8afcfbc031968839ee17f53fe537779833f514e0f19868b98564a05d2b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bc-sinf-32-basal.row.json",
+      "bytes": 15948,
+      "sha256": "ca1aed46d1f671e000339d62b1de6083ccd5010cf9395d567da435f63b67ba56"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bc-sinf-32-prism.field.f64",
+      "bytes": 1377240,
+      "sha256": "e41c7699d7a9a9425002bc02380d4d70cc401cf968239cd7746ed48df756f41d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bc-sinf-32-prism.row.json",
+      "bytes": 15943,
+      "sha256": "d6b285ce52386a5045be3b8b0259a121ceb864d4db95eed1f82e0a2d7287d05a"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-16-basal.field.f64",
+      "bytes": 1041600,
+      "sha256": "d143172406d269318b88cc917fb19465235567c69369adb991b8225b88e49b07"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-16-basal.row.json",
+      "bytes": 213352,
+      "sha256": "4b569a6d633e9973ba833bd32e6f168cc4c21172a1e1988110d25e49f78c0ed6"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-16-prism.field.f64",
+      "bytes": 1041600,
+      "sha256": "f7d2b2939097798004e097c74f28ddda9b385455406adacf3fff72fa6ca29979"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-16-prism.row.json",
+      "bytes": 209574,
+      "sha256": "312fd34895cd059bda964594e9b2ec91d77d51e86e95d8ca7d67bfc2cb858f7f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-32-basal.field.f64",
+      "bytes": 2128984,
+      "sha256": "2bc0c30e3693551584aea92fd61e2fce2bab5edc0e1a75fb4fd8c1d02b58246e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-32-basal.row.json",
+      "bytes": 826274,
+      "sha256": "36c28be49df13b815ddf109d1f2c80f63c0e9db4bb1af3c9df5bc45d40c6857a"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-32-prism.field.f64",
+      "bytes": 2128984,
+      "sha256": "10191da2e4f75a021a78e3ede11a45653290fa43c957c4358feaa18425691190"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-32-prism.row.json",
+      "bytes": 823916,
+      "sha256": "d48c1cceaa459d2b0f6e5becc887d5da11f375185913c2d5558e280702efe24e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-8-basal.field.f64",
+      "bytes": 586200,
+      "sha256": "8d78a2272ef1a8e82735b166459d2eca6c359bbfd23a3446b688d759525fd286"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-8-basal.row.json",
+      "bytes": 56027,
+      "sha256": "ddd4d460147b843d7a7c997d86584a0e2c2557ed5bd21c055d4c345a723587f2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-8-prism.field.f64",
+      "bytes": 586200,
+      "sha256": "35cb673dacefec72dedf7a04643b5f8df596c285fb99a37a28163414f584a90b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bg-8-prism.row.json",
+      "bytes": 56755,
+      "sha256": "7fda1f413c9e9330116265b87ef06aefea41ae26df7427b6c689ec0b1ad35453"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhg-24-basal.field.f64",
+      "bytes": 1549888,
+      "sha256": "e939a7e77105616e0e8f000b715a5e14b2db24c30cefd1115d8ce758a18668d8"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhg-24-basal.row.json",
+      "bytes": 459246,
+      "sha256": "10c4bd9f465dd7b79a8c8a80502e353865239aa0803bf0455cb302140d4341d0"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhg-24-prism.field.f64",
+      "bytes": 1549888,
+      "sha256": "5f1cd6ffd3eaa2372cac11bd94fa4a1df446c2d1a4a8d32a207be7fd57578692"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhg-24-prism.row.json",
+      "bytes": 460477,
+      "sha256": "be71731f73f82caf95e49bcd12d9a32db8b7fa03d227d1b491cc00a87e4c0ced"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhs-24-basal.field.f64",
+      "bytes": 1041600,
+      "sha256": "1e74435648aa7b4a35870f720e9c34f419603a1bb5eb170f28a975304038b4c2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhs-24-basal.row.json",
+      "bytes": 18263,
+      "sha256": "c233f737a11637151d734c911803bb50e9fcdf7ac2ebcbb5a5a3e71d7013f84c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhs-24-prism.field.f64",
+      "bytes": 1041600,
+      "sha256": "64a547e33f49abbfc1505d4c6f50ee64e9ba7c2b8b5e19b1034fe5064a8a5278"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhs-24-prism.row.json",
+      "bytes": 17897,
+      "sha256": "3575d9a4c2aa9c48e76ea85cb3a18961ee4a8eb6db44708c163d215c132d9a4c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhs-48-basal.field.f64",
+      "bytes": 2128984,
+      "sha256": "5848a3748f031b9a51bf482dfaa2fe0b68b5569d23dc8a2561fa58e2493de27e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhs-48-basal.row.json",
+      "bytes": 31229,
+      "sha256": "1698779ea61a1a61f3da9996f613174c223df8aa5215c47ea89dce926c696ddc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhs-48-prism.field.f64",
+      "bytes": 2128984,
+      "sha256": "6c8a461b0294661bca6471bc084c93614c4d1b46b12a297b000d2b22fb54d896"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bhs-48-prism.row.json",
+      "bytes": 31237,
+      "sha256": "f26342afd8ffb1b58555e202772e166a4a74d0974b9518b11065754a79bd48e3"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-16-basal.field.f64",
+      "bytes": 735168,
+      "sha256": "4cf2e30f23c64e05b6c2c680e50cbff825644367e6f51548ac8a7abf107a14ed"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-16-basal.row.json",
+      "bytes": 15195,
+      "sha256": "0b549a4699e0b5503e411830b9b4fd71715f02894a7d3ea67a768771677886e4"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-16-prism.field.f64",
+      "bytes": 735168,
+      "sha256": "be5fdebd392c465cf11e5bc68ea494960e2be80564011efe38a39443ee75a634"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-16-prism.row.json",
+      "bytes": 14857,
+      "sha256": "1c2a78105505ddaff26bf5d0c3af8f26724fc8929c66eb1bf6869e2a27219e55"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-32-basal.field.f64",
+      "bytes": 1377240,
+      "sha256": "77e7d85c8fbc394e46aa7fd68745ffa385170ac84de813ff50d871ff357c7c3b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-32-basal.row.json",
+      "bytes": 21162,
+      "sha256": "50e88205672e9e804a745d331022494aa2677751a1efe00443b2da38491cb5ef"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-32-prism.field.f64",
+      "bytes": 1377240,
+      "sha256": "102ebd2268638eeb3380886fe1ab7a0c3b438d197cbdc3497e9f7ad5dc4b7876"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-32-prism.row.json",
+      "bytes": 20814,
+      "sha256": "8c825cac804b6d927d4e30073cf118cee5caa2909f22056d135fa283412145bc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-8-basal.field.f64",
+      "bytes": 440440,
+      "sha256": "0f2e36585e002787e15c1bd0ee6f0b8eacac6b49fb84690c59f3ee8197b294e4"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-8-basal.row.json",
+      "bytes": 13276,
+      "sha256": "24613f9686be6f08e195d816c6ba7d6cb9d2bc8006f94340ed470f87152ef42d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-8-prism.field.f64",
+      "bytes": 440440,
+      "sha256": "f358f6b179b4d5372a939a50534bd2cda432dd6e15a696111caacd1ec1f6706d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1b-regression/v1bs-8-prism.row.json",
+      "bytes": 12244,
+      "sha256": "fd9d666ecf7364199ea4fd3f0ebb8dd496d6d8703cd4c4478587e682cc8b02e0"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1c-box20.field.f64",
+      "bytes": 362968,
+      "sha256": "13c55260d43037942c22b1de541d859eee28b26ea151a1d4b37c564d0344d6af"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1c-box20.row.json",
+      "bytes": 7864,
+      "sha256": "57b1358d9532963819a75767f4ad77dce46562c281a970897ee6d79c4353a6fa"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-16-a0p01.field.f64",
+      "bytes": 1041600,
+      "sha256": "f219d83edac04c756d130113c771e6b538e262cba7afe1bf3fc121a9d0fc47cc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-16-a0p01.row.json",
+      "bytes": 143271,
+      "sha256": "6081371a1ea7ea62b9500f53027d0c1b64ceee5c51a1f910504c955c595e71ca"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-16-a0p1.field.f64",
+      "bytes": 1041600,
+      "sha256": "8a110c43b2520662260b7c87ccbfa91cb7854aaee98149015c9cf4b266253417"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-16-a0p1.row.json",
+      "bytes": 143962,
+      "sha256": "bf938f1f8ee13d84521fde26a980955b5b5e498e21502cdc054b9e2f5e276941"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-16-a1.field.f64",
+      "bytes": 1041600,
+      "sha256": "6f2d63a3eb2100b97828b6c19bd39fdb24bc97b583c1929af56a7080f5d7dfe9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-16-a1.row.json",
+      "bytes": 135691,
+      "sha256": "9c752be7bf515d5e6ab778654d41e9babf78f61ac904b13205a36ea993533745"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-32-a0p01.field.f64",
+      "bytes": 2128984,
+      "sha256": "548722e6851184ae46bbae0833261547693797f15826a1b21e59ad2b36dad0ea"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-32-a0p01.row.json",
+      "bytes": 562905,
+      "sha256": "0254db0d7e5cae24cda7b2923163538c1bd023753c508ec6cc502bfe5d6f6f65"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-32-a0p1.field.f64",
+      "bytes": 2128984,
+      "sha256": "0d230550c23ecf65c13513631c4780ade8eee62fd622fc7c7e34a17c51e08049"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-32-a0p1.row.json",
+      "bytes": 561797,
+      "sha256": "d36a631ea165a9b194f41a8ad13fb4734c20d781a74c2441dab9c186316e4585"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-8-a0p01.field.f64",
+      "bytes": 586200,
+      "sha256": "7bd1c1cd7f9fc80dcbd6d6b7e87a40f7a0871e4541aa9f6b2e72b1523b66ca54"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-8-a0p01.row.json",
+      "bytes": 39033,
+      "sha256": "0541f7f825746d2c2fecc36437e0486e6121e08af3eac9ce7c485c802776f53c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-8-a0p1.field.f64",
+      "bytes": 586200,
+      "sha256": "92768d1ab11a59060b40b11c963be8698d868a1bb53297e105af18ca8d56f5fc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1g-8-a0p1.row.json",
+      "bytes": 38958,
+      "sha256": "d13dbaacf58adcf2e64a2442dcc6e58df83fbd9e7c340199941be423f31f1fc1"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1h-20-a0p01.field.f64",
+      "bytes": 881728,
+      "sha256": "71de7e169b34e783a9dab88ebc2e82f4b96376348157bcf4a821f9e826206df0"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1h-20-a0p01.row.json",
+      "bytes": 10625,
+      "sha256": "25184ece2654d8e78f2c5be35b2a05a8de4694aea3115a3c66ac3ef878822c85"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1h-40-a0p01.field.f64",
+      "bytes": 1759680,
+      "sha256": "ffdc2f1c20a554c1e71d6b4ed8ff7d479d627ee6224d8a9c879551b5e77d414b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1h-40-a0p01.row.json",
+      "bytes": 20097,
+      "sha256": "4770e3b5d03d2ce9a9e465f07f850e3fe3dc0ae3210cf8c8783747ac62acc070"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1r-2.field.f64",
+      "bytes": 1377240,
+      "sha256": "9f88c3a21e4f5f0d1b30f5efd599b4396614c0f57f4e4134d45f6271e7c1c262"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1r-2.row.json",
+      "bytes": 15080,
+      "sha256": "ba50e038535377d93d21cac5623ed8e73fff781cadc5242426754d396e691d4e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1r-4.field.f64",
+      "bytes": 3008320,
+      "sha256": "944286a315467b0eaec380aa08e32a943b373fd0ebcc8be59e210406aa0a8afc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1r-4.row.json",
+      "bytes": 36871,
+      "sha256": "78d6cfafd9bac66e2d365c30866502bc8d2d9c13d6eb1aaa4bfa30fce456b51f"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-16-a0p01.field.f64",
+      "bytes": 735168,
+      "sha256": "1eaca787ac99c6cf48df69a36900822c937e1ff8c7e7cb44c1344d161e4bb98d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-16-a0p01.row.json",
+      "bytes": 8909,
+      "sha256": "60682d78131db89f69b7c2ac6cd578b5d98f1bdaca9198e1de3a3a7b28fe0690"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-16-a0p1.field.f64",
+      "bytes": 735168,
+      "sha256": "f6aa988258003277a5d73d2995d63e8327ecd937fd9bfe06f7879061eb80a83e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-16-a0p1.row.json",
+      "bytes": 8911,
+      "sha256": "b0c3a084958b6c26ecc1da2d7c0ad701a1aa99f2e4f1cbc6c985bef69543fe27"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-16-a1.field.f64",
+      "bytes": 735168,
+      "sha256": "b39d80c26d480ae916f14f634c5597a9b4ce9e92fefa9a6460c58665df050684"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-16-a1.row.json",
+      "bytes": 8893,
+      "sha256": "9bac56f40b7af5bfb37694388d642d43fe3d17763c2ed0520a9963381593a2d7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-16-pa.field.f64",
+      "bytes": 735168,
+      "sha256": "01ea08b305fa33fc4d90acee9e5d9167e95ab92f288ebfb3c85b03688f7aafac"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-16-pa.row.json",
+      "bytes": 8887,
+      "sha256": "35c4bbddb4db5c04a7a65596bde92d20001963a29be9f8a7bbec58f078f075a9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-32-a0p01.field.f64",
+      "bytes": 1377240,
+      "sha256": "f145223753f3f488136c49c6a6e4b2fc00fb3917cf48e59be3b9893e1a92513e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-32-a0p01.row.json",
+      "bytes": 14881,
+      "sha256": "76f3a403ab7d21dc65a36e3845d6b8c361d5fd0c3814c40d00e4d5529f2cb3a4"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-32-a0p1.field.f64",
+      "bytes": 1377240,
+      "sha256": "bc5d0f6ad32fc7ed9a1a88841f8b4ca70c0e8e97f3782485cd22b7c1293870b8"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-32-a0p1.row.json",
+      "bytes": 14883,
+      "sha256": "01b0532c5d8fe95d0fccb5bf8d26599cf416c34c4a02813a72da853506974476"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-32-a1.field.f64",
+      "bytes": 1377240,
+      "sha256": "710cf803c6d2e45e31c8b9426d2cdf366bee3a616396714edea4971408598cca"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-32-a1.row.json",
+      "bytes": 14868,
+      "sha256": "f63b90529a85fe2fdd876b2b2b7a86d86c5fb5ca9de3caaa96b9b4d6232f53e6"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-32-pa.field.f64",
+      "bytes": 1377240,
+      "sha256": "84251bf29cc616b6359aa2ce45c30ef427245b203eda9d24e8f4b61064381cd2"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-32-pa.row.json",
+      "bytes": 14868,
+      "sha256": "88b64dbd2ddded26d721b19f41d03586ecf7760de9d187d6bb00115325ea5a7e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-8-a0p01.field.f64",
+      "bytes": 440440,
+      "sha256": "d72d3315e7a430912ffa3effd12218a2badf24603835c45f7616e6f589ce01b9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-8-a0p01.row.json",
+      "bytes": 6985,
+      "sha256": "741fffb2361a28b8ab77d35cff029c58c83f6ca49d2d68c769bb7621d5e6e435"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-8-a0p1.field.f64",
+      "bytes": 440440,
+      "sha256": "6350efaa56c5070db50fd104680c54d526d57d3a0af0b2fc24e66c6933490c33"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-8-a0p1.row.json",
+      "bytes": 6992,
+      "sha256": "e7af7a0d092b80ec31e39701cb467344e4c3e21078c6b8405e2dc32b23d884be"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-8-a1.field.f64",
+      "bytes": 440440,
+      "sha256": "b425acea01cdb6f6b1efbf8fd12aa1818574986cd699fbaf99b1fcfb653b76d9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-8-a1.row.json",
+      "bytes": 6976,
+      "sha256": "b81c673e84415e3747e4a1a2c3729c92f8efa636e94602ed92f6515d3cd69bfa"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-8-pa.field.f64",
+      "bytes": 440440,
+      "sha256": "c9e72085331b332e6a3ee2c686a212b01081e33999673ec0110885a920843255"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v1s-8-pa.row.json",
+      "bytes": 6996,
+      "sha256": "33697d812c74aef776e8754fff756746713ab9ebae4eb2cf723c0265ffee324c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2d-0p01-200.field.f64",
+      "bytes": 7511512,
+      "sha256": "ee28eb39e1b8fdb2bb37a1b9cfb00d10c5df7a66ed84668227b476ea5f5f4691"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2d-0p01-200.row.json",
+      "bytes": 16608,
+      "sha256": "cfc261e503f3e65557f73ab04bd135210f46e432473316a76a294ea73f445149"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2d-0p1-20.field.f64",
+      "bytes": 699784,
+      "sha256": "6c08ebc8fa23ffdc39d0e0cafc139af677d7d3070f4c6d5a058b64e070957588"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2d-0p1-20.row.json",
+      "bytes": 7480,
+      "sha256": "653941bee925a29cc71b3d8b6628d4c3add4b1b787b9bd34cea2c42ada081fd9"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2d-0p1-40.field.f64",
+      "bytes": 1245616,
+      "sha256": "9af4f54d7dc1516b62d5ab8f6ca31527d3ea7511ea486f3f4a00336a97c88a4e"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2d-0p1-40.row.json",
+      "bytes": 8895,
+      "sha256": "62ec6376194f8233d5a25ee9b05fbc2a7cd15282a712bf14f092d7ef9e790705"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2d-0p1-80.field.f64",
+      "bytes": 2481592,
+      "sha256": "32bef6b38a219bdc4fc612cdad69266f823abfa982a79d8c58bc873366861c12"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2d-0p1-80.row.json",
+      "bytes": 12355,
+      "sha256": "73dadcfb5161e041efd447ddf1352d6ba45bca5ffd1c81a36f1ed62d7fdf3bf7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2o-16.field.f64",
+      "bytes": 2176984,
+      "sha256": "0ccd5b7ea8c4566c244b103cb177a0eca584bf3c220323070738b22738c36766"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2o-16.row.json",
+      "bytes": 15976,
+      "sha256": "a175812569e736033da72a50e7eefc8f5ce884479db3288f470304964435185d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2o-32.field.f64",
+      "bytes": 5075904,
+      "sha256": "81cda7955c264ebdbe62c5ddf2b469f2aece7df5e6a162459b33f7edb116b271"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2o-32.row.json",
+      "bytes": 38627,
+      "sha256": "4d44efb0f2aa01dade0f7640c5e3b79800e1efedefb95f59e8967ad879a20995"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2o-8.field.f64",
+      "bytes": 1090008,
+      "sha256": "e8448a487b10eb98153c2a1a3b816473d9800605097effbed0adcdb594f45e6d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2o-8.row.json",
+      "bytes": 9659,
+      "sha256": "eee7519b32cf8b9e8893e9733be7ce904d652d182f0c88eb59b55fc2ba609412"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2p-16.field.f64",
+      "bytes": 2176984,
+      "sha256": "0f5769fb23781c9d5739e78114c3cac54a424745d3c2d424e139e5a61c1e1d73"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2p-16.row.json",
+      "bytes": 15979,
+      "sha256": "4960a022f74c126e21cba1d82e5540c8fbb581c11d9111fc5f3807b49c544258"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2p-32.field.f64",
+      "bytes": 5075904,
+      "sha256": "94da517e29ef0f466307127bfc790f30fc2d74cb9f477bb2260048c27d5aaa9c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2p-32.row.json",
+      "bytes": 38635,
+      "sha256": "4ef0a7a9df9548f4df3f6b6e30eb8d1e42b0e0f224ebf71e085ea2c6586cb211"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2p-8.field.f64",
+      "bytes": 1090008,
+      "sha256": "299c64da1acd89d3e54773568e934517a9dd288aa8bc83bc99119d5410723634"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v2p-8.row.json",
+      "bytes": 9657,
+      "sha256": "7fd46c47672ea48f4ef1747550ea5493c66a1d7f919493b1f97780943d0e79f7"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-10-a0p01.field.f64",
+      "bytes": 22080,
+      "sha256": "275ea10a3d461505f8b3ef3d893f31f64da0b03028163809154896c316afbc77"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-10-a0p01.row.json",
+      "bytes": 5197,
+      "sha256": "0c4265a19142bbc7d3b3524b1e3d8bbb44141513e06d17bbf398ef62ed099c4d"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-10-a1.field.f64",
+      "bytes": 22080,
+      "sha256": "a39d42911316310f1efa4b70085684f34b97a52577b251c8a24d2796ae0fb642"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-10-a1.row.json",
+      "bytes": 5174,
+      "sha256": "69c99918f83381dfc6c392c349964c19c4ccbf51b1b951cdeec341b9981002cd"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-10-pa.field.f64",
+      "bytes": 22080,
+      "sha256": "b7b474222fec747b06ecc3e7236308dd4343c152b2c4affe6a7548a67d1d285a"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-10-pa.row.json",
+      "bytes": 5171,
+      "sha256": "d3cdc23b37bfc9c40701eb67df7069097263970dd5a526de9f33d510c7c3ad0b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-2-a0p01.field.f64",
+      "bytes": 12752,
+      "sha256": "b349a8fbb7d118bf4b265b4cdbda4d317fe02b23ac4e3e711fc77ab812f247ee"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-2-a0p01.row.json",
+      "bytes": 4661,
+      "sha256": "7fff8658245af9b0ea9e38ae37333549531757300d90ff7417ca2729a5680b01"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-2-a1.field.f64",
+      "bytes": 12752,
+      "sha256": "b72021dc82a52ccdab6161b166339b08fe24ba86f9a5059ab052d98a1693fed0"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-2-a1.row.json",
+      "bytes": 4650,
+      "sha256": "cf9b8cdd0d5b8e89d7bd3f75dac09528a11c21988690191046a2aa36c886cc8c"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-2-pa.field.f64",
+      "bytes": 12752,
+      "sha256": "ad332f3130f52ef4c0ba4ab1560f7b2eb6a31f8d68551608e61fe59fe6678f50"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3c-2-pa.row.json",
+      "bytes": 4645,
+      "sha256": "69a473307d46ecd3f69fce2bdd988704aada3eda48cda8e2fe1d2f23de8f7384"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-16-a0p01.field.f64",
+      "bytes": 7664,
+      "sha256": "6b2b0ea765eb40300843dd7f36274eda99083629ab7ed938f7d67de7b4f62923"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-16-a0p01.row.json",
+      "bytes": 4144,
+      "sha256": "d507f7f35aedb957726344ecf19c0b8793522fa5f9f9aa0e02ab78b36fdcdbdb"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-16-a1.field.f64",
+      "bytes": 7664,
+      "sha256": "fbeb999753da72ab01d994da42db5b8b8d0e52692f9152c28cc0454ca87a06bf"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-16-a1.row.json",
+      "bytes": 4124,
+      "sha256": "45e725d2572d3f4f7b16b55c005f62f6f7132418c52e8592a1ab1a1b66a58ded"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-16-pa.field.f64",
+      "bytes": 7664,
+      "sha256": "5f63425b4eb4eb029b48f8b5e5e23321cba2a7a1331e3f93688297c4b0e795d5"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-16-pa.row.json",
+      "bytes": 4122,
+      "sha256": "39f208783d3a1cda160dde16a781b07deddcfd9f2a9b642eb17eb015abfefecc"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-160-a0p01.field.f64",
+      "bytes": 17416,
+      "sha256": "07c19009ab4ab03c6132e788b9664cbad6b64f3d9e1bb2026be3b11016867ccb"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-160-a0p01.row.json",
+      "bytes": 4704,
+      "sha256": "c877dfd098bb8d2ef3fbdc8e3c4b1d0a5397780bd9784e36190023ea47e011a5"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-160-a1.field.f64",
+      "bytes": 17416,
+      "sha256": "9ed4441b0f5b454335987dd31b11420ab22f5f319c30b0bdd0e3fb05a32ba070"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-160-a1.row.json",
+      "bytes": 4688,
+      "sha256": "69545410d1f5768f429b3825dc7f5322888ddcda60eaabd54b1d92c02139f1e8"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-160-pa.field.f64",
+      "bytes": 17416,
+      "sha256": "6a134a7f1ae03cac24221d3dcd0ce695dd3f512633db5252adffd20c1ba9ca0b"
+    },
+    {
+      "path": "collections/phase10-stepped-surface-runs/2026-12-05/payload/jan/v1v3-regression/v3p-160-pa.row.json",
+      "bytes": 4687,
+      "sha256": "d21d27c0853ceb7e279e227ebfa3cc767df4f1b921b32a80f76972ea617ce464"
+    }
+  ]
+}

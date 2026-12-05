@@ -202,8 +202,9 @@ describe("tracked NAS asset catalogue", () => {
       "phase10-oracle-modes-runs@2026-12-01": ["active", 1_019, 1_188_116_660],
       "phase10-axisymmetric-runs@2026-12-01": ["active", 773, 720_682_558],
       "phase10-program-sources@2026-12-01": ["active", 8, 5_643_854],
-      // Registered 2026-12-05 before placement (docs/plans/phase10-program-preservation-dec01.md, D).
-      "phase10-stepped-surface-runs@2026-12-05": ["provisional", 0, 0],
+      // Registered, published and fresh-restored 2026-12-05
+      // (docs/plans/phase10-program-preservation-dec01.md, D).
+      "phase10-stepped-surface-runs@2026-12-05": ["active", 398, 846_993_263],
     } as const;
 
     expect(Object.fromEntries(CATALOG.collections.map((collection) => [

@@ -5,8 +5,9 @@
   and registered active (2026-12-02 UTC, 2026-12-01 Pacific); their owner manifests, receipts,
   verification records and catalogue are committed (`d45f734`), and exact `npm.cmd test` passed
   there. D, the stepped-surface runs of January and the corner-cell follow-up, registered
-  2026-12-05 (section D); its lifecycle follows the registration commit. The detached worktree's
-  removal stays a separate prune decision (below).
+  2026-12-05 (`6b350d7`), then published, fresh-restored by the transaction and by the catalogue
+  CLI and registered active the same day; its exact suite runs at its binding commit. The detached
+  worktree's removal stays a separate prune decision (below).
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -240,10 +241,10 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
 - [x] D, register (2026-12-05): section D, the provisional entry in `docs/nas-assets.json`, its
   `["provisional", 0, 0]` census line and the script; `check`, the focused catalogue test and
   Rule 7 on the changed files; committed before any placement.
-- [ ] D, the lifecycle commands below; record the results here.
-- [ ] D, its census line to `["active", <files>, <bytes>]`, the focused catalogue test and Rule 7;
-  commit the owner manifest, receipt copies, verification record and catalogue as one unit, with
-  the locator in the program plan and PROGRESS.
+- [x] D, the lifecycle commands below (2026-12-05; record below).
+- [x] D, its census line to `["active", 398, 846_993_263]`, the focused catalogue test (9 of 9) and
+  Rule 7; the owner manifest, receipt copies, verification record and catalogue committed as one
+  unit, with the locator in the program plan and PROGRESS (the commit that ticks this box).
 - [ ] D, exact `npm.cmd test` at that commit on a clean tree (it also covers both packages'
   results files, pinned after their build commits' suites); its receipt committed beside A to C's.
 
@@ -433,6 +434,54 @@ the publication receipts); the versions stay `2026-12-01`, the Pacific publicati
 pruned or moved: the sources, the local staging under `out/nas-save-<asset-id>-2026-12-01/` and all
 six restore folders remain. Owed: the binding commit (with WP3's table and results page added to
 A's `claimRefs`) and exact `npm.cmd test` there, both the program session's.
+
+### D. `phase10-stepped-surface-runs@2026-12-05`
+
+Run on 2026-12-05 (UTC and Pacific) from the task worktree root on this host (Node v24.13.1, the
+NAS at `z:/`), by the program session (Claude Opus 5.5) under the maker's standing direction,
+after the registration commit `6b350d7`. No process was writing to the source trees. Each step is
+exactly the command in D's lifecycle list, wrapped only to write its stdout, stderr, exit code and
+UTC start and end as `<step>.log`, `.err`, `.exit` and `.times` under
+`out/nas-save-phase10-stepped-surface-runs-2026-12-05/logs/`. Every stderr file is empty. After
+`register`, the three catalogue-CLI results were appended to the verification record as
+`existingCliChecks`, as for A to C. The tracked receipt copies are byte-identical to the NAS
+receipts (equal SHA-256).
+
+| Step | Start (UTC) | End (UTC) | Exit |
+|---|---|---|---:|
+| `check` | 22:18:18.720 | 22:18:19.673 | 0 |
+| `prepare` | 22:18:25.657 | 22:18:28.533 | 0 |
+| `publish` | 22:18:34.577 | 22:19:02.185 | 0 |
+| `restore` | 22:19:07.346 | 22:19:24.616 | 0 |
+| `register` | 22:19:29.126 | 22:19:30.051 | 0 |
+| `assets:verify --full` | 22:19:34.156 | 22:19:40.960 | 0 |
+| `assets:restore` (CLI) | 22:19:45.527 | 22:19:52.102 | 0 |
+| `assets:verify-restored` (CLI) | 22:19:52.202 | 22:19:53.539 | 0 |
+
+- Completeness at `check` and `prepare`: 88 of 88 named files present with equal bytes and
+  SHA-256, none missing; unnamed 132, 46 and 132 as registered.
+- Source, local staging, NAS staging, NAS final, transaction restore and CLI restore: each
+  **398 files, 846,993,263 bytes**, tree SHA-256
+  `52fc213a7cd3fc04ef1a66715634febd1801cdab6182188e9fbbed160968518f`. `assets:verify --full`:
+  manifest, aggregate and payload verified in full (398 files, 846,993,263 bytes), no defect.
+- Publication receipt `_control/receipts/publication/phase10-stepped-surface-runs/2026-12-05/phase10-stepped-surface-runs-20261205-publish.json`,
+  SHA-256 `fe6159a6debd27ecd4df60c7f6baca1f192c49139953449af0d3ec98bc1eb9dd` (tracked copy
+  `docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-publication-receipt.json`, 1,004 bytes).
+- Restore receipt `_control/receipts/restore/phase10-stepped-surface-runs/2026-12-05/phase10-stepped-surface-runs-20261205-restore.json`,
+  SHA-256 `c1319380ede74dcb4af7a9761e80ab55787eb9d138ce5ee53920d35dca279b1e` (tracked copy
+  `docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-restore-receipt.json`, 1,010 bytes).
+- Owner manifest [`2026-12-05.json`](../nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05.json),
+  93,813 bytes, SHA-256 `cf0025d81b7cfddfe9784c0466bb0f412f03adc204e29f61f8e393c73850c887`, bound in
+  the catalogue: active, full-hash verification dated 2026-12-05, backup verified.
+- Verification record [`2026-12-05-verification.json`](../nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-verification.json),
+  6,323 bytes, SHA-256 `0e0c2b9e570371c8fa8cd9efa75e4a09f51af0df4342762f9cbbf24114385a6d` (with the
+  completeness summary and the CLI results).
+- Fresh restores: transaction `out/restores/phase10-stepped-surface-runs-2026-12-05/`, CLI
+  `out/restores/phase10-stepped-surface-runs-2026-12-05-cli/`, 398 files each. Census line
+  `["active", 398, 846_993_263]`; the catalogue test passed 9 of 9.
+- The NAS gained 398 files, 846,993,263 bytes. The transaction released its locks and removed its
+  NAS staging folder; no step wrote to stderr or was repeated. Nothing was pruned or moved: the
+  sources, the local staging and both restore folders remain.
 
 ## The detached worktree and the task worktree's closeout
 
