@@ -1,0 +1,259 @@
+CORNER PROBE ANALYSIS (scratch; numerics and development evidence only; no physical or validation claim)
+table.json cross-check of all-top, uniform-facet and top-terrace pairs (0.4->0.2, 0.2->0.1 um, 4 s and 8 s, six measures): 0 disagreements
+
+=== corner-basal
+jat-0p4 (0.4 um) reached: 4 s L 5.22042 R0 2.47131 D 0.67373 H0 4.54669 um V 197.0882 um3 | 8 s L 6.19285 R0 2.85267 D 1.43402 H0 4.75883 um V 317.1348 um3
+    solves 43, completions 42, Newton 172 (largest 5 per solve), inner 9584, restarts 0; largest outer 3.838e-12, balance 2.283e-10; ledger -9.81e-16; check-5 starts' uptake 5.02e-12
+    rim top 4-8 s 1.446 cells = 0.578 um, outer cell's s 0.1209%; at 4/8 s width 1/2 cells; one-cell rim/plate cells 4 s 1/0, 8 s 0/0; core margin 8 s r 3.20 z 4.00 um
+    corner cells per solve (kink + concave): 4-8 s mean 4.364 (kink 4.364, concave 0.000), at 4 s 3 (3+0), at 8 s 4 (4+0), largest 6; 22.3% of boundary cells (4-8 s); solves 4-8 s with any: 23 of 23; summed over all 43 solves 159
+    readout state: 3 corner cells (3 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.2064 to 0.4425 (mean 0.3115), corner s 0.0626% to 0.1211%
+    final state: 4 corner cells (4 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.0858 to 0.4259 (mean 0.2230), corner s 0.0402% to 0.1157%
+    wall 1.54 s (growth 1.32 s), 35.8 ms/solve, peak 169572 KiB; my processes running meanwhile 8.00 (min 8, max 8); run commit 7ce17b9048c0 clean false; files on disk match the record: true
+jat-0p2 (0.2 um) reached: 4 s L 5.35148 R0 2.47926 D 0.85351 H0 4.49797 um V 201.4466 um3 | 8 s L 6.35531 R0 2.85546 D 1.64106 H0 4.71425 um V 328.3368 um3
+    solves 189, completions 188, Newton 750 (largest 6 per solve), inner 53127, restarts 0; largest outer 8.821e-12, balance 2.246e-10; ledger -5.89e-15; check-5 starts' uptake 5.89e-12
+    rim top 4-8 s 3.085 cells = 0.617 um, outer cell's s 0.1283%; at 4/8 s width 3/5 cells; one-cell rim/plate cells 4 s 0/0, 8 s 0/0; core margin 8 s r 3.20 z 4.00 um
+    corner cells per solve (kink + concave): 4-8 s mean 6.382 (kink 6.382, concave 0.000), at 4 s 5 (5+0), at 8 s 6 (6+0), largest 10; 14.6% of boundary cells (4-8 s); solves 4-8 s with any: 102 of 102; summed over all 189 solves 1045
+    readout state: 5 corner cells (5 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.2000 to 0.4509 (mean 0.3330), corner s 0.0613% to 0.1239%
+    final state: 6 corner cells (6 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.1196 to 0.4532 (mean 0.2627), corner s 0.0465% to 0.1247%
+    wall 12.78 s (growth 12.66 s), 67.6 ms/solve, peak 182404 KiB; my processes running meanwhile 8.00 (min 8, max 8); run commit 7ce17b9048c0 clean false; files on disk match the record: true
+jat-0p1 (0.1 um) reached: 4 s L 5.49213 R0 2.47989 D 1.01818 H0 4.47394 um V 204.1668 um3 | 8 s L 6.71200 R0 2.85164 D 2.04606 H0 4.66594 um V 336.0337 um3
+    solves 793, completions 792, Newton 3002 (largest 6 per solve), inner 282041, restarts 6; largest outer 9.927e-12, balance 9.875e-10; ledger -6.87e-15; check-5 starts' uptake 1.17e-12
+    rim top 4-8 s 3.539 cells = 0.354 um, outer cell's s 0.1414%; at 4/8 s width 5/1 cells; one-cell rim/plate cells 4 s 0/0, 8 s 1/0; core margin 8 s r 3.20 z 3.60 um
+    corner cells per solve (kink + concave): 4-8 s mean 11.934 (kink 11.934, concave 0.000), at 4 s 8 (8+0), at 8 s 18 (18+0), largest 18; 12.7% of boundary cells (4-8 s); solves 4-8 s with any: 413 of 413; summed over all 793 solves 7596
+    readout state: 8 corner cells (8 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.1821 to 0.5048 (mean 0.3399), corner s 0.0580% to 0.1444%
+    final state: 18 corner cells (18 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.0997 to 0.4846 (mean 0.3092), corner s 0.0428% to 0.1363%
+    wall 134.02 s (growth 133.89 s), 169.0 ms/solve, peak 224448 KiB; my processes running meanwhile 7.74 (min 3, max 8); run commit 7ce17b9048c0 clean false; files on disk match the record: true
+
+=== corner-prism
+jat-0p4 (0.4 um) reached: 4 s L 5.35253 R0 2.48299 D 0.70581 H0 4.64672 um V 195.7190 um3 | 8 s L 6.67475 R0 2.88640 D 1.57968 H0 5.09507 um V 312.6162 um3
+    solves 41, completions 40, Newton 163 (largest 5 per solve), inner 9155, restarts 0; largest outer 7.212e-12, balance 1.645e-10; ledger -9.81e-16; check-5 starts' uptake 5.02e-12
+    rim top 4-8 s 1.000 cells = 0.400 um, outer cell's s 0.1372%; at 4/8 s width 1/1 cells; one-cell rim/plate cells 4 s 2/0, 8 s 4/1; core margin 8 s r 2.80 z 3.60 um
+    corner cells per solve (kink + concave): 4-8 s mean 4.429 (kink 4.387, concave 0.043), at 4 s 2 (2+0), at 8 s 7 (6+1), largest 7; 20.0% of boundary cells (4-8 s); solves 4-8 s with any: 23 of 23; summed over all 41 solves 153
+    readout state: 2 corner cells (2 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.0386 to 0.1369 (mean 0.0878), corner s 0.1277% to 0.2090%
+    final state: 7 corner cells (6 kink, 1 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.0108 to 0.1208 (mean 0.0680), corner s 0.0918% to 0.1965%
+    wall 1.37 s (growth 1.25 s), 33.5 ms/solve, peak 169044 KiB; my processes running meanwhile 8.00 (min 8, max 8); run commit 7ce17b9048c0 clean false; files on disk match the record: true
+jat-0p2 (0.2 um) reached: 4 s L 5.73687 R0 2.48979 D 1.18068 H0 4.55619 um V 199.9218 um3 | 8 s L 7.47754 R0 2.88874 D 2.88182 H0 4.59572 um V 324.9467 um3
+    solves 179, completions 178, Newton 675 (largest 6 per solve), inner 46737, restarts 0; largest outer 9.946e-12, balance 3.564e-10; ledger -2.94e-15; check-5 starts' uptake 5.89e-12
+    rim top 4-8 s 1.000 cells = 0.200 um, outer cell's s 0.1619%; at 4/8 s width 1/1 cells; one-cell rim/plate cells 4 s 8/0, 8 s 15/0; core margin 8 s r 3.00 z 2.80 um
+    corner cells per solve (kink + concave): 4-8 s mean 16.331 (kink 10.843, concave 5.489), at 4 s 12 (9+3), at 8 s 22 (13+9), largest 22; 28.4% of boundary cells (4-8 s); solves 4-8 s with any: 96 of 96; summed over all 179 solves 2072
+    readout state: 12 corner cells (9 kink, 3 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.0122 to 0.1417 (mean 0.0543), corner s 0.0943% to 0.2126%
+    final state: 22 corner cells (13 kink, 9 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.0023 to 0.1267 (mean 0.0418), corner s 0.0683% to 0.2011%
+    wall 11.26 s (growth 11.16 s), 62.9 ms/solve, peak 186420 KiB; my processes running meanwhile 8.00 (min 8, max 8); run commit 7ce17b9048c0 clean false; files on disk match the record: true
+jat-0p1 (0.1 um) reached: 4 s L 6.16298 R0 2.49002 D 1.77588 H0 4.38710 um V 202.8313 um3 | 8 s L 8.36811 R0 2.88234 D 3.97073 H0 4.39738 um V 334.5825 um3
+    solves 778, completions 777, Newton 2599 (largest 6 per solve), inner 254304, restarts 9; largest outer 9.978e-12, balance 4.096e-10; ledger -2.94e-15; check-5 starts' uptake 1.17e-12
+    rim top 4-8 s 1.000 cells = 0.100 um, outer cell's s 0.1882%; at 4/8 s width 1/1 cells; one-cell rim/plate cells 4 s 42/0, 8 s 65/0; core margin 8 s r 3.10 z 2.00 um
+    corner cells per solve (kink + concave): 4-8 s mean 67.153 (kink 23.574, concave 43.579), at 4 s 49 (18+31), at 8 s 82 (28+54), largest 82; 40.9% of boundary cells (4-8 s); solves 4-8 s with any: 419 of 419; summed over all 778 solves 36321
+    readout state: 49 corner cells (18 kink, 31 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.0045 to 0.1483 (mean 0.0260), corner s 0.0769% to 0.2177%
+    final state: 82 corner cells (28 kink, 54 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 0.0006 to 0.1416 (mean 0.0227), corner s 0.0554% to 0.2126%
+    wall 122.02 s (growth 121.87 s), 156.8 ms/solve, peak 216664 KiB; my processes running meanwhile 8.00 (min 8, max 8); run commit 7ce17b9048c0 clean false; files on disk match the record: true
+
+=== all-top (identity runs here = committed jat)
+jat-0p4 (0.4 um) reached: 4 s L 5.15275 R0 2.46711 D 0.65526 H0 4.49750 um V 197.8971 um3 | 8 s L 5.97648 R0 2.85250 D 1.35524 H0 4.62124 um V 318.8620 um3
+    solves 43, completions 42, Newton 168 (largest 5 per solve), inner 8980, restarts 0; largest outer 9.449e-12, balance 4.791e-10; ledger -9.81e-16; check-5 starts' uptake 5.02e-12
+    rim top 4-8 s 2.468 cells = 0.987 um, outer cell's s 0.1164%; at 4/8 s width 3/4 cells; one-cell rim/plate cells 4 s 0/0, 8 s 0/0; core margin 8 s r 3.20 z 4.40 um
+    corner cells per solve (kink + concave): 4-8 s mean 3.527 (kink 3.527, concave 0.000), at 4 s 1 (1+0), at 8 s 3 (3+0), largest 6; 18.1% of boundary cells (4-8 s); solves 4-8 s with any: 24 of 24; summed over all 43 solves 146
+    readout state: 1 corner cells (1 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 1.0000 to 1.0000 (mean 1.0000), corner s 0.0243% to 0.0243%
+    final state: 3 corner cells (3 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 1.0000 to 1.0000 (mean 1.0000), corner s 0.0032% to 0.0221%
+    wall 1.46 s (growth 1.26 s), 33.9 ms/solve, peak 155700 KiB; run commit 7ce17b9048c0 clean false; files on disk match the record: true
+jat-0p2 (0.2 um) reached: 4 s L 5.25307 R0 2.47429 D 0.84011 H0 4.41296 um V 202.0308 um3 | 8 s L 6.27495 R0 2.84951 D 1.80709 H0 4.46786 um V 330.0557 um3
+    solves 192, completions 191, Newton 739 (largest 6 per solve), inner 51498, restarts 0; largest outer 9.649e-12, balance 2.906e-10; ledger -4.90e-15; check-5 starts' uptake 5.89e-12
+    rim top 4-8 s 3.153 cells = 0.631 um, outer cell's s 0.1265%; at 4/8 s width 3/3 cells; one-cell rim/plate cells 4 s 0/0, 8 s 0/0; core margin 8 s r 3.20 z 4.00 um
+    corner cells per solve (kink + concave): 4-8 s mean 7.312 (kink 7.312, concave 0.000), at 4 s 6 (6+0), at 8 s 9 (9+0), largest 10; 17.3% of boundary cells (4-8 s); solves 4-8 s with any: 102 of 102; summed over all 192 solves 1122
+    readout state: 6 corner cells (6 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 1.0000 to 1.0000 (mean 1.0000), corner s 0.0187% to 0.0737%
+    final state: 9 corner cells (9 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 1.0000 to 1.0000 (mean 1.0000), corner s 0.0053% to 0.0793%
+    wall 12.50 s (growth 12.40 s), 65.1 ms/solve, peak 184648 KiB; run commit 7ce17b9048c0 clean false; files on disk match the record: true
+jat-0p1 (0.1 um) reached: 4 s L 5.44608 R0 2.47331 D 1.05598 H0 4.39010 um V 204.8909 um3 | 8 s L 6.69035 R0 2.83977 D 2.25765 H0 4.43270 um V 338.2951 um3
+    solves 798, completions 797, Newton 2977 (largest 6 per solve), inner 277047, restarts 8; largest outer 9.899e-12, balance 9.864e-10; ledger -1.18e-14; check-5 starts' uptake 1.17e-12
+    rim top 4-8 s 3.436 cells = 0.344 um, outer cell's s 0.1406%; at 4/8 s width 3/4 cells; one-cell rim/plate cells 4 s 0/0, 8 s 0/0; core margin 8 s r 3.20 z 3.70 um
+    corner cells per solve (kink + concave): 4-8 s mean 15.918 (kink 15.918, concave 0.000), at 4 s 13 (13+0), at 8 s 21 (21+0), largest 21; 17.5% of boundary cells (4-8 s); solves 4-8 s with any: 415 of 415; summed over all 798 solves 9420
+    readout state: 13 corner cells (13 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 1.0000 to 1.0000 (mean 1.0000), corner s 0.0155% to 0.1072%
+    final state: 21 corner cells (21 kink, 0 concave); law mismatches corner 0, facing 0; facing F != 1: 0; corner F != window F: 0; class mismatches 0; corner alphaHK 1.0000 to 1.0000 (mean 1.0000), corner s 0.0044% to 0.0995%
+    wall 131.88 s (growth 131.73 s), 165.3 ms/solve, peak 204812 KiB; run commit 7ce17b9048c0 clean false; files on disk match the record: true
+
+=== uniform-facet (committed v4u)
+v4u-0p4 (0.4 um) reached: 4 s L 4.92986 R0 2.55756 D 0.38439 H0 4.54547 um V 206.9994 um3 | 8 s L 5.66496 R0 3.00797 D 0.83591 H0 4.82905 um V 338.7651 um3
+    solves 46, completions 45, Newton 182 (largest 5 per solve), inner 9921, restarts 0; largest outer 5.431e-12, balance 2.419e-10; ledger -4.90e-16
+    rim top 4-8 s 2.151 cells = 0.860 um, outer cell's s 0.1134%; at 4/8 s width 1/1 cells; one-cell rim/plate cells 4 s 1/1, 8 s 1/1; core margin 8 s r 2.40 z 4.40 um
+    wall 1.45 s (growth 1.36 s), 31.5 ms/solve, peak 318716 KiB; run commit 4096f4aad874 clean true; files on disk match the record: null
+v4u-0p2 (0.2 um) reached: 4 s L 4.96195 R0 2.56160 D 0.46061 H0 4.50134 um V 211.6903 um3 | 8 s L 5.68055 R0 3.00388 D 0.90060 H0 4.77995 um V 350.3703 um3
+    solves 202, completions 201, Newton 778 (largest 5 per solve), inner 51920, restarts 0; largest outer 9.964e-12, balance 1.993e-10; ledger -3.92e-15
+    rim top 4-8 s 3.099 cells = 0.620 um, outer cell's s 0.1118%; at 4/8 s width 4/3 cells; one-cell rim/plate cells 4 s 0/0, 8 s 0/0; core margin 8 s r 2.60 z 4.60 um
+    wall 12.27 s (growth 12.18 s), 60.8 ms/solve, peak 318716 KiB; run commit 4096f4aad874 clean true; files on disk match the record: null
+v4u-0p1 (0.1 um) reached: 4 s L 4.97665 R0 2.56129 D 0.49581 H0 4.48084 um V 214.4615 um3 | 8 s L 5.69354 R0 2.99993 D 0.94406 H0 4.74949 um V 357.2365 um3
+    solves 847, completions 846, Newton 2765 (largest 5 per solve), inner 267716, restarts 0; largest outer 9.843e-12, balance 4.238e-10; ledger -1.47e-15
+    rim top 4-8 s 4.851 cells = 0.485 um, outer cell's s 0.1086%; at 4/8 s width 6/8 cells; one-cell rim/plate cells 4 s 0/0, 8 s 0/0; core margin 8 s r 2.50 z 4.70 um
+    wall 126.64 s (growth 126.50 s), 149.5 ms/solve, peak 318716 KiB; run commit 4096f4aad874 clean true; files on disk match the record: null
+
+=== top-terrace (committed v4t)
+v4t-0p4 (0.4 um) reached: 4 s L 5.13161 R0 2.50998 D 0.51646 H0 4.61515 um V 199.0615 um3 | 8 s L 5.94360 R0 2.95138 D 1.02356 H0 4.92004 um V 320.9200 um3
+    solves 44, completions 43, Newton 166 (largest 5 per solve), inner 9036, restarts 0; largest outer 4.116e-12, balance 2.903e-10; ledger -1.47e-15; check-5 starts' uptake 5.02e-12
+    rim top 4-8 s 2.422 cells = 0.969 um, outer cell's s 0.1157%; at 4/8 s width 3/4 cells; one-cell rim/plate cells 4 s 0/0, 8 s 0/0; core margin 8 s r 3.20 z 4.40 um
+    wall 1.62 s (growth 1.18 s), 36.9 ms/solve, peak 172528 KiB; run commit 4096f4aad874 clean true; files on disk match the record: null
+v4t-0p2 (0.2 um) reached: 4 s L 5.21851 R0 2.52329 D 0.63756 H0 4.58095 um V 203.2957 um3 | 8 s L 6.22360 R0 2.99302 D 1.38457 H0 4.83903 um V 333.6176 um3
+    solves 202, completions 201, Newton 753 (largest 6 per solve), inner 52877, restarts 0; largest outer 2.813e-12, balance 2.601e-10; ledger -3.43e-15; check-5 starts' uptake 5.89e-12
+    rim top 4-8 s 3.108 cells = 0.622 um, outer cell's s 0.1263%; at 4/8 s width 2/1 cells; one-cell rim/plate cells 4 s 0/0, 8 s 1/0; core margin 8 s r 3.20 z 4.00 um
+    wall 13.77 s (growth 12.42 s), 68.1 ms/solve, peak 210448 KiB; run commit 4096f4aad874 clean true; files on disk match the record: null
+v4t-0p1 (0.1 um) reached: 4 s L 5.38869 R0 2.54403 D 0.84473 H0 4.54396 um V 206.9811 um3 | 8 s L 6.58799 R0 3.01660 D 1.84614 H0 4.74186 um V 343.3185 um3
+    solves 837, completions 836, Newton 3072 (largest 6 per solve), inner 299339, restarts 7; largest outer 9.904e-12, balance 9.912e-10; ledger -8.83e-15; check-5 starts' uptake 1.17e-12
+    rim top 4-8 s 3.295 cells = 0.329 um, outer cell's s 0.1375%; at 4/8 s width 4/5 cells; one-cell rim/plate cells 4 s 0/0, 8 s 0/0; core margin 8 s r 3.30 z 3.80 um
+    wall 150.55 s (growth 142.88 s), 179.9 ms/solve, peak 318716 KiB; run commit 4096f4aad874 clean true; files on disk match the record: null
+
+=== pairs (fine - coarse)/fine, increments (um) and observed orders
+corner-basal                                 8 s L       values 6.19285, 6.35531, 6.71200; pairs 2.56% / 5.31%; increments 0.1625, 0.3567; order -1.135
+corner-basal                                 8 s R0      values 2.85267, 2.85546, 2.85164; pairs 0.10% / -0.13%; increments 0.0028, -0.0038; order the increments differ in sign
+corner-basal                                 8 s D       values 1.43402, 1.64106, 2.04606; pairs 12.62% / 19.79%; increments 0.2070, 0.4050; order -0.968
+corner-basal                                 8 s L-4um   values 2.19285, 2.35531, 2.71200; pairs 6.90% / 13.15%; increments 0.1625, 0.3567; order -1.135
+corner-basal                                 8 s R0-2um  values 0.85267, 0.85546, 0.85164; pairs 0.33% / -0.45%; increments 0.0028, -0.0038; order the increments differ in sign
+corner-basal                                 8 s H0-4um  values 0.75883, 0.71425, 0.66594; pairs -6.24% / -7.26%; increments -0.0446, -0.0483; order -0.116
+corner-basal                                 8 s V       values 317.13476, 328.33679, 336.03371; pairs 3.41% / 2.29%; increments 11.2020, 7.6969; order 0.541
+corner-basal                                 4 s L       values 5.22042, 5.35148, 5.49213; pairs 2.45% / 2.56%; increments 0.1311, 0.1406; order -0.102
+corner-basal                                 4 s R0      values 2.47131, 2.47926, 2.47989; pairs 0.32% / 0.03%; increments 0.0079, 0.0006; order 3.645
+corner-basal                                 4 s D       values 0.67373, 0.85351, 1.01818; pairs 21.06% / 16.17%; increments 0.1798, 0.1647; order 0.127
+corner-basal                                 4 s L-4um   values 1.22042, 1.35148, 1.49213; pairs 9.70% / 9.43%; increments 0.1311, 0.1406; order -0.102
+corner-basal                                 4 s R0-2um  values 0.47131, 0.47926, 0.47989; pairs 1.66% / 0.13%; increments 0.0079, 0.0006; order 3.645
+corner-basal                                 4 s H0-4um  values 0.54669, 0.49797, 0.47394; pairs -9.78% / -5.07%; increments -0.0487, -0.0240; order 1.020
+corner-basal                                 4 s V       values 197.08817, 201.44662, 204.16678; pairs 2.16% / 1.33%; increments 4.3584, 2.7202; order 0.680
+corner-prism                                 8 s L       values 6.67475, 7.47754, 8.36811; pairs 10.74% / 10.64%; increments 0.8028, 0.8906; order -0.150
+corner-prism                                 8 s R0      values 2.88640, 2.88874, 2.88234; pairs 0.08% / -0.22%; increments 0.0023, -0.0064; order the increments differ in sign
+corner-prism                                 8 s D       values 1.57968, 2.88182, 3.97073; pairs 45.18% / 27.42%; increments 1.3021, 1.0889; order 0.258
+corner-prism                                 8 s L-4um   values 2.67475, 3.47754, 4.36811; pairs 23.09% / 20.39%; increments 0.8028, 0.8906; order -0.150
+corner-prism                                 8 s R0-2um  values 0.88640, 0.88874, 0.88234; pairs 0.26% / -0.73%; increments 0.0023, -0.0064; order the increments differ in sign
+corner-prism                                 8 s H0-4um  values 1.09507, 0.59572, 0.39738; pairs -83.82% / -49.91%; increments -0.4994, -0.1983; order 1.332
+corner-prism                                 8 s V       values 312.61621, 324.94671, 334.58255; pairs 3.79% / 2.88%; increments 12.3305, 9.6358; order 0.356
+corner-prism                                 4 s L       values 5.35253, 5.73687, 6.16298; pairs 6.70% / 6.91%; increments 0.3843, 0.4261; order -0.149
+corner-prism                                 4 s R0      values 2.48299, 2.48979, 2.49002; pairs 0.27% / 0.01%; increments 0.0068, 0.0002; order 4.925
+corner-prism                                 4 s D       values 0.70581, 1.18068, 1.77588; pairs 40.22% / 33.52%; increments 0.4749, 0.5952; order -0.326
+corner-prism                                 4 s L-4um   values 1.35253, 1.73687, 2.16298; pairs 22.13% / 19.70%; increments 0.3843, 0.4261; order -0.149
+corner-prism                                 4 s R0-2um  values 0.48299, 0.48979, 0.49002; pairs 1.39% / 0.05%; increments 0.0068, 0.0002; order 4.925
+corner-prism                                 4 s H0-4um  values 0.64672, 0.55619, 0.38710; pairs -16.28% / -43.68%; increments -0.0905, -0.1691; order -0.901
+corner-prism                                 4 s V       values 195.71898, 199.92180, 202.83132; pairs 2.10% / 1.43%; increments 4.2028, 2.9095; order 0.531
+all-top (identity runs here = committed jat) 8 s L       values 5.97648, 6.27495, 6.69035; pairs 4.76% / 6.21%; increments 0.2985, 0.4154; order -0.477
+all-top (identity runs here = committed jat) 8 s R0      values 2.85250, 2.84951, 2.83977; pairs -0.10% / -0.34%; increments -0.0030, -0.0097; order -1.703
+all-top (identity runs here = committed jat) 8 s D       values 1.35524, 1.80709, 2.25765; pairs 25.00% / 19.96%; increments 0.4519, 0.4506; order 0.004
+all-top (identity runs here = committed jat) 8 s L-4um   values 1.97648, 2.27495, 2.69035; pairs 13.12% / 15.44%; increments 0.2985, 0.4154; order -0.477
+all-top (identity runs here = committed jat) 8 s R0-2um  values 0.85250, 0.84951, 0.83977; pairs -0.35% / -1.16%; increments -0.0030, -0.0097; order -1.703
+all-top (identity runs here = committed jat) 8 s H0-4um  values 0.62124, 0.46786, 0.43270; pairs -32.78% / -8.13%; increments -0.1534, -0.0352; order 2.125
+all-top (identity runs here = committed jat) 8 s V       values 318.86205, 330.05566, 338.29512; pairs 3.39% / 2.44%; increments 11.1936, 8.2395; order 0.442
+all-top (identity runs here = committed jat) 4 s L       values 5.15275, 5.25307, 5.44608; pairs 1.91% / 3.54%; increments 0.1003, 0.1930; order -0.944
+all-top (identity runs here = committed jat) 4 s R0      values 2.46711, 2.47429, 2.47331; pairs 0.29% / -0.04%; increments 0.0072, -0.0010; order the increments differ in sign
+all-top (identity runs here = committed jat) 4 s D       values 0.65526, 0.84011, 1.05598; pairs 22.00% / 20.44%; increments 0.1848, 0.2159; order -0.224
+all-top (identity runs here = committed jat) 4 s L-4um   values 1.15275, 1.25307, 1.44608; pairs 8.01% / 13.35%; increments 0.1003, 0.1930; order -0.944
+all-top (identity runs here = committed jat) 4 s R0-2um  values 0.46711, 0.47429, 0.47331; pairs 1.51% / -0.21%; increments 0.0072, -0.0010; order the increments differ in sign
+all-top (identity runs here = committed jat) 4 s H0-4um  values 0.49750, 0.41296, 0.39010; pairs -20.47% / -5.86%; increments -0.0845, -0.0229; order 1.887
+all-top (identity runs here = committed jat) 4 s V       values 197.89713, 202.03077, 204.89092; pairs 2.05% / 1.40%; increments 4.1336, 2.8602; order 0.531
+uniform-facet (committed v4u)                8 s L       values 5.66496, 5.68055, 5.69354; pairs 0.27% / 0.23%; increments 0.0156, 0.0130; order 0.263
+uniform-facet (committed v4u)                8 s R0      values 3.00797, 3.00388, 2.99993; pairs -0.14% / -0.13%; increments -0.0041, -0.0040; order 0.048
+uniform-facet (committed v4u)                8 s D       values 0.83591, 0.90060, 0.94406; pairs 7.18% / 4.60%; increments 0.0647, 0.0435; order 0.574
+uniform-facet (committed v4u)                8 s L-4um   values 1.66496, 1.68055, 1.69354; pairs 0.93% / 0.77%; increments 0.0156, 0.0130; order 0.263
+uniform-facet (committed v4u)                8 s R0-2um  values 1.00797, 1.00388, 0.99993; pairs -0.41% / -0.40%; increments -0.0041, -0.0040; order 0.048
+uniform-facet (committed v4u)                8 s H0-4um  values 0.82905, 0.77995, 0.74949; pairs -6.30% / -4.06%; increments -0.0491, -0.0305; order 0.689
+uniform-facet (committed v4u)                8 s V       values 338.76512, 350.37027, 357.23653; pairs 3.31% / 1.92%; increments 11.6051, 6.8663; order 0.757
+uniform-facet (committed v4u)                4 s L       values 4.92986, 4.96195, 4.97665; pairs 0.65% / 0.30%; increments 0.0321, 0.0147; order 1.127
+uniform-facet (committed v4u)                4 s R0      values 2.55756, 2.56160, 2.56129; pairs 0.16% / -0.01%; increments 0.0040, -0.0003; order the increments differ in sign
+uniform-facet (committed v4u)                4 s D       values 0.38439, 0.46061, 0.49581; pairs 16.55% / 7.10%; increments 0.0762, 0.0352; order 1.115
+uniform-facet (committed v4u)                4 s L-4um   values 0.92986, 0.96195, 0.97665; pairs 3.34% / 1.51%; increments 0.0321, 0.0147; order 1.127
+uniform-facet (committed v4u)                4 s R0-2um  values 0.55756, 0.56160, 0.56129; pairs 0.72% / -0.05%; increments 0.0040, -0.0003; order the increments differ in sign
+uniform-facet (committed v4u)                4 s H0-4um  values 0.54547, 0.50134, 0.48084; pairs -8.80% / -4.26%; increments -0.0441, -0.0205; order 1.106
+uniform-facet (committed v4u)                4 s V       values 206.99943, 211.69035, 214.46150; pairs 2.22% / 1.29%; increments 4.6909, 2.7712; order 0.759
+top-terrace (committed v4t)                  8 s L       values 5.94360, 6.22360, 6.58799; pairs 4.50% / 5.53%; increments 0.2800, 0.3644; order -0.380
+top-terrace (committed v4t)                  8 s R0      values 2.95138, 2.99302, 3.01660; pairs 1.39% / 0.78%; increments 0.0416, 0.0236; order 0.821
+top-terrace (committed v4t)                  8 s D       values 1.02356, 1.38457, 1.84614; pairs 26.07% / 25.00%; increments 0.3610, 0.4616; order -0.354
+top-terrace (committed v4t)                  8 s L-4um   values 1.94360, 2.22360, 2.58799; pairs 12.59% / 14.08%; increments 0.2800, 0.3644; order -0.380
+top-terrace (committed v4t)                  8 s R0-2um  values 0.95138, 0.99302, 1.01660; pairs 4.19% / 2.32%; increments 0.0416, 0.0236; order 0.821
+top-terrace (committed v4t)                  8 s H0-4um  values 0.92004, 0.83903, 0.74186; pairs -9.65% / -13.10%; increments -0.0810, -0.0972; order -0.263
+top-terrace (committed v4t)                  8 s V       values 320.92003, 333.61763, 343.31854; pairs 3.81% / 2.83%; increments 12.6976, 9.7009; order 0.388
+top-terrace (committed v4t)                  4 s L       values 5.13161, 5.21851, 5.38869; pairs 1.67% / 3.16%; increments 0.0869, 0.1702; order -0.970
+top-terrace (committed v4t)                  4 s R0      values 2.50998, 2.52329, 2.54403; pairs 0.53% / 0.82%; increments 0.0133, 0.0207; order -0.640
+top-terrace (committed v4t)                  4 s D       values 0.51646, 0.63756, 0.84473; pairs 18.99% / 24.53%; increments 0.1211, 0.2072; order -0.775
+top-terrace (committed v4t)                  4 s L-4um   values 1.13161, 1.21851, 1.38869; pairs 7.13% / 12.25%; increments 0.0869, 0.1702; order -0.970
+top-terrace (committed v4t)                  4 s R0-2um  values 0.50998, 0.52329, 0.54403; pairs 2.54% / 3.81%; increments 0.0133, 0.0207; order -0.640
+top-terrace (committed v4t)                  4 s H0-4um  values 0.61515, 0.58095, 0.54396; pairs -5.89% / -6.80%; increments -0.0342, -0.0370; order -0.114
+top-terrace (committed v4t)                  4 s V       values 199.06154, 203.29568, 206.98107; pairs 2.08% / 1.78%; increments 4.2341, 3.6854; order 0.200
+
+=== 0.2 -> 0.1 um pairs against all-top's and uniform-facet's (janNearness: absolute percentage points)
+corner-basal 8 s D       pair 19.79%; all-top 19.96% (0.16 points), uniform-facet 4.60% (15.19 points): nearer all-top
+corner-basal 8 s L-4um   pair 13.15%; all-top 15.44% (2.29 points), uniform-facet 0.77% (12.39 points): nearer all-top
+corner-basal 8 s H0-4um  pair -7.26%; all-top -8.13% (0.87 points), uniform-facet -4.06% (3.19 points): nearer all-top
+corner-basal 4 s D       pair 16.17%; all-top 20.44% (4.27 points), uniform-facet 7.10% (9.07 points): nearer all-top
+corner-basal 4 s L-4um   pair 9.43%; all-top 13.35% (3.92 points), uniform-facet 1.51% (7.92 points): nearer all-top
+corner-basal 4 s H0-4um  pair -5.07%; all-top -5.86% (0.79 points), uniform-facet -4.26% (0.80 points): nearer all-top
+corner-prism 8 s D       pair 27.42%; all-top 19.96% (7.47 points), uniform-facet 4.60% (22.82 points): nearer all-top
+corner-prism 8 s L-4um   pair 20.39%; all-top 15.44% (4.95 points), uniform-facet 0.77% (19.62 points): nearer all-top
+corner-prism 8 s H0-4um  pair -49.91%; all-top -8.13% (41.79 points), uniform-facet -4.06% (45.85 points): nearer all-top
+corner-prism 4 s D       pair 33.52%; all-top 20.44% (13.07 points), uniform-facet 7.10% (26.42 points): nearer all-top
+corner-prism 4 s L-4um   pair 19.70%; all-top 13.35% (6.35 points), uniform-facet 1.51% (18.19 points): nearer all-top
+corner-prism 4 s H0-4um  pair -43.68%; all-top -5.86% (37.82 points), uniform-facet -4.26% (39.42 points): nearer all-top
+
+=== scenarios for the 0.1 -> 0.05 um pairs at 8 s (not run, not forecasts): repeat = last increment again; trend = last x its ratio to the one before
+corner-basal D       repeat 16.52% (2.4511 um), trend 27.91% (2.8383 um)
+corner-basal L-4um   repeat 11.62% (3.0687 um), trend 22.41% (3.4951 um)
+corner-basal H0-4um  repeat -7.82% (0.6176 um), trend -8.54% (0.6136 um)
+corner-basal L       repeat 5.05% (7.0687 um), trend 10.45% (7.4951 um)
+corner-basal R0      repeat -0.13% (2.8478 um), trend 0.18% (2.8569 um)
+corner-prism D       repeat 21.52% (5.0596 um), trend 18.65% (4.8813 um)
+corner-prism L-4um   repeat 16.94% (5.2587 um), trend 18.45% (5.3561 um)
+corner-prism H0-4um  repeat -99.64% (0.1990 um), trend -24.72% (0.3186 um)
+corner-prism L       repeat 9.62% (9.2587 um), trend 10.56% (9.3561 um)
+corner-prism R0      repeat -0.22% (2.8759 um), trend 0.60% (2.8998 um)
+all-top D       repeat 16.64% (2.7082 um), trend 16.60% (2.7069 um); January's measured jat-0p05 pair 16.13%
+all-top L-4um   repeat 13.38% (3.1058 um), trend 17.69% (3.2685 um); January's measured jat-0p05 pair 13.10%
+all-top H0-4um  repeat -8.84% (0.3975 um), trend -1.90% (0.4246 um); January's measured jat-0p05 pair -7.03%
+all-top L       repeat 5.85% (7.1058 um), trend 7.95% (7.2685 um); January's measured jat-0p05 pair 5.72%
+all-top R0      repeat -0.34% (2.8300 um), trend -1.13% (2.8081 um); January's measured jat-0p05 pair -0.55%
+
+=== determinism: replicate processes, field and events sha256
+cb jat-0p4: field equal, events equal; wall 1.54 and 1.51 s
+cb jat-0p2: field equal, events equal; wall 12.78 and 12.68 s
+cb jat-0p1: field equal, events equal; wall 134.02 and 133.60 s
+cp jat-0p4: field equal, events equal; wall 1.37 and 1.44 s
+cp jat-0p2: field equal, events equal; wall 11.26 and 11.38 s
+cp jat-0p1: field equal, events equal; wall 122.02 and 122.34 s
+
+=== load references (committed rules rerun here under the same eight-process load) against January's committed rows
+jat-0p4: field equal, events equal to committed; solves 43/43; wall 1.46 vs 1.43 s; 33.92 vs 33.21 ms/solve, ratio 1.0213; my processes meanwhile 8.00 (min 8, max 8); peak 155700 vs 257388 KiB
+jat-0p2: field equal, events equal to committed; solves 192/192; wall 12.50 vs 12.23 s; 65.11 vs 63.68 ms/solve, ratio 1.0224; my processes meanwhile 8.00 (min 8, max 8); peak 184648 vs 257388 KiB
+jat-0p1: field equal, events equal to committed; solves 798/798; wall 131.88 vs 135.24 s; 165.26 vs 169.47 ms/solve, ratio 0.9751; my processes meanwhile 7.82 (min 5, max 8); peak 204812 vs 207552 KiB
+jsl-0p4: field equal, events equal to committed; solves 46/46; wall 1.35 vs 1.22 s; 29.42 vs 26.57 ms/solve, ratio 1.1073; my processes meanwhile 8.00 (min 8, max 8); peak 156424 vs 257388 KiB
+jsl-0p2: field equal, events equal to committed; solves 208/208; wall 12.33 vs 11.34 s; 59.27 vs 54.52 ms/solve, ratio 1.0871; my processes meanwhile 8.00 (min 8, max 8); peak 185620 vs 257388 KiB
+jsl-0p1: field equal, events equal to committed; solves 863/863; wall 131.76 vs 135.48 s; 152.67 vs 156.99 ms/solve, ratio 0.9725; my processes meanwhile 7.83 (min 5, max 8); peak 250468 vs 257140 KiB
+v4t-0p4: field equal, events equal to committed; solves 44/44; wall 1.73 vs 1.62 s; 39.25 vs 36.88 ms/solve, ratio 1.0641; my processes meanwhile 8.00 (min 8, max 8); peak 169460 vs 172528 KiB
+v4t-0p2: field equal, events equal to committed; solves 202/202; wall 14.46 vs 13.77 s; 71.57 vs 68.14 ms/solve, ratio 1.0503; my processes meanwhile 8.00 (min 8, max 8); peak 209000 vs 210448 KiB
+v4t-0p1: field equal, events equal to committed; solves 837/837; wall 146.77 vs 150.55 s; 175.35 vs 179.86 ms/solve, ratio 0.9749; my processes meanwhile 7.07 (min 1, max 8); peak 308832 vs 318716 KiB
+v4u-0p4: field equal, events equal to committed; solves 46/46; wall 1.49 vs 1.45 s; 32.46 vs 31.54 ms/solve, ratio 1.0292; my processes meanwhile 8.00 (min 8, max 8); peak 165608 vs 318716 KiB
+v4u-0p2: field equal, events equal to committed; solves 202/202; wall 12.59 vs 12.27 s; 62.32 vs 60.76 ms/solve, ratio 1.0257; my processes meanwhile 8.00 (min 8, max 8); peak 182656 vs 318716 KiB
+v4u-0p1: field equal, events equal to committed; solves 847/847; wall 129.13 vs 126.64 s; 152.46 vs 149.52 ms/solve, ratio 1.0197; my processes meanwhile 7.88 (min 6, max 8); peak 191940 vs 318716 KiB
+
+=== January's measured 0.1 -> 0.05 um ratios (committed rows; six processes at the start, four at the end)
+jat: wall 135.24 -> 1809.03 s (x13.376); solves 798 -> 3296 (x4.130); ms/solve 169.47 -> 548.86 (x3.239)
+jsl: wall 135.48 -> 1906.55 s (x14.073); solves 863 -> 3535 (x4.096); ms/solve 156.99 -> 539.34 (x3.436)
+v4t: wall 150.55 -> 2003.92 s (x13.311); solves 837 -> 3420 (x4.086); ms/solve 179.86 -> 585.94 (x3.258)
+v4u: wall 126.64 -> 1775.60 s (x14.021); solves 847 -> 3426 (x4.045); ms/solve 149.52 -> 518.27 (x3.466)
+
+=== projection of each rule's 0.05 um row (not run), at the load measured here (eight processes)
+corner-basal: wall 1.54, 12.78, 134.02 s; solves 43, 189, 793; ms/solve 35.8, 67.6, 169.0; solve growth 0.2->0.1 x4.196, ms/solve growth x2.499; projected 0.05 um solves 3327
+    A: solves x own last solve ratio, ms/solve x January all-top 0.1->0.05 ratio: 30.4 min
+    B: solves x own last solve ratio, ms/solve x own 0.2->0.1 ratio: 23.4 min
+    C: solves x January all-top 0.1->0.05 solve ratio, ms/solve x January all-top ratio: 29.9 min
+    D: solves x own last solve ratio, ms/solve x January uniform-facet ratio (largest of four): 32.5 min
+    E: wall x own last wall ratio: 23.4 min
+    range 23.4 to 32.5 min
+corner-prism: wall 1.37, 11.26, 122.02 s; solves 41, 179, 778; ms/solve 33.5, 62.9, 156.8; solve growth 0.2->0.1 x4.346, ms/solve growth x2.492; projected 0.05 um solves 3381
+    A: solves x own last solve ratio, ms/solve x January all-top 0.1->0.05 ratio: 28.6 min
+    B: solves x own last solve ratio, ms/solve x own 0.2->0.1 ratio: 22.0 min
+    C: solves x January all-top 0.1->0.05 solve ratio, ms/solve x January all-top ratio: 27.2 min
+    D: solves x own last solve ratio, ms/solve x January uniform-facet ratio (largest of four): 30.6 min
+    E: wall x own last wall ratio: 22.0 min
+    range 22.0 to 30.6 min
+all-top (identity, for calibration): wall 1.46, 12.50, 131.88 s; solves 43, 192, 798; ms/solve 33.9, 65.1, 165.3; solve growth 0.2->0.1 x4.156, ms/solve growth x2.538; projected 0.05 um solves 3317
+    A: solves x own last solve ratio, ms/solve x January all-top 0.1->0.05 ratio: 29.6 min
+    B: solves x own last solve ratio, ms/solve x own 0.2->0.1 ratio: 23.2 min
+    C: solves x January all-top 0.1->0.05 solve ratio, ms/solve x January all-top ratio: 29.4 min
+    D: solves x own last solve ratio, ms/solve x January uniform-facet ratio (largest of four): 31.7 min
+    E: wall x own last wall ratio: 23.2 min
+    range 23.2 to 31.7 min
+(January's jat-0p05 took 30.15 min with six, then five, then four processes; load factors at 0.1 um here against January: 0.9751, 0.9725, 0.9749, 1.0197)
+
+=== the replacement's own counts (hook, at exit) against the events-file replay, per process over its three rows
+s2-cb: hook calls 1028, kink 8800, concave 0, law changes 8800, corner cells not at one before the change 0; replay solves 1025 (calls minus solves 3: the three check-5 start bodies), kink 8800, concave 0: agree
+s2-cp: hook calls 1001, kink 15964, concave 22582, law changes 38546, corner cells not at one before the change 0; replay solves 998 (calls minus solves 3: the three check-5 start bodies), kink 15964, concave 22582: agree
+s2-id: hook calls 1036, kink 10688, concave 0, law changes 0, corner cells not at one before the change 0; replay solves 1033 (calls minus solves 3: the three check-5 start bodies), kink 10688, concave 0: agree

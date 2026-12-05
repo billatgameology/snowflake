@@ -1,0 +1,70 @@
+PASS jat-0p4: identity-switch row against evidence/phase10-axisymmetric-jan/rows/jat-0p4.row.json
+  equal  field sha256: "d66fe23216ad748938d9361c2f1fc3b1c1aa3a87b67fec6b1f83994f1bbaa1c2"
+  equal  field bytes: 1736560
+  equal  events sha256: "1c21e7d9521525ebc5687cdcafbede9b524212b99617bb7b9f8b06ecee4a861d"
+  equal  events bytes: 90312
+  equal  field file on disk sha256: "d66fe23216ad748938d9361c2f1fc3b1c1aa3a87b67fec6b1f83994f1bbaa1c2"
+  equal  events file on disk sha256: "1c21e7d9521525ebc5687cdcafbede9b524212b99617bb7b9f8b06ecee4a861d"
+  equal  readout time: 4
+  equal  readout L (halfLengthM): 0.00000515275364484448
+  equal  readout R0 (equatorRadiusM): 0.0000024671136462254952
+  equal  readout D (hollowDepthM): 6.552576317704947e-7
+  equal  readout H0 (axisHeightM): 0.000004497496013073985
+  equal  readout V (volumeM3): 1.9789712944754963e-16
+  equal  final time: 8
+  equal  final L (halfLengthM): 0.0000059764784592814404
+  equal  final R0 (equatorRadiusM): 0.0000028525012276867355
+  equal  final D (hollowDepthM): 0.0000013552385592442131
+  equal  final H0 (axisHeightM): 0.000004621239900037227
+  equal  final V (volumeM3): 3.188620483587036e-16
+  equal  solve count (growth.events): 43
+  equal  events count: 43
+  equal  every key of the row record but its run block
+  (run blocks: this 7ce17b9048c0 clean false 1.46 s; committed 4096f4aad874 clean true 1.43 s)
+PASS jat-0p2: identity-switch row against evidence/phase10-axisymmetric-jan/rows/jat-0p2.row.json
+  equal  field sha256: "ddcc105f05a9f5006d2384c0ef082e7ac11b816cf3b1c2b6d207538f74922023"
+  equal  field bytes: 3207920
+  equal  events sha256: "a1513c13a141c223489c7463256a7f989bb49f8648b4702e611ce1f5c4628a46"
+  equal  events bytes: 506318
+  equal  field file on disk sha256: "ddcc105f05a9f5006d2384c0ef082e7ac11b816cf3b1c2b6d207538f74922023"
+  equal  events file on disk sha256: "a1513c13a141c223489c7463256a7f989bb49f8648b4702e611ce1f5c4628a46"
+  equal  readout time: 4
+  equal  readout L (halfLengthM): 0.000005253065206018075
+  equal  readout R0 (equatorRadiusM): 0.000002474286191503782
+  equal  readout D (hollowDepthM): 8.401063959400213e-7
+  equal  readout H0 (axisHeightM): 0.0000044129588100780535
+  equal  readout V (volumeM3): 2.020307661663651e-16
+  equal  final time: 8
+  equal  final L (halfLengthM): 0.000006274946610608067
+  equal  final R0 (equatorRadiusM): 0.0000028495112965744775
+  equal  final D (hollowDepthM): 0.0000018070886757631662
+  equal  final H0 (axisHeightM): 0.000004467857934844901
+  equal  final V (volumeM3): 3.3005565637962634e-16
+  equal  solve count (growth.events): 192
+  equal  events count: 192
+  equal  every key of the row record but its run block
+  (run blocks: this 7ce17b9048c0 clean false 12.50 s; committed 4096f4aad874 clean true 12.23 s)
+PASS jat-0p1: identity-switch row against evidence/phase10-axisymmetric-jan/rows/jat-0p1.row.json
+  equal  field sha256: "e79359baea69101c9eddb422b6cb7e4fa48666359a9e218ded626d57d2bc1b72"
+  equal  field bytes: 6686464
+  equal  events sha256: "3f4cd377811930f58edf76c8dded1cd1bf3fffbf43fff5f89ea59f930dcd07c8"
+  equal  events bytes: 2960577
+  equal  field file on disk sha256: "e79359baea69101c9eddb422b6cb7e4fa48666359a9e218ded626d57d2bc1b72"
+  equal  events file on disk sha256: "3f4cd377811930f58edf76c8dded1cd1bf3fffbf43fff5f89ea59f930dcd07c8"
+  equal  readout time: 4
+  equal  readout L (halfLengthM): 0.0000054460775517079415
+  equal  readout R0 (equatorRadiusM): 0.0000024733086029632465
+  equal  readout D (hollowDepthM): 0.0000010559796362097744
+  equal  readout H0 (axisHeightM): 0.000004390097915498167
+  equal  readout V (volumeM3): 2.0489092234229896e-16
+  equal  final time: 8
+  equal  final L (halfLengthM): 0.0000066903513141636185
+  equal  final R0 (equatorRadiusM): 0.0000028397748854315457
+  equal  final D (hollowDepthM): 0.000002257650927920004
+  equal  final H0 (axisHeightM): 0.0000044327003862436146
+  equal  final V (volumeM3): 3.3829511568105856e-16
+  equal  solve count (growth.events): 798
+  equal  events count: 798
+  equal  every key of the row record but its run block
+  (run blocks: this 7ce17b9048c0 clean false 131.88 s; committed 4096f4aad874 clean true 135.24 s)
+ALL PASS (3 rows)

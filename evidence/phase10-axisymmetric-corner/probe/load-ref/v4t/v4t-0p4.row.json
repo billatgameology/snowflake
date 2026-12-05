@@ -1,0 +1,176 @@
+{
+ "schema": "phase10-axisymmetric-v4-row-v1",
+ "label": "numerics verification: WP4 axisymmetric reference solver, V4",
+ "claimBoundary": "Numerics and development evidence about one lattice rule for stepped surfaces on one case (decision 0063 item 3; WP4 V4 protocol, registered 2026-12-01): grid agreement of this solver's rule at one temperature and one far field, not an error against a reference. No physical claim, no validation claim, no test hook; probe and extension values are scratch values, not solver results.",
+ "id": "v4t-0p4",
+ "case": {
+  "id": "v4t-0p4",
+  "set": "v4",
+  "family": "v4t",
+  "role": "verdict",
+  "cellTag": "0p4",
+  "cellSizeM": 4e-7,
+  "arm": {"kind":"top-terrace","set":"M1"},
+  "grid": {"coreCellsR":16,"coreCellsZ":26,"extentRM":0.0012,"extentZM":0.0012},
+  "coreRM": 0.0000064,
+  "coreZM": 0.0000104,
+  "body": {"kind":"disc","radiusCells":5,"halfThicknessCells":10},
+  "outer": {"side":"monopole","top":"monopole"},
+  "endTimeS": 8,
+  "readoutTimesS": [4],
+  "fixedShapeSplits": [2,4],
+  "coreMarginM": 0.000003,
+  "checks": [1,2,3,5,7,8,12,13],
+  "probeKnownTimesS": [4,8],
+  "heldOut": false,
+  "probe": [
+   {
+    "timeS": 4,
+    "file": "evidence/phase10-axisymmetric-v4/probe/runs/h0.4-s1-t4-K1.json",
+    "path": [
+     "shape"
+    ],
+    "halfLengthM": 0.0000051316083933343235,
+    "equatorRadiusM": 0.0000025099830335485617,
+    "hollowDepthM": 5.164606996481673e-7,
+    "volumeM3": 1.99061539773824e-16,
+    "source": "evidence/phase10-axisymmetric-v4/probe/runs/h0.4-s1-t4-K1.json, shape"
+   },
+   {
+    "timeS": 8,
+    "file": "evidence/phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K1.json",
+    "path": [
+     "shape"
+    ],
+    "halfLengthM": 0.0000059435950757330225,
+    "equatorRadiusM": 0.000002951378230607899,
+    "hollowDepthM": 0.00000102355641290628,
+    "volumeM3": 3.209200275806453e-16,
+    "source": "evidence/phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K1.json, shape"
+   }
+  ],
+  "scratchRuns": [
+   {"file":"evidence/phase10-axisymmetric-v4/probe/runs/h0.4-s1-t4-K1.json","kind":"probe","endTimeS":4,"solves":20,"sampleEvery":1,"samples":20,"terraceHistory":true},
+   {"file":"evidence/phase10-axisymmetric-v4/probe/runs/h0.4-s1-t8-K1.json","kind":"probe","endTimeS":8,"solves":44,"sampleEvery":1,"samples":44,"terraceHistory":true}
+  ],
+  "description": "top-terrace (the verdict arm): M1 on top terraces with F = 1, coefficient one elsewhere; h 0.4 um; start cylinder r 2 um, half-length 4 um; to 8 s with a 4 s readout"
+ },
+ "kind": "timed-growth",
+ "arm": {"kind":"top-terrace","set":"M1"},
+ "conditions": {"tempC":-5,"pressurePa":101325,"sigmaInfinity":0.01},
+ "physics": {"diffusivityM2S":0.00002,"cSatPerM3":1.0945345989294159e+23,"kineticLengthM":1.4270855714079807e-7,"vKinMS":0.0004948206108280616,"cIcePerM3":3.1e+28},
+ "outer": {"side":"monopole","top":"monopole"},
+ "grid": {"cellSizeM":4e-7,"nr":75,"nz":85,"coreCellsR":16,"coreCellsZ":26,"extentRM":0.0012,"extentZM":0.0012,"stretchedCellsR":59,"stretchedCellsZ":59,"ratioR":1.0996298738843509,"ratioZ":1.0995548165605342,"re":[0,4e-7,8e-7,0.0000012,0.0000016,0.000002,0.0000024,0.0000028,0.0000032,0.0000036,0.000004,0.0000044,0.0000048,0.000005199999999999999,0.0000056,0.000006,0.0000064,0.00000683985194955374,0.0000073235262933693045,0.000007855389051060311,0.000008440241228223856,0.000009083362154039192,0.000009790557136585897,0.000010568209866055376,0.00001142334003888772,0.000012363666722994056,0.000013397678036047995,0.000014534707765816488,0.000015785019624164576,0.00001715989989527599,0.000018671759314404316,0.000020334245096791267,0.000022162364128011955,0.000024172618427758742,0.000026383154109864777,0.00002881392518319589,0.00003148687367200471,0.00003442612768165292,0.00003765821919759646,0.000041212323583656124,0.000045120522941470734,0.00004941809570841932,0.00005414383510814781,0.00005934039932828155,0.00006505469658629916,0.00007133830855947075,0.00007824795600106763,0.00008584601074585613,0.0000942010587266343,0.0001033885190840351,0.0001134913249581612,0.00012460067210740458,0.00013681684211206454,0.00015025010759363858,0.00016502172762099682,0.00018126504228874833,0.00019912667634831174,0.00021876786275659788,0.0002403658980896806,0.0002641157429591481,0.0002902317818777335,0.00031894975846013645,0.00035052890342765795,0.0003852542746256692,0.0004234393301767256,0.00046542875799660064,0.0005116015872146459,0.0005623746095845687,0.0006182061417699343,0.0006796001624656978,0.0007471108617006335,0.0008213476433861902,0.000902980626268659,0.0009927466929405117,0.001091456141513975,0.0012],"ze":[0,4e-7,8e-7,0.0000012,0.0000016,0.000002,0.0000024,0.0000028,0.0000032,0.0000036,0.000004,0.0000044,0.0000048,0.000005199999999999999,0.0000056,0.000006,0.0000064,0.000006799999999999999,0.0000072,0.0000076,0.000008,0.0000084,0.0000088,0.0000092,0.0000096,0.000009999999999999999,0.000010399999999999999,0.000010839821926624213,0.000011323430244472802,0.000011855184099691954,0.000012439876612422805,0.000013082778081002897,0.000013789683487353977,0.000014566964731759989,0.000015421628067868784,0.000016361377255624904,0.000017394683001380997,0.000018530859311106782,0.00001978014744492774,0.000021153808229742504,0.000022664223562005895,0.000024325008015602984,0.000026151131560824522,0.000028159054500607463,0.000030366875840328184,0.00003279449642852323,0.000035463798339054616,0.000038398842111633634,0.0000416260836285889,0.00004517461258276118,0.00004907641468602582,0.00005336665998193649,0.000058084019861281234,0.00006327101563806418,0.00006897440182790501,0.00007524558758364933,0.0000821411000869238,0.00008972309407255263,0.00009805991207858382,0.00010722670047190401,0.00011730608680217041,0.00012838892458958925,0.00014057511225990473,0.00015397449360831072,0.0001687078479088819,0.0001849079785941678,0.000202720910318084,0.00022230720519218002,0.0002438434100595672,0.0002675236478519372,0.00029356136737383645,0.000322191267286393,0.00035367141163289054,0.00038828555597510286,0.0004263457051077039,0.0004681949254054676,0.0005142104371531766,0.0005648070147318679,0.0006204407253099966,0.0006816130397393128,0.0007488753527102229,0.000822833952910389,0.0009041554879865567,0.0009935729735696534,0.0010918924005272794,0.0012]},
+ "startFilledCells": [[0,0],[1,0],[2,0],[3,0],[4,0],[0,1],[1,1],[2,1],[3,1],[4,1],[0,2],[1,2],[2,2],[3,2],[4,2],[0,3],[1,3],[2,3],[3,3],[4,3],[0,4],[1,4],[2,4],[3,4],[4,4],[0,5],[1,5],[2,5],[3,5],[4,5],[0,6],[1,6],[2,6],[3,6],[4,6],[0,7],[1,7],[2,7],[3,7],[4,7],[0,8],[1,8],[2,8],[3,8],[4,8],[0,9],[1,9],[2,9],[3,9],[4,9]],
+ "growth": {"status":"reached","failure":null,"endTimeS":8,"readoutTimesS":[4],"innerBalanceFloor":1e-9,"startRadiusM":0.000002884499140614817,"events":44,"completions":43,"heldAtOne":0,"newtonSteps":{"total":166,"largestPerSolve":5},"innerIterations":9036,"restarts":0,"largest":{"outerMeasure":4.116357200550562e-12,"balance":2.902699958455576e-10,"uptakeErrorBound":2.852474023483358e-9},"ledger":{"startVolumeHalfM3":5.0265482457436697e-17,"completedVolumeHalfM3":1.3531467877541948e-16,"partialVolumeHalfM3":2.514533501490303e-17,"creditsHalfM3":0,"suppliedHalfM3":1.101945313328859e-16,"imbalanceOverStart":-1.4713020993500527e-15}},
+ "states": [
+  {
+   "name": "readout",
+   "timeS": 4,
+   "eventIndex": 19,
+   "heldAtOne": 0,
+   "filledCells": 69,
+   "partialCells": 18,
+   "partialAtOne": 0,
+   "ledger": {"startVolumeHalfM3":5.0265482457436697e-17,"completedVolumeHalfM3":8.504919631798286e-17,"partialVolumeHalfM3":1.4481573568929173e-17,"creditsHalfM3":0,"suppliedHalfM3":4.926528742947537e-17,"imbalanceOverStart":-7.356510496750263e-16},
+   "shape": {"halfLengthM":0.0000051316083933343235,"axisHeightM":0.000004615147693686156,"hollowDepthM":5.164606996481673e-7,"rimColumn":4,"equatorRadiusM":0.0000025099830335485617,"maxRadiusM":0.000002611876221154012,"volumeM3":1.99061539773824e-16,"columns":6,"rows":12,"oneCellRimCells":0,"oneCellPlateCells":0,"columnHeightsM":[0.000004615147693686156,0.000004624877461746941,0.0000047213062380806265,0.000004901103198864067,0.0000051316083933343235,0.000004920641691243254],"rowRadiiM":[0.0000025099830335485617,0.000002511313377167159,0.000002513867538277155,0.000002517783416365333,0.000002523371557501381,0.00000253130730993909,0.0000025428428747451,0.0000025600778806728005,0.0000025837365023905266,0.000002611876221154012,0.0000025635592374760915,0.0000024683277746463983]},
+   "coreMargin": {"outerEdgeRM":0.0000028,"outerEdgeZM":0.000005199999999999999,"marginRM":0.0000036,"marginZM":0.000005199999999999999,"marginRCells":9,"marginZCells":13},
+   "rimTop": {"line":12,"first":3,"last":5,"width":3,"outerCell":[5,12],"surface":0.0012678689626784447}
+  },
+  {
+   "name": "final",
+   "timeS": 8,
+   "eventIndex": 43,
+   "heldAtOne": 0,
+   "filledCells": 93,
+   "partialCells": 21,
+   "partialAtOne": 0,
+   "ledger": {"startVolumeHalfM3":5.0265482457436697e-17,"completedVolumeHalfM3":1.3531467877541948e-16,"partialVolumeHalfM3":2.514533501490303e-17,"creditsHalfM3":0,"suppliedHalfM3":1.101945313328859e-16,"imbalanceOverStart":-1.4713020993500527e-15},
+   "shape": {"halfLengthM":0.0000059435950757330225,"axisHeightM":0.0000049200386628267425,"hollowDepthM":0.00000102355641290628,"rimColumn":5,"equatorRadiusM":0.000002951378230607899,"maxRadiusM":0.0000030593017482120565,"volumeM3":3.209200275806453e-16,"columns":7,"rows":14,"oneCellRimCells":0,"oneCellPlateCells":0,"columnHeightsM":[0.0000049200386628267425,0.000004983469358578249,0.000005257523805823497,0.000005641335643254269,0.0000058914588254695445,0.0000059435950757330225,0.000005780145561231868],"rowRadiiM":[0.000002951378230607899,0.000002953081649038541,0.0000029562689898129242,0.0000029610875007630957,0.0000029679683767352685,0.0000029776522148703958,0.0000029913552179521395,0.0000030104303631440245,0.000003033828120298246,0.000003055770296967858,0.0000030593017482120565,0.0000030453082504409496,0.000003005612131067978,0.000002899828357607415]},
+   "coreMargin": {"outerEdgeRM":0.0000032,"outerEdgeZM":0.000006,"marginRM":0.0000032,"marginZM":0.0000043999999999999985,"marginRCells":8,"marginZCells":11},
+   "rimTop": {"line":14,"first":3,"last":6,"width":4,"outerCell":[6,14],"surface":0.0012046146087517917}
+  }
+ ],
+ "startCheck": {
+  "fromZero": {"converged":true,"failure":null,"newtonSteps":5,"iterations":299,"restarts":0,"relativeScaledResidual":3.837902545012151e-12,"balance":4.429623550522612e-11,"uptakeHalf":344313006411.839,"inflowHalf":344313006427.09076,"uptakeErrorBound":1.818276853497506e-9},
+  "constantArm": {"arm":{"kind":"constant","alphaHK":1},"solve":{"converged":true,"failure":null,"newtonSteps":null,"iterations":113,"restarts":0,"relativeScaledResidual":9.698009179484292e-13,"balance":6.373100494554921e-12,"uptakeHalf":407194704626.84644,"inflowHalf":407194704629.4415,"uptakeErrorBound":5.965532959055034e-10}},
+  "fromConstantArm": {"converged":true,"failure":null,"newtonSteps":6,"iterations":344,"restarts":0,"relativeScaledResidual":9.816246711458534e-13,"balance":7.339647888390568e-11,"uptakeHalf":344313006413.5676,"inflowHalf":344313006388.29626,"uptakeErrorBound":5.508084731903213e-10},
+  "corner": {"cell":[4,10],"surface":0.001348672775991552}
+ },
+ "fixedShapes": [
+  {
+   "split": 2,
+   "cellSizeM": 2e-7,
+   "grid": {"nr":99,"nz":119,"coreCellsR":32,"coreCellsZ":52},
+   "filledCells": 276,
+   "solve": {"converged":true,"failure":null,"newtonSteps":6,"iterations":416,"restarts":0,"relativeScaledResidual":9.559663048566955e-13,"balance":1.3952026765071025e-11,"uptakeHalf":421496991348.2361,"inflowHalf":421496991342.35535,"uptakeErrorBound":6.881516158309277e-10},
+   "error": null,
+   "rimTop": {"line":24,"first":6,"last":11,"width":6,"outerCell":[11,24],"surface":0.0014235751908502252},
+   "wallSeconds": 0.09231280000000015
+  },
+  {
+   "split": 4,
+   "cellSizeM": 1e-7,
+   "grid": {"nr":138,"nz":178,"coreCellsR":64,"coreCellsZ":104},
+   "filledCells": 1104,
+   "solve": {"converged":true,"failure":null,"newtonSteps":6,"iterations":602,"restarts":0,"relativeScaledResidual":9.622956216513923e-13,"balance":1.1797045607334353e-11,"uptakeHalf":422132760976.8398,"inflowHalf":422132760971.85986,"uptakeErrorBound":1.4936039984575449e-9},
+   "error": null,
+   "rimTop": {"line":48,"first":12,"last":23,"width":12,"outerCell":[23,48],"surface":0.0015764271615811582},
+   "wallSeconds": 0.2713759
+  }
+ ],
+ "readings": {"rimTop":{"fromS":4,"toS":8,"coveredS":4,"withoutRimTopS":0,"solves":25,"solvesWithoutRimTop":0,"widthMean":2.4216307409763735,"surfaceMean":0.0011570984989659845,"surfaceMin":0.0010414150582840117,"surfaceMax":0.001268200436812917},"lawSwitches":{"pairs":43,"facetToOne":34,"oneToFacet":0,"pairsWithFacetToOne":6,"largestFacetToOne":12}},
+ "field": {
+  "file": "v4t-0p4.field.f64",
+  "bytes": 2899600,
+  "sha256": "7a04a89d2bb45753022c4c139e0af4059b962e086ad63db7bfdaa4f39ac45a71",
+  "layout": [
+   {"name":"readout.filled","length":6375},
+   {"name":"readout.fill","length":6375},
+   {"name":"readout.u","length":6375},
+   {"name":"readout.volume","length":6375},
+   {"name":"readout.areaR","length":6460},
+   {"name":"readout.areaZ","length":75},
+   {"name":"readout.diag","length":6375},
+   {"name":"readout.offW","length":6375},
+   {"name":"readout.offE","length":6375},
+   {"name":"readout.offS","length":6375},
+   {"name":"readout.offN","length":6375},
+   {"name":"readout.crystalG","length":6375},
+   {"name":"readout.outerG","length":6375},
+   {"name":"readout.rhs","length":6375},
+   {"name":"readout.areaFactor","length":6375},
+   {"name":"readout.class","length":6375},
+   {"name":"readout.law","length":6375},
+   {"name":"final.filled","length":6375},
+   {"name":"final.fill","length":6375},
+   {"name":"final.u","length":6375},
+   {"name":"final.volume","length":6375},
+   {"name":"final.areaR","length":6460},
+   {"name":"final.areaZ","length":75},
+   {"name":"final.diag","length":6375},
+   {"name":"final.offW","length":6375},
+   {"name":"final.offE","length":6375},
+   {"name":"final.offS","length":6375},
+   {"name":"final.offN","length":6375},
+   {"name":"final.crystalG","length":6375},
+   {"name":"final.outerG","length":6375},
+   {"name":"final.rhs","length":6375},
+   {"name":"final.areaFactor","length":6375},
+   {"name":"final.class","length":6375},
+   {"name":"final.law","length":6375},
+   {"name":"start.uFromZero","length":6375},
+   {"name":"start.uFromConstantArm","length":6375},
+   {"name":"fixed2.filled","length":11781},
+   {"name":"fixed2.u","length":11781},
+   {"name":"fixed2.class","length":11781},
+   {"name":"fixed2.law","length":11781},
+   {"name":"fixed4.filled","length":24564},
+   {"name":"fixed4.u","length":24564},
+   {"name":"fixed4.class","length":24564},
+   {"name":"fixed4.law","length":24564}
+  ]
+ },
+ "events": {"file":"v4t-0p4.events.json","bytes":90017,"sha256":"3d9f267f509a13010ab9b127a2e98bc0247a332103a2697bd764c0b79595ee02","count":44},
+ "run": {"command":"node verification/axisymmetric/main.ts rows --set v4 --only v4t-0p4,v4t-0p2,v4t-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/load-ref/v4t","node":"v24.13.1","host":{"platform":"win32","arch":"x64","cpuModel":"Intel(R) Core(TM) Ultra 9 285K"},"startedAt":"2026-12-05T18:01:57.702Z","finishedAt":"2026-12-05T18:01:59.674Z","wallSeconds":1.7268883000000002,"peakResidentKiB":169460,"commit":"7ce17b9048c052f8366a69c982f259e612ddd87d","clean":false,"treeAtStart":{"commit":"7ce17b9048c052f8366a69c982f259e612ddd87d","clean":false},"treeAtEnd":{"commit":"7ce17b9048c052f8366a69c982f259e612ddd87d","clean":false},"growthSeconds":1.2418022999999998,"fixedShapeSeconds":0.36368870000000014}
+}

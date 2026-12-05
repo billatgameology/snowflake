@@ -1,0 +1,122 @@
+Corner probe: kink and concave cells' coefficient on V4's case (scratch, not evidence, not registered)
+Claude Opus 5.5 subagent, 2026-12-05, runs 18:00-18:05Z, folder
+C:\Users\biao3\AppData\Local\Temp\claude\b9bb4fea776bc6e1\ec92fa2b-049f-4a62-925c-c3d0369768ff\scratchpad\corner\probe
+No repository edit, nothing in out/, no commit, no 0.05 um row (logs/stage*-tree-at-*.txt). Numerics and
+development evidence only: no physical or validation claim. "A:n" is logs/analysis.log line n.
+
+BOTTOM LINE. corner-basal does not move all-top's 0.2->0.1 um pairs toward uniform-facet's. At 8 s its D, L-4um
+and H0-4um pairs are 19.79%, 13.15%, -7.26%: nearer all-top's (19.96, 15.44, -8.13%) than uniform-facet's (4.60,
+0.77, -4.06%) by 0.16 vs 15.19, 2.29 vs 12.39 and 0.87 vs 3.19 points, "like all-top" on all three (A:174-176).
+Its D and L increments roughly double per halving. No concave cell forms under all-top or corner-basal on these
+grids, so the rule acts on kink cells only. Projected 0.05 um row: 23.4-32.5 min at eight processes.
+
+1. METHOD
+- stepped-corner.mts replaces solver-axi/src/stepped.ts, every export the registered one except
+  allTopClassification: with CORNER_LAW=basal (prism) the registered result with TERRACE_LAW_BASAL (PRISM) on
+  every TERRACE_KINK or TERRACE_CONCAVE cell; with CORNER_LAW=off the registered result object itself. Runs,
+  top flags and classes are untouched, so terraceAreaFactors keeps the window F on corner cells.
+- register-corner.mts (node --import): a node:module resolve hook sending solver-axi's imports of stepped.ts
+  (index.ts, newton.ts) to the replacement. It refuses anything but "rows --set jan --only" from {jat-0p4,
+  jat-0p2, jat-0p1} into this folder (tested: jat-0p05, jat-0p, no --only, --out in out/ all exit 64).
+- Rows: the harness's rows command under the hook (stage1-identity.sh, stage2-rows.sh). Files carry jat ids;
+  corner-basal/ holds corner-basal, corner-prism/ corner-prism.
+- analyze.mts: pairs, orders, nearness and time weights by the harness's measures.ts; corner cells by
+  terraceCellClasses on each solve's rebuilt occupancy; published laws and F from the field files.
+
+2. IDENTITY CHECK (logs/identity-check.log, s1-identity.*)
+With CORNER_LAW=off, one process, jat-0p4 and jat-0p2 equal the committed records bit for bit: field sha256
+d66fe232... and ddcc105f..., events 1c21e7d9... and a1513c13... (recorded and recomputed from the files);
+L, R0, D, H0, V at 4 s and 8 s; solves 43 and 192; every other key except the run block. The replacement ran
+237 times (235 solves, 2 start bodies), saw 1,268 kink and 0 concave cells, changed 0 laws. Stage 2's identity
+process also equals jat-0p1 bit for bit (logs/identity-check-loadref.log).
+
+3. RUNS (logs/s2-*.meta/.log/.err/.exit, orchestrator.log)
+Eight processes from 18:01:57Z, each 0.4, 0.2, 0.1 um in turn: corner-basal, corner-prism, a replicate of each,
+the identity switch, and jsl, v4t, v4u unhooked. All exited 0, empty .err. Replicates equal their primaries'
+digests (A:205-210); the jsl, v4t and v4u reruns equal January's (A:212-224).
+
+4. RESULTS (A:5-48; um, V um3; 0.4 / 0.2 / 0.1 um)
+corner-basal 4 s: L 5.22042/5.35148/5.49213, R0 2.47131/2.47926/2.47989, D 0.67373/0.85351/1.01818,
+  H0 4.54669/4.49797/4.47394, V 197.0882/201.4466/204.1668.
+corner-basal 8 s: L 6.19285/6.35531/6.71200, R0 2.85267/2.85546/2.85164, D 1.43402/1.64106/2.04606,
+  H0 4.75883/4.71425/4.66594, V 317.1348/328.3368/336.0337.
+corner-prism 4 s: L 5.35253/5.73687/6.16298, R0 2.48299/2.48979/2.49002, D 0.70581/1.18068/1.77588,
+  H0 4.64672/4.55619/4.38710, V 195.7190/199.9218/202.8313.
+corner-prism 8 s: L 6.67475/7.47754/8.36811, R0 2.88640/2.88874/2.88234, D 1.57968/2.88182/3.97073,
+  H0 5.09507/4.59572/4.39738, V 312.6162/324.9467/334.5825.
+
+Pairs (fine-coarse)/fine, 0.4->0.2 / 0.2->0.1 (A:102-129), in %:
+corner-basal 8 s: L 2.56/5.31, R0 0.10/-0.13, D 12.62/19.79, L-4um 6.90/13.15, R0-2um 0.33/-0.45, H0-4um -6.24/-7.26.
+corner-basal 4 s: L 2.45/2.56, R0 0.32/0.03, D 21.06/16.17, L-4um 9.70/9.43, R0-2um 1.66/0.13, H0-4um -9.78/-5.07.
+corner-prism 8 s: L 10.74/10.64, R0 0.08/-0.22, D 45.18/27.42, L-4um 23.09/20.39, R0-2um 0.26/-0.73, H0-4um -83.82/-49.91.
+corner-prism 4 s: L 6.70/6.91, R0 0.27/0.01, D 40.22/33.52, L-4um 22.13/19.70, R0-2um 1.39/0.05, H0-4um -16.28/-43.68.
+Increments (um) and orders, 8 s: corner-basal L 0.1625, 0.3567 (-1.135); R0 0.0028, -0.0038 (signs differ);
+D 0.2070, 0.4050 (-0.968); H0-4um -0.0446, -0.0483 (-0.116). 4 s: L 0.1311, 0.1406 (-0.102); R0 0.0079, 0.0006
+(3.645); D 0.1798, 0.1647 (0.127); H0-4um -0.0487, -0.0240 (1.020). corner-prism 8 s: L 0.8028, 0.8906
+(-0.150); D 1.3021, 1.0889 (0.258); H0-4um -0.4994, -0.1983 (1.332); R0 signs differ. L-4um and R0-2um share
+L's and R0's increments.
+
+Nearness, 0.2->0.1 at 8 s (A:173-185): corner-prism is also nearer all-top on all three: D 27.42% (7.47 vs
+22.82 points), L-4um 20.39% (4.95 vs 19.62), H0-4um -49.91% (41.79 vs 45.85). At 4 s corner-basal is nearer
+all-top on all three, H0-4um by 0.79 against 0.80 points.
+
+Solver: every solve converged. corner-basal solves 43/189/793, Newton steps 172/750/3002 (largest per solve
+5/6/6), largest outer measure 3.838e-12/8.821e-12/9.927e-12, flux balance 2.283e-10/2.246e-10/9.875e-10.
+corner-prism 41/179/778, Newton 163/675/2599 (5/6/6), outer 7.212e-12/9.946e-12/9.978e-12, balance
+1.645e-10/3.564e-10/4.096e-10. Start-check uptake agreement 5.02e-12/5.89e-12/1.17e-12, all-top's own: the
+start cylinder has no corner cell.
+
+Corner cells per solve, time-weighted 4-8 s (at 4 s; at 8 s):
+corner-basal 4.364 (3; 4), 6.382 (5; 6), 11.934 (8; 18), all kink; 22.3, 14.6, 12.7% of boundary cells; at
+  least one at every solve in 4-8 s.
+corner-prism 4.429 = 4.387 kink + 0.043 concave (2+0; 6+1), 16.331 = 10.843+5.489 (9+3; 13+9),
+  67.153 = 23.574+43.579 (18+31; 28+54); 20.0, 28.4, 40.9%.
+all-top 3.527 (1; 3), 7.312 (6; 9), 15.918 (13; 21), all kink.
+The hook's own counts equal these replays' sums (A:256-259). At both published states of every corner row the
+field files show the corner law on every corner cell, facing cells' laws and F = 1 as all-top's, corner F equal
+to the window F, classes equal to terraceCellClasses (0 mismatches). There corner alphaHK is 0.0858-0.5048
+(corner-basal) and 0.0006-0.1483 (corner-prism), against one under all-top.
+
+Rim top, 4-8 s: corner-basal 1.446/3.085/3.539 cells = 0.578/0.617/0.354 um (outer cell's surface value
+0.1209/0.1283/0.1414%); corner-prism 1 cell at every solve, 0.400/0.200/0.100 um (0.1372/0.1619/0.1882%);
+all-top 2.468/3.153/3.436 cells = 0.987/0.631/0.344 um.
+One-cell rim cells (4 s, 8 s): corner-basal 1, 0 / 0, 0 / 0, 1; corner-prism 2, 4 (one plate cell at 8 s)
+/ 8, 15 / 42, 65.
+Core margin at 8 s, r and z: corner-basal 3.20 and 4.00/4.00/3.60 um; corner-prism 2.80/3.00/3.10 and
+3.60/2.80/2.00 um, the last at check 13's limit.
+
+Wall and peak resident memory (row records), eight processes at once (time-averaged 7.74 during corner-basal
+0.1 um, 8.00 otherwise): corner-basal 1.54 s, 169,572 KiB; 12.78 s, 182,404; 134.02 s, 224,448. corner-prism
+1.37 s, 169,044; 11.26 s, 186,420; 122.02 s, 216,664.
+
+Harness scoring (score.mts, logs/score.log): scoreJanRow passes every check on the identity rows; on corner rows
+checks 3, 12 and 2 (matrix entries against all-top's copy) fail by construction, 1, 5, 7, 8 and 13 pass.
+
+5. PROJECTION TO 0.05 um (A:226-254)
+At 0.1 um the eight-process load cost 0.975, 0.973, 0.975 and 1.020 times January's six-process cost per solve
+(jat, jsl, v4t, v4u). Routes: solves times the rule's last solve ratio, per-solve cost times January's all-top
+0.1->0.05 ratio 3.239 (A), the rule's own 0.2->0.1 ratio (B) or January's largest, 3.466 (D); January's
+all-top solve ratio 4.130 with 3.239 (C); wall times the last wall ratio (E). corner-basal 30.4, 23.4, 29.9,
+32.5, 23.4 min (3,327 solves); corner-prism 28.6, 22.0, 27.2, 30.6, 22.0 min (3,381). On all-top the routes give
+29.6, 23.2, 29.4, 31.7, 23.2 min against January's measured 30.15 min: B and E ran 23% low; A, C and D bracket
+it. All under the hour.
+
+6. SURPRISES AND EVIDENCE ON THE DESIGN
+- The concave clause is never exercised: zero concave cells at all 1,033 all-top and 1,025 corner-basal solves.
+  Here corner-basal means "kink cells on the basal law".
+- corner-basal looks better at 0.4->0.2 (D 12.62% against 25.00%) but not at 0.2->0.1 (19.79% against 19.96%),
+  January's coarse-grid trap again. Scenarios for 0.1->0.05 at 8 s (A:187-202): D 16.52% (last increment
+  repeated) to 27.91% (trend), L 5.05 to 10.45%, R0 -0.13 to 0.18%; for all-top the repeat gave D 16.64%
+  against the measured 16.13%.
+- The corner law has leverage: at 0.1 um, 8 s, D is 2.046 um (basal), 3.971 um (prism), 2.258 um (all-top).
+  corner-prism opens one-cell slots (concave cells) and a one-cell rim; its 0.05 um row would likely fail
+  check 13 (L scenarios 9.26-9.36 um).
+- uniform-facet's other differences from all-top (window F, basal law on facing cells) stay untested.
+- The harness's readings under the hook (facet-law share, own-law switches) are all-top's copy; a registered
+  arm needs a harness copy of the new law (checks 2, 3, 12).
+
+7. LIMITS
+Three grids (h/X0 2.8, 1.4, 0.70), one case, temperature and far field; 0.2->0.1 pairs, not the registered
+finest pair. Seven or eight 0.05 um rows at once were not measured (January's per-solve ratio had five), so the
+projection may understate that load. A nearness call is one code change's effect in this implementation, not a
+mechanism (Rule 13). Run blocks read clean=false (the plan edit). Wall times are this host's (Rule 11).

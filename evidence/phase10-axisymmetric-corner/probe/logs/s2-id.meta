@@ -1,0 +1,8 @@
+label: s2-id
+CORNER_LAW: off
+command: node --import file:///C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/register-corner.mts verification/axisymmetric/main.ts rows --set jan --only jat-0p4,jat-0p2,jat-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/load-ref/jat
+cwd: /c/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432
+start: 2026-12-05T18:01:57.448Z
+end: 2026-12-05T18:04:24.668Z
+wall_s: 147188e-3
+exit: 0

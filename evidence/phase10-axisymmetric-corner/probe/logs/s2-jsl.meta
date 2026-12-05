@@ -1,0 +1,8 @@
+label: s2-jsl
+CORNER_LAW: -
+command: node verification/axisymmetric/main.ts rows --set jan --only jsl-0p4,jsl-0p2,jsl-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/load-ref/jsl
+cwd: /c/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432
+start: 2026-12-05T18:01:57.458Z
+end: 2026-12-05T18:04:24.282Z
+wall_s: 146792e-3
+exit: 0

@@ -1,0 +1,4917 @@
+{
+ "note": "SCRATCH corner probe analysis; numerics and development evidence only; no physical or validation claim",
+ "rows": {
+  "cb": {
+   "0p4": {
+    "id": "jat-0p4",
+    "source": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-basal",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 20,
+      "L": 0.000005220422366767622,
+      "R0": 0.000002471309333479438,
+      "D": 6.737319122921964e-7,
+      "H0": 0.0000045466904544754255,
+      "V": 1.9708817484098013e-16,
+      "Rmax": 0.000002645924536308395,
+      "oneCellRimCells": 1,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 13,
+       "first": 4,
+       "last": 4,
+       "width": 1,
+       "outerCell": [
+        4,
+        13
+       ],
+       "surface": 0.0012432274746717663
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000028,
+       "outerEdgeZM": 0.0000056,
+       "marginRM": 0.0000036,
+       "marginZM": 0.000004799999999999999,
+       "marginRCells": 9,
+       "marginZCells": 12
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -7.356510496750263e-16
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 42,
+      "L": 0.000006192846708859117,
+      "R0": 0.0000028526701477837596,
+      "D": 0.0000014340212285478343,
+      "H0": 0.000004758825480311283,
+      "V": 3.171347565298262e-16,
+      "Rmax": 0.0000031201233924203428,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 15,
+       "first": 4,
+       "last": 5,
+       "width": 2,
+       "outerCell": [
+        5,
+        15
+       ],
+       "surface": 0.0011520452938473846
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000032,
+       "outerEdgeZM": 0.0000064,
+       "marginRM": 0.0000032,
+       "marginZM": 0.000003999999999999999,
+       "marginRCells": 8,
+       "marginZCells": 10
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -9.808680662333685e-16
+     }
+    },
+    "solves": 43,
+    "completions": 42,
+    "newtonSteps": {
+     "total": 172,
+     "largestPerSolve": 5
+    },
+    "innerIterations": 9584,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 3.837902545012151e-12,
+     "balance": 2.2831742696170163e-10,
+     "uptakeErrorBound": 1.818276853497506e-9
+    },
+    "ledgerImbalanceOverStart": -9.808680662333685e-16,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 23,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 1.4458504569698691,
+     "surfaceMean": 0.0012093019775259593,
+     "surfaceMin": 0.0011422458100421617,
+     "surfaceMax": 0.0012905325320956384,
+     "widthMeanM": 5.783401827879476e-7,
+     "meanG": null
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 5.020541376949453e-12
+    },
+    "run": {
+     "wallSeconds": 1.5385119,
+     "growthSeconds": 1.3155344,
+     "peakResidentKiB": 169572,
+     "startedAt": "2026-12-05T18:01:57.661Z",
+     "finishedAt": "2026-12-05T18:01:59.430Z",
+     "commit": "7ce17b9048c052f8366a69c982f259e612ddd87d",
+     "clean": false,
+     "command": "node verification/axisymmetric/main.ts rows --set jan --only jat-0p4,jat-0p2,jat-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-basal"
+    },
+    "msPerSolve": 35.77934651162791,
+    "fieldSha256": "8b7216c904f0cefb58cf65b1776967e1128599612bbf22189bff310a614a34e7",
+    "eventsSha256": "cc78a85fa2fea0b22d9a9553b5b3966371d1340045a70dbd6a9745277618c391",
+    "filesOnDiskMatch": true,
+    "cornerCells": {
+     "solves": 43,
+     "kink": {
+      "meanOver4to8": 4.363812258931083,
+      "at4s": 3,
+      "at8s": 4,
+      "largest": 6,
+      "sum": 159
+     },
+     "concave": {
+      "meanOver4to8": 0,
+      "at4s": 0,
+      "at8s": 0,
+      "largest": 0,
+      "sum": 0
+     },
+     "corner": {
+      "meanOver4to8": 4.363812258931083,
+      "at4s": 3,
+      "at8s": 4,
+      "largest": 6,
+      "sum": 159
+     },
+     "boundary": {
+      "meanOver4to8": 19.56387347237034,
+      "at4s": 18,
+      "at8s": 22,
+      "largest": 22,
+      "sum": 792
+     },
+     "facing": {
+      "meanOver4to8": 15.200061213439254,
+      "at4s": 15,
+      "at8s": 18,
+      "largest": 18,
+      "sum": 633
+     },
+     "cornerShareOfBoundary4to8": 0.22305461467505433,
+     "solvesInWindow": 23,
+     "solvesInWindowWithCorner": 23
+    },
+    "published": {
+     "readout": {
+      "cells": 3,
+      "kink": 3,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 0.20639943285896176,
+       "mean": 0.31154204201461483,
+       "max": 0.44251141820488665
+      },
+      "cornerSurfaceValue": {
+       "min": 0.000625697597683491,
+       "mean": 0.0008749362612032653,
+       "max": 0.0012109994137817172
+      }
+     },
+     "final": {
+      "cells": 4,
+      "kink": 4,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 0.08579044415558268,
+       "mean": 0.22295659273576263,
+       "max": 0.4258877902511581
+      },
+      "cornerSurfaceValue": {
+       "min": 0.00040202596180141355,
+       "mean": 0.0006874641734671186,
+       "max": 0.0011566756981660799
+      }
+     }
+    },
+    "concurrency": {
+     "mean": 8,
+     "min": 8,
+     "max": 8
+    }
+   },
+   "0p2": {
+    "id": "jat-0p2",
+    "source": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-basal",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 87,
+      "L": 0.000005351482249504537,
+      "R0": 0.0000024792553862767336,
+      "D": 8.535147203056226e-7,
+      "H0": 0.000004497967529198914,
+      "V": 2.014466247254096e-16,
+      "Rmax": 0.0000026297420239040095,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 26,
+       "first": 9,
+       "last": 11,
+       "width": 3,
+       "outerCell": [
+        11,
+        26
+       ],
+       "surface": 0.0013898708773209029
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000028,
+       "outerEdgeZM": 0.0000054,
+       "marginRM": 0.0000036,
+       "marginZM": 0.000004999999999999999,
+       "marginRCells": 18,
+       "marginZCells": 25
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -4.9043403311668425e-16
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 188,
+      "L": 0.000006355310606318126,
+      "R0": 0.0000028554569647218705,
+      "D": 0.0000016410590503487977,
+      "H0": 0.000004714251555969328,
+      "V": 3.283367907646488e-16,
+      "Rmax": 0.0000031012353026221004,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 31,
+       "first": 9,
+       "last": 13,
+       "width": 5,
+       "outerCell": [
+        13,
+        31
+       ],
+       "surface": 0.0012782821331185532
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000032,
+       "outerEdgeZM": 0.0000064,
+       "marginRM": 0.0000032,
+       "marginZM": 0.000003999999999999999,
+       "marginRCells": 16,
+       "marginZCells": 20
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -5.885208397400211e-15
+     }
+    },
+    "solves": 189,
+    "completions": 188,
+    "newtonSteps": {
+     "total": 750,
+     "largestPerSolve": 6
+    },
+    "innerIterations": 53127,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 8.820556307094852e-12,
+     "balance": 2.2457292386742592e-10,
+     "uptakeErrorBound": 2.15956824067528e-9
+    },
+    "ledgerImbalanceOverStart": -5.885208397400211e-15,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 102,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 3.084937727333288,
+     "surfaceMean": 0.0012832775807191952,
+     "surfaceMin": 0.0011751050129250088,
+     "surfaceMax": 0.0013898708773209029,
+     "widthMeanM": 6.169875454666576e-7,
+     "meanG": null
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 5.892428357436547e-12
+    },
+    "run": {
+     "wallSeconds": 12.781231300000002,
+     "growthSeconds": 12.6601952,
+     "peakResidentKiB": 182404,
+     "startedAt": "2026-12-05T18:01:59.456Z",
+     "finishedAt": "2026-12-05T18:02:12.390Z",
+     "commit": "7ce17b9048c052f8366a69c982f259e612ddd87d",
+     "clean": false,
+     "command": "node verification/axisymmetric/main.ts rows --set jan --only jat-0p4,jat-0p2,jat-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-basal"
+    },
+    "msPerSolve": 67.62556243386244,
+    "fieldSha256": "a1ded494c61ea466cf7a69f29f6f00dc7364ce9cd578de70a1a3ed1eb827bc71",
+    "eventsSha256": "fd54d190ce3a088b66568d399afa3148f973553a794e365b7b74eedd2138ae92",
+    "filesOnDiskMatch": true,
+    "cornerCells": {
+     "solves": 189,
+     "kink": {
+      "meanOver4to8": 6.382055816060866,
+      "at4s": 5,
+      "at8s": 6,
+      "largest": 10,
+      "sum": 1045
+     },
+     "concave": {
+      "meanOver4to8": 0,
+      "at4s": 0,
+      "at8s": 0,
+      "largest": 0,
+      "sum": 0
+     },
+     "corner": {
+      "meanOver4to8": 6.382055816060866,
+      "at4s": 5,
+      "at8s": 6,
+      "largest": 10,
+      "sum": 1045
+     },
+     "boundary": {
+      "meanOver4to8": 43.629042055976115,
+      "at4s": 39,
+      "at8s": 49,
+      "largest": 49,
+      "sum": 7424
+     },
+     "facing": {
+      "meanOver4to8": 37.24698623991524,
+      "at4s": 34,
+      "at8s": 43,
+      "largest": 43,
+      "sum": 6379
+     },
+     "cornerShareOfBoundary4to8": 0.14627998955082902,
+     "solvesInWindow": 102,
+     "solvesInWindowWithCorner": 102
+    },
+    "published": {
+     "readout": {
+      "cells": 5,
+      "kink": 5,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 0.19997444036971387,
+       "mean": 0.33302692206734347,
+       "max": 0.450873971358384
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0006134042884351237,
+       "mean": 0.0009259484709005379,
+       "max": 0.0012394613288596726
+      }
+     },
+     "final": {
+      "cells": 6,
+      "kink": 6,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 0.11957009648818075,
+       "mean": 0.26267422267569335,
+       "max": 0.4531714010777435
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0004648696250272729,
+       "mean": 0.0007745409404931892,
+       "max": 0.0012474206001796635
+      }
+     }
+    },
+    "concurrency": {
+     "mean": 8,
+     "min": 8,
+     "max": 8
+    }
+   },
+   "0p1": {
+    "id": "jat-0p1",
+    "source": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-basal",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 380,
+      "L": 0.000005492127563138481,
+      "R0": 0.0000024798905404033975,
+      "D": 0.000001018183990856914,
+      "H0": 0.000004473943572281567,
+      "V": 2.041667777564892e-16,
+      "Rmax": 0.000002624247617883989,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 54,
+       "first": 20,
+       "last": 24,
+       "width": 5,
+       "outerCell": [
+        24,
+        54
+       ],
+       "surface": 0.0015175084416761309
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000027,
+       "outerEdgeZM": 0.0000055,
+       "marginRM": 0.0000036999999999999997,
+       "marginZM": 0.000004899999999999999,
+       "marginRCells": 37,
+       "marginZCells": 49
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": 1.2260850827917122e-15
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 792,
+      "L": 0.0000067119989235695575,
+      "R0": 0.0000028516399961875816,
+      "D": 0.0000020460623667749765,
+      "H0": 0.000004665936556794581,
+      "V": 3.3603371498755284e-16,
+      "Rmax": 0.000003110057751478163,
+      "oneCellRimCells": 1,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 67,
+       "first": 27,
+       "last": 27,
+       "width": 1,
+       "outerCell": [
+        27,
+        67
+       ],
+       "surface": 0.0013234282451298747
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000032,
+       "outerEdgeZM": 0.000006799999999999999,
+       "marginRM": 0.0000032,
+       "marginZM": 0.0000035999999999999994,
+       "marginRCells": 32,
+       "marginZCells": 36
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -6.8660764636335876e-15
+     }
+    },
+    "solves": 793,
+    "completions": 792,
+    "newtonSteps": {
+     "total": 3002,
+     "largestPerSolve": 6
+    },
+    "innerIterations": 282041,
+    "restarts": 6,
+    "largest": {
+     "outerMeasure": 9.926520534567766e-12,
+     "balance": 9.87548443857146e-10,
+     "uptakeErrorBound": 5.693073256689983e-9
+    },
+    "ledgerImbalanceOverStart": -6.8660764636335876e-15,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 413,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 3.538784319536467,
+     "surfaceMean": 0.0014141929913962289,
+     "surfaceMin": 0.001309303590497003,
+     "surfaceMax": 0.0015226189414281712,
+     "widthMeanM": 3.538784319536467e-7,
+     "meanG": null
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 1.1713483967586279e-12
+    },
+    "run": {
+     "wallSeconds": 134.0231142,
+     "growthSeconds": 133.88652720000002,
+     "peakResidentKiB": 224448,
+     "startedAt": "2026-12-05T18:02:12.469Z",
+     "finishedAt": "2026-12-05T18:04:26.577Z",
+     "commit": "7ce17b9048c052f8366a69c982f259e612ddd87d",
+     "clean": false,
+     "command": "node verification/axisymmetric/main.ts rows --set jan --only jat-0p4,jat-0p2,jat-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-basal"
+    },
+    "msPerSolve": 169.0077102143758,
+    "fieldSha256": "e0b9ba0fdfc9b90f6b4813ebdcfd071c8a2d44c201a24a27747c47aaa458a7a2",
+    "eventsSha256": "0eb15e4937854f9aeaa4554d61869ce2cf0572f21e85f6398774e1ca3d3252c7",
+    "filesOnDiskMatch": true,
+    "cornerCells": {
+     "solves": 793,
+     "kink": {
+      "meanOver4to8": 11.933982597377954,
+      "at4s": 8,
+      "at8s": 18,
+      "largest": 18,
+      "sum": 7596
+     },
+     "concave": {
+      "meanOver4to8": 0,
+      "at4s": 0,
+      "at8s": 0,
+      "largest": 0,
+      "sum": 0
+     },
+     "corner": {
+      "meanOver4to8": 11.933982597377954,
+      "at4s": 8,
+      "at8s": 18,
+      "largest": 18,
+      "sum": 7596
+     },
+     "boundary": {
+      "meanOver4to8": 94.30219717579502,
+      "at4s": 84,
+      "at8s": 104,
+      "largest": 104,
+      "sum": 65867
+     },
+     "facing": {
+      "meanOver4to8": 82.36821457841702,
+      "at4s": 76,
+      "at8s": 86,
+      "largest": 90,
+      "sum": 58271
+     },
+     "cornerShareOfBoundary4to8": 0.12655041934103636,
+     "solvesInWindow": 413,
+     "solvesInWindowWithCorner": 413
+    },
+    "published": {
+     "readout": {
+      "cells": 8,
+      "kink": 8,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 0.18207056347336398,
+       "mean": 0.33985081466163697,
+       "max": 0.5048422224316453
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0005796273016143477,
+       "mean": 0.0009630874909907401,
+       "max": 0.0014444784760100989
+      }
+     },
+     "final": {
+      "cells": 18,
+      "kink": 18,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 0.09971269918423122,
+       "mean": 0.309154214667147,
+       "max": 0.48458728449972627
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0004282501352287265,
+       "mean": 0.0008835962366579905,
+       "max": 0.0013628325030177644
+      }
+     }
+    },
+    "concurrency": {
+     "mean": 7.740306320279178,
+     "min": 3,
+     "max": 8
+    }
+   }
+  },
+  "cp": {
+   "0p4": {
+    "id": "jat-0p4",
+    "source": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-prism",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 18,
+      "L": 0.000005352533838329007,
+      "R0": 0.0000024829866906170504,
+      "D": 7.058093641569329e-7,
+      "H0": 0.000004646724474172074,
+      "V": 1.957189827884519e-16,
+      "Rmax": 0.0000026848645834471198,
+      "oneCellRimCells": 2,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 13,
+       "first": 4,
+       "last": 4,
+       "width": 1,
+       "outerCell": [
+        4,
+        13
+       ],
+       "surface": 0.0013987376520120714
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000028,
+       "outerEdgeZM": 0.0000056,
+       "marginRM": 0.0000036,
+       "marginZM": 0.000004799999999999999,
+       "marginRCells": 9,
+       "marginZCells": 12
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -4.9043403311668425e-16
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 40,
+      "L": 0.000006674747917688023,
+      "R0": 0.000002886395423700083,
+      "D": 0.0000015796798993515554,
+      "H0": 0.000005095068018336467,
+      "V": 3.126162084808714e-16,
+      "Rmax": 0.000003240270117078523,
+      "oneCellRimCells": 4,
+      "oneCellPlateCells": 1,
+      "rimTop": {
+       "line": 16,
+       "first": 4,
+       "last": 4,
+       "width": 1,
+       "outerCell": [
+        4,
+        16
+       ],
+       "surface": 0.0013482826976480488
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000036,
+       "outerEdgeZM": 0.000006799999999999999,
+       "marginRM": 0.0000028,
+       "marginZM": 0.0000035999999999999994,
+       "marginRCells": 7,
+       "marginZCells": 9
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -9.808680662333685e-16
+     }
+    },
+    "solves": 41,
+    "completions": 40,
+    "newtonSteps": {
+     "total": 163,
+     "largestPerSolve": 5
+    },
+    "innerIterations": 9155,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 7.211886050001823e-12,
+     "balance": 1.6449801155624626e-10,
+     "uptakeErrorBound": 2.3400053308735025e-9
+    },
+    "ledgerImbalanceOverStart": -9.808680662333685e-16,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 23,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 1,
+     "surfaceMean": 0.0013719141640270598,
+     "surfaceMin": 0.001338535803497918,
+     "surfaceMax": 0.0013987376520120714,
+     "widthMeanM": 4e-7,
+     "meanG": null
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 5.020541376949453e-12
+    },
+    "run": {
+     "wallSeconds": 1.3735286,
+     "growthSeconds": 1.251947,
+     "peakResidentKiB": 169044,
+     "startedAt": "2026-12-05T18:01:57.653Z",
+     "finishedAt": "2026-12-05T18:01:59.225Z",
+     "commit": "7ce17b9048c052f8366a69c982f259e612ddd87d",
+     "clean": false,
+     "command": "node verification/axisymmetric/main.ts rows --set jan --only jat-0p4,jat-0p2,jat-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-prism"
+    },
+    "msPerSolve": 33.50069756097561,
+    "fieldSha256": "baeec678ddd747dbe83c5d0f2ce217502034fa75318ade9fd9700ad4d361ab23",
+    "eventsSha256": "5f1292dd66d6cd5a55e4249f4d8c9e69461ef732bbd46cede82370a71617f977",
+    "filesOnDiskMatch": true,
+    "cornerCells": {
+     "solves": 41,
+     "kink": {
+      "meanOver4to8": 4.386701439015923,
+      "at4s": 2,
+      "at8s": 6,
+      "largest": 6,
+      "sum": 152
+     },
+     "concave": {
+      "meanOver4to8": 0.0425693742954214,
+      "at4s": 0,
+      "at8s": 1,
+      "largest": 1,
+      "sum": 1
+     },
+     "corner": {
+      "meanOver4to8": 4.429270813311344,
+      "at4s": 2,
+      "at8s": 7,
+      "largest": 7,
+      "sum": 153
+     },
+     "boundary": {
+      "meanOver4to8": 22.12619604527683,
+      "at4s": 19,
+      "at8s": 26,
+      "largest": 26,
+      "sum": 811
+     },
+     "facing": {
+      "meanOver4to8": 17.696925231965484,
+      "at4s": 17,
+      "at8s": 19,
+      "largest": 21,
+      "sum": 658
+     },
+     "cornerShareOfBoundary4to8": 0.20018220955141716,
+     "solvesInWindow": 23,
+     "solvesInWindowWithCorner": 23
+    },
+    "published": {
+     "readout": {
+      "cells": 2,
+      "kink": 2,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 0.038610388617694585,
+       "mean": 0.08776413477432733,
+       "max": 0.13691788093096008
+      },
+      "cornerSurfaceValue": {
+       "min": 0.00127672696610911,
+       "mean": 0.00168312877861718,
+       "max": 0.00208953059112525
+      }
+     },
+     "final": {
+      "cells": 7,
+      "kink": 6,
+      "concave": 1,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 0.010813125704900887,
+       "mean": 0.06799801933661498,
+       "max": 0.12076551539135524
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0009177762734672722,
+       "mean": 0.0014787455242208866,
+       "max": 0.001965447432977783
+      }
+     }
+    },
+    "concurrency": {
+     "mean": 8,
+     "min": 8,
+     "max": 8
+    }
+   },
+   "0p2": {
+    "id": "jat-0p2",
+    "source": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-prism",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 83,
+      "L": 0.000005736871845059555,
+      "R0": 0.0000024897943205642887,
+      "D": 0.000001180679803750872,
+      "H0": 0.000004556192041308683,
+      "V": 1.9992180498995955e-16,
+      "Rmax": 0.0000027062796879021027,
+      "oneCellRimCells": 8,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 28,
+       "first": 9,
+       "last": 9,
+       "width": 1,
+       "outerCell": [
+        9,
+        28
+       ],
+       "surface": 0.001623135462082875
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000028,
+       "outerEdgeZM": 0.0000057999999999999995,
+       "marginRM": 0.0000036,
+       "marginZM": 0.000004599999999999999,
+       "marginRCells": 18,
+       "marginZCells": 23
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -4.9043403311668425e-16
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 178,
+      "L": 0.000007477539804530006,
+      "R0": 0.000002888744246765259,
+      "D": 0.000002881824496941543,
+      "H0": 0.000004595715307588463,
+      "V": 3.249467128483456e-16,
+      "Rmax": 0.00000325225432635104,
+      "oneCellRimCells": 15,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 37,
+       "first": 9,
+       "last": 9,
+       "width": 1,
+       "outerCell": [
+        9,
+        37
+       ],
+       "surface": 0.001607439485057026
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000033999999999999996,
+       "outerEdgeZM": 0.0000076,
+       "marginRM": 0.000003,
+       "marginZM": 0.0000027999999999999986,
+       "marginRCells": 15,
+       "marginZCells": 14
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -2.9426041987001057e-15
+     }
+    },
+    "solves": 179,
+    "completions": 178,
+    "newtonSteps": {
+     "total": 675,
+     "largestPerSolve": 6
+    },
+    "innerIterations": 46737,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 9.945710774721512e-12,
+     "balance": 3.5639793827505546e-10,
+     "uptakeErrorBound": 4.308782354142221e-9
+    },
+    "ledgerImbalanceOverStart": -2.9426041987001057e-15,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 96,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 1,
+     "surfaceMean": 0.0016185431718860686,
+     "surfaceMin": 0.0015938550991395598,
+     "surfaceMax": 0.0016437401696185756,
+     "widthMeanM": 2e-7,
+     "meanG": null
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 5.892428357436547e-12
+    },
+    "run": {
+     "wallSeconds": 11.264974500000001,
+     "growthSeconds": 11.1598924,
+     "peakResidentKiB": 186420,
+     "startedAt": "2026-12-05T18:01:59.247Z",
+     "finishedAt": "2026-12-05T18:02:10.713Z",
+     "commit": "7ce17b9048c052f8366a69c982f259e612ddd87d",
+     "clean": false,
+     "command": "node verification/axisymmetric/main.ts rows --set jan --only jat-0p4,jat-0p2,jat-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-prism"
+    },
+    "msPerSolve": 62.93281843575419,
+    "fieldSha256": "58272be9a17ea75ac8ccd03efa07009c91bc92186115b03f3e654961856047ce",
+    "eventsSha256": "4bb7147f12716f77afc912a84f1f067c9d887ba93e80c9b889eecb90274b2d34",
+    "filesOnDiskMatch": true,
+    "cornerCells": {
+     "solves": 179,
+     "kink": {
+      "meanOver4to8": 10.84281765864607,
+      "at4s": 9,
+      "at8s": 13,
+      "largest": 13,
+      "sum": 1493
+     },
+     "concave": {
+      "meanOver4to8": 5.488523379540153,
+      "at4s": 3,
+      "at8s": 9,
+      "largest": 9,
+      "sum": 579
+     },
+     "corner": {
+      "meanOver4to8": 16.331341038186224,
+      "at4s": 12,
+      "at8s": 22,
+      "largest": 22,
+      "sum": 2072
+     },
+     "boundary": {
+      "meanOver4to8": 57.600154219286786,
+      "at4s": 46,
+      "at8s": 70,
+      "largest": 70,
+      "sum": 8639
+     },
+     "facing": {
+      "meanOver4to8": 41.26881318110059,
+      "at4s": 34,
+      "at8s": 48,
+      "largest": 48,
+      "sum": 6567
+     },
+     "cornerShareOfBoundary4to8": 0.28352946723045147,
+     "solvesInWindow": 96,
+     "solvesInWindowWithCorner": 96
+    },
+    "published": {
+     "readout": {
+      "cells": 12,
+      "kink": 9,
+      "concave": 3,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 0.012223287997592078,
+       "mean": 0.05428420611785421,
+       "max": 0.14166382534937627
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0009433195397832386,
+       "mean": 0.001351305182458091,
+       "max": 0.0021259640089528664
+      }
+     },
+     "final": {
+      "cells": 22,
+      "kink": 13,
+      "concave": 9,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 2,
+      "cornerAlphaHK": {
+       "min": 0.002283370995596055,
+       "mean": 0.041758530731912775,
+       "max": 0.12669469984359227
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0006831138134536166,
+       "mean": 0.0011367168628023843,
+       "max": 0.002011044726431269
+      }
+     }
+    },
+    "concurrency": {
+     "mean": 8,
+     "min": 8,
+     "max": 8
+    }
+   },
+   "0p1": {
+    "id": "jat-0p1",
+    "source": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-prism",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 359,
+      "L": 0.000006162978548111073,
+      "R0": 0.000002490018432159811,
+      "D": 0.0000017758816186788938,
+      "H0": 0.000004387096929432179,
+      "V": 2.0283131550850254e-16,
+      "Rmax": 0.000002699739841764979,
+      "oneCellRimCells": 42,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 61,
+       "first": 19,
+       "last": 19,
+       "width": 1,
+       "outerCell": [
+        19,
+        61
+       ],
+       "surface": 0.0019003850343119644
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000027,
+       "outerEdgeZM": 0.0000062,
+       "marginRM": 0.0000036999999999999997,
+       "marginZM": 0.000004199999999999999,
+       "marginRCells": 37,
+       "marginZCells": 42
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": 0
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 777,
+      "L": 0.000008368109739489983,
+      "R0": 0.0000028823403747621654,
+      "D": 0.00000397072861166555,
+      "H0": 0.0000043973811278244335,
+      "V": 3.3458254609857775e-16,
+      "Rmax": 0.000003233146701575622,
+      "oneCellRimCells": 65,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 83,
+       "first": 19,
+       "last": 19,
+       "width": 1,
+       "outerCell": [
+        19,
+        83
+       ],
+       "surface": 0.0018625246041805378
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000032999999999999997,
+       "outerEdgeZM": 0.0000084,
+       "marginRM": 0.0000031,
+       "marginZM": 0.0000019999999999999995,
+       "marginRCells": 31,
+       "marginZCells": 20
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -2.942604198700109e-15
+     }
+    },
+    "solves": 778,
+    "completions": 777,
+    "newtonSteps": {
+     "total": 2599,
+     "largestPerSolve": 6
+    },
+    "innerIterations": 254304,
+    "restarts": 9,
+    "largest": {
+     "outerMeasure": 9.978281467871747e-12,
+     "balance": 4.0964383031053456e-10,
+     "uptakeErrorBound": 3.965040068620614e-9
+    },
+    "ledgerImbalanceOverStart": -2.942604198700109e-15,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 419,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 1,
+     "surfaceMean": 0.0018823978979989112,
+     "surfaceMin": 0.001854441990614091,
+     "surfaceMax": 0.0019010336901169754,
+     "widthMeanM": 1e-7,
+     "meanG": null
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 1.1713483967586279e-12
+    },
+    "run": {
+     "wallSeconds": 122.0223913,
+     "growthSeconds": 121.869112,
+     "peakResidentKiB": 216664,
+     "startedAt": "2026-12-05T18:02:10.791Z",
+     "finishedAt": "2026-12-05T18:04:12.901Z",
+     "commit": "7ce17b9048c052f8366a69c982f259e612ddd87d",
+     "clean": false,
+     "command": "node verification/axisymmetric/main.ts rows --set jan --only jat-0p4,jat-0p2,jat-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/corner-prism"
+    },
+    "msPerSolve": 156.84111992287916,
+    "fieldSha256": "e7b3076d88ae8422328748f422f0a66dd0ee603aaa29e412091e36c3aa04ea18",
+    "eventsSha256": "21922b36d688c85b2b597598c3b530a1e090e86846cbfe8d45347f7eec629079",
+    "filesOnDiskMatch": true,
+    "cornerCells": {
+     "solves": 778,
+     "kink": {
+      "meanOver4to8": 23.574057444717365,
+      "at4s": 18,
+      "at8s": 28,
+      "largest": 28,
+      "sum": 14319
+     },
+     "concave": {
+      "meanOver4to8": 43.578811628945154,
+      "at4s": 31,
+      "at8s": 54,
+      "largest": 54,
+      "sum": 22002
+     },
+     "corner": {
+      "meanOver4to8": 67.15286907366252,
+      "at4s": 49,
+      "at8s": 82,
+      "largest": 82,
+      "sum": 36321
+     },
+     "boundary": {
+      "meanOver4to8": 163.9907007739986,
+      "at4s": 129,
+      "at8s": 196,
+      "largest": 196,
+      "sum": 100439
+     },
+     "facing": {
+      "meanOver4to8": 96.83783170033622,
+      "at4s": 80,
+      "at8s": 114,
+      "largest": 114,
+      "sum": 64118
+     },
+     "cornerShareOfBoundary4to8": 0.40949193312008747,
+     "solvesInWindow": 419,
+     "solvesInWindowWithCorner": 419
+    },
+    "published": {
+     "readout": {
+      "cells": 49,
+      "kink": 18,
+      "concave": 31,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 23,
+      "cornerAlphaHK": {
+       "min": 0.0045072230987383225,
+       "mean": 0.02597692098993695,
+       "max": 0.14825976205276523
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0007691061157246603,
+       "mean": 0.001011586475344664,
+       "max": 0.0021766509130086557
+      }
+     },
+     "final": {
+      "cells": 82,
+      "kink": 28,
+      "concave": 54,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 41,
+      "cornerAlphaHK": {
+       "min": 0.0005561283303962643,
+       "mean": 0.0226595006501734,
+       "max": 0.14161201868251366
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0005543747834156135,
+       "mean": 0.0008323627230058553,
+       "max": 0.0021255661859843965
+      }
+     }
+    },
+    "concurrency": {
+     "mean": 8,
+     "min": 8,
+     "max": 8
+    }
+   }
+  },
+  "at": {
+   "0p4": {
+    "id": "jat-0p4",
+    "source": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/load-ref/jat",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 19,
+      "L": 0.00000515275364484448,
+      "R0": 0.0000024671136462254952,
+      "D": 6.552576317704947e-7,
+      "H0": 0.000004497496013073985,
+      "V": 1.9789712944754963e-16,
+      "Rmax": 0.0000026290545294169097,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 12,
+       "first": 3,
+       "last": 5,
+       "width": 3,
+       "outerCell": [
+        5,
+        12
+       ],
+       "surface": 0.001270167146312853
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000028,
+       "outerEdgeZM": 0.000005199999999999999,
+       "marginRM": 0.0000036,
+       "marginZM": 0.000005199999999999999,
+       "marginRCells": 9,
+       "marginZCells": 13
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -4.9043403311668425e-16
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 42,
+      "L": 0.0000059764784592814404,
+      "R0": 0.0000028525012276867355,
+      "D": 0.0000013552385592442131,
+      "H0": 0.000004621239900037227,
+      "V": 3.188620483587036e-16,
+      "Rmax": 0.000003088370000806085,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 14,
+       "first": 3,
+       "last": 6,
+       "width": 4,
+       "outerCell": [
+        6,
+        14
+       ],
+       "surface": 0.0012047062141164145
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000032,
+       "outerEdgeZM": 0.000006,
+       "marginRM": 0.0000032,
+       "marginZM": 0.0000043999999999999985,
+       "marginRCells": 8,
+       "marginZCells": 11
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -9.808680662333685e-16
+     }
+    },
+    "solves": 43,
+    "completions": 42,
+    "newtonSteps": {
+     "total": 168,
+     "largestPerSolve": 5
+    },
+    "innerIterations": 8980,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 9.44938144526097e-12,
+     "balance": 4.791260495654908e-10,
+     "uptakeErrorBound": 8.685563862375851e-9
+    },
+    "ledgerImbalanceOverStart": -9.808680662333685e-16,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 24,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 2.468053786063464,
+     "surfaceMean": 0.001164317023428309,
+     "surfaceMin": 0.0010533750482438129,
+     "surfaceMax": 0.0012724802867473048,
+     "widthMeanM": 9.872215144253856e-7,
+     "meanG": null
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 5.020541376949453e-12
+    },
+    "run": {
+     "wallSeconds": 1.4584188,
+     "growthSeconds": 1.2567415000000002,
+     "peakResidentKiB": 155700,
+     "startedAt": "2026-12-05T18:01:57.675Z",
+     "finishedAt": "2026-12-05T18:01:59.399Z",
+     "commit": "7ce17b9048c052f8366a69c982f259e612ddd87d",
+     "clean": false,
+     "command": "node verification/axisymmetric/main.ts rows --set jan --only jat-0p4,jat-0p2,jat-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/load-ref/jat"
+    },
+    "msPerSolve": 33.91671627906977,
+    "fieldSha256": "d66fe23216ad748938d9361c2f1fc3b1c1aa3a87b67fec6b1f83994f1bbaa1c2",
+    "eventsSha256": "1c21e7d9521525ebc5687cdcafbede9b524212b99617bb7b9f8b06ecee4a861d",
+    "filesOnDiskMatch": true,
+    "cornerCells": {
+     "solves": 43,
+     "kink": {
+      "meanOver4to8": 3.5266622114186585,
+      "at4s": 1,
+      "at8s": 3,
+      "largest": 6,
+      "sum": 146
+     },
+     "concave": {
+      "meanOver4to8": 0,
+      "at4s": 0,
+      "at8s": 0,
+      "largest": 0,
+      "sum": 0
+     },
+     "corner": {
+      "meanOver4to8": 3.5266622114186585,
+      "at4s": 1,
+      "at8s": 3,
+      "largest": 6,
+      "sum": 146
+     },
+     "boundary": {
+      "meanOver4to8": 19.492319473403,
+      "at4s": 18,
+      "at8s": 21,
+      "largest": 22,
+      "sum": 785
+     },
+     "facing": {
+      "meanOver4to8": 15.965657261984338,
+      "at4s": 17,
+      "at8s": 18,
+      "largest": 20,
+      "sum": 639
+     },
+     "cornerShareOfBoundary4to8": 0.18092573417087382,
+     "solvesInWindow": 24,
+     "solvesInWindowWithCorner": 24
+    },
+    "published": {
+     "readout": {
+      "cells": 1,
+      "kink": 1,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 1,
+       "mean": 1,
+       "max": 1
+      },
+      "cornerSurfaceValue": {
+       "min": 0.00024316086564787028,
+       "mean": 0.00024316086564787028,
+       "max": 0.00024316086564787028
+      }
+     },
+     "final": {
+      "cells": 3,
+      "kink": 3,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 1,
+       "mean": 1,
+       "max": 1
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0000321127614408081,
+       "mean": 0.00011949462051086209,
+       "max": 0.00022109252685784483
+      }
+     }
+    }
+   },
+   "0p2": {
+    "id": "jat-0p2",
+    "source": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/load-ref/jat",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 90,
+      "L": 0.000005253065206018075,
+      "R0": 0.000002474286191503782,
+      "D": 8.401063959400213e-7,
+      "H0": 0.0000044129588100780535,
+      "V": 2.020307661663651e-16,
+      "Rmax": 0.0000026151681732947425,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 26,
+       "first": 9,
+       "last": 11,
+       "width": 3,
+       "outerCell": [
+        11,
+        26
+       ],
+       "surface": 0.0013310529075873329
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000028,
+       "outerEdgeZM": 0.0000054,
+       "marginRM": 0.0000036,
+       "marginZM": 0.000004999999999999999,
+       "marginRCells": 18,
+       "marginZCells": 25
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -4.9043403311668425e-16
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 191,
+      "L": 0.000006274946610608067,
+      "R0": 0.0000028495112965744775,
+      "D": 0.0000018070886757631662,
+      "H0": 0.000004467857934844901,
+      "V": 3.3005565637962634e-16,
+      "Rmax": 0.0000030864429902559235,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 31,
+       "first": 11,
+       "last": 13,
+       "width": 3,
+       "outerCell": [
+        13,
+        31
+       ],
+       "surface": 0.0011515886939454372
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000032,
+       "outerEdgeZM": 0.0000064,
+       "marginRM": 0.0000032,
+       "marginZM": 0.000003999999999999999,
+       "marginRCells": 16,
+       "marginZCells": 20
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -4.904340331166843e-15
+     }
+    },
+    "solves": 192,
+    "completions": 191,
+    "newtonSteps": {
+     "total": 739,
+     "largestPerSolve": 6
+    },
+    "innerIterations": 51498,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 9.649370819959394e-12,
+     "balance": 2.905673198433785e-10,
+     "uptakeErrorBound": 3.6059146250217783e-9
+    },
+    "ledgerImbalanceOverStart": -4.904340331166843e-15,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 102,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 3.152920812300513,
+     "surfaceMean": 0.0012651161492275322,
+     "surfaceMin": 0.0011515886939454372,
+     "surfaceMax": 0.0013938381813459262,
+     "widthMeanM": 6.305841624601026e-7,
+     "meanG": null
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 5.892428357436547e-12
+    },
+    "run": {
+     "wallSeconds": 12.5006001,
+     "growthSeconds": 12.395042100000001,
+     "peakResidentKiB": 184648,
+     "startedAt": "2026-12-05T18:01:59.422Z",
+     "finishedAt": "2026-12-05T18:02:12.067Z",
+     "commit": "7ce17b9048c052f8366a69c982f259e612ddd87d",
+     "clean": false,
+     "command": "node verification/axisymmetric/main.ts rows --set jan --only jat-0p4,jat-0p2,jat-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/load-ref/jat"
+    },
+    "msPerSolve": 65.1072921875,
+    "fieldSha256": "ddcc105f05a9f5006d2384c0ef082e7ac11b816cf3b1c2b6d207538f74922023",
+    "eventsSha256": "a1513c13a141c223489c7463256a7f989bb49f8648b4702e611ce1f5c4628a46",
+    "filesOnDiskMatch": true,
+    "cornerCells": {
+     "solves": 192,
+     "kink": {
+      "meanOver4to8": 7.311689931127272,
+      "at4s": 6,
+      "at8s": 9,
+      "largest": 10,
+      "sum": 1122
+     },
+     "concave": {
+      "meanOver4to8": 0,
+      "at4s": 0,
+      "at8s": 0,
+      "largest": 0,
+      "sum": 0
+     },
+     "corner": {
+      "meanOver4to8": 7.311689931127272,
+      "at4s": 6,
+      "at8s": 9,
+      "largest": 10,
+      "sum": 1122
+     },
+     "boundary": {
+      "meanOver4to8": 42.242920291116256,
+      "at4s": 38,
+      "at8s": 47,
+      "largest": 47,
+      "sum": 7426
+     },
+     "facing": {
+      "meanOver4to8": 34.93123035998901,
+      "at4s": 32,
+      "at8s": 38,
+      "largest": 38,
+      "sum": 6304
+     },
+     "cornerShareOfBoundary4to8": 0.17308675349002636,
+     "solvesInWindow": 102,
+     "solvesInWindowWithCorner": 102
+    },
+    "published": {
+     "readout": {
+      "cells": 6,
+      "kink": 6,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 1,
+       "mean": 1,
+       "max": 1
+      },
+      "cornerSurfaceValue": {
+       "min": 0.0001866531460237516,
+       "mean": 0.00041203229039446406,
+       "max": 0.0007372272630893762
+      }
+     },
+     "final": {
+      "cells": 9,
+      "kink": 9,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 1,
+       "mean": 1,
+       "max": 1
+      },
+      "cornerSurfaceValue": {
+       "min": 0.00005282913232207075,
+       "mean": 0.00028398212227950847,
+       "max": 0.0007928144561876888
+      }
+     }
+    }
+   },
+   "0p1": {
+    "id": "jat-0p1",
+    "source": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/load-ref/jat",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 383,
+      "L": 0.0000054460775517079415,
+      "R0": 0.0000024733086029632465,
+      "D": 0.0000010559796362097744,
+      "H0": 0.000004390097915498167,
+      "V": 2.0489092234229896e-16,
+      "Rmax": 0.0000026154642135344857,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 54,
+       "first": 22,
+       "last": 24,
+       "width": 3,
+       "outerCell": [
+        24,
+        54
+       ],
+       "surface": 0.0013994148073492119
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000027,
+       "outerEdgeZM": 0.0000055,
+       "marginRM": 0.0000036999999999999997,
+       "marginZM": 0.000004899999999999999,
+       "marginRCells": 37,
+       "marginZCells": 49
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -4.904340331166848e-16
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 797,
+      "L": 0.0000066903513141636185,
+      "R0": 0.0000028397748854315457,
+      "D": 0.000002257650927920004,
+      "H0": 0.0000044327003862436146,
+      "V": 3.3829511568105856e-16,
+      "Rmax": 0.000003110732668896615,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 66,
+       "first": 26,
+       "last": 29,
+       "width": 4,
+       "outerCell": [
+        29,
+        66
+       ],
+       "surface": 0.0013114943923896937
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000032,
+       "outerEdgeZM": 0.000006699999999999999,
+       "marginRM": 0.0000032,
+       "marginZM": 0.0000036999999999999993,
+       "marginRCells": 32,
+       "marginZCells": 37
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -1.1770416794800435e-14
+     }
+    },
+    "solves": 798,
+    "completions": 797,
+    "newtonSteps": {
+     "total": 2977,
+     "largestPerSolve": 6
+    },
+    "innerIterations": 277047,
+    "restarts": 8,
+    "largest": {
+     "outerMeasure": 9.899115294172636e-12,
+     "balance": 9.86370167588528e-10,
+     "uptakeErrorBound": 1.0210949698022137e-8
+    },
+    "ledgerImbalanceOverStart": -1.1770416794800435e-14,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 415,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 3.4359039060820793,
+     "surfaceMean": 0.0014059510056678092,
+     "surfaceMin": 0.001232719827842292,
+     "surfaceMax": 0.0015373384039011535,
+     "widthMeanM": 3.4359039060820794e-7,
+     "meanG": null
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 1.1713483967586279e-12
+    },
+    "run": {
+     "wallSeconds": 131.8786888,
+     "growthSeconds": 131.73473890000002,
+     "peakResidentKiB": 204812,
+     "startedAt": "2026-12-05T18:02:12.145Z",
+     "finishedAt": "2026-12-05T18:04:24.128Z",
+     "commit": "7ce17b9048c052f8366a69c982f259e612ddd87d",
+     "clean": false,
+     "command": "node verification/axisymmetric/main.ts rows --set jan --only jat-0p4,jat-0p2,jat-0p1 --out C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/corner/probe/load-ref/jat"
+    },
+    "msPerSolve": 165.2615147869674,
+    "fieldSha256": "e79359baea69101c9eddb422b6cb7e4fa48666359a9e218ded626d57d2bc1b72",
+    "eventsSha256": "3f4cd377811930f58edf76c8dded1cd1bf3fffbf43fff5f89ea59f930dcd07c8",
+    "filesOnDiskMatch": true,
+    "cornerCells": {
+     "solves": 798,
+     "kink": {
+      "meanOver4to8": 15.91758304271721,
+      "at4s": 13,
+      "at8s": 21,
+      "largest": 21,
+      "sum": 9420
+     },
+     "concave": {
+      "meanOver4to8": 0,
+      "at4s": 0,
+      "at8s": 0,
+      "largest": 0,
+      "sum": 0
+     },
+     "corner": {
+      "meanOver4to8": 15.91758304271721,
+      "at4s": 13,
+      "at8s": 21,
+      "largest": 21,
+      "sum": 9420
+     },
+     "boundary": {
+      "meanOver4to8": 91.00342202772474,
+      "at4s": 80,
+      "at8s": 101,
+      "largest": 101,
+      "sum": 64593
+     },
+     "facing": {
+      "meanOver4to8": 75.08583898500757,
+      "at4s": 67,
+      "at8s": 80,
+      "largest": 82,
+      "sum": 55173
+     },
+     "cornerShareOfBoundary4to8": 0.17491191746468415,
+     "solvesInWindow": 415,
+     "solvesInWindowWithCorner": 415
+    },
+    "published": {
+     "readout": {
+      "cells": 13,
+      "kink": 13,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 1,
+       "mean": 1,
+       "max": 1
+      },
+      "cornerSurfaceValue": {
+       "min": 0.00015468607838959157,
+       "mean": 0.0004359717348134485,
+       "max": 0.0010718191532088728
+      }
+     },
+     "final": {
+      "cells": 21,
+      "kink": 21,
+      "concave": 0,
+      "classMismatch": 0,
+      "cornerLawMismatch": 0,
+      "facingLawMismatch": 0,
+      "facingFNotOne": 0,
+      "cornerFNotWindow": 0,
+      "cornerFEqualsOne": 0,
+      "cornerAlphaHK": {
+       "min": 1,
+       "mean": 1,
+       "max": 1
+      },
+      "cornerSurfaceValue": {
+       "min": 0.000043717197567836685,
+       "mean": 0.00030242050821993854,
+       "max": 0.0009950386948744177
+      }
+     }
+    }
+   }
+  },
+  "uf": {
+   "0p4": {
+    "id": "v4u-0p4",
+    "source": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432/evidence/phase10-axisymmetric-jan/rows",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 18,
+      "L": 0.000004929860859234652,
+      "R0": 0.000002557561038041025,
+      "D": 3.8439334607323053e-7,
+      "H0": 0.000004545467513161422,
+      "V": 2.069994271405991e-16,
+      "Rmax": 0.0000028876765198751125,
+      "oneCellRimCells": 1,
+      "oneCellPlateCells": 1,
+      "rimTop": {
+       "line": 12,
+       "first": 4,
+       "last": 4,
+       "width": 1,
+       "outerCell": [
+        4,
+        12
+       ],
+       "surface": 0.0011855562511867948
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000032,
+       "outerEdgeZM": 0.000005199999999999999,
+       "marginRM": 0.0000032,
+       "marginZM": 0.000005199999999999999,
+       "marginRCells": 8,
+       "marginZCells": 13
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -4.9043403311668425e-16
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 45,
+      "L": 0.000005664959356678797,
+      "R0": 0.0000030079714272856873,
+      "D": 8.359105290204214e-7,
+      "H0": 0.000004829048827658376,
+      "V": 3.387651235211867e-16,
+      "Rmax": 0.0000036304425756094186,
+      "oneCellRimCells": 1,
+      "oneCellPlateCells": 1,
+      "rimTop": {
+       "line": 14,
+       "first": 4,
+       "last": 4,
+       "width": 1,
+       "outerCell": [
+        4,
+        14
+       ],
+       "surface": 0.0010575081592903923
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.000004,
+       "outerEdgeZM": 0.000006,
+       "marginRM": 0.0000024,
+       "marginZM": 0.0000043999999999999985,
+       "marginRCells": 6,
+       "marginZCells": 11
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -4.9043403311668425e-16
+     }
+    },
+    "solves": 46,
+    "completions": 45,
+    "newtonSteps": {
+     "total": 182,
+     "largestPerSolve": 5
+    },
+    "innerIterations": 9921,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 5.430851118802087e-12,
+     "balance": 2.4186528008194183e-10,
+     "uptakeErrorBound": 3.851615735312837e-9
+    },
+    "ledgerImbalanceOverStart": -4.9043403311668425e-16,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 28,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 2.1509150619203763,
+     "surfaceMean": 0.0011341367022116753,
+     "surfaceMin": 0.0010428632068598762,
+     "surfaceMax": 0.0012543764782075504
+    },
+    "startCheck": null,
+    "run": {
+     "wallSeconds": 1.4506885000000185,
+     "growthSeconds": 1.3598297999999778,
+     "peakResidentKiB": 318716,
+     "startedAt": "2026-12-02T05:21:51.575Z",
+     "finishedAt": "2026-12-02T05:21:53.103Z",
+     "commit": "4096f4aad874151266999c3506ae467420756ea1",
+     "clean": true,
+     "command": "node verification/axisymmetric/main.ts rows --set v4 --only v4t-0p4,v4t-0p2,v4t-0p1,v4u-0p4,v4u-0p2,v4u-0p1,v4k-0p4,v4k-0p2,v4k-0p1 --out out/phase10-axisymmetric-jan/controls/f"
+    },
+    "msPerSolve": 31.53670652173953,
+    "fieldSha256": "1249f76e6d6d0a7c1ac9e999509c51ff9049cbbf290a8357e2887e32b38c8b09",
+    "eventsSha256": "5c1285ad6460f0e1c910c1326d8281ce44940c0f48ec2eefe63407ac086be963",
+    "filesOnDiskMatch": null
+   },
+   "0p2": {
+    "id": "v4u-0p2",
+    "source": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432/evidence/phase10-axisymmetric-jan/rows",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 90,
+      "L": 0.000004961953211058135,
+      "R0": 0.000002561601059509726,
+      "D": 4.6061326960903706e-7,
+      "H0": 0.000004501339941449098,
+      "V": 2.1169034654226422e-16,
+      "Rmax": 0.0000029784612271904994,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 24,
+       "first": 8,
+       "last": 11,
+       "width": 4,
+       "outerCell": [
+        11,
+        24
+       ],
+       "surface": 0.0012353822206791485
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.000003,
+       "outerEdgeZM": 0.0000049999999999999996,
+       "marginRM": 0.0000033999999999999996,
+       "marginZM": 0.000005399999999999999,
+       "marginRCells": 17,
+       "marginZCells": 27
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -1.2260850827917108e-15
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 201,
+      "L": 0.000005680551410186528,
+      "R0": 0.0000030038822450096765,
+      "D": 9.006030830753933e-7,
+      "H0": 0.000004779948327111134,
+      "V": 3.503702686566773e-16,
+      "Rmax": 0.000003763281380571856,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 28,
+       "first": 9,
+       "last": 11,
+       "width": 3,
+       "outerCell": [
+        11,
+        28
+       ],
+       "surface": 0.0010498654387232796
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000038,
+       "outerEdgeZM": 0.0000057999999999999995,
+       "marginRM": 0.0000025999999999999997,
+       "marginZM": 0.000004599999999999999,
+       "marginRCells": 13,
+       "marginZCells": 23
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -3.923472264933474e-15
+     }
+    },
+    "solves": 202,
+    "completions": 201,
+    "newtonSteps": {
+     "total": 778,
+     "largestPerSolve": 5
+    },
+    "innerIterations": 51920,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 9.964161062308722e-12,
+     "balance": 1.9929487322076552e-10,
+     "uptakeErrorBound": 5.670963027604773e-9
+    },
+    "ledgerImbalanceOverStart": -3.923472264933474e-15,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 112,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 3.099071748128844,
+     "surfaceMean": 0.0011180764913632437,
+     "surfaceMin": 0.001009251731176947,
+     "surfaceMax": 0.0012353822206791485
+    },
+    "startCheck": null,
+    "run": {
+     "wallSeconds": 12.273048899999994,
+     "growthSeconds": 12.179483100000013,
+     "peakResidentKiB": 318716,
+     "startedAt": "2026-12-02T05:21:53.109Z",
+     "finishedAt": "2026-12-02T05:22:05.458Z",
+     "commit": "4096f4aad874151266999c3506ae467420756ea1",
+     "clean": true,
+     "command": "node verification/axisymmetric/main.ts rows --set v4 --only v4t-0p4,v4t-0p2,v4t-0p1,v4u-0p4,v4u-0p2,v4u-0p1,v4k-0p4,v4k-0p2,v4k-0p1 --out out/phase10-axisymmetric-jan/controls/f"
+    },
+    "msPerSolve": 60.75766782178215,
+    "fieldSha256": "d19fbc56655e43ed2126571cac4a4d739dc60a994961048939c0b6cae227f9e7",
+    "eventsSha256": "03327fa1a561fa6d84dd2e9d78a52536cd68cabc984c4be0f9bffcbab7aac2be",
+    "filesOnDiskMatch": null
+   },
+   "0p1": {
+    "id": "v4u-0p1",
+    "source": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432/evidence/phase10-axisymmetric-jan/rows",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 405,
+      "L": 0.000004976652014168846,
+      "R0": 0.000002561294508164692,
+      "D": 4.95814849040968e-7,
+      "H0": 0.000004480837165127878,
+      "V": 2.1446150216667786e-16,
+      "Rmax": 0.000003030438420067686,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 49,
+       "first": 18,
+       "last": 23,
+       "width": 6,
+       "outerCell": [
+        23,
+        49
+       ],
+       "surface": 0.0011734671564557243
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000031,
+       "outerEdgeZM": 0.0000049999999999999996,
+       "marginRM": 0.0000032999999999999997,
+       "marginZM": 0.000005399999999999999,
+       "marginRCells": 33,
+       "marginZCells": 54
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -3.1878212152584513e-15
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 846,
+      "L": 0.00000569354456370605,
+      "R0": 0.0000029999276093859704,
+      "D": 9.440567452830573e-7,
+      "H0": 0.000004749487818422993,
+      "V": 3.572365295825743e-16,
+      "Rmax": 0.000003857822766433029,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 56,
+       "first": 19,
+       "last": 26,
+       "width": 8,
+       "outerCell": [
+        26,
+        56
+       ],
+       "surface": 0.0010296143492758178
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000039,
+       "outerEdgeZM": 0.0000057,
+       "marginRM": 0.0000024999999999999998,
+       "marginZM": 0.000004699999999999999,
+       "marginRCells": 25,
+       "marginZCells": 47
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -1.4713020993500544e-15
+     }
+    },
+    "solves": 847,
+    "completions": 846,
+    "newtonSteps": {
+     "total": 2765,
+     "largestPerSolve": 5
+    },
+    "innerIterations": 267716,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 9.84265023374257e-12,
+     "balance": 4.237536813977361e-10,
+     "uptakeErrorBound": 5.906375511406524e-9
+    },
+    "ledgerImbalanceOverStart": -1.4713020993500544e-15,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 442,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 4.851433026651295,
+     "surfaceMean": 0.0010860484702244879,
+     "surfaceMin": 0.000991332055494967,
+     "surfaceMax": 0.0012245235955629893
+    },
+    "startCheck": null,
+    "run": {
+     "wallSeconds": 126.6400773,
+     "growthSeconds": 126.5018552,
+     "peakResidentKiB": 318716,
+     "startedAt": "2026-12-02T05:22:05.488Z",
+     "finishedAt": "2026-12-02T05:24:12.203Z",
+     "commit": "4096f4aad874151266999c3506ae467420756ea1",
+     "clean": true,
+     "command": "node verification/axisymmetric/main.ts rows --set v4 --only v4t-0p4,v4t-0p2,v4t-0p1,v4u-0p4,v4u-0p2,v4u-0p1,v4k-0p4,v4k-0p2,v4k-0p1 --out out/phase10-axisymmetric-jan/controls/f"
+    },
+    "msPerSolve": 149.51602987012987,
+    "fieldSha256": "19f4a058c93eb930c7ea7fb223a3d1e61469a12f0290451c69ea3f834faf0ecc",
+    "eventsSha256": "a0bc7b3f7a7d0b186d77e9d221274838faebbf093bacc0740c97b99f835296eb",
+    "filesOnDiskMatch": null
+   }
+  },
+  "tt": {
+   "0p4": {
+    "id": "v4t-0p4",
+    "source": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432/evidence/phase10-axisymmetric-jan/rows",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 19,
+      "L": 0.0000051316083933343235,
+      "R0": 0.0000025099830335485617,
+      "D": 5.164606996481673e-7,
+      "H0": 0.000004615147693686156,
+      "V": 1.99061539773824e-16,
+      "Rmax": 0.000002611876221154012,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 12,
+       "first": 3,
+       "last": 5,
+       "width": 3,
+       "outerCell": [
+        5,
+        12
+       ],
+       "surface": 0.0012678689626784447
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000028,
+       "outerEdgeZM": 0.000005199999999999999,
+       "marginRM": 0.0000036,
+       "marginZM": 0.000005199999999999999,
+       "marginRCells": 9,
+       "marginZCells": 13
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -7.356510496750263e-16
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 43,
+      "L": 0.0000059435950757330225,
+      "R0": 0.000002951378230607899,
+      "D": 0.00000102355641290628,
+      "H0": 0.0000049200386628267425,
+      "V": 3.209200275806453e-16,
+      "Rmax": 0.0000030593017482120565,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 14,
+       "first": 3,
+       "last": 6,
+       "width": 4,
+       "outerCell": [
+        6,
+        14
+       ],
+       "surface": 0.0012046146087517917
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000032,
+       "outerEdgeZM": 0.000006,
+       "marginRM": 0.0000032,
+       "marginZM": 0.0000043999999999999985,
+       "marginRCells": 8,
+       "marginZCells": 11
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -1.4713020993500527e-15
+     }
+    },
+    "solves": 44,
+    "completions": 43,
+    "newtonSteps": {
+     "total": 166,
+     "largestPerSolve": 5
+    },
+    "innerIterations": 9036,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 4.116357200550562e-12,
+     "balance": 2.902699958455576e-10,
+     "uptakeErrorBound": 2.852474023483358e-9
+    },
+    "ledgerImbalanceOverStart": -1.4713020993500527e-15,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 25,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 2.4216307409763735,
+     "surfaceMean": 0.0011570984989659845,
+     "surfaceMin": 0.0010414150582840117,
+     "surfaceMax": 0.001268200436812917
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 5.020541376949453e-12
+    },
+    "run": {
+     "wallSeconds": 1.6228659,
+     "growthSeconds": 1.1805217000000001,
+     "peakResidentKiB": 172528,
+     "startedAt": "2026-12-02T05:19:05.030Z",
+     "finishedAt": "2026-12-02T05:19:06.731Z",
+     "commit": "4096f4aad874151266999c3506ae467420756ea1",
+     "clean": true,
+     "command": "node verification/axisymmetric/main.ts rows --set v4 --only v4t-0p4,v4t-0p2,v4t-0p1,v4u-0p4,v4u-0p2,v4u-0p1,v4k-0p4,v4k-0p2,v4k-0p1 --out out/phase10-axisymmetric-jan/controls/f"
+    },
+    "msPerSolve": 36.88331590909091,
+    "fieldSha256": "7a04a89d2bb45753022c4c139e0af4059b962e086ad63db7bfdaa4f39ac45a71",
+    "eventsSha256": "3d9f267f509a13010ab9b127a2e98bc0247a332103a2697bd764c0b79595ee02",
+    "filesOnDiskMatch": null
+   },
+   "0p2": {
+    "id": "v4t-0p2",
+    "source": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432/evidence/phase10-axisymmetric-jan/rows",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 83,
+      "L": 0.0000052185124900392366,
+      "R0": 0.000002523290633767478,
+      "D": 6.375578891025745e-7,
+      "H0": 0.000004580954600936662,
+      "V": 2.0329567694182267e-16,
+      "Rmax": 0.0000025969415820762104,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 26,
+       "first": 10,
+       "last": 11,
+       "width": 2,
+       "outerCell": [
+        11,
+        26
+       ],
+       "surface": 0.0014208957177933574
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000025999999999999997,
+       "outerEdgeZM": 0.0000054,
+       "marginRM": 0.0000038,
+       "marginZM": 0.000004999999999999999,
+       "marginRCells": 19,
+       "marginZCells": 25
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": 0
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 201,
+      "L": 0.000006223604948438646,
+      "R0": 0.000002993022855315694,
+      "D": 0.000001384573588558933,
+      "H0": 0.000004839031359879713,
+      "V": 3.3361762796188153e-16,
+      "Rmax": 0.0000030559787161162975,
+      "oneCellRimCells": 1,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 31,
+       "first": 13,
+       "last": 13,
+       "width": 1,
+       "outerCell": [
+        13,
+        31
+       ],
+       "surface": 0.0011113798701010659
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000032,
+       "outerEdgeZM": 0.0000064,
+       "marginRM": 0.0000032,
+       "marginZM": 0.000003999999999999999,
+       "marginRCells": 16,
+       "marginZCells": 20
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -3.43303823181679e-15
+     }
+    },
+    "solves": 202,
+    "completions": 201,
+    "newtonSteps": {
+     "total": 753,
+     "largestPerSolve": 6
+    },
+    "innerIterations": 52877,
+    "restarts": 0,
+    "largest": {
+     "outerMeasure": 2.8130474926070206e-12,
+     "balance": 2.600871400910756e-10,
+     "uptakeErrorBound": 2.7970174415274602e-9
+    },
+    "ledgerImbalanceOverStart": -3.43303823181679e-15,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 119,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 3.1075304039005034,
+     "surfaceMean": 0.001262579947790831,
+     "surfaceMin": 0.0010561781585277635,
+     "surfaceMax": 0.0014208957177933574
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 5.892428357436547e-12
+    },
+    "run": {
+     "wallSeconds": 13.7652581,
+     "growthSeconds": 12.419486,
+     "peakResidentKiB": 210448,
+     "startedAt": "2026-12-02T05:19:06.748Z",
+     "finishedAt": "2026-12-02T05:19:20.653Z",
+     "commit": "4096f4aad874151266999c3506ae467420756ea1",
+     "clean": true,
+     "command": "node verification/axisymmetric/main.ts rows --set v4 --only v4t-0p4,v4t-0p2,v4t-0p1,v4u-0p4,v4u-0p2,v4u-0p1,v4k-0p4,v4k-0p2,v4k-0p1 --out out/phase10-axisymmetric-jan/controls/f"
+    },
+    "msPerSolve": 68.14484207920792,
+    "fieldSha256": "08c777790fdd434618c725a1a3852430a2f2a37ce1a5477938c5cd2c04c6586e",
+    "eventsSha256": "d07a434e7f92117390c3f130c01681eb545ec120b9d0739f92217b8f99754329",
+    "filesOnDiskMatch": null
+   },
+   "0p1": {
+    "id": "v4t-0p1",
+    "source": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432/evidence/phase10-axisymmetric-jan/rows",
+    "status": "reached",
+    "failure": null,
+    "shape": {
+     "readout": {
+      "timeS": 4,
+      "eventIndex": 395,
+      "L": 0.000005388692811102602,
+      "R0": 0.0000025440262015994806,
+      "D": 8.447305492475813e-7,
+      "H0": 0.000004543962261855021,
+      "V": 2.0698106877550448e-16,
+      "Rmax": 0.0000025905897503797114,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 53,
+       "first": 21,
+       "last": 24,
+       "width": 4,
+       "outerCell": [
+        24,
+        53
+       ],
+       "surface": 0.0015420358132146935
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000025999999999999997,
+       "outerEdgeZM": 0.0000054,
+       "marginRM": 0.0000038,
+       "marginZM": 0.000004999999999999999,
+       "marginRCells": 38,
+       "marginZCells": 50
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -2.6973871821417664e-15
+     },
+     "final": {
+      "timeS": 8,
+      "eventIndex": 836,
+      "L": 0.000006587991875518454,
+      "R0": 0.000003016596225299059,
+      "D": 0.0000018461360481147013,
+      "H0": 0.000004741855827403753,
+      "V": 3.4331854261992943e-16,
+      "Rmax": 0.000003063682939752213,
+      "oneCellRimCells": 0,
+      "oneCellPlateCells": 0,
+      "rimTop": {
+       "line": 65,
+       "first": 25,
+       "last": 29,
+       "width": 5,
+       "outerCell": [
+        29,
+        65
+       ],
+       "surface": 0.0014578720247266485
+      },
+      "coreMargin": {
+       "outerEdgeRM": 0.0000031,
+       "outerEdgeZM": 0.0000065999999999999995,
+       "marginRM": 0.0000032999999999999997,
+       "marginZM": 0.000003799999999999999,
+       "marginRCells": 33,
+       "marginZCells": 38
+      },
+      "heldAtOne": 0,
+      "imbalanceOverStart": -8.827812596100327e-15
+     }
+    },
+    "solves": 837,
+    "completions": 836,
+    "newtonSteps": {
+     "total": 3072,
+     "largestPerSolve": 6
+    },
+    "innerIterations": 299339,
+    "restarts": 7,
+    "largest": {
+     "outerMeasure": 9.904052759111833e-12,
+     "balance": 9.912401172851408e-10,
+     "uptakeErrorBound": 1.2710306310090658e-8
+    },
+    "ledgerImbalanceOverStart": -8.827812596100327e-15,
+    "rimTopWindow": {
+     "fromS": 4,
+     "toS": 8,
+     "coveredS": 4,
+     "withoutRimTopS": 0,
+     "solves": 442,
+     "solvesWithoutRimTop": 0,
+     "widthMean": 3.29450056159138,
+     "surfaceMean": 0.0013745852546674523,
+     "surfaceMin": 0.0010259541495502831,
+     "surfaceMax": 0.001549344005427851
+    },
+    "startCheck": {
+     "fromZeroConverged": true,
+     "fromConstantArmConverged": true,
+     "uptakeRelativeDifference": 1.1713483967586279e-12
+    },
+    "run": {
+     "wallSeconds": 150.5463419,
+     "growthSeconds": 142.87896890000002,
+     "peakResidentKiB": 318716,
+     "startedAt": "2026-12-02T05:19:20.693Z",
+     "finishedAt": "2026-12-02T05:21:51.314Z",
+     "commit": "4096f4aad874151266999c3506ae467420756ea1",
+     "clean": true,
+     "command": "node verification/axisymmetric/main.ts rows --set v4 --only v4t-0p4,v4t-0p2,v4t-0p1,v4u-0p4,v4u-0p2,v4u-0p1,v4k-0p4,v4k-0p2,v4k-0p1 --out out/phase10-axisymmetric-jan/controls/f"
+    },
+    "msPerSolve": 179.86420776583034,
+    "fieldSha256": "b413b3b800955e3cc80695d64e00ef731fe195394764ace5777ef53019ae294a",
+    "eventsSha256": "4fb228725b56f249d0c0b99c12abc282818d672c7f9fecba798d33e137f49ce7",
+    "filesOnDiskMatch": null
+   }
+  }
+ },
+ "ladders": {
+  "cb": {
+   "4": {
+    "L": {
+     "values": [
+      0.000005220422366767622,
+      0.000005351482249504537,
+      0.000005492127563138481
+     ],
+     "pairs": [
+      0.024490389134533483,
+      0.02560853003085975
+     ],
+     "increments": [
+      1.310598827369147e-7,
+      1.4064531363394436e-7
+     ],
+     "order": -0.10183533617601703,
+     "orderNotComputed": null
+    },
+    "R0": {
+     "values": [
+      0.000002471309333479438,
+      0.0000024792553862767336,
+      0.0000024798905404033975
+     ],
+     "pairs": [
+      0.0032050158451924836,
+      0.00025612183937787563
+     ],
+     "increments": [
+      7.946052797295742e-9,
+      6.351541266639122e-10
+     ],
+     "order": 3.645059755169071,
+     "orderNotComputed": null
+    },
+    "D": {
+     "values": [
+      6.737319122921964e-7,
+      8.535147203056226e-7,
+      0.000001018183990856914
+     ],
+     "pairs": [
+      0.2106382042819957,
+      0.16172840275430383
+     ],
+     "increments": [
+      1.7978280801342617e-7,
+      1.646692705512914e-7
+     ],
+     "order": 0.1266837133460013,
+     "orderNotComputed": null
+    },
+    "V": {
+     "values": [
+      1.9708817484098013e-16,
+      2.014466247254096e-16,
+      2.041667777564892e-16
+     ],
+     "pairs": [
+      0.021635755329087427,
+      0.013323191270246532
+     ],
+     "increments": [
+      4.3584498844294554e-18,
+      2.7201530310796207e-18
+     ],
+     "order": 0.6801273035809817,
+     "orderNotComputed": null
+    },
+    "H0": {
+     "values": [
+      0.0000045466904544754255,
+      0.000004497967529198914,
+      0.000004473943572281567
+     ],
+     "pairs": [
+      -0.010832209205651824,
+      -0.005369749646863693
+     ],
+     "increments": [
+      -4.872292527651147e-8,
+      -2.4023956917347035e-8
+     ],
+     "order": 1.0201269610403343,
+     "orderNotComputed": null
+    },
+    "L-4um": {
+     "values": [
+      0.0000012204223667676222,
+      0.0000013514822495045369,
+      0.0000014921275631384812
+     ],
+     "pairs": [
+      0.09697491978526702,
+      0.09425823710280953
+     ],
+     "increments": [
+      1.310598827369147e-7,
+      1.4064531363394436e-7
+     ],
+     "order": -0.10183533617601703,
+     "orderNotComputed": null
+    },
+    "R0-2um": {
+     "values": [
+      4.713093334794379e-7,
+      4.792553862767337e-7,
+      4.798905404033976e-7
+     ],
+     "pairs": [
+      0.016579996855178792,
+      0.0013235395849436821
+     ],
+     "increments": [
+      7.946052797295742e-9,
+      6.351541266639122e-10
+     ],
+     "order": 3.645059755169071,
+     "orderNotComputed": null
+    },
+    "H0-4um": {
+     "values": [
+      5.466904544754257e-7,
+      4.979675291989142e-7,
+      4.739435722815672e-7
+     ],
+     "pairs": [
+      -0.09784357898775561,
+      -0.050689487783736706
+     ],
+     "increments": [
+      -4.872292527651147e-8,
+      -2.4023956917347035e-8
+     ],
+     "order": 1.0201269610403343,
+     "orderNotComputed": null
+    }
+   },
+   "8": {
+    "L": {
+     "values": [
+      0.000006192846708859117,
+      0.000006355310606318126,
+      0.0000067119989235695575
+     ],
+     "pairs": [
+      0.025563486589859987,
+      0.05314189130735717
+     ],
+     "increments": [
+      1.6246389745900836e-7,
+      3.5668831725143176e-7
+     ],
+     "order": -1.134544803718121,
+     "orderNotComputed": null
+    },
+    "R0": {
+     "values": [
+      0.0000028526701477837596,
+      0.0000028554569647218705,
+      0.0000028516399961875816
+     ],
+     "pairs": [
+      0.0009759618066533442,
+      -0.0013385169724761511
+     ],
+     "increments": [
+      2.7868169381108313e-9,
+      -3.816968534288905e-9
+     ],
+     "order": null,
+     "orderNotComputed": "the increments differ in sign"
+    },
+    "D": {
+     "values": [
+      0.0000014340212285478343,
+      0.0000016410590503487977,
+      0.0000020460623667749765
+     ],
+     "pairs": [
+      0.12616110417047985,
+      0.1979428012571039
+     ],
+     "increments": [
+      2.0703782180096342e-7,
+      4.050033164261788e-7
+     ],
+     "order": -0.9680393775071905,
+     "orderNotComputed": null
+    },
+    "V": {
+     "values": [
+      3.171347565298262e-16,
+      3.283367907646488e-16,
+      3.3603371498755284e-16
+     ],
+     "pairs": [
+      0.03411751150011152,
+      0.022905214208012257
+     ],
+     "increments": [
+      1.1202034234822615e-17,
+      7.696924222904036e-18
+     ],
+     "order": 0.5414067934720035,
+     "orderNotComputed": null
+    },
+    "H0": {
+     "values": [
+      0.000004758825480311283,
+      0.000004714251555969328,
+      0.000004665936556794581
+     ],
+     "pairs": [
+      -0.009455143369579888,
+      -0.010354834144581389
+     ],
+     "increments": [
+      -4.4573924341955064e-8,
+      -4.831499917474704e-8
+     ],
+     "order": -0.11627115364938274,
+     "orderNotComputed": null
+    },
+    "L-4um": {
+     "values": [
+      0.0000021928467088591176,
+      0.000002355310606318126,
+      0.0000027119989235695577
+     ],
+     "pairs": [
+      0.06897769535075272,
+      0.13152229307744537
+     ],
+     "increments": [
+      1.6246389745900836e-7,
+      3.5668831725143176e-7
+     ],
+     "order": -1.134544803718121,
+     "orderNotComputed": null
+    },
+    "R0-2um": {
+     "values": [
+      8.526701477837597e-7,
+      8.554569647218706e-7,
+      8.516399961875816e-7
+     ],
+     "pairs": [
+      0.003257693902833431,
+      -0.004481903798994642
+     ],
+     "increments": [
+      2.7868169381108313e-9,
+      -3.816968534288905e-9
+     ],
+     "order": null,
+     "orderNotComputed": "the increments differ in sign"
+    },
+    "H0-4um": {
+     "values": [
+      7.588254803112833e-7,
+      7.142515559693282e-7,
+      6.659365567945812e-7
+     ],
+     "pairs": [
+      -0.06240647845906713,
+      -0.07255195511011807
+     ],
+     "increments": [
+      -4.4573924341955064e-8,
+      -4.831499917474704e-8
+     ],
+     "order": -0.11627115364938274,
+     "orderNotComputed": null
+    }
+   }
+  },
+  "cp": {
+   "4": {
+    "L": {
+     "values": [
+      0.000005352533838329007,
+      0.000005736871845059555,
+      0.000006162978548111073
+     ],
+     "pairs": [
+      0.06699435112212414,
+      0.06913973490660902
+     ],
+     "increments": [
+      3.84338006730548e-7,
+      4.261067030515177e-7
+     ],
+     "order": -0.1488390967583789,
+     "orderNotComputed": null
+    },
+    "R0": {
+     "values": [
+      0.0000024829866906170504,
+      0.0000024897943205642887,
+      0.000002490018432159811
+     ],
+     "pairs": [
+      0.0027342137826450886,
+      0.00009000399058400045
+     ],
+     "increments": [
+      6.8076299472383425e-9,
+      2.2411159552209917e-10
+     ],
+     "order": 4.924863415515378,
+     "orderNotComputed": null
+    },
+    "D": {
+     "values": [
+      7.058093641569329e-7,
+      0.000001180679803750872,
+      0.0000017758816186788938
+     ],
+     "pairs": [
+      0.4022008660479624,
+      0.3351584974289006
+     ],
+     "increments": [
+      4.74870439593939e-7,
+      5.952018149280218e-7
+     ],
+     "order": -0.32584497353996617,
+     "orderNotComputed": null
+    },
+    "V": {
+     "values": [
+      1.957189827884519e-16,
+      1.9992180498995955e-16,
+      2.0283131550850254e-16
+     ],
+     "pairs": [
+      0.02102233021414904,
+      0.014344483795555873
+     ],
+     "increments": [
+      4.202822201507639e-18,
+      2.9095105185429953e-18
+     ],
+     "order": 0.5305819634499069,
+     "orderNotComputed": null
+    },
+    "H0": {
+     "values": [
+      0.000004646724474172074,
+      0.000004556192041308683,
+      0.000004387096929432179
+     ],
+     "pairs": [
+      -0.01987019687550027,
+      -0.0385437373726753
+     ],
+     "increments": [
+      -9.053243286339099e-8,
+      -1.6909511187650413e-7
+     ],
+     "order": -0.9013283262475593,
+     "orderNotComputed": null
+    },
+    "L-4um": {
+     "values": [
+      0.0000013525338383290074,
+      0.0000017368718450595554,
+      0.000002162978548111073
+     ],
+     "pairs": [
+      0.2212817300388501,
+      0.196999967208938
+     ],
+     "increments": [
+      3.84338006730548e-7,
+      4.261067030515177e-7
+     ],
+     "order": -0.1488390967583789,
+     "orderNotComputed": null
+    },
+    "R0-2um": {
+     "values": [
+      4.829866906170504e-7,
+      4.897943205642888e-7,
+      4.900184321598109e-7
+     ],
+     "pairs": [
+      0.01389895648319343,
+      0.0004573533990023647
+     ],
+     "increments": [
+      6.8076299472383425e-9,
+      2.2411159552209917e-10
+     ],
+     "order": 4.924863415515378,
+     "orderNotComputed": null
+    },
+    "H0-4um": {
+     "values": [
+      6.467244741720745e-7,
+      5.561920413086835e-7,
+      3.8709692943217934e-7
+     ],
+     "pairs": [
+      -0.16277189556753474,
+      -0.4368288638314558
+     ],
+     "increments": [
+      -9.053243286339099e-8,
+      -1.6909511187650413e-7
+     ],
+     "order": -0.9013283262475593,
+     "orderNotComputed": null
+    }
+   },
+   "8": {
+    "L": {
+     "values": [
+      0.000006674747917688023,
+      0.000007477539804530006,
+      0.000008368109739489983
+     ],
+     "pairs": [
+      0.10736042974397009,
+      0.10642426577621045
+     ],
+     "increments": [
+      8.027918868419835e-7,
+      8.905699349599772e-7
+     ],
+     "order": -0.14970287155114007,
+     "orderNotComputed": null
+    },
+    "R0": {
+     "values": [
+      0.000002886395423700083,
+      0.000002888744246765259,
+      0.0000028823403747621654
+     ],
+     "pairs": [
+      0.0008130948483259086,
+      -0.002221761197659351
+     ],
+     "increments": [
+      2.3488230651759393e-9,
+      -6.403872003093491e-9
+     ],
+     "order": null,
+     "orderNotComputed": "the increments differ in sign"
+    },
+    "D": {
+     "values": [
+      0.0000015796798993515554,
+      0.000002881824496941543,
+      0.00000397072861166555
+     ],
+     "pairs": [
+      0.4518472929118144,
+      0.27423282254166903
+     ],
+     "increments": [
+      0.0000013021445975899878,
+      0.0000010889041147240067
+     ],
+     "order": 0.25801274179589434,
+     "orderNotComputed": null
+    },
+    "V": {
+     "values": [
+      3.126162084808714e-16,
+      3.249467128483456e-16,
+      3.3458254609857775e-16
+     ],
+     "pairs": [
+      0.03794623512079928,
+      0.02879956938158146
+     ],
+     "increments": [
+      1.2330504367474171e-17,
+      9.635833250232167e-18
+     ],
+     "order": 0.3557504801900995,
+     "orderNotComputed": null
+    },
+    "H0": {
+     "values": [
+      0.000005095068018336467,
+      0.000004595715307588463,
+      0.0000043973811278244335
+     ],
+     "pairs": [
+      -0.108656145415159,
+      -0.04510279504977856
+     ],
+     "increments": [
+      -4.993527107480042e-7,
+      -1.983341797640295e-7
+     ],
+     "order": 1.3321258782231644,
+     "orderNotComputed": null
+    },
+    "L-4um": {
+     "values": [
+      0.000002674747917688023,
+      0.0000034775398045300064,
+      0.000004368109739489984
+     ],
+     "pairs": [
+      0.23085052421146385,
+      0.20387993619042163
+     ],
+     "increments": [
+      8.027918868419835e-7,
+      8.905699349599772e-7
+     ],
+     "order": -0.14970287155114007,
+     "orderNotComputed": null
+    },
+    "R0-2um": {
+     "values": [
+      8.86395423700083e-7,
+      8.88744246765259e-7,
+      8.823403747621655e-7
+     ],
+     "pairs": [
+      0.0026428560001652826,
+      -0.007257824968986206
+     ],
+     "increments": [
+      2.3488230651759393e-9,
+      -6.403872003093491e-9
+     ],
+     "order": null,
+     "orderNotComputed": "the increments differ in sign"
+    },
+    "H0-4um": {
+     "values": [
+      0.0000010950680183364675,
+      5.957153075884632e-7,
+      3.973811278244337e-7
+     ],
+     "pairs": [
+      -0.8382405225903159,
+      -0.4991031679080019
+     ],
+     "increments": [
+      -4.993527107480042e-7,
+      -1.983341797640295e-7
+     ],
+     "order": 1.3321258782231644,
+     "orderNotComputed": null
+    }
+   }
+  },
+  "at": {
+   "4": {
+    "L": {
+     "values": [
+      0.00000515275364484448,
+      0.000005253065206018075,
+      0.0000054460775517079415
+     ],
+     "pairs": [
+      0.019095814965075005,
+      0.0354406164541921
+     ],
+     "increments": [
+      1.0031156117359477e-7,
+      1.9301234568986671e-7
+     ],
+     "order": -0.9442052398914108,
+     "orderNotComputed": null
+    },
+    "R0": {
+     "values": [
+      0.0000024671136462254952,
+      0.000002474286191503782,
+      0.0000024733086029632465
+     ],
+     "pairs": [
+      0.002898834137665973,
+      -0.000395255383563619
+     ],
+     "increments": [
+      7.172545278286691e-9,
+      -9.775885405354367e-10
+     ],
+     "order": null,
+     "orderNotComputed": "the increments differ in sign"
+    },
+    "D": {
+     "values": [
+      6.552576317704947e-7,
+      8.401063959400213e-7,
+      0.0000010559796362097744
+     ],
+     "pairs": [
+      0.22003018315637696,
+      0.2044293591158505
+     ],
+     "increments": [
+      1.8484876416952664e-7,
+      2.1587324026975314e-7
+     ],
+     "order": -0.22383901917741658,
+     "orderNotComputed": null
+    },
+    "V": {
+     "values": [
+      1.9789712944754963e-16,
+      2.020307661663651e-16,
+      2.0489092234229896e-16
+     ],
+     "pairs": [
+      0.020460431830524095,
+      0.013959408953977796
+     ],
+     "increments": [
+      4.133636718815467e-18,
+      2.860156175933857e-18
+     ],
+     "order": 0.5313176782374414,
+     "orderNotComputed": null
+    },
+    "H0": {
+     "values": [
+      0.000004497496013073985,
+      0.0000044129588100780535,
+      0.000004390097915498167
+     ],
+     "pairs": [
+      -0.019156581022888957,
+      -0.005207376924141402
+     ],
+     "increments": [
+      -8.453720299593187e-8,
+      -2.2860894579886427e-8
+     ],
+     "order": 1.886704520643282,
+     "orderNotComputed": null
+    },
+    "L-4um": {
+     "values": [
+      0.0000011527536448444802,
+      0.000001253065206018075,
+      0.0000014460775517079417
+     ],
+     "pairs": [
+      0.08005294592159302,
+      0.13347302533111213
+     ],
+     "increments": [
+      1.0031156117359477e-7,
+      1.9301234568986671e-7
+     ],
+     "order": -0.9442052398914108,
+     "orderNotComputed": null
+    },
+    "R0-2um": {
+     "values": [
+      4.671136462254953e-7,
+      4.74286191503782e-7,
+      4.7330860296324656e-7
+     ],
+     "pairs": [
+      0.01512282121380187,
+      -0.002065435815903284
+     ],
+     "increments": [
+      7.172545278286691e-9,
+      -9.775885405354367e-10
+     ],
+     "order": null,
+     "orderNotComputed": "the increments differ in sign"
+    },
+    "H0-4um": {
+     "values": [
+      4.974960130739855e-7,
+      4.1295881007805365e-7,
+      3.900979154981672e-7
+     ],
+     "pairs": [
+      -0.2047109806906733,
+      -0.058602965234234465
+     ],
+     "increments": [
+      -8.453720299593187e-8,
+      -2.2860894579886427e-8
+     ],
+     "order": 1.886704520643282,
+     "orderNotComputed": null
+    }
+   },
+   "8": {
+    "L": {
+     "values": [
+      0.0000059764784592814404,
+      0.000006274946610608067,
+      0.0000066903513141636185
+     ],
+     "pairs": [
+      0.047565050326014505,
+      0.06209011814912178
+     ],
+     "increments": [
+      2.984681513266269e-7,
+      4.154047035555512e-7
+     ],
+     "order": -0.47694055777430033,
+     "orderNotComputed": null
+    },
+    "R0": {
+     "values": [
+      0.0000028525012276867355,
+      0.0000028495112965744775,
+      0.0000028397748854315457
+     ],
+     "pairs": [
+      -0.001049278560801726,
+      -0.003428585551932677
+     ],
+     "increments": [
+      -2.9899311122579285e-9,
+      -9.73641114293187e-9
+     ],
+     "order": -1.7032778452966417,
+     "orderNotComputed": null
+    },
+    "D": {
+     "values": [
+      0.0000013552385592442131,
+      0.0000018070886757631662,
+      0.000002257650927920004
+     ],
+     "pairs": [
+      0.25004313434044884,
+      0.19957126524070096
+     ],
+     "increments": [
+      4.518501165189531e-7,
+      4.5056225215683773e-7
+     ],
+     "order": 0.004117844246066147,
+     "orderNotComputed": null
+    },
+    "V": {
+     "values": [
+      3.188620483587036e-16,
+      3.3005565637962634e-16,
+      3.3829511568105856e-16
+     ],
+     "pairs": [
+      0.0339143044652081,
+      0.02435583287936178
+     ],
+     "increments": [
+      1.1193608020922752e-17,
+      8.239459301432223e-18
+     ],
+     "order": 0.4420535617088429,
+     "orderNotComputed": null
+    },
+    "H0": {
+     "values": [
+      0.000004621239900037227,
+      0.000004467857934844901,
+      0.0000044327003862436146
+     ],
+     "pairs": [
+      -0.03433009004071003,
+      -0.007931406487655696
+     ],
+     "increments": [
+      -1.5338196519232624e-7,
+      -3.515754860128651e-8
+     ],
+     "order": 2.125222473657162,
+     "orderNotComputed": null
+    },
+    "L-4um": {
+     "values": [
+      0.0000019764784592814406,
+      0.0000022749466106080675,
+      0.0000026903513141636187
+     ],
+     "pairs": [
+      0.13119787072578803,
+      0.15440537500385632
+     ],
+     "increments": [
+      2.984681513266269e-7,
+      4.154047035555512e-7
+     ],
+     "order": -0.47694055777430033,
+     "orderNotComputed": null
+    },
+    "R0-2um": {
+     "values": [
+      8.525012276867356e-7,
+      8.495112965744776e-7,
+      8.397748854315458e-7
+     ],
+     "pairs": [
+      -0.003519589585582159,
+      -0.011594072782884544
+     ],
+     "increments": [
+      -2.9899311122579285e-9,
+      -9.73641114293187e-9
+     ],
+     "order": -1.7032778452966417,
+     "orderNotComputed": null
+    },
+    "H0-4um": {
+     "values": [
+      6.212399000372275e-7,
+      4.6785793484490126e-7,
+      4.3270038624361475e-7
+     ],
+     "pairs": [
+      -0.32783875995001266,
+      -0.08125148421173918
+     ],
+     "increments": [
+      -1.5338196519232624e-7,
+      -3.515754860128651e-8
+     ],
+     "order": 2.125222473657162,
+     "orderNotComputed": null
+    }
+   }
+  },
+  "uf": {
+   "4": {
+    "L": {
+     "values": [
+      0.000004929860859234652,
+      0.000004961953211058135,
+      0.000004976652014168846
+     ],
+     "pairs": [
+      0.006467685296177788,
+      0.0029535525226321246
+     ],
+     "increments": [
+      3.209235182348286e-8,
+      1.4698803110710639e-8
+     ],
+     "order": 1.1265308339508933,
+     "orderNotComputed": null
+    },
+    "R0": {
+     "values": [
+      0.000002557561038041025,
+      0.000002561601059509726,
+      0.000002561294508164692
+     ],
+     "pairs": [
+      0.0015771470165906166,
+      -0.00011968609781381084
+     ],
+     "increments": [
+      4.040021468701127e-9,
+      -3.0655134503417583e-10
+     ],
+     "order": null,
+     "orderNotComputed": "the increments differ in sign"
+    },
+    "D": {
+     "values": [
+      3.8439334607323053e-7,
+      4.6061326960903706e-7,
+      4.95814849040968e-7
+     ],
+     "pairs": [
+      0.16547487570321429,
+      0.07099742877814111
+     ],
+     "increments": [
+      7.621992353580654e-8,
+      3.520157943193091e-8
+     ],
+     "order": 1.1145279993703727,
+     "orderNotComputed": null
+    },
+    "V": {
+     "values": [
+      2.069994271405991e-16,
+      2.1169034654226422e-16,
+      2.1446150216667786e-16
+     ],
+     "pairs": [
+      0.02215934490299759,
+      0.012921459545965113
+     ],
+     "increments": [
+      4.690919401665116e-18,
+      2.7711556244136374e-18
+     ],
+     "order": 0.7593829800524018,
+     "orderNotComputed": null
+    },
+    "H0": {
+     "values": [
+      0.000004545467513161422,
+      0.000004501339941449098,
+      0.000004480837165127878
+     ],
+     "pairs": [
+      -0.00980320799724312,
+      -0.004575657531316504
+     ],
+     "increments": [
+      -4.4127571712323675e-8,
+      -2.0502776321220268e-8
+     ],
+     "order": 1.1058610785810512,
+     "orderNotComputed": null
+    },
+    "L-4um": {
+     "values": [
+      9.298608592346525e-7,
+      9.619532110581353e-7,
+      9.76652014168846e-7
+     ],
+     "pairs": [
+      0.03336165569651949,
+      0.015050194846748634
+     ],
+     "increments": [
+      3.209235182348286e-8,
+      1.4698803110710639e-8
+     ],
+     "order": 1.1265308339508933,
+     "orderNotComputed": null
+    },
+    "R0-2um": {
+     "values": [
+      5.575610380410251e-7,
+      5.616010595097262e-7,
+      5.61294508164692e-7
+     ],
+     "pairs": [
+      0.0071937568497966115,
+      -0.0005461506224896631
+     ],
+     "increments": [
+      4.040021468701127e-9,
+      -3.0655134503417583e-10
+     ],
+     "order": null,
+     "orderNotComputed": "the increments differ in sign"
+    },
+    "H0-4um": {
+     "values": [
+      5.454675131614219e-7,
+      5.013399414490983e-7,
+      4.80837165127878e-7
+     ],
+     "pairs": [
+      -0.08801926210940847,
+      -0.04263974960373037
+     ],
+     "increments": [
+      -4.4127571712323675e-8,
+      -2.0502776321220268e-8
+     ],
+     "order": 1.1058610785810512,
+     "orderNotComputed": null
+    }
+   },
+   "8": {
+    "L": {
+     "values": [
+      0.000005664959356678797,
+      0.000005680551410186528,
+      0.00000569354456370605
+     ],
+     "pairs": [
+      0.0027448133784636216,
+      0.002282085153482105
+     ],
+     "increments": [
+      1.5592053507730374e-8,
+      1.2993153519522326e-8
+     ],
+     "order": 0.2630593222749791,
+     "orderNotComputed": null
+    },
+    "R0": {
+     "values": [
+      0.0000030079714272856873,
+      0.0000030038822450096765,
+      0.0000029999276093859704
+     ],
+     "pairs": [
+      -0.0013612991264235208,
+      -0.0013182436840586112
+     ],
+     "increments": [
+      -4.089182276010797e-9,
+      -3.954635623706104e-9
+     ],
+     "order": 0.04826760038113436,
+     "orderNotComputed": null
+    },
+    "D": {
+     "values": [
+      8.359105290204214e-7,
+      9.006030830753933e-7,
+      9.440567452830573e-7
+     ],
+     "pairs": [
+      0.0718324812236471,
+      0.04602865497733961
+     ],
+     "increments": [
+      6.469255405497189e-8,
+      4.345366220766403e-8
+     ],
+     "order": 0.5741219010414823,
+     "orderNotComputed": null
+    },
+    "V": {
+     "values": [
+      3.387651235211867e-16,
+      3.503702686566773e-16,
+      3.572365295825743e-16
+     ],
+     "pairs": [
+      0.03312251687332041,
+      0.019220489388137602
+     ],
+     "increments": [
+      1.16051451354906e-17,
+      6.866260925896974e-18
+     ],
+     "order": 0.7571679777933724,
+     "orderNotComputed": null
+    },
+    "H0": {
+     "values": [
+      0.000004829048827658376,
+      0.000004779948327111134,
+      0.000004749487818422993
+     ],
+     "pairs": [
+      -0.010272182288823291,
+      -0.006413430216619806
+     ],
+     "increments": [
+      -4.9100500547241514e-8,
+      -3.04605086881417e-8
+     ],
+     "order": 0.6887976970179113,
+     "orderNotComputed": null
+    },
+    "L-4um": {
+     "values": [
+      0.0000016649593566787975,
+      0.0000016805514101865279,
+      0.0000016935445637060502
+     ],
+     "pairs": [
+      0.009277939022406806,
+      0.007672165113322378
+     ],
+     "increments": [
+      1.5592053507730374e-8,
+      1.2993153519522326e-8
+     ],
+     "order": 0.2630593222749791,
+     "orderNotComputed": null
+    },
+    "R0-2um": {
+     "values": [
+      0.0000010079714272856874,
+      0.0000010038822450096766,
+      9.999276093859705e-7
+     ],
+     "pairs": [
+      -0.004073368461628067,
+      -0.003954921922932544
+     ],
+     "increments": [
+      -4.089182276010797e-9,
+      -3.954635623706104e-9
+     ],
+     "order": 0.04826760038113436,
+     "orderNotComputed": null
+    },
+    "H0-4um": {
+     "values": [
+      8.290488276583761e-7,
+      7.799483271111345e-7,
+      7.494878184229928e-7
+     ],
+     "pairs": [
+      -0.06295353017693595,
+      -0.04064176620273036
+     ],
+     "increments": [
+      -4.9100500547241514e-8,
+      -3.04605086881417e-8
+     ],
+     "order": 0.6887976970179113,
+     "orderNotComputed": null
+    }
+   }
+  },
+  "tt": {
+   "4": {
+    "L": {
+     "values": [
+      0.0000051316083933343235,
+      0.0000052185124900392366,
+      0.000005388692811102602
+     ],
+     "pairs": [
+      0.016653039898015018,
+      0.0315810024859339
+     ],
+     "increments": [
+      8.69040967049131e-8,
+      1.7018032106336543e-7
+     ],
+     "order": -0.9695681263216297,
+     "orderNotComputed": null
+    },
+    "R0": {
+     "values": [
+      0.0000025099830335485617,
+      0.000002523290633767478,
+      0.0000025440262015994806
+     ],
+     "pairs": [
+      0.005273907032677866,
+      0.008150689571894151
+     ],
+     "increments": [
+      1.3307600218916493e-8,
+      2.0735567832002373e-8
+     ],
+     "order": -0.6398571240134545,
+     "orderNotComputed": null
+    },
+    "D": {
+     "values": [
+      5.164606996481673e-7,
+      6.375578891025745e-7,
+      8.447305492475813e-7
+     ],
+     "pairs": [
+      0.18993912791960493,
+      0.24525295116832188
+     ],
+     "increments": [
+      1.210971894544072e-7,
+      2.0717266014500678e-7
+     ],
+     "order": -0.7746682462412172,
+     "orderNotComputed": null
+    },
+    "V": {
+     "values": [
+      1.99061539773824e-16,
+      2.0329567694182267e-16,
+      2.0698106877550448e-16
+     ],
+     "pairs": [
+      0.02082748256968763,
+      0.017805453684651036
+     ],
+     "increments": [
+      4.2341371679986596e-18,
+      3.685391833681816e-18
+     ],
+     "order": 0.20024999135663457,
+     "orderNotComputed": null
+    },
+    "H0": {
+     "values": [
+      0.000004615147693686156,
+      0.000004580954600936662,
+      0.000004543962261855021
+     ],
+     "pairs": [
+      -0.007464185028706174,
+      -0.008140987303565248
+     ],
+     "increments": [
+      -3.4193092749494096e-8,
+      -3.6992339081641354e-8
+     ],
+     "order": -0.11352160736395729,
+     "orderNotComputed": null
+    },
+    "L-4um": {
+     "values": [
+      0.0000011316083933343236,
+      0.0000012185124900392367,
+      0.0000013886928111026022
+     ],
+     "pairs": [
+      0.07131982430653193,
+      0.12254713188026421
+     ],
+     "increments": [
+      8.69040967049131e-8,
+      1.7018032106336543e-7
+     ],
+     "order": -0.9695681263216297,
+     "orderNotComputed": null
+    },
+    "R0-2um": {
+     "values": [
+      5.099830335485618e-7,
+      5.232906337674783e-7,
+      5.440262015994807e-7
+     ],
+     "pairs": [
+      0.025430610372494576,
+      0.03811501683381819
+     ],
+     "increments": [
+      1.3307600218916493e-8,
+      2.0735567832002373e-8
+     ],
+     "order": -0.6398571240134545,
+     "orderNotComputed": null
+    },
+    "H0-4um": {
+     "values": [
+      6.151476936861563e-7,
+      5.809546009366622e-7,
+      5.439622618550209e-7
+     ],
+     "pairs": [
+      -0.05885673802112112,
+      -0.06800534095047334
+     ],
+     "increments": [
+      -3.4193092749494096e-8,
+      -3.6992339081641354e-8
+     ],
+     "order": -0.11352160736395729,
+     "orderNotComputed": null
+    }
+   },
+   "8": {
+    "L": {
+     "values": [
+      0.0000059435950757330225,
+      0.000006223604948438646,
+      0.000006587991875518454
+     ],
+     "pairs": [
+      0.04499158848054313,
+      0.05531077359610923
+     ],
+     "increments": [
+      2.8000987270562343e-7,
+      3.6438692707980826e-7
+     ],
+     "order": -0.37999350603473814,
+     "orderNotComputed": null
+    },
+    "R0": {
+     "values": [
+      0.000002951378230607899,
+      0.000002993022855315694,
+      0.000003016596225299059
+     ],
+     "pairs": [
+      0.013913901336848437,
+      0.007814559265726176
+     ],
+     "increments": [
+      4.164462470779496e-8,
+      2.3573369983365372e-8
+     ],
+     "order": 0.8209722743208948,
+     "orderNotComputed": null
+    },
+    "D": {
+     "values": [
+      0.00000102355641290628,
+      0.000001384573588558933,
+      0.0000018461360481147013
+     ],
+     "pairs": [
+      0.2607424976439139,
+      0.25001540922572957
+     ],
+     "increments": [
+      3.6101717565265303e-7,
+      4.615624595557682e-7
+     ],
+     "order": -0.354458413458942,
+     "orderNotComputed": null
+    },
+    "V": {
+     "values": [
+      3.209200275806453e-16,
+      3.3361762796188153e-16,
+      3.4331854261992943e-16
+     ],
+     "pairs": [
+      0.038060340092961276,
+      0.02825630851167655
+     ],
+     "increments": [
+      1.2697600381236239e-17,
+      9.7009146580479e-18
+     ],
+     "order": 0.3883631948515319,
+     "orderNotComputed": null
+    },
+    "H0": {
+     "values": [
+      0.0000049200386628267425,
+      0.000004839031359879713,
+      0.000004741855827403753
+     ],
+     "pairs": [
+      -0.016740396356729387,
+      -0.020493143615706515
+     ],
+     "increments": [
+      -8.10073029470296e-8,
+      -9.717553247595996e-8
+     ],
+     "order": -0.26254113258485223,
+     "orderNotComputed": null
+    },
+    "L-4um": {
+     "values": [
+      0.0000019435950757330227,
+      0.000002223604948438646,
+      0.0000025879918755184544
+     ],
+     "pairs": [
+      0.12592608813100484,
+      0.14079910007708596
+     ],
+     "increments": [
+      2.8000987270562343e-7,
+      3.6438692707980826e-7
+     ],
+     "order": -0.37999350603473814,
+     "orderNotComputed": null
+    },
+    "R0-2um": {
+     "values": [
+      9.51378230607899e-7,
+      9.93022855315694e-7,
+      0.0000010165962252990593
+     ],
+     "pairs": [
+      0.04193722680688516,
+      0.023188527949167457
+     ],
+     "increments": [
+      4.164462470779496e-8,
+      2.3573369983365372e-8
+     ],
+     "order": 0.8209722743208948,
+     "orderNotComputed": null
+    },
+    "H0-4um": {
+     "values": [
+      9.200386628267426e-7,
+      8.39031359879713e-7,
+      7.418558274037531e-7
+     ],
+     "pairs": [
+      -0.09654859975513089,
+      -0.13098978114931276
+     ],
+     "increments": [
+      -8.10073029470296e-8,
+      -9.717553247595996e-8
+     ],
+     "order": -0.26254113258485223,
+     "orderNotComputed": null
+    }
+   }
+  }
+ },
+ "tableCrossCheck": {
+  "disagreements": 0,
+  "notes": []
+ },
+ "nearness": {
+  "cb": {
+   "4": {
+    "D": {
+     "pair": 0.16172840275430383,
+     "first": 0.2044293591158505,
+     "second": 0.07099742877814111,
+     "toFirstPoints": 4.270095636154666,
+     "toSecondPoints": 9.073097397616273,
+     "midpoint": 0.1377133939469958,
+     "call": "first",
+     "nearer": "all-top"
+    },
+    "L-4um": {
+     "pair": 0.09425823710280953,
+     "first": 0.13347302533111213,
+     "second": 0.015050194846748634,
+     "toFirstPoints": 3.92147882283026,
+     "toSecondPoints": 7.92080422560609,
+     "midpoint": 0.07426161008893038,
+     "call": "first",
+     "nearer": "all-top"
+    },
+    "H0-4um": {
+     "pair": -0.050689487783736706,
+     "first": -0.058602965234234465,
+     "second": -0.04263974960373037,
+     "toFirstPoints": 0.7913477450497759,
+     "toSecondPoints": 0.8049738180006337,
+     "midpoint": -0.05062135741898242,
+     "call": "first",
+     "nearer": "all-top"
+    }
+   },
+   "8": {
+    "D": {
+     "pair": 0.1979428012571039,
+     "first": 0.19957126524070096,
+     "second": 0.04602865497733961,
+     "toFirstPoints": 0.16284639835970616,
+     "toSecondPoints": 15.19141462797643,
+     "midpoint": 0.12279996010902028,
+     "call": "first",
+     "nearer": "all-top"
+    },
+    "L-4um": {
+     "pair": 0.13152229307744537,
+     "first": 0.15440537500385632,
+     "second": 0.007672165113322378,
+     "toFirstPoints": 2.288308192641095,
+     "toSecondPoints": 12.3850127964123,
+     "midpoint": 0.08103877005858935,
+     "call": "first",
+     "nearer": "all-top"
+    },
+    "H0-4um": {
+     "pair": -0.07255195511011807,
+     "first": -0.08125148421173918,
+     "second": -0.04064176620273036,
+     "toFirstPoints": 0.8699529101621112,
+     "toSecondPoints": 3.1910188907387704,
+     "midpoint": -0.060946625207234775,
+     "call": "first",
+     "nearer": "all-top"
+    }
+   }
+  },
+  "cp": {
+   "4": {
+    "D": {
+     "pair": 0.3351584974289006,
+     "first": 0.2044293591158505,
+     "second": 0.07099742877814111,
+     "toFirstPoints": 13.072913831305009,
+     "toSecondPoints": 26.41610686507595,
+     "midpoint": 0.1377133939469958,
+     "call": "first",
+     "nearer": "all-top"
+    },
+    "L-4um": {
+     "pair": 0.196999967208938,
+     "first": 0.13347302533111213,
+     "second": 0.015050194846748634,
+     "toFirstPoints": 6.352694187782587,
+     "toSecondPoints": 18.194977236218936,
+     "midpoint": 0.07426161008893038,
+     "call": "first",
+     "nearer": "all-top"
+    },
+    "H0-4um": {
+     "pair": -0.4368288638314558,
+     "first": -0.058602965234234465,
+     "second": -0.04263974960373037,
+     "toFirstPoints": 37.822589859722136,
+     "toSecondPoints": 39.418911422772545,
+     "midpoint": -0.05062135741898242,
+     "call": "first",
+     "nearer": "all-top"
+    }
+   },
+   "8": {
+    "D": {
+     "pair": 0.27423282254166903,
+     "first": 0.19957126524070096,
+     "second": 0.04602865497733961,
+     "toFirstPoints": 7.4661557300968076,
+     "toSecondPoints": 22.820416756432945,
+     "midpoint": 0.12279996010902028,
+     "call": "first",
+     "nearer": "all-top"
+    },
+    "L-4um": {
+     "pair": 0.20387993619042163,
+     "first": 0.15440537500385632,
+     "second": 0.007672165113322378,
+     "toFirstPoints": 4.947456118656532,
+     "toSecondPoints": 19.620777107709923,
+     "midpoint": 0.08103877005858935,
+     "call": "first",
+     "nearer": "all-top"
+    },
+    "H0-4um": {
+     "pair": -0.4991031679080019,
+     "first": -0.08125148421173918,
+     "second": -0.04064176620273036,
+     "toFirstPoints": 41.78516836962628,
+     "toSecondPoints": 45.84614017052716,
+     "midpoint": -0.060946625207234775,
+     "call": "first",
+     "nearer": "all-top"
+    }
+   }
+  }
+ },
+ "scenarios0p05": {
+  "cb": {
+   "D": {
+    "repeat": {
+     "value": 0.0000024510656832011553,
+     "pair": 0.16523560311008637
+    },
+    "trend": {
+     "value": 0.00000283832189157761,
+     "pair": 0.2791295543868972
+    }
+   },
+   "L-4um": {
+    "repeat": {
+     "value": 0.0000030686872408209895,
+     "pair": 0.11623482266508339
+    },
+    "trend": {
+     "value": 0.000003495105556203179,
+     "pair": 0.22405807780075454
+    }
+   },
+   "H0-4um": {
+    "repeat": {
+     "value": 6.176215576198341e-7,
+     "pair": -0.07822751420941572
+    },
+    "trend": {
+     "value": 6.135664956048237e-7,
+     "pair": -0.08535352168819717
+    }
+   },
+   "L": {
+    "repeat": {
+     "value": 0.000007068687240820989,
+     "pair": 0.050460333736594115
+    },
+    "trend": {
+     "value": 0.000007495105556203179,
+     "pair": 0.1044824021171388
+    }
+   },
+   "R0": {
+    "repeat": {
+     "value": 0.0000028478230276532927,
+     "pair": -0.0013403110015000554
+    },
+    "trend": {
+     "value": 0.0000028568679135984856,
+     "pair": 0.0018299471900746801
+    }
+   }
+  },
+  "cp": {
+   "D": {
+    "repeat": {
+     "value": 0.0000050596327263895565,
+     "pair": 0.2152140626817838
+    },
+    "trend": {
+     "value": 0.00000488131271519552,
+     "pair": 0.18654492278180063
+    }
+   },
+   "L-4um": {
+    "repeat": {
+     "value": 0.000005258679674449961,
+     "pair": 0.1693523831251668
+    },
+    "trend": {
+     "value": 0.000005356055459986197,
+     "pair": 0.18445397510853245
+    }
+   },
+   "H0-4um": {
+    "repeat": {
+     "value": 1.9904694806040421e-7,
+     "pair": -0.9964190945738168
+    },
+    "trend": {
+     "value": 3.1860625384057885e-7,
+     "pair": -0.24724836074081424
+    }
+   },
+   "L": {
+    "repeat": {
+     "value": 0.00000925867967444996,
+     "pair": 0.09618757385219544
+    },
+    "trend": {
+     "value": 0.000009356055459986197,
+     "pair": 0.10559425654555403
+    }
+   },
+   "R0": {
+    "repeat": {
+     "value": 0.000002875936502759072,
+     "pair": -0.0022267084120076515
+    },
+    "trend": {
+     "value": 0.0000028998000026243145,
+     "pair": 0.006020976566090138
+    }
+   }
+  },
+  "at": {
+   "D": {
+    "repeat": {
+     "value": 0.0000027082131800768417,
+     "pair": 0.16636882778336293
+    },
+    "trend": {
+     "value": 0.0000027069289863890373,
+     "pair": 0.16597334497066246
+    }
+   },
+   "L-4um": {
+    "repeat": {
+     "value": 0.00000310575601771917,
+     "pair": 0.13375316708252552
+    },
+    "trend": {
+     "value": 0.0000032685070301724407,
+     "pair": 0.17688678980088335
+    }
+   },
+   "H0-4um": {
+    "repeat": {
+     "value": 3.9754283764232824e-7,
+     "pair": -0.08843713248562655
+    },
+    "trend": {
+     "value": 4.246417254871045e-7,
+     "pair": -0.01897755277644045
+    }
+   },
+   "L": {
+    "repeat": {
+     "value": 0.00000710575601771917,
+     "pair": 0.058460310559451105
+    },
+    "trend": {
+     "value": 0.000007268507030172441,
+     "pair": 0.07954256817924629
+    }
+   },
+   "R0": {
+    "repeat": {
+     "value": 0.000002830038474288614,
+     "pair": -0.0034403811931847713
+    },
+    "trend": {
+     "value": 0.0000028080692379149315,
+     "pair": -0.011290906608897042
+    }
+   }
+  },
+  "atMeasured": {
+   "D": 0.16126632942199573,
+   "L-4um": 0.13102655012843945,
+   "H0-4um": -0.07031628688494523,
+   "L": 0.05716727843790168,
+   "R0": -0.0054571613284833675
+  }
+ },
+ "determinism": [
+  {
+   "rule": "cb",
+   "tag": "0p4",
+   "fieldEqual": true,
+   "eventsEqual": true,
+   "wall": [
+    1.5385119,
+    1.5074936
+   ]
+  },
+  {
+   "rule": "cb",
+   "tag": "0p2",
+   "fieldEqual": true,
+   "eventsEqual": true,
+   "wall": [
+    12.781231300000002,
+    12.683675
+   ]
+  },
+  {
+   "rule": "cb",
+   "tag": "0p1",
+   "fieldEqual": true,
+   "eventsEqual": true,
+   "wall": [
+    134.0231142,
+    133.5977808
+   ]
+  },
+  {
+   "rule": "cp",
+   "tag": "0p4",
+   "fieldEqual": true,
+   "eventsEqual": true,
+   "wall": [
+    1.3735286,
+    1.4420401000000003
+   ]
+  },
+  {
+   "rule": "cp",
+   "tag": "0p2",
+   "fieldEqual": true,
+   "eventsEqual": true,
+   "wall": [
+    11.264974500000001,
+    11.3795957
+   ]
+  },
+  {
+   "rule": "cp",
+   "tag": "0p1",
+   "fieldEqual": true,
+   "eventsEqual": true,
+   "wall": [
+    122.0223913,
+    122.34099410000002
+   ]
+  }
+ ],
+ "loadReferences": [
+  {
+   "id": "jat-0p4",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    43,
+    43
+   ],
+   "wallSeconds": [
+    1.4584188,
+    1.4279869999999646
+   ],
+   "msPerSolve": [
+    33.91671627906977,
+    33.20899999999918
+   ],
+   "ratioToJanuary": 1.0213109783212564,
+   "concurrencyHere": {
+    "mean": 8,
+    "min": 8,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    155700,
+    257388
+   ]
+  },
+  {
+   "id": "jat-0p2",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    192,
+    192
+   ],
+   "wallSeconds": [
+    12.5006001,
+    12.227004799999996
+   ],
+   "msPerSolve": [
+    65.1072921875,
+    63.682316666666644
+   ],
+   "ratioToJanuary": 1.0223763141076057,
+   "concurrencyHere": {
+    "mean": 8,
+    "min": 8,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    184648,
+    257388
+   ]
+  },
+  {
+   "id": "jat-0p1",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    798,
+    798
+   ],
+   "wallSeconds": [
+    131.8786888,
+    135.2405195
+   ],
+   "msPerSolve": [
+    165.2615147869674,
+    169.4743352130326
+   ],
+   "ratioToJanuary": 0.9751418383156979,
+   "concurrencyHere": {
+    "mean": 7.823643954145609,
+    "min": 5,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    204812,
+    207552
+   ]
+  },
+  {
+   "id": "jsl-0p4",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    46,
+    46
+   ],
+   "wallSeconds": [
+    1.3534208,
+    1.2222262999999802
+   ],
+   "msPerSolve": [
+    29.422191304347827,
+    26.57013695652131
+   ],
+   "ratioToJanuary": 1.10734059641821,
+   "concurrencyHere": {
+    "mean": 8,
+    "min": 8,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    156424,
+    257388
+   ]
+  },
+  {
+   "id": "jsl-0p2",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    208,
+    208
+   ],
+   "wallSeconds": [
+    12.327388800000001,
+    11.339579499999992
+   ],
+   "msPerSolve": [
+    59.26629230769231,
+    54.51720913461535
+   ],
+   "ratioToJanuary": 1.08711163407779,
+   "concurrencyHere": {
+    "mean": 8,
+    "min": 8,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    185620,
+    257388
+   ]
+  },
+  {
+   "id": "jsl-0p1",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    863,
+    863
+   ],
+   "wallSeconds": [
+    131.75587090000002,
+    135.4789033
+   ],
+   "msPerSolve": [
+    152.6719245654693,
+    156.9859829663963
+   ],
+   "ratioToJanuary": 0.9725194675383825,
+   "concurrencyHere": {
+    "mean": 7.8318302829881,
+    "min": 5,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    250468,
+    257140
+   ]
+  },
+  {
+   "id": "v4t-0p4",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    44,
+    44
+   ],
+   "wallSeconds": [
+    1.7268883000000002,
+    1.6228659
+   ],
+   "msPerSolve": [
+    39.24746136363637,
+    36.88331590909091
+   ],
+   "ratioToJanuary": 1.0640979639784163,
+   "concurrencyHere": {
+    "mean": 8,
+    "min": 8,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    169460,
+    172528
+   ]
+  },
+  {
+   "id": "v4t-0p2",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    202,
+    202
+   ],
+   "wallSeconds": [
+    14.4575879,
+    13.7652581
+   ],
+   "msPerSolve": [
+    71.57221732673267,
+    68.14484207920792
+   ],
+   "ratioToJanuary": 1.0502954463309337,
+   "concurrencyHere": {
+    "mean": 8,
+    "min": 8,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    209000,
+    210448
+   ]
+  },
+  {
+   "id": "v4t-0p1",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    837,
+    837
+   ],
+   "wallSeconds": [
+    146.7702653,
+    150.5463419
+   ],
+   "msPerSolve": [
+    175.3527661887694,
+    179.86420776583034
+   ],
+   "ratioToJanuary": 0.9749175134224899,
+   "concurrencyHere": {
+    "mean": 7.072861977623883,
+    "min": 1,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    308832,
+    318716
+   ]
+  },
+  {
+   "id": "v4u-0p4",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    46,
+    46
+   ],
+   "wallSeconds": [
+    1.4929883,
+    1.4506885000000185
+   ],
+   "msPerSolve": [
+    32.456267391304344,
+    31.53670652173953
+   ],
+   "ratioToJanuary": 1.02915843063482,
+   "concurrencyHere": {
+    "mean": 8,
+    "min": 8,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    165608,
+    318716
+   ]
+  },
+  {
+   "id": "v4u-0p2",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    202,
+    202
+   ],
+   "wallSeconds": [
+    12.5881853,
+    12.273048899999994
+   ],
+   "msPerSolve": [
+    62.317749009900986,
+    60.75766782178215
+   ],
+   "ratioToJanuary": 1.0256771078293354,
+   "concurrencyHere": {
+    "mean": 8,
+    "min": 8,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    182656,
+    318716
+   ]
+  },
+  {
+   "id": "v4u-0p1",
+   "fieldEqualCommitted": true,
+   "eventsEqualCommitted": true,
+   "solves": [
+    847,
+    847
+   ],
+   "wallSeconds": [
+    129.1295931,
+    126.6400773
+   ],
+   "msPerSolve": [
+    152.45524569067297,
+    149.51602987012987
+   ],
+   "ratioToJanuary": 1.0196581986767312,
+   "concurrencyHere": {
+    "mean": 7.878902532438894,
+    "min": 6,
+    "max": 8
+   },
+   "peakResidentKiB": [
+    191940,
+    318716
+   ]
+  }
+ ],
+ "january0p1to0p05": {
+  "jat": {
+   "wall": [
+    135.2405195,
+    1809.0320318
+   ],
+   "solves": [
+    798,
+    3296
+   ],
+   "msPerSolve": [
+    169.4743352130326,
+    548.8568057645631
+   ],
+   "wallRatio": 13.376405521719397,
+   "solveRatio": 4.130325814536341,
+   "msRatio": 3.238583618425995
+  },
+  "jsl": {
+   "wall": [
+    135.4789033,
+    1906.5518657
+   ],
+   "solves": [
+    863,
+    3535
+   ],
+   "msPerSolve": [
+    156.9859829663963,
+    539.3357470155587
+   ],
+   "wallRatio": 14.072684523273667,
+   "solveRatio": 4.096176129779837,
+   "msRatio": 3.435566264097645
+  },
+  "v4t": {
+   "wall": [
+    150.5463419,
+    2003.9212385
+   ],
+   "solves": [
+    837,
+    3420
+   ],
+   "msPerSolve": [
+    179.86420776583034,
+    585.9418826023392
+   ],
+   "wallRatio": 13.310992570188782,
+   "solveRatio": 4.086021505376344,
+   "msRatio": 3.257690286914623
+  },
+  "v4u": {
+   "wall": [
+    126.6400773,
+    1775.5980061999999
+   ],
+   "solves": [
+    847,
+    3426
+   ],
+   "msPerSolve": [
+    149.51602987012987,
+    518.2714553998833
+   ],
+   "wallRatio": 14.020822191964974,
+   "solveRatio": 4.044864226682408,
+   "msRatio": 3.4663270276107228
+  }
+ },
+ "projection": {
+  "loadFactors0p1": [
+   0.9751418383156979,
+   0.9725194675383825,
+   0.9749175134224899,
+   1.0196581986767312
+  ],
+  "arms": {
+   "cb": {
+    "wall": [
+     1.5385119,
+     12.781231300000002,
+     134.0231142
+    ],
+    "solves": [
+     43,
+     189,
+     793
+    ],
+    "msPerSolve": [
+     35.77934651162791,
+     67.62556243386244,
+     169.0077102143758
+    ],
+    "solveGrowth0p2to0p1": 4.195767195767195,
+    "msGrowth0p2to0p1": 2.499169014374775,
+    "projectedSolves0p05": 3327.243386243386,
+    "routesSeconds": {
+     "A: solves x own last solve ratio, ms/solve x January all-top 0.1->0.05 ratio": 1821.1520332056887,
+     "B: solves x own last solve ratio, ms/solve x own 0.2->0.1 ratio": 1405.3571771184706,
+     "C: solves x January all-top 0.1->0.05 solve ratio, ms/solve x January all-top ratio": 1792.7475248229096,
+     "D: solves x own last solve ratio, ms/solve x January uniform-facet ratio (largest of four)": 1949.2189357634,
+     "E: wall x own last wall ratio": 1405.3571771184706
+    },
+    "rangeMinutes": [
+     23.42261961864118,
+     32.48698226272333
+    ]
+   },
+   "cp": {
+    "wall": [
+     1.3735286,
+     11.264974500000001,
+     122.0223913
+    ],
+    "solves": [
+     41,
+     179,
+     778
+    ],
+    "msPerSolve": [
+     33.50069756097561,
+     62.93281843575419,
+     156.84111992287916
+    ],
+    "solveGrowth0p2to0p1": 4.346368715083799,
+    "msGrowth0p2to0p1": 2.4921992025987603,
+    "projectedSolves0p05": 3381.474860335196,
+    "routesSeconds": {
+     "A: solves x own last solve ratio, ms/solve x January all-top 0.1->0.05 ratio": 1717.5967611747467,
+     "B: solves x own last solve ratio, ms/solve x own 0.2->0.1 ratio": 1321.7485737380332,
+     "C: solves x January all-top 0.1->0.05 solve ratio, ms/solve x January all-top ratio": 1632.2209887587246,
+     "D: solves x own last solve ratio, ms/solve x January uniform-facet ratio (largest of four)": 1838.381458463094,
+     "E: wall x own last wall ratio": 1321.748573738033
+    },
+    "rangeMinutes": [
+     22.029142895633882,
+     30.6396909743849
+    ]
+   },
+   "at": {
+    "wall": [
+     1.4584188,
+     12.5006001,
+     131.8786888
+    ],
+    "solves": [
+     43,
+     192,
+     798
+    ],
+    "msPerSolve": [
+     33.91671627906977,
+     65.1072921875,
+     165.2615147869674
+    ],
+    "solveGrowth0p2to0p1": 4.15625,
+    "msGrowth0p2to0p1": 2.538295008661044,
+    "projectedSolves0p05": 3316.6875,
+    "routesSeconds": {
+     "A: solves x own last solve ratio, ms/solve x January all-top 0.1->0.05 ratio": 1775.1350448510907,
+     "B: solves x own last solve ratio, ms/solve x own 0.2->0.1 ratio": 1391.292291608244,
+     "C: solves x January all-top 0.1->0.05 solve ratio, ms/solve x January all-top ratio": 1764.062821061434,
+     "D: solves x own last solve ratio, ms/solve x January uniform-facet ratio (largest of four)": 1899.9659445621676,
+     "E: wall x own last wall ratio": 1391.2922916082439
+    },
+    "rangeMinutes": [
+     23.188204860137397,
+     31.666099076036126
+    ]
+   }
+  },
+  "januaryAllTop0p05Minutes": 30.150533863333333
+ },
+ "hookCheck": [
+  {
+   "label": "s2-cb",
+   "stats": {
+    "mode": "basal",
+    "calls": 1028,
+    "kinkCells": 8800,
+    "concaveCells": 0,
+    "largestCornerCellsPerCall": 18,
+    "cornerCellsNotAtOne": 0,
+    "lawChanges": 8800
+   },
+   "replay": {
+    "solves": 1025,
+    "kink": 8800,
+    "concave": 0
+   },
+   "callsMinusSolves": 3,
+   "agree": true
+  },
+  {
+   "label": "s2-cp",
+   "stats": {
+    "mode": "prism",
+    "calls": 1001,
+    "kinkCells": 15964,
+    "concaveCells": 22582,
+    "largestCornerCellsPerCall": 82,
+    "cornerCellsNotAtOne": 0,
+    "lawChanges": 38546
+   },
+   "replay": {
+    "solves": 998,
+    "kink": 15964,
+    "concave": 22582
+   },
+   "callsMinusSolves": 3,
+   "agree": true
+  },
+  {
+   "label": "s2-id",
+   "stats": {
+    "mode": "off",
+    "calls": 1036,
+    "kinkCells": 10688,
+    "concaveCells": 0,
+    "largestCornerCellsPerCall": 21,
+    "cornerCellsNotAtOne": 0,
+    "lawChanges": 0
+   },
+   "replay": {
+    "solves": 1033,
+    "kink": 10688,
+    "concave": 0
+   },
+   "callsMinusSolves": 3,
+   "agree": true
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+lint-rule7.mjs --file on one-line fixtures that use the banned stem as an identifier (exit 1 = found):
+  fixture.ts    exit 1
+  fixture.mjs   exit 1
+  fixture.sh    exit 1
+  fixture.mts   exit 0
+  fixture.log   exit 0
+  fixture.txt   exit 0
+  fixture.json  exit 0
+  fixture.meta  exit 0
+whole-word scan for the two banned stems over the probe and drafter folders (field files excluded): 117 files, 0 hits

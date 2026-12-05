@@ -1,0 +1,20 @@
+﻿host before stage 2 at 2026-12-05T18:01:53.3856997Z
+
+   Id StartTime                  CPU WS_MB
+   -- ---------                  --- -----
+ 1828 11/24/2026 1:12:23 PM 1.390625   105
+23868 11/25/2026 9:20:54 PM 0.859375    79
+37256 11/24/2026 1:12:24 PM 0.390625    70
+42380 11/26/2026 7:51:53 AM 9.546875   146
+
+
+
+
+Name                      : Intel(R) Core(TM) Ultra 9 285K
+NumberOfCores             : 24
+NumberOfLogicalProcessors : 24
+LoadPercentage            : 14
+
+
+
+FreeMemGB 46.88 of 63.35
