@@ -172,11 +172,11 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F56 | The rim top's width at 0.05 µm, time-weighted over 4 to 8 s: `jat` 0.15 to 0.25 µm, `jsl` 0.20 to 0.60 µm | 60% | WP4 | **Hit**: 0.192 and 0.266 µm |
 | F57 | Neither conditional January arm is triggered | 85% | WP4 | **Hit**: neither triggered |
 | F58 | Every registered January row takes under one hour, and the twenty under 3.5 core-hours | 85% | WP4 | **Hit**: longest 2,003.9 s (`v4t-0p05`); 9,224.6 s, 2.562 core-hours |
-| F59 | `corner-basal` reads "not converged": its `D` pair between 0.1 and 0.05 µm at 8 s is 5% or more | 90% | WP4, G6 | open |
-| F60 | `fcb-0p05`'s pairs at 8 s: `D` 10% to 30%, `L - 4 µm` 8% to 24%, `H0 - 4 µm` -12% to -3% | 55% | WP4 | open |
-| F61 | The follow-up's isolation reading is "like all-top" | 60% | WP4, G6 | open |
-| F62 | `fcb-0p05`: no concave cell at any solve, a kink cell at every solve between 4 and 8 s, and 15 to 40 kink cells a solve over 4 to 8 s | 80% | WP4 | open |
-| F63 | Every registered follow-up row takes under one hour, and the twenty-four under 4 core-hours | 85% | WP4 | open |
+| F59 | `corner-basal` reads "not converged": its `D` pair between 0.1 and 0.05 µm at 8 s is 5% or more | 90% | WP4, G6 | **Hit**, 2026-12-05: 20.28% ([follow-up results](../../evidence/phase10-axisymmetric-corner/README.md)) |
+| F60 | `fcb-0p05`'s pairs at 8 s: `D` 10% to 30%, `L - 4 µm` 8% to 24%, `H0 - 4 µm` -12% to -3% | 55% | WP4 | **Hit**: 20.28%, 14.63% and -9.08% |
+| F61 | The follow-up's isolation reading is "like all-top" | 60% | WP4, G6 | **Hit**: "like all-top" on all three pairs |
+| F62 | `fcb-0p05`: no concave cell at any solve, a kink cell at every solve between 4 and 8 s, and 15 to 40 kink cells a solve over 4 to 8 s | 80% | WP4 | **Hit**: no concave cell; a kink cell at 1,659 of 1,659 solves; 26.84 kink cells a solve |
+| F63 | Every registered follow-up row takes under one hour, and the twenty-four under 4 core-hours | 85% | WP4 | **Hit**: longest 1,806.0 s (`v4t-0p05`); 10,002.7 s, 2.779 core-hours |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -2018,14 +2018,16 @@ Traps for whoever implements it (Rule 2):
       registered below the note, with F51 to F58 (Plan changes). Built at `4096f4a` and run there
       on 2026-12-01: both candidates read "not converged", and G5 is reported early
       ([results](../../evidence/phase10-axisymmetric-jan/README.md)). Done.
-- [ ] The corner-cell follow-up, a question for G6 (the maker, 2026-12-05: "Yes, register it"):
+- [x] The corner-cell follow-up, a question for G6 (the maker, 2026-12-05: "Yes, register it"):
       `corner-basal`, `all-top` with kink and concave cells on core's basal law, one matched
       change, on January's case and grids. Check: the
       [protocol](#wp4-follow-up-protocol-corner-cells-registered-2026-12-05-before-any-follow-up-code)
       committed before any follow-up code; build and rows by 2027-01-15; one results page and one
-      non-author review by 2027-01-22, for WP7's portfolio review and G6 on 2027-01-29. Status
-      2026-12-05: registered, with F59 to F63; the scratch probe found the rule's pairs at 0.2 to
-      0.1 µm nearer `all-top`'s than `uniform-facet`'s. Next: the build, in its item 10's order.
+      non-author review by 2027-01-22, for WP7's portfolio review and G6 on 2027-01-29. Registered
+      at `d6860b2` with F59 to F63, built at `84d74e4` and run there on 2026-12-05: `corner-basal`
+      reads "not converged" (hollow depth 20.28% between 0.1 and 0.05 µm at 8 s) and its isolation
+      reading is "like all-top", on kink cells only, since no concave cell formed; F59 to F63 hit
+      ([results](../../evidence/phase10-axisymmetric-corner/README.md)). Done.
 
 #### WP4 design note (2026-11-29, session 1)
 
@@ -3050,6 +3052,19 @@ are kept as registered.
   `L` increments put a 0.05 µm row past the 8.40 µm check 13 allows, so its finest row would read
   "not read" (follow-up protocol, item 5;
   [probe](../../evidence/phase10-axisymmetric-corner/probe/summary.txt)).
+- **`corner-basal`, core's basal law on kink and concave cells (corner-cell follow-up,
+  2026-12-05).** `all-top` with one matched change: kink and concave cells take core's M1 basal
+  law with the window `F` in place of coefficient one. On January's case and grids it does not
+  pass V4's test: between 0.1 and 0.05 µm at 8 s hollow depth differs by 20.28% and `L` by 6.48%,
+  against 5%, and `D`'s increments grow with each halving, 0.2070, 0.4050 and 0.5204 µm
+  ([follow-up results](../../evidence/phase10-axisymmetric-corner/README.md)). Its isolation
+  reading is "like all-top": its `D`, `L - 4 µm` and `H0 - 4 µm` pairs lie nearer `all-top`'s than
+  `uniform-facet`'s, each 1.53 to 4.15 points beyond `all-top`'s, away from `uniform-facet`'s, so
+  in this implementation, on this case, that replacement does not move them toward
+  `uniform-facet`'s. No concave cell formed, so the change acted on kink cells only. Dropped as a
+  candidate. Untested,
+  not rejected: `uniform-facet`'s other two differences from `all-top`, the window `F` and the basal
+  law on facing cells, and any other law on corner cells (follow-up item 12).
 
 Append as work proceeds.
 
@@ -4080,6 +4095,32 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     as registered (22 of 22 at 0.4 µm, where the probe's interval-overlap count gave 23); check 7
     is a new class-based function; the reruns are read by January's rules, `slope`'s facet-law
     precondition included, and January's `R_w` labels and triggers are not re-read.
+- **2026-12-05, the corner-cell follow-up's rows, table and review (the agent's).** Item 10's
+  commands ran at `84d74e4` on a clean tree, in the registered order and concurrency, from
+  20:25:22Z to 21:27:51Z UTC, by the orchestrator copied with every process's files into the
+  results' [`logs/`](../../evidence/phase10-axisymmetric-corner/logs/run-registered.sh): the
+  solver-axi tests (273 passed), check 11's two regression processes, seven processes for the
+  twenty-four rows, then the table. The load check read `fcb-0p1` at 151.940 ms a solve against
+  the probe's 169.004 ms, a ratio of 0.8990, so no process was stopped; the longest row,
+  `v4t-0p05`, took 1,806.0 s, and the twenty-four 2.779 core-hours. Exact `npm.cmd test` passed
+  there afterwards (285 of 285 files; 3,826 tests passed, 23 skipped). The table reads
+  `corner-basal` "not converged" (hollow depth 20.28% and `L` 6.48% between 0.1 and 0.05 µm at
+  8 s) with its precondition holding (a kink cell at 412 of 412 and 1,659 of 1,659 solves), and
+  its isolation "like all-top" on all three pairs; no concave cell formed on any row, so every
+  reading concerns kink cells; the three probe-known rows equal the probe bit for bit; check 11 is
+  equal on 46, 20, 8 and 12 rows; F59 to F63 hit
+  ([results](../../evidence/phase10-axisymmetric-corner/README.md)). One non-author review on
+  Claude Sonnet 5.5 ([review](../../evidence/phase10-axisymmetric-corner/review.md)): a blind step
+  derived the classes, laws and `F` of two shapes from the protocol text alone, and the solver and
+  the harness's copy matched it in 475 comparisons; the reviewer recomputed G6's reading, the
+  isolation and F59 to F63's marks from the row records without the harness, matched every row
+  record's sha256 to the table and reran two rows to the same digests. No blocker. Its four
+  should-fix items, all wording or presentation on the results page, are applied, and item 6's
+  registered "does not move them" is read as "not toward `uniform-facet`'s", since each pair lies
+  1.53 to 4.15 points beyond `all-top`'s (review, "Author's disposition"; Tried and rejected).
+  The four `fcb` rows' eight field and events files, 52,098,844 bytes, stay in the ignored
+  `out/phase10-axisymmetric-corner/`, with January's, until this worktree's NAS closeout
+  (decision 0061); the reruns' forty equal committed digests.
 
 ## Open questions
 
@@ -4190,7 +4231,10 @@ For the maker:
   The agent recommends it: about 3 core-hours of rows plus one design note, protocol, build and
   review, reusing January's code, well before G6 on 2027-01-29. Otherwise G6 receives January's
   finding as it stands. Answered 2026-12-05 with "Yes, register it": the follow-up is registered
-  as its own protocol, with forecasts, before any follow-up code (Plan changes).
+  as its own protocol, with forecasts, before any follow-up code (Plan changes). Run 2026-12-05
+  at `84d74e4`: `corner-basal` reads "not converged" and its isolation "like all-top", on kink
+  cells only ([results](../../evidence/phase10-axisymmetric-corner/README.md)); G6 receives both
+  findings on 2027-01-29.
 - Readings you may overrule, each with the numbers an overrule would read on its results page:
   V4's forecast counting (growth solves only; F39, F40, F44 and F45), and V5's "matched
   cross-check" for case C only, with its marked case, compactness bound and denominator. None

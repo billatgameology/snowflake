@@ -1,0 +1,6 @@
+label: line14-npm-test
+command: npm.cmd test
+start: 2026-12-05T21:03:02.827Z
+end: 2026-12-05T21:27:51.235Z
+wall_s: 1488379e-3
+exit: 0

@@ -1,0 +1,6 @@
+label: line3-v1b
+command: node verification/axisymmetric/main.ts rows --set v1b --out out/phase10-axisymmetric-corner/v1b-regression
+start: 2026-12-05T20:27:32.387Z
+end: 2026-12-05T20:32:26.161Z
+wall_s: 293745e-3
+exit: 0

@@ -1,0 +1,14 @@
+import fs from "fs";
+const t=JSON.parse(fs.readFileSync("table.json","utf8"));
+const P=(...x)=>console.log(...x.map(v=>typeof v==="string"?v:JSON.stringify(v)));
+const um=(v)=>(v*1e6).toFixed(5);
+for (const g of t.g6.candidate.gridError) P("fcb",g.measure,g.values.map(um),g.increments.map(um),g.orders.map(o=>o.order??o.notComputed));
+for (const g of t.g6.reruns[0].gridError) if(g.measure==="D"||g.measure==="L") P("all-top",g.measure,g.values.map(um),g.increments.map(um));
+const f=(c,id,tm,m)=>t.pairs.find(p=>p.ladder===c&&p.timeS===tm&&p.measure===m&&p.fine===id);
+const ladders=[...new Set(t.pairs.map(p=>p.ladder))]; P(ladders, [...new Set(t.pairs.map(p=>p.measure))]);
+for (const l of ["corner-basal","all-top","uniform-facet"]) for (const m of ["D","L-4um","H0-4um"]) P(l,m,t.pairs.filter(p=>p.ladder===l&&p.timeS===8&&p.measure===m).map(p=>(p.pair*100).toFixed(2)+"% "+p.coarse+">"+p.fine));
+for (const m of ["V","Rmax","R0-2um"]) P("corner-basal 8s",m,t.pairs.filter(p=>p.ladder==="corner-basal"&&p.timeS===8&&p.measure===m).map(p=>(p.pair*100).toFixed(3)+"% "+p.fine));
+P("reruns pairs", t.g6.reruns.map(r=>[r.ladder,r.reading,r.clauses.map(c=>[c.measure,(c.pair*100).toFixed(2)])]));
+P("controls", t.g6.controls.map(r=>[r.ladder,r.reading,r.labels,r.clauses.map(c=>[c.measure,(c.pair*100).toFixed(2)])]));
+P("regression", JSON.stringify(t.regression).slice(0,1500));
+P("scope",t.scope);

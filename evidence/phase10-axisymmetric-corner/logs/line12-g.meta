@@ -1,0 +1,6 @@
+label: line12-g
+command: node verification/axisymmetric/main.ts rows --set v4 --only v4t-0p4,v4t-0p2,v4t-0p1,v4u-0p4,v4u-0p2,v4u-0p1,v4k-0p4,v4k-0p2,v4k-0p1 --out out/phase10-axisymmetric-corner/controls/g
+start: 2026-12-05T20:38:57.810Z
+end: 2026-12-05T20:44:30.949Z
+wall_s: 333103e-3
+exit: 0

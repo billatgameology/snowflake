@@ -1,0 +1,25 @@
+consumed entries 24; unique ids 24
+ids equal the registered 24: true
+rows with any mismatch (row sha256, field/events sha256 vs record, commit 84d74e4b9..., clean true start/end): 0
+all commits: 84d74e4b901f4894e81267051ddb37399d6e5774
+table.commit 84d74e4b901f4894e81267051ddb37399d6e5774 clean true; table.json sha256 d737392a0252e5ef6bf21d4cc347f6dcbab9539ab0beb5f5fa193c2650e17ae1
+jat-0p4: field true events true
+jat-0p2: field true events true
+jat-0p1: field true events true
+jat-0p05: field true events true
+jsl-0p4: field true events true
+jsl-0p2: field true events true
+jsl-0p1: field true events true
+jsl-0p05: field true events true
+v4t-0p4: field true events true
+v4t-0p2: field true events true
+v4t-0p1: field true events true
+v4t-0p05: field true events true
+v4u-0p4: field true events true
+v4u-0p2: field true events true
+v4u-0p1: field true events true
+v4u-0p05: field true events true
+v4k-0p4: field true events true
+v4k-0p2: field true events true
+v4k-0p1: field true events true
+v4k-0p05: field true events true

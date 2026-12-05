@@ -1,0 +1,14 @@
+Corner-cell table: 4 candidate rows, 8 January reruns, 12 V4 reruns; probe agreement all equal; check 11 46 + 20 + 8/8 + 12/12 equal
+  corner-basal: not converged
+  isolation: like all-top (D nearer all-top (4.1491340229994735 against 16.804425835153875 points); L-4um nearer all-top (1.5319900858008855 against 13.904259629976675 points); H0-4um nearer all-top (2.0476486669149625 against 6.127411024997387 points)): giving kink and concave cells core's M1 basal law in place of coefficient one does not move them, and uniform-facet's other two differences from all-top (the window F and the basal law on facing cells) stay untested. This reading concerns the nearness of pairs and never stands in for the converged test: corner-basal reads "not converged". It concerns one replacement law, core's M1 basal law: whether the corner cells' coefficient matters under another law stays open (Rule 13).
+  kink and concave cells: no concave cell formed at any solve of fcb-0p1 or fcb-0p05: every reading concerns kink cells only
+  all-top: not converged
+  slope: not converged
+  top-terrace (v4t): not converged
+  uniform-facet (v4u): converged (at 8 s only)
+  constant (v4k): not converged
+  F59: hit (1 of 1 clause(s) inside: D pair 0.20275766965199046)
+  F60: hit (3 of 3 clause(s) inside: D pair 0.20275766965199046 in [0.1, 0.3]; L-4um pair 0.1463464509864483 in [0.08, 0.24]; H0-4um pair -0.09079277355409486 in [-0.12, -0.03])
+  F61: hit (1 of 1 clause(s) inside: the isolation reading is "like all-top", against "like all-top")
+  F62: hit (3 of 3 clause(s) inside: fcb-0p05's solves with a concave cell 0 (none at any solve); solves with a kink cell 1659 of 1659 starting from 4 to 8 s (every one); kink cells a solve, time-weighted over 4 to 8 s, 26.84036689980499 in [15, 40])
+  F63: hit (25 of 25 clause(s) inside: fcb-0p4 1.3 s; fcb-0p2 11.2 s; fcb-0p1 120.5 s; fcb-0p05 1641.5 s; jat-0p4 1.3 s; jat-0p2 11.0 s; jat-0p1 116.1 s; jat-0p05 1610.0 s; jsl-0p4 1.2 s; jsl-0p2 10.2 s; jsl-0p1 115.5 s; jsl-0p05 1702.6 s; v4t-0p4 1.6 s; v4t-0p2 12.4 s; v4t-0p1 132.1 s; v4t-0p05 1806.0 s; v4u-0p4 1.2 s; v4u-0p2 10.6 s; v4u-0p1 111.9 s; v4u-0p05 1574.1 s; v4k-0p4 0.5 s; v4k-0p2 4.4 s; v4k-0p1 56.4 s; v4k-0p05 949.0 s; sum 10002.7 s (2.779 core-hours) under 14400 s: true)

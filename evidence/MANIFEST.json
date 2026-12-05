@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 3103,
- "totalBytes": 362960793,
+ "fileCount": 3223,
+ "totalBytes": 364502642,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -12417,6 +12417,486 @@
   "phase10-axisymmetric-corner/probe/summary.txt": {
    "bytes": 9616,
    "sha256": "a1f0dabe6ba9600256f258ab11e747d7c723e5dd069126b630feea899434e8ef"
+  },
+  "phase10-axisymmetric-corner/README.md": {
+   "bytes": 25427,
+   "sha256": "4161ba78842334b04889958bc5117c9cd8ebb22a8f967e97786e55a2d19ab844"
+  },
+  "phase10-axisymmetric-corner/logs/head-at-end.txt": {
+   "bytes": 41,
+   "sha256": "8a0a3ceff81ca752f41c31479f410a2fc224ca1c0668c4df75e471d70a57cc9e"
+  },
+  "phase10-axisymmetric-corner/logs/head-at-start.txt": {
+   "bytes": 41,
+   "sha256": "8a0a3ceff81ca752f41c31479f410a2fc224ca1c0668c4df75e471d70a57cc9e"
+  },
+  "phase10-axisymmetric-corner/logs/head-before-npm-test.txt": {
+   "bytes": 41,
+   "sha256": "8a0a3ceff81ca752f41c31479f410a2fc224ca1c0668c4df75e471d70a57cc9e"
+  },
+  "phase10-axisymmetric-corner/logs/host.txt": {
+   "bytes": 241,
+   "sha256": "83d8cd50d3be9c36c070f0e775950cf0f16fa6dfdb35772a6d6d93e2eb841519"
+  },
+  "phase10-axisymmetric-corner/logs/line1-vitest.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line1-vitest.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line1-vitest.log": {
+   "bytes": 26382,
+   "sha256": "6bcc10b4157a23f6ec9eed771ce086e91047869f64e226f7e886dd2e39fbe0c0"
+  },
+  "phase10-axisymmetric-corner/logs/line1-vitest.meta": {
+   "bytes": 152,
+   "sha256": "b25f465a6c27212912a54bb31bbb47323911f568ff9fde070927942994bb2866"
+  },
+  "phase10-axisymmetric-corner/logs/line10-g.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line10-g.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line10-g.log": {
+   "bytes": 1749,
+   "sha256": "6bb7d99dad517ce6a88633233fda3d94cf4cbaca2816243a4a6ee9fef7daac1a"
+  },
+  "phase10-axisymmetric-corner/logs/line10-g.meta": {
+   "bytes": 246,
+   "sha256": "5fdb97703eecce4056baa7c5814e436cd4014ff95cc1b9d4999296f934110890"
+  },
+  "phase10-axisymmetric-corner/logs/line11-g.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line11-g.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line11-g.log": {
+   "bytes": 2646,
+   "sha256": "48446b611eefbabea9e1fd9e5b291ea76ac5cae29b086bb606e25b9d61a2d53b"
+  },
+  "phase10-axisymmetric-corner/logs/line11-g.meta": {
+   "bytes": 266,
+   "sha256": "7e85fad9cec802d03a83b3639c6fdfdd75ed710709c41a22ed5578440ca1e3c7"
+  },
+  "phase10-axisymmetric-corner/logs/line12-g.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line12-g.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line12-g.log": {
+   "bytes": 3233,
+   "sha256": "99d00c5967b14ceaa24ed1feeaec8c95f3e7182905e60a1a39e3b94ae96f8a2c"
+  },
+  "phase10-axisymmetric-corner/logs/line12-g.meta": {
+   "bytes": 294,
+   "sha256": "4f14d531e7f8dd6874c77e59ca0f124e33a98b8cf702e97f8c6a5a049fcff763"
+  },
+  "phase10-axisymmetric-corner/logs/line13-table.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line13-table.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line13-table.log": {
+   "bytes": 2274,
+   "sha256": "647e16e11742ca31942089e9cc145488ca8eacb84df41a6786e4927efcb15f8b"
+  },
+  "phase10-axisymmetric-corner/logs/line13-table.meta": {
+   "bytes": 500,
+   "sha256": "37129b0b9827a919b0a2dbc9f85cbd06666a3ca6d05694268f313d50398c6c98"
+  },
+  "phase10-axisymmetric-corner/logs/line14-npm-test.err": {
+   "bytes": 33157,
+   "sha256": "b3bcbf7d3f7fb5bc88f00276e4f3a41be451f09acaf0eb7d2c3d5bdd238df75c"
+  },
+  "phase10-axisymmetric-corner/logs/line14-npm-test.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line14-npm-test.log": {
+   "bytes": 149936,
+   "sha256": "df3790aeaa0642b5803a12f3e7e9c8ee53ced4bba757c7d8898869bbe8bf36d3"
+  },
+  "phase10-axisymmetric-corner/logs/line14-npm-test.meta": {
+   "bytes": 134,
+   "sha256": "906fa756f7e3deb3ff24fe7a2aa76149feba18e1a09cd69d98565cfbb014a91e"
+  },
+  "phase10-axisymmetric-corner/logs/line2-v1v3.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line2-v1v3.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line2-v1v3.log": {
+   "bytes": 10706,
+   "sha256": "a08867ab77caa5ed61ae2881bc497de2136472d042c84c60d32957982997180b"
+  },
+  "phase10-axisymmetric-corner/logs/line2-v1v3.meta": {
+   "bytes": 213,
+   "sha256": "533346cbe852bfb9197812d8f591a4ad895e70c4e7012bf7a90e91559a8309af"
+  },
+  "phase10-axisymmetric-corner/logs/line3-v1b.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line3-v1b.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line3-v1b.log": {
+   "bytes": 5759,
+   "sha256": "b8e6cc21a91d3d98d431af6bcb37464766945f2667e0798ecfebc1fdc145d8b7"
+  },
+  "phase10-axisymmetric-corner/logs/line3-v1b.meta": {
+   "bytes": 221,
+   "sha256": "a0baca7d02a21ce5dfd6507bd7518e1f9395ed503aee44812f412e29207fe9ef"
+  },
+  "phase10-axisymmetric-corner/logs/line4-a.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line4-a.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line4-a.log": {
+   "bytes": 600,
+   "sha256": "70d539a0b70211f4f8b4f53138297e05ef27156a6e2bb96bddffdbae419b0a46"
+  },
+  "phase10-axisymmetric-corner/logs/line4-a.meta": {
+   "bytes": 231,
+   "sha256": "e610594922ae0a3a3736005f8355224ae8389b0ac5aba232d144727923064e9d"
+  },
+  "phase10-axisymmetric-corner/logs/line5-b.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line5-b.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line5-b.log": {
+   "bytes": 445,
+   "sha256": "670af235f2f768369d82618734d87c780275dd2e85d0d08a7885fe4f48878f70"
+  },
+  "phase10-axisymmetric-corner/logs/line5-b.meta": {
+   "bytes": 227,
+   "sha256": "1108828f39d730872314a749f2e8cd6790350169f4d0fe5c8c72b9d588947be5"
+  },
+  "phase10-axisymmetric-corner/logs/line6-c.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line6-c.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line6-c.log": {
+   "bytes": 463,
+   "sha256": "c2ce2183df4eb55066f72fa8bb8fa65a7ff0f35ccdbb66158bd2613f2df0e2fe"
+  },
+  "phase10-axisymmetric-corner/logs/line6-c.meta": {
+   "bytes": 227,
+   "sha256": "b4181eeb8c15c3060ce4d7160058dc29efb1519b08f4863485a96ff14a901889"
+  },
+  "phase10-axisymmetric-corner/logs/line7-d.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line7-d.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line7-d.log": {
+   "bytes": 420,
+   "sha256": "9724f02365bcd918b3e51408c94842c0edad534aa2fa509f8f9c69fdfdafd9db"
+  },
+  "phase10-axisymmetric-corner/logs/line7-d.meta": {
+   "bytes": 231,
+   "sha256": "ad3d39a803631175ed05680a400bb9274597fc07153dd7522690f4bc572f6b22"
+  },
+  "phase10-axisymmetric-corner/logs/line8-e.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line8-e.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line8-e.log": {
+   "bytes": 374,
+   "sha256": "fad2b644bc1e054f377db9c33cf8ae1a53ebbafbf2cc5becb5502391b07f1ed9"
+  },
+  "phase10-axisymmetric-corner/logs/line8-e.meta": {
+   "bytes": 231,
+   "sha256": "6983a291f25004a33d064af98e00ec44b8456b516fa098003fe85b7e6becefcd"
+  },
+  "phase10-axisymmetric-corner/logs/line9-f.err": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/line9-f.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-axisymmetric-corner/logs/line9-f.log": {
+   "bytes": 345,
+   "sha256": "515ca93929dd81f50080c041c3dec93cac7429591552e8cf97bf4d7b888efed8"
+  },
+  "phase10-axisymmetric-corner/logs/line9-f.meta": {
+   "bytes": 230,
+   "sha256": "98922fce83572f33df3f86593506627a7e4276751f19292609e8b0710f437bad"
+  },
+  "phase10-axisymmetric-corner/logs/load-check.log": {
+   "bytes": 162,
+   "sha256": "8cfd83afefc9c5f4cd8d75a71a0ff04384c62f632d3cd42e5cbc926570d0ade2"
+  },
+  "phase10-axisymmetric-corner/logs/orchestrator.log": {
+   "bytes": 1115,
+   "sha256": "058eba59b1d72a4024622c33ee91ecee63760206dd610d2d0539a6e70f9e849e"
+  },
+  "phase10-axisymmetric-corner/logs/run-registered.sh": {
+   "bytes": 5513,
+   "sha256": "a7012f438f12f5d7e4a77fb680be7e57eb1c232b37a28b6c16cd57d68e6dcfbd"
+  },
+  "phase10-axisymmetric-corner/logs/tree-at-end.txt": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/tree-at-start.txt": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/logs/tree-before-npm-test.txt": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-axisymmetric-corner/review.md": {
+   "bytes": 15630,
+   "sha256": "ac0e02d9421e7445a4a71f72ce1aa11b93965c5c1b9e0aa2c880caa8516b6192"
+  },
+  "phase10-axisymmetric-corner/review/blind/gen.mjs": {
+   "bytes": 2253,
+   "sha256": "200ebcce88f2485185c1cc220ef9b2b4b90d3cf486f25217054c95f61ca2cba0"
+  },
+  "phase10-axisymmetric-corner/review/blind/reading.md": {
+   "bytes": 4888,
+   "sha256": "4c501fd9cd908f9ccbb57c0ccdd56d649989a64311d1f5a9b6c648a216cf2bd2"
+  },
+  "phase10-axisymmetric-corner/review/blind/shapes.json": {
+   "bytes": 11927,
+   "sha256": "b47f8419582d2db0341f35cdf3067763bea0582b69f1f1150f27208836210237"
+  },
+  "phase10-axisymmetric-corner/review/main/blind-compare.log": {
+   "bytes": 6177,
+   "sha256": "22e41df18ef3935bc310b1fb42e01bb40c288dde800416a626e95c00a98c715d"
+  },
+  "phase10-axisymmetric-corner/review/main/blind-compare.mts": {
+   "bytes": 4996,
+   "sha256": "82e32e1d538be56b6f9baa459194718a1fb5cd5603468d9196fa423645815570"
+  },
+  "phase10-axisymmetric-corner/review/main/g6-recompute.log": {
+   "bytes": 3698,
+   "sha256": "c8bdd081383ec2ac795a1f2395eaf35c37c1017587ec0cd4e0ec0be7cdd5424c"
+  },
+  "phase10-axisymmetric-corner/review/main/g6-recompute.mjs": {
+   "bytes": 7041,
+   "sha256": "db658119f968f33249314cf20fbff9d6d887c2e8f6e7595af2fb15372a3eeae7"
+  },
+  "phase10-axisymmetric-corner/review/main/out-digests.log": {
+   "bytes": 922,
+   "sha256": "6a89c63e547ea6556a358b886e7ad9038287a44a6861b95753e794455927d621"
+  },
+  "phase10-axisymmetric-corner/review/main/out-digests.mjs": {
+   "bytes": 818,
+   "sha256": "e392a96b6d1ea1af6cf2f03b4001c7408656d78ac445e7bdb2bf9502a3e27c45"
+  },
+  "phase10-axisymmetric-corner/review/main/readme-check.log": {
+   "bytes": 12941,
+   "sha256": "f7bc679d9b74d82357562114ae2ba1e0832a961af200040560206262264fff79"
+  },
+  "phase10-axisymmetric-corner/review/main/readme-dump.mjs": {
+   "bytes": 1164,
+   "sha256": "cb354998dd2d56356e3dcd2393bd1b2be60ae9ac49bfc9083805ef5cae635280"
+  },
+  "phase10-axisymmetric-corner/review/main/readme-dump2.mjs": {
+   "bytes": 880,
+   "sha256": "6c6581c233cbbad1b0943947274b2d66bc2680c7af088a62a41972abcf3eed51"
+  },
+  "phase10-axisymmetric-corner/review/main/readme-dump3.mjs": {
+   "bytes": 1401,
+   "sha256": "8e17141bba9f425b2f38e7a16bea353f7f661eba35cabf9db85afb0f1fbf915d"
+  },
+  "phase10-axisymmetric-corner/review/main/readme-dump4.mjs": {
+   "bytes": 1450,
+   "sha256": "3244b933d710840612b66956401ec31b682f3824f914c09e68c84694daa90fff"
+  },
+  "phase10-axisymmetric-corner/review/main/records.log": {
+   "bytes": 1030,
+   "sha256": "d6f3f989d8c5b054cbb7f1faf3388d43b822cfb5c2fa1f7c5197cb9a0a393287"
+  },
+  "phase10-axisymmetric-corner/review/main/records.mjs": {
+   "bytes": 2069,
+   "sha256": "5fff7d367867357dbcf0426a7640bd52fb1566b6bad0024cf57d60b8305414cb"
+  },
+  "phase10-axisymmetric-corner/review/main/rerun-compare.log": {
+   "bytes": 1282,
+   "sha256": "1533e09c7818097df580c0129e4d355af52d2e86574664faa01c439da88892ac"
+  },
+  "phase10-axisymmetric-corner/review/main/rerun-compare.mjs": {
+   "bytes": 1636,
+   "sha256": "f2340837b8b9eaec0e399d0585f41cc907aa2c3ff3b72d12a6539cc124513d7f"
+  },
+  "phase10-axisymmetric-corner/review/main/rerun-fcb.log": {
+   "bytes": 588,
+   "sha256": "d1b44c2b79f1030708440c719e5ea900a24a6f6bc9fb8093007ec68344e6c075"
+  },
+  "phase10-axisymmetric-corner/review/main/rerun-fcb/fcb-0p4.row.json": {
+   "bytes": 14528,
+   "sha256": "59e1a4c0358c1462712367b3a55df245ff4bc315924522a8a30d1333d055e7b8"
+  },
+  "phase10-axisymmetric-corner/review/main/rerun-head.txt": {
+   "bytes": 389,
+   "sha256": "dece5d03a4efad2277107c15264865e23cbcc48cc1061b688a6857f33b1bacb9"
+  },
+  "phase10-axisymmetric-corner/review/main/rerun-jat.log": {
+   "bytes": 438,
+   "sha256": "ff6ec640a82ac0d7338f16423b07d09f8e383989054ed0bbbda6c696d2536e23"
+  },
+  "phase10-axisymmetric-corner/review/main/rerun-jat/jat-0p4.row.json": {
+   "bytes": 13931,
+   "sha256": "d16dc629f1f8d03857b6e49f70ec70cfabfd62ad2c0357d81362aee43dd1adea"
+  },
+  "phase10-axisymmetric-corner/review/main/shape.mjs": {
+   "bytes": 485,
+   "sha256": "f7c09967ef2514dfc160f2583939eac6cdf39bb40de47fa7bd810830ae50f7b2"
+  },
+  "phase10-axisymmetric-corner/review/main/shape2.mjs": {
+   "bytes": 468,
+   "sha256": "03efac60eaba1e6fb9c2b8daee5793aa9dc41ae8ee53a4dce81de92be504fedc"
+  },
+  "phase10-axisymmetric-corner/review/main/shape3.mjs": {
+   "bytes": 547,
+   "sha256": "e88aa078bea0372f9f30f76cfa9c1a8737ce6d23acf5ce9d49cfdc3a48906d95"
+  },
+  "phase10-axisymmetric-corner/rows/fcb-0p05.row.json": {
+   "bytes": 51886,
+   "sha256": "3a2f91c39946a5b705d7787cd18735c6187b098dc071f9a6e10b5d1faeb68e6f"
+  },
+  "phase10-axisymmetric-corner/rows/fcb-0p1.row.json": {
+   "bytes": 25887,
+   "sha256": "318e9db8e21c60702dc0f8990d80e4b96d12aea6fafa4be5460aca5274bba459"
+  },
+  "phase10-axisymmetric-corner/rows/fcb-0p2.row.json": {
+   "bytes": 17641,
+   "sha256": "6d2d3b960c27033fd51048d7c7912dd7d95a5393206ce03fc54a60d6cc48d078"
+  },
+  "phase10-axisymmetric-corner/rows/fcb-0p4.row.json": {
+   "bytes": 14539,
+   "sha256": "aa5b12d842ef116a94d0c2a46d7031e8b8de286479f9e33b745ce28e619e7c1b"
+  },
+  "phase10-axisymmetric-corner/rows/jat-0p05.row.json": {
+   "bytes": 51323,
+   "sha256": "8e2f082b4eccfc8747e5e5e3dc18aff2933867abe51bef5d61701d121ab58e6f"
+  },
+  "phase10-axisymmetric-corner/rows/jat-0p1.row.json": {
+   "bytes": 25377,
+   "sha256": "2dc59d2a44ab5fd7528c748a52dfc083532bf2a022f55b9df3f898b9f5b9e30e"
+  },
+  "phase10-axisymmetric-corner/rows/jat-0p2.row.json": {
+   "bytes": 17150,
+   "sha256": "f0d6542b2555a7a01efa5eaae89108d09c8cb6afec09419c6315cd3bde66d2fb"
+  },
+  "phase10-axisymmetric-corner/rows/jat-0p4.row.json": {
+   "bytes": 13956,
+   "sha256": "935c1cdbd4173c4900baf8826b07af0a17679a12826f7ae30da8628e49dbc73b"
+  },
+  "phase10-axisymmetric-corner/rows/jsl-0p05.row.json": {
+   "bytes": 52982,
+   "sha256": "23e819673e4e5052a193c8ed65f6a244a67a4a8f120c27d1c398bd8c67caec68"
+  },
+  "phase10-axisymmetric-corner/rows/jsl-0p1.row.json": {
+   "bytes": 26956,
+   "sha256": "0d15ef7511587a14eb55df63c0156faf2b9a139e098ef27f010bde804555bc37"
+  },
+  "phase10-axisymmetric-corner/rows/jsl-0p2.row.json": {
+   "bytes": 18885,
+   "sha256": "a59dc09ab796aca7a3c73debb82f2ad86732c92ce470a8f42febeaad5a2a6a6b"
+  },
+  "phase10-axisymmetric-corner/rows/jsl-0p4.row.json": {
+   "bytes": 15651,
+   "sha256": "09707156a026e83c51f51e357bd31006b0499bf91a6cebb14e80ee4753e5e086"
+  },
+  "phase10-axisymmetric-corner/rows/v4k-0p05.row.json": {
+   "bytes": 47606,
+   "sha256": "6ab2b6bf1b330aa09c3fb813cc39911af1dca87b8b56d31437d183dc84da2022"
+  },
+  "phase10-axisymmetric-corner/rows/v4k-0p1.row.json": {
+   "bytes": 23480,
+   "sha256": "c7d10fbdbab9bd56dc6585d416714bf581518adf257d7b132f4a2b3c5cda4cc4"
+  },
+  "phase10-axisymmetric-corner/rows/v4k-0p2.row.json": {
+   "bytes": 15549,
+   "sha256": "97607a3f109e6a3e6e6076b88de66432dd8c97694599ebf2c1705e2c32f545e5"
+  },
+  "phase10-axisymmetric-corner/rows/v4k-0p4.row.json": {
+   "bytes": 12577,
+   "sha256": "e525ee7aae4faf0dcdf2ec0f816b8f63fe2d90d296f3fc15039f01c4caa123ee"
+  },
+  "phase10-axisymmetric-corner/rows/v4t-0p05.row.json": {
+   "bytes": 52324,
+   "sha256": "6c1174a15cb5f2388b02c13afc442f8f45b8a63fc1103dc9d3c7c39c4fa3f64f"
+  },
+  "phase10-axisymmetric-corner/rows/v4t-0p1.row.json": {
+   "bytes": 26918,
+   "sha256": "feea40c02af4b2c544723ca88e68fbbf67f61e89ad793bda120eff3ceeda23e0"
+  },
+  "phase10-axisymmetric-corner/rows/v4t-0p2.row.json": {
+   "bytes": 18739,
+   "sha256": "71e6c48b00376bbc7b623716dbfe0de2996b5df662cd0496d3b9b2809a6d9958"
+  },
+  "phase10-axisymmetric-corner/rows/v4t-0p4.row.json": {
+   "bytes": 15588,
+   "sha256": "2eec6fca53035f3059c20f1e178ae9c5fa4dbabb1526b204ca4ea1665a5b252e"
+  },
+  "phase10-axisymmetric-corner/rows/v4u-0p05.row.json": {
+   "bytes": 48663,
+   "sha256": "0e0ce6f407a13b7718b345565be1c977a8b90581dc4ba8f24c7a204a164f61d6"
+  },
+  "phase10-axisymmetric-corner/rows/v4u-0p1.row.json": {
+   "bytes": 24073,
+   "sha256": "bd97b1bce64f19e37e14c072890a95bb597a80360f4affd544ca7591a2b9bda3"
+  },
+  "phase10-axisymmetric-corner/rows/v4u-0p2.row.json": {
+   "bytes": 15917,
+   "sha256": "1c9eebc289bc367b570f415c6115186ee0af7e538e8582a0342c67ba2ed56139"
+  },
+  "phase10-axisymmetric-corner/rows/v4u-0p4.row.json": {
+   "bytes": 12860,
+   "sha256": "c90b4e2bd2d71a0c0a6741d40711a30e0a5b30ce8f1deddf0023fe44a9acb601"
+  },
+  "phase10-axisymmetric-corner/table.json": {
+   "bytes": 505671,
+   "sha256": "d737392a0252e5ef6bf21d4cc347f6dcbab9539ab0beb5f5fa193c2650e17ae1"
+  },
+  "phase10-axisymmetric-corner/verification.json": {
+   "bytes": 1573,
+   "sha256": "c2c68f6b050d1bfb72afa830bfced23a5b303962d75e9594c3b4dd17c4d7f7bf"
   }
  }
 }

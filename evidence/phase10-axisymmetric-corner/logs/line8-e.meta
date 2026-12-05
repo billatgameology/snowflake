@@ -1,0 +1,6 @@
+label: line8-e
+command: node verification/axisymmetric/main.ts rows --set v4 --only v4u-0p05 --out out/phase10-axisymmetric-corner/controls/e
+start: 2026-12-05T20:32:26.238Z
+end: 2026-12-05T20:58:43.190Z
+wall_s: 1576918e-3
+exit: 0

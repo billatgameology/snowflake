@@ -1,0 +1,39 @@
+grid nr=98 nz=90 core 24x16 h=1e-7
+
+== staircase: blind boundary 13, code boundary 13, code-only [], blind-only []
+(0,4) basal-up  blind cb=basal/1 at=basal/1 windowF=1 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.000000000 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(1,4) basal-up  blind cb=basal/1 at=basal/1 windowF=1.109992 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.109991852 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(2,4) basal-up  blind cb=basal/1 at=basal/1 windowF=1.167161 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.167160722 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(3,3) kink      blind cb=basal/window at=one/window windowF=1.264911 | solver cb=basal/F=1.264911064 at=one/F=1.264911064 win=1.264911064 | harness cb=basal/F=1.264911064 at=one/F=1.264911064
+(4,3) basal-up  blind cb=basal/1 at=basal/1 windowF=1.305428 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.305427904 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(5,3) basal-up  blind cb=basal/1 at=basal/1 windowF=1.287453 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.287452619 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(6,2) kink      blind cb=basal/window at=one/window windowF=1.264911 | solver cb=basal/F=1.264911064 at=one/F=1.264911064 win=1.264911064 | harness cb=basal/F=1.264911064 at=one/F=1.264911064
+(7,2) basal-up  blind cb=basal/1 at=basal/1 windowF=1.305428 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.305427904 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(8,2) basal-up  blind cb=basal/1 at=basal/1 windowF=1.287453 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.287452619 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(9,1) kink      blind cb=basal/window at=one/window windowF=1.299867 | solver cb=basal/F=1.299867367 at=one/F=1.299867367 win=1.299867367 | harness cb=basal/F=1.299867367 at=one/F=1.299867367
+(10,1) basal-up  blind cb=basal/1 at=basal/1 windowF=1.4 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.400000000 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(11,1) basal-up  blind cb=basal/1 at=basal/1 windowF=1.414214 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.414213562 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(12,0) prism-out blind cb=prism/1 at=prism/1 windowF=1.193118 | solver cb=prism/F=1.000000000 at=prism/F=1.000000000 win=1.193117518 | harness cb=prism/F=1.000000000 at=prism/F=1.000000000
+
+== slot: blind boundary 19, code boundary 19, code-only [], blind-only []
+(0,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.000000000 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(1,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.000000000 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(2,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.000000000 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(3,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.000000000 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(4,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1.223898 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.223897590 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(5,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1.123392 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.123391621 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(6,4) kink      blind cb=basal/window at=one/window windowF=1 | solver cb=basal/F=1.000000000 at=one/F=1.000000000 win=1.000000000 | harness cb=basal/F=1.000000000 at=one/F=1.000000000
+(6,5) concave   blind cb=basal/window at=one/window windowF=1 | solver cb=basal/F=1.000000000 at=one/F=1.000000000 win=1.000000000 | harness cb=basal/F=1.000000000 at=one/F=1.000000000
+(7,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1.123392 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.123391621 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(8,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1.223898 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.223897590 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(9,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.000000000 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(10,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1.223898 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.223897590 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(11,6) basal-up  blind cb=basal/1 at=basal/1 windowF=1.341641 | solver cb=basal/F=1.000000000 at=basal/F=1.000000000 win=1.341640786 | harness cb=basal/F=1.000000000 at=basal/F=1.000000000
+(12,0) prism-out blind cb=prism/1 at=prism/1 windowF=1 | solver cb=prism/F=1.000000000 at=prism/F=1.000000000 win=1.000000000 | harness cb=prism/F=1.000000000 at=prism/F=1.000000000
+(12,1) prism-out blind cb=prism/1 at=prism/1 windowF=1 | solver cb=prism/F=1.000000000 at=prism/F=1.000000000 win=1.000000000 | harness cb=prism/F=1.000000000 at=prism/F=1.000000000
+(12,2) prism-out blind cb=prism/1 at=prism/1 windowF=1 | solver cb=prism/F=1.000000000 at=prism/F=1.000000000 win=1.000000000 | harness cb=prism/F=1.000000000 at=prism/F=1.000000000
+(12,3) prism-out blind cb=prism/1 at=prism/1 windowF=1 | solver cb=prism/F=1.000000000 at=prism/F=1.000000000 win=1.000000000 | harness cb=prism/F=1.000000000 at=prism/F=1.000000000
+(12,4) prism-out blind cb=prism/1 at=prism/1 windowF=1.223898 | solver cb=prism/F=1.000000000 at=prism/F=1.000000000 win=1.223897590 | harness cb=prism/F=1.000000000 at=prism/F=1.000000000
+(12,5) prism-out blind cb=prism/1 at=prism/1 windowF=1.341641 | solver cb=prism/F=1.000000000 at=prism/F=1.000000000 win=1.341640786 | harness cb=prism/F=1.000000000 at=prism/F=1.000000000
+
+checks 475, disagreements 0

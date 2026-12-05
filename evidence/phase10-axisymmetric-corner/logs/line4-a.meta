@@ -1,0 +1,6 @@
+label: line4-a
+command: node verification/axisymmetric/main.ts rows --set corner --only fcb-0p05 --out out/phase10-axisymmetric-corner/rows/a
+start: 2026-12-05T20:32:26.211Z
+end: 2026-12-05T20:59:53.073Z
+wall_s: 1646829e-3
+exit: 0

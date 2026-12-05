@@ -1,0 +1,968 @@
+
+> virtual-cloud-chamber@0.0.0 test
+> npm run lint:rule7 && npm run typecheck && vitest run
+
+
+> virtual-cloud-chamber@0.0.0 lint:rule7
+> node scripts/lint-rule7.mjs
+
+rule7: clean (4879 files scanned)
+
+> virtual-cloud-chamber@0.0.0 typecheck
+> tsc --noEmit && tsc -p app --noEmit
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432[39m
+
+ [32m✓[39m solver-cpu/test/lk-oracle-modes-suites.test.ts [2m([22m[2m71 tests[22m[2m)[22m[33m 179999[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -5 C, the event mode: 40 updates, every attachment and the end state invariant [33m 12057[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -5 C, accelerated relaxation at fill-CFL 0.2: 40 updates, every attachment and the end state invariant [33m 1737[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -5 C, accelerated relaxation at fill-CFL 0.9: 40 updates, every attachment and the end state invariant [33m 2796[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -5 C, the event mode: 40 updates, every attachment and the end state invariant [33m 15498[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -5 C, accelerated relaxation at fill-CFL 0.2: 40 updates, every attachment and the end state invariant [33m 1978[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -5 C, accelerated relaxation at fill-CFL 0.9: 40 updates, every attachment and the end state invariant [33m 3650[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -15 C, the event mode: 40 updates, every attachment and the end state invariant [33m 17292[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -15 C, accelerated relaxation at fill-CFL 0.2: 40 updates, every attachment and the end state invariant [33m 1920[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22maggregate-hv-g1h1-v6 at -15 C, accelerated relaxation at fill-CFL 0.9: 40 updates, every attachment and the end state invariant [33m 3559[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -15 C, the event mode: 40 updates, every attachment and the end state invariant [33m 17107[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -15 C, accelerated relaxation at fill-CFL 0.2: 40 updates, every attachment and the end state invariant [33m 2149[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 1: exact D6h invariance on the canonical seed[2m > [22mbalance-hv-facet-v7 at -15 C, accelerated relaxation at fill-CFL 0.9: 40 updates, every attachment and the end state invariant [33m 4299[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: two identical runs are bit-identical (lk-solver.test.ts:1074-1092)[2m > [22mE, aggregate-hv-g1h1-v6: two runs with the same options agree bit for bit over 60 updates [33m 5864[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: two identical runs are bit-identical (lk-solver.test.ts:1074-1092)[2m > [22mE, balance-hv-facet-v7: two runs with the same options agree bit for bit over 60 updates [33m 7783[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: two identical runs are bit-identical (lk-solver.test.ts:1074-1092)[2m > [22mA, aggregate-hv-g1h1-v6: two runs with the same options agree bit for bit over 60 updates [33m 691[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: two identical runs are bit-identical (lk-solver.test.ts:1074-1092)[2m > [22mA, balance-hv-facet-v7: two runs with the same options agree bit for bit over 60 updates [33m 658[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: the monopole shell in each mode (monopole-far-field.test.ts:111-124, 168-177)[2m > [22mE: the first relaxation's shell is exactly sigma_infinity; after 60 updates it lies below, deeper at 28 cubed than at 40 [33m 68357[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: the monopole shell in each mode (monopole-far-field.test.ts:111-124, 168-177)[2m > [22mA: the first relaxation's shell is exactly sigma_infinity; after 60 updates it lies below, deeper at 28 cubed than at 40 [33m 5519[2mms[22m[39m
+   [33m[2m✓[22m[39m decision 0065 suites — case 2: the ledger with the facet area in the event mode (lk-balance-policy.test.ts:833-880)[2m > [22mplaced fill plus clipping equals the demand recomputed with the area, over every time-advancing update [33m 3917[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-authority.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 135503[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mbinds recovery-v6 to the accepted A-P checkpoint and authorizes only moving-produce v2 [33m 339[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mbinds recovery-v7 to the exact recovery-v6 stop and authorizes only moving-produce v3 [33m 346[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mbinds recovery-v8 to the exact recovery-v7 stop and authorizes only moving-produce v4 [33m 356[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mbinds recovery-v9 to the exact recovery-v8 stop and authorizes only moving-produce v5 [33m 351[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mindependently closes all ten supplemental A-P graph checks [33m 123630[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mexecutes the split missing-producer and uncalled-check mutations non-vacuously [33m 584[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mstrict-parses the canonical graph and registers every successor output schema once [33m 3020[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 execution-v2 authority[2m > [22mkeeps every authority path unignored and byte-stable on checkout [33m 5596[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/monopole-far-field.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 89312[2mms[22m[39m
+   [33m[2m✓[22m[39m monopole-matched far field[2m > [22mholds symmetry at the LARGEST fill-CFL, which is what amplifies a ulp shell error [33m 13481[2mms[22m[39m
+   [33m[2m✓[22m[39m monopole-matched far field — construction[2m > [22mholds the shell at exactly sigma_infinity until growth has been measured [33m 359[2mms[22m[39m
+   [33m[2m✓[22m[39m monopole-matched far field — its validity limit[2m > [22mstops being domain-independent below a limit that has to be measured per configuration [33m 9168[2mms[22m[39m
+ [32m✓[39m runner/test/gate4a.test.ts [2m([22m[2m89 tests[22m[2m)[22m[33m 77219[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mpasses the complete synthetic 13-run evidence matrix [33m 5387[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-PROVENANCE trips alone [33m 2262[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-CONFIG trips alone [33m 2694[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-SYMMETRY trips alone on an internally consistent asymmetric delta [33m 2430[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-SYMMETRY trips alone on asymmetric boundary/vapor bits with symmetric occupancy [33m 2432[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NOISE trips alone [33m 2205[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NOISE alone owns representative run-disconnected evidence [33m 2622[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-MASS trips alone [33m 2689[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-DOMAIN trips alone [33m 2681[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-DOMAIN trips alone on a reconstructed contacting crystal [33m 2817[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION trips alone [33m 2541[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION trips alone on shifted threshold [33m 2187[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION trips alone on shifted cycle-0 mean [33m 2149[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION trips alone on far-field run carrying extent witness [33m 2641[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION rejects a size run carrying a far-field witness [33m 1149[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-TERMINATION alone owns a forged transition report and equal fabricated masses [33m 2628[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NUMERIC trips alone on a reopened artifact byte mismatch [33m 1099[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NUMERIC reconstruction rejects multi-witness mutation: orphan witness on an empty-delta row [33m 304[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NUMERIC alone owns a representative malformed delta chain [33m 741[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a derives all eight execution criteria from raw evidence[2m > [22mA-EXEC-NUMERIC owns a checkpoint/scenario metric mismatch [33m 1229[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a branch morphology is nonvacuous against raw attachment chains[2m > [22ma coherent seed-only comparator changes only A-BRANCH from true to false [33m 7355[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a branch morphology is nonvacuous against raw attachment chains[2m > [22mrejects a grown final comparator whose attachment deltas are missing before morphology [33m 1624[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mreopens and cross-links the complete exact payload set [33m 1143[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects Pass-A v1 manifest and scenario identities [33m 1149[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects byte mutations in every Pass-A artifact family [33m 1857[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects missing scenario farFieldWitness metadata keys or types [33m 1020[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects extra scenario farFieldWitness metadata keys or types [33m 1016[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects renamed scenario farFieldWitness metadata keys or types [33m 1016[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects mistyped scenario farFieldWitness metadata keys or types [33m 1013[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mA-EXEC-CONFIG owns corrupt manifest bytes: invalid UTF-8 [33m 1286[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mA-EXEC-CONFIG owns corrupt manifest bytes: invalid JSON [33m 1280[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mA-EXEC-CONFIG owns corrupt manifest bytes: noncanonical whitespace [33m 1290[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mA-EXEC-CONFIG owns corrupt manifest bytes: BOM-prefixed canonical bytes [33m 1286[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mA-EXEC-CONFIG owns corrupt manifest bytes: canonical bytes off the freeze [33m 1285[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a artifact and checkpoint seams[2m > [22mrejects a canonically re-encoded noise header mutation with unchanged field bytes [33m 1687[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4a serial orchestration seams[2m > [22mexecutes the frozen matrix serially without a cross-run resolver [33m 4681[2mms[22m[39m
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22m[2mFAILS checks 3 and 12, and check 2 sees it, with a classifier that makes every terrace a top terrace
+[22m[39mV4 control, every terrace a top terrace: boundary cells changed at the readout and final states [2,0]
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.5769156802662722); 3 FAILS (0.04701230278818764); 5 passes (5.020650561959883e-12); 7 FAILS (0.23116177341603517); 8 passes (7.356510496750263e-16); 12 FAILS (63); 13 passes (0.0000032)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22m[2mFAILS checks 3 and 12, and the down-step shape, with a classifier that reads a down-step as a step
+[22m[39mV4 control, a down-step read as a step: boundary cells changed at the readout and final states [13,5]
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.9937262070933661); 3 FAILS (0.100902029253695); 5 passes (5.020650561959883e-12); 7 FAILS (0.27807830859299365); 8 passes (9.808680662333685e-16); 12 FAILS (61); 13 FAILS (0.0000028)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22m[2mFAILS checks 3 and 7, and check 2 sees it, with an area factor not reset to one on top terraces
+[22m[39mV4 control, F not reset on top terraces: top-terrace cells with a window F other than one at the readout and final states [{"topTerraceCells":15,"windowNotOne":5,"largest":1.3416407864998736},{"topTerraceCells":18,"windowNotOne":6,"largest":1.3416407864998736}]
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.172704678755139); 3 FAILS (0.019008061011502562); 5 passes (3.772537837676282e-12); 7 FAILS (0.3416407864998736); 8 passes (4.9043403311668425e-16); 12 passes (0); 13 passes (0.0000032)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2mV5 control (c) (WP4 V5 protocol item 7)[2m > [22m[2mFAILS O1 on the N16 driver test with a geometric-mass reader that leaves out the partial fill, which passes O1 unmutated
+[22m[39mV5 control (c): unmutated O1 2.63485670374077e-16; mutated O1 0.6777298262738816 (12 records; largest |mass - (19 + fillLedger + holeFillDeficit)| / (19 + fillLedger + holeFillDeficit) 0.6777298262738816 at record 10)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi January negative controls (WP4 January protocol item 8)[2m > [22m[2mthe registered solver passes every check, 3 and 12 among them, on jat-0p2 and jsl-0p4 grown to 8 s, equal to the probe bit for bit
+[22m[39mJanuary controls, jat-0p2 unmutated: 192 solves, equal to evidence/phase10-axisymmetric-jan/probe/runs/at-0p2.json bit for bit; checks: 1 passes (1.8284706016332783e-15); 2 passes (3.121653085109156e-16); 3 passes (3.646886630521542e-12); 5 passes (5.892397680895556e-12); 7 passes (0); 8 passes (1.2260850827917108e-15); 12 passes (0); 13 passes (0.0000032)
+January controls, jsl-0p4 unmutated: 46 solves, equal to evidence/phase10-axisymmetric-jan/probe/runs/sl-0p4.json bit for bit; checks: 1 passes (1.5237255013610681e-16); 2 passes (2.97231056742054e-16); 3 passes (7.56753945491469e-12); 5 passes (3.732791853394701e-12); 7 passes (0); 8 passes (9.808680662333685e-16); 12 passes (0); 13 passes (0.0000028)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi January negative controls (WP4 January protocol item 8)[2m > [22m[2mFAILS checks 3 and 12 with all-top's top-terrace test restored, on jat-0p2 grown to 8 s
+[22m[39mJanuary control 1, all-top with the top-terrace test restored, jat-0p2: boundary cells changed at 4 s and 8 s [6,15]
+  check 12's all-top runs (the copy's, every run a top terrace, against the solver's record) disagree at 201 of 202 solves
+  checks: 1 passes (1.8284706016332783e-15); 2 FAILS (0.9999999999999963); 3 FAILS (0.03537165069167653); 5 passes (5.892397680895556e-12); 7 FAILS (0.41308354736055364); 8 passes (1.2260850827917108e-15); 12 FAILS (222); 13 passes (0.0000032)
+  check 3: readout: FAILS (readout: reported converged true, outer measure 2.027e-2 (test FAILS), balance 3.859e-2, uptake agreement 3.715e-2, uptake error bound 3.859e-2) | final: FAILS (final: reported converged true, outer measure 3.537e-2 (test FAILS), balance 2.730e-1, uptake agreement 2.145e-1, uptake error bound 2.730e-1) | start from u = 0: passes (start from u = 0: reported converged true, outer measure 9.161e-13 (test holds), balance 1.328e-11, uptake agreement 0.000e+0, uptake error bound 5.440e-10) | start from the constant arm at coefficient one: passes (start from the constant arm at coefficient one: reported converged true, outer measure 2.400e-12 (test holds), balance 4.467e-11, uptake agreement 0.000e+0, uptake error bound 1.284e-9) | every solve's record tested (202 solves: reported converged, measure <= 1e-11, balance <= 1e-9, finite uptake error bound): all hold
+  check 12: readout: 38 boundary cells, 0 class and 6 law disagreements (first cell 2178: law 0 (solver) against 1 (harness)); final: 47 boundary cells, 0 class and 15 law disagreements (first cell 14: law 0 (solver) against 2 (harness)); all-top runs at 202 solves (occupancy rebuilt from the recorded completions): 201 disagree (first solve 1: recorded [[1,21,9,9,2,2],[3,10,0,20,1,2]], harness [[1,20,0,7,0,3],[1,21,9,9,2,2],[3,10,0,20,1,2]])
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi January negative controls (WP4 January protocol item 8)[2m > [22m[2mFAILS checks 3 and 12 with control 2, slope with the surface points read without fills, on jsl-0p4 grown to 8 s
+[22m[39mJanuary control 2, slope with the surface points read without fills, jsl-0p4: boundary cells changed at 4 s and 8 s [17,18]; windows of another membership [0,0]
+  43 solves; check 12 disagrees at 42 of 43 solves, 609 cell-solves; 8 s L 0.000005913717869969025 m, D 0.0000011751413733967333 m
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.754610083962353); 3 FAILS (0.12437973483483873); 5 passes (3.732791853394701e-12); 7 passes (0); 8 passes (7.356510496750263e-16); 12 FAILS (609); 13 passes (0.0000032)
+  check 3: readout: FAILS (readout: reported converged true, outer measure 1.244e-1 (test FAILS), balance 6.358e-1, uptake agreement 6.358e-1, uptake error bound 6.358e-1) | final: FAILS (final: reported converged true, outer measure 1.046e-1 (test FAILS), balance 6.730e-1, uptake agreement 6.730e-1, uptake error bound 6.730e-1) | start from u = 0: passes (start from u = 0: reported converged true, outer measure 3.474e-12 (test holds), balance 3.394e-11, uptake agreement 0.000e+0, uptake error bound 1.623e-9) | start from the constant arm at coefficient one: passes (start from the constant arm at coefficient one: reported converged true, outer measure 9.691e-13 (test holds), balance 8.709e-11, uptake agreement 0.000e+0, uptake error bound 5.363e-10) | every solve's record tested (43 solves: reported converged, measure <= 1e-11, balance <= 1e-9, finite uptake error bound): all hold
+  check 12: readout: 18 boundary cells, 0 class and 0 law disagreements; final: 21 boundary cells, 0 class and 0 law disagreements; slope t and g at 43 solves (638 facing cells, from the rebuilt occupancy and the recorded fills): 609 disagree (first solve 1, cell 5: recorded fill 0.4288896873378954, t 0, g 0; harness fill 0.4288896873378954, t 0.0018584609425975507, g 0.04765284468198848)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi January negative controls (WP4 January protocol item 8)[2m > [22m[2mFAILS checks 3 and 12 with control 3, slope with the no-barrier g, on jsl-0p4 grown to 8 s
+[22m[39mJanuary control 3, slope with the no-barrier g, jsl-0p4: boundary cells changed at 4 s and 8 s [17,15]; windows of another membership [0,0]
+  46 solves; check 12 disagrees at 45 of 46 solves, 644 cell-solves; 8 s L 0.000005696639416320783 m, D 8.810763966736235e-7 m
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.252811895751973); 3 FAILS (0.00465346773129828); 5 passes (3.732791853394701e-12); 7 passes (0); 8 passes (4.9043403311668425e-16); 12 FAILS (644); 13 passes (0.0000028)
+  check 3: readout: FAILS (readout: reported converged true, outer measure 4.051e-3 (test FAILS), balance 3.824e-2, uptake agreement 3.683e-2, uptake error bound 3.824e-2) | final: FAILS (final: reported converged true, outer measure 4.653e-3 (test FAILS), balance 4.199e-2, uptake agreement 4.030e-2, uptake error bound 4.199e-2) | start from u = 0: passes (start from u = 0: reported converged true, outer measure 3.474e-12 (test holds), balance 3.394e-11, uptake agreement 0.000e+0, uptake error bound 1.623e-9) | start from the constant arm at coefficient one: passes (start from the constant arm at coefficient one: reported converged true, outer measure 9.691e-13 (test holds), balance 8.709e-11, uptake agreement 0.000e+0, uptake error bound 5.363e-10) | every solve's record tested (46 solves: reported converged, measure <= 1e-11, balance <= 1e-9, finite uptake error bound): all hold
+  check 12: readout: 18 boundary cells, 0 class and 0 law disagreements; final: 20 boundary cells, 0 class and 0 law disagreements; slope t and g at 46 solves (675 facing cells, from the rebuilt occupancy and the recorded fills): 644 disagree (first solve 1, cell 5: recorded fill 0.4288896873378954, t 0.0018584609425975507, g 0.09530568921727596; harness fill 0.4288896873378954, t 0.0018584609425975507, g 0.04765284468198848)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi January negative controls (WP4 January protocol item 8)[2m > [22m[2mFAILS checks 3 and 12 with control 4, slope with a walk that does not stop at convex edges, on jsl-0p4 grown to 8 s
+[22m[39mJanuary control 4, slope with a walk that does not stop at convex edges, jsl-0p4: boundary cells changed at 4 s and 8 s [3,4]; windows of another membership [3,4]
+  46 solves; check 12 disagrees at 45 of 46 solves, 168 cell-solves; 8 s L 0.000005656166665701332 m, D 8.275274227007824e-7 m
+  checks: 1 passes (1.5237255013610681e-16); 2 FAILS (0.44179963146639495); 3 FAILS (0.010338635167406322); 5 passes (3.732791853394701e-12); 7 passes (0); 8 passes (9.808680662333685e-16); 12 FAILS (168); 13 passes (0.0000028)
+  check 3: readout: FAILS (readout: reported converged true, outer measure 1.289e-4 (test FAILS), balance 5.340e-4, uptake agreement 5.340e-4, uptake error bound 5.341e-4) | final: FAILS (final: reported converged true, outer measure 1.034e-2 (test FAILS), balance 3.426e-2, uptake agreement 3.426e-2, uptake error bound 3.455e-2) | start from u = 0: passes (start from u = 0: reported converged true, outer measure 3.474e-12 (test holds), balance 3.394e-11, uptake agreement 0.000e+0, uptake error bound 1.623e-9) | start from the constant arm at coefficient one: passes (start from the constant arm at coefficient one: reported converged true, outer measure 9.691e-13 (test holds), balance 8.709e-11, uptake agreement 0.000e+0, uptake error bound 5.363e-10) | every solve's record tested (46 solves: reported converged, measure <= 1e-11, balance <= 1e-9, finite uptake error bound): all hold
+  check 12: readout: 18 boundary cells, 0 class and 0 law disagreements; final: 20 boundary cells, 0 class and 0 law disagreements; slope t and g at 46 solves (703 facing cells, from the rebuilt occupancy and the recorded fills): 168 disagree (first solve 1, cell 755: recorded fill 0, t 0.2793612414678314, g 0.9935538048061748; harness fill 0, t 0.558722482935662, g 0.9983790482170659)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi corner-cell negative controls (WP4 follow-up protocol item 8)[2m > [22m[2mthe registered solver passes every check, 3, 7 and 12 among them, on fcb-0p2 grown to 8 s, equal to the probe bit for bit
+[22m[39mcorner-cell controls, fcb-0p2 unmutated: 189 solves, equal to evidence/phase10-axisymmetric-corner/probe/corner-basal/jat-0p2.row.json bit for bit; checks: 1 passes (1.8284706016332783e-15); 2 passes (3.121653085109156e-16); 3 passes (2.4000835542970894e-12); 5 passes (5.892397680895556e-12); 7 passes (0); 8 passes (1.961736132466737e-15); 12 passes (0); 13 passes (0.0000032)
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi corner-cell negative controls (WP4 follow-up protocol item 8)[2m > [22m[2mFAILS checks 3 and 12 with corner-basal's kink and concave cells restored to coefficient one, on fcb-0p2 grown to 8 s: the mutated run is all-top
+[22m[39mcorner-cell control 1, kink and concave cells restored to coefficient one, fcb-0p2: boundary cells changed at 4 s and 8 s [6,9]
+  checks: 1 passes (1.8284706016332783e-15); 2 FAILS (0.9999907018447376); 3 FAILS (0.13278538855300856); 5 passes (5.892397680895556e-12); 7 passes (0); 8 passes (1.2260850827917108e-15); 12 FAILS (15); 13 passes (0.0000032)
+  check 3: readout: FAILS (readout: reported converged true, outer measure 1.289e-1 (test FAILS), balance 2.677e-1, uptake agreement 2.112e-1, uptake error bound 2.677e-1) | final: FAILS (final: reported converged true, outer measure 1.328e-1 (test FAILS), balance 2.594e-1, uptake agreement 2.060e-1, uptake error bound 2.594e-1) | start from u = 0: passes (start from u = 0: reported converged true, outer measure 9.161e-13 (test holds), balance 1.328e-11, uptake agreement 0.000e+0, uptake error bound 5.440e-10) | start from the constant arm at coefficient one: passes (start from the constant arm at coefficient one: reported converged true, outer measure 2.400e-12 (test holds), balance 4.467e-11, uptake agreement 0.000e+0, uptake error bound 1.284e-9) | every solve's record tested (192 solves: reported converged, measure <= 1e-11, balance <= 1e-9, finite uptake error bound): all hold
+  check 12: readout: 38 boundary cells, 0 class and 6 law disagreements (first cell 1497: law 0 (solver) against 1 (harness)); final: 47 boundary cells, 0 class and 9 law disagreements (first cell 1004: law 0 (solver) against 1 (harness)); all-top runs at 192 solves (occupancy rebuilt from the recorded completions): 0 disagree
+
+[90mstdout[2m | solver-axi/test/negative-controls.test.ts[2m > [22m[2msolver-axi corner-cell negative controls (WP4 follow-up protocol item 8)[2m > [22m[2mFAILS checks 7 and 3 with F = 1 on corner-basal's kink and concave cells, on fcb-0p2 grown to 8 s
+[22m[39mcorner-cell control 2, F = 1 on kink and concave cells, fcb-0p2: boundary cells changed at 4 s and 8 s [5,7]
+  checks: 1 passes (1.8284706016332783e-15); 2 FAILS (0.24528494211785246); 3 FAILS (0.020774785659886396); 5 passes (5.892397680895556e-12); 7 FAILS (0.4142135623730949); 8 passes (1.4713020993500528e-15); 12 passes (0); 13 passes (0.0000032)
+  check 7: readout: FAILS (F 1 is not the window F 1.2649110640673515 on the copy's kink cell 1497; F 1 is not the window F 1.2649110640673515 on the copy's kink cell 2183; F 1 is not the window F 1.414213562373095 on the copy's kink cell 2284; F 1 is not the window F 1.2649110640673515 on the copy's kink cell 2289; F 1 is not the window F 1.414213562373095 on the copy's kink cell 2483; 34 facing cells (F = 1), 5 kink and 0 concave cells (the window F, read from the class; 0 with a window F of one); largest |F - copy| 0.4142135623730949) | final: FAILS (F 1 is not the window F 1.2649110640673515 on the copy's kink cell 1103; F 1 is not the window F 1.386750490563073 on the copy's kink cell 2282; F 1 is not the window F 1.4100479758212647 on the copy's kink cell 2382; F 1 is not the window F 1.2649110640673515 on the copy's kink cell 2581; F 1 is not the window F 1.4041398907543263 on the copy's kink cell 2879; 41 facing cells (F = 1), 7 kink and 0 concave cells (the window F, read from the class; 0 with a window F of one); largest |F - copy| 0.41004797582126473)
+  check 3: readout: FAILS (readout: reported converged true, outer measure 1.866e-2 (test FAILS), balance 4.256e-2, uptake agreement 4.083e-2, uptake error bound 4.256e-2) | final: FAILS (final: reported converged true, outer measure 2.077e-2 (test FAILS), balance 4.609e-2, uptake agreement 4.406e-2, uptake error bound 4.609e-2) | start from u = 0: passes (start from u = 0: reported converged true, outer measure 9.161e-13 (test holds), balance 1.328e-11, uptake agreement 0.000e+0, uptake error bound 5.440e-10) | start from the constant arm at coefficient one: passes (start from the constant arm at coefficient one: reported converged true, outer measure 2.400e-12 (test holds), balance 4.467e-11, uptake agreement 0.000e+0, uptake error bound 1.284e-9) | every solve's record tested (189 solves: reported converged, measure <= 1e-11, balance <= 1e-9, finite uptake error bound): all hold
+
+ [32m✓[39m solver-axi/test/negative-controls.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 70324[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V1b negative controls (WP4 V1b protocol item 8)[2m > [22mthe registered solver reads inside the mark at 32 cells and passes every check, check 3 recomputed by the harness [33m 520[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V1b negative controls (WP4 V1b protocol item 8)[2m > [22mFAILS with the area factor fixed at one under uniform-facet basal at 32 cells: beyond 2% (probe +5.602%) [33m 313[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V1b negative controls (WP4 V1b protocol item 8)[2m > [22mFAILS check 3 with a closure that reads alphaHK at the cell value, though its error is inside the mark [33m 678[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mthe registered solver passes every check on v4t-0p4 at 8 s, equal to the probe, its final state stepped [33m 1425[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mFAILS checks 3 and 12, and check 2 sees it, with a classifier that makes every terrace a top terrace [33m 1406[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mFAILS checks 3 and 12, and the down-step shape, with a classifier that reads a down-step as a step [33m 1303[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mFAILS checks 3 and 7, and check 2 sees it, with an area factor not reset to one on top terraces [33m 1404[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi V4 negative controls (WP4 V4 protocol item 8)[2m > [22mrestores the registered V4 solver after the mutations [33m 1389[2mms[22m[39m
+   [33m[2m✓[22m[39m V5 control (c) (WP4 V5 protocol item 7)[2m > [22mFAILS O1 on the N16 driver test with a geometric-mass reader that leaves out the partial fill, which passes O1 unmutated [33m 534[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi January negative controls (WP4 January protocol item 8)[2m > [22mthe registered solver passes every check, 3 and 12 among them, on jat-0p2 and jsl-0p4 grown to 8 s, equal to the probe bit for bit [33m 11537[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi January negative controls (WP4 January protocol item 8)[2m > [22mFAILS checks 3 and 12 with all-top's top-terrace test restored, on jat-0p2 grown to 8 s [33m 10707[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi January negative controls (WP4 January protocol item 8)[2m > [22mFAILS checks 3 and 12 with control 2, slope with the surface points read without fills, on jsl-0p4 grown to 8 s [33m 1087[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi January negative controls (WP4 January protocol item 8)[2m > [22mFAILS checks 3 and 12 with control 3, slope with the no-barrier g, on jsl-0p4 grown to 8 s [33m 1056[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi January negative controls (WP4 January protocol item 8)[2m > [22mFAILS checks 3 and 12 with control 4, slope with a walk that does not stop at convex edges, on jsl-0p4 grown to 8 s [33m 1046[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi January negative controls (WP4 January protocol item 8)[2m > [22mrestores the registered January solver after the mutations [33m 2082[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi corner-cell negative controls (WP4 follow-up protocol item 8)[2m > [22mthe registered solver passes every check, 3, 7 and 12 among them, on fcb-0p2 grown to 8 s, equal to the probe bit for bit [33m 10859[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi corner-cell negative controls (WP4 follow-up protocol item 8)[2m > [22mFAILS checks 3 and 12 with corner-basal's kink and concave cells restored to coefficient one, on fcb-0p2 grown to 8 s: the mutated run is all-top [33m 10619[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi corner-cell negative controls (WP4 follow-up protocol item 8)[2m > [22mFAILS checks 7 and 3 with F = 1 on corner-basal's kink and concave cells, on fcb-0p2 grown to 8 s [33m 10874[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi corner-cell negative controls (WP4 follow-up protocol item 8)[2m > [22mrestores the registered corner-basal solver after the mutations [33m 1122[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-intake.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 68883[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I synthetic lifecycle[2m > [22mruns exact produce, safely resumes a partial candidate, verifies, and publishes beside unchanged A-S bytes [33m 15345[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I synthetic lifecycle[2m > [22mrefuses duplicate artifacts, wrong dependency, and wrong evaluator provenance before any new write [33m 10558[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I synthetic lifecycle[2m > [22mrejects a producer-only shared currency-derivation bug [33m 9094[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I synthetic lifecycle[2m > [22mrejects an implementation that omits a registered check-caller invocation [33m 9088[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I synthetic lifecycle[2m > [22mrefuses a committed post-freeze support-module drift [33m 8308[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-I freeze-before-input ordering[2m > [22mrefuses observation from a descendant HEAD before any endpoint or NAS operation [33m 5633[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-executor.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 57144[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mlosing concurrent run acquires no authorization observation before the writer lock [33m 1435[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mruns a read-only preflight against a clean committed synthetic code freeze without opening rows [33m 4561[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mrejects stage-set, command, path, and resource mutations in retained preflight bytes [33m 4316[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mrejects dependency schema substitution and callable, preflight, and eager-worker transitive drift [33m 16221[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22maccepts the registered c0-publish dependency schema and rejects a generic-schema substitution [33m 12763[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 bounded non-solver executor[2m > [22mvalidates the distinct c0-publish independent-verification dependency shape and six-artifact roster [33m 17540[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-scope-overlay.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 56831[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S scope overlay[2m > [22mrejects a coordinated zero-blocker validation-credit upgrade even with repaired report and index [33m 733[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S scope overlay[2m > [22mrejects a coordinated producer-provenance rewrite even with a repaired artifact index [33m 725[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S scope overlay[2m > [22mrequires the exact candidate-local receipt path at the CLI boundary [33m 979[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mrejects a structurally valid committed post-freeze classification-protocol drift [33m 1793[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mrequires an exact passing A-P dependency lifecycle before A-S preflight [33m 14766[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mexecutes the exact clean-head produce, verify, publish sequence and resumes exact publication [33m 7094[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mrefuses a dirty preflight and a tampered retained observed runtime [33m 4288[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mrejects terminal obligation-set drift and malformed mutation witnesses [33m 6611[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mprevalidates a conflicting receipt destination and safely retries after its removal [33m 6419[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-S static packet lifecycle[2m > [22mresumes either exact scope-only or receipt-only partial publication orientation [33m 11785[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-executor.test.ts [2m([22m[2m67 tests[22m[2m)[22m[33m 54837[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mreopens the exact nine-generation stop before recovery-v9 lock acquisition [33m 563[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mreopens the accepted V5 A-P freeze from Git after the V8 source successor [33m 15651[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrequires the live run-lock token before any current A-P candidate write [33m 4396[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mraw-projects all seven produce cap prefixes with a strict equality boundary [33m 882[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22madmits only exact freeze lifecycle dirt and a normal launch-HEAD index [33m 1155[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mserializes distinct packets under the catalogue-bound package lock [33m 534[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects materialized successor runs before locking and admits verify-existing [33m 1333[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mbinds resolution metadata to the exact HEAD blob while accepting only Git-equivalent EOLs [33m 612[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects hard-linked source closure bytes and alternate loaders [33m 8901[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects a coherently changed assume-unchanged manifest and dependency [33m 439[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mreopens a historical launch manifest after a later evidence-manifest commit [33m 541[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mbinds the retained preflight manifest identity to the recorded launch HEAD bytes [33m 394[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22madmits only exact direct prototype inspections in trusted strict parsers [33m 4117[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects node:fs from the radial producer builtin closure [33m 912[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects node:child_process from the radial producer builtin closure [33m 911[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mresolves the live publish producer, verifier, and check-caller closures under exact builtin rosters [33m 11930[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 filesystem and closure refusal boundary[2m > [22mrejects tuning a producer dependency that existed at the science freeze [33m 740[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-reference-lifecycle.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 47977[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22msupplies frozen static source bytes to the independent refusal checker [33m 2944[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mderives, independently checks, publishes, and retries exact synthetic bytes [33m 10175[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mpublishes a registered discrepancy refusal instead of silently dropping the artifact [33m 7699[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mreexecutes the independent check and rejects a post-check receipt mutation [33m 5262[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrejects an unknown field in a scientific candidate before independent checking [33m 2781[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrejects tracked code drift and untracked static source locators [33m 766[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22maccepts Git-equivalent CRLF only for package metadata and keeps protocol bytes exact [33m 3906[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrecursively detects a forbidden dynamic local import [33m 864[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrejects an aliased staging parent before writing an attempt [33m 1569[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrejects a retained publication timestamp that predates its independent check [33m 5236[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V neutral S5 reference lifecycle[2m > [22mrejects future timestamps at the derive and check command boundaries [33m 6775[2mms[22m[39m
+ [32m✓[39m app/test/phase4-verify.test.ts [2m([22m[2m59 tests[22m[2m)[22m[33m 44178[2mms[22m[39m
+   [33m[2m✓[22m[39m frozen run completeness and provenance[2m > [22mthe visual harness rejects a Pass-A v1 bundle before capture output exists [33m 338[2mms[22m[39m
+   [33m[2m✓[22m[39m real publication provenance is derived from recorded Git objects[2m > [22maccepts immutable recorded commits without requiring recorded HEAD == current HEAD [33m 617[2mms[22m[39m
+   [33m[2m✓[22m[39m real publication provenance is derived from recorded Git objects[2m > [22mrejects both false and true ancestry rewrites against independently recomputed facts [33m 486[2mms[22m[39m
+   [33m[2m✓[22m[39m real publication provenance is derived from recorded Git objects[2m > [22mrejects solver source rewrites at an otherwise descendant recorded commit [33m 3577[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness test-hook isolation[2m > [22man ordinary harness without IPC never activates or waits for a test hook [33m 350[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness output-parent swap hooks[2m > [22mfails closed when the absent output parent becomes a Pass A junction after the verifying log [33m 358[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness output-parent swap hooks[2m > [22mcleans trusted staging when the output parent becomes a Pass A junction after staging [33m 363[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness staged-file hard-link attacks[2m > [22mrejects a first-PNG destination precreated as a hard link to the Pass A manifest [33m 4724[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness staged-file hard-link attacks[2m > [22mrejects a staged manifest precreated as a hard link to the Pass A report [33m 10511[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness staged-file hard-link attacks[2m > [22mrejects a post-create external hard link before publication [33m 10503[2mms[22m[39m
+   [33m[2m✓[22m[39m visual harness staged-file hard-link attacks[2m > [22mrolls back and rejects a post-rename external hard link before publication verification [33m 10592[2mms[22m[39m
+ [32m✓[39m runner/test/gate5-runner.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 38633[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane runner[2m > [22mpublishes only after stable clean provenance and source snapshots [33m 1976[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane runner[2m > [22mremoves the canonical lane when source identity drifts after rename [33m 1166[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane runner[2m > [22mruns the probe from the snapshot root, never the live working tree [33m 1542[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mexports a detached commit-bound worktree that live edits cannot change [33m 1025[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mderives the registered inventory from the commit, not from the checkout [33m 1327[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mreleases the snapshot when the inventory read fails [33m 686[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mrefuses a snapshot request without a full commit id [33m 405[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mremoves the snapshot without descending into the installed dependencies [33m 701[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mquarantines the snapshot before any recursive removal [33m 637[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 immutable source snapshot[2m > [22mrefuses to delete a replacement that appears at the private snapshot path [33m 642[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mreopens the lane, re-derives all criteria, and commits the index last [33m 2707[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mre-derives the lane's commit inventory with no seams at all [33m 5352[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrejects a lane from another commit [33m 1920[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrejects source drift before aggregate publication [33m 1564[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mdetects post-publication lane mutation and removes only its aggregate files [33m 1922[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrefuses to delete a replacement aggregate report during failed cleanup [33m 2295[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrecovers an authenticated orphan report after an interrupted publication [33m 3087[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrejects aggregate report mutation against its commit marker [33m 2672[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrejects hard-linked aggregate artifacts [33m 2664[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mnever overwrites completed aggregate evidence [33m 2328[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mrejects unindexed aggregate-directory entries [33m 1526[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 aggregate gate[2m > [22mmakes both public commands flagless at the CLI boundary [33m 349[2mms[22m[39m
+ [32m✓[39m runner/test/gate4b.test.ts [2m([22m[2m78 tests[22m[2m)[22m[33m 38162[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mpasses the complete synthetic 11-run evidence matrix [33m 1354[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mrecords all eight diagnostic morphology verdicts on the same matrix [33m 352[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-PROVENANCE trips alone [33m 804[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-CONFIG trips alone [33m 1097[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-TERMINATION trips alone [33m 1090[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-SYMMETRY trips alone on an internally consistent asymmetric delta [33m 1097[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-NOISE trips alone on a shifted witness stream [33m 939[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-CONVERGENCE trips alone [33m 1102[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-SURFACE trips alone [33m 1100[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-LEDGER trips alone [33m 1084[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-PECLET trips alone [33m 1086[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-CHECKPOINT trips alone [33m 590[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-NUMERIC trips alone on a reopened artifact byte mismatch [33m 397[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-COMPLETE trips alone on a missing registered sweep point [33m 998[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b derives all twelve execution criteria from raw evidence[2m > [22mB-EXEC-COMPLETE trips alone on a duplicated registered record [33m 872[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22mwrong surface policy fails B-EXEC-CONFIG [33m 307[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22ma legacy-v3 checkpoint artifact fails B-EXEC-CHECKPOINT [33m 611[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22ma checkpoint policy shift fails B-EXEC-CHECKPOINT [33m 613[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22mresidual-only convergence claims fail B-EXEC-CONVERGENCE [33m 1104[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22ma forged divergence report that disagrees with shell/exchange fails B-EXEC-CONVERGENCE [33m 1107[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22mclipped-demand omission fails B-EXEC-LEDGER [33m 1085[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b rejects the registered LK negative list by name[2m > [22man incomplete temperature sweep fails B-EXEC-COMPLETE [33m 966[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b noise witnesses are independently recomputed[2m > [22ma divergent same-seed replay fails B-EXEC-NOISE alone [33m 1116[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b noise witnesses are independently recomputed[2m > [22ma witness cell set detached from the reconstructed boundary fails B-EXEC-NOISE [33m 1094[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b noise witnesses are independently recomputed[2m > [22mepsilon/seed round-trip through the frozen LK v2 checkpoint is enforced [33m 916[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b timeline evidence is independently recomputed[2m > [22mclamping the transformed negatives to zero fails the bitwise density transform [33m 1109[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b timeline evidence is independently recomputed[2m > [22mthe cross-temperature vapor ledger catches final-temperature multiplication by name [33m 1100[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mreopens and cross-links the complete exact payload set [33m 428[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mrejects byte mutations in every Pass-B artifact family [33m 1243[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mB-EXEC-CONFIG owns corrupt manifest bytes: invalid UTF-8 [33m 386[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mB-EXEC-CONFIG owns corrupt manifest bytes: invalid JSON [33m 400[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mB-EXEC-CONFIG owns corrupt manifest bytes: noncanonical whitespace [33m 380[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mB-EXEC-CONFIG owns corrupt manifest bytes: BOM-prefixed canonical bytes [33m 379[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b artifact and checkpoint seams[2m > [22mB-EXEC-CONFIG owns corrupt manifest bytes: canonical bytes off the freeze [33m 381[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b serial orchestration seams[2m > [22mexecutes the frozen matrix serially and publishes a verifiable bundle on validity [33m 1705[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b serial orchestration seams[2m > [22mrecords diagnostic morphology misses without blocking exit 0 or publication [33m 1690[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b serial orchestration seams[2m > [22man execution-integrity failure publishes nothing and exits 1 by name [33m 1440[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b serial orchestration seams[2m > [22mrefuses to present an execution-valid verdict without a verified publication [33m 1136[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b serial orchestration seams[2m > [22mrefuses to present an execution-invalid verdict that carries a publication [33m 1427[2mms[22m[39m
+   [33m[2m✓[22m[39m gate4b real solver integration (tiny dims)[2m > [22mcaptures a validated dual-outcome noise witness and replays bit-identically [33m 717[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-hole-filling.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 29788[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22m-4.5 M1: enabled preserves ordinary evolution including geometric completion [33m 4556[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22m-4.5 M1_NO_DIP_ABLATION: enabled preserves ordinary evolution including geometric completion [33m 9682[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22m-5 M1: enabled preserves ordinary evolution including geometric completion [33m 4491[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22m-5 M1_NO_DIP_ABLATION: enabled preserves ordinary evolution including geometric completion [33m 9686[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22mM1 still grows kinetically with exact attached symmetry at fill-CFL 0.2 [33m 508[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0056 geometric completion counterfactual[2m > [22mM1_NO_DIP_ABLATION still grows kinetically with exact attached symmetry at fill-CFL 0.2 [33m 572[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-balance-policy.test.ts [2m([22m[2m60 tests[22m[2m)[22m[33m 26228[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — converged maintained-shell solves[2m > [22mleaves no dead pixel and no negative exchange in a one-layer groove, where v6 has both [33m 1111[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — exact D6h symmetry[2m > [22mholds field, fills and attached set invariant on the fixed-sigma shell [33m 313[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — exact D6h symmetry[2m > [22mholds at the LARGEST registered fill-CFL on the monopole-matched shell [33m 17155[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — exact D6h symmetry[2m > [22mis bit-identical between two runs with the same options [33m 1892[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — ledger identity with the facet area[2m > [22mNON-TAUTOLOGICAL: placed fill plus clipping equals independently recomputed demand [33m 3037[2mms[22m[39m
+   [33m[2m✓[22m[39m balance-hv-facet-v7 — final snapshots, and every refusal by name[2m > [22mround-trips a version-2 final snapshot of a grown state with its policy name [33m 451[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-solver.test.ts [2m([22m[2m41 tests[22m[2m)[22m[33m 23379[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — divergence identity (§4.4 test 3)[2m > [22mat convergence, Dirichlet injection equals signed net boundary exchange [33m 410[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — ledger identity (§4.4 test 4)[2m > [22mfill ledger + hole-fill deficit account for every attached cell and every partial fill [33m 3156[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — ledger identity (§4.4 test 4)[2m > [22mNON-TAUTOLOGICAL: the ledger delta equals independently recomputed kinetic demand [33m 1026[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — legacy-v3 sink-vs-demand regression[2m > [22mCOMPUTED: legacy Robin absorption vs converged-field per-sweep demand [33m 1935[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — fill-CFL (§4.4 test 5, kinetic-only per the round-2 correction)[2m > [22mno growth step's KINETIC fill ever exceeds the bound [33m 2904[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — growth, determinism, symmetry[2m > [22ma crystal grows at all (plan, Stage 2b check) [33m 4383[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — growth, determinism, symmetry[2m > [22mtwo runs with the same options are bit-identical (pinned-oracle scope) [33m 3825[2mms[22m[39m
+   [33m[2m✓[22m[39m LKSolver — growth, determinism, symmetry[2m > [22mnoise off, hexPrism: every attachment delta is D6h-invariant and the full metric reads 0 [33m 4365[2mms[22m[39m
+   [33m[2m✓[22m[39m opposing-vapor mean, D6h equivariance[2m > [22mv6 is an ordering change only: it reaches the same state v5 does at this scale [33m 526[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-zero-crossing.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 17063[2mms[22m[39m
+   [33m[2m✓[22m[39m zero-crossing completion — case 4: option-on identity where the solve succeeds today (R-iv4)[2m > [22mthe v6 run of lk-solver.test.ts:1220-1231 [33m 471[2mms[22m[39m
+   [33m[2m✓[22m[39m zero-crossing completion — case 4: option-on identity where the solve succeeds today (R-iv4)[2m > [22mthe 28-cube monopole run of monopole-far-field.test.ts:79-90 [33m 15848[2mms[22m[39m
+   [33m[2m✓[22m[39m zero-crossing completion — case 4: option-on identity where the solve succeeds today (R-iv4)[2m > [22mthe [6,1] hole-fill geometry of lk-hole-filling.test.ts:42-95, with the unchanged rule [33m 388[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/prepared-kinetics.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 15987[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 legacy-v3 noise=0 [33m 522[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 legacy-v3 noise=0.375 [33m 488[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v4 noise=0 [33m 481[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v4 noise=0.375 [33m 482[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v5 noise=0 [33m 484[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v5 noise=0.375 [33m 480[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v6 noise=0 [33m 477[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK_A1 aggregate-hv-g1h1-v6 noise=0.375 [33m 484[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK legacy-v3 noise=0 [33m 482[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK legacy-v3 noise=0.375 [33m 478[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v4 noise=0 [33m 482[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v4 noise=0.375 [33m 477[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v5 noise=0 [33m 480[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v5 noise=0.375 [33m 481[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v6 noise=0 [33m 479[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mCAK aggregate-hv-g1h1-v6 noise=0.375 [33m 477[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 legacy-v3 noise=0 [33m 485[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 legacy-v3 noise=0.375 [33m 484[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v4 noise=0 [33m 481[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v4 noise=0.375 [33m 480[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v5 noise=0 [33m 476[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v5 noise=0.375 [33m 479[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v6 noise=0 [33m 478[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1 aggregate-hv-g1h1-v6 noise=0.375 [33m 483[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION legacy-v3 noise=0 [33m 476[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION legacy-v3 noise=0.375 [33m 481[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v4 noise=0 [33m 476[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v4 noise=0.375 [33m 481[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v5 noise=0 [33m 483[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v5 noise=0.375 [33m 481[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v6 noise=0 [33m 478[2mms[22m[39m
+   [33m[2m✓[22m[39m prepared LK kinetics are a bit-identical solver refactor[2m > [22mM1_NO_DIP_ABLATION aggregate-hv-g1h1-v6 noise=0.375 [33m 482[2mms[22m[39m
+ [32m✓[39m runner/test/gate5-evidence.test.ts [2m([22m[2m51 tests[22m[2m)[22m[33m 15822[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mpublishes and independently reopens the complete indexed graph [33m 2374[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mreconstructs an interleaved global readback audit from per-fixture artifacts [33m 1588[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22muses the real core decoders when no test-only checkpoint seam is supplied [33m 423[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects UTF-8 BOMs in terminal evidence [33m 427[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects an indexed artifact byte mutation after publication [33m 1588[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects noncanonical JSON even if a caller edits a JSON artifact directly [33m 1586[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects unindexed extra files [33m 1588[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects a coherent index kind shift against the frozen artifact graph [33m 1587[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrejects hard-linked artifacts and removes its private failed attempt [33m 399[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mdetects a staging mutation before rename and leaves no canonical lane [33m 808[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 lane evidence publication[2m > [22mrefuses to delete a replacement that appears at the private staging path [33m 806[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR-0019 G-G Dirichlet corrected-mass ledger[2m > [22mpublishes the complete registered chronology and both device witnesses [33m 1964[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR-0019 G-G Dirichlet corrected-mass ledger[2m > [22mrejects a negative-control roster the runner's own replay does not observe [33m 357[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-facet-dips.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 14313[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0055 finite facet preparation[2m > [22m-4.5 both preserves ordinary evolution through attachment [33m 3474[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0055 finite facet preparation[2m > [22m-4.5 neither preserves ordinary evolution through attachment [33m 3300[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0055 finite facet preparation[2m > [22m-5 both preserves ordinary evolution through attachment [33m 3428[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0055 finite facet preparation[2m > [22m-5 neither preserves ordinary evolution through attachment [33m 3311[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-historical-ap.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 16127[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 accepted historical A-P reopen[2m > [22mreopens the complete accepted prefix through its retained V5 protocol and exact 15 paths [33m 15952[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-lifecycle.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 15985[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 lifecycle whole-file publication overlay[2m > [22mreopens the accepted A-P lifecycle through its retained recovery-v5 protocol only [33m 15806[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-resume.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 13278[2mms[22m[39m
+   [33m[2m✓[22m[39m LK v3 field-adopting restore[2m > [22mCAK: direct, checkpoint-every-cycle, and multiply resumed evolution are exact [33m 5545[2mms[22m[39m
+   [33m[2m✓[22m[39m LK v3 field-adopting restore[2m > [22mM1: direct, checkpoint-every-cycle, and multiply resumed evolution are exact [33m 5478[2mms[22m[39m
+   [33m[2m✓[22m[39m LK v3 field-adopting restore[2m > [22mCAK: converged multi-sweep continuation remains exact after nonlinear events [33m 1118[2mms[22m[39m
+   [33m[2m✓[22m[39m LK v3 field-adopting restore[2m > [22mM1: converged multi-sweep continuation remains exact after nonlinear events [33m 1120[2mms[22m[39m
+ [32m✓[39m runner/test/gate4-protocol.test.ts [2m([22m[2m90 tests[22m[2m)[22m[33m 12599[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrecomputes real open-tube geometry and passes distinct streams plus a full-state replay [33m 397[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'shifted canonical seed' [33m 428[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw guard mutation: 'wrong dimensions' [33m 407[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects a reused ensemble execution identity through A-HOLLOW-NONVACUOUS [33m 336[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects independent replay divergence in 'previous occupancy' [33m 331[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects independent replay divergence in 'final occupancy' [33m 326[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects independent replay divergence in 'surface field' [33m 330[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects independent replay divergence in 'vapor field' [33m 335[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects raw solid, sealed, pre-hollowed, and domain-contact geometry by A-HOLLOW-EACH [33m 1345[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mignores fabricated metric claims and independently derives a solid failure [33m 336[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mrejects seed-vacuous occupancy, replay divergence, identity reuse, and overlapping buffers [33m 1366[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22mkeeps structural inspection independent from raw morphology checks [33m 334[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 4 hollow ensemble validators[2m > [22menforces the 12,000-cycle cap on every Pass A hollow primary and replay [33m 1898[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-ap-lifecycle.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 13236[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P retained lifecycle[2m > [22mruns the exact produce/verify/publish commands and republishes only identical bytes [33m 6119[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P retained lifecycle[2m > [22mrefuses CLI omission and a receipt path outside the candidate [33m 1523[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P retained lifecycle[2m > [22mrejects verification-path, duplicate-attempt-root, and packet-path catalogue mutations [33m 1048[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P retained lifecycle[2m > [22mrejects checkout-unstable callable bytes [33m 1064[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P retained lifecycle[2m > [22mrejects post-verification control tampering and handcrafted execution provenance [33m 3482[2mms[22m[39m
+ [32m✓[39m runner/test/discovery-resume.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 10430[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mserializes stale-owner replacement and admits only one of two real worker contenders [33m 625[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: ordinary [33m 625[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: no-dip [33m 555[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: both [33m 575[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: neither [33m 548[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: basal-only [33m 573[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: prism-only [33m 550[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: width [33m 576[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: early width [33m 586[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: warm to cold [33m 605[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mmatches complete scientific output across multiple resumes: cold to warm no-dip [33m 1850[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mpreserves and removes uncommitted event/snapshot tails, ignoring an incomplete generation [33m 415[2mms[22m[39m
+   [33m[2m✓[22m[39m discovery row continuation[2m > [22mcontinues an actually killed worker in a fresh process with identical scientific output [33m 1322[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/known-answer.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 9348[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer walk on spheres[2m > [22mreturns the radius of a spherical cavity and brackets a hexagonal prism [33m 499[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer walk on spheres[2m > [22mrecovers the exact capacitance of a sphere inside a concentric sphere [33m 991[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer walk on spheres[2m > [22mrecovers the unit cube's published 0.6607 and a 4:1 prolate spheroid in free space [33m 3051[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer walk on spheres[2m > [22mgives a sphere in a hexagonal-prism cavity the leading-order value from the cavity radius [33m 1598[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer static solve[2m > [22mfinds the same transport total in the far field as in the surface exchange [33m 1858[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-event-stepping.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 8530[2mms[22m[39m
+   [33m[2m✓[22m[39m event stepping — case 10: the ledger identity, recomputed outside the solver[2m > [22maggregate-hv-g1h1-v6: placed fill plus clipping equals the summed demand over 60 updates [33m 2966[2mms[22m[39m
+   [33m[2m✓[22m[39m event stepping — case 10: the ledger identity, recomputed outside the solver[2m > [22mbalance-hv-facet-v7: placed fill plus clipping equals the summed demand over 60 updates [33m 3606[2mms[22m[39m
+   [33m[2m✓[22m[39m event stepping — case 11: order and counts[2m > [22m(a) before (b) before (c); tick counts every update; each count equals its kind's updates [33m 564[2mms[22m[39m
+ [32m✓[39m solver-axi/test/crosscheck.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 7279[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi start fill (V5 item 1): absent and all-zero fills give the same bytes[2m > [22muniform-facet basal (V5's arm): every event, readout, state and ledger value equals the run without a start fill [33m 1632[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi start fill (V5 item 1): absent and all-zero fills give the same bytes[2m > [22mconstant at alphaHK 1 (control (b)'s arm): every event, readout, state and ledger value equals the run without a start fill [33m 941[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi start fill (V5 item 1): absent and all-zero fills give the same bytes[2m > [22mtop-terrace (V4's arm): every event, readout, state and ledger value equals the run without a start fill [33m 1970[2mms[22m[39m
+   [33m[2m✓[22m[39m V5 table over a synthetic roster (items 5 to 7) and R's refusals by name[2m > [22mrefuses a solver-axi row whose recorded oracle digest is not its oracle record's, v5s-c7 without a start at or after t2, an item 6 difference and a failed check 11 [33m 2072[2mms[22m[39m
+ [32m✓[39m runner/test/gate5-protocol.test.ts [2m([22m[2m47 tests[22m[2m)[22m[33m 6915[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mre-derives the unmutated capture's raw evidence from its own payload [33m 376[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mreturns the frozen control inventory in registered order [33m 348[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mobserves an owner-independent failing set for the tolerance bypass [33m 354[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-WINDOWS-BACKEND-RELABEL corrupts its named evidence and is refused by the evaluator [33m 360[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-PROTOCOL-HASH-SHIFT corrupts its named evidence and is refused by the evaluator [33m 358[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-REQUIRED-LIMIT-DOWNGRADE corrupts its named evidence and is refused by the evaluator [33m 356[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-AXIS-SWAP corrupts its named evidence and is refused by the evaluator [33m 358[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-WRONG-BOUNDARY-CLAMP corrupts its named evidence and is refused by the evaluator [33m 357[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-STALE-PING-PONG corrupts its named evidence and is refused by the evaluator [33m 359[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-LK-RESIDUAL-ONLY corrupts its named evidence and is refused by the evaluator [33m 359[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-SYMMETRY-BIT corrupts its named evidence and is refused by the evaluator [33m 358[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-DOMAIN-CONTACT corrupts its named evidence and is refused by the evaluator [33m 357[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-EXCESSIVE-DISPATCH corrupts its named evidence and is refused by the evaluator [33m 359[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-LATE-EDIT-ACK corrupts its named evidence and is refused by the evaluator [33m 357[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-LATE-FIRST-FRAME corrupts its named evidence and is refused by the evaluator [33m 355[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-FULL-FIELD-PER-FRAME corrupts its named evidence and is refused by the evaluator [33m 356[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-CHECKPOINT-DTYPE-SHIFT corrupts its named evidence and is refused by the evaluator [33m 358[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-TOLERANCE-BYPASS corrupts its named evidence and is refused by the evaluator [33m 359[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 negative controls executed at their named boundary[2m > [22mNC-ARTIFACT-BYTE-MUTATION corrupts its named evidence and is refused by the evaluator [33m 357[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-comparison-publisher.test.ts [2m([22m[2m33 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m[33m 6042[2mms[22m[39m
+   [33m[2m✓[22m[39m Run B comparison NAS publisher[2m > [22mpublishes the exact 17-file bundle by one verified same-share rename [33m 435[2mms[22m[39m
+   [33m[2m✓[22m[39m Run B comparison NAS publisher[2m > [22mallows a source hard link because staged files are exclusive fresh copies [33m 407[2mms[22m[39m
+   [33m[2m✓[22m[39m Run B comparison NAS publisher[2m > [22mrejects forged browser witnesses even when the top-level status remains pass [33m 1703[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/discovery-resume.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 5626[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mround-trips the registered N126 early-width state and continues its complete fields [33m 700[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mordinary M1: repeated resumes preserve fields, order, diagnostics and evolution [33m 453[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mordinary no-dip: repeated resumes preserve fields, order, diagnostics and evolution [33m 407[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mboth: repeated resumes preserve fields, order, diagnostics and evolution [33m 414[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mneither: repeated resumes preserve fields, order, diagnostics and evolution [33m 420[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mbasal-only: repeated resumes preserve fields, order, diagnostics and evolution [33m 414[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mprism-only: repeated resumes preserve fields, order, diagnostics and evolution [33m 417[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mfull width: repeated resumes preserve fields, order, diagnostics and evolution [33m 417[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mearly-only: resumes on both sides of the physical-time cutoff retain the switch [33m 398[2mms[22m[39m
+   [33m[2m✓[22m[39m separate discovery continuation[2m > [22mlate-only: resumes on both sides of the physical-time cutoff retain the switch [33m 402[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-basal-width.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 5276[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0058 exposed-support basal width experiment[2m > [22mmatches the broad control from nonuniform vapor with nonzero fill [33m 607[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0058 exposed-support basal width experiment[2m > [22mmatches the dipped control from nonuniform vapor with nonzero fill [33m 1098[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0059 early/late basal-width history[2m > [22mpreserves the nonuniform early-only numerical prefix and accumulated fill [33m 1094[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0059 early/late basal-width history[2m > [22mcrosses the early-only cutoff without splitting and changes both coupled kinetics without attachment [33m 305[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0059 early/late basal-width history[2m > [22mpreserves the nonuniform late-only numerical prefix and accumulated fill [33m 1163[2mms[22m[39m
+   [33m[2m✓[22m[39m ADR 0059 early/late basal-width history[2m > [22mcrosses the late-only cutoff without splitting and changes both coupled kinetics without attachment [33m 313[2mms[22m[39m
+ [32m✓[39m solver-axi/test/harness.test.ts [2m([22m[2m111 tests[22m[2m)[22m[33m 5177[2mms[22m[39m
+   [33m[2m✓[22m[39m item 7's probe agreement on the registered 0.4 um rows, through the producer and the table's scorer[2m > [22mjat-0p4: every check passes, and L, R0, D, H0 and V at 4 s and 8 s, the solve count and the event times equal the probe's bit for bit [33m 1072[2mms[22m[39m
+   [33m[2m✓[22m[39m item 7's probe agreement on the registered 0.4 um rows, through the producer and the table's scorer[2m > [22mjsl-0p4: every check passes, and L, R0, D, H0 and V at 4 s and 8 s, the solve count and the event times equal the probe's bit for bit [33m 1035[2mms[22m[39m
+   [33m[2m✓[22m[39m fcb-0p4 through January's trajectory and the shared scorer, corner-basal taken explicitly (follow-up items 1, 6 and 7)[2m > [22mJanuary's scorer refuses a case naming corner-basal by name, never reading it as all-top [33m 1018[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/known-answer-balance.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 4907[2mms[22m[39m
+   [33m[2m✓[22m[39m known-answer static solve under balance-hv-facet-v7[2m > [22mfinds its growth total in the far field too, where v6's is not [33m 3702[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-radial.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 5219[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 radial production and independent evaluation[2m > [22mencodes the exact 5,891-byte witness and binds the S5 science protocol [33m 4172[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-aggregate.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4554[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V S6 aggregate[2m > [22mkeeps aggregate producers outside the independent evaluator closure [33m 4546[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-hardening.test.ts [2m([22m[2m57 tests[22m[2m | [22m[33m15 skipped[39m[2m)[22m[33m 3986[2mms[22m[39m
+   [33m[2m✓[22m[39m evidence manifest pinning[2m > [22mdoes not mistake an eval import with the library at argv[1] for direct CLI execution [33m 376[2mms[22m[39m
+   [33m[2m✓[22m[39m evidence manifest pinning[2m > [22mmakes a live manifest update wait until the current lock holder exits its action [33m 470[2mms[22m[39m
+   [33m[2m✓[22m[39m workpack is self-contained[2m > [22mbuilds a pack whose grow-batch resolves and dry-runs from inside the pack [33m 329[2mms[22m[39m
+   [33m[2m✓[22m[39m archive-pack ledger semantics[2m > [22mfails closed on malformed, wrong-format, and absent priors (round-2) [33m 330[2mms[22m[39m
+   [33m[2m✓[22m[39m grow-batch frame-enabled resume[2m > [22mdoes not skip wrong spec, dimensions, domain, ticks, seed, noise, extraction, cadence, or final tick [33m 689[2mms[22m[39m
+ [32m✓[39m runner/test/gate-enforce.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 3678[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/gg-solver.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 3471[2mms[22m[39m
+   [33m[2m✓[22m[39m GGSolver — mass conservation (gate at full size runs via runner; this is the dev-grid version)[2m > [22mcrystal-free control run characterizes the float floor [33m 317[2mms[22m[39m
+   [33m[2m✓[22m[39m GGSolver — mass conservation (gate at full size runs via runner; this is the dev-grid version)[2m > [22mconserves total mass to < 1e-10 relative over 10 000 ticks GROWN, noise OFF, reflecting [33m 1934[2mms[22m[39m
+   [33m[2m✓[22m[39m GGSolver — mass conservation (gate at full size runs via runner; this is the dev-grid version)[2m > [22mconserves total mass with noise ON (the §6 form conserves by construction) [33m 552[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-permanent-control-readiness.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3864[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 9 S2 permanent-control readiness[2m > [22mderives the exact 51-row census and refuses both controls without running or scoring [33m 312[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 9 S2 permanent-control readiness[2m > [22mrejects shifted frozen inputs instead of accepting caller-attested availability [33m 2044[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 9 S2 permanent-control readiness[2m > [22mrefuses present-day source drift rather than re-pinning the historical protocol [33m 1165[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 9 S2 permanent-control readiness[2m > [22mbinds the bounded protocol and every named input and implementation artifact [33m 336[2mms[22m[39m
+ [32m✓[39m runner/test/discovery-retained-observations.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2939[2mms[22m[39m
+   [33m[2m✓[22m[39m permanent discovery observations[2m > [22mretains real switch states and accepted boundaries beyond rotation without changing science [33m 556[2mms[22m[39m
+   [33m[2m✓[22m[39m permanent discovery observations[2m > [22mresumes through switch capture and repairs an interrupted committed copy before rotation [33m 493[2mms[22m[39m
+   [33m[2m✓[22m[39m permanent discovery observations[2m > [22mcaptures central attachment batches with their requested boundary setting (false) [33m 784[2mms[22m[39m
+   [33m[2m✓[22m[39m permanent discovery observations[2m > [22mcaptures central attachment batches with their requested boundary setting (true) [33m 818[2mms[22m[39m
+ [32m✓[39m runner/test/discovery-resume-publication.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 3043[2mms[22m[39m
+   [33m[2m✓[22m[39m bounded checkpoint publication retries[2m > [22mgeneration: transient EPERM publishes the exact new state once [33m 331[2mms[22m[39m
+   [33m[2m✓[22m[39m bounded checkpoint publication retries[2m > [22mgeneration: transient EACCES publishes the exact new state once [33m 311[2mms[22m[39m
+   [33m[2m✓[22m[39m bounded checkpoint publication retries[2m > [22mgeneration: transient EBUSY publishes the exact new state once [33m 308[2mms[22m[39m
+   [33m[2m✓[22m[39m bounded checkpoint publication retries[2m > [22mgeneration: persistent EIO preserves the prior valid checkpoint [33m 303[2mms[22m[39m
+   [33m[2m✓[22m[39m bounded checkpoint publication retries[2m > [22mpointer: transient EPERM publishes the exact new state once [33m 303[2mms[22m[39m
+ [32m✓[39m runner/test/gate6-aggregate.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 3455[2mms[22m[39m
+ [32m✓[39m solver-axi/test/growth.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2772[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi growth by event stepping (protocol item 3)[2m > [22mgrows the 8-cell sphere at alphaHK 0.1 to the probe's time to size within 0.1 points (item 7) [33m 507[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi growth to an end time with readouts (V4 item 3)[2m > [22mequals a radius-rule run event for event before the cut, bit for bit, on the constant and uniform-facet arms [33m 1823[2mms[22m[39m
+ [32m✓[39m solver-axi/test/stepped.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 2652[2mms[22m[39m
+   [33m[2m✓[22m[39m each arm at 0.4 um to 8 s with the 4 s readout against the probe's record (items 3, 4 and 7)[2m > [22msolves each start body from u = 0 and from the constant arm at coefficient one (check 5), and takes the remedy floor [33m 1080[2mms[22m[39m
+   [33m[2m✓[22m[39m fcb-0p4 to 8 s with the 4 s readout against the probe's corner-basal record (follow-up items 4 and 7)[2m > [22mequals the probe bit for bit: L, R0, D, H0 and V at 4 s and 8 s, the solve and completion counts, Newton steps, inner iterations, restarts, the largest outer measure and balance, and the field file [33m 1072[2mms[22m[39m
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mlaunch row=fixture-0 active=1 remaining=4
+launch row=fixture-1 active=2 remaining=3
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mfinish row=fixture-1 code=0 signal=null active=1 completed=1/5
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mlaunch row=fixture-2 active=2 remaining=2
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mfinish row=fixture-0 code=0 signal=null active=1 completed=2/5
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mlaunch row=fixture-3 active=2 remaining=1
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mfinish row=fixture-2 code=0 signal=null active=1 completed=3/5
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mlaunch row=fixture-4 active=2 remaining=0
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mfinish row=fixture-3 code=0 signal=null active=1 completed=4/5
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mexecutes independent processes at the requested overlap and retains each exact command/log/exit
+[22m[39mfinish row=fixture-4 code=0 signal=null active=0 completed=5/5
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mkills its active workers and leaves queued work unstarted when memory falls
+[22m[39mlaunch row=slow-0 active=1 remaining=2
+launch row=slow-1 active=2 remaining=1
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mkills its active workers and leaves queued work unstarted when memory falls
+[22m[39mfinish row=slow-0 code=null signal=SIGTERM active=1 completed=1/3
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mkills its active workers and leaves queued work unstarted when memory falls
+[22m[39mfinish row=slow-1 code=null signal=SIGTERM active=0 completed=2/3
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2menforces a hard wall budget and stops a failing probe queue
+[22m[39mlaunch row=slow-first active=1 remaining=1
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2menforces a hard wall budget and stops a failing probe queue
+[22m[39mfinish row=slow-first code=null signal=SIGTERM active=0 completed=1/2
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mretains a crashed worker while allowing independent science rows to continue
+[22m[39mlaunch row=fail-first active=1 remaining=1
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mretains a crashed worker while allowing independent science rows to continue
+[22m[39mfinish row=fail-first code=7 signal=null active=0 completed=1/2
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mretains a crashed worker while allowing independent science rows to continue
+[22m[39mlaunch row=surviving active=1 remaining=0
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mnamed batch execution[2m > [22m[2mretains a crashed worker while allowing independent science rows to continue
+[22m[39mfinish row=surviving code=0 signal=null active=0 completed=2/2
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mcheckpointed attempt records[2m > [22m[2mpreserves each resumed process attempt and refuses accidental reuse of its logs
+[22m[39mlaunch row=checkpointed active=1 remaining=0
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mcheckpointed attempt records[2m > [22m[2mpreserves each resumed process attempt and refuses accidental reuse of its logs
+[22m[39mfinish row=checkpointed code=0 signal=null active=0 completed=1/1
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mcheckpointed attempt records[2m > [22m[2mpreserves each resumed process attempt and refuses accidental reuse of its logs
+[22m[39mlaunch row=checkpointed active=1 remaining=0
+
+[90mstdout[2m | runner/test/hil-bld-batch-execution.test.ts[2m > [22m[2mcheckpointed attempt records[2m > [22m[2mpreserves each resumed process attempt and refuses accidental reuse of its logs
+[22m[39mfinish row=checkpointed code=0 signal=null active=0 completed=1/1
+
+ [32m✓[39m runner/test/hil-bld-batch-execution.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2588[2mms[22m[39m
+   [33m[2m✓[22m[39m named batch execution[2m > [22mexecutes independent processes at the requested overlap and retains each exact command/log/exit [33m 795[2mms[22m[39m
+   [33m[2m✓[22m[39m named batch execution[2m > [22mretains a crashed worker while allowing independent science rows to continue [33m 529[2mms[22m[39m
+   [33m[2m✓[22m[39m checkpointed attempt records[2m > [22mpreserves each resumed process attempt and refuses accidental reuse of its logs [33m 566[2mms[22m[39m
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mlaunch row=gd21-bld-f0-basal-only active=1 remaining=2
+launch row=gd21-bld-f0-neither active=2 remaining=1
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-f0-basal-only code=0 signal=null active=1 completed=1/3
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mlaunch row=gd21-bld-c0-neither active=2 remaining=0
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-f0-neither code=0 signal=null active=1 completed=2/3
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-c0-neither code=0 signal=null active=0 completed=3/3
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mlaunch row=gd21-bld-f0-basal-only active=1 remaining=2
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-f0-basal-only code=0 signal=null active=0 completed=1/3
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mlaunch row=gd21-bld-f0-neither active=1 remaining=1
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-f0-neither code=0 signal=null active=0 completed=2/3
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mlaunch row=gd21-bld-c0-neither active=1 remaining=0
+
+[90mstdout[2m | runner/test/bld-growth-dynamics-oct21.test.ts[2m > [22m[2mBLD growth dynamics dispatch and recovery[2m > [22m[2mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline
+[22m[39mfinish row=gd21-bld-c0-neither code=0 signal=null active=0 completed=3/3
+
+ [32m✓[39m runner/test/bld-growth-dynamics-oct21.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2385[2mms[22m[39m
+   [33m[2m✓[22m[39m BLD growth dynamics dispatch and recovery[2m > [22mbinds BLD, all scientific rows and producer/runtime while recording workers per attempt [33m 369[2mms[22m[39m
+   [33m[2m✓[22m[39m BLD growth dynamics dispatch and recovery[2m > [22mlists only BLD and rejects HIL/probe/invalid worker routes before output creation [33m 935[2mms[22m[39m
+   [33m[2m✓[22m[39m BLD growth dynamics dispatch and recovery[2m > [22mrefills and resumes unfinished BLD rows at fewer workers, retaining attempt logs without a wall deadline [33m 1081[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0-lifecycle.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 2134[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0 frozen existing-byte lifecycle[2m > [22minstalls derive and publish artifacts idempotently at only the registered destination [33m 1050[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-transaction-lib.test.ts [2m([22m[2m43 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 2007[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-kinetic-sphere.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 2116[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 kinetic-sphere comparator[2m > [22mrecovers a planted constant coefficient and holds one history out correctly [33m 786[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 kinetic-sphere comparator[2m > [22mrecovers a planted barrier and holds one history out [33m 548[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 kinetic-sphere comparator[2m > [22mreproduces the Phase 9 rescale fit and its leave-one-history-out folds exactly [33m 559[2mms[22m[39m
+ [32m✓[39m runner/test/phase5-lk-reduction-shadow.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1999[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 LK f32 reduction shadow[2m > [22mmeasures every frozen blocking LK topology before production WGSL exists [33m 1994[2mms[22m[39m
+ [32m✓[39m solver-axi/test/terrace.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1912[2mms[22m[39m
+   [33m[2m✓[22m[39m the sibling Newton entry (V4 item 3: V1b item 3's tests and limits unchanged)[2m > [22mis reached from index.ts by the import audit (check 9) [33m 1394[2mms[22m[39m
+ [32m✓[39m runner/test/phase5-wp0.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2035[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 5 criteria freeze[2m > [22mruns the pre-GPU binary32 shadow inside the frozen envelope [33m 2029[2mms[22m[39m
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mlaunch row=gd21-hil-w4-h1-broad active=1 remaining=2
+launch row=gd21-hil-w4-h1-early20-w6 active=2 remaining=1
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h1-broad code=0 signal=null active=1 completed=1/3
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mlaunch row=gd21-hil-w4-h3-broad active=2 remaining=0
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h1-early20-w6 code=0 signal=null active=1 completed=2/3
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h3-broad code=0 signal=null active=0 completed=3/3
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mlaunch row=gd21-hil-w4-h1-broad active=1 remaining=2
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h1-broad code=0 signal=null active=0 completed=1/3
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mlaunch row=gd21-hil-w4-h1-early20-w6 active=1 remaining=1
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h1-early20-w6 code=0 signal=null active=0 completed=2/3
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mlaunch row=gd21-hil-w4-h3-broad active=1 remaining=0
+
+[90mstdout[2m | runner/test/hil-growth-dynamics-oct21.test.ts[2m > [22m[2mHIL October21 long growth dynamics queue[2m > [22m[2mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer
+[22m[39mfinish row=gd21-hil-w4-h3-broad code=0 signal=null active=0 completed=3/3
+
+ [32m✓[39m runner/test/hil-growth-dynamics-oct21.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2101[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL October21 long growth dynamics queue[2m > [22mbinds ceiling and scientific identity, allowing only bounded operational worker changes [33m 332[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL October21 long growth dynamics queue[2m > [22mroutes real list and rejects wrong-host/invalid-worker launches before touching output [33m 686[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL October21 long growth dynamics queue[2m > [22mrefills a bounded process fixture and routes bootstrap resume at a lower count without a wall timer [33m 1079[2mms[22m[39m
+ [32m✓[39m solver-axi/test/newton.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1875[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi growth with the uniform-facet arm (V1b item 3, Growth)[2m > [22mgrows the 8-cell basal sphere to the probe's time to size, every event's Newton solve converged [33m 1171[2mms[22m[39m
+ [32m✓[39m runner/test/hil-large-batch-oct11.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1765[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 11 HIL queue[2m > [22mrefuses a changed campaign binding and either earlier batch's resume identity [33m 633[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 11 HIL queue[2m > [22mroutes the executable list and checkpointed workers to this roster without a probe route [33m 1125[2mms[22m[39m
+ [32m✓[39m runner/test/hil-exploration-oct10.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1729[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 10 HIL exploration[2m > [22mpreserves the original supplement binding and refuses cross-batch or changed resume identity [33m 567[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 10 HIL exploration[2m > [22mroutes the executable list and checkpointed workers to this roster without a probe route [33m 1158[2mms[22m[39m
+ [32m✓[39m runner/test/hil-supplement.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1607[2mms[22m[39m
+   [33m[2m✓[22m[39m registered HIL history and pressure supplement[2m > [22mrefuses changed source, runtime, host, row and operational budget before resume [33m 467[2mms[22m[39m
+   [33m[2m✓[22m[39m registered HIL history and pressure supplement[2m > [22mroutes the executable list and both checkpointed worker commands through the registered batch [33m 1137[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-oracle-modes.test.ts [2m([22m[2m53 tests[22m[2m)[22m[33m 1380[2mms[22m[39m
+ [32m✓[39m solver-axi/test/import-boundary.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1390[2mms[22m[39m
+   [33m[2m✓[22m[39m solver-axi import boundary (protocol item 8, check 9)[2m > [22mcloses over solver-axi/src and core/src only, with no package, builtin or test hook [33m 1389[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-hard-form-probes.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1293[2mms[22m[39m
+   [33m[2m✓[22m[39m named-crystal hard-form probe tranche[2m > [22mmaterializes every custom seed as a fitting connected GG+ initial condition [33m 1260[2mms[22m[39m
+ [32m✓[39m runner/test/hil-two-day-oct12.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1425[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 12 HIL wave[2m > [22mbinds continuation to this roster and refuses changed source, row, runtime or concurrency [33m 430[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 12 HIL wave[2m > [22mroutes the actual CLI to this roster and its existing checkpointed worker [33m 985[2mms[22m[39m
+ [32m✓[39m runner/test/hil-facet-pressure-oct19.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1470[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 19 HIL facet and pressure comparison[2m > [22mbinds resume to the exact roster, source, runtime, host and worker count [33m 431[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 19 HIL facet and pressure comparison[2m > [22mroutes the real CLI without starting a scientific case [33m 1035[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-obligation-preflight.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 1525[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 A-P strict contracts[2m > [22mkeeps every registered research output trackable with raw-byte-stable attributes [33m 1294[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/surface-cycle-hardening.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 1347[2mms[22m[39m
+   [33m[2m✓[22m[39m SurfaceOperator cycle ownership hardening[2m > [22mmakes direct and wrapper G-G cycles bit-identical with noise enabled [33m 463[2mms[22m[39m
+ [32m✓[39m runner/test/hil-domain-seed-oct19.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1429[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 19 HIL domain and seed comparison[2m > [22mbinds resume to this roster, source, runtime, host and worker count [33m 431[2mms[22m[39m
+   [33m[2m✓[22m[39m registered October 19 HIL domain and seed comparison[2m > [22mroutes the real CLI to the finite roster and existing checkpointed worker [33m 994[2mms[22m[39m
+ [32m✓[39m runner/test/grow-lk.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1345[2mms[22m[39m
+   [33m[2m✓[22m[39m grow-lk policy/checkpoint evidence path[2m > [22mproduces bit-identical compact checkpoints sequentially and in concurrent processes [33m 509[2mms[22m[39m
+ [32m✓[39m runner/test/nas-assets-catalog.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1294[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked NAS asset catalogue[2m > [22mre-derives every machine-readable tracked owner selection [33m 467[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked NAS asset catalogue[2m > [22massigns every live ledger row to exactly one collection owner [33m 763[2mms[22m[39m
+ [32m✓[39m core/test/lk-resume-checkpoint.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1220[2mms[22m[39m
+   [33m[2m✓[22m[39m streamed LK resume checkpoint v3[2m > [22msplits f64 fields exactly at the fixed chunk boundary without crossing field/alignment seams [33m 1180[2mms[22m[39m
+ [32m✓[39m runner/test/hil-bld-batch-resume.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1355[2mms[22m[39m
+   [33m[2m✓[22m[39m explicit first-batch resume[2m > [22mbinds resume to the original checkpointed campaign, exact probe, host, source, runtime and rows [33m 855[2mms[22m[39m
+ [32m✓[39m runner/test/hil-transfer-nov22.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1277[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November22 finite transfer queue[2m > [22mbinds all 180 cases while limiting simultaneous workers to sixteen [33m 439[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November22 finite transfer queue[2m > [22mlists the finite queue and refuses other hosts, old rows, extra arguments and probes [33m 808[2mms[22m[39m
+ [32m✓[39m runner/test/hil-exploration-nov18.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1248[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November18 finite exploration queue[2m > [22mbinds all 192 cases while limiting simultaneous workers to sixteen [33m 399[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November18 finite exploration queue[2m > [22mlists the finite queue and refuses other hosts, old rows, extra arguments and probes [33m 820[2mms[22m[39m
+ [32m✓[39m runner/test/hil-pressure-check-nov17.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1136[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November17 pressure check[2m > [22mbinds the producer and full roster while limiting this queue to sixteen workers [33m 332[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November17 pressure check[2m > [22mexercises the list CLI and rejects other hosts, old rows, extra arguments and probes [33m 797[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-wp2-ladder-eval.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 1168[2mms[22m[39m
+ [32m✓[39m runner/test/evidence-integrity.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1152[2mms[22m[39m
+   [33m[2m✓[22m[39m evidence integrity (Phase 6 lessons, enforced)[2m > [22mevery file in the manifest exists and matches its digest [33m 980[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-independent-evidence-scripts.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1084[2mms[22m[39m
+ [32m✓[39m runner/test/hil-onset-pressure-nov16.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1113[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November16 onset pressure[2m > [22mexercises the list CLI and rejects other hosts, old rows, extra arguments and probes [33m 841[2mms[22m[39m
+ [32m✓[39m runner/test/hil-central-filling-nov11-readout.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1006[2mms[22m[39m
+   [33m[2m✓[22m[39m central-filling retained observation readout[2m > [22mreads real retained solver arrays and accepted maps without advancing them; unachieved ages remain missing [33m 766[2mms[22m[39m
+ [32m✓[39m runner/test/hil-adventures-nov12.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1063[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November12 registered adventures[2m > [22mexercises the real list CLI and refuses invalid host, row, argument and probe routes [33m 820[2mms[22m[39m
+ [32m✓[39m runner/test/hil-supply-onset-nov13.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1086[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November13 supply onset[2m > [22mexercises the list CLI and rejects other hosts, old rows, extra arguments and probes [33m 810[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-baseline-probes.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 944[2mms[22m[39m
+   [33m[2m✓[22m[39m named-crystal baseline probe tranche[2m > [22mmaterializes every custom profile as a fitting, connected GG+ seed [33m 910[2mms[22m[39m
+ [32m✓[39m runner/test/hil-onset-followup-nov13.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1072[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL November13 registered follow-up[2m > [22mexercises the list CLI and rejects other hosts, old rows, extra arguments and probes [33m 832[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-legacy-restore.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 904[2mms[22m[39m
+   [33m[2m✓[22m[39m legacy NAS restore and restored-tree verifier[2m > [22mscans alias namespaces by directory rather than once per flat file [33m 555[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-search-protocol-successor.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 923[2mms[22m[39m
+ [32m✓[39m runner/test/hil-front-forecast-nov26.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 956[2mms[22m[39m
+   [33m[2m✓[22m[39m registered HIL attachment forecast[2m > [22mresumes a real row across both sides of forecast publication, validating before any further update [33m 748[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-compose-accept.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 797[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-holefill.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 875[2mms[22m[39m
+ [32m✓[39m runner/test/hil-central-filling-nov11.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 880[2mms[22m[39m
+   [33m[2m✓[22m[39m HIL central filling registered wave[2m > [22mroutes the real HIL-only entry and rejects wrong rows before creating output [33m 671[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-target-book.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 984[2mms[22m[39m
+   [33m[2m✓[22m[39m published Phase 8 freeze[2m > [22mre-derives the book, pins, and split from published bytes [33m 929[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-spatial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 815[2mms[22m[39m
+   [33m[2m✓[22m[39m optional spatial boundary observations[2m > [22mrecords the converged pre-update boundary without changing numerical trajectories [33m 814[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mgt-analytic.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 910[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 9 M-GT frozen foundation[2m > [22mexact-binds the knowledge files, equation sources, hypothesis, and prior diagnostic range [33m 303[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-schema-promotion.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 844[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 C0V schema promotion[2m > [22mkeeps every new research contract pretty-2 LF, trackable, and byte-stable [33m 750[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/timeline-environment.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 720[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-facet-factorial.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 742[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-final-package.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 765[2mms[22m[39m
+   [33m[2m✓[22m[39m Phase 10 final package[2m > [22mmatches the published report to its bound producer commit [33m 750[2mms[22m[39m
+ [32m✓[39m runner/test/hil-batch2.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 730[2mms[22m[39m
+   [33m[2m✓[22m[39m registered HIL second batch[2m > [22mroutes the real entry point to its own roster and refuses old worker IDs [33m 429[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-dbt-publication.test.ts [2m([22m[2m67 tests[22m[2m)[22m[33m 613[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-baker.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 477[2mms[22m[39m
+ [32m✓[39m runner/test/cli-entry.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 569[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-direct-accept.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 497[2mms[22m[39m
+ [32m✓[39m runner/test/discovery-budget.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 514[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-followup.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 448[2mms[22m[39m
+   [33m[2m✓[22m[39m post-Phase-10 follow-up wave 2[2m > [22mruns one abrupt event at its exact first extent crossing [33m 444[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/oracle-modes-harness.test.ts [2m([22m[2m67 tests[22m[2m)[22m[33m 438[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-preflight-observer.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 676[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-out.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 497[2mms[22m[39m
+   [33m[2m✓[22m[39m grow-params --growth-out[2m > [22mwrites a gutcheck-growth-v1 asset the website decoder rules accept [33m 313[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-cavity-analysis.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 409[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-build-index-catalog.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 426[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-basal-history.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 394[2mms[22m[39m
+ [32m✓[39m runner/test/gate4-aggregate.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 417[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-animation-queue-cli.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 442[2mms[22m[39m
+   [33m[2m✓[22m[39m gut-check animation queue CLI[2m > [22mplans portable A/B manifests and dry-runs both workers [33m 442[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-b-branches.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 350[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-search-protocol.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 353[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-ladder-reader.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 395[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/known-answer-zero-crossing.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 340[2mms[22m[39m
+ [32m✓[39m runner/test/progress-index.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 334[2mms[22m[39m
+ [32m✓[39m runner/test/depletion-metric.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 337[2mms[22m[39m
+ [32m✓[39m runner/test/grow-lk-balance-policy.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 353[2mms[22m[39m
+   [33m[2m✓[22m[39m grow-lk and balance-hv-facet-v7 (ADR 0064)[2m > [22mrefuses the policy by name, as a recognised policy without a runner protocol, and writes nothing [33m 352[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-restore-cli.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 343[2mms[22m[39m
+ [32m✓[39m runner/test/hil-bld-batch-summary.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 340[2mms[22m[39m
+ [32m✓[39m runner/test/bld-growth-dynamics-oct21-readout.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 322[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-resolution-production.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 318[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-direct-production.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 182[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-balance-policy-negative-controls.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 282[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-executor-dispatch.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 287[2mms[22m[39m
+ [32m✓[39m runner/test/hil-growth-dynamics-oct21-readout.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 304[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-cavity.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 274[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-b-acquisition.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 263[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-semantic-fingerprint.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 273[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/phase6-ablation-arm.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 250[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-basal-width.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 281[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-wp2-ladder-independent.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 305[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-measurement-adapters-row-parsers.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 238[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-focused-discovery.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 216[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/diffusion.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 223[2mms[22m[39m
+ [32m✓[39m runner/test/vite-nas-serving.test.ts [2m([22m[2m23 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m[32m 214[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-provenance.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 204[2mms[22m[39m
+ [32m✓[39m runner/test/hil-warm-refinement.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 205[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-protocol.test.ts [2m([22m[2m50 tests[22m[2m)[22m[32m 208[2mms[22m[39m
+ [32m✓[39m runner/test/gate3.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 166[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-resolution-production-c.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 172[2mms[22m[39m
+ [32m✓[39m solver-axi/test/operator.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-moving-static-reference.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 167[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-heldout-source-lock.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 168[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-arm2.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 171[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mf-mk2-publication.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 152[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-arm3.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-direct-production-2.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 154[2mms[22m[39m
+ [32m✓[39m runner/test/nas-assets.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 145[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-measurement-adapters.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 119[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-sweep.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+ [32m✓[39m runner/test/gate4-evidence.test.ts [2m([22m[2m44 tests[22m[2m)[22m[32m 115[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mgp-intake.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 215[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-dbt-model.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 112[2mms[22m[39m
+ [32m✓[39m runner/test/rule7-lint.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-selection-lib.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-source-overlay.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-comparison-builder.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-executor-worker.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 94[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/operator.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 90[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/gg-plus-solver.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-bootstrap.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m solver-axi/test/steady.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-compose.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-fleet.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-photo-match-cli.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-discovery.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-knowledge-source.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/dirichlet.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/layout.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m runner/test/growth-study-assets.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m app/test/gpuengine.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-plot-extraction-v3.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m app/test/dendrite-data.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mpk-residual-foundation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 100[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-direct-production-review.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-worker-progress.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-final-resolution-c-cadence-repair.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-publication-finalization-paths.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m runner/test/gate4a-reference.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m runner/test/nas-asset-lib.test.ts [2m([22m[2m52 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-plot-extraction.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-early-stop-probes.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mv-preflight.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-benchmark-selection.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m runner/test/oracle-modes-route.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m core/test/metrics.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m app/test/inspect.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-bacon-successor.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-benchmark-final.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m core/test/libbrecht.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-corpus-local.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m runner/test/phase8-native-history.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m app/test/stoprule.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/gg-surface.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-radial-reference.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m runner/test/nas-mount-identity.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-aggregate-parent.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m core/test/lattice.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-contracts.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m core/test/timeline.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m app/test/ggtimeline.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m runner/test/render-worktrees-closeout-nas-publication.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m app/test/gutcheck-growth-format.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-crossplatform.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m core/test/checkpoint.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-ms-categorical.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m core/test/prng.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m app/test/gpu-instrument.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m runner/test/bld-growth-dynamics-oct21-roster.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mf-mk2-model.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-transport-analytic.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mh-msr-foundation.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-dbt-preflight.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m runner/test/hil-bld-batch-roster.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-nas.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/diffusion.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-long.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/lk-cycle-phase.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m runner/test/growth-gallery-restore.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/lk-applied-noise.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m runner/test/suite-integrity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m app/test/gpuview.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m app/test/gutcheck-scene-motion.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-hollowing-rivals.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-size-strata.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m app/test/gutcheck-growth-comparison-record.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m app/test/snapshot.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-catalog.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/transport.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m app/test/named-crystal-catalog-service.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m runner/test/pgm.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m runner/test/gate2b-v4-artifact.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-sdak.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m app/test/display.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m runner/test/gate5-readback-attribution.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m app/test/growth-statistics.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-kinetic-sphere-main.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m app/test/gutcheck-growth-framing.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m app/test/colormap.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m core/test/target-observables.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m core/test/surface-policy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m runner/test/gutcheck-growth-scientific-nas-publication.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m runner/test/phase6-diagram.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m app/test/protocol.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-cavity-geometry.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-watchdog-transition.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m runner/test/phase9-mv-eligibility.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m solver-axi/test/grid.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m app/test/scenarios.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-publication.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m app/test/lkoverlays.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/lk-conversion.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m app/test/growth-study-data.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m solver-cpu/test/spherical-reference.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/slice.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-static-parent.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/gpudevice.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/hexgeom.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-cavity-spatial.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m core/test/params.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/overlays.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/surface.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/gutcheck-animation-queue.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/growth-comparison-contract.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/lk-input.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/growth-scene.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-adaptive.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-radial-publish-parent.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/lk-conversion-balance-policy.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/post-phase10-confirm.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-current-audit.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m app/test/three-views.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-radial-parent.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/hud.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m runner/test/phase10-c0v-s6-moving-locked-dispatch.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/catalog-volume.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m runner/test/named-crystal-baseline-probe-review.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/readout.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/growth-asset.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/lk-cycle.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/growth-study-library.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/growth-scene-review-camera.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m solver-gpu/test/gg-surface-numerical.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m app/test/spike-gg-realism-frame.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m285 passed[39m[22m[90m (285)[39m
+[2m      Tests [22m [1m[32m3826 passed[39m[22m[2m | [22m[33m23 skipped[39m[90m (3849)[39m
+[2m   Start at [22m 13:03:16
+[2m   Duration [22m 1474.20s[2m (transform 3.66s, setup 0ms, collect 71.31s, tests 1369.97s, environment 26ms, prepare 13.48s)[22m
+

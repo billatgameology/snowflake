@@ -1,0 +1,942 @@
+{
+ "shapes": [
+  {
+   "name": "staircase",
+   "grid": {
+    "columns": 16,
+    "rows": 8,
+    "h": 1
+   },
+   "note": "heights per column i=0..11 = 4,4,4,3,3,3,2,2,2,1,1,1; z=0 mirror plane; axis at r=0",
+   "filled": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     11,
+     0
+    ]
+   ],
+   "boundary": [
+    {
+     "i": 0,
+     "j": 4,
+     "class": "basal-up",
+     "windowF": 1,
+     "nFilledInWindow": 11,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 1,
+     "j": 4,
+     "class": "basal-up",
+     "windowF": 1.109992,
+     "nFilledInWindow": 10,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 2,
+     "j": 4,
+     "class": "basal-up",
+     "windowF": 1.167161,
+     "nFilledInWindow": 9,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 3,
+     "j": 3,
+     "class": "kink",
+     "windowF": 1.264911,
+     "nFilledInWindow": 14,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "window"
+     },
+     "allTop": {
+      "law": "one",
+      "F": "window"
+     }
+    },
+    {
+     "i": 4,
+     "j": 3,
+     "class": "basal-up",
+     "windowF": 1.305428,
+     "nFilledInWindow": 12,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 5,
+     "j": 3,
+     "class": "basal-up",
+     "windowF": 1.287453,
+     "nFilledInWindow": 10,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 6,
+     "j": 2,
+     "class": "kink",
+     "windowF": 1.264911,
+     "nFilledInWindow": 14,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "window"
+     },
+     "allTop": {
+      "law": "one",
+      "F": "window"
+     }
+    },
+    {
+     "i": 7,
+     "j": 2,
+     "class": "basal-up",
+     "windowF": 1.305428,
+     "nFilledInWindow": 12,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 8,
+     "j": 2,
+     "class": "basal-up",
+     "windowF": 1.287453,
+     "nFilledInWindow": 10,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 9,
+     "j": 1,
+     "class": "kink",
+     "windowF": 1.299867,
+     "nFilledInWindow": 13,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "window"
+     },
+     "allTop": {
+      "law": "one",
+      "F": "window"
+     }
+    },
+    {
+     "i": 10,
+     "j": 1,
+     "class": "basal-up",
+     "windowF": 1.4,
+     "nFilledInWindow": 10,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 11,
+     "j": 1,
+     "class": "basal-up",
+     "windowF": 1.414214,
+     "nFilledInWindow": 7,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 12,
+     "j": 0,
+     "class": "prism-out",
+     "windowF": 1.193118,
+     "nFilledInWindow": 5,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "prism",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "prism",
+      "F": "1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot",
+   "grid": {
+    "columns": 16,
+    "rows": 8,
+    "h": 1
+   },
+   "note": "flat height 6 for i=0..11, annular groove at i=6 with filled j=0..3 only (cells (6,4),(6,5) empty)",
+   "filled": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     11,
+     5
+    ]
+   ],
+   "boundary": [
+    {
+     "i": 0,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1,
+     "nFilledInWindow": 11,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 1,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1,
+     "nFilledInWindow": 11,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 2,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1,
+     "nFilledInWindow": 11,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 3,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1,
+     "nFilledInWindow": 11,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 4,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1.223898,
+     "nFilledInWindow": 9,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 5,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1.123392,
+     "nFilledInWindow": 9,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 6,
+     "j": 4,
+     "class": "kink",
+     "windowF": 1,
+     "nFilledInWindow": 21,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "window"
+     },
+     "allTop": {
+      "law": "one",
+      "F": "window"
+     }
+    },
+    {
+     "i": 6,
+     "j": 5,
+     "class": "concave",
+     "windowF": 1,
+     "nFilledInWindow": 16,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "window"
+     },
+     "allTop": {
+      "law": "one",
+      "F": "window"
+     }
+    },
+    {
+     "i": 7,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1.123392,
+     "nFilledInWindow": 9,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 8,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1.223898,
+     "nFilledInWindow": 9,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 9,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1,
+     "nFilledInWindow": 11,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 10,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1.223898,
+     "nFilledInWindow": 9,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 11,
+     "j": 6,
+     "class": "basal-up",
+     "windowF": 1.341641,
+     "nFilledInWindow": 7,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "basal",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "basal",
+      "F": "1"
+     }
+    },
+    {
+     "i": 12,
+     "j": 0,
+     "class": "prism-out",
+     "windowF": 1,
+     "nFilledInWindow": 11,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "prism",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "prism",
+      "F": "1"
+     }
+    },
+    {
+     "i": 12,
+     "j": 1,
+     "class": "prism-out",
+     "windowF": 1,
+     "nFilledInWindow": 11,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "prism",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "prism",
+      "F": "1"
+     }
+    },
+    {
+     "i": 12,
+     "j": 2,
+     "class": "prism-out",
+     "windowF": 1,
+     "nFilledInWindow": 11,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "prism",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "prism",
+      "F": "1"
+     }
+    },
+    {
+     "i": 12,
+     "j": 3,
+     "class": "prism-out",
+     "windowF": 1,
+     "nFilledInWindow": 11,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "prism",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "prism",
+      "F": "1"
+     }
+    },
+    {
+     "i": 12,
+     "j": 4,
+     "class": "prism-out",
+     "windowF": 1.223898,
+     "nFilledInWindow": 9,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "prism",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "prism",
+      "F": "1"
+     }
+    },
+    {
+     "i": 12,
+     "j": 5,
+     "class": "prism-out",
+     "windowF": 1.341641,
+     "nFilledInWindow": 7,
+     "windowCells": 29,
+     "cornerBasal": {
+      "law": "prism",
+      "F": "1"
+     },
+     "allTop": {
+      "law": "prism",
+      "F": "1"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+row records read: 24
+fcb converged test at 8 s: {"L":{"fine":0.000007176931586242963,"coarse":0.0000067119989235695575,"pair":0.06478153749780857,"under":false},"R0":{"fine":0.0000028406958134222185,"coarse":0.0000028516399961875816,"pair":-0.0038526415653700173,"under":true},"D":{"fine":0.0000025664246476749877,"coarse":0.0000020460623667749765,"pair":0.20275766965199046,"under":false}}
+fcb converged test at 4 s: {"L":{"fine":0.0000056947857429846295,"coarse":0.000005492127563138481,"pair":0.03558662063727363,"under":true},"R0":{"fine":0.0000024784464089401825,"coarse":0.0000024798905404033975,"pair":-0.0005826760901529953,"under":true},"D":{"fine":0.0000012436216965805125,"coarse":0.000001018183990856914,"pair":0.1812751468903016,"under":false}}
+fcb growth pairs at 8 s: {"L-4um":{"pair":0.1463464509864483,"big":true},"R0-2um":{"pair":-0.013018005550441091,"big":false},"H0-4um":{"pair":-0.09079277355409486,"big":true}}
+precondition: [{"id":"fcb-0p1","D":0.0000020460623667749765,"Dpos":true,"solvesInWindow":412,"solvesWithCornerCell":412,"solvesWithKinkCell":412,"solvesWithConcaveCell":0},{"id":"fcb-0p05","D":0.0000025664246476749877,"Dpos":true,"solvesInWindow":1659,"solvesWithCornerCell":1659,"solvesWithKinkCell":1659,"solvesWithConcaveCell":0}]
+rows with non-reached status or a failure: []
+G6 reading recomputed: not converged labels []; table: not converged []
+  table clause L: pair 0.06478153749780857 vs mine 0.06478153749780857 diff 0; fine/coarse equal: true
+  table clause R0: pair -0.0038526415653700173 vs mine -0.0038526415653700173 diff 0; fine/coarse equal: true
+  table clause D: pair 0.20275766965199046 vs mine 0.20275766965199046 diff 0; fine/coarse equal: true
+  table 4 s clause L: pair 0.03558662063727363 vs mine 0.03558662063727363 diff 0
+  table 4 s clause R0: pair -0.0005826760901529953 vs mine -0.0005826760901529953 diff 0
+  table 4 s clause D: pair 0.1812751468903016 vs mine 0.1812751468903016 diff 0
+  table growth L-4um: pair 0.1463464509864483 vs mine 0.1463464509864483  diff 0
+  table growth R0-2um: pair -0.013018005550441091 vs mine -0.013018005550441091  diff 0
+  table growth H0-4um: pair -0.09079277355409486 vs mine -0.09079277355409486  diff 0
+
+Isolation (0.1 -> 0.05 um pairs at 8 s)
+D: fcb 0.20275766965199046 jat 0.16126632942199573 v4u 0.034713411300451705; pts from all-top 4.1491340229994735, from uniform 16.804425835153875: all-top; table all-top (4.1491340229994735, 16.804425835153875); pair diffs 0, 0, 0
+L-4um: fcb 0.1463464509864483 jat 0.13102655012843945 v4u 0.00730385468668155; pts from all-top 1.5319900858008855, from uniform 13.904259629976675: all-top; table all-top (1.5319900858008855, 13.904259629976675); pair diffs 0, 0, 0
+H0-4um: fcb -0.09079277355409486 jat -0.07031628688494523 v4u -0.029518663304120993; pts from all-top 2.0476486669149625, from uniform 6.127411024997387: all-top; table all-top (2.0476486669149625, 6.127411024997387); pair diffs 0, 0, 0
+isolation recomputed: like all-top; table like all-top
+
+Forecasts
+fcb-0p05 converged-solves condition: true (outer 9.98261137537368e-12, balance 4.073768627554212e-10)
+F59: D pair 0.20275766965199046 >= 0.05 -> true
+F60: D 0.20275766965199046 in [0.10,0.30] true; L-4 0.1463464509864483 in [0.08,0.24] true; H0-4 -0.09079277355409486 in [-0.12,-0.03] true
+F61: true
+F62: concave solves 0; kink solves 1659/1659; kink mean 26.84036689980499 in [15,40] true
+F63: ids 24 present true; every row < 3600 s true; sum 10002.660769300002 s = 2.7785168803611118 core-h < 4: true; longest v4t-0p05,1805.9583014
+all 24 rows: every solve converged true
+table F59: hit (1/1)
+table F60: hit (3/3)
+table F61: hit (1/1)
+table F62: hit (3/3)
+table F63: hit (25/25)

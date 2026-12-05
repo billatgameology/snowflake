@@ -1,0 +1,19 @@
+2026-12-05T20:25:22.979Z start; HEAD 84d74e4b901f4894e81267051ddb37399d6e5774; status lines 0
+2026-12-05T20:27:32.354Z end line1-vitest exit 0
+2026-12-05T20:29:57.985Z end line2-v1v3 exit 0
+2026-12-05T20:32:26.175Z end line3-v1b exit 0
+2026-12-05T20:32:26.189Z lines 2 and 3 ended
+2026-12-05T20:34:34.060Z LOAD CHECK fcb-0p1: 120.48840630000001 s over 793 solves = 151.940 ms per solve; probe 169.004 ms; ratio 0.8990; projected 0.05 um row 30.57 min; stop needed: no
+2026-12-05T20:34:40.508Z end line10-g exit 0
+2026-12-05T20:38:57.792Z end line11-g exit 0
+2026-12-05T20:44:30.967Z end line12-g exit 0
+2026-12-05T20:48:17.754Z end line9-f exit 0
+2026-12-05T20:58:43.207Z end line8-e exit 0
+2026-12-05T20:59:21.241Z end line5-b exit 0
+2026-12-05T20:59:53.088Z end line4-a exit 0
+2026-12-05T21:00:53.598Z end line6-c exit 0
+2026-12-05T21:02:35.051Z end line7-d exit 0
+2026-12-05T21:02:35.065Z every row process ended
+2026-12-05T21:03:02.717Z end line13-table exit 0
+2026-12-05T21:27:51.249Z end line14-npm-test exit 0
+2026-12-05T21:27:51.470Z all ended; HEAD 84d74e4b901f4894e81267051ddb37399d6e5774; status lines 0

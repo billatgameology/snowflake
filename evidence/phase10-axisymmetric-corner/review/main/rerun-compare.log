@@ -1,0 +1,8 @@
+fcb-0p4: field sha256 8b7216c904f0cefb58cf65b1776967e1128599612bbf22189bff310a614a34e7 bytes 1736560 | registered 8b7216c904f0cefb58cf65b1776967e1128599612bbf22189bff310a614a34e7 1736560 | equal true
+fcb-0p4: events sha256 4598dacab322a8dbb53b5f4ac25ac1934d218e2a47bf28165db995bcbbf60e34 bytes 91506 | registered 4598dacab322a8dbb53b5f4ac25ac1934d218e2a47bf28165db995bcbbf60e34 91506 | equal true
+fcb-0p4: row record minus run/field/events identical: true; field/events blocks equal: true true
+fcb-0p4: new run block commit 84d74e4b901f4894e81267051ddb37399d6e5774 clean false; registered 84d74e4b901f4894e81267051ddb37399d6e5774 clean true
+jat-0p4: field sha256 d66fe23216ad748938d9361c2f1fc3b1c1aa3a87b67fec6b1f83994f1bbaa1c2 bytes 1736560 | registered d66fe23216ad748938d9361c2f1fc3b1c1aa3a87b67fec6b1f83994f1bbaa1c2 1736560 | equal true
+jat-0p4: events sha256 1c21e7d9521525ebc5687cdcafbede9b524212b99617bb7b9f8b06ecee4a861d bytes 90312 | registered 1c21e7d9521525ebc5687cdcafbede9b524212b99617bb7b9f8b06ecee4a861d 90312 | equal true
+jat-0p4: row record minus run/field/events identical: true; field/events blocks equal: true true
+jat-0p4: new run block commit 84d74e4b901f4894e81267051ddb37399d6e5774 clean false; registered 84d74e4b901f4894e81267051ddb37399d6e5774 clean true

@@ -1,0 +1,7 @@
+recorded 2026-12-05T20:25:23.121Z on the host of the corner-cell follow-up run (before the run)
+platform win32 10.0.26300
+cpuModel Intel(R) Core(TM) Ultra 9 285K
+logicalCpus 24
+totalMemoryBytes 68023050240
+totalMemoryGiB 63.35
+node v24.13.1

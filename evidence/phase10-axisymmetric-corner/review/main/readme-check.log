@@ -1,0 +1,76 @@
+### readme-dump
+{"id":"fcb-0p4","kinkMean":4.363812258931083,"concave":0,"atRead":3,"atEnd":4,"largest":6,"share":0.22305461467505433,"win":22,"none":0,"rimCells":1.4458504569698691,"rimM":5.783401827879476e-7,"rimS":0.0012093019775259593,"stepped":4.5230925848032335,"oneCell":[{"state":"readout","timeS":4,"rims":1,"plates":0},{"state":"final","timeS":8,"rims":0,"plates":0}]}
+{"id":"fcb-0p2","kinkMean":6.382055816060866,"concave":0,"atRead":5,"atEnd":6,"largest":10,"share":0.14627998955082902,"win":101,"none":0,"rimCells":3.084937727333288,"rimM":6.169875454666576e-7,"rimS":0.0012832775807191952,"stepped":19.811224282884023,"oneCell":[{"state":"readout","timeS":4,"rims":0,"plates":0},{"state":"final","timeS":8,"rims":0,"plates":0}]}
+{"id":"fcb-0p1","kinkMean":11.933982597377954,"concave":0,"atRead":8,"atEnd":18,"largest":18,"share":0.12655041934103636,"win":412,"none":0,"rimCells":3.538784319536467,"rimM":3.538784319536467e-7,"rimS":0.0014141929913962289,"stepped":53.56386568337373,"oneCell":[{"state":"readout","timeS":4,"rims":0,"plates":0},{"state":"final","timeS":8,"rims":1,"plates":0}]}
+{"id":"fcb-0p05","kinkMean":26.84036689980499,"concave":0,"atRead":18,"atEnd":35,"largest":36,"share":0.13281944229503495,"win":1659,"none":0,"rimCells":3.7849764774432932,"rimM":1.8924882387216465e-7,"rimS":0.001560582144401944,"stepped":131.97161764864572,"oneCell":[{"state":"readout","timeS":4,"rims":0,"plates":0},{"state":"final","timeS":8,"rims":0,"plates":0}]}
+cornerClosure
+{"id":"fcb-0p4","cc":[{"state":"readout","timeS":4,"kink":3,"concave":0,"coefficient":{"smallest":0.20639943285896176,"mean":0.31154204201461483,"largest":0.44251141820488665},"surface":{"smallest":0.000625697597683491,"mean":0.0008749362612032653,"largest":0.0012109994137817172}},{"state":"final","timeS":8,"kink":4,"concave":0,"coefficient":{"smallest":0.08579044415558268,"mean":0.22295659273576263,"largest":0.4258877902511581},"surface":{"smallest":0.00040202596180141355,"mean":0.0006874641734671186,"largest":0.0011566756981660799}}]}
+{"id":"fcb-0p2","cc":[{"state":"readout","timeS":4,"kink":5,"concave":0,"coefficient":{"smallest":0.19997444036971387,"mean":0.33302692206734347,"largest":0.450873971358384},"surface":{"smallest":0.0006134042884351237,"mean":0.0009259484709005379,"largest":0.0012394613288596726}},{"state":"final","timeS":8,"kink":6,"concave":0,"coefficient":{"smallest":0.11957009648818075,"mean":0.26267422267569335,"largest":0.4531714010777435},"surface":{"smallest":0.0004648696250272729,"mean":0.0007745409404931892,"largest":0.0012474206001796635}}]}
+{"id":"fcb-0p1","cc":[{"state":"readout","timeS":4,"kink":8,"concave":0,"coefficient":{"smallest":0.18207056347336398,"mean":0.33985081466163697,"largest":0.5048422224316453},"surface":{"smallest":0.0005796273016143477,"mean":0.0009630874909907401,"largest":0.0014444784760100989}},{"state":"final","timeS":8,"kink":18,"concave":0,"coefficient":{"smallest":0.09971269918423122,"mean":0.309154214667147,"largest":0.48458728449972627},"surface":{"smallest":0.0004282501352287265,"mean":0.0008835962366579905,"largest":0.0013628325030177644}}]}
+{"id":"fcb-0p05","cc":[{"state":"readout","timeS":4,"kink":18,"concave":0,"coefficient":{"smallest":0.16151395827564563,"mean":0.34817044107480694,"largest":0.5594735469825015},"surface":{"smallest":0.0005415391434067472,"mean":0.0009866496207055547,"largest":0.0017000416004592973}},{"state":"final","timeS":8,"kink":35,"concave":0,"coefficient":{"smallest":0.08200534675110019,"mean":0.2829403258481961,"largest":0.5445586120082804},"surface":{"smallest":0.00039477250303389107,"mean":0.0008283642908254226,"largest":0.0016244611601039522}}]}
+reruns
+{"l":"all-top","keys":["ladder","family","role","rows","reading","labels","notReadBecause","precondition","clauses","clausesAtReadout","growthPairs","gridError","facetLaw","detail"]}
+{"l":"slope","keys":["ladder","family","role","rows","reading","labels","notReadBecause","precondition","clauses","clausesAtReadout","growthPairs","gridError","facetLaw","detail"]}
+reruns readings
+["schema","label","claimBoundary","registeredRows","commit","clean","node","consumed","rows","reruns","controls","pairs","orders","g6","isolation","forecasts","agreement","readings","regression","scope","checksBySuite","controlsExecutedBySuite"]
+{"id":"jat-0p4","keys":["id","family","role","cellTag","cellSizeM","heldOut","description","status","refusal","failure","source","rowSha256","states","checks","checksPassed","solves","startCheck","readings","probe","stall","wallSeconds","peakResidentKiB"]}
+{"id":"jat-0p4","rim":{"w":2.468053786063464,"s":0.001164317023428309},"stepped":3.300160610326283}
+{"id":"jat-0p2","rim":{"w":3.152920812300513,"s":0.0012651161492275322},"stepped":14.578846252918147}
+{"id":"jat-0p1","rim":{"w":3.4359039060820793,"s":0.0014059510056678092},"stepped":44.971156712080855}
+{"id":"jat-0p05","rim":{"w":3.845871223609448,"s":0.0015132461615040848},"stepped":111.86311119891258}
+pairs
+### readme-dump2
+fcb-0p4 prismIn largest 1 basalDown largest 0 v4 largestFacetToOne 12 own {"pairs":42,"facetToOne":0,"oneToFacet":0,"pairsWithFacetToOne":0,"largestFacetToOne":0} solves 43 run 1.2541150000000052 206276 growth {"outerMeasure":3.837902545012151e-12,"balance":2.2831742696170163e-10,"uptakeErrorBound":1.818276853497506e-9} 5 43
+fcb-0p2 prismIn largest 4 basalDown largest 0 v4 largestFacetToOne 26 own {"pairs":188,"facetToOne":0,"oneToFacet":0,"pairsWithFacetToOne":0,"largestFacetToOne":0} solves 189 run 11.20709060000001 225800 growth {"outerMeasure":8.820556307094852e-12,"balance":2.2457292386742592e-10,"uptakeErrorBound":2.15956824067528e-9} 6 189
+fcb-0p1 prismIn largest 9 basalDown largest 0 v4 largestFacetToOne 47 own {"pairs":792,"facetToOne":0,"oneToFacet":0,"pairsWithFacetToOne":0,"largestFacetToOne":0} solves 793 run 120.48840630000001 190592 growth {"outerMeasure":9.926520534567766e-12,"balance":9.87548443857146e-10,"uptakeErrorBound":5.693073256689983e-9} 6 793
+fcb-0p05 prismIn largest 25 basalDown largest 0 v4 largestFacetToOne 86 own {"pairs":3274,"facetToOne":0,"oneToFacet":0,"pairsWithFacetToOne":0,"largestFacetToOne":0} solves 3275 run 1641.5499344 352644 growth {"outerMeasure":9.98261137537368e-12,"balance":4.073768627554212e-10,"uptakeErrorBound":9.851813173675992e-9} 6 3275
+fcb-0p4 true [[1,1.5237255013610681e-16,true],[2,2.97231056742054e-16,true],[3,3.837902545012151e-12,true],[5,5.020650561959883e-12,true],[7,0,true],[8,7.356510496750263e-16,true],[12,0,true],[13,0.0000032,true]]
+fcb-0p2 true [[1,1.8284706016332783e-15,true],[2,3.121653085109156e-16,true],[3,2.4000835542970894e-12,true],[5,5.892397680895556e-12,true],[7,0,true],[8,1.961736132466737e-15,true],[12,0,true],[13,0.0000032,true]]
+fcb-0p1 true [[1,9.14235300816641e-16,true],[2,3.138726869151335e-16,true],[3,9.988703378767575e-13,true],[5,1.1713963132820027e-12,true],[7,0,true],[8,6.8660764636335876e-15,true],[12,0,true],[13,0.0000032,true]]
+fcb-0p05 true [[1,0,true],[2,3.2890495483122575e-16,true],[3,9.98546168327479e-13,true],[5,9.117151478221786e-13,true],[7,0,true],[8,2.991647602011757e-14,true],[12,0,true],[13,0.000003199999999999999,true]]
+### readme-dump3
+fcb L ["6.19285","6.35531","6.71200","7.17693"] ["0.16246","0.35669","0.46493"] [-1.134544803718121,-0.3823578188868922]
+fcb R0 ["2.85267","2.85546","2.85164","2.84070"] ["0.00279","-0.00382","-0.01094"] ["the increments differ in sign",-1.5196650295588123]
+fcb D ["1.43402","1.64106","2.04606","2.56642"] ["0.20704","0.40500","0.52036"] [-0.9680393775071905,-0.36158266856576377]
+fcb L-4um ["2.19285","2.35531","2.71200","3.17693"] ["0.16246","0.35669","0.46493"] [-1.134544803718121,-0.3823578188868922]
+fcb R0-2um ["0.85267","0.85546","0.85164","0.84070"] ["0.00279","-0.00382","-0.01094"] ["the increments differ in sign",-1.5196650295588123]
+fcb H0-4um ["0.75883","0.71425","0.66594","0.61051"] ["-0.04457","-0.04831","-0.05543"] [-0.11627115364938274,-0.19818593424792286]
+all-top L ["5.97648","6.27495","6.69035","7.09601"] ["0.29847","0.41540","0.40566"]
+all-top D ["1.35524","1.80709","2.25765","2.69174"] ["0.45185","0.45056","0.43409"]
+["corner-basal","all-top","slope","top-terrace (v4t)","uniform-facet (v4u)","constant (v4k)"] ["L","R0","D","V","Rmax","H0","L-4um","R0-2um","H0-4um"]
+corner-basal D ["12.62% fcb-0p4>fcb-0p2","19.79% fcb-0p2>fcb-0p1","20.28% fcb-0p1>fcb-0p05"]
+corner-basal L-4um ["6.90% fcb-0p4>fcb-0p2","13.15% fcb-0p2>fcb-0p1","14.63% fcb-0p1>fcb-0p05"]
+corner-basal H0-4um ["-6.24% fcb-0p4>fcb-0p2","-7.26% fcb-0p2>fcb-0p1","-9.08% fcb-0p1>fcb-0p05"]
+all-top D ["25.00% jat-0p4>jat-0p2","19.96% jat-0p2>jat-0p1","16.13% jat-0p1>jat-0p05"]
+all-top L-4um ["13.12% jat-0p4>jat-0p2","15.44% jat-0p2>jat-0p1","13.10% jat-0p1>jat-0p05"]
+all-top H0-4um ["-32.78% jat-0p4>jat-0p2","-8.13% jat-0p2>jat-0p1","-7.03% jat-0p1>jat-0p05"]
+uniform-facet D []
+uniform-facet L-4um []
+uniform-facet H0-4um []
+corner-basal 8s V ["3.412% fcb-0p2","2.291% fcb-0p1","1.946% fcb-0p05"]
+corner-basal 8s Rmax ["-0.609% fcb-0p2","0.284% fcb-0p1","1.204% fcb-0p05"]
+corner-basal 8s R0-2um ["0.326% fcb-0p2","-0.448% fcb-0p1","-1.302% fcb-0p05"]
+reruns pairs [["all-top","not converged",[["L","5.72"],["R0","-0.55"],["D","16.13"]]],["slope","not converged",[["L","10.44"],["R0","2.44"],["D","35.84"]]]]
+controls [["top-terrace (v4t)","not converged",[],[["L","4.80"],["R0","0.44"],["D","18.69"]]],["uniform-facet (v4u)","converged",["at 8 s only"],[["L","0.22"],["R0","-0.17"],["D","3.47"]]],["constant (v4k)","not converged",[],[["L","0.24"],["R0","0.02"],["D","12.62"]]]]
+regression {"v1v3":{"check":11,"registeredRows":46,"committedRows":46,"rerunRows":46,"equal":46,"passed":true,"unregistered":[],"problems":[]},"v1b":{"check":11,"registeredRows":20,"committedRows":20,"rerunRows":20,"equal":20,"passed":true,"unregistered":[],"problems":[]},"janFields":{"check":11,"registeredRows":8,"committedRows":8,"rerunRows":8,"equal":8,"passed":true,"unregistered":[],"problems":[]},"janEvents":{"check":11,"registeredRows":8,"committedRows":8,"rerunRows":8,"equal":8,"passed":true,"unregistered":[],"problems":[]},"v4Fields":{"check":11,"registeredRows":12,"committedRows":12,"rerunRows":12,"equal":12,"passed":true,"unregistered":[],"problems":[]},"v4Events":{"check":11,"registeredRows":12,"committedRows":12,"rerunRows":12,"equal":12,"passed":true,"unregistered":[],"problems":[]}}
+scope Grid agreement of one rule on one case, temperature and far field: no reference error, no transferred mark (Rule 11), no physical claim. The isolation reading is one matched code change's effect in this implementation, not a mechanism (Rule 13); it says nothing about attachment at kinks on ice, nor about the 3D oracle's rough pixels, which no follow-up code or run touches. Every reading concerns one replacement law, core's M1 basal law: whether the corner cells' coefficient matters under another law stays open.
+### readme-dump4
+fcb wall ["1.3","11.2","120.5","1641.5"] peak [206276,225800,190592,352644] solves [43,189,793,3275]
+jat wall ["1.3","11.0","116.1","1610.0"] peak [159860,186768,209576,348496] solves [43,192,798,3296]
+jsl wall ["1.2","10.2","115.5","1702.6"] peak [211120,214892,268080,570916] solves [46,208,863,3535]
+v4t wall ["1.6","12.4","132.1","1806.0"] peak [174720,215408,321896,424516] solves [44,202,837,3420]
+v4u wall ["1.2","10.6","111.9","1574.1"] peak [321896,321896,321896,309400] solves [46,202,847,3426]
+v4k wall ["0.5","4.4","56.4","949.0"] peak [321896,321896,321896,274888] solves [34,159,687,2863]
+fcb-0p05 5.28
+jat-0p05 5.02
+jsl-0p05 4.67
+v4t-0p05 2.82
+v4u-0p05 2.85
+v4k-0p05 2.45
+fcb files bytes 52098844 others 311213705
+
+-1 
+0p4 ["{\"outerEdgeRM\":0.0000028,\"outerEdgeZM\":0.0000056,\"marginRM\":0.0000036,\"marginZM\":0.000004799999999999999,\"marginRCells\":9,\"marginZCells\":12}","{\"outerEdgeRM\":0.0000032,\"outerEdgeZM\":0.0000064,\"marginRM\":0.0000032,\"marginZM\":0.000003999999999999999,\"marginRCells\":8,\"marginZCells\":10}"]
+0p2 ["{\"outerEdgeRM\":0.0000028,\"outerEdgeZM\":0.0000054,\"marginRM\":0.0000036,\"marginZM\":0.000004999999999999999,\"marginRCells\":18,\"marginZCells\":25}","{\"outerEdgeRM\":0.0000032,\"outerEdgeZM\":0.0000064,\"marginRM\":0.0000032,\"marginZM\":0.000003999999999999999,\"marginRCells\":16,\"marginZCells\":20}"]
+0p1 ["{\"outerEdgeRM\":0.0000027,\"outerEdgeZM\":0.0000055,\"marginRM\":0.0000036999999999999997,\"marginZM\":0.000004899999999999999,\"marginRCells\":37,\"marginZCells\":49}","{\"outerEdgeRM\":0.0000032,\"outerEdgeZM\":0.000006799999999999999,\"marginRM\":0.0000032,\"marginZM\":0.0000035999999999999994,\"marginRCells\":32,\"marginZCells\":36}"]
+0p05 ["{\"outerEdgeRM\":0.00000265,\"outerEdgeZM\":0.0000057,\"marginRM\":0.0000037499999999999997,\"marginZM\":0.000004699999999999999,\"marginRCells\":75,\"marginZCells\":94}","{\"outerEdgeRM\":0.00000315,\"outerEdgeZM\":0.0000072,\"marginRM\":0.00000325,\"marginZM\":0.000003199999999999999,\"marginRCells\":65,\"marginZCells\":64}"]

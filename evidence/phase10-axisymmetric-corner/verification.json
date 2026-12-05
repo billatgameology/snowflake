@@ -1,0 +1,32 @@
+{
+ "schema": "phase10-axisymmetric-verification-v1",
+ "scope": "exact full repository check of the WP4 follow-up package on corner cells (the corner-basal arm, its stepped.ts classification and steppedProblem branch, and the follow-up's harness set and table): Rule 7 lint, both typechecks and every Vitest suite. It is the receipt for the two module-replacement controls in solver-axi/test/negative-controls.test.ts, whose values the log prints. It is not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "at the follow-up's build commit 84d74e4, after its twenty-four rows, check 11's reruns and the table ran there (WP4 follow-up protocol on corner cells, item 10)",
+   "command": "npm.cmd test",
+   "checkout": "the task worktree .claude/worktrees/phase10-two-month-kickoff-2a4432 at 84d74e4, clean, no tracked edit during the run",
+   "head": "84d74e4b901f4894e81267051ddb37399d6e5774",
+   "tree": "1ea0d6e297317dd2b5d7ba554f8d8ff59d8da41d",
+   "node": "v24.13.1",
+   "started": "2026-12-05T21:03:02.827Z",
+   "finished": "2026-12-05T21:27:51.235Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 285,
+   "testFilesTotal": 285,
+   "testsPassed": 3826,
+   "testsSkipped": 23,
+   "testsTotal": 3849,
+   "durationSeconds": 1474.2,
+   "wallSeconds": 1488.379,
+   "lintRule7": "clean (4879 files scanned)",
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "log": "logs/line14-npm-test.log",
+   "logSha256": "df3790aeaa0642b5803a12f3e7e9c8ee53ced4bba757c7d8898869bbe8bf36d3",
+   "logBytes": 149936
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+label: line6-c
+command: node verification/axisymmetric/main.ts rows --set jan --only jsl-0p05 --out out/phase10-axisymmetric-corner/jan/c
+start: 2026-12-05T20:32:26.228Z
+end: 2026-12-05T21:00:53.584Z
+wall_s: 1707324e-3
+exit: 0

@@ -1,0 +1,6 @@
+label: line13-table
+command: node verification/axisymmetric/main.ts table --set corner --in out/phase10-axisymmetric-corner/rows --regression out/phase10-axisymmetric-corner/v1v3-regression --regression-v1b out/phase10-axisymmetric-corner/v1b-regression --regression-v4 out/phase10-axisymmetric-corner/controls --regression-jan out/phase10-axisymmetric-corner/jan --out out/phase10-axisymmetric-corner/table.json
+start: 2026-12-05T21:02:35.080Z
+end: 2026-12-05T21:03:02.703Z
+wall_s: 27595e-3
+exit: 0
