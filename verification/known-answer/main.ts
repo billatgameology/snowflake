@@ -7,6 +7,15 @@
 //   node verification/known-answer/main.ts reference <row> --out <dir> [--walkers <n>]
 //   node verification/known-answer/main.ts table --in <dir> --out <file> [--policy <name>] [--references <dir>]
 //   node verification/known-answer/main.ts acceptance --table <file> --control <file> --out <file> [--probe <file>]
+//   node verification/known-answer/main.ts k5 <k5-v7|k5-v6> --out <dir> [--groups <n>] [--extent 36] [--attempt <n>]
+//   node verification/known-answer/main.ts k5-table --in <dir> --out <file>
+//
+// k5 runs one arm of K5, the growing ball (K5 protocol, registered 2026-12-06), following an
+// unmatched (iii): event stepping and accelerated relaxation, one uninterrupted relaxation per
+// cycle, no staging and no resume, so a run killed before its record restarts from its start
+// (--attempt numbers it). --groups <n> is the costing (item 6): the run stops at its nth group and
+// its record carries the projection. k5-table reads both arms' records and the committed K1 row
+// of their cavity, and recomputes every value from the per-update rows.
 //
 // A lattice row restarted with the same command resumes from its last saved field: the field is
 // the whole state of the relaxation, and a hooked solver refuses every resume export, so this
@@ -25,12 +34,32 @@
 // different directories, a row does not resume from a stage of the other setting, and a table
 // refuses a directory that mixes them and copies the setting nowhere.
 
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { isCliEntry } from "../../scripts/cli-entry.ts";
 import { assessAcceptance, CONTROL_TABLE_SHA256, probeSingleTotalsFromSummary } from "./acceptance.ts";
 import { KNOWN_ANSWER_CASES, knownAnswerCase } from "./cases.ts";
+import {
+  assembleGrowthRecord,
+  assembleGrowthTable,
+  buildGrowthCase,
+  cavityOfReferenceRow,
+  costingProjection,
+  isK5Arm,
+  k5Spec,
+  runGrowth,
+  K5_ARM_IDS,
+  K5_HISTORY_RADII,
+  K5_PRESSURE_PA,
+  K5_REFERENCE_ROWS,
+  K5_REGISTERED_EXTENT,
+  K5_STOP_SITES,
+  K5_WALL_CAP_MILLISECONDS,
+  type GrowthRecord,
+} from "./growth.ts";
 import { computeReference, DEFAULT_REFERENCE_OPTIONS, type ReferenceRow } from "./reference.ts";
 import {
   assertZeroCrossingAdmitted,
@@ -41,6 +70,7 @@ import {
   relaxInChunks,
   restoreField,
   zeroCrossingRunFields,
+  KNOWN_ANSWER_CONDITIONS,
   KNOWN_ANSWER_DEFAULT_POLICY,
   KNOWN_ANSWER_DEFAULT_ZERO_CROSSING,
   KNOWN_ANSWER_POLICIES,
@@ -418,6 +448,160 @@ function runAcceptance(args: readonly string[]): void {
   if (!report.criteria.allPassed) process.exitCode = 4;
 }
 
+const REPOSITORY_ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const K1_ROWS_RELATIVE = "evidence/phase10-known-answer-v1/rows";
+
+/** Refuse a flag K5 does not know, so a mistyped costing flag cannot start a full run. */
+function refuseUnknownFlags(args: readonly string[], known: readonly string[]): void {
+  for (const argument of args) {
+    if (argument.startsWith("--") && !known.includes(argument)) throw new Error(`unknown flag ${argument}; known: ${known.join(", ")}`);
+  }
+}
+
+function k5CommandLine(args: readonly string[]): string {
+  const quoted = (argument: string): string =>
+    argument === "" || /[\s"]/.test(argument) ? `"${argument.replace(/"/g, '\\"')}"` : argument;
+  return ["node", "verification/known-answer/main.ts", ...args].map(quoted).join(" ");
+}
+
+function git(args: readonly string[]): string {
+  return execFileSync("git", args, { cwd: REPOSITORY_ROOT, encoding: "utf8" });
+}
+
+function sha256Of(bytes: Buffer): string {
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+/** The committed K1 row of a K5 domain's cavity: its parsed text, repository path and digest. */
+function k5ReferenceRow(extent: number): { readonly row: unknown; readonly path: string; readonly sha256: string } {
+  const id = K5_REFERENCE_ROWS[extent];
+  if (id === undefined) throw new Error(`no registered K5 cavity for half extent ${String(extent)}`);
+  const path = `${K1_ROWS_RELATIVE}/${id}.reference.json`;
+  const bytes = readFileSync(join(REPOSITORY_ROOT, path));
+  return { row: JSON.parse(bytes.toString("utf8")) as unknown, path, sha256: sha256Of(bytes) };
+}
+
+/** K5 protocol items 4 to 7: one arm from its start to its first named stop, or to its nth group. */
+function runK5(args: readonly string[]): void {
+  const arm = args[0];
+  if (!isK5Arm(arm)) throw new Error(`k5 needs an arm, k5-v7 or k5-v6; got ${String(arm)}`);
+  refuseUnknownFlags(args.slice(1), ["--out", "--groups", "--extent", "--attempt"]);
+  const out = resolve(requiredOption(args, "--out"));
+  const groupsText = option(args, "--groups");
+  const groups = groupsText === undefined ? undefined : positiveInteger(groupsText, "--groups");
+  const extentText = option(args, "--extent");
+  if (extentText !== undefined && extentText !== "36") throw new Error(`--extent takes only 36, item 2's fallback; got ${extentText}`);
+  const extent = extentText === undefined ? K5_REGISTERED_EXTENT : 36;
+  const attempt = positiveInteger(option(args, "--attempt") ?? "1", "--attempt");
+  mkdirSync(out, { recursive: true });
+  const recordPath = join(out, groups === undefined ? `${arm}.json` : `${arm}.cost.json`);
+  if (existsSync(recordPath)) throw new Error(`refusing to overwrite ${recordPath}`);
+  const release = acquireLock(join(out, `${arm}.lock`));
+  try {
+    const reference = k5ReferenceRow(extent);
+    const found = cavityOfReferenceRow(reference.row, extent);
+    const cavity = { referenceRow: found.id, path: reference.path, sha256: reference.sha256, cavityRadiusCells: found.cavityRadiusCells };
+    const spec = k5Spec(arm, extent);
+    const solver = buildGrowthCase(spec);
+    const commit = git(["rev-parse", "HEAD"]).trim();
+    const cleanTree = git(["status", "--porcelain"]).trim() === "";
+    const startedAt = new Date();
+    process.stdout.write(
+      `${arm}: ${spec.surfacePolicy}, half extent ${extent}, ${solver.activeCellCount} active cells, start ` +
+        `${solver.attachedCount} sites, cavity ${cavity.cavityRadiusCells} cells, commit ${commit}` +
+        `${cleanTree ? "" : " (tree not clean)"}, attempt ${attempt}, ${groups === undefined ? "run" : `costing to ${groups} groups`}\n`,
+    );
+    const run = runGrowth(solver, {
+      stopMass: K5_STOP_SITES,
+      readoutRadii: K5_HISTORY_RADII,
+      wallCapMilliseconds: K5_WALL_CAP_MILLISECONDS,
+      ...(groups === undefined ? {} : { groups }),
+      onUpdate: (row, index) => {
+        process.stdout.write(
+          `${arm}: update ${index} tick ${row.tick} ${row.kind} t ${row.simTimeSeconds} step ${row.fillStepSeconds} ` +
+            `m ${row.mass} attached ${row.attachedSites} boundary ${row.boundaryCells} holes ${row.holeFills} ` +
+            `sweeps ${row.sweeps} wall ${row.wallMilliseconds.toFixed(0)} ms\n`,
+        );
+      },
+    });
+    const endedAt = new Date();
+    const costing = groups === undefined ? null : costingProjection(run.wallMilliseconds / 1000, run.groupsComplete);
+    const record = assembleGrowthRecord({
+      arm,
+      spec,
+      solver,
+      run,
+      cavity,
+      costing,
+      runBlock: {
+        command: k5CommandLine(["k5", ...args]),
+        node: process.version,
+        v8: process.versions.v8,
+        commit,
+        cleanTree,
+        startedAt: startedAt.toISOString(),
+        endedAt: endedAt.toISOString(),
+        wallSeconds: (endedAt.getTime() - startedAt.getTime()) / 1000,
+        attempt,
+      },
+    });
+    writeNew(recordPath, `${JSON.stringify(record)}\n`);
+    process.stdout.write(
+      `${arm}: ${run.rows.length} updates, ${run.groupsComplete} groups, stopped by ${run.stop.reason}` +
+        `${run.stop.error === null ? "" : ` (${run.stop.error})`}; ${record.run.wallSeconds.toFixed(0)} s wall` +
+        `${costing === null ? "" : `; projection ${costing.projectedHours.toFixed(2)} h to ${costing.expectedGroups} groups (limit ${costing.limitHours} h)`}\n`,
+    );
+    if (run.stop.reason !== (groups === undefined ? "target" : "groups")) process.exitCode = 3;
+  } finally {
+    release();
+  }
+}
+
+/** K5 protocol items 5 and 8: both arms' records and their cavity's K1 row in, the table out. */
+function runK5Table(args: readonly string[]): void {
+  refuseUnknownFlags(args, ["--in", "--out"]);
+  const input = resolve(requiredOption(args, "--in"));
+  const outputPath = resolve(requiredOption(args, "--out"));
+  if (existsSync(outputPath)) throw new Error(`refusing to overwrite ${outputPath}`);
+  const inputs = K5_ARM_IDS.map((arm) => {
+    const path = join(input, `${arm}.json`);
+    if (!existsSync(path)) throw new Error(`k5-table: missing arm ${arm} (${path})`);
+    const bytes = readFileSync(path);
+    return { arm, file: `${arm}.json`, bytes: bytes.length, sha256: sha256Of(bytes), record: JSON.parse(bytes.toString("utf8")) as GrowthRecord };
+  });
+  const extent = (inputs[0] as (typeof inputs)[number]).record.domain?.extent;
+  const reference = k5ReferenceRow(extent);
+  const table = assembleGrowthTable(
+    inputs.map((entry) => entry.record),
+    reference.row,
+    {
+      tempC: KNOWN_ANSWER_CONDITIONS.tempC,
+      pressurePa: K5_PRESSURE_PA,
+      sigmaInfinity: KNOWN_ANSWER_CONDITIONS.sigmaInfinity,
+      dxUm: KNOWN_ANSWER_CONDITIONS.dxUm,
+    },
+  );
+  const output = {
+    ...table,
+    inputs: {
+      records: inputs.map(({ arm, file, bytes, sha256 }) => ({ arm, file, bytes, sha256 })),
+      referenceRow: { path: reference.path, sha256: reference.sha256 },
+    },
+    command: k5CommandLine(["k5-table", ...args]),
+  };
+  writeNew(outputPath, `${JSON.stringify(output, null, 1)}\n`);
+  for (const arm of K5_ARM_IDS) {
+    const score = table.arms[arm];
+    process.stdout.write(
+      `${arm} (${score.surfacePolicy}): stop ${score.stop}, t ${String(score.timeToSizeSeconds)} s against ` +
+        `${score.referenceSeconds} s, e ${String(score.error)}, check ${score.checkMet ? "met" : "NOT MET"}; ` +
+        `compactness mean ${String(score.compactnessMean)}; ledger ${score.ledgerLargestResidual}; ` +
+        `D6h batches ${String(score.batchesD6h)}, readouts ${String(score.readoutsD6h)}\n`,
+    );
+  }
+  for (const mark of table.forecasts) process.stdout.write(`  ${mark.id}: ${mark.outcome} (${mark.detail})\n`);
+}
+
 export function knownAnswerCli(argv: readonly string[]): void {
   const [command, ...rest] = argv;
   switch (command) {
@@ -440,12 +624,20 @@ export function knownAnswerCli(argv: readonly string[]): void {
     case "acceptance":
       runAcceptance(rest);
       return;
+    case "k5":
+      runK5(rest);
+      return;
+    case "k5-table":
+      runK5Table(rest);
+      return;
     default:
       throw new Error(
         "usage: main.ts list | lattice <row> --out <dir> [--policy <name>] [--zero-crossing complete] | " +
           "reference <row> --out <dir> | " +
           "table --in <dir> --out <file> [--policy <name>] [--references <dir>] | " +
-          "acceptance --table <file> --control <file> --out <file> [--probe <file>]",
+          "acceptance --table <file> --control <file> --out <file> [--probe <file>] | " +
+          "k5 <k5-v7|k5-v6> --out <dir> [--groups <n>] [--extent 36] [--attempt <n>] | " +
+          "k5-table --in <dir> --out <file>",
       );
   }
 }

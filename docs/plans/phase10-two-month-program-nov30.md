@@ -4773,7 +4773,23 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     author's own reading of the cited lines, and a scratch computation from existing code: the
     1,361 orbits, the exact balls' boundary counts and t_ref by the closed form against Simpson
     integration of `sphericalAnalytic` (agreement within 4e-15).
-  - *Next.* K5's code and tests (item 8), then costing.
+  - *Implementation (2026-12-06).* `verification/known-answer/growth.ts` (builder, driver,
+    observables, scoring, table and forecast marks), `growth-reference.ts` (64-point
+    Gauss-Legendre on `sphericalAnalytic`, reusing V1b's `gaussLegendre`), the `k5` and
+    `k5-table` commands in `main.ts`, and 10 unit tests in
+    `solver-cpu/test/known-answer-growth.test.ts`. Choices item 8 left open: `k5` takes
+    `--attempt <n>` for item 7's attempt number and refuses an unknown flag; a costing record is
+    `<arm>.cost.json`, marked "costing", which the table refuses; after an update the stall is read
+    first, then the target (the crossing lies inside the update, before its attachments), then the
+    contact guard, then the costing's groups; each update's attached cells are checked for D6h
+    invariance (core's incremental gate) and the whole set at each readout, and the table reads
+    those recorded flags, since the rows hold no attached set. The linear-fill test compares the
+    running ledgers' increment with the demand rebuilt by the WP3 harness within an absolute 1e-10
+    sites: a relative 1e-12 measured summation rounding (2.6e-12), not the law. Checks: the 10
+    tests, both typechecks, Rule 7 and the route test pass; a two-group smoke of `k5-v7` at half
+    extent 40 ran 3 updates in 21 s, 427 to 737 sweeps per relaxation (the author's scratch run,
+    non-transferable).
+  - *Next.* The costing (item 6), the review (item 9) and the exact suite, then the runs.
 
 ## Open questions
 
