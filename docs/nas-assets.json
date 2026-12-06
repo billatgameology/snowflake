@@ -4517,6 +4517,94 @@
       },
       "supersedes": [],
       "unresolved": []
+    },
+    {
+      "assetId": "hil-central-filling",
+      "version": "2026-11-11",
+      "state": "provisional",
+      "ownerWorkstream": "hil-central-filling-nov11",
+      "locator": "collections/hil-central-filling/2026-11-11/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/hil-central-filling-nov11.md",
+          "docs/plans/phase10-program-preservation-dec01.md",
+          "docs/plans/phase10-two-month-program-nov30.md"
+        ],
+        "claimRefs": [
+          "evidence/hil-central-filling-2026-11-11/README.md"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/phase10-program-preservation-dec01.md",
+        "producerCommit": "aa20f969f8b25ad98cf7a25f1015a4f373080657",
+        "command": "node docs/nas-assets/manifests/hil-central-filling/2026-11-11-preserve.mjs prepare"
+      },
+      "reproducibility": {
+        "kind": "exact-recipe",
+        "record": "docs/plans/hil-central-filling-nov11.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection hil-central-filling@2026-11-11 --to out/restores/hil-central-filling-2026-11-11",
+        "verifyCommand": "npm run assets:verify-restored -- --collection hil-central-filling@2026-11-11 --from out/restores/hil-central-filling-2026-11-11",
+        "record": "docs/plans/phase10-program-preservation-dec01.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Pending stable-source inventory, publication and fresh restore.",
+          "The 40-row HIL central-filling campaign at producer aa20f96 with its controls, record, verification, witness and triage folders, and WP0's closeout readout and analyzer outputs."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "Publication and fresh-stage recovery pending; originals retained."
+      ]
     }
   ],
   "overlays": [

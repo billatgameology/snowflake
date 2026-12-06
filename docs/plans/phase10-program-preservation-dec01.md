@@ -1,14 +1,16 @@
 # Plan — Preserve the Phase 10 program's run outputs and downloaded sources on the NAS
 
-- **Phase:** Phase 10, two-month program (WP3 and WP4 evidence-run outputs; the program's sources)
+- **Phase:** Phase 10, two-month program (WP3 and WP4 evidence-run outputs; the program's sources;
+  from 2026-12-06, the HIL central-filling campaign handed over with WP0)
 - **Status:** A, B and C published, fresh-restored by the transaction and by the catalogue CLI,
   and registered active (2026-12-02 UTC, 2026-12-01 Pacific); their owner manifests, receipts,
   verification records and catalogue are committed (`d45f734`), and exact `npm.cmd test` passed
   there. D, the stepped-surface runs of January and the corner-cell follow-up, registered
   2026-12-05 (`6b350d7`), then published, fresh-restored by the transaction and by the catalogue
   CLI and registered active the same day; its bindings are committed (`1cc2f11`), and exact
-  `npm.cmd test` passed there. Done, except the detached worktree's removal, which stays a
-  separate prune decision (below).
+  `npm.cmd test` passed there. E, the HIL central-filling campaign and WP0's readout of it,
+  registered 2026-12-06; its publication follows. Done for A to D, except the detached
+  worktree's removal, which stays a separate prune decision (below).
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -174,6 +176,73 @@ in their evidence folders. The script is B's with the two packages and one more 
 (files with the bytes of a file the V1–V3, V1b and V4 records name); it adds no refusal (Rule 14A:
 the guards are A to C's).
 
+### E. `hil-central-filling@2026-11-11` (added 2026-12-06)
+
+The HIL central-filling campaign's outputs, whose preservation the
+[central-filling plan](hil-central-filling-nov11.md) registered under this identity
+("Preservation and source currency"), and WP0's readout of them. The maker handed both to the
+program on 2026-12-06 with "Hand it over"
+([WP0 closeout protocol](phase10-two-month-program-nov30.md#wp0-closeout-protocol-fine-endpoint-table-registered-2026-12-06-before-any-fine-row-result-is-read),
+item 9). External evidence, project-owned, public metadata, not served, permanent, immutable; owner
+workstream `hil-central-filling-nov11`, producer `aa20f96`. Registered by the program session
+(Claude Opus 5.5) on 2026-12-06, after the protocol commit `9510877` and the scorer commit
+`0ec3939`; the counts are the script's read-only `check` output that day.
+
+The producer checkout (`C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake`) is
+read only: the script runs from the task worktree, opens files there for reading only and starts
+no process there. The producer's `out/` names are kept in the payload, and WP0's closeout outputs
+go to `phase10-wp0-closeout/`.
+
+| Payload folder or file | Source | Files | Bytes |
+|---|---|---:|---:|
+| `hil-central-filling-nov11/` (campaign root, 40 rows) | producer `out/` | 4,157 | 8,577,914,312 |
+| `hil-central-filling-nov11-controls/` | producer `out/` | 23 | 191,675 |
+| `hil-central-filling-nov11-record/` | producer `out/` | 5 | 271,093 |
+| `hil-central-filling-nov11-verification/` | producer `out/` | 8 | 374,104 |
+| `hil-central-filling-nov11-witness/` | producer `out/` | 154 | 170,379,826 |
+| `hil-central-filling-triage-20261112T1920/` | producer `out/` | 2 | 15,606,444 |
+| `status-nov16.json` | producer `out/` | 1 | 53,290 |
+| `phase10-wp0-closeout/` (readout, analysis, score, logs) | task `out/phase10-wp0-closeout/` | 22 | 21,823,438 |
+| **Selection** | | **4,372** | **8,786,614,182** (tree SHA-256 `b934e0bb8be12e402e2513b45f6c4f07938803a932a3b2604c110f69da9b5281`) |
+
+The producer's seven entries total 4,350 files and 8,764,790,744 bytes, the metadata walk's
+figures in item 9.
+
+Completeness. The script first checks that the readout, the six-operand analysis and the coarse
+demonstration carry the bytes and SHA-256 that WP0's table names (`table.json`, its SHA-256
+`3de51b35…` pinned in the script), then collects every file those outputs name by bytes and
+SHA-256: the readout's per-row inputs and retained-observation inputs, and the analyzer's sources.
+3,059 mentions name 2,979 distinct files in the selection: **all 2,979 are present with equal bytes
+and SHA-256; none is missing and no path is named with two digests.** 43 mentions fall outside it:
+three committed coarse records under `evidence/` and 40 extracted coarse members (below). The 1,393
+files no record names are counted by folder, not refused: the rows' `resume/` 264, `attempts/`
+224 and `captures/` 559, row-level files 120, campaign-level files 14, the five other producer
+entries 193, and `phase10-wp0-closeout/` 19 (its logs and the table).
+
+Excluded:
+- Producer `out/restores/` (103 files, 56,351,044 bytes), a CLI restore of
+  `warm-switch-recovery@2026-11-11`. The script checks that collection's owner manifest against its
+  catalogue binding and compares the folder with it: all 103 files match by path, bytes and
+  SHA-256. Decision 0061 reuses an existing collection that covers the exact bytes.
+- Producer `out/phase10-c0v-s6-worker-progress-tests/`, which is empty. The script fails if it gains
+  a file or if any other top-level entry appears.
+- Task `out/phase10-wp0-closeout/inputs/` (20 files, 14,828,147 bytes): the extracted members of
+  `bld-growth-dynamics@2026-10-21-v1`, declared scratch by WP0's protocol (item 1). The extraction
+  receipt in the closeout logs records each extracted file's bytes and SHA-256; all 20 equal that
+  collection's member index.
+
+No archive layer, as in A, B and D. Item 9's "packer's member indexes" assumed the archive layout
+of the earlier HIL collections; loose files need no member index. The file list item 9 guards is
+the owner manifest, which `register` writes after the protocol commit, as item 9 requires.
+
+The script is D's with the two sources and three changes, each fail-closed (Rule 14A). Plausible
+failures, all accidental: names read from a readout other than the one the table scored, which
+would make completeness prove coverage of the wrong set (the table-digest gate); bytes excluded
+because they are believed preserved elsewhere when they are not, which a later prune would turn
+into loss (the `restores/` comparison); and a new top-level entry dropped without a decision (the
+classification). The existing checks compare the copy with the selection, not the selection with
+the records or with another collection. Each costs one hash or one manifest read.
+
 ### Layout, guards and the existing checks
 
 - Local operation directory: task `out/nas-save-<asset-id>-2026-12-01/` (prepared `payload/`,
@@ -206,8 +275,9 @@ the guards are A to C's).
 
 ## Done when
 
-Each collection (A to C, and D from 2026-12-05) has a copy-first immutable NAS publication,
-verified final bytes, a tracked owner manifest (A, B, D) or a NAS-private owner manifest (C) bound
+Each collection (A to C, D from 2026-12-05 and E from 2026-12-06) has a copy-first immutable NAS
+publication, verified final bytes, a tracked owner manifest (A, B, D, E) or a NAS-private owner
+manifest (C) bound
 in the catalogue, and a
 successful fresh-stage restore of every payload file, by the transaction and by the catalogue CLI.
 This plan records the exact commands, counts and receipts, and the manifests, receipts and
@@ -254,6 +324,13 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
   ([receipt](../../evidence/phase10-program-preservation-dec01/verification-2026-12-05.json),
   [log](../../evidence/phase10-program-preservation-dec01/npm-test-1cc2f11.log)). The catalogue
   test passed 9 of 9 and the evidence integrity test 7 of 7 within it.
+- [x] E, register (2026-12-06): section E, the provisional entry in `docs/nas-assets.json`, its
+  `["provisional", 0, 0]` census line and the script; `check`, the focused catalogue test (9 of 9)
+  and Rule 7 on the changed files; committed before any placement.
+- [ ] E, the lifecycle commands below; record the results here.
+- [ ] E, its census line to `["active", 4_372, 8_786_614_182]`, the focused catalogue test and
+  Rule 7; the owner manifest, receipt copies, verification record and catalogue committed as one
+  unit with WP0's results, and exact `npm.cmd test` at that commit on a clean tree.
 
 ## Exact bounded lifecycle commands
 
@@ -302,6 +379,17 @@ node docs/nas-assets/manifests/phase10-stepped-surface-runs/2026-12-05-preserve.
 npm.cmd run assets:verify -- --collection phase10-stepped-surface-runs@2026-12-05 --full
 npm.cmd run assets:restore -- --collection phase10-stepped-surface-runs@2026-12-05 --to out/restores/phase10-stepped-surface-runs-2026-12-05-cli
 npm.cmd run assets:verify-restored -- --collection phase10-stepped-surface-runs@2026-12-05 --from out/restores/phase10-stepped-surface-runs-2026-12-05-cli
+```
+
+```powershell
+node docs/nas-assets/manifests/hil-central-filling/2026-11-11-preserve.mjs check
+node docs/nas-assets/manifests/hil-central-filling/2026-11-11-preserve.mjs prepare
+node docs/nas-assets/manifests/hil-central-filling/2026-11-11-preserve.mjs publish
+node docs/nas-assets/manifests/hil-central-filling/2026-11-11-preserve.mjs restore
+node docs/nas-assets/manifests/hil-central-filling/2026-11-11-preserve.mjs register
+npm.cmd run assets:verify -- --collection hil-central-filling@2026-11-11 --full
+npm.cmd run assets:restore -- --collection hil-central-filling@2026-11-11 --to out/restores/hil-central-filling-2026-11-11-cli
+npm.cmd run assets:verify-restored -- --collection hil-central-filling@2026-11-11 --from out/restores/hil-central-filling-2026-11-11-cli
 ```
 
 The catalogue's declared restore uses `out/restores/<asset-id>-2026-12-01`, the destination the
@@ -503,6 +591,10 @@ receipts (equal SHA-256).
 - The task worktree's full closeout is a later step: the development runs, the known-answer outputs
   (`out/phase10-known-answer*/`), `out/intake/`, `out/restores/` (exact copies of immutable
   collections), this plan's staging, and anything else its inventory finds then.
+- E's originals stay where they are: the producer checkout, read only to this program, and the
+  task worktree's `out/phase10-wp0-closeout/`. Closing or pruning the producer checkout is its
+  owner's separate decision under Rules 15 and 16; publishing E removes the need to keep that
+  checkout open for preservation only.
 
 ## Out of scope
 
