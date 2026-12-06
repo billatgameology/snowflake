@@ -182,6 +182,13 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F66 | None of those four reads "conductance term dominates" | 70% | WP7, G6 | **Hit**, 4 of 4: all read "vapor term dominates"; every open cell on both sides is rough, so W is zero to rounding, not negative as the basis expected |
 | F67 | h1-prism-only and h1-both read the same at each stage, tip 16 and tip 18 | 85% | WP7, G6 | **Hit**, 2 of 2: "vapor term dominates" at both tips |
 | F68 | h3-neither reads "not available" or "no lagging ring" at tip 18 | 90% | WP7 | **Hit**: "no lagging ring" at e53, gap 0, 1.212 s after entry |
+| F69 | Both K5 arms stop at `target` ([K5 protocol](#k5-protocol-growing-ball-registered-2026-12-06-before-any-k5-code), item 4) | 80% | K5 | open |
+| F70 | `k5-v7`'s time-to-size error e lies from -0.02 to +0.07 | 65% | K5 | open |
+| F71 | `k5-v6`'s e is above +0.10, outside the check | 95% | K5 | open |
+| F72 | `k5-v6`'s e lies from +0.25 to +0.45 | 70% | K5 | open |
+| F73 | Both arms' time-weighted mean boundary area over the sphere is at most 1.2 (item 5) | 70% | K5 | open |
+| F74 | Both arms reach `target` at half extent 40, each under the 24-hour cap | 70% | K5 | open |
+| F75 | In both arms the attached set is exactly D6h-invariant at every shape readout | 90% | K5 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -312,6 +319,24 @@ the cfl 0.05 row from an equal start by the protocol's item 3; F50's core-hours 
 rows' wall times. If V5 does not run, F46–F50 close as not tested. Marked 2026-12-01 from the V5
 table ([V5 results](../../evidence/phase10-axisymmetric-v5/README.md)): all 42 rows count, every
 solve and relaxation they report converged, and F46 to F50 hit.
+
+**Marking rules for F69–F75, and F26's reading, fixed 2026-12-06 with the [K5
+protocol](#k5-protocol-growing-ball-registered-2026-12-06-before-any-k5-code), before any K5 code
+or run.** They are the agent's. Each is marked from the K5 table; bounds are inclusive and values
+unrounded. F70 to F72 close as not tested for an arm that does not stop at `target`; F73 is read up
+to each arm's stop; F74 misses if item 2's fallback domain is used. F26 is marked on `k5-v7`: a hit
+when its stop is `target`, its mean boundary area is at most 1.2 and |e| is at most 0.10; not
+tested when that mean exceeds 1.2, or the stop is `wall-cap` or an interruption past item 7's
+restarts; otherwise a miss. Bases, none of them the oracle's growth: for F70, K1's static single
+totals under v7 at `alphaHK` 0.1 run ahead of the reference (+6.6% at radius 6, +1.7% at radius 12
+in this cavity), the growing sphere arrives late by about 0.40 cell over the radius (V1, solver-axi)
+and the design probe took 1.051 of the sphere law's time over radius 6 to 9.2; the agent expects
+about +0.025. For F71 and F72, v6's growth totals at 0.1 (-18.3%, -23.3% and -25.9% at radius 6,
+12 and 24) with the same lag give about +0.35; the probe's control took 1.369. For F73, the probe's
+means at 0.1 were 0.94 and 0.98 up to radius 9.2, and its balls at `alphaHK` 1 roughened (1.51 and
+1.66); at K5's stop the radius over `X_0/alphaHK` is 4.3, between the probe's 0.1 and 1 starts (1.4
+and 14). F74 rests on arithmetic the costing replaces. F75: decision 0065 has D6h orbits tie exactly
+under both policies, the start set is exact and the accelerator's coefficients are scalars.
 
 ### Budget and limits
 
@@ -458,7 +483,9 @@ largest ratio of cell size to kinetic length that converges.
 - [ ] K5, after decision 0065's test (i) passes and its test (iii) matches (the c00625 row in
       its matched run's order, apart from ties, or K5 waits for the maker): a ball growing from 6 to
       18 cells at constant `alphaHK`. Check: time to size within 10% of the radius history
-      integrated from the sphere reference's growth velocity, with shape drift reported.
+      integrated from the sphere reference's growth velocity, with shape drift reported. The
+      maker answered on 2026-12-06, "Yes, run K5"; it is registered in the
+      [K5 protocol](#k5-protocol-growing-ball-registered-2026-12-06-before-any-k5-code).
 - [ ] Commit the error table and one results page (K1–K4 by Dec 11; K5 with the G4 table on
       Dec 24). Check: page committed and pinned in `evidence/MANIFEST.json`. The K1–K4 table,
       rows, review and [results page](../../evidence/phase10-known-answer-v1/README.md) were committed on 2026-11-30;
@@ -1921,6 +1948,202 @@ Traps for whoever implements it (Rule 2):
 | A multi-hour run lost to an interruption | AGENTS.md execution traps | Decision 0065 item 7 | (iii) costed first, 12-hour cap, keep-awake, restart from the start |
 | Mixing modes silently | Charter Phase 10 clause | Decision 0063 item 5 | Records carry modes; tables refuse unnamed mixes |
 | Other work in this worktree | WP4 commits `solver-axi/` and `verification/axisymmetric/` work in this worktree | Rule 16 | WP3 commits stage named paths only; futureCheck 4 on a clean tree or in one recorded detached worktree (R-iv2) |
+
+#### K5 protocol: growing ball (registered 2026-12-06, before any K5 code)
+
+The maker answered the K5 question on 2026-12-06 with "Yes, run K5" (Open questions). This is the
+entry WP3 item 6 asks for. It fixes every point that item lists, and the one the WP1b traps table
+leaves to the first long growth roster under the balance policy (item 4). K5 is numerics
+verification under decision 0063 item 4, labelled as following an unmatched (iii): its records say
+a test hook was used, and they are never evidence about attachment kinetics, morphology or
+agreement with measurement.
+
+**0. Where the sources disagree, and the reading here.**
+
+- *The trigger.* Item 6 commits the entry "after (i) passes and (iii) matches"; (iii) did not match
+  on c00625 ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md)). The maker's answer
+  replaces the trigger, and every K5 record and the results page say "following an unmatched (iii)".
+- *Run length.* Decision 0064 item 8 asks any run over an hour for a resume decision or
+  independently terminal stages. Decision 0065 item 7, the later record and the one item 6 names,
+  lets a new-mode run that cannot be split run uninterrupted under a registered cap of at most 24
+  hours, restarting from its start. A K5 run is one trajectory, and no checkpoint format records a
+  mode, so item 7 governs. The budget paragraph's "a run in a new stepping or relaxation mode first
+  repeats a representative pause/resume" is about WP8's 3D runs; a K5 run never resumes.
+- *Date and page.* The WP1 box has K5 report "with the G4 table on Dec 24", but G4 was read without
+  K5. K5 reports on its own page when its runs end. The K1–K4 page is committed and pinned, so K5's
+  records and page go to a new folder, `evidence/phase10-known-answer-growth-v1/`, and the WP1 box
+  closes with it.
+- *Relaxation.* Item 6 allows accelerated relaxation once (ii) has passed, which it has. No evidence
+  run has combined it with event stepping (only `solver-cpu/test/lk-oracle-modes.test.ts` does), so
+  K5 is the first, and its page says so.
+
+**1. Arms.** Two runs, the same in everything but the surface policy.
+
+| Arm | `surfacePolicy` | Role |
+|---|---|---|
+| `k5-v7` | `balance-hv-facet-v7` | marked arm; F26 |
+| `k5-v6` | `aggregate-hv-g1h1-v6` | the matched control decision 0064 item 8 requires |
+
+Each arm imposes constant `alphaHK` 0.1 at every boundary pixel by `testAlphaOverride: () => 0.1`
+with `testMode: true`, as K1's builder does (`verification/known-answer/static-solve.ts`,
+`buildCase`). The start set is the radius-6 lattice ball, 1,027 sites from `shapeSites`, with
+`seedRadius: null`. Conditions are K1's (`KNOWN_ANSWER_CONDITIONS`: -15 C, `sigmaInfinity` 0.01,
+0.35 µm cells, `relaxTol` 1e-9, `divTol` 1e-7, `rngSeed` 1, no noise) at 101,325 Pa, with
+`boundaryZeroCrossing` "throw" in both arms (v7 refuses "complete"). The cell size over the kinetic
+length, `dx/X_0`, is 2.4064, below decision 0065's throwing ranges (from 3 under v6, from 12.1
+under v7).
+
+**2. Domain and far field.** `hexPrism` of half extent M = 40 (81³ cells, 398,601 active), the ball
+on the centre site, far field `dirichlet`: the cavity of K1's radius-12 rows. Its walked radius,
+R_eff = 39.93520486544772 cells, is read from the committed
+`evidence/phase10-known-answer-v1/rows/k1-ball12-a0p1.reference.json` (4,000,000 walkers, seed
+20261130), whose cavity the table checks against the run's domain. Why 40:
+- the 65% contact guard needs M of at least 32 for an exact radius-18 ball (index span 41 cells);
+  at 40 it trips only above 52 cells, which leaves room for a roughened surface;
+- at the stop R/R_eff is 0.450, so the cavity term the reference neglects (WP1 protocol, item 2:
+  sixth order in body size over cavity size) is about 0.8% times a coefficient not known here;
+- the costing (item 6) decides whether it fits item 7's cap.
+
+Fallback, decided on wall time only and never on a criterion: if the costing projects either arm
+over 15 hours at M = 40, a dated plan entry before launch moves both arms to M = 36, the cavity of
+K1's radius-6 K4 rows (R_eff 35.941620121574225 cells from `k1-ball6-a0p1-k4.reference.json`; the
+guard trips above 47 cells; R/R_eff 0.501 at the stop), and they are costed again. If M = 36 also
+projects over 15 hours, K5 waits for the maker with both costings.
+
+**3. Stepping and relaxation.** Event stepping (`steppingMode: "event"`, with no `cflFill` key,
+which the mode refuses) and accelerated relaxation (`relaxationMode: "accelerated"`) in both arms.
+Each relaxation is one uninterrupted `relaxField` call under the solver's default cap of 200,000
+sweeps, a convergence cap and not a chunk. The harness's chunked staging (`relaxInChunks`, stage
+files, `restoreField`) is not used. Plain relaxation is not chosen: WP3's event runs averaged 5,400
+to 8,551 plain sweeps per relaxation on 187,551 cells (`runs-summary.json`, the author's
+arithmetic), which at 398,601 cells and about 1,400 groups projects past item 7's cap
+(non-transferable, Rule 11). The check reads simulated time, which the relaxation mode reaches only
+through the converged field, accepted by the same criteria in both modes.
+
+**4. Cycle and stops.** Each cycle is one `relaxField` and, if it converged, one `advanceSurface`. A
+run stops by name at the first of these:
+- `target`: the geometric mass reaches the stop mass (item 5); the registered end.
+- `unconverged`: a relaxation does not converge within its cap.
+- `error`: any throw. A boundary-solve "did not converge" throw, the case the WP1b traps table
+  leaves to this entry, ends the run here: its message is recorded, nothing is retried unchanged and
+  no tolerance is relaxed.
+- `stalled`: an event update stalls.
+- `domain-contact`: the 65% guard.
+- `wall-cap`: 24 hours of wall time since the run's start (item 7's limit).
+
+Every stop but `target` leaves that arm's check unmet, and K5 then goes to the maker with the
+record.
+
+**5. Observables and the check.** Bounds are inclusive and values unrounded.
+- *Mass and radius.* The geometric mass m is the attached sites plus the sum of `f` over boundary
+  cells, in sites (V5's observable). The mass-equivalent radius is R_m = (3 m (sqrt(3)/2) /
+  (4 pi))^(1/3) cells. Start: m = 1,027, R_0 = 5.965829289575953 cells, K1's reference radius for
+  that ball (`continuumBody`). Stop mass: 28,165 sites, the radius-18 lattice ball's count
+  (R_m = 17.99080484811349).
+- *Time to size.* t_K5 is the `simTimeSeconds` at which m first reaches 28,165. Inside a step every
+  boundary fill rises at its fixed rate, so m rises linearly, and t_K5 = t_before + fill step ×
+  (28,165 − m_before)/(m_after − m_before). If a zero-time update reaches it, t_K5 is that update's
+  time. Both are read from the per-update record.
+- *Reference.* t_ref is the integral from R_0 to the stop radius of dR/v(R), with v from
+  `sphericalAnalytic({ radiusM, farRadiusM: R_eff × dx, sigmaInfinity, tempC, pressurePa }, 0.1)`
+  `.growthVelocityMS`, by 64-point Gauss–Legendre quadrature in R (V1b's rule). A unit test checks
+  it against the closed form, t = [(R² − R_0²)/2 + (X_0/`alphaHK`)(R − R_0) − (R³ − R_0³)/(3
+  R_eff)]/(X_0 vKin `sigmaInfinity`), within 1e-12 relative, and its free-space limit against
+  `growthTimeToRadius` (`verification/axisymmetric/references.ts`). At M = 40 the closed form
+  gives 59.76098673511509 s (free space: 78.77690519031341 s; the author's arithmetic at
+  registration).
+- *Check.* e = t_K5/t_ref − 1. An arm meets the check when its stop is `target` and |e| is at most
+  0.10.
+- *Radius history* (reported, not a criterion). e at R_m = 9, 12 and 15 cells, read the same way
+  against the reference from R_0 to each.
+- *Compactness, F26's condition.* After every update, the design probe's measure: boundary cells
+  × (sqrt(3)/2)/(4 pi R_a²), with R_a the radius of the attached sites alone
+  (`evidence/phase10-closure-design-probe-v1/probe-growth.ts`). Its mean is weighted by each
+  step's simulated time, zero-time updates weighing nothing, from the start to t_K5. Compact means
+  that mean is at most 1.2. An exact lattice ball reads 0.9914 at radius 6 and 0.8985 at radius 18:
+  the count is not an isotropic area.
+- *Shape drift* (reported; a numerics readout, never morphology evidence). At the start, at R_m =
+  9, 12 and 15, and at the stop:
+  - the compactness measure;
+  - the largest |dk| over attached sites against the largest in-plane distance;
+  - the mean, least and largest distance of boundary-cell centres from the centre site, over R_m;
+  - whether the attached set is exactly D6h-invariant (`isD6hInvariantSet`).
+- *Ledger* (reported, every update). m equals 1,027 + `fillLedgerIceCells` + `holeFillDeficit`
+  within 1e-9 sites. Saturation clipping and hole-fill counts are reported, never added to m.
+- *Records.* Each arm's record carries:
+  - the label, hook list, conditions, domain and cavity radius;
+  - decision 0065 item 4's three modes and three counts (a record missing one is refused by name);
+  - every update: tick, kind, time, fill step, attached sites, m, boundary cells, sweeps and wall
+    milliseconds;
+  - the shape readouts, the stop and the run block (command, Node, commit, clean tree, start, end,
+    wall seconds, attempt).
+
+  The table names its one comparison across policies, v7 against its matched v6 control, and
+  states operating rule 8 beside the v6 number.
+
+**6. Costing.** Both arms run together, as the runs will, from their start to their 30th group
+(R-i1: the cells attached at one simulated time) with `--groups 30`. Each projection is its wall
+seconds × 1,400/30. The shell between the radius-6 and radius-18 balls holds 1,361 D6h orbits (920
+of 24 sites, 410 of 12, 19 of 6 and 12 of 2; the author's count), and a group is expected to
+complete about one orbit. Launch at M = 40 when both projections are at most 15 hours, which is 24
+hours divided by 1.6, the factor by which WP3's (iii) costing undershot; otherwise item 2's
+fallback applies.
+
+**7. Runs.** Both arms start together, each as its own Node process launched by a hidden PowerShell
+`Start-Process` wrapper with its own stdout and stderr logs and its own invocation and exit
+receipts (precedent: `scripts/start-hil-front-forecast-nov26.ps1`); concurrency 2. A keep-awake
+request covers their duration and is logged. The tree stays clean at the K5 commit while they run,
+and live runs are read from process lists and directory metadata only. A run interrupted from
+outside restarts from its start under the same command, with its logs numbered by attempt; after
+two restarts of one arm, the maker decides.
+
+**8. Code and checks.** In `verification/known-answer/`:
+- `growth.ts` (pure): builder, driver, observables and scoring;
+- `growth-reference.ts` (pure): the reference;
+- two commands in `main.ts`, which stays the harness's only file with file I/O:
+  `k5 <arm> --out <dir> [--groups <n>] [--extent 36]` and `k5-table --in <dir> --out <file>`.
+
+The table step reads records only and recomputes every value from the per-update rows. It refuses a
+missing arm, a missing mode field, mixed modes or an unnamed policy pair. Existing commands, cases,
+the 34-row roster, `buildCase` and every existing test stay unchanged, and no harness file names a
+resume export (route test).
+
+Unit tests go in a new `solver-cpu/test/known-answer-growth.test.ts`, each against something it did
+not produce:
+- (a) the quadrature against the closed form and its free-space limit;
+- (b) the builder: modes, hooks, no `cflFill` key, the 1,027-site D6h-invariant start, and the
+  constant at every boundary pixel with a positive potential after one relaxation;
+- (c) the driver on a small case under both policies: the ledger identity and exact D6h invariance
+  after every update, the linear fill inside a step, and each stop by name (target, contact in a
+  small domain, wall cap with an injected clock);
+- (d) scoring on synthetic records with hand-computed values, and an executed mutation that must
+  fail: the same record with its times multiplied by 1.25 misses the check.
+
+Checks before costing: these tests, both typechecks and Rule 7. Exact `npm.cmd test` runs at the
+implementation commit, with the maker told first, and again at the results commit that pins the
+evidence.
+
+**9. Review and outputs.** One non-author review of this entry and the implementation runs before
+launch (Rule 14B's one engagement; a different model where available), and its provenance goes on
+the results page. After the runs, a non-author recomputation of e, the compactness means and the
+stops from the published records (Rule 9) is a check, not a second review.
+
+Run output goes to the ignored `out/phase10-known-answer-growth/`. The records, costings, table,
+logs, receipts and one results page go to `evidence/phase10-known-answer-growth-v1/`, pinned in
+`evidence/MANIFEST.json`. If an arm's record is too large for Git, it goes to a NAS collection
+(Rule 15) with its locator and digest in the folder, and the table keeps what the verdict needs.
+
+Traps:
+
+| Risk | Known failure | Reread | Check |
+|---|---|---|---|
+| Hooks on an evidence path | Lesson D3, R26 | Decision 0063 item 4 | Hooks only in `verification/known-answer/`; R26 suites and the route test unchanged |
+| Chunked relaxation | `buildCase` caps each call at the chunk size, and accelerated history restarts at every call | WP3 item 6 | K5's own builder; one call per relaxation |
+| A multi-hour run lost | Two long runs lost to host shutdowns; process losses on this host with no known cause | AGENTS.md execution traps; decision 0065 item 7 | Costing first, 24-hour cap, keep-awake, restart from the start |
+| Relaxing a tolerance | "Do not relax convergence or retry unchanged" | WP1b traps table, last row | Item 4's stops |
+| Mixing policies or modes silently | Charter Phase 10 clause | Decisions 0063 item 5 and 0064 | Records carry policy and modes; the table names its one comparison |
+| A check that passes vacuously | Lessons B1, B2 and C6 | AGENTS.md Rule 9 | Item 8 (d)'s mutation; the table refuses missing records |
+| A reference in the wrong cavity | The cavity moves t_ref by 24% between M = 40 and free space | WP1 protocol, item 2 | The table checks the reference row's cavity against the run's domain |
 
 ### WP4 — Axisymmetric reference solver (Nov 30 to Dec 24, and January's question to Jan 15; code needs 0063)
 
@@ -4533,6 +4756,24 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   - *Next.* Nothing in the program waits on the agent alone: WP0's closeout waits for its
     executor or the maker, and the rest are your Open questions. Before this worktree closes, the
     2016 paper's staged copies join the NAS sources collection.
+- **2026-12-06, the maker's answer on K5, and its protocol (the agent's).** Asked whether to run K5
+  under event stepping although (iii) did not match on c00625, with the agent recommending it, the
+  maker answered "Yes, run K5". The [K5
+  protocol](#k5-protocol-growing-ball-registered-2026-12-06-before-any-k5-code) is registered before
+  any K5 code, with F69 to F75 and F26's reading.
+  - *What disagreed, settled in its item 0.* WP3 item 6's trigger is replaced by the maker's
+    answer. Decision 0064 item 8's one-hour rule gives way to decision 0065 item 7 for a run that
+    cannot be split or resumed. The WP1 box's "with the G4 table on Dec 24" is stale, since G4 was
+    read without K5, so K5 reports on its own page in a new evidence folder.
+  - *Choices the protocol makes that item 6 left open.* Dirichlet `hexPrism` of half extent 40
+    with K1's walked cavity radius; accelerated relaxation in both arms, the first evidence run to
+    combine it with event stepping; the probe's boundary-area measure for F26's compactness; and a
+    stop at the radius-18 ball's mass, 28,165 sites.
+  - *Sources read for it.* A read-only map by five readers (workflow `wf_0990ca53-dcb`), then the
+    author's own reading of the cited lines, and a scratch computation from existing code: the
+    1,361 orbits, the exact balls' boundary counts and t_ref by the closed form against Simpson
+    integration of `sphericalAnalytic` (agreement within 4e-15).
+  - *Next.* K5's code and tests (item 8), then costing.
 
 ## Open questions
 
@@ -4603,7 +4844,9 @@ For the maker:
   default steps, and the gap does not shrink as the archive's step halves. c025 and the nine
   shared groups agree. K5's check, time to size within 10%, does not read attachment order. Until
   you answer, K5 waits and nothing else depends on it
-  ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md)).
+  ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md)). **Answered 2026-12-06 with
+  "Yes, run K5":** K5 runs under event stepping, labelled as following an unmatched (iii)
+  ([K5 protocol](#k5-protocol-growing-ball-registered-2026-12-06-before-any-k5-code)).
 - WP8 (G3, 2026-12-01): the ratio, 6.464, lies from 3 to 10 and G2 has not passed, so WP8 stays
   closed unless you open it. The agent recommends leaving it closed: January's one question runs
   in `solver-axi`, and WP8's warm pair needs decision 0059's width option, which the balance
