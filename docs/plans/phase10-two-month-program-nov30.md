@@ -177,6 +177,11 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F61 | The follow-up's isolation reading is "like all-top" | 60% | WP4, G6 | **Hit**: "like all-top" on all three pairs |
 | F62 | `fcb-0p05`: no concave cell at any solve, a kink cell at every solve between 4 and 8 s, and 15 to 40 kink cells a solve over 4 to 8 s | 80% | WP4 | **Hit**: no concave cell; a kink cell at 1,659 of 1,659 solves; 26.84 kink cells a solve |
 | F63 | Every registered follow-up row takes under one hour, and the twenty-four under 4 core-hours | 85% | WP4 | **Hit**: longest 1,806.0 s (`v4t-0p05`); 10,002.7 s, 2.779 core-hours |
+| F64 | At h1-prism-only's and h1-both's stage snapshots e33 (tip 16) and e37 (tip 18), the tip side's open cells have a higher mean `sigmaOpp` than the lag's (lead 2 protocol, item 3) | 75% | WP7 | open |
+| F65 | At those four snapshots the tip side's rule-zero share (class [10] or an empty opposing mask) exceeds the lag's | 65% | WP7 | open |
+| F66 | None of those four reads "conductance term dominates" | 70% | WP7, G6 | open |
+| F67 | h1-prism-only and h1-both read the same at each stage, tip 16 and tip 18 | 85% | WP7, G6 | open |
+| F68 | h3-neither reads "not available" or "no lagging ring" at tip 18 | 90% | WP7 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -2900,6 +2905,135 @@ and WP6's first use was 5d's needles. The step below is kept as registered.
       Check: drafts exist; nothing is sent by an agent. The Eq. 3.35 note exists since 2026-12-05
       ([draft](../drafts/eq-3-35-erratum-note.md)); the levitation draft waits for the owed
       correction of the 2020 conditions, whose source the maker is asked to save (Open questions).
+- [ ] Lead 2's saved-field read, for G6 (the maker, 2026-12-05: "Yes, register it"). Check: the
+      [protocol](#wp7-lead-2-protocol-saved-field-read-registered-2026-12-05-before-any-read-code)
+      committed before any read code; harness and read by 2027-01-15; one results page and one
+      non-author review by 2027-01-22; the portfolio review's lead 2 amended before G6 on
+      2027-01-29.
+
+#### WP7 lead 2 protocol: saved-field read (registered 2026-12-05, before any read code)
+
+The read asks one question of the saved boundary snapshots behind lead 2, the cold core/tip lag: at the registered tip stages, does the tip side carry more present kinetic demand per open cell than the lagging rings inside it, and is the difference between their open cells mostly vapor or mostly conductance? The governing text, verbatim. The C1 findings ([`findings.md`](../../evidence/hil-results-review-2026-11-11/cold/findings.md), lines 86-88): "The next low-cost analysis is to use the saved boundary snapshots near the registered tip stages to compare local solved vapor, kinetic coefficients and fill demand on tips versus lagging rings. This can distinguish candidate explanations before another expensive fine-grid run." The Open question: "Register it now and run it before G6, or leave it named and unrun?" The maker's answer, 2026-12-05: "Yes, register it". The [portfolio review](../reviews/phase10-portfolio-review-g6.md), lines 182-186, names the read as lead 2's next discriminating experiment and goes on: "Then, if it points to attachment, an unregistered shared-geometry intervention (October 21, lines 67-69)." The reading reaches G6 on 2027-01-29 through an amended portfolio review.
+
+The read opens saved files and grows nothing: no new solver behavior, growth run, GPU or v7 (`balance-hv-facet-v7` refuses these rows' options). The oracle's default path, existing checkpoints, archived evidence, `core/src/libbrecht.ts` (`d18d3086…`), `runner/src/phase9-dbt-model.ts` and Phase 9's protocol and evidence are untouched. Everything here is development evidence about one implementation, the runner's `aggregate-hv-g1h1-v6` (`runner/src/post-phase10-discovery.ts` line 262): an accounting of saved demand, not a mechanism (Rule 13) and not a validation claim. Phase 7 stays on hold. This protocol is committed before any read code exists and before any snapshot cell value is read. One challenge reshaped items 3 to 7 and 9 before registration, and five verifiers then checked its citations, numbers and logic (Plan changes).
+
+*Known before the read* (C1's `summary.json` and `findings.md`; October 18's [`cold-summary.json`](../../evidence/hil-results-review-2026-10-18/cold/cold-summary.json); the main session's listing, item 1, which the read re-derives):
+- *Prism-enabled rows are read at entries.* Coarse prism-only's and both's stage snapshots are their stage entries: e17 (cycle 330; tip 8, core 6, extent 17) and e19 (412; tip 9, core 7, extent 19). h1-prism-only and h1-both take e33 at their tip-16 entries (cycles 670 and 668; gap 4) and e37 at their tip-18 entries (794 and 792; gap 5). After a tip-8 or tip-16 entry the next snapshot is the tip-9 or tip-18 entry, and coarse e21 is at tip 10, so these rows' tip-8 and tip-16 plateaus, and the coarse tip-9 plateaus, have no saved field after entry.
+- *Thick.* h3-prism-only has no tip-16 snapshot: e33 (cycle 675) precedes its entry at 720, and e37 (5.016 s) follows its plateau's end, 4.4378 + 0.5711 = 5.0089 s (its own plateau sets the thick Dtip). h3-both's e37 (5.054 s), 0.604 s after its entry, may lie in its tip-16 plateau. Both rows' tip-18 stage snapshots are unknown.
+- *Controls.* Every C1 control sample has a gap of 0 or 1 cell, a gap never rises within a plateau (item 2), and h3-basal-only reaches tip 18 after its last snapshot, so, if their checks pass, 11 of the 12 control readings are already "not available" or "no lagging ring": coarse neither at e21 and e23 and basal-only at e21 and e25 (gaps 0, 1, 0 and 0; October 18); the fine controls at tip 16 and the h1 controls at tip 18 (entry gaps 1); h3-basal-only at tip 18, first reached at cycle 4586, 39.131 s (C1 findings, line 60), after its last snapshot, e53 at 38.049 s. Only h3-neither at tip 18 is open (F68).
+- *Already seen.* October 18 publishes coarse tips, cores, prism counts and central-prism means (its untracked `cold-spatial.json` holds per-ring classes and prism statistics): in the prism-enabled rows coarse e17 has no [20] cell anywhere and e19 six, all central. No group quantity of item 3 is published, and no fine snapshot cell value has been read.
+
+**1. Inputs and staging.**
+- *Rows.* C1's twelve (`evidence/hil-results-review-2026-11-11/cold/readout.mjs` lines 15-18): -14.4 C, fraction 0.1, CFL 0.025, M1; arms neither, basal-only, prism-only and both. Coarse `oct11-hil-cold-step-t14p4-f0p1-cfl0p025-<arm>` (N64, 0.35 µm, seed radius 2, thickness 1, producer `5a00e901…`) from `hil-exploration-results@2026-10-21`, group `hil-large-batch-oct11`; fine `gd21-hil-c1-h<1|3>-<arm>` (N126, 0.175 µm, seed radius 4, thickness 1 or 3, producer `2f2d605f…`) from `hil-growth-dynamics@2026-10-21-v1`, group `hil-gd21-campaign`.
+- *Members.* Sixteen a row, 192 in all: `spec.json`, `result.json`, `exit.json`, `events.jsonl` and twelve `boundary-e<k>.json` (`runner/src/post-phase10-discovery.ts` line 972), coarse k = 5, 7, …, 27 (`runner/src/hil-large-batch-oct11-roster.ts` line 8), fine k = 9, 13, …, 53 (`runner/src/hil-growth-dynamics-oct21-roster.ts` line 12). Member paths are derived from committed recipes, not read: `hil-large-batch-oct11/rows/<id>/<file>` and `hil-growth-dynamics-oct21/rows/<id>/<file>`, root-relative under each group's recorded root and `include` (`docs/nas-assets/manifests/hil-exploration-results/2026-10-21-sources.json`, `docs/nas-assets/manifests/hil-growth-dynamics/2026-10-21-v1-sources.json`).
+- *Staging*, as in WP3. Both collections are restored whole (about 1.0 GB) into absent targets below this worktree's `out/restores/` and verified; `inputs` confirms each member in its group's member index, extracts only the named members with GNU tar 1.35 into an absent `out/phase10-lead2-saved-field/inputs/`, and checks each (check 1). No other checkout's `out/` is read (the kickoff brief), and nothing comes from the NAS except through these commands, because raw extraction is ungoverned (`docs/local-assets.md` lines 280-281). The restored copies stay in `out/restores/`, as WP3's do; the extracted members are declared scratch, never committed (Rule 15, decision 0061).
+- *The main session's listing.* Before registration the main session extracted the twelve rows' `result.json`, `spec.json` and `exit.json` from the NAS archives, off this route, and listed their snapshot records (trigger, extent, cycle, time); it extracted no snapshot or events file (Plan changes). All 36 files equal the files C1 read (its `inputs.json`, bytes and sha256). The listing is scratch; the read re-derives every fact it gave.
+
+**2. Occupancy, plane and stages.** C1's definitions, unchanged (`readout.mjs` lines 20 and 28-38).
+- *Occupancy.* Snapshots store none: a snapshot's occupancy is the seed (`hexSeedSites`) plus the `attached` cells of events 1 to n, where n = `record.completedCycles`.
+- *Plane, tip, core and gap.* The central plane is k = `center[2]`; hex radius is max(|x|, |y|, |x+y|) about the center. Tip T is the plane's largest occupied radius, core K the largest radius up to which every ring is full, the gap T − K. Within a plateau the tip is fixed and occupancy only grows, so the gap never rises.
+- *Stages.* Stage tips are 8 and 9 coarse, 16 and 18 fine (2.8 and 3.15 µm). A row's stage snapshot is its first snapshot whose tip equals the stage tip; with none, the row reads "not available" at that stage. Tips never fall, so a stage snapshot lies in the row's only plateau at that tip. Its elapsed time from the stage entry (the first rebuilt state at that tip) stands beside every reading.
+- *Reported, not deciding.* Later snapshots at the same tip, and a plain table of all 144 snapshots: tip, core, gap, group sizes, rule-zero counts and item 3's group means.
+
+**3. Groups and quantities.**
+- *Groups*, over the central plane's boundary cells by radius r. Tip side P: T ≤ r ≤ T + 1, the tip ring's unfilled cells and the cells just beyond it. Lag L: K + 1 ≤ r ≤ T − 1, the incomplete rings inside the tip ring, empty exactly when the gap is 0 or 1. Cells at r ≥ T + 2 are reported, not read.
+- *Rule-zero cells* have zero demand whatever the vapor: class [10] (`core/src/libbrecht.ts` lines 394-397; coefficient 0, line 456), or an empty opposing mask (no attached neighbor whose opposite cell is unblocked), whose `sigmaOpp` is 0 by the P4 closure (`solver-cpu/src/lk-solver.ts` lines 2301-2320; `docs/attachment-kinetics.md` lines 553-558) and `alphaHKBoundary` therefore 0 (lines 2352-2360). Every other cell is open. Each group's rule-zero count and share of its cells stand beside every reading.
+- *Per open cell*, demand q = `alphaHKBoundary` × `sigmaBoundary`, the fill rate in units of vKin/dx (lines 3038-3039). Vapor is read on `sigmaOpp`, never on `sigmaBoundary`: `sigmaBoundary` = `sigmaOpp` / (1 + `alphaHKBoundary` × dx/X0) (check 4) already carries the cell's own uptake, and q / `sigmaOpp` = `alphaHKBoundary` / (1 + `alphaHKBoundary` × dx/X0) is the cell's conductance.
+- *Per group, over its open cells*: Q = mean q, S = mean `sigmaOpp`, A = Q/S. *The split is exact*: D = Q_P − Q_L = V + W, with the vapor term V = ½(S_P − S_L)(A_P + A_L) and the conductance term W = ½(A_P − A_L)(S_P + S_L).
+- *What W is.* When no open cell has `sigmaOpp` < 0, A is a `sigmaOpp`-weighted mean of the open cells' conductances. It mixes the groups' class composition (rough cells take 1 by rule, [20] and basal cells their law) with each law's dependence on the cell's own vapor, since `alphaHKBoundary` is the law at the boundary solve's final iterate (lines 2374-2375). W is not an attachment effect isolated from vapor, and no reading isolates attachment.
+- *Present demand only.* `fill` is reported, not deciding: partly filled lag cells get no credit, and nothing here says which cells complete first.
+- *Reported per group, not deciding*: cells by `facet` and by (nT, nZ); rule-zero cells by kind; means of q, `sigmaOpp`, `sigmaBoundary`, `alphaHKBoundary` and `fill`; open cells with `sigmaOpp` ≤ 0; cells eligible for hole fill (nT ≥ 4, nZ ≥ 1); the cells the paired update attaches, kinetic and hole fill apart; the prism, basal and rough shares of the group's summed q.
+- *Means describe cells, not independent samples*: D6h copies carry equal values, and no uncertainty is computed. `table.json` carries every P and L cell of every stage snapshot (index, radius, `facet`, counts, mask count, fields, q), so every stage number recomputes from it.
+
+**4. Readings and G6's reading.** At each stage snapshot the first rule that applies decides:
+- (i) no stage snapshot: "not available";
+- (ii) gap 0 or 1, so L is empty: "no lagging ring";
+- (iii) P or L has no open cell: "closed by rule", naming the group or groups;
+- (iv) S_P ≤ 0 or S_L ≤ 0: "no vapor at open cells";
+- (v) D ≤ 0: "open tip side not ahead";
+- (vi) otherwise "vapor term dominates" if 3V ≥ 2D, "conductance term dominates" if 3V ≤ D, and "mixed" between.
+
+Readings (iii), (v) and (vi) are calls; (i), (ii) and (iv) are not. A snapshot or row marked "not read (check n)" (item 6) takes that reading before rule (i); it is not a call. The group bounds and the cuts at two thirds and one third of D are the author's convention.
+- *G6's reading* is built from the prism-enabled rows' calls: at most eleven (coarse four and h1 four, all entry states; h3 at most three). If they are all one call ("closed by rule" naming the same groups), that call is the reading; with none, it reads "not available"; otherwise it reads "row- or stage-dependent". In every case it lists each call with its row, stage, elapsed time and rule-zero counts, the number of calls out of eleven and every "not read (check n)". The control readings stand beside it.
+- *The review's condition.* No reading meets "if it points to attachment" by itself, because W does not isolate attachment; whether a "conductance term dominates" call bears on that condition is the maker's at G6 (decision 0063 item 8). The amended portfolio review quotes G6's reading and the scope sentence under lead 2 and changes no other lead.
+- *Scope sentence*, quoted with every reading: "An accounting split of present kinetic demand in saved boundary snapshots of one implementation (`aggregate-hv-g1h1-v6`) at -14.4 C and fraction 0.1, one kinetic preparation per row. The tip side and the lag are different cells of one geometry, so this is not a fixed-geometry test, and partly filled cells get no credit for their fill. Every coarse and h1 prism-enabled stage snapshot is the stage's entry state, so those readings say nothing about the plateau after entry. The conductance term mixes class composition with each law's dependence on the cell's own vapor: no reading isolates attachment, and none says why tips lead in nature. It is development evidence about the central plane, not a validation claim." Operating rule 8's v6 note stands beside every quoted number, and arm differences are software ablations (lesson E5).
+
+**5. Forecasts**, written before any read code, cover fine rows only, because October 18 publishes coarse snapshot values. A forecast hits only when every clause holds on every snapshot it names; otherwise it misses, with the count of clauses inside. Values are unrounded. A forecast closes as not tested when a snapshot it names reads "not read (check n)", or, for F64 to F67, "not available"; F64 and F66 also when a named snapshot has no open cell in P or L. F64 and F65 are expected from the geometry of entry states: a hit is not evidence about lead 2.
+
+| # | Forecast | Conf. | Basis |
+|---|---|---|---|
+| F64 | At h1-prism-only's and h1-both's e33 (tip 16) and e37 (tip 18), S_P > S_L | 75% | Tip-side cells lie at the plane's outer edge, nearest the far field; lag cells lie between attached cells inside the tip radius. No fine vapor value has been read |
+| F65 | At those four snapshots the tip side's rule-zero share exceeds the lag's | 65% | At an entry a cell at r = T + 1 touches at most two occupied in-plane cells, so without a vertical neighbor it is [10] or [20] (`core/src/libbrecht.ts` lines 394-397); coarse prism-enabled e17 has no [20] cell (October 18). Lag cells border the full core ring or attached cells on two or more sides. Against: a lag cell at a ring corner with one occupied neighbor is [10] too, and empty-mask cells can sit in the lag |
+| F66 | None of those four reads "conductance term dominates" | 70% | Open cells in the plane are [20] or rough unless nT = 0. A rough cell's conductance is 0.4536 at 0.175 µm; a [20] cell's is lower and falls as its own vapor falls: 0.3504 at 0.175 µm for `alphaHKBoundary` 0.606250, coarse prism-only e19's prism mean (October 18). Lag cells, with more attached neighbors, are likelier rough, which makes W negative, and a positive D then reads "vapor term dominates". Against: open lag cells mostly [20] at low vapor make W positive |
+| F67 | h1-prism-only and h1-both read the same at each stage | 85% | Their entries are two cycles apart (670 and 668; 794 and 792) with equal gaps, 4 and 5 (C1); at every coarse snapshot prism-only and both share cycle, tip, core and prism count (October 18). The arms differ only in the basal law, M1's threshold 2.27% below the no-dip value. Against: a value near a cut can flip a reading |
+| F68 | h3-neither reads "not available" or "no lagging ring" at tip 18 | 90% | Every C1 control sample has a gap of 0 or 1 cell, and at the twelve-row common age all six controls have gap 0 (C1 findings, lines 66-68). h3-neither's tip-18 entry is not published |
+
+**6. Checks and controls.**
+- *Completeness.* The table refuses to assemble while any registered row, stage snapshot, reading, check or control result is missing (lessons B1, B2); a unit test deletes one and must see the refusal.
+- *Failure handling.* A failed check 1 stops the read. A failed check 2, 3 or 4 marks the snapshot "not read (check n)" on the results page, and a failed check 5 the row. A control that passes where it must fail voids its check for those rows the same way. No tolerance changes after values are seen; a diagnosed harness defect is fixed under a dated plan entry before the read reruns.
+
+1. *Inputs.* Each collection passes `assets:verify --full` and `assets:verify-restored`. `inputs` checks the archives' and member indexes' sha256 against the owner manifests (`hil-large-batch-oct11`: `8264fa65…`, `b1306bb0…`; `hil-gd21-campaign`: `7b62ee77…`, `fd76641b…`), each extracted member's bytes and sha256 against its index entry (`parseMemberIndex`, `requireMember`, `extractedProblems` from `verification/oracle-modes/inputs.ts`), and the 48 row files C1 read against C1's `inputs.json`. `read` checks that each `result.json` lists exactly the twelve roster snapshots; that each spec carries the fields C1 asserts (`readout.mjs` lines 24-26) and `aggregate-hv-g1h1-v6`, with no `experimentalHoleFilling`; and that each snapshot carries schema `post-phase10-spatial-boundary-v1`, timing `after-converged-relaxation-before-surface-advance`, its row id, arm and listed record. *Control*, in the test: an index with one altered digest, and a result missing one snapshot, must each refuse. Rule 14A: a path match could take an attempt or recovery copy; the 48 comparisons bind the files to those C1 read.
+2. *Occupancy and boundary.* Each snapshot's `attachedCount`, `record.actualExtent` and `record.simTimeSeconds` equal the rebuilt ones (the time is event n's, or 0 at n = 0). Its cells are exactly the unoccupied neighbors of occupied cells, none repeated, with `coords`, `neighborCounts` and `facet` (`classifyFacet(nT, nZ, "aggregate-hv-g1h1-v6")`) equal to the rebuilt ones (October 18's rule, `evidence/hil-results-review-2026-10-18/cold/read-spatial.mjs` lines 54-68), and their count equals event n + 1's `boundary.count`. Every occupied cell lies at hex radius at most R − 2 and at |k − kc| at most halfZ − 2, with R and halfZ the hexPrism's (`lk-solver.ts` lines 1429-1452), so no opposite cell is wall, every blocked opposite cell is attached and masks rebuild from occupancy alone. *Control A*, executed on every snapshot with n ≥ 1: occupancy rebuilt only through event n − 1 must fail, since event n raised the extent to the trigger and so attached at least one cell.
+3. *Paired update*, predicted from the snapshot alone in the solver's operand order (`lk-solver.ts` lines 3018-3118): rate = (`alphaHKBoundary` × vKin × `sigmaBoundary`) / dx, with vKin = `vKin(tempC)` and dx = `dxUm` × 1e-6; dt = the spec's `cflFill` / largest rate, with no kinetic step when that is 0; kinetic attachment where rate × dt ≥ 1 − `fill`, so a cell at `fill` 1 attaches with room 0 whenever a kinetic step runs; then hole fill where `fill` stays under 1 with nT ≥ 4 and nZ ≥ 1 (on by default, line 3108; these rows set no option). Event n + 1 must agree: `surface.deltaTimeSeconds` within 1e-12 relative, its `attached` set, `surface.attachedNow` and `surface.holeFillCount`. *Control B*, executed on every snapshot: every `sigmaBoundary` multiplied by (1 + 1e-9) must fail the time-step clause. Rule 14A: the fine controls were resumed on October 31, November 6 and November 7, and each resume moves unlisted files aside; only checks 2 and 3 tie a snapshot to the events it is read with.
+4. *Cell law*, per cell.
+   - `sigmaBoundary` equals `sigmaOpp` / (1 + `alphaHKBoundary` × dx/X0) within 1e-14 relative, computed as the solver does (lines 2362 and 2375), with X0 = `kineticLength(tempC, pressurePa)`.
+   - A cell whose rebuilt mask is empty has `sigmaOpp`, `sigmaBoundary` and `alphaHKBoundary` all exactly 0 (lines 2320 and 2352-2360). Rule 14A: a wrongly rebuilt mask would move cells between the split and the rule-zero count silently, no other check reads the mask, and the cost is one comparison per cell.
+   - Where `sigmaOpp` ≤ 0, `alphaHKBoundary` is 0 and `sigmaBoundary` equals `sigmaOpp`. Otherwise `alphaHKBoundary` lies in the closed interval between the class law's values at `sigmaBoundary` − 1e-9 × `sigmaOpp` and `sigmaBoundary` + 1e-9 × `sigmaOpp`, the solver's residual tolerance (lines 2376-2377). The law is core's `alphaHKFromPrepared`, nondecreasing in its argument (`core/src/libbrecht.ts` lines 451-463), with each facet's constants taken by the harness itself: `prepareAlphaHK(tempC, "M1")` where the arm dips that facet, `"M1_NO_DIP_ABLATION"` where it does not (`solver-cpu/src/lk-facet-dips.ts` lines 11-23, which the test compares). The largest difference from the law at `sigmaBoundary` is reported.
+   - 0 ≤ `fill` ≤ 1 (lesson E4; `runner/test/post-phase10-spatial.test.ts` lines 82-83), and both geometry factors are 1.
+   - *Control C*, executed: each prism-enabled row checked with its control's constants (prism-only with neither's, both with basal-only's) must fail on at least one snapshot. A row with no prism cell of positive `sigmaBoundary` at any snapshot voids the control for that row; it does not pass. At -14.4 C the dipped and broad prism thresholds are 0.0016047 and 0.0320949. Rule 14A, for this check's law clauses and control C: item 3 reads `alphaHKBoundary` as the arm's own law at the cell's vapor and `sigmaBoundary` as carrying the cell's uptake; check 1 binds files, not this physics, no other check reads the law, and the cost is two law evaluations per cell.
+5. *C1 and October 18 reproduction.* The rebuilt plane, tip and core reproduce every C1 stage sample's `cycle` and `gapCells`, every common-age sample's `tipUm` and `gapUm` and each `missing` witness's `entryCycle` (`summary.json`, all three cohorts), with tip = core = seed radius at state 0. On the coarse rows' 48 snapshots they reproduce October 18's `tip`, `core`, `prismCount` and `centralPrismCount` exactly and `centralPrism`'s means within 1e-12 relative. *Control D*, executed: the plane k = `center[2]` + 1 must fail on the eight thickness-1 rows, whose seed leaves it empty at state 0; on the four thickness-3 rows its outcome is reported. Rule 14A: an off-by-one plane would move every group silently, and C1's and October 18's published values are the nearest references (lesson C5).
+
+**7. Execution.** The order: this registration commit; the harness and its test; staging; the read; the results page; one non-author review; exact `npm.cmd test`; the portfolio review's amendment. All of it runs in this worktree, with no extra branch or worktree (Rule 16).
+- *Harness* `verification/lead2-saved-field/`: pure `inputs.ts` (member list and checks, reusing `verification/oracle-modes/inputs.ts`) and `read.ts` (rebuild, groups, split, readings, checks, controls, table, forecast marks); `main.ts` holds all I/O, refuses an existing output, extracts as `verification/oracle-modes/main.ts` does (`--force-local`, GNU tar 1.35 required) and writes the `inputs` receipt to `out/phase10-lead2-saved-field/inputs/receipt.json`.
+- *Test* `runner/test/lead2-saved-field.test.ts`, importing `../../verification/lead2-saved-field/*.ts` as WP3's `solver-cpu/test/oracle-modes-harness.test.ts` imports `../../verification/oracle-modes/*.ts`. `tsconfig.json` includes `verification/**/*.ts` and `runner/test/**/*.ts`, so `npm run typecheck` covers the import, and Vitest's `runner/test` glob runs it. It covers hand-built occupancies and snapshots reaching every reading; integer fixtures with 3V = 2D and 3V = D exactly; the split's identity; a [10] cell and an empty-mask cell counted as rule-zero; a cell at `fill` 1 attaching; each control's mutation and each refusal. The runner floor in `runner/test/suite-integrity.test.ts` stays 81 (189 files), following WP3, which raised no floor (lines 1151-1153).
+- *Evidence* `evidence/phase10-lead2-saved-field/`, all pinned in `evidence/MANIFEST.json`: `README.md`, the results page, with the scope sentence and operating rule 8's note; `table.json`; `inputs.json`, the receipt (collections, archive and index digests, each member's path, bytes and sha256); `logs/`, each command's output with host, Node version, wall time and peak memory; `review.md`. `table.json` and `inputs.json` are byte copies of `out/phase10-lead2-saved-field/table.json` and `out/phase10-lead2-saved-field/inputs/receipt.json`.
+- *Rule 7.* `node scripts/lint-rule7.mjs --file` runs on the new `.ts`, `.mjs` and `.md` files. It skips `.json`, `.log` and `.txt` files, so those get a whole-word scan for the two banned stems (the corner follow-up's item 10), first run on a one-line fixture holding one stem, which it must report.
+- *Review*, by a model that wrote no read code. It records its model, shared context, what it re-executed and what it did not check (Rule 10); recomputes one prism-enabled stage snapshot's groups, rule-zero counts, split and reading from the staged inputs with its own code; and checks the results page against the scope sentence. No second review runs without a blocker (Rule 14B).
+- *Targets.* Harness and read by 2027-01-15; the results page by 2027-01-22; the amendment before G6 on 2027-01-29. A read unfinished by 2027-01-22 is reported unfinished, and lead 2 reaches G6 as the review now states it.
+
+```text
+npx.cmd vitest run runner/test/lead2-saved-field.test.ts
+npm.cmd run assets:verify -- --collection hil-exploration-results@2026-10-21 --full
+npm.cmd run assets:restore -- --collection hil-exploration-results@2026-10-21 --to out/restores/hil-exploration-results-2026-10-21
+npm.cmd run assets:verify-restored -- --collection hil-exploration-results@2026-10-21 --from out/restores/hil-exploration-results-2026-10-21
+npm.cmd run assets:verify -- --collection hil-growth-dynamics@2026-10-21-v1 --full
+npm.cmd run assets:restore -- --collection hil-growth-dynamics@2026-10-21-v1 --to out/restores/hil-growth-dynamics-2026-10-21-v1
+npm.cmd run assets:verify-restored -- --collection hil-growth-dynamics@2026-10-21-v1 --from out/restores/hil-growth-dynamics-2026-10-21-v1
+node verification/lead2-saved-field/main.ts inputs --coarse out/restores/hil-exploration-results-2026-10-21 --fine out/restores/hil-growth-dynamics-2026-10-21-v1 --tar "C:/Program Files/Git/usr/bin/tar.exe" --out out/phase10-lead2-saved-field/inputs
+node verification/lead2-saved-field/main.ts read --in out/phase10-lead2-saved-field/inputs --out out/phase10-lead2-saved-field/table.json
+npm.cmd test
+```
+
+Line 1 runs during the build. Lines 2 to 9 run in order, one process at a time, and only lines 2 to 7 touch the NAS. The read keeps no state, so a failed run is rerun whole with the same commands once its outputs, declared scratch, are removed; a failed restore's reserved folder counts among them. Line 10 runs at the named commit on a clean tree, announced before it starts (about 25 minutes), with no tracked file edited while it runs.
+
+**8. Traps** (Rule 2).
+
+| Risk | Known failure | Reread | Check |
+|---|---|---|---|
+| An entry state read as the plateau | Coarse and h1 prism-enabled stage snapshots are entry states | Item 4, scope sentence | Elapsed time beside each reading; the scope sentence quoted |
+| A rule closure read as a demand comparison | At entries the cells just beyond the tip are [10] or [20] (the challenge's blocker) | Item 3 | Rule-zero cells outside the split; "closed by rule"; shares beside every reading |
+| Vapor read on `sigmaBoundary` | It carries the cell's own uptake (`lk-solver.ts` line 2375) | Item 3 | The split reads `sigmaOpp`; check 4 |
+| The split read as attachment or a mechanism | W mixes class composition with each law's vapor dependence; lesson E5 | Items 3 and 4; Rule 13 | Fixed wording; item 4's condition sentence; the review |
+| A snapshot paired with the wrong state | Fine controls resumed October 31, November 6 and November 7 | Item 6 | Checks 2 and 3; controls A and B |
+| A wrong rebuilt mask | Snapshots store no mask | Item 3 | Check 4's mask clause; check 2's wall clause |
+| A legitimate `fill` of 1 refused | Lesson E4 | Item 6 | Check 4's 0 ≤ `fill` ≤ 1; check 3 attaches it |
+| Known outcomes registered as forecasts | October 18 publishes coarse values; C1 publishes control gaps | Item 5 | Fine rows only; F68 alone among controls |
+| A reading or census from a partial table; D6h copies as samples | Lessons B1, B2, C4 | Items 3 and 6 | The table's refusal; means descriptive, no uncertainty |
+| A published field recomputed differently | Lesson C5 | Item 6 | Check 5; control D |
+| Inputs from another checkout, or bulk inputs committed | The maker's instruction; Rule 15 | Item 1; decision 0061 | Restore route; check 1; members stay in `out/` |
+| A Rule 7 check that scans nothing | `--file` skips `.json`, `.log` and `.txt` | Rule 7 | Item 7's scan and its fixture |
+| A v6 number without its note, or G6's reading wider than its rows | Operating rule 8; lesson E1 | Item 4 | Each call listed with row and stage; the review |
+
+**9. Not in this protocol.**
+- Growth, new rows or reruns, including the thick tip-18 exit, which "needs a new registered row/protocol" (C1 findings, lines 88-90).
+- v7, which refuses the dips these preparations switch (portfolio review, line 181); any solver or 3D-oracle change; GPU.
+- A re-solve of saved fields under another arm's law, or any counterfactual: "Existing crossing fields can nominate states but cannot supply that counterfactual" (October 21 cold [`README.md`](../../evidence/hil-results-review-2026-10-21/cold/README.md), lines 67-69), so the shared-geometry intervention stays unregistered.
+- Arm-pair contrasts. At one tip radius they compare different lattice states, with different gaps and ages: "Changing geometry prevents treating different snapshots as a fixed-geometry causal test" (October 18 findings, lines 79-80).
+- A race projecting fill times from one snapshot's demand, which changes at every update.
+- A D6h orbit check. v6 sorts its surface reductions' operands (decision 0023), and every event records `attachmentEventD6h` and `symmetryError` (`runner/src/post-phase10-discovery.ts` lines 1116-1120).
+- Other leads, temperatures, fractions or time steps, the N64 and N96 crossings among them.
+- Reinterpreting C1's or October 18's conclusions ("Completed evidence is not reinterpreted", decision 0063 item 2); check 5 only reproduces their numbers.
+- Any physical, mechanism or validation claim.
 
 ### WP8 — Optional: questions only 3D can answer (Jan 4 to Jan 22; opens when G2 passes and the G3 ratio is 10 or more)
 
@@ -3075,6 +3209,18 @@ are kept as registered.
   candidate. Untested,
   not rejected: `uniform-facet`'s other two differences from `all-top`, the window `F` and the basal
   law on facing cells, and any other law on corner cells (follow-up item 12).
+- **A front-only tip group and arm-pair contrasts for lead 2's saved-field read (protocol design,
+  2026-12-05, before registration).** The draft compared the cells just beyond the tip (r = T + 1)
+  with the incomplete rings inside it. At the prism-enabled rows' stage snapshots, all entry
+  states, each such cell touches at most two occupied in-plane cells and so is [10] or [20]; in
+  those rows coarse e17 has no [20] cell (October 18), so the group's demand followed from
+  classification, as the challenge found. The draft also contrasted arm pairs at one tip radius,
+  which compares different lattice states with different gaps and ages ("Changing geometry
+  prevents treating different snapshots as a fixed-geometry causal test", October 18 findings,
+  lines 79-80). Both were dropped before registration: the tip side now holds the tip ring too,
+  rule-zero cells sit outside the split, and no contrast is read
+  ([protocol](#wp7-lead-2-protocol-saved-field-read-registered-2026-12-05-before-any-read-code),
+  items 3 and 9).
 
 Append as work proceeds.
 
@@ -4168,6 +4314,64 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     their owed correction; it waits for the 2016 paper (Open questions).
   - *Checks.* Prose only (Rule 6): Rule 7 on the new files, a whole-word scan for the two banned
     stems, every relative link resolved and the progress-index test; no exact suite.
+- **2026-12-05, lead 2's saved-field read registered (the agent's).** The maker answered the Open
+  question on lead 2 with "Yes, register it". One workflow (`wf_1df00c2a-f80`: three readers, a
+  drafter and a reviser on Claude Opus 5.5, and one challenge on Claude Sonnet 5.5 without the
+  shared conversation; none edited the repository) wrote the
+  [read protocol](#wp7-lead-2-protocol-saved-field-read-registered-2026-12-05-before-any-read-code)
+  from tracked records, code and the main session's metadata listing (below). No agent opened a
+  snapshot, an events file, an `out/` file or a NAS file; one reader listed the names in this
+  worktree's top-level `out/`, beyond its brief, and opened nothing there.
+  - *What it registers.* At the 2.8 and 3.15 µm stages the read compares the tip side (the tip
+    ring's unfilled cells and the cells just beyond it) with the incomplete rings inside it. It
+    counts rule-zero cells (class [10] or an empty opposing mask) apart and splits the open cells'
+    difference in mean demand exactly into a vapor term and a conductance term. Five checks carry
+    executed controls, and forecasts F64 to F68 cover fine rows only, since October 18 publishes
+    coarse snapshot values.
+  - *Known before the read.* Every coarse and h1 prism-enabled stage snapshot is an entry state,
+    so those readings describe entries, not plateaus. If their checks pass, eleven of the twelve
+    control readings are already "not available" or "no lagging ring": every C1 control sample has
+    a gap of 0 or 1, a gap never rises within a plateau, and h3-basal-only reaches tip 18 after its
+    last snapshot. Only h3-neither at tip 18 is forecast (F68).
+  - *The challenge.* It read the boundary solve and surface update in `lk-solver.ts`, the facet
+    table, C1's `readout.mjs` lines 20-40, the `assets:*` scripts and WP3's test imports, checked
+    the split's algebra and whether the forecasts were already decidable, and audited Rules 7, 13
+    and 14; it ran no read. Its one blocker was applied with a different fix: at entries the
+    draft's front-only tip group was [10] or [20] cell by cell, so its reading followed largely
+    from classification; the tip side now includes the tip ring, rule-zero cells sit outside the
+    split with their own reading and shares, and the entry-state limit is in the scope sentence
+    the amended review quotes (Tried and rejected). All seven should-fix items were applied:
+    arm-pair contrasts and the draft's control forecast are dropped, the readings are named
+    "vapor term" and "conductance term" with a statement that neither isolates attachment, the
+    cuts are integer inequalities, `fill` may equal 1, check 3 loses its ledger clauses, and the
+    test imports the harness as WP3's does.
+  - *Five verifiers.* A second workflow (`wf_8fe621e6-2da`: five verifiers on Claude Opus 5.5
+    without the shared conversation, none editing the repository) checked the revised text against
+    the code at HEAD and at both producer commits, the tracked records and the metadata listing:
+    citations, quotations, numbers, logic and forecasts. It recomputed the -14.4 C constants with
+    core and swept check 4's interval over 11,501 values of `sigmaOpp` (no failure with closed
+    bounds). It found no blocker, and its 39 flagged items were applied, among them: the fine
+    controls were resumed three times (October 31, November 6 and November 7); h3-both's e37 is
+    0.604 s after its entry; check 4's interval is closed; check 5 reads only the fields C1
+    publishes for each kind of sample; "not read (check n)" and G6's listing are explicit, with the
+    fallback "row- or stage-dependent"; F66 closes as not tested on a group with no open cell, and
+    its basis now says a [20] cell's conductance falls as its own vapor falls; the scope sentence
+    carries the development-evidence label. Not settled: whether the archives hold recovery copies
+    of snapshot or events files; the read names only the row folders' own files, and checks 2 and
+    3 tie each snapshot to its events. One verifier's searches touched four tracked snapshot and
+    events files of unrelated October 7 rows, with no match and nothing shown.
+  - *What the main session extracted before registration.* The twelve rows' `result.json`,
+    `spec.json` and `exit.json`, 36 files, with GNU tar `--force-local -T` from the NAS archives
+    into a fresh folder of the session scratchpad (`lead2/meta/`). All 36 matched the archive
+    inventories and equal the files C1 read (its `inputs.json`, bytes and sha256). The snapshot
+    records (trigger, extent, cycle, time) came from `result.json`'s `spatialSnapshots`; no
+    snapshot or events file was extracted. This was off the restore route, and the read
+    re-derives every fact it gave.
+  - *Targets.* Harness and read by 2027-01-15; results page by 2027-01-22; the amended portfolio
+    review before G6 on 2027-01-29.
+  - *Checks.* Plan and PROGRESS text only: `runner/test/progress-index.test.ts`, Rule 7 on both
+    files with a whole-word scan for the two banned stems, and every relative link resolved. The
+    exact suite runs at the read's named commit (the protocol's item 7).
 
 ## Open questions
 
@@ -4295,7 +4499,10 @@ For the maker:
   saved boundary snapshots near the registered tip stages. Register it now and run it before G6,
   or leave it named and unrun? The agent recommends registering it: it reads saved data and grows
   nothing, its result can sharpen or weaken lead 2's reading at G6, and it cannot add a lead.
-  Nothing is registered until you answer.
+  Answered 2026-12-05 with "Yes, register it": the read is registered as its own
+  [protocol](#wp7-lead-2-protocol-saved-field-read-registered-2026-12-05-before-any-read-code),
+  with forecasts F64 to F68, before any read code (Plan changes). Its results page is due by
+  2027-01-22 and reaches G6 through an amended portfolio review.
 - G6 (2027-01-29): which leads count and whether Phase 10 closes. The portfolio review, ready to
   read now, recommends counting leads 1 to 4 and closing.
 
