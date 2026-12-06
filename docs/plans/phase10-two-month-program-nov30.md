@@ -2174,10 +2174,33 @@ Traps:
       file `1211.5555v1.pdf` is a different paper, not this one. Done 2026-12-01: the 2013 paper
       is read ([record](../../research/libbrecht-2013-174806.md)) and the note below revised
       (Plan changes).
-- [ ] New package `solver-axi/`: float64, radius-and-height finite volumes with exact ring volumes
+- [x] New package `solver-axi/`: float64, radius-and-height finite volumes with exact ring volumes
       and face areas, kinetics imported unchanged from `core/src/libbrecht.ts`, uniform fine cells
       around the crystal and a stretched grid to at least 200 crystal radii ending in a monopole condition (design note), warm-started sparse
       solve, event stepping, no geometric hole-fill rule. Check: mass conserved to rounding.
+      Status 2026-12-06, closed late: the package was built at `e0af620` (2026-12-01) and this box
+      was never ticked. A read-only check of each clause against the source, this plan and the
+      committed tables (workflow `wf_840d8707-7bd`: one Sonnet 5.5 auditor, then one Opus 5.5
+      verifier; nothing executed) finds the work done and the check met under readings this plan
+      records. The author recomputed the counts and ratios below from the committed tables and
+      rows; the rest is cited.
+      - *Check.* Read as check 8, the ice ledger to 1e-12 of the start volume (Plan changes, V1–V3
+        registration). All 109 check-8 results in the six solver-axi tables pass (V1, V1b, V4, V5,
+        January and the corner follow-up, control reruns included); the largest is 2.99e-14.
+      - *Kinetics.* Core's M1 law is imported unchanged (`solver-axi/src/kinetics.ts`). `slope`'s
+        composite, the coefficient-one cells and `corner-basal`'s kink law are lattice rules under
+        the January and follow-up protocols' reading, which the maker may overrule (Open
+        questions).
+      - *Far field.* The package builds the stretch and the monopole; each protocol sets the
+        extent. V1 and V1b use `200 R_c`, as registered (V1–V3 item 2; V1b item 4). V4, January
+        and the follow-up use 1,200 µm: at 8 s at least 393 equatorial radii (V4's reading), but
+        173.40, 169.11 and 167.20 half-lengths on their finest rows. V5 follows its registered
+        rule, `200 g max(R, c_cyl)`; at the end of growth that extent is under 200 times the
+        crystal's largest radius on 28 of its 37 solver-axi rows (167.23 to 198.99; the marked rows
+        196.80 and 197.33). The V5 protocol's probe doubled that extent and moved case C v7's basal
+        ratio by -1.4e-5 and +3.7e-6 (V5 protocol, item 3).
+      - *Stepping.* Each event ends at the earliest completion, and every cell within 1e-12 of full
+        completes in it (the V1–V3 reading); no solve is shared between completions.
 - [ ] Transport first, kinetics second (charter guardrail "Never physics ahead of the machinery").
       V1 sphere, static and growing, constant kinetics: 2% at 16 cells per
       radius. V2 thin disk and 4:1 spheroids as perfect absorbers: 2%. V3 infinite cylinder in a
