@@ -2883,13 +2883,23 @@ and WP6's first use was 5d's needles. The step below is kept as registered.
 
 ### WP7 — Write-ups, outside drafts and portfolio review (Jan 15 to Jan 31)
 
+**Started early, 2026-12-05,** once every package feeding the review had closed (Plan changes).
+
 - [ ] Results page per package, written as each package closes. Check: each page committed and
-      pinned in `evidence/MANIFEST.json`.
-- [ ] Portfolio review in the form the Phase 10 criterion requires, for the maker on Jan 29.
-      Check: review committed by 2027-01-29.
+      pinned in `evidence/MANIFEST.json`. Checked 2026-12-05: the twelve pages of the closed
+      packages (WP1, WP1b, WP2, WP3, V1 to V3, V1b, V4, V5 and the G4 review, January, the
+      corner-cell follow-up and the closure probe) are tracked and pinned. Open until WP0 closes;
+      WP5 and WP6 were dropped at G4 and WP8 is closed, so they owe no page.
+- [x] Portfolio review in the form the Phase 10 criterion requires, for the maker on Jan 29.
+      Check: review committed by 2027-01-29. Done 2026-12-05, early:
+      [portfolio review](../reviews/phase10-portfolio-review-g6.md), with its one non-author
+      [review](../reviews/phase10-portfolio-review-g6-review.md); amended if a later result or a
+      maker decision changes a lead before G6.
 - [ ] Two drafts for the maker to send or not: the Eq. 3.35 misprint note for the monograph's
       author, and the levitation comparison with shape questions for the group that measured it.
-      Check: drafts exist; nothing is sent by an agent.
+      Check: drafts exist; nothing is sent by an agent. The Eq. 3.35 note exists since 2026-12-05
+      ([draft](../drafts/eq-3-35-erratum-note.md)); the levitation draft waits for the owed
+      correction of the 2020 conditions, whose source the maker is asked to save (Open questions).
 
 ### WP8 — Optional: questions only 3D can answer (Jan 4 to Jan 22; opens when G2 passes and the G3 ratio is 10 or more)
 
@@ -4130,6 +4140,34 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   catalogue CLI ([preservation plan](phase10-program-preservation-dec01.md), section D;
   registered at `6b350d7`). It is a new asset, not a version of `phase10-axisymmetric-runs`.
   Nothing is pruned: the originals stay in `out/` until the worktree's final closeout.
+- **2026-12-05, WP7 started early (the agent's).** Every package that feeds the portfolio review
+  has closed (WP1 to WP4 read at G1 to G5, the corner-cell follow-up read, WP5 and WP6 dropped at
+  G4, WP8 closed), so WP7 starts now rather than on January 15; G6 stays on 2027-01-29, and the
+  review is amended if WP0's endpoints, a maker decision or another result changes a lead before
+  then. One workflow (`wf_e35df122-73a`: four readers, a drafter and a reviewer; none committed)
+  wrote the [portfolio review](../reviews/phase10-portfolio-review-g6.md) and the
+  [Eq. 3.35 draft](../drafts/eq-3-35-erratum-note.md) on Claude Opus 5.5, and one non-author
+  review on Claude Sonnet 5.5 ([review](../reviews/phase10-portfolio-review-g6-review.md)) checked
+  the numbers against their sources, the criterion, completeness, the claim boundary, both
+  drafts, links and Rule 7. It found one blocker: recommendation reason 3 said each lead's main
+  unresolved check waits on the instrument, while lead 2's next experiment reads saved snapshots.
+  The author rewrote that reason, applied all twelve should-fix items and the review's notes, and
+  ran no second review (the review's "Author's disposition").
+  - *The review's reading.* Eight candidates: four promising with recorded unresolved checks (warm
+    preparation history, cold core/tip lag, facet competition, environment-history head start)
+    and four not yet leads (the starting-shape head start; the attachment race and pressure, which
+    repeat lead 1; G1's sphere, whose conditions await correction). The agent recommends counting
+    the four and closing Phase 10 at G6, and registering lead 2's saved-field read before G6
+    (Open questions). G2 to G5 and the follow-up appear as what the instrument measured, not as
+    leads.
+  - *The Eq. 3.35 draft.* Written in the book's notation with a five-step derivation attached, and
+    checked on 2026-12-05 against the rendered pages of the book and the 2013 paper. arXiv lists
+    only v1 and v2 of the book. The 2022 review the stretch register names was identified through
+    Crossref, but its full text answered HTTP 403, so reading it stays with the maker.
+  - *Not written:* the levitation draft, which would lean on the stated supersaturations before
+    their owed correction; it waits for the 2016 paper (Open questions).
+  - *Checks.* Prose only (Rule 6): Rule 7 on the new files, a whole-word scan for the two banned
+    stems, every relative link resolved and the progress-index test; no exact suite.
 
 ## Open questions
 
@@ -4137,7 +4175,9 @@ For the maker:
 
 - Answered 2026-11-29: decision 0063 is accepted (its Status line carries the maker's words).
 - Answered 2026-11-29: standing permission is granted (Budget and limits carries the words).
-- Whether either outside draft in WP7 is sent, and by whom.
+- Whether either outside draft in WP7 is sent, and by whom. The Eq. 3.35 note is drafted
+  (2026-12-05, [draft](../drafts/eq-3-35-erratum-note.md)) with what remains to check before
+  sending; the levitation draft waits for the 2016 paper (below).
 - G2 (reported 2026-11-30): accept the oracle's growth bias and carry it on every 3D result, or
   open a decision record for a surface closure that credits the crystal with the vapor its field
   removes? The results page has the numbers and the mechanism. Answered 2026-11-30 with "Draft
@@ -4248,13 +4288,25 @@ For the maker:
   V4's forecast counting (growth solves only; F39, F40, F44 and F45), and V5's "matched
   cross-check" for case C only, with its marked case, compactness bound and denominator. None
   changes G4's consequence for January.
+- Lead 2's saved-field read (2026-12-05): the
+  [portfolio review](../reviews/phase10-portfolio-review-g6.md) names it as the cold core/tip
+  lead's next discriminating experiment, which the C1 findings call "the next low-cost analysis":
+  compare solved vapor, kinetic coefficients and fill demand on tips and on lagging rings in the
+  saved boundary snapshots near the registered tip stages. Register it now and run it before G6,
+  or leave it named and unrun? The agent recommends registering it: it reads saved data and grows
+  nothing, its result can sharpen or weaken lead 2's reading at G6, and it cannot add a lead.
+  Nothing is registered until you answer.
+- G6 (2027-01-29): which leads count and whether Phase 10 closes. The portfolio review, ready to
+  read now, recommends counting leads 1 to 4 and closing.
 
 For the next session:
 
-- Has the remaining long run finished? WP0 depends on it. Not as of 2026-11-29 21:20 Pacific; see
-  the first WP0 step.
+- Has the remaining long run finished? WP0 depends on it. Answered 2026-11-30: it has; its exit
+  record is unread and its endpoint table waits for the central-filling plan's executor or the
+  maker (the first WP0 step; For the maker).
 - Answered 2026-11-29 for the 2008 and 2015 papers: neither reports grid convergence for a
-  facet-and-step rule (WP4 design note). The 2013 paper is still unread.
+  facet-and-step rule (WP4 design note). Answered 2026-12-01 for the 2013 paper too: it was read
+  and reports none ([record](../../research/libbrecht-2013-174806.md); WP4 design note).
 - What was the vapor source geometry in the supported-crystal experiments (WP5c fairness)? Moot
   since 2026-12-01: WP5 was dropped at G4.
 - Answered 2026-11-29: the measurement paper fits the shape of each growth curve and this
