@@ -2900,13 +2900,15 @@ and WP6's first use was 5d's needles. The step below is kept as registered.
       [portfolio review](../reviews/phase10-portfolio-review-g6.md), with its one non-author
       [review](../reviews/phase10-portfolio-review-g6-review.md); amended if a later result or a
       maker decision changes a lead before G6. Amended 2026-12-06 for lead 2's saved-field read.
-- [ ] Two drafts for the maker to send or not: the Eq. 3.35 misprint note for the monograph's
+- [x] Two drafts for the maker to send or not: the Eq. 3.35 misprint note for the monograph's
       author, and the levitation comparison with shape questions for the group that measured it.
       Check: drafts exist; nothing is sent by an agent. The Eq. 3.35 note exists since 2026-12-05
       ([draft](../drafts/eq-3-35-erratum-note.md)). The owed correction of the 2020 conditions
       is recorded since 2026-12-06
-      ([correction](../../research/phase10-levitation-conditions-correction.md)), so the
-      levitation draft is next.
+      ([correction](../../research/phase10-levitation-conditions-correction.md)). Done
+      2026-12-06, early: the [levitation note](../drafts/levitation-comparison-note.md) is
+      drafted too. Nothing is sent; whether either is sent, and by whom, is yours (Open
+      questions).
 - [x] Lead 2's saved-field read, for G6 (the maker, 2026-12-05: "Yes, register it"). Check: the
       [protocol](#wp7-lead-2-protocol-saved-field-read-registered-2026-12-05-before-any-read-code)
       committed before any read code; harness and read by 2027-01-15; one results page and one
@@ -4512,6 +4514,25 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     evidence-integrity tests passed (18 tests); no exact suite.
   - *Next.* WP7's levitation draft for the maker: it names the condition set it uses and asks
     the group which set they recommend and how the archive's 712 and 716 values were computed.
+- **2026-12-06, WP7's levitation draft (the agent's).** The
+  [levitation note](../drafts/levitation-comparison-note.md) is drafted in the Eq. 3.35 note's
+  form: a short letter to the measuring group, then notes for the maker on the recipient, each
+  number's source and the limits. It reports G1 on all sixteen histories at Table 1(b)'s
+  conditions (75.2 for diffusion and heat conduction alone, 14.8 to 29.9 for the published
+  kinetics with nothing fitted, 0.94 for one held-out constant) and gives the shape-versus-rate
+  conflict at 17% and below as the G1 page's reading. It asks which supersaturations the group
+  recommends, given the correction's three sets; whether any shape information exists for these
+  particles; and whether a comparison with a barrier law is already published.
+  - *Checks.* A script recomputed each number in the letter from `table.json`, the G1 page, the
+    correction and the source records (14 checks, all passed). Author's pass only. Nothing is
+    sent. With it the WP7 drafts item is done; WP7 stays open for WP0's results page.
+  - *Not done, on purpose.* Rescoring G1's -33.8 C pair at 14.5%. It bears on lead 8's
+    conditions but not on its main unresolved check, kinetics against rate scale, so it could not
+    change lead 8's G6 reading (Rule 14). It stays lead 8's recorded next experiment, not
+    registered.
+  - *Next.* Nothing in the program waits on the agent alone: WP0's closeout waits for its
+    executor or the maker, and the rest are your Open questions. Before this worktree closes, the
+    2016 paper's staged copies join the NAS sources collection.
 
 ## Open questions
 
@@ -4519,9 +4540,11 @@ For the maker:
 
 - Answered 2026-11-29: decision 0063 is accepted (its Status line carries the maker's words).
 - Answered 2026-11-29: standing permission is granted (Budget and limits carries the words).
-- Whether either outside draft in WP7 is sent, and by whom. The Eq. 3.35 note is drafted
-  (2026-12-05, [draft](../drafts/eq-3-35-erratum-note.md)) with what remains to check before
-  sending; the levitation draft is next, since the 2016 paper is read (below).
+- Whether either outside draft in WP7 is sent, and by whom. Both are drafted, each with what
+  remains to check before sending: the Eq. 3.35 note (2026-12-05,
+  [draft](../drafts/eq-3-35-erratum-note.md)) and the levitation note (2026-12-06,
+  [draft](../drafts/levitation-comparison-note.md)), which reports G1's comparison and asks the
+  measuring group about the supersaturations, the particles' shape and prior work.
 - G2 (reported 2026-11-30): accept the oracle's growth bias and carry it on every 3D result, or
   open a decision record for a surface closure that credits the crystal with the vapor its field
   removes? The results page has the numbers and the mechanism. Answered 2026-11-30 with "Draft

@@ -514,7 +514,9 @@ Each lead's unresolved checks are listed under it; these are the other negatives
   is sent, and by whom (lines 4178-4180).
 - **The two outside drafts** (WP7, lines 2898-2902). The Eq. 3.35 note is drafted at
   [eq-3-35-erratum-note.md](../drafts/eq-3-35-erratum-note.md); nothing is sent. The levitation
-  draft is not written yet; the source correction it waited for is recorded (2026-12-06).
+  note, which waited for the source correction, is drafted at
+  [levitation-comparison-note.md](../drafts/levitation-comparison-note.md) (2026-12-06); nothing
+  is sent.
 
 ## Sources
 
@@ -525,4 +527,4 @@ Each lead's unresolved checks are listed under it; these are the other negatives
 | Cold lead | [October 18 cold](../../evidence/hil-results-review-2026-10-18/cold/findings.md); [October 21 cold](../../evidence/hil-results-review-2026-10-21/cold/README.md); [C1 findings](../../evidence/hil-results-review-2026-11-11/cold/findings.md); [exploration plan](../plans/hil-exploration-nov18.md); [lead 2's saved-field read](../../evidence/phase10-lead2-saved-field/README.md) and its [review](../../evidence/phase10-lead2-saved-field/review.md) |
 | Facet, seed and history leads | [facet readout](../../evidence/hil-results-review-2026-10-21/facet/README.md); [seed notes](../../evidence/hil-results-review-2026-10-18/seed/notes.md); [domain-seed plan](../plans/hil-domain-seed-oct19.md); [H1 findings](../../evidence/hil-results-review-2026-11-11/history/findings.md); [October 21 history](../../evidence/hil-results-review-2026-10-21/history-pressure/README.md); [adaptive discovery](../plans/post-phase10-adaptive-discovery.md) |
 | Instrument | [WP1](../../evidence/phase10-known-answer-v1/README.md); [WP1b](../../evidence/phase10-known-answer-balance-v1/README.md); [WP3](../../evidence/phase10-oracle-modes-v1/README.md); [G1 results](../../evidence/phase10-kinetic-sphere-v1/README.md), its [source currency](../../research/phase10-wp2-source-currency.md) and the [levitation-conditions correction](../../research/phase10-levitation-conditions-correction.md); [V1 to V3](../../evidence/phase10-axisymmetric-v1/README.md); [V1b](../../evidence/phase10-axisymmetric-v1b/README.md); [V4](../../evidence/phase10-axisymmetric-v4/README.md); [V5](../../evidence/phase10-axisymmetric-v5/README.md); [G4 review](../../evidence/phase10-gate-g4/review.md); [January](../../evidence/phase10-axisymmetric-jan/README.md) and its [review](../../evidence/phase10-axisymmetric-jan/review.md); [corner follow-up](../../evidence/phase10-axisymmetric-corner/README.md) and its [review](../../evidence/phase10-axisymmetric-corner/review.md) |
-| Erratum draft | [eq-3-35-erratum-note.md](../drafts/eq-3-35-erratum-note.md) |
+| Outside drafts | [eq-3-35-erratum-note.md](../drafts/eq-3-35-erratum-note.md); [levitation-comparison-note.md](../drafts/levitation-comparison-note.md) |
