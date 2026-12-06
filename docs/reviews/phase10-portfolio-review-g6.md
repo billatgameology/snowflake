@@ -29,10 +29,11 @@ which the 2016 paper, read that day, made possible. Lead 8's summary row and sec
 entry on the 2016 paper, the outside-drafts entry and the Sources changed; no other lead did, and
 lead 8's reading stays "not yet a lead". This amendment also had the author's pass only.
 
-**Updated 2026-12-06** after K5 ran. Only the "Waiting for the maker" entry changed. Its K5
-sentences now report the run and the agent's recommendation, with e = +0.0317 copied that day from
-the [K5 results page](../../evidence/phase10-known-answer-growth-v1/README.md) (`table.json`, key
-`arms.k5-v7.error`). No lead changed, and this update also had the author's pass only.
+**Updated 2026-12-06** after K5 ran and the maker accepted it as read. Only the "Waiting for the
+maker" entry changed. Its K5 sentences now report the run and the maker's answer, with e = +0.0317
+copied that day from the [K5 results page](../../evidence/phase10-known-answer-growth-v1/README.md)
+(`table.json`, key `arms.k5-v7.error`). No lead changed, and this update also had the author's
+pass only.
 
 ## The criterion
 
@@ -507,10 +508,10 @@ Each lead's unresolved checks are listed under it; these are the other negatives
   still open ([central-filling plan](../plans/hil-central-filling-nov11.md), line 267).
 - **Lead 2's saved-field read.** Registered 2026-12-05 and run 2026-12-06; G6's reading and the
   scope sentence are under lead 2.
-- **Waiting for the maker** (program plan, Open questions). K5 ran on 2026-12-06, after the
-  maker's "Yes, run K5". Under the balance policy the growing ball meets its time-to-size check
-  (e = +0.0317), and its matched v6 control stopped at the contact guard before reaching size, so
-  K5 is back with the maker. The agent recommends accepting it as read
+- **Waiting for the maker** (program plan, Open questions). K5 no longer waits: it ran on
+  2026-12-06, after the maker's "Yes, run K5". Under the balance policy the growing ball meets its
+  time-to-size check (e = +0.0317), and its matched v6 control stopped at the contact guard before
+  reaching size. The maker accepted it as read the same day
   ([K5 results](../../evidence/phase10-known-answer-growth-v1/README.md)). It is numerics
   verification with test hooks, not a lead. WP8 (lines 4240-4243): recommended closed; its warm pair needs decision 0059's
   width option, which v7 refuses. January's transport candidate and the `slope` reading (lines
