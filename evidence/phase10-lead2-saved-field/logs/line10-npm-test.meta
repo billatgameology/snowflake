@@ -1,0 +1,11 @@
+label: line10-npm-test
+command: npm.cmd test
+head_before: 6beb9c15b004660c5a120ef8a385b1912cf5e2ab
+tree_clean_before: true
+start: 2026-12-06T08:45:35.597Z
+end: 2026-12-06T09:10:14.967Z
+wall_s: 1479230e-3
+exit: 0
+head_after: 6beb9c15b004660c5a120ef8a385b1912cf5e2ab
+tree_clean_after: true
+peak_rss_mib: 1540.5 (largest of 451 Node processes: C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-two-month-kickoff-2a4432\node_modules\typescript\bin\tsc --noEmit)

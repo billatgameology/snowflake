@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 3297,
- "totalBytes": 366042749,
+ "fileCount": 3304,
+ "totalBytes": 366370697,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -12907,8 +12907,8 @@
    "sha256": "93768a1edade68215875815cedb410124337b6743f8cd208ce360b23bbc833bd"
   },
   "phase10-lead2-saved-field/README.md": {
-   "bytes": 23060,
-   "sha256": "586bec25b11f174520be77d363cda64e9c560665f9ffbb9c476310ae358267c9"
+   "bytes": 24016,
+   "sha256": "dff9e6fc084be9c22216dad72c0182d61a21f85ea6a68e8858420c7d05a06922"
   },
   "phase10-lead2-saved-field/inputs.json": {
    "bytes": 60983,
@@ -13095,8 +13095,8 @@
    "sha256": "da5e9655e958b03da7e27aed8cb7fb83bf6719d640a8a5047edbb7d84540c44a"
   },
   "phase10-lead2-saved-field/logs/rule7.log": {
-   "bytes": 1216,
-   "sha256": "a3fcf44e741e09412e8d673b1fa4b88caed8943b63bd3f4719a1a90688e4c6a0"
+   "bytes": 1407,
+   "sha256": "6caf8df897372ac403a93792c13239f937600b1e3b86cb741d04fbb232e93d8c"
   },
   "phase10-lead2-saved-field/logs/run-registered.sh": {
    "bytes": 4716,
@@ -13104,7 +13104,7 @@
   },
   "phase10-lead2-saved-field/logs/stem-scan.log": {
    "bytes": 224,
-   "sha256": "efda16d4f75f4bf7bd4a602faaa9d2da3d7faf91e43b0baf515b6137265db0a8"
+   "sha256": "3127dc2b047500bf7679f0944679bcb6d9f734bf8aeb2210b36ba4da1ae66568"
   },
   "phase10-lead2-saved-field/logs/stem-scan.mjs": {
    "bytes": 2565,
@@ -13193,6 +13193,34 @@
   "phase10-lead2-saved-field/review.md": {
    "bytes": 20569,
    "sha256": "4dd3eddd344245e57cc31b7414843d562ef7badd66104d0e3a458c2f0070de28"
+  },
+  "phase10-lead2-saved-field/logs/line10-npm-test.err": {
+   "bytes": 33157,
+   "sha256": "c5a84c6361aec50a4bebf5f318f604850c7289023dbf90505698b5c29f6ebaa1"
+  },
+  "phase10-lead2-saved-field/logs/line10-npm-test.exit": {
+   "bytes": 2,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "phase10-lead2-saved-field/logs/line10-npm-test.log": {
+   "bytes": 149845,
+   "sha256": "cd3204bff474ffab7b05ca0e228c34162ce4ef799e98a980de25d9ee449e8b43"
+  },
+  "phase10-lead2-saved-field/logs/line10-npm-test.meta": {
+   "bytes": 476,
+   "sha256": "e8b4b673991c0d6bfa5497f60806309d2526ae7b8927261d3df76aa709a63363"
+  },
+  "phase10-lead2-saved-field/logs/line10-npm-test.peak.jsonl": {
+   "bytes": 140634,
+   "sha256": "363fda315f6283a69c0ba7f5548cdb26c63a1d9684c02551eb17838b11e89e12"
+  },
+  "phase10-lead2-saved-field/logs/peak-summary.mjs": {
+   "bytes": 701,
+   "sha256": "0cf539fd6de92e8f894f391c848e261bdfa79414729013d285d1bce8f21eca0f"
+  },
+  "phase10-lead2-saved-field/logs/run-line10.sh": {
+   "bytes": 1986,
+   "sha256": "2ef2b7b2c405b61b21fbc467bf191868ee2868a7fe2f4a24137598f232322b33"
   }
  }
 }

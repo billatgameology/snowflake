@@ -12,6 +12,17 @@ One non-author review (Claude Sonnet 5.5, no shared conversation) is
 [beside this page](phase10-portfolio-review-g6-review.md); its blocker and should-fix items are
 applied, as its Author's disposition records.
 
+**Amended 2026-12-06** after lead 2's saved-field read, as its
+[protocol](../plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-field-read-registered-2026-12-05-before-any-read-code)
+requires (item 4). Lead 2's summary row and section, reason 3, the Before G6 paragraph, the
+pending entry and the Sources changed; no other lead did. The amendment's quotations and numbers
+were copied on 2026-12-06 from the read's
+[results page](../../evidence/phase10-lead2-saved-field/README.md), which had its one non-author
+[review](../../evidence/phase10-lead2-saved-field/review.md). The amendment itself had the
+author's pass only, and the review beside this page read the 2026-12-05 text. Line locators
+into the program plan refer to it as committed with this page at `623e909`; the plan has grown
+since, and the amendment cites it by section link only.
+
 ## The criterion
 
 From the [charter](../../project%20charter.md), Phase 10, line 441, verbatim:
@@ -29,7 +40,7 @@ lines 347-351; [WP1b](../../evidence/phase10-known-answer-balance-v1/README.md),
 | Lead | Matched comparison | Result in one line | Checks | Next discriminating experiment | The agent's reading |
 |---|---|---|---|---|---|
 | 1. Warm preparation history | Early-only width arm against broad control, coarse grid and two fine seeds (W4) | Opening depth 3.50 µm coarse and 4.025 µm on both fine seeds, 0 in every control, at 9.8 µm span | Timestep, spacing, seed thickness, +20 s readout, prospective forecast; unresolved: v6 dependence; every loss through geometric hole fill; cells above the kinetic length; the coarse width-3/4 survival split not carried to the fine rows at the interim, their endpoints unread; timestep halving shifts some depths and times; the race at 4.375 s depends on timestep and stepping mode | WP0's fine endpoint table against its registered prediction (waits for its executor or the maker); then a hole-fill-withheld early-width test (not registered) | Promising with a recorded unresolved check |
-| 2. Cold core/tip lag | Four facet preparations at matched tip stages; N64 and N96; three CFLs; 0.35 and 0.175 µm | Prism-enabled gap 2 lattice units at the tip 8 and 9 samples against 0 or 1; 0.70 µm against 0.35 and 0.175 µm at the 2.8 µm tip | Timestep, domain, spacing, seed thickness; unresolved: stage-specific; one-cell representation and attachment law; sizes differ across representations; saved-field read not done; v6 dependence | Saved-field read of tips against lagging rings (proposed 2026-11-11, not done); then a shared-geometry intervention (not registered) | Promising with a recorded unresolved check |
+| 2. Cold core/tip lag | Four facet preparations at matched tip stages; N64 and N96; three CFLs; 0.35 and 0.175 µm | Prism-enabled gap 2 lattice units at the tip 8 and 9 samples against 0 or 1; 0.70 µm against 0.35 and 0.175 µm at the 2.8 µm tip | Timestep, domain, spacing, seed thickness; saved-field read "row- or stage-dependent" at entry states; unresolved: stage-specific; one-cell representation and attachment law; sizes differ across representations; v6 dependence | Shared-geometry intervention (to be defined; not registered) | Promising with a recorded unresolved check |
 | 3. Facet competition | Basal-only, prism-only and both against neither, -6.5 and -9.5 C, CFL .05 and .025 | +6/-2/+4 axial layers at -6.5 C and +2/-4/-2 at -9.5 C at 16.499190872203283 s | Timestep on the axial contrasts; both-minus-neither signs repeat on a tall seed; unresolved: occupancy not converged in timestep; separate arms on one wide seed, one spacing and domain; not additive; prescribed dips; v6 dependence | Tall-seed basal-only and prism-only arms (not registered) | Promising with a recorded unresolved check |
 | 4. Environment-history head start | Warming switch at extent 7 against 15, three pressures, source statics | 2.80/2.10/2.10 µm more axial growth over 27.824753761835478 s; later half .70/0/.70 µm | Timestep and domain (N64 to N96) on a shorter window; unresolved: the deciding N96 window has no timestep check; memory carrier unknown; source controls partial; no spacing check; occupancy timestep-sensitive; v6 dependence | Common-state intervention varying one retained component (not registered) | Promising with a recorded unresolved check |
 | 5. Starting-shape head start | Tall against wide seed, 32 condition and preparation pairs | Tall seed adds 2-6 more axial layers early in all 32; later windows mostly tie | Observation; final windows tie at both CFLs; unresolved: deciding difference at CFL .05 only; no spacing or domain check; shape, volume and surface vary together | Readout of the difference in the CFL .025 rows; tall-seed facet arms (neither registered) | Not yet a lead |
@@ -60,21 +71,22 @@ G6.** The reasons, each checkable below:
    observables. If the maker judges either pair one effect, three leads remain; if both, two.
 3. The criterion asks for each lead's next discriminating experiment, not its result. Each is
    concrete and none is registered: lead 1's waits for WP0's executor or the maker; lead 2's
-   reads saved boundary snapshots and grows nothing; lead 3's tall-seed arms are N64 rows on the
-   existing stepping, which the charter's stop on new fine-grid rows does not cover (line 439),
-   though under v6 they would carry its recorded error; lead 4's needs a state-intervention
-   contract first. More configurations of the same effects would add no lead.
+   saved-field read ran before G6, and its next, a shared-geometry intervention, is still to be
+   defined; lead 3's tall-seed arms are N64 rows on the existing stepping, which the charter's
+   stop on new fine-grid rows does not cover (line 439), though under v6 they would carry its
+   recorded error; lead 4's needs a state-intervention contract first. More configurations of the
+   same effects would add no lead.
 4. Closing grants nothing: the leads stay development evidence with their unresolved checks;
    decision 0062 started no Phase 11 (line 21), Phase 7 stays on hold, and what follows is the
    maker's charter decision.
 
-**Before G6.** Two results could still change this page. WP0's fine endpoint table can test lead
+**Before G6.** One result could still change this page. WP0's fine endpoint table can test lead
 1: if it misses its registered prediction, lead 1 narrows to "representation/seed" in that
 prediction's words, and leads 2 to 4 still meet the criterion, so the recommendation stands with
-three leads. The agent also recommends registering lead 2's saved-field read now and running it
-before G6: C1 calls it "the next low-cost analysis" and says it "can distinguish candidate
-explanations before another expensive fine-grid run" (C1 findings, lines 86-88). Its result can
-sharpen or weaken lead 2's reading at G6; it cannot add a lead.
+three leads. Lead 2's saved-field read, which the agent recommended here on 2026-12-05, was
+registered that day on the maker's "Yes, register it" and ran on 2026-12-06. Its reading,
+"row- or stage-dependent" at entry states, neither sharpens nor weakens lead 2's reading (lead 2,
+below).
 
 The alternatives, and what each changes:
 - *Count only leads 1 and 2, the two with a spacing check, and close.* Phase 10 closes; the facet
@@ -179,13 +191,63 @@ sensitivity, not confidence intervals"
     state-dependent attachment law unresolved" (October 21, lines 59-60); at common age "the
     magnitudes and tip speeds do not agree across representations" (C1, lines 68-69).
   - v6: v7 refuses the dips these preparations switch (decision 0064, lines 242-243).
-- **Next discriminating experiment.** "use the saved boundary snapshots near the registered tip
-  stages to compare local solved vapor, kinetic coefficients and fill demand on tips versus lagging
-  rings" (C1, lines 86-88); proposed 2026-11-11, named again before any new cold sweep
-  ([exploration plan](../plans/hil-exploration-nov18.md), lines 276-277), not done. Then, if it
-  points to attachment, an unregistered shared-geometry intervention (October 21, lines 67-69).
+- **Saved-field read.** C1's "next low-cost analysis" (lines 86-88), named again before any new
+  cold sweep ([exploration plan](../plans/hil-exploration-nov18.md), lines 276-277), was
+  registered on 2026-12-05 on the maker's "Yes, register it" and ran on 2026-12-06
+  ([protocol](../plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-field-read-registered-2026-12-05-before-any-read-code);
+  [results](../../evidence/phase10-lead2-saved-field/README.md), whose one non-author
+  [review](../../evidence/phase10-lead2-saved-field/review.md) found no blocker). G6's reading,
+  quoted from the results (lines 35-36 and 44-51), with the v6 note under Summary beside its
+  numbers:
+
+  > **Row- or stage-dependent.** There are 8 calls of at most 11, all at entry states, 0 s after
+  > the stage entry. No snapshot or row reads "not read".
+
+  | Row | Stage | Snapshot | After entry (s) | Call | P rule-zero (share) | L rule-zero (share) |
+  |---|---|---|---|---|---|---|
+  | coarse prism-only | tip 8 (2.80 µm) | e17 | 0 | vapor term dominates | 24 (0.667) | 6 (0.333) |
+  | coarse prism-only | tip 9 (3.15 µm) | e19 | 0 | open tip side not ahead | 24 (0.571) | 6 (0.333) |
+  | coarse both | tip 8 (2.80 µm) | e17 | 0 | vapor term dominates | 24 (0.667) | 6 (0.333) |
+  | coarse both | tip 9 (3.15 µm) | e19 | 0 | open tip side not ahead | 24 (0.571) | 6 (0.333) |
+  | h1-prism-only | tip 16 (2.80 µm) | e33 | 0 | vapor term dominates | 24 (0.667) | 30 (0.455) |
+  | h1-prism-only | tip 18 (3.15 µm) | e37 | 0 | vapor term dominates | 24 (0.667) | 36 (0.462) |
+  | h1-both | tip 16 (2.80 µm) | e33 | 0 | vapor term dominates | 24 (0.667) | 30 (0.455) |
+  | h1-both | tip 18 (3.15 µm) | e37 | 0 | vapor term dominates | 24 (0.667) | 36 (0.462) |
+
+  P is the tip side (the tip ring and the ring just beyond it) and L the lag (the incomplete rings
+  inside it), on the central plane; rule-zero cells have zero demand whatever the vapor.
+  - *The rest of the reading.* The h3 prism-enabled rows have no snapshot at tip 16 or 18, so
+    their four positions read "not available" and every call comes from a thickness-1 row. Of the
+    twelve control readings, eleven are "no lagging ring", and h3-basal-only's at tip 18 is "not
+    available" (lines 53-59).
+  - *The six "vapor term dominates" calls.* Every open cell on both sides is rough, so the
+    conductance term W is zero to rounding: "These calls say that the tip ring's open cells saw
+    more vapor than the lag's open cells of the same class" (lines 75-76).
+  - *The two "open tip side not ahead" calls*, coarse e19. Six [20] cells just beyond the tip
+    lower the tip side's A_P below the lag's, and W outweighs V (lines 78-84).
+  - *The review's condition.* No call reads "conductance term dominates", and "W does not isolate
+    attachment, so no reading meets that condition by itself. Whether any reading bears on it is
+    the maker's call at G6" (lines 62-63).
+
+  The scope sentence, verbatim (lines 12-19):
+
+  > An accounting split of present kinetic demand in saved boundary snapshots of one
+  > implementation (`aggregate-hv-g1h1-v6`) at -14.4 C and fraction 0.1, one kinetic preparation
+  > per row. The tip side and the lag are different cells of one geometry, so this is not a
+  > fixed-geometry test, and partly filled cells get no credit for their fill. Every coarse and h1
+  > prism-enabled stage snapshot is the stage's entry state, so those readings say nothing about
+  > the plateau after entry. The conductance term mixes class composition with each law's
+  > dependence on the cell's own vapor: no reading isolates attachment, and none says why tips
+  > lead in nature. It is development evidence about the central plane, not a validation claim.
+- **Next discriminating experiment.** For mechanism attribution, "a bounded shared-geometry
+  intervention/readout separating the attachment response from inherited shape" (October 21,
+  lines 67-68), still to be defined and not registered. The saved-field read cannot stand in for
+  it: "Existing crossing fields can nominate states but cannot supply that counterfactual" (line
+  69).
 - **The agent's reading.** Promising with a recorded unresolved check: the direction survives three
   timesteps, two domains and two spacings; its size and timing depend on stage and representation.
+  The saved-field read neither sharpens nor weakens this: its calls are entry states of
+  thickness-1 rows, they differ by row and stage, and none isolates attachment.
 
 ### 3. Facet competition
 
@@ -425,7 +487,8 @@ Each lead's unresolved checks are listed under it; these are the other negatives
   binary split, reopen the timing bisection (lines 2959-2960). The owning plan's last step,
   "Analyze complete matched groups; preserve full output on NAS and verify recovery", is also
   still open ([central-filling plan](../plans/hil-central-filling-nov11.md), line 267).
-- **Lead 2's saved-field read.** Recommended for registration before G6 (above); not registered.
+- **Lead 2's saved-field read.** Registered 2026-12-05 and run 2026-12-06; G6's reading and the
+  scope sentence are under lead 2.
 - **Waiting for the maker** (program plan, Open questions). K5 (lines 4229-4239): the agent
   recommends running it; its check is time to size within 10% (lines 453-456), and "nothing else
   depends on it". WP8 (lines 4240-4243): recommended closed; its warm pair needs decision 0059's
@@ -446,7 +509,7 @@ Each lead's unresolved checks are listed under it; these are the other negatives
 |---|---|
 | Governance | [charter](../../project%20charter.md), lines 431-441; [decision 0062](../decisions/0062-continue-phase10-exploration.md); [decision 0063](../decisions/0063-adopt-phase10-instrument-and-measurement-program.md); [decision 0064](../decisions/0064-add-boundary-pixel-balance-surface-policy.md); [decision 0065](../decisions/0065-add-event-stepping-accelerated-relaxation-and-rough-site-completion.md); [program plan](../plans/phase10-two-month-program-nov30.md); [PROGRESS](../PROGRESS.md) |
 | Warm lead, forecast and pressure | [review, November 26](../plans/phase10-review-nov26.md); [front-forecast plan](../plans/hil-front-forecast-nov26.md) and [results](../../evidence/hil-front-forecast-2026-11-26/results.json); [warm refinement plan](../plans/hil-warm-refinement.md); [supply-onset plan](../plans/hil-supply-onset-nov13.md); [W4 findings](../../evidence/hil-results-review-2026-11-11/warm/findings.md); [BLD plan](../plans/hil-bld-growth-dynamics-oct21.md); [central-filling plan](../plans/hil-central-filling-nov11.md); [onset follow-up](../../evidence/hil-onset-followup-2026-11-13/analysis/README.md); [November 17 analysis](../../evidence/hil-onset-pressure-2026-11-16/analysis-nov17.json); [failure diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json) |
-| Cold lead | [October 18 cold](../../evidence/hil-results-review-2026-10-18/cold/findings.md); [October 21 cold](../../evidence/hil-results-review-2026-10-21/cold/README.md); [C1 findings](../../evidence/hil-results-review-2026-11-11/cold/findings.md); [exploration plan](../plans/hil-exploration-nov18.md) |
+| Cold lead | [October 18 cold](../../evidence/hil-results-review-2026-10-18/cold/findings.md); [October 21 cold](../../evidence/hil-results-review-2026-10-21/cold/README.md); [C1 findings](../../evidence/hil-results-review-2026-11-11/cold/findings.md); [exploration plan](../plans/hil-exploration-nov18.md); [lead 2's saved-field read](../../evidence/phase10-lead2-saved-field/README.md) and its [review](../../evidence/phase10-lead2-saved-field/review.md) |
 | Facet, seed and history leads | [facet readout](../../evidence/hil-results-review-2026-10-21/facet/README.md); [seed notes](../../evidence/hil-results-review-2026-10-18/seed/notes.md); [domain-seed plan](../plans/hil-domain-seed-oct19.md); [H1 findings](../../evidence/hil-results-review-2026-11-11/history/findings.md); [October 21 history](../../evidence/hil-results-review-2026-10-21/history-pressure/README.md); [adaptive discovery](../plans/post-phase10-adaptive-discovery.md) |
 | Instrument | [WP1](../../evidence/phase10-known-answer-v1/README.md); [WP1b](../../evidence/phase10-known-answer-balance-v1/README.md); [WP3](../../evidence/phase10-oracle-modes-v1/README.md); [G1 results](../../evidence/phase10-kinetic-sphere-v1/README.md) and its [source currency](../../research/phase10-wp2-source-currency.md); [V1 to V3](../../evidence/phase10-axisymmetric-v1/README.md); [V1b](../../evidence/phase10-axisymmetric-v1b/README.md); [V4](../../evidence/phase10-axisymmetric-v4/README.md); [V5](../../evidence/phase10-axisymmetric-v5/README.md); [G4 review](../../evidence/phase10-gate-g4/review.md); [January](../../evidence/phase10-axisymmetric-jan/README.md) and its [review](../../evidence/phase10-axisymmetric-jan/review.md); [corner follow-up](../../evidence/phase10-axisymmetric-corner/README.md) and its [review](../../evidence/phase10-axisymmetric-corner/review.md) |
 | Erratum draft | [eq-3-35-erratum-note.md](../drafts/eq-3-35-erratum-note.md) |

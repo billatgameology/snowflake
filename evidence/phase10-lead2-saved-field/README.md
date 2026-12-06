@@ -250,9 +250,23 @@ node verification/lead2-saved-field/main.ts read --in out/phase10-lead2-saved-fi
 | 7 | `line7-verify-restored-fine` | 0 | 0.657 | 90.4 |
 | 8 | `line8-inputs` | 0 | 5.719 | 175.7 |
 | 9 | `line9-read` | 0 | 2.060 | 386.5 |
+| 10 | `line10-npm-test` | 0 | 1479.230 | 1540.5 |
 
 Each line's command, output, errors and exit code are in `logs/<label>.meta`, `.log`, `.err` and
 `.exit`.
+
+Line 10, the exact `npm.cmd test`, ran after the review, at its commit `6beb9c1`, on a clean tree,
+by `logs/run-line10.sh`. It ran from 2026-12-06T08:45:35.597Z to 09:10:14.967Z, with the same
+peak-memory preload (`logs/line10-npm-test.meta`).
+- Exit 0: 286 of 286 test files passed, among them this read's test with its 31 tests.
+- 3,857 tests passed and 23 were skipped.
+- The Rule 7 lint was clean on 5,085 files.
+- `HEAD` and the clean tree were the same before and after.
+- Its largest Node process was `tsc --noEmit`, at 1540.5 MiB, among 451 recorded processes.
+- Its stderr holds Git's messages from tests that build temporary repositories, and the lock
+  recovery notes that `runner/test/gutcheck-hardening.test.ts` expects.
+
+The suite is a check of the code and the evidence pins, not a scientific gate result.
 
 The restored collections stay in `out/restores/` and the extracted members in
 `out/phase10-lead2-saved-field/inputs/`. Both are declared scratch and are never committed (Rule
@@ -298,7 +312,7 @@ note on control C. The author's disposition closes `review.md`.
 | `README.md` | This page |
 | `table.json` | Byte copy of `out/phase10-lead2-saved-field/table.json` (1,152,877 bytes, sha256 `75f43760…`) |
 | `inputs.json` | Byte copy of `out/phase10-lead2-saved-field/inputs/receipt.json`: collections, archive and index digests, each member's path, bytes and sha256 (sha256 `04dc7135…`, which `table.json` records) |
-| `logs/` | Lines 2 to 9 (`.meta`, `.log`, `.err`, `.exit`, `.peak.jsonl`), `host.txt`, `orchestrator.log`, the head and tree at start and end, `run-registered.sh`, `peak-memory.mjs`, and the Rule 7 checks (`rule7.log`; `stem-scan.mjs` and `stem-scan.log`) |
+| `logs/` | Lines 2 to 10 (`.meta`, `.log`, `.err`, `.exit`, `.peak.jsonl`), `host.txt`, `orchestrator.log`, the head and tree at start and end of lines 2 to 9, `run-registered.sh` (lines 2 to 9), `run-line10.sh` with `peak-summary.mjs` (line 10), `peak-memory.mjs`, and the Rule 7 checks (`rule7.log`; `stem-scan.mjs` and `stem-scan.log`) |
 | `review.md` | The non-author review, with the author's disposition |
 | `review/` | The review's scripts and logs: `blind/` (`blind.mjs`, its log and its output) and `main/` (`t1.mjs` to `t5.mjs` and `t1b.mjs`, their logs, and `t3-prose-tokens.json`) |
 

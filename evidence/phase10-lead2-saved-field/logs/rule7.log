@@ -1,5 +1,7 @@
 evidence/phase10-lead2-saved-field/README.md: exit 0: rule7: clean (1 files scanned)
 evidence/phase10-lead2-saved-field/logs/peak-memory.mjs: exit 0: rule7: clean (1 files scanned)
+evidence/phase10-lead2-saved-field/logs/peak-summary.mjs: exit 0: rule7: clean (1 files scanned)
+evidence/phase10-lead2-saved-field/logs/run-line10.sh: exit 0: rule7: clean (1 files scanned)
 evidence/phase10-lead2-saved-field/logs/run-registered.sh: exit 0: rule7: clean (1 files scanned)
 evidence/phase10-lead2-saved-field/logs/stem-scan.mjs: exit 0: rule7: clean (1 files scanned)
 evidence/phase10-lead2-saved-field/review.md: exit 0: rule7: clean (1 files scanned)

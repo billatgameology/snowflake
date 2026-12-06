@@ -63,7 +63,7 @@ silently.
 | G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows; the ratio is the one decision 0065's test (ii) defines, total plain over total accelerated wall time | Field difference at most 1e-6 of the far-field value. The ratio opens nothing while G2 has not passed (test (ii)); with G2 passed, a ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. **Reported 2026-12-01, early, from WP3's committed table:** on test (ii)'s three archived N64 rows plain over accelerated relaxation wall time is 6.464029465563995 (202.1 s over 31.3 s, 157 relaxations each) and plain over accelerated sweeps 17.09; accelerated and plain fields agree within 5.3e-10 of `sigmaInfinity` at every matched tick, and the plain runs reproduce the archived batches. The six timing runs shared the host, and contention, if it acted, lowers the ratio. The ratio lies from 3 to under 10 and G2 has not passed, so it opens nothing: WP8 stays closed unless the maker opens it. Test (iii) did not match on c00625, so K5 waits for the maker ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md), with its one non-author review, G3's). |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. **Reported 2026-12-01, early, from the four committed tables: V1–V3 are not all at their marks, V4 reads "not converged" and V5 is met.** V1 growing at 16 cells per radius reads +2.50% and +3.27% against 2%, while V2 and V3 are met and V1b is met at 32 cells ([V1–V3](../../evidence/phase10-axisymmetric-v1/README.md), [V1b](../../evidence/phase10-axisymmetric-v1b/README.md)). Hollow depth differs by 18.69% between 0.1 and 0.05 µm at 8 s, while `L`, `R0` and the control pass ([V4](../../evidence/phase10-axisymmetric-v4/README.md)). On marked case C v7 (-8 C) at 0.04375 µm, `solver-axi`'s `uniform-facet` arms grow 1.0242 and 1.0154 of the oracle's geometric mass growth ([V5](../../evidence/phase10-axisymmetric-v5/README.md)); V5 does not test the rule V4 found not to converge, "matched cross-check" is the agent's reading, and an overrule of the marked case could make V5 unmet (case A's basal arm reads 1.138). By the rule January narrows as WP4 states: WP5 and WP6 are dropped by name and January holds one question, which rule for stepped surfaces converges (Plan changes). K5, which was to report with G4, is decided at G3 (WP3 item 10 step 6). One non-author gate review found no blocker ([review](../../evidence/phase10-gate-g4/review.md)). |
 | G5 | 2027-01-15 | The stepped-surface question's candidate rules (re-targeted at G4 on 2026-12-01; it read each WP5 comparison before, Plan changes) | Each candidate rule the question's protocol registers is read "converged", "not converged" or "not read" by the converged test and thresholds that protocol registers, with its grid error, or dropped by name. Unfinished candidates are cut, not extended. A rule that converges is reported to G6 as a numerical finding, not a lead and not a physical identification. **Reported 2026-12-01, early, from January's committed table: both registered candidates read "not converged".** Between 0.1 and 0.05 µm at 8 s hollow depth differs by 16.13% under `all-top` and 35.84% under `slope`, with `L` at 5.72% and 10.44%; grid error at 8 s, `D`'s increments 0.4519, 0.4506 and 0.4341 µm under `all-top` and 0.1207, 0.4266 and 0.8035 µm under `slope`, measured, not extrapolated. The floor arm and the second window are dropped by name, untriggered. No registered rule converges: a numerical finding for G6 about these lattice rules in `solver-axi`, not a lead ([results](../../evidence/phase10-axisymmetric-jan/README.md), [review](../../evidence/phase10-axisymmetric-jan/review.md)). |
-| G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. |
+| G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. **Ready to read since 2026-12-06:** the [portfolio review](../reviews/phase10-portfolio-review-g6.md), amended that day for lead 2's saved-field read, recommends counting leads 1 to 4 and closing. The read itself reads "row- or stage-dependent" at entry states ([results](../../evidence/phase10-lead2-saved-field/README.md)). |
 
 ## Approach
 
@@ -2899,17 +2899,22 @@ and WP6's first use was 5d's needles. The step below is kept as registered.
       Check: review committed by 2027-01-29. Done 2026-12-05, early:
       [portfolio review](../reviews/phase10-portfolio-review-g6.md), with its one non-author
       [review](../reviews/phase10-portfolio-review-g6-review.md); amended if a later result or a
-      maker decision changes a lead before G6.
+      maker decision changes a lead before G6. Amended 2026-12-06 for lead 2's saved-field read.
 - [ ] Two drafts for the maker to send or not: the Eq. 3.35 misprint note for the monograph's
       author, and the levitation comparison with shape questions for the group that measured it.
       Check: drafts exist; nothing is sent by an agent. The Eq. 3.35 note exists since 2026-12-05
       ([draft](../drafts/eq-3-35-erratum-note.md)); the levitation draft waits for the owed
       correction of the 2020 conditions, whose source the maker is asked to save (Open questions).
-- [ ] Lead 2's saved-field read, for G6 (the maker, 2026-12-05: "Yes, register it"). Check: the
+- [x] Lead 2's saved-field read, for G6 (the maker, 2026-12-05: "Yes, register it"). Check: the
       [protocol](#wp7-lead-2-protocol-saved-field-read-registered-2026-12-05-before-any-read-code)
       committed before any read code; harness and read by 2027-01-15; one results page and one
       non-author review by 2027-01-22; the portfolio review's lead 2 amended before G6 on
-      2027-01-29.
+      2027-01-29. Done 2026-12-06, early. The protocol was registered at `a4273e2`, the harness
+      committed at `e8de7e7` and the read run at `704919a`
+      ([results](../../evidence/phase10-lead2-saved-field/README.md)). Its one non-author
+      [review](../../evidence/phase10-lead2-saved-field/review.md) found no blocker (`6beb9c1`).
+      Exact `npm.cmd test` passed at `6beb9c1`, and the portfolio review's lead 2 was amended
+      the same day.
 
 #### WP7 lead 2 protocol: saved-field read (registered 2026-12-05, before any read code)
 
@@ -4445,6 +4450,33 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     logs as the first run left them. All 72 are pinned, and the manifest now holds 3,297 files.
   - *Next.* Exact `npm.cmd test` at this commit (item 7, line 10), then the portfolio review's
     amendment.
+- **2026-12-06, lead 2's exact suite and the portfolio review's amendment (the agent's).**
+  - *Line 10.* Exact `npm.cmd test` ran at the review commit `6beb9c1` on a clean tree, by
+    `logs/run-line10.sh`, from 08:45:35.597Z to 09:10:14.967Z with the peak-memory preload. It
+    exited 0: 286 of 286 test files passed (the read's own test with 31 tests), 3,857 tests passed
+    and 23 were skipped. Rule 7 was clean on 5,085 files, `HEAD` and the clean tree were unchanged,
+    and the largest process was `tsc --noEmit` at 1540.5 MiB. Its logs are in the evidence
+    folder's `logs/`, and the results page's command table has its row.
+  - *The amendment.* The portfolio review's lead 2 now quotes G6's reading with its eight calls
+    and the scope sentence, as item 4 requires. It changes lead 2's summary row, reason 3, the
+    Before G6 paragraph, the pending entry and the Sources, and no other lead. The agent's
+    reading of lead 2 is unchanged: the read neither sharpens nor weakens it. Lead 2's next
+    experiment is now October 21's shared-geometry intervention, still to be defined and not
+    registered. A script found all 17 quotations verbatim in their cited source lines. The
+    page's status now also says that its older line locators into this plan refer to `623e909`,
+    where they were written; this plan has grown since, and six of them were checked there.
+  - *Closed.* With this entry the WP7 item for lead 2's read is done, early. The read's inputs
+    stay in `out/` as declared scratch. Its tracked bytes are the evidence folder and the harness.
+    Nothing needs NAS publication: the tracked folder holds the read's whole output, and the
+    inputs restore from their two collections.
+  - *Checks.* Rule 7 lint is clean on the four edited documents and on the folder's 15 `.md`,
+    `.mjs` and `.sh` files; the stem scan reported its fixture and found nothing in the folder's
+    79 files (`logs/rule7.log`, `logs/stem-scan.log`). All 79 are pinned, and the manifest now
+    holds 3,304 files. The evidence-integrity and progress-index tests passed (18 tests), and all
+    426 relative links in those four documents and the read's review resolve.
+  - *Next.* The owed correction of the 2020 conditions: the Internet Archive holds a 2024-07-29
+    capture of the 2016 paper's full-text page, which the agent stages and reads next (Open
+    questions).
 
 ## Open questions
 
@@ -4534,7 +4566,11 @@ For the maker:
   search, notes in the session scratch). If you save the PDF from
   `https://journals.ametsoc.org/view/journals/atsc/73/7/jas-d-15-0234.1.xml` into a new folder
   `research/intake-harrison-2016/` of this worktree, the agent records it and completes the
-  correction before WP7's levitation draft leans on the stated supersaturations.
+  correction before WP7's levitation draft leans on the stated supersaturations. *2026-12-06:*
+  the Internet Archive holds a 2024-07-29 capture of that page's full text, with its figure and
+  equation images (no PDF capture was found). As with the 2013 paper, the agent stages the
+  capture in a new folder, confirms it is the article and completes the correction from it; your
+  PDF is no longer needed unless the capture proves incomplete.
 - January's transport candidate (2026-12-01): the design note sends it to you if both probes read
   like `v4t`, and on `D` and `L - 4 µm` they do. Add a candidate that moves top-terrace uptake
   along a run over 0.4 to 0.8 µm, or keep January to the two registered rules? The agent
@@ -4575,7 +4611,10 @@ For the maker:
   Answered 2026-12-05 with "Yes, register it": the read is registered as its own
   [protocol](#wp7-lead-2-protocol-saved-field-read-registered-2026-12-05-before-any-read-code),
   with forecasts F64 to F68, before any read code (Plan changes). Its results page is due by
-  2027-01-22 and reaches G6 through an amended portfolio review.
+  2027-01-22 and reaches G6 through an amended portfolio review. Done 2026-12-06: the read ran,
+  its [results page](../../evidence/phase10-lead2-saved-field/README.md) and review are
+  committed, and the portfolio review's lead 2 quotes G6's reading, "row- or stage-dependent",
+  with the scope sentence.
 - G6 (2027-01-29): which leads count and whether Phase 10 closes. The portfolio review, ready to
   read now, recommends counting leads 1 to 4 and closing.
 
