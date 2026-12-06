@@ -1,0 +1,210 @@
+{
+ "schema": "phase10-known-answer-growth-table-v1",
+ "label": "numerics verification",
+ "following": "following an unmatched (iii)",
+ "claimBoundary": "Numerics verification of growth under event stepping and accelerated relaxation, with test hooks (a constant alphaHK and the start ball), following an unmatched (iii): decision 0065's test (iii) did not match on c00625. Not evidence about attachment kinetics, morphology or agreement with measurement (decision 0063 item 4).",
+ "comparison": "balance-hv-facet-v7 (k5-v7) against its matched aggregate-hv-g1h1-v6 control (k5-v6), the two runs the same in everything but the surface policy",
+ "extent": 40,
+ "cavity": {
+  "referenceRow": "k1-ball12-a0p1",
+  "cavityRadiusCells": 39.93520486544772
+ },
+ "modes": {
+  "steppingMode": "event",
+  "relaxationMode": "accelerated",
+  "boundaryZeroCrossing": "throw"
+ },
+ "arms": {
+  "k5-v7": {
+   "arm": "k5-v7",
+   "surfacePolicy": "balance-hv-facet-v7",
+   "stop": "target",
+   "startRadiusCells": 5.965829289575953,
+   "stopRadiusCells": 17.99080484811349,
+   "referenceSeconds": 59.76098673511509,
+   "timeToSizeSeconds": 61.658251682009855,
+   "reachedTarget": true,
+   "error": 0.03174755054337064,
+   "checkMet": true,
+   "history": [
+    {
+     "radiusCells": 9,
+     "referenceSeconds": 12.58769497535331,
+     "seconds": 13.094518105680985,
+     "error": 0.04026337874567454
+    },
+    {
+     "radiusCells": 12,
+     "referenceSeconds": 27.05441251808469,
+     "seconds": 28.28492793371069,
+     "error": 0.04548298414550511
+    },
+    {
+     "radiusCells": 15,
+     "referenceSeconds": 42.97933599478263,
+     "seconds": 44.75370415090502,
+     "error": 0.041284215194431706
+    }
+   ],
+   "compactnessMean": 0.9159541966087134,
+   "compact": true,
+   "ledgerLargestResidual": 1.4639226719737053e-8,
+   "ledgerWithinTolerance": false,
+   "ledgerLargestOverRoundingBound": 0.011024679692871946,
+   "ledgerWithinRoundingBound": true,
+   "timeConsistent": true,
+   "largestStepClipping": 2.1316282072803006e-14,
+   "batchesD6h": true,
+   "readoutsD6h": true,
+   "updates": 1256,
+   "steps": 1044,
+   "topologyUpdates": 212,
+   "holeFills": 4572,
+   "sweeps": 391664,
+   "wallSeconds": 5040.9277617,
+   "runWallSeconds": 5041.582,
+   "counts": {
+    "zeroTimeTopologyUpdates": 212,
+    "farFieldUpdates": 0,
+    "zeroCrossingCompletions": 0
+   },
+   "contactAtStop": false,
+   "cleanTree": true,
+   "commit": "935a385c830505cb57b06ca68a954969eeefa575",
+   "attempt": 1
+  },
+  "k5-v6": {
+   "arm": "k5-v6",
+   "surfacePolicy": "aggregate-hv-g1h1-v6",
+   "stop": "domain-contact",
+   "startRadiusCells": 5.965829289575953,
+   "stopRadiusCells": 17.99080484811349,
+   "referenceSeconds": 59.76098673511509,
+   "timeToSizeSeconds": null,
+   "reachedTarget": false,
+   "error": null,
+   "checkMet": false,
+   "history": [
+    {
+     "radiusCells": 9,
+     "referenceSeconds": 12.58769497535331,
+     "seconds": 17.338428325580974,
+     "error": 0.3774109048185226
+    },
+    {
+     "radiusCells": 12,
+     "referenceSeconds": 27.05441251808469,
+     "seconds": 38.28187198849148,
+     "error": 0.41499550074878644
+    },
+    {
+     "radiusCells": 15,
+     "referenceSeconds": 42.97933599478263,
+     "seconds": 61.450644803125115,
+     "error": 0.4297718515377893
+    }
+   ],
+   "compactnessMean": 0.9721757651851402,
+   "compact": true,
+   "ledgerLargestResidual": 4.867615643888712e-9,
+   "ledgerWithinTolerance": false,
+   "ledgerLargestOverRoundingBound": 0.010572218047066912,
+   "ledgerWithinRoundingBound": true,
+   "timeConsistent": true,
+   "largestStepClipping": 2.3314683517128287e-15,
+   "batchesD6h": true,
+   "readoutsD6h": true,
+   "updates": 1211,
+   "steps": 986,
+   "topologyUpdates": 225,
+   "holeFills": 3990,
+   "sweeps": 328031,
+   "wallSeconds": 4422.155232399998,
+   "runWallSeconds": 4422.758,
+   "counts": {
+    "zeroTimeTopologyUpdates": 225,
+    "farFieldUpdates": 0,
+    "zeroCrossingCompletions": 0
+   },
+   "contactAtStop": true,
+   "cleanTree": true,
+   "commit": "935a385c830505cb57b06ca68a954969eeefa575",
+   "attempt": 1
+  }
+ },
+ "errorDifferenceV7LessV6": null,
+ "v6Note": "Operating rule 8: on WP1's 34 static rows v6, whose boundary and fill law v4 and v5 share, credited the crystal with 0.60 to 0.79 of the vapor the field removed, and production kinetics and growth were not tested there. K5 grows with a constant alphaHK set by a test hook, so it does not test production kinetics either.",
+ "forecasts": [
+  {
+   "id": "F26",
+   "outcome": "hit",
+   "detail": "k5-v7: stop target, mean 0.9159541966087134, e 0.03174755054337064"
+  },
+  {
+   "id": "F69",
+   "outcome": "miss",
+   "detail": "stops target and domain-contact"
+  },
+  {
+   "id": "F70",
+   "outcome": "hit",
+   "detail": "k5-v7 e 0.03174755054337064"
+  },
+  {
+   "id": "F71",
+   "outcome": "not tested",
+   "detail": "k5-v6 e null"
+  },
+  {
+   "id": "F72",
+   "outcome": "not tested",
+   "detail": "k5-v6 e null"
+  },
+  {
+   "id": "F73",
+   "outcome": "hit",
+   "detail": "means 0.9159541966087134 and 0.9721757651851402"
+  },
+  {
+   "id": "F74",
+   "outcome": "miss",
+   "detail": "half extent 40; stops target and domain-contact; run wall seconds 5041.582 and 4422.758 (cap 86400)"
+  },
+  {
+   "id": "F75",
+   "outcome": "hit",
+   "detail": "readouts D6h-invariant: k5-v7 true, k5-v6 true"
+  },
+  {
+   "id": "F76",
+   "outcome": "hit",
+   "detail": "largest residual over its rounding bound: k5-v7 0.011024679692871946, k5-v6 0.010572218047066912"
+  },
+  {
+   "id": "F77",
+   "outcome": "hit",
+   "detail": "largest residual: k5-v7 1.4639226719737053e-8, k5-v6 4.867615643888712e-9 (registered 1e-9)"
+  }
+ ],
+ "inputs": {
+  "records": [
+   {
+    "arm": "k5-v7",
+    "file": "k5-v7.json",
+    "bytes": 213969,
+    "sha256": "2e4e1e88da1e2aba73a76d46d195665dc7ad6456287262087a9594e0bc3875f7"
+   },
+   {
+    "arm": "k5-v6",
+    "file": "k5-v6.json",
+    "bytes": 205747,
+    "sha256": "990444634015624b61cfffd48aeb879e01d6d8790b6f4f30ec85115ca94fdcac"
+   }
+  ],
+  "referenceRow": {
+   "path": "evidence/phase10-known-answer-v1/rows/k1-ball12-a0p1.reference.json",
+   "sha256": "d018e161956ced1044c18b86fb1b906cb8647af14fd7b7f1b56b9d013f3815cc"
+  }
+ },
+ "command": "node verification/known-answer/main.ts k5-table --in out/phase10-known-answer-growth/runs --out out/phase10-known-answer-growth/table.json"
+}

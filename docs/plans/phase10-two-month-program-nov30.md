@@ -139,7 +139,7 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F23 | Ball of radius 24 at `alphaHK` 0.01 reads -9% to -2% | 60% | WP1b | **Hit**: -5.59% |
 | F24 | K4: at least nine of the twelve pairs change by under one point and the block (7, 15) pair does not, so `gateG2.verdict` reads `domain-change-above-one-point`, neither a pass nor a stop | 65% | WP1b | **Hit**: 10 of 12 pairs; block pair -1.32 points; verdict as forecast |
 | F25 | In unit tests on a pit and on grooves one and two layers thick no boundary pixel has negative exchange and none removes vapor without credit | 97% | WP1b unit tests | **Hit**: the identity tests on all four bodies and the per-body fill checks pass in the exact full suites at `c47bf12` and `c3f2512` |
-| F26 | K5, if it runs under that policy at `alphaHK` 0.1 on a ball that stays compact, meets its registered check, time to size within 10% | 65% | K5 under WP3 | open |
+| F26 | K5, if it runs under that policy at `alphaHK` 0.1 on a ball that stays compact, meets its registered check, time to size within 10% | 65% | K5 under WP3 | **Hit**, 2026-12-06: `k5-v7` stops at `target`, mean boundary area 0.916, e +0.0317 ([K5 results](../../evidence/phase10-known-answer-growth-v1/README.md)) |
 | F27 | The two held-out kinetic spheres, `v1h-20-a0p01` and `v1h-40-a0p01`, are each within 0.5% of their reference | 70% | WP4 | **Hit**, 2026-12-01: +0.1489% and +0.0895%. Under item 3 as first registered both rows end in the named failure, so it misses by the convergence clause added that day; without the clause both are inside (Plan changes) |
 | F28 | In `v1g-16-a0p1` and `v1g-16-a0p01` the event-averaged uptake over the completed-volume sphere's is 0.99 to 1.01 | 70% | WP4 | **Hit**: 1.000039 and 1.002396. Under item 3 as first registered both rows stop at their first solve and it misses |
 | F29 | The 46 V1–V3 rows take under one core-hour together and none over ten minutes | 90% | WP4 | **Hit**: 148.3 s in all, longest 62.3 s |
@@ -182,15 +182,15 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F66 | None of those four reads "conductance term dominates" | 70% | WP7, G6 | **Hit**, 4 of 4: all read "vapor term dominates"; every open cell on both sides is rough, so W is zero to rounding, not negative as the basis expected |
 | F67 | h1-prism-only and h1-both read the same at each stage, tip 16 and tip 18 | 85% | WP7, G6 | **Hit**, 2 of 2: "vapor term dominates" at both tips |
 | F68 | h3-neither reads "not available" or "no lagging ring" at tip 18 | 90% | WP7 | **Hit**: "no lagging ring" at e53, gap 0, 1.212 s after entry |
-| F69 | Both K5 arms stop at `target` ([K5 protocol](#k5-protocol-growing-ball-registered-2026-12-06-before-any-k5-code), item 4) | 80% | K5 | open |
-| F70 | `k5-v7`'s time-to-size error e lies from -0.02 to +0.07 | 65% | K5 | open |
-| F71 | `k5-v6`'s e is above +0.10, outside the check | 95% | K5 | open |
-| F72 | `k5-v6`'s e lies from +0.25 to +0.45 | 70% | K5 | open |
-| F73 | Both arms' time-weighted mean boundary area over the sphere is at most 1.2 (item 5) | 70% | K5 | open |
-| F74 | Both arms reach `target` at half extent 40, each under the 24-hour cap | 70% | K5 | open |
-| F75 | In both arms the attached set is exactly D6h-invariant at every shape readout | 90% | K5 | open |
-| F76 | In both K5 arms every row's ledger residual is within its first-order rounding bound (K5 entry of Plan changes, ledger reading) | 95% | K5 | open |
-| F77 | At least one K5 arm's largest ledger residual exceeds item 5's registered 1e-9 sites | 90% | K5 | open |
+| F69 | Both K5 arms stop at `target` ([K5 protocol](#k5-protocol-growing-ball-registered-2026-12-06-before-any-k5-code), item 4) | 80% | K5 | **Miss**: `k5-v6` stops at `domain-contact` at R_m 17.607 |
+| F70 | `k5-v7`'s time-to-size error e lies from -0.02 to +0.07 | 65% | K5 | **Hit**: +0.0317 |
+| F71 | `k5-v6`'s e is above +0.10, outside the check | 95% | K5 | **Not tested**: `k5-v6` has no e |
+| F72 | `k5-v6`'s e lies from +0.25 to +0.45 | 70% | K5 | **Not tested**: `k5-v6` has no e; its history e at R_m 9 to 15, +0.377 to +0.430, is not the marked quantity |
+| F73 | Both arms' time-weighted mean boundary area over the sphere is at most 1.2 (item 5) | 70% | K5 | **Hit**: 0.916 and 0.972 |
+| F74 | Both arms reach `target` at half extent 40, each under the 24-hour cap | 70% | K5 | **Miss**: `k5-v6` stops at `domain-contact`; run wall times 5,041.6 s and 4,422.8 s |
+| F75 | In both arms the attached set is exactly D6h-invariant at every shape readout | 90% | K5 | **Hit** |
+| F76 | In both K5 arms every row's ledger residual is within its first-order rounding bound (K5 entry of Plan changes, ledger reading) | 95% | K5 | **Hit**: at most 1.10% and 1.06% of the bound |
+| F77 | At least one K5 arm's largest ledger residual exceeds item 5's registered 1e-9 sites | 90% | K5 | **Hit**: 1.46e-8 and 4.87e-9 sites |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -488,18 +488,25 @@ largest ratio of cell size to kinetic length that converges.
       registered. Both totals change by under one point in 6 of 12 pairs. With each row's own
       cavity term removed, the transport error changes by at most 0.19 points, which is consistent
       with a fixed offset reading larger in a smaller cavity.
-- [ ] K5, after decision 0065's test (i) passes and its test (iii) matches (the c00625 row in
+- [x] K5, after decision 0065's test (i) passes and its test (iii) matches (the c00625 row in
       its matched run's order, apart from ties, or K5 waits for the maker): a ball growing from 6 to
       18 cells at constant `alphaHK`. Check: time to size within 10% of the radius history
       integrated from the sphere reference's growth velocity, with shape drift reported. The
       maker answered on 2026-12-06, "Yes, run K5"; it is registered in the
       [K5 protocol](#k5-protocol-growing-ball-registered-2026-12-06-before-any-k5-code).
-- [ ] Commit the error table and one results page (K1–K4 by Dec 11; K5 with the G4 table on
+      Run 2026-12-06 at `935a385`, following an unmatched (iii). `k5-v7`, under the balance
+      policy, meets the check: e = +0.0317. Its matched v6 control stopped at the 65% contact
+      guard at R_m 17.607 cells, before the stop radius, so its check is unmet, and by item 4 K5
+      goes to the maker (Open questions;
+      [K5 results](../../evidence/phase10-known-answer-growth-v1/README.md)).
+- [x] Commit the error table and one results page (K1–K4 by Dec 11; K5 with the G4 table on
       Dec 24). Check: page committed and pinned in `evidence/MANIFEST.json`. The K1–K4 table,
       rows, review and [results page](../../evidence/phase10-known-answer-v1/README.md) were committed on 2026-11-30;
       this box closes with K5. G4 was read early, on 2026-12-01, without K5, whose trigger is read
       at G3 (Plan changes). G3, read the same day, finds test (iii) unmatched on c00625, so K5
-      waits for the maker (Open questions).
+      waits for the maker (Open questions). K5's table, records, review, recomputation and
+      [results page](../../evidence/phase10-known-answer-growth-v1/README.md) were committed and
+      pinned on 2026-12-06 in their own folder (K5 protocol, item 0), which closes this box.
 
 #### WP1 protocol (registered 2026-11-30, before any harness code or solve)
 
@@ -4859,8 +4866,44 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     through `Invoke-CimMethod -ClassName Win32_Process -MethodName Create`, outside the desktop
     app's process tree, so restarting the app does not end a run; a host restart still does, and
     the arm then restarts from its start with the next attempt.
-  - *Next.* The launch from the commit that records this entry, the exact suite at that commit,
-    then `k5-table`, the non-author recomputation and the page.
+  - *Runs (2026-12-06).* Both arms were launched together at 17:08:24Z from `935a385`, with a
+    clean tree, by the launcher through WMI: one Node process each, PID 27240 for `k5-v7` and 2620
+    for `k5-v6`. The exact `npm.cmd test` ran beside them at the same commit and passed: 287 files,
+    3,871 tests passed and 23 skipped, 1,641.9 s, exit 0 at 17:36:32Z.
+    - `k5-v6` stopped at 18:22:07Z by `domain-contact` (exit 3), after 1,211 updates, at R_m
+      17.607 cells and 82.409 s. Its attached sites reached an axial offset of 26 cells, a span of
+      53 against the guard's 52.65.
+    - `k5-v7` stopped at 18:32:26Z at `target` (exit 0), after 1,256 updates.
+    - Neither arm restarted, both stderr logs are empty, and both records carry `cleanTree: true`.
+  - *Results.* `k5-table` read both records:
+    - `k5-v7` meets the check: t_K5 61.658 s against t_ref 59.761 s, e = +0.0317.
+    - `k5-v6` has no t_K5, so its check is unmet. The registered v7 − v6 difference at the stop
+      therefore does not exist.
+    - The history e at R_m 9, 12 and 15 is +0.040, +0.045 and +0.041 for v7, and +0.377, +0.415 and
+      +0.430 for v6, all read before the contact.
+    - Compactness means: 0.916 for v7 and 0.972 for v6.
+    - Ledger residuals reach 1.46e-8 and 4.87e-9 sites. Both are outside the registered 1e-9 and
+      within 1.10% and 1.06% of their rounding bounds.
+    - Forecasts: F26, F70, F73, F75, F76 and F77 hit; F69 and F74 miss; F71 and F72 are not tested.
+  - *Non-author recomputation (item 9), 2026-12-06.* Workflow `wf_b073809d-69b` ran two agents,
+    each in a fresh context that wrote no K5 code.
+    - The first, on Sonnet 5.5, recomputed from the records' rows with its own script before
+      reading the table: e, the history, the compactness means, the ledger, the stops and the
+      forecast marks. All 72 compared fields agree, the largest relative difference being 1.1e-14.
+    - The second, on Opus 5.5 (the author's model), checked provenance and ran 27 checks:
+      - no file under `core/` or `solver-cpu/src/` changed between `dcc646e` and `935a385`;
+      - the costing records' rows equal the first 40 and 43 run rows in every column but wall time;
+      - the receipts, exit codes, logs and the table's input digests agree with the records;
+      - the axial span alone exceeds the guard's limit.
+    - All 27 checks pass, and each of the second agent's 11 executed negative controls fails as it
+      should.
+    - Results are in the evidence folder's `verification.json`. It is a check, not a second review.
+  - *Page and evidence.* [K5 results](../../evidence/phase10-known-answer-growth-v1/README.md), with
+    the records, table, costing, receipts and logs, the review and the recomputation, pinned in
+    `evidence/MANIFEST.json`. `k5-table` run on the folder's `records/` reproduces its
+    `table.json`, apart from the `command` field.
+  - *Next.* The exact suite at the commit that records these results, and the maker's answer on
+    K5 (Open questions).
 
 ## Open questions
 
@@ -4934,6 +4977,17 @@ For the maker:
   ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md)). **Answered 2026-12-06 with
   "Yes, run K5":** K5 runs under event stepping, labelled as following an unmatched (iii)
   ([K5 protocol](#k5-protocol-growing-ball-registered-2026-12-06-before-any-k5-code)).
+- K5's result (2026-12-06): `k5-v7` meets its check, e = +0.0317. Its matched v6 control stopped at
+  the 65% contact guard at R_m 17.607 cells, short of the stop radius of 17.991, so by item 4 K5
+  comes to you with the record ([K5 results](../../evidence/phase10-known-answer-growth-v1/README.md)).
+  Accept K5 as read, or register a matched pair in a larger domain so that the v6 control reaches
+  the stop? The agent recommends accepting it as read:
+  - The v6 arm is the control. Its history, read before the contact, already gives the comparison
+    at R_m 9, 12 and 15: v7 − v6 is −0.337, −0.370 and −0.388.
+  - A larger domain needs a new walked cavity and both arms again, because the arms must match.
+  - A rerun cannot change `k5-v7`'s check or F26.
+
+  Nothing else waits on the answer.
 - WP8 (G3, 2026-12-01): the ratio, 6.464, lies from 3 to 10 and G2 has not passed, so WP8 stays
   closed unless you open it. The agent recommends leaving it closed: January's one question runs
   in `solver-axi`, and WP8's warm pair needs decision 0059's width option, which the balance

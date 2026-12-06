@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 3304,
- "totalBytes": 366370697,
+ "fileCount": 3332,
+ "totalBytes": 367525861,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -13221,6 +13221,118 @@
   "phase10-lead2-saved-field/logs/run-line10.sh": {
    "bytes": 1986,
    "sha256": "2ef2b7b2c405b61b21fbc467bf191868ee2868a7fe2f4a24137598f232322b33"
+  },
+  "phase10-known-answer-growth-v1/README.md": {
+   "bytes": 15668,
+   "sha256": "f83ad304762c0411e3c3e15df989c6b43ac388e6e63b404802df17ef6431d10d"
+  },
+  "phase10-known-answer-growth-v1/costing/k5-v6.cost.json": {
+   "bytes": 9809,
+   "sha256": "016d8ed92d4bb4871b59bf12755d52d8e9eddf7e5d5d462bf3eefd1dc4c25c3e"
+  },
+  "phase10-known-answer-growth-v1/costing/k5-v7.cost.json": {
+   "bytes": 9287,
+   "sha256": "c514dca0229fbf2864b4020dd77c15ba1e1601be32c3635565eac63f56c1bde8"
+  },
+  "phase10-known-answer-growth-v1/costing/logs/k5-v6.exit.txt": {
+   "bytes": 7,
+   "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320"
+  },
+  "phase10-known-answer-growth-v1/costing/logs/k5-v6.stderr.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-known-answer-growth-v1/costing/logs/k5-v6.stdout.log": {
+   "bytes": 6782,
+   "sha256": "13c7b165625ed48cea543a80e339c6dfd65bf550cbe298ab67e5fd2b7dffc8f2"
+  },
+  "phase10-known-answer-growth-v1/costing/logs/k5-v7.exit.txt": {
+   "bytes": 7,
+   "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320"
+  },
+  "phase10-known-answer-growth-v1/costing/logs/k5-v7.stderr.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-known-answer-growth-v1/costing/logs/k5-v7.stdout.log": {
+   "bytes": 6388,
+   "sha256": "172260e9ca97749ca564be9d580b41806bfaa1d585fc09214b3751c3f4fde8c7"
+  },
+  "phase10-known-answer-growth-v1/costing/logs/launched-at.txt": {
+   "bytes": 62,
+   "sha256": "3058d596e5f35c2db8d92368f0850b67585e9d20e7426ee7480ec2478e98616f"
+  },
+  "phase10-known-answer-growth-v1/logs/k5-v6-attempt1-exit.json": {
+   "bytes": 559,
+   "sha256": "e9da81e7ec8f6d110160cc3d1836ba57f24a47a5046896040c0b86d3821703c4"
+  },
+  "phase10-known-answer-growth-v1/logs/k5-v6-attempt1-invocation.json": {
+   "bytes": 1368,
+   "sha256": "f7b98a55ccd1e471e9a81d3fede2d568372460c14bdcf7bbaff0d1b5b0bd2a12"
+  },
+  "phase10-known-answer-growth-v1/logs/k5-v6-attempt1.stderr.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-known-answer-growth-v1/logs/k5-v6-attempt1.stdout.log": {
+   "bytes": 189328,
+   "sha256": "5190aab375f8192d552335425802965c21cfb39404f327bf7bfc1c4124647c37"
+  },
+  "phase10-known-answer-growth-v1/logs/k5-v7-attempt1-exit.json": {
+   "bytes": 559,
+   "sha256": "c7eea6c23fd5fc5e85da3ca36677804ffe05ebbc3883ebba31b4908a049966c4"
+  },
+  "phase10-known-answer-growth-v1/logs/k5-v7-attempt1-invocation.json": {
+   "bytes": 1369,
+   "sha256": "618d11d45e9fda3f8b819aca663058c9db8b346a376fd7131cf0267b9c17af23"
+  },
+  "phase10-known-answer-growth-v1/logs/k5-v7-attempt1.stderr.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-known-answer-growth-v1/logs/k5-v7-attempt1.stdout.log": {
+   "bytes": 197188,
+   "sha256": "014fa18eda431e1d84fa51984a9a59a357eb87065aa3c36a4f8ec1cfa85628ab"
+  },
+  "phase10-known-answer-growth-v1/npm-test-935a385.log": {
+   "bytes": 191540,
+   "sha256": "d8125f3da9d3d5f5a2dcedf1582ace5ae74b1f0e0ce39034f3dd50732dd01e99"
+  },
+  "phase10-known-answer-growth-v1/recomputation/check-provenance.mjs": {
+   "bytes": 29320,
+   "sha256": "05cb010c4c20dd2754cac10674cb928452fba11ce6c11afb63ad2db9ee476513"
+  },
+  "phase10-known-answer-growth-v1/recomputation/compare.mjs": {
+   "bytes": 2299,
+   "sha256": "7dfe26d2a050e6ca7bd9dfd99432150432898c7621b4bda6f5d72e2633f63914"
+  },
+  "phase10-known-answer-growth-v1/recomputation/orbit-check.mjs": {
+   "bytes": 3280,
+   "sha256": "08f335db17b55108f22e1e4ac803e5894c87f35054acd9c8931685f7313234ba"
+  },
+  "phase10-known-answer-growth-v1/recomputation/recompute.mjs": {
+   "bytes": 6277,
+   "sha256": "517087b194c690c7aaa66b227fdf82791c3240575e0effdd34e38ab181c04405"
+  },
+  "phase10-known-answer-growth-v1/records/k5-v6.json": {
+   "bytes": 205747,
+   "sha256": "990444634015624b61cfffd48aeb879e01d6d8790b6f4f30ec85115ca94fdcac"
+  },
+  "phase10-known-answer-growth-v1/records/k5-v7.json": {
+   "bytes": 213969,
+   "sha256": "2e4e1e88da1e2aba73a76d46d195665dc7ad6456287262087a9594e0bc3875f7"
+  },
+  "phase10-known-answer-growth-v1/review.md": {
+   "bytes": 13210,
+   "sha256": "2c4c858f945c682fd6e68f6172e02eafac42989db4b487455076600058cf8d87"
+  },
+  "phase10-known-answer-growth-v1/table.json": {
+   "bytes": 6306,
+   "sha256": "716c0a1a535a42ae8d4f4454224ccd6d77e44ec41e75cede483e53bc1b24a312"
+  },
+  "phase10-known-answer-growth-v1/verification.json": {
+   "bytes": 44835,
+   "sha256": "d2309d7944f55672439af04f8b441e1a3cf3d42f4bb542703d646db40beecdd3"
   }
  }
 }

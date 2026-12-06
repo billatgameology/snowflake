@@ -1,0 +1,1128 @@
+{
+ "schema": "phase10-known-answer-growth-verification-v1",
+ "scope": "K5 protocol item 9's non-author recomputation from the two run records (Rule 9), a provenance and determinism check of the runs, the author's regeneration of the table from this folder's records, and the exact full repository check at the launch commit. A check, not a second review, and not a scientific gate result.",
+ "workflow": {
+  "id": "wf_b073809d-69b",
+  "agents": 2,
+  "date": "2026-12-06"
+ },
+ "recomputation": {
+  "agent": "recompute:independent",
+  "model": "claude-sonnet-5-5",
+  "context": "a fresh context that wrote no K5 code and shared only the repository files and its brief with the author; it wrote its recomputation before reading table.json",
+  "independenceStatement": "Files read: the K5 protocol, forecast table, marking-rules paragraph and ledger-reading bullet in docs/plans/phase10-two-month-program-nov30.md; the two run records k5-v7.json and k5-v6.json; the reference row evidence/phase10-known-answer-v1/rows/k1-ball12-a0p1.reference.json; core/src/index.ts, imported only for kineticLength and vKin; and, after recomputed.json was written, out/phase10-known-answer-growth/table.json. I did not open growth.ts, growth-reference.ts, main.ts, known-answer-growth.test.ts or anything in the author's scratchpad k5 area outside my own recompute-a directory. I wrote no files inside the repository.",
+  "arms": [
+   {
+    "arm": "k5-v7",
+    "stopReason": "target",
+    "rowsReachStopMass": true,
+    "firstReachingRowIsLast": true,
+    "tK5Seconds": 61.658251682009855,
+    "tRefSeconds": 59.76098673511507,
+    "e": 0.03174755054337086,
+    "checkMet": true,
+    "history": [
+     {
+      "radiusCells": 9,
+      "seconds": 13.094518105680985,
+      "referenceSeconds": 12.587694975353305,
+      "e": 0.04026337874567498
+     },
+     {
+      "radiusCells": 12,
+      "seconds": 28.28492793371069,
+      "referenceSeconds": 27.054412518084693,
+      "e": 0.04548298414550489
+     },
+     {
+      "radiusCells": 15,
+      "seconds": 44.75370415090502,
+      "referenceSeconds": 42.97933599478264,
+      "e": 0.041284215194431484
+     }
+    ],
+    "compactnessMean": 0.9159541966087134,
+    "ledgerLargestResidual": 1.4639226719737053e-8,
+    "ledgerLargestOverRoundingBound": 0.011024679692871946,
+    "timeConsistent": true,
+    "batchesD6h": true,
+    "readoutsD6h": true,
+    "updates": 1256,
+    "steps": 1044,
+    "topologyUpdates": 212,
+    "holeFills": 4572,
+    "sweeps": 391664
+   },
+   {
+    "arm": "k5-v6",
+    "stopReason": "domain-contact",
+    "rowsReachStopMass": false,
+    "firstReachingRowIsLast": false,
+    "tK5Seconds": null,
+    "tRefSeconds": 59.76098673511507,
+    "e": null,
+    "checkMet": false,
+    "history": [
+     {
+      "radiusCells": 9,
+      "seconds": 17.338428325580974,
+      "referenceSeconds": 12.587694975353305,
+      "e": 0.37741090481852324
+     },
+     {
+      "radiusCells": 12,
+      "seconds": 38.28187198849148,
+      "referenceSeconds": 27.054412518084693,
+      "e": 0.4149955007487862
+     },
+     {
+      "radiusCells": 15,
+      "seconds": 61.450644803125115,
+      "referenceSeconds": 42.97933599478264,
+      "e": 0.4297718515377891
+     }
+    ],
+    "compactnessMean": 0.97217576518514,
+    "ledgerLargestResidual": 4.867615643888712e-9,
+    "ledgerLargestOverRoundingBound": 0.010572218047066912,
+    "timeConsistent": true,
+    "batchesD6h": true,
+    "readoutsD6h": true,
+    "updates": 1211,
+    "steps": 986,
+    "topologyUpdates": 225,
+    "holeFills": 3990,
+    "sweeps": 328031
+   }
+  ],
+  "forecasts": [
+   {
+    "id": "F26",
+    "outcome": "hit",
+    "reason": "k5-v7 stop target, mean 0.9159541966087134 <= 1.2, |e| 0.03174755054337086 <= 0.10"
+   },
+   {
+    "id": "F69",
+    "outcome": "miss",
+    "reason": "k5-v7 stops at target but k5-v6 stops at domain-contact (1211 rows, mass never reaches 28165)"
+   },
+   {
+    "id": "F70",
+    "outcome": "hit",
+    "reason": "k5-v7 e 0.03174755054337086 lies in [-0.02, +0.07]"
+   },
+   {
+    "id": "F71",
+    "outcome": "not tested",
+    "reason": "k5-v6 does not stop at target, so e is undefined"
+   },
+   {
+    "id": "F72",
+    "outcome": "not tested",
+    "reason": "k5-v6 does not stop at target, so e is undefined"
+   },
+   {
+    "id": "F73",
+    "outcome": "hit",
+    "reason": "means 0.9159541966087134 (v7) and 0.97217576518514 (v6) are both <= 1.2; v6 read over all rows to its domain-contact stop"
+   },
+   {
+    "id": "F74",
+    "outcome": "miss",
+    "reason": "half extent 40 and wall 5041.582 / 4422.758 s are under 86400, but k5-v6 did not reach target"
+   },
+   {
+    "id": "F75",
+    "outcome": "hit",
+    "reason": "every readout d6hInvariant true in both arms (also every row batchD6h true)"
+   },
+   {
+    "id": "F76",
+    "outcome": "hit",
+    "reason": "largest residual over rounding bound 0.011024679692871946 (v7) and 0.010572218047066912 (v6), both <= 1"
+   },
+   {
+    "id": "F77",
+    "outcome": "hit",
+    "reason": "largest residuals 1.4639226719737053e-8 (v7) and 4.867615643888712e-9 (v6) both exceed 1e-9"
+   }
+  ],
+  "comparison": {
+   "rule": "strings, booleans and integers exactly; other numbers within 1e-12 relative",
+   "fields": 72,
+   "agree": 72,
+   "largestRelativeDifference": 1.1029606150421886e-14,
+   "rows": [
+    {
+     "field": "k5-v7.stop",
+     "recomputed": "target",
+     "table": "target",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v7.timeToSizeSeconds",
+     "recomputed": "61.658251682009855",
+     "table": "61.658251682009855",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.referenceSeconds",
+     "recomputed": "59.76098673511507",
+     "table": "59.76098673511509",
+     "agree": true,
+     "relativeDifference": 3.5669227095070244e-16
+    },
+    {
+     "field": "k5-v7.error",
+     "recomputed": "0.03174755054337086",
+     "table": "0.03174755054337064",
+     "agree": true,
+     "relativeDifference": 6.994070444007718e-15
+    },
+    {
+     "field": "k5-v7.checkMet",
+     "recomputed": "true",
+     "table": "true",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v7.reachedTarget",
+     "recomputed": "true",
+     "table": "true",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v7.history9.radius",
+     "recomputed": "9",
+     "table": "9",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.history9.seconds",
+     "recomputed": "13.094518105680985",
+     "table": "13.094518105680985",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.history9.referenceSeconds",
+     "recomputed": "12.587694975353305",
+     "table": "12.58769497535331",
+     "agree": true,
+     "relativeDifference": 4.2335554910053542e-16
+    },
+    {
+     "field": "k5-v7.history9.error",
+     "recomputed": "0.04026337874567498",
+     "table": "0.04026337874567454",
+     "agree": true,
+     "relativeDifference": 1.1029606150421886e-14
+    },
+    {
+     "field": "k5-v7.history12.radius",
+     "recomputed": "12",
+     "table": "12",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.history12.seconds",
+     "recomputed": "28.28492793371069",
+     "table": "28.28492793371069",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.history12.referenceSeconds",
+     "recomputed": "27.054412518084693",
+     "table": "27.05441251808469",
+     "agree": true,
+     "relativeDifference": 1.3131734708434962e-16
+    },
+    {
+     "field": "k5-v7.history12.error",
+     "recomputed": "0.04548298414550489",
+     "table": "0.04548298414550511",
+     "agree": true,
+     "relativeDifference": 4.881926924906378e-15
+    },
+    {
+     "field": "k5-v7.history15.radius",
+     "recomputed": "15",
+     "table": "15",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.history15.seconds",
+     "recomputed": "44.75370415090502",
+     "table": "44.75370415090502",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.history15.referenceSeconds",
+     "recomputed": "42.97933599478264",
+     "table": "42.97933599478263",
+     "agree": true,
+     "relativeDifference": 1.6532194351405398e-16
+    },
+    {
+     "field": "k5-v7.history15.error",
+     "recomputed": "0.041284215194431484",
+     "table": "0.041284215194431706",
+     "agree": true,
+     "relativeDifference": 5.378438317872639e-15
+    },
+    {
+     "field": "k5-v7.startRadiusCells",
+     "recomputed": "5.965829289575954",
+     "table": "5.965829289575953",
+     "agree": true,
+     "relativeDifference": 1.4887761224613522e-16
+    },
+    {
+     "field": "k5-v7.stopRadiusCells",
+     "recomputed": "17.99080484811349",
+     "table": "17.99080484811349",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.compactnessMean",
+     "recomputed": "0.9159541966087134",
+     "table": "0.9159541966087134",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.ledgerLargestResidual",
+     "recomputed": "1.4639226719737053e-8",
+     "table": "1.4639226719737053e-8",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.ledgerLargestOverRoundingBound",
+     "recomputed": "0.011024679692871946",
+     "table": "0.011024679692871946",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.timeConsistent",
+     "recomputed": "true",
+     "table": "true",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v7.batchesD6h",
+     "recomputed": "true",
+     "table": "true",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v7.readoutsD6h",
+     "recomputed": "true",
+     "table": "true",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v7.updates",
+     "recomputed": "1256",
+     "table": "1256",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.steps",
+     "recomputed": "1044",
+     "table": "1044",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.topologyUpdates",
+     "recomputed": "212",
+     "table": "212",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.holeFills",
+     "recomputed": "4572",
+     "table": "4572",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v7.sweeps",
+     "recomputed": "391664",
+     "table": "391664",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.stop",
+     "recomputed": "domain-contact",
+     "table": "domain-contact",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v6.timeToSizeSeconds",
+     "recomputed": "null",
+     "table": "null",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v6.referenceSeconds",
+     "recomputed": "59.76098673511507",
+     "table": "59.76098673511509",
+     "agree": true,
+     "relativeDifference": 3.5669227095070244e-16
+    },
+    {
+     "field": "k5-v6.error",
+     "recomputed": "null",
+     "table": "null",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v6.checkMet",
+     "recomputed": "false",
+     "table": "false",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v6.reachedTarget",
+     "recomputed": "false",
+     "table": "false",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v6.history9.radius",
+     "recomputed": "9",
+     "table": "9",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.history9.seconds",
+     "recomputed": "17.338428325580974",
+     "table": "17.338428325580974",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.history9.referenceSeconds",
+     "recomputed": "12.587694975353305",
+     "table": "12.58769497535331",
+     "agree": true,
+     "relativeDifference": 4.2335554910053542e-16
+    },
+    {
+     "field": "k5-v6.history9.error",
+     "recomputed": "0.37741090481852324",
+     "table": "0.3774109048185226",
+     "agree": true,
+     "relativeDifference": 1.7650094532785219e-15
+    },
+    {
+     "field": "k5-v6.history12.radius",
+     "recomputed": "12",
+     "table": "12",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.history12.seconds",
+     "recomputed": "38.28187198849148",
+     "table": "38.28187198849148",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.history12.referenceSeconds",
+     "recomputed": "27.054412518084693",
+     "table": "27.05441251808469",
+     "agree": true,
+     "relativeDifference": 1.3131734708434962e-16
+    },
+    {
+     "field": "k5-v6.history12.error",
+     "recomputed": "0.4149955007487862",
+     "table": "0.41499550074878644",
+     "agree": true,
+     "relativeDifference": 5.350530415977784e-16
+    },
+    {
+     "field": "k5-v6.history15.radius",
+     "recomputed": "15",
+     "table": "15",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.history15.seconds",
+     "recomputed": "61.450644803125115",
+     "table": "61.450644803125115",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.history15.referenceSeconds",
+     "recomputed": "42.97933599478264",
+     "table": "42.97933599478263",
+     "agree": true,
+     "relativeDifference": 1.6532194351405398e-16
+    },
+    {
+     "field": "k5-v6.history15.error",
+     "recomputed": "0.4297718515377891",
+     "table": "0.4297718515377893",
+     "agree": true,
+     "relativeDifference": 5.166569288577691e-16
+    },
+    {
+     "field": "k5-v6.startRadiusCells",
+     "recomputed": "5.965829289575954",
+     "table": "5.965829289575953",
+     "agree": true,
+     "relativeDifference": 1.4887761224613522e-16
+    },
+    {
+     "field": "k5-v6.stopRadiusCells",
+     "recomputed": "17.99080484811349",
+     "table": "17.99080484811349",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.compactnessMean",
+     "recomputed": "0.97217576518514",
+     "table": "0.9721757651851402",
+     "agree": true,
+     "relativeDifference": 1.1419982521511701e-16
+    },
+    {
+     "field": "k5-v6.ledgerLargestResidual",
+     "recomputed": "4.867615643888712e-9",
+     "table": "4.867615643888712e-9",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.ledgerLargestOverRoundingBound",
+     "recomputed": "0.010572218047066912",
+     "table": "0.010572218047066912",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.timeConsistent",
+     "recomputed": "true",
+     "table": "true",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v6.batchesD6h",
+     "recomputed": "true",
+     "table": "true",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v6.readoutsD6h",
+     "recomputed": "true",
+     "table": "true",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "k5-v6.updates",
+     "recomputed": "1211",
+     "table": "1211",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.steps",
+     "recomputed": "986",
+     "table": "986",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.topologyUpdates",
+     "recomputed": "225",
+     "table": "225",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.holeFills",
+     "recomputed": "3990",
+     "table": "3990",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "k5-v6.sweeps",
+     "recomputed": "328031",
+     "table": "328031",
+     "agree": true,
+     "relativeDifference": 0
+    },
+    {
+     "field": "forecast F26",
+     "recomputed": "hit",
+     "table": "hit",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "forecast F69",
+     "recomputed": "miss",
+     "table": "miss",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "forecast F70",
+     "recomputed": "hit",
+     "table": "hit",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "forecast F71",
+     "recomputed": "not tested",
+     "table": "not tested",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "forecast F72",
+     "recomputed": "not tested",
+     "table": "not tested",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "forecast F73",
+     "recomputed": "hit",
+     "table": "hit",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "forecast F74",
+     "recomputed": "miss",
+     "table": "miss",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "forecast F75",
+     "recomputed": "hit",
+     "table": "hit",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "forecast F76",
+     "recomputed": "hit",
+     "table": "hit",
+     "agree": true,
+     "relativeDifference": null
+    },
+    {
+     "field": "forecast F77",
+     "recomputed": "hit",
+     "table": "hit",
+     "agree": true,
+     "relativeDifference": null
+    }
+   ]
+  },
+  "discrepancies": [],
+  "notChecked": [
+   "The shape readouts' compactness, distance and D6h values were not recomputed, because the records carry no site coordinates. I only checked each readout's d6hInvariant flag.",
+   "I did not check that the rows are physically correct or reproduce the solver run, only the scoring arithmetic on the published rows.",
+   "I did not check the input file hashes in the table's inputs block.",
+   "I did not check the table's wallSeconds field or its largestStepClipping field.",
+   "I did not check the table's compact or ledgerWithinTolerance/ledgerWithinRoundingBound booleans. The ledgerWithinTolerance flag follows from my residuals exceeding 1e-9 in both arms.",
+   "I did not check the table's errorDifferenceV7LessV6, which is null because v6 has no e.",
+   "I did not check the table's v6Note, comparison, or modes text.",
+   "I did not derive the closed-form t_ref independently from physics. I used the protocol's formula, with radii in metres via dx, and its units check out. It reproduces the registered 59.76098673511509 s to a relative 3.6e-16.",
+   "My R_0 is 5.965829289575954, one float64 unit in the last place above the registered 5.965829289575953, and my t_ref and e differ from the table by up to 1.1e-14 relative in e. This is rounding from a different order of arithmetic, not a disagreement.",
+   "For F74 I read wallSeconds from run.wallSeconds and the extent from domain.extent, as the brief says. The 1e-12 tolerance covers e, whose relative difference reaches about 1.1e-14 because of cancellation in t/t_ref - 1."
+  ]
+ },
+ "provenance": {
+  "agent": "check:provenance",
+  "model": "claude-opus-5-5",
+  "context": "a fresh context that wrote no K5 code and shared only the repository files and its brief with the author; the author's model",
+  "checks": [
+   {
+    "name": "1a. Determinism across commits: core/ and solver-cpu/src/ unchanged between dcc646e and 935a385",
+    "passed": true,
+    "evidence": "In the worktree, `git diff --name-only dcc646e 935a385 -- core solver-cpu/src` printed nothing. The tree ids are identical at both commits: core 854c5b6a152eca62c688e89aa62b23688a230184 and solver-cpu/src f6b93d7fe26f527e9ab36bb85883c5161dda8e8b. Only 6 files changed: docs/PROGRESS.md, the plan, scripts/start-k5-growth-dec06.ps1, solver-cpu/test/known-answer-growth.test.ts, verification/known-answer/growth.ts and main.ts. I read the growth.ts diff. The row block of runGrowth is now inside a try/catch, contactAtStop is read after the loop, and the scoring and table code changed. The order of solver calls that makes each row is unchanged. The main.ts diff changes log text only. shapes.ts, static-solve.ts and growth-reference.ts are unchanged."
+   },
+   {
+    "name": "1b. Determinism: k5-v7 costing rows (dcc646e) === first 40 run rows (935a385)",
+    "passed": true,
+    "evidence": "I compared 520 values (40 rows x 13 columns, all except wallMilliseconds) with ===. None differ. wallMilliseconds differs in all 40 rows, so the two records come from independent processes. The start blocks are identical: {\"tick\":0,\"simTimeSeconds\":0,\"attachedSites\":1027,\"mass\":1027,\"boundaryCells\":512}. The start readouts are identical field by field. The costing's zeroTimeTopologyUpdates (9) equals the number of topology rows in the run's first 40. The last compared row is [40,\"step\",6.9417313723509935,0.03294463142229809,1709,2158.996591023946,770,361,<wall>,1124.3695330329747,7.627057990969853,4.346219564799192e-14,0,true]."
+   },
+   {
+    "name": "1c. Determinism: k5-v6 costing rows (dcc646e) === first 43 run rows (935a385)",
+    "passed": true,
+    "evidence": "I compared 559 values (43 x 13) with ===. None differ, and wallMilliseconds differs in all 43 rows. The start blocks and start readouts are identical. The costing's zeroTimeTopologyUpdates (12) equals the topology rows in the run's first 43. The last compared row is [43,\"step\",9.104540572572674,0.012752063976079975,1787,2161.6666205819374,842,357,<wall>,1108.932846488904,25.733774093011768,8.419155130001688e-15,0,true]."
+   },
+   {
+    "name": "1d. The costing records are the bytes that existed before launch",
+    "passed": true,
+    "evidence": "The SHA-256 of cost/k5-v7.cost.json is c514dca0229fbf2864b4020dd77c15ba1e1601be32c3635565eac63f56c1bde8, and of cost/k5-v6.cost.json 016d8ed92d4bb4871b59bf12755d52d8e9eddf7e5d5d462bf3eefd1dc4c25c3e. Both start with the prefixes the plan quotes at 935a385 (`c514dca0...`, `016d8ed9...`, plan lines 4805-4806). That commit is dated 2026-12-06T09:08:10-08:00, which is 17:08:10Z, 14 s before the runs started. The costing run block has commit dcc646ec38dd05dc1d3bab4a820aa2ae116a677a, cleanTree true, and the same Node v24.13.1 and V8 13.6.233.17-node.40 as the runs. Each costing log has a header naming dcc646e, 40 or 43 update lines, and a summary of 30 groups. The HEAD reflog shows no checkout or commit after 935a385."
+   },
+   {
+    "name": "2a. Run blocks",
+    "passed": true,
+    "evidence": "Both records: run.commit 935a385c830505cb57b06ca68a954969eeefa575, cleanTree true, attempt 1, node v24.13.1, which equals .nvmrc 24.13.1. wallSeconds equals (endedAt - startedAt)/1000 exactly: k5-v7 5041.582 (17:08:24.800Z to 18:32:26.382Z), k5-v6 4422.758 (17:08:24.800Z to 18:22:07.558Z). Both are far under the 86400 s cap."
+   },
+   {
+    "name": "2b. Invocation receipts",
+    "passed": true,
+    "evidence": "Both receipts: source 935a385c830505cb57b06ca68a954969eeefa575, cleanTree true, keepAwake true, extent \"40\", attempt 1, matching arm. nodePid is 27240 (k5-v7) and 2620 (k5-v6); wrapperPid is 42204 and 38088. The command is [...node-v24.13.1-win-x64\\node.exe, ...\\verification\\known-answer\\main.ts, k5, <arm>, --out, <worktree>\\out\\phase10-known-answer-growth\\runs, --attempt, 1], and each record's run.command agrees with it. None of these 4 PIDs is running now, and no current node.exe has a k5 command line."
+   },
+   {
+    "name": "2c. Exit receipts agree with main.ts's exit rule",
+    "passed": true,
+    "evidence": "main.ts line 555 sets exit code 3 when a run's stop is not target. k5-v7 stopped at target and its exitCode is 0; k5-v6 stopped at domain-contact and its exitCode is 3. Each exit receipt's startedUtc equals its invocation receipt's. Only attempt-1 files exist and there is no wrapper-error file."
+   },
+   {
+    "name": "2d. stderr logs empty",
+    "passed": true,
+    "evidence": "k5-v7-attempt1.stderr.log and k5-v6-attempt1.stderr.log are both 0 bytes."
+   },
+   {
+    "name": "2e. Record wall seconds against the receipts' interval",
+    "passed": true,
+    "evidence": "k5-v7: the receipts run from 2026-12-06T17:08:24.3493865Z to 18:32:26.4142083Z, 5042.0648218 s. The record's 5041.582 s starts 0.4506135 s after the wrapper's start and ends 0.0322083 s before its finish. k5-v6: 17:08:24.3473864Z to 18:22:07.5937831Z, 4423.2463967 s, against the record's 4422.758 s (gaps 0.4526136 s and 0.0357831 s). File-system times are in a consistent order. Invocation receipts were created at 17:08:24.5486Z and the logs at 17:08:24.559-.560Z. Each record starts at 17:08:24.800Z. Each record file was created just after its endedAt (18:22:07.5618Z and 18:32:26.3842Z), before its exit receipt."
+   },
+   {
+    "name": "3a. k5-v7 stop: target, first reached at its last row; guard not tripped",
+    "passed": true,
+    "evidence": "The record has 1256 rows with ticks 1..1256 in order and no stalled rows. The first row reaching 28165 is index 1255 (tick 1256), the last row, with mass 28175.386260819563; the row before has 28148.063867052333. The stop is {reason \"target\", detail \"mass 28175.386260819563 reached 28165 at tick 1256\"} and contactAtStop is false. The stop readout has afterRow 1255 and equals the last row's mass, attachedSites and boundaryCells. The guard trips when a span exceeds 0.65*81 = 52.65, so an integer span trips at 53 or more. With d6hInvariant true and largestAxialOffset 24, the k-span is 2*24+1 = 49. The readout's largestInPlaneDistance is 21.071307505705477, whose square is 444 exactly. A brute-force check with the repository's lattice operators bounds the i and j spans to [45, 49]. All three spans are at most 52, which agrees with contactAtStop false. lk-solver.ts has no detach path and seeds go through attachCell, so the bounding box never shrinks: no earlier row tripped either."
+   },
+   {
+    "name": "3b. k5-v6 stop: domain-contact, no row reaches 28165, guard tripped through the k-span",
+    "passed": true,
+    "evidence": "The record has 1211 rows with ticks 1..1211 in order and no stalls. No row reaches 28165. The largest row mass is 26400.21900298301, at the last row (index 1210, tick 1211). That is 1764.780997016991 sites short, at R_m 17.606911609604747 cells against the stop radius 17.99080484811349. The stop is {reason \"domain-contact\", detail \"domain contact after tick 1211\"} and contactAtStop is true. The stop readout is the last row. With d6hInvariant true, largestAxialOffset 26 gives a k-span of 2*26+1 = 53, above 52.65, so the guard trips. The readout alone does not fix the i and j spans: largestInPlaneDistance 25 only bounds them to [51, 57]. The rows settle it. The last update added +2 attached sites with batchD6h true, and an executed census shows the only 2-site D6h orbits are on-axis pairs (0,0,+-d). So that update did not change the i or j spans. They were at most 52, odd by symmetry, so at most 51, because the previous row did not trip. The readout gives at least 51, so they were exactly 51. The pair sits at dk = +-26, and the k-span alone tripped the guard. The boundary went from 4550 to 4562; that +12 means each of the two sites added 7 new boundary neighbours, so each was a one-cell-wide tip. Could the target have been reached before contact? No: the guard was read after every row, and no row reaches 28165. Within an update the target is read before contact, and the last update reached only 26400.21900298301."
+   },
+   {
+    "name": "4. stdout logs agree with the records",
+    "passed": true,
+    "evidence": "k5-v7's log has 1258 lines: a header, 1256 update lines and a summary. k5-v6's has 1213 lines with 1211 update lines; neither has an unrecognised line. In every update line all 12 printed fields equal the row: tick, kind, t, step, m, attached, boundary, holes, sweeps, and wall via toFixed(0). Because the per-row wall times are nondeterministic, this ties each record to the process that wrote its log. The last lines are \"k5-v7: 1256 updates, 1043 groups, stopped by target, contact at stop false; 5042 s wall\" and \"k5-v6: 1211 updates, 985 groups, stopped by domain-contact, contact at stop true; 4423 s wall\". Both equal the strings built from the records. Recounting groups from the rows by R-i1 gives 1043 and 985. Each header names commit 935a385, without \"(tree not clean)\", 398601 active cells, a start of 1027 sites and cavity 39.93520486544772."
+   },
+   {
+    "name": "5. table.json inputs",
+    "passed": true,
+    "evidence": "runs/k5-v7.json is 213969 bytes with SHA-256 2e4e1e88da1e2aba73a76d46d195665dc7ad6456287262087a9594e0bc3875f7; runs/k5-v6.json is 205747 bytes with 990444634015624b61cfffd48aeb879e01d6d8790b6f4f30ec85115ca94fdcac. Both equal inputs.records[] in table.json. inputs.referenceRow names evidence/phase10-known-answer-v1/rows/k1-ball12-a0p1.reference.json with sha256 d018e161956ced1044c18b86fb1b906cb8647af14fd7b7f1b56b9d013f3815cc. The file hashes to that value, and so do both records' domain.cavity.sha256 and the evidence/MANIFEST.json entry (1238 bytes). Its worktree blob equals the HEAD blob 9fa72f928e163af2e7f84a1ddbacdb2b575cdffd. The row's id is k1-ball12-a0p1, its cavity is hexPrism with circumradius 40 and halfHeight 40, and cavityRadius.value is 39.93520486544772."
+   },
+   {
+    "name": "6. Records against protocol items 1 to 5",
+    "passed": true,
+    "evidence": "Both records match the protocol: schema phase10-known-answer-growth-v1, label \"numerics verification\", following \"following an unmatched (iii)\", purpose run. hooks are [\"testMode\",\"testAlphaOverride\",\"testExtraSeedSites\"]. conditions are {surfacePolicy balance-hv-facet-v7 or aggregate-hv-g1h1-v6, tempC -15, sigmaInfinity 0.01, dxUm 0.35, pressurePa 101325, relaxTol 1e-9, divTol 1e-7, rngSeed 1, noiseEpsilon 0, alphaHKConstant 0.1, relaxMaxSweeps 200000}. Modes are event / accelerated / throw, and cflFill is \"not-applicable\". The counts are 212/0/0 (k5-v7) and 225/0/0 (k5-v6), and the row kinds match them: {\"step\":1044,\"topology\":212} and {\"step\":986,\"topology\":225}. The domain is hexPrism, dirichlet, extent 40, 81 cells, 398601 active cells, which is (3*40^2+3*40+1)*81. The cavity is k1-ball12-a0p1 with radius 39.93520486544772. startShape is a ball of radius 6 with 1027 sites; the start is tick 0, time 0, 1027 attached, mass 1027. stopMass is 28165. The start readout has compactness 0.9914003882709798, axial 6, in-plane 6 and is D6h-invariant. Readouts R9, R12 and R15 come right after the first row whose mass reaches 3526.025964071319, 8357.987470391276 and 16324.19427810796: rows 104/344/705 in k5-v7 and 106/346/739 in k5-v6. Every recorded batchD6h and readout d6hInvariant flag is true. The most sweeps in any relaxation was 737 (k5-v7) and 730 (k5-v6), far below the 200000 cap."
+   },
+   {
+    "name": "7. Negative controls of this checker (executed in memory, unmutated run 27/27 pass)",
+    "passed": true,
+    "evidence": "Each of 11 mutations failed the check it targets. A 1-ulp change to one costing mass failed 1c-k5-v7. A changed costing start failed 1d-k5-v6. A k5-v6 row raised to 28165 failed 3-k5-v6. contactAtStop set true in k5-v7 failed 3-k5-v7. The k5-v6 axial offset set to 25 failed 3-k5-v6. A two-hook list failed 6-k5-v6. A raised wallSeconds failed 2a and 2e for k5-v7. A changed commit failed 2a-k5-v6. Exit code 0 for k5-v6 failed 2c-k5-v6. A 1-ulp change to one logged mass failed 4-k5-v7. One altered table digest failed 5. The result files are negative-control.<name>.json in the checker directory."
+   }
+  ],
+  "scriptedChecks": {
+   "passed": 27,
+   "total": 27,
+   "results": [
+    {
+     "id": "1a",
+     "name": "core/ and solver-cpu/src/ unchanged dcc646e..935a385",
+     "passed": true
+    },
+    {
+     "id": "1b",
+     "name": "files changed dcc646e..935a385 (context)",
+     "passed": true
+    },
+    {
+     "id": "1c-k5-v7",
+     "name": "k5-v7: costing rows (dcc646e) === first 40 run rows (935a385), all columns but wallMilliseconds",
+     "passed": true
+    },
+    {
+     "id": "1d-k5-v7",
+     "name": "k5-v7: start block and start readout identical in costing and run",
+     "passed": true
+    },
+    {
+     "id": "1e-k5-v7",
+     "name": "k5-v7: costing provenance and counts against the run's prefix",
+     "passed": true
+    },
+    {
+     "id": "1c-k5-v6",
+     "name": "k5-v6: costing rows (dcc646e) === first 43 run rows (935a385), all columns but wallMilliseconds",
+     "passed": true
+    },
+    {
+     "id": "1d-k5-v6",
+     "name": "k5-v6: start block and start readout identical in costing and run",
+     "passed": true
+    },
+    {
+     "id": "1e-k5-v6",
+     "name": "k5-v6: costing provenance and counts against the run's prefix",
+     "passed": true
+    },
+    {
+     "id": "2a-k5-v7",
+     "name": "k5-v7: run block",
+     "passed": true
+    },
+    {
+     "id": "2b-k5-v7",
+     "name": "k5-v7: invocation receipt",
+     "passed": true
+    },
+    {
+     "id": "2c-k5-v7",
+     "name": "k5-v7: exit receipt agrees with main.ts's exit rule",
+     "passed": true
+    },
+    {
+     "id": "2d-k5-v7",
+     "name": "k5-v7: stderr log empty",
+     "passed": true
+    },
+    {
+     "id": "2e-k5-v7",
+     "name": "k5-v7: record wall seconds inside the receipts' interval",
+     "passed": true
+    },
+    {
+     "id": "2f-k5-v7",
+     "name": "k5-v7: only attempt 1 receipts, no wrapper-error file",
+     "passed": true
+    },
+    {
+     "id": "2a-k5-v6",
+     "name": "k5-v6: run block",
+     "passed": true
+    },
+    {
+     "id": "2b-k5-v6",
+     "name": "k5-v6: invocation receipt",
+     "passed": true
+    },
+    {
+     "id": "2c-k5-v6",
+     "name": "k5-v6: exit receipt agrees with main.ts's exit rule",
+     "passed": true
+    },
+    {
+     "id": "2d-k5-v6",
+     "name": "k5-v6: stderr log empty",
+     "passed": true
+    },
+    {
+     "id": "2e-k5-v6",
+     "name": "k5-v6: record wall seconds inside the receipts' interval",
+     "passed": true
+    },
+    {
+     "id": "2f-k5-v6",
+     "name": "k5-v6: only attempt 1 receipts, no wrapper-error file",
+     "passed": true
+    },
+    {
+     "id": "3-k5-v7",
+     "name": "k5-v7: target stop, first reach at its last row, guard not tripped",
+     "passed": true
+    },
+    {
+     "id": "3-k5-v6",
+     "name": "k5-v6: domain-contact stop, no row reaches the stop mass, guard tripped by the k-span",
+     "passed": true
+    },
+    {
+     "id": "4-k5-v7",
+     "name": "k5-v7: stdout log agrees with the record",
+     "passed": true
+    },
+    {
+     "id": "4-k5-v6",
+     "name": "k5-v6: stdout log agrees with the record",
+     "passed": true
+    },
+    {
+     "id": "5",
+     "name": "table.json inputs equal the files' sizes and SHA-256",
+     "passed": true
+    },
+    {
+     "id": "6-k5-v7",
+     "name": "k5-v7: record against protocol items 1 to 5",
+     "passed": true
+    },
+    {
+     "id": "6-k5-v6",
+     "name": "k5-v6: record against protocol items 1 to 5",
+     "passed": true
+    }
+   ]
+  },
+  "negativeControls": [
+   {
+    "mutation": "commit",
+    "failedChecks": [
+     "2a-k5-v6",
+     "4-k5-v6"
+    ]
+   },
+   {
+    "mutation": "cost-row-ulp",
+    "failedChecks": [
+     "1c-k5-v7"
+    ]
+   },
+   {
+    "mutation": "cost-start",
+    "failedChecks": [
+     "1d-k5-v6"
+    ]
+   },
+   {
+    "mutation": "exit-code",
+    "failedChecks": [
+     "2c-k5-v6"
+    ]
+   },
+   {
+    "mutation": "hooks",
+    "failedChecks": [
+     "6-k5-v6"
+    ]
+   },
+   {
+    "mutation": "log-line",
+    "failedChecks": [
+     "4-k5-v7"
+    ]
+   },
+   {
+    "mutation": "table-sha",
+    "failedChecks": [
+     "5"
+    ]
+   },
+   {
+    "mutation": "v6-axial",
+    "failedChecks": [
+     "3-k5-v6"
+    ]
+   },
+   {
+    "mutation": "v6-row-reach",
+    "failedChecks": [
+     "3-k5-v6",
+     "4-k5-v6",
+     "6-k5-v6"
+    ]
+   },
+   {
+    "mutation": "v7-contact",
+    "failedChecks": [
+     "3-k5-v7",
+     "4-k5-v7"
+    ]
+   },
+   {
+    "mutation": "wall",
+    "failedChecks": [
+     "2a-k5-v7",
+     "2e-k5-v7",
+     "4-k5-v7"
+    ]
+   }
+  ],
+  "stopFacts": {
+   "k5-v7": {
+    "firstReach": 1255,
+    "largestMass": 28175.386260819563,
+    "largestMassRow": 1255,
+    "kSpan": 49,
+    "plane": {
+     "squared": 444,
+     "exact": true,
+     "leastH": 22,
+     "largestH": 24,
+     "spanLeast": 45,
+     "spanLargest": 49
+    },
+    "stopReadout": {
+     "at": "stop",
+     "afterRow": 1255,
+     "attachedSites": 26119,
+     "mass": 28175.386260819563,
+     "boundaryCells": 4106,
+     "compactness": 0.9193354369112713,
+     "largestAxialOffset": 24,
+     "largestInPlaneDistance": 21.071307505705477,
+     "boundaryDistanceOverRadius": {
+      "mean": 1.0180132279430845,
+      "least": 0.8574020381363081,
+      "largest": 1.3894279842529245
+     },
+     "d6hInvariant": true
+    }
+   },
+   "k5-v6": {
+    "firstReach": -1,
+    "largestMass": 26400.21900298301,
+    "largestMassRow": 1210,
+    "kSpan": 53,
+    "plane": {
+     "squared": 625,
+     "exact": true,
+     "leastH": 25,
+     "largestH": 28,
+     "spanLeast": 51,
+     "spanLargest": 57
+    },
+    "stopReadout": {
+     "at": "stop",
+     "afterRow": 1210,
+     "attachedSites": 24149,
+     "mass": 26400.21900298301,
+     "boundaryCells": 4562,
+     "compactness": 1.0762552079900813,
+     "largestAxialOffset": 26,
+     "largestInPlaneDistance": 25,
+     "boundaryDistanceOverRadius": {
+      "mean": 1.0378669186540093,
+      "least": 0.8191217983958355,
+      "largest": 1.5334887002710476
+     },
+     "d6hInvariant": true
+    }
+   }
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "text": "No blocker and no contradiction was found in the provenance, determinism or stop lens. All 27 scripted checks pass, and 11 executed negative controls each fail their target check. Checker provenance (Rule 10): Claude Opus 5.5 (claude-opus-5-5), in a fresh context that shared only the repository files and the brief with the author. It ran read-only against the repository, using git read commands, file hashing and node scripts; its outputs are in its own scratch directory."
+   },
+   {
+    "severity": "note",
+    "text": "k5-v6 stopped at domain-contact after tick 1211, at mass 26400.21900298301: 1764.780997016991 sites short, R_m 17.606911609604747 against 17.99080484811349. No row reaches 28165, so the target was not reached before contact. The guard tripped through the k-span alone (2*26+1 = 53, above 0.65*81 = 52.65). The last update attached one 2-site D6h orbit, the on-axis pair at dk = +-26; the i and j spans were 51. The boundary count change (+12) implies each of the two sites was a one-cell-wide tip. This is a numerics readout, not morphology evidence. Under protocol item 4, k5-v6's check is unmet and K5 goes to the maker with the record. Under the marking rules, F69 and F74 miss and F71 and F72 are not tested; table.json records exactly these. The v7-against-v6 e difference is null. Under item 2 the guard was meant to leave room for a roughened surface. At the stop, k5-v6's axial extent was 1.476692822483231 times R_m, and its in-plane extent 1.4198969446954144 times."
+   },
+   {
+    "severity": "non-blocking",
+    "text": "table.json records its command and its inputs' digests, but no commit, Node version or clean-tree flag of its own. The code that computed its forecast marks is therefore known only by inference. HEAD stayed at 935a385 from 17:08:10Z (reflog), the table was written at 18:32:50Z, and the tree is clean now. It changes no number, since the table can be regenerated from the pinned records. It is worth recording the table's producing commit when the folder is published, or regenerating the table at the results commit and comparing bytes."
+   },
+   {
+    "severity": "note",
+    "text": "The bitwise determinism witness covers only the costing prefix: rows 1-40 of k5-v7 and 1-43 of k5-v6, plus the start blocks and start readouts. That is about 3% of each run's rows, and later rows have no second witness. The comparison is non-vacuous: wallMilliseconds differs in every row, and the costing files' SHA-256 prefixes were committed in the plan at 935a385, before launch."
+   },
+   {
+    "severity": "note",
+    "text": "batchD6h and d6hInvariant are flags computed by the producer. The records carry no attached set, so these flags cannot be recomputed from the published bytes; the plan already says so. The guard argument for k5-v6 depends on the stop readout's d6hInvariant flag for the k-span. Pinning down the i and j spans also depends on the last row's batchD6h flag. The guard's own result (contactAtStop true) does not depend on either."
+   },
+   {
+    "severity": "note",
+    "text": "Timing is consistent. Each record's clock starts after the solver is built and after git runs, 0.4506135 s (v7) and 0.4526136 s (v6) after the wrapper's startedUtc. It ends 0.0322083 s and 0.0357831 s before finishedUtc. Both records' startedAt are identical to the millisecond (17:08:24.800Z), which fits wrappers that started 2.0001 ms apart and did the same start-up work. The run wall seconds 5041.582 and 4422.758 are far under the 86400 s cap."
+   },
+   {
+    "severity": "note",
+    "text": "The costing records, written at dcc646e before the review changes, list two hooks ([\"testAlphaOverride\",\"testExtraSeedSites\"]) and have no contactAtStop field. The plan records this, and the table refuses costing records. It is expected and is not a contradiction of the run records, which list all three hooks."
+   }
+  ],
+  "notChecked": [
+   "e, the history errors, the compactness means, the ledger residuals and rounding bounds, time consistency, and the numeric parts of F26, F70, F73, F76 and F77. These belong to the separate numerical recomputation and were not recomputed here.",
+   "Whether the producer-computed D6h flags are correct: the records hold no attached set.",
+   "Determinism after row 40 (k5-v7) or row 43 (k5-v6). No arm or row was re-executed.",
+   "Whether the tree stayed clean during the runs. I have only the start-of-run receipts and records, an unchanged HEAD reflog and a clean tree now; edits made and reverted mid-run would not show.",
+   "Whether the keep-awake hold actually worked or the host slept: I read only the receipt's flag.",
+   "The exact suite (npm test), unit tests, typechecks and Rule 7 at 935a385.",
+   "I did not run the k5 or k5-table commands or regenerate table.json. Of the table, I checked only its inputs and the stop-derived fields it echoes.",
+   "For the costing records, I checked the compared rows, start blocks, counts, stop readout, commit and digests, and the costing logs' header, summary and update counts only. The costing logs were not compared line by line with the costing rows.",
+   "The K1 reference row's walked radius: only its identity, digest, git and manifest pins, and its value were checked.",
+   "Rows the costing prefix does not cover were checked only for consistency with the stdout logs and the readouts, not for physical plausibility.",
+   "I did not read phase6-lessons.md, PROGRESS.md or any results page; the check was scoped to the brief.",
+   "The evidence folder evidence/phase10-known-answer-growth-v1/: the records are not yet published there."
+  ]
+ },
+ "scripts": [
+  {
+   "file": "recomputation/recompute.mjs",
+   "role": "the recomputation from the records' rows",
+   "sha256": "517087b194c690c7aaa66b227fdf82791c3240575e0effdd34e38ab181c04405"
+  },
+  {
+   "file": "recomputation/compare.mjs",
+   "role": "the field-by-field comparison with table.json, run after recompute.mjs",
+   "sha256": "7dfe26d2a050e6ca7bd9dfd99432150432898c7621b4bda6f5d72e2633f63914"
+  },
+  {
+   "file": "recomputation/check-provenance.mjs",
+   "role": "the 27 provenance checks and the 11 negative controls",
+   "sha256": "05cb010c4c20dd2754cac10674cb928452fba11ce6c11afb63ad2db9ee476513"
+  },
+  {
+   "file": "recomputation/orbit-check.mjs",
+   "role": "the D6h orbit sizes and the in-plane index spans behind the k5-v6 stop",
+   "sha256": "08f335db17b55108f22e1e4ac803e5894c87f35054acd9c8931685f7313234ba"
+  }
+ ],
+ "tableRegeneration": {
+  "by": "the author",
+  "command": "node verification/known-answer/main.ts k5-table --in evidence/phase10-known-answer-growth-v1/records --out <scratch>/table-from-evidence.json",
+  "code": "935a385: no file under verification/, core/ or solver-cpu/src/ changed after it",
+  "result": "identical to table.json apart from its command field"
+ },
+ "fullChecks": [
+  {
+   "purpose": "the exact suite at the launch commit, run beside both arms (K5 protocol item 8)",
+   "command": "npm.cmd test",
+   "head": "935a385c830505cb57b06ca68a954969eeefa575",
+   "porcelainLinesAtStart": 0,
+   "started": "2026-12-06T17:08:54Z",
+   "finished": "2026-12-06T17:36:32Z",
+   "exitCode": 0,
+   "rule7FilesScanned": 5098,
+   "testFilesPassed": 287,
+   "testFilesTotal": 287,
+   "testsPassed": 3871,
+   "testsSkipped": 23,
+   "testsTotal": 3894,
+   "durationSeconds": 1641.89,
+   "log": "npm-test-935a385.log",
+   "logSha256": "d8125f3da9d3d5f5a2dcedf1582ace5ae74b1f0e0ce39034f3dd50732dd01e99",
+   "logByteLength": 191540
+  }
+ ]
+}
