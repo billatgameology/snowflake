@@ -2903,8 +2903,10 @@ and WP6's first use was 5d's needles. The step below is kept as registered.
 - [ ] Two drafts for the maker to send or not: the Eq. 3.35 misprint note for the monograph's
       author, and the levitation comparison with shape questions for the group that measured it.
       Check: drafts exist; nothing is sent by an agent. The Eq. 3.35 note exists since 2026-12-05
-      ([draft](../drafts/eq-3-35-erratum-note.md)); the levitation draft waits for the owed
-      correction of the 2020 conditions, whose source the maker is asked to save (Open questions).
+      ([draft](../drafts/eq-3-35-erratum-note.md)). The owed correction of the 2020 conditions
+      is recorded since 2026-12-06
+      ([correction](../../research/phase10-levitation-conditions-correction.md)), so the
+      levitation draft is next.
 - [x] Lead 2's saved-field read, for G6 (the maker, 2026-12-05: "Yes, register it"). Check: the
       [protocol](#wp7-lead-2-protocol-saved-field-read-registered-2026-12-05-before-any-read-code)
       committed before any read code; harness and read by 2027-01-15; one results page and one
@@ -4477,6 +4479,39 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   - *Next.* The owed correction of the 2020 conditions: the Internet Archive holds a 2024-07-29
     capture of the 2016 paper's full-text page, which the agent stages and reads next (Open
     questions).
+- **2026-12-06, the 2016 levitation paper read and the conditions correction (the agent's).**
+  - *The source.* The publisher answers automated access with HTTP 403, but the Internet
+    Archive's index holds the publisher's PDF (captured 2024-08-08) as well as its full-text page
+    (2024-07-29). Both were fetched in original-bytes form into new ignored folders:
+    `research/intake-harrison-2016-pdf/` (2,398,170 bytes, SHA-256 `f53ef821...c031`) and
+    `research/intake-harrison-2016/`. The PDF is the article of record: 16 pages, 2743 to 2758.
+  - *The finding.* Its Table 1 prints two supersaturations per experiment, analytical and modeled.
+    Its analysis used the modeled ones from -30.9 to -33.8 C (2.5% to 14.5%) and 28.6% at
+    -35.7 C. Table 1(b) of the 2020 paper reprints the analytical column at all eight
+    temperatures: 16% to 67% above the 2016 analysis values below -35.7 C, equal at -35.7 C. The
+    archive is a third set, which for families 712 and 716 matches neither 2016 column.
+  - *The correction.* The
+    [levitation-conditions correction](../../research/phase10-levitation-conditions-correction.md)
+    owns it, as `research/phase9-sato-source-correction.md` did for its source:
+    `research/pokrifka-2020.md` and `research/harrison-2016.md` stay byte-unchanged under the
+    Phase 8 freeze. It corrects their "revised calibration" and "several radii" statements,
+    answers the source-currency record's open question on column (b) and withdraws that record's
+    objection to CAL-02; the source-currency record carries a dated pointer to it.
+  - *Check.* One independent transcription (Claude Sonnet 5.5, no shared conversation, its own
+    renders of the PDF) agreed on every Table 1 row, both legends and the quoted sentences, the
+    one check Rule 14 asks for a load-bearing input. No score, gate result or evidence file
+    changed.
+  - *Propagated.* The portfolio review's lead 8 now carries it: at G1's -33.8 C pair the 2016
+    analysis used 14.5% against 17.0 +/- 1.1, beyond G1's one-range move. Its reading stays "not
+    yet a lead", and its next experiment is a rescoring of that pair, not registered. The WP7
+    drafts item and two Open questions entries changed with it.
+  - *Preservation.* The two staged copies are local staging; they join a new version of the
+    program's sources collection on the NAS before this worktree closes (Rules 15 and 16).
+  - *Checks.* Source records and prose only (Rule 6): Rule 7 lint is clean on the five edited
+    documents, all 442 relative links in them resolve, and the progress-index and
+    evidence-integrity tests passed (18 tests); no exact suite.
+  - *Next.* WP7's levitation draft for the maker: it names the condition set it uses and asks
+    the group which set they recommend and how the archive's 712 and 716 values were computed.
 
 ## Open questions
 
@@ -4486,7 +4521,7 @@ For the maker:
 - Answered 2026-11-29: standing permission is granted (Budget and limits carries the words).
 - Whether either outside draft in WP7 is sent, and by whom. The Eq. 3.35 note is drafted
   (2026-12-05, [draft](../drafts/eq-3-35-erratum-note.md)) with what remains to check before
-  sending; the levitation draft waits for the 2016 paper (below).
+  sending; the levitation draft is next, since the 2016 paper is read (below).
 - G2 (reported 2026-11-30): accept the oracle's growth bias and carry it on every 3D result, or
   open a decision record for a surface closure that credits the crystal with the vapor its field
   removes? The results page has the numbers and the mechanism. Answered 2026-11-30 with "Draft
@@ -4566,11 +4601,12 @@ For the maker:
   search, notes in the session scratch). If you save the PDF from
   `https://journals.ametsoc.org/view/journals/atsc/73/7/jas-d-15-0234.1.xml` into a new folder
   `research/intake-harrison-2016/` of this worktree, the agent records it and completes the
-  correction before WP7's levitation draft leans on the stated supersaturations. *2026-12-06:*
-  the Internet Archive holds a 2024-07-29 capture of that page's full text, with its figure and
-  equation images (no PDF capture was found). As with the 2013 paper, the agent stages the
-  capture in a new folder, confirms it is the article and completes the correction from it; your
-  PDF is no longer needed unless the capture proves incomplete.
+  correction before WP7's levitation draft leans on the stated supersaturations. **Answered
+  2026-12-06 without your copy:** the Internet Archive holds the publisher's PDF (captured
+  2024-08-08; an earlier note here said no PDF capture existed, which a later index query showed
+  wrong) and its full-text page (2024-07-29). The agent read the PDF, and the
+  [levitation-conditions correction](../../research/phase10-levitation-conditions-correction.md)
+  is recorded (Plan changes, 2026-12-06). Nothing more is needed from you.
 - January's transport candidate (2026-12-01): the design note sends it to you if both probes read
   like `v4t`, and on `D` and `L - 4 µm` they do. Add a candidate that moves top-terrace uptake
   along a run over 0.4 to 0.8 µm, or keep January to the two registered rules? The agent

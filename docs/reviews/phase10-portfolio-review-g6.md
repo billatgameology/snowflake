@@ -23,6 +23,12 @@ author's pass only, and the review beside this page read the 2026-12-05 text. Li
 into the program plan refer to it as committed with this page at `623e909`; the plan has grown
 since, and the amendment cites it by section link only.
 
+**Amended again 2026-12-06** after the
+[levitation-conditions correction](../../research/phase10-levitation-conditions-correction.md),
+which the 2016 paper, read that day, made possible. Lead 8's summary row and section, the pending
+entry on the 2016 paper, the outside-drafts entry and the Sources changed; no other lead did, and
+lead 8's reading stays "not yet a lead". This amendment also had the author's pass only.
+
 ## The criterion
 
 From the [charter](../../project%20charter.md), Phase 10, line 441, verbatim:
@@ -46,7 +52,7 @@ lines 347-351; [WP1b](../../evidence/phase10-known-answer-balance-v1/README.md),
 | 5. Starting-shape head start | Tall against wide seed, 32 condition and preparation pairs | Tall seed adds 2-6 more axial layers early in all 32; later windows mostly tie | Observation; final windows tie at both CFLs; unresolved: deciding difference at CFL .05 only; no spacing or domain check; shape, volume and surface vary together | Readout of the difference in the CFL .025 rows; tall-seed facet arms (neither registered) | Not yet a lead |
 | 6. Attachment race at the switch | 13-row prospective forecast at the registered stage | Next group named in 9 of 9; that group foretold survival in 6 of 9 | Field and gain agreement in two matched pairs; unresolved: at 4.375 s the tenth group depends on timestep and stepping mode | 4.46875 s pair, closed by decision 0063 | Not yet a lead (part of lead 1) |
 | 7. Pressure and vapor transport | 48 half-pressure pairs; three-pressure arm | Deeper in 26 and tied in 22 at the target; tip advance up in 10, tied in 29, down in 9 | Timestep; unresolved: preparation and pressure not separated; three pressures only; double-pressure rows failed numerically | Intermediate-pressure or facet-isolated pressure comparison (not registered) | Not yet a lead (configurations of lead 1) |
-| 8. Published kinetics on a sphere (G1) | M1 all-basal and all-prism spheres against the continuum, six levitation histories | 43.61 and 29.55 against 87.45 | Fairness and numerical checks in its notes; unresolved: reading not robust to stated ranges; conditions await correction; kinetics not separated from the rate scale | Governed source correction, then the 28.6% histories as the kinetics test (WP5a dropped at G4) | Not yet a lead |
+| 8. Published kinetics on a sphere (G1) | M1 all-basal and all-prism spheres against the continuum, six levitation histories | 43.61 and 29.55 against 87.45 | Fairness and numerical checks in its notes; unresolved: reading not robust to stated ranges; at -33.8 C the 2016 analysis used 14.5% against the table's 17.0 +/- 1.1; kinetics not separated from the rate scale | Rescore the -33.8 C pair at 14.5% (not registered), then the 28.6% histories as the kinetics test (WP5a dropped at G4) | Not yet a lead |
 
 "Promising with a recorded unresolved check" means every part the criterion names is present, with
 at least one numerical check of the deciding quantity and the rest recorded as unresolved; "not
@@ -402,12 +408,19 @@ sensitivity, not confidence intervals"
   starting-radius range puts M1 prism at 17.0 to 17.5 or M1 basal at 63 to 72" (lines 14-16);
   "These histories do not separate slow surface kinetics from a constant bias" (line 80); the
   stated conditions "are not one consistent public set" and a governed correction is owed (program
-  plan, lines 3164-3173); "M1 at these temperatures is a prescription" (line 3174).
-- **Next discriminating experiment.** The correction, then the 28.6% histories as "the test of the
-  kinetics" (lines 3162-3163). That was WP5a, dropped with WP5 at G4 (line 64); the correction
-  waits for the 2016 paper (lines 4251-4260).
-- **The agent's reading.** Not yet a lead: its conditions await correction and its score does not
-  separate kinetics from rate scale, so its result has no settled scope and uncertainty yet.
+  plan, lines 3164-3173); "M1 at these temperatures is a prescription" (line 3174). The
+  correction, recorded on 2026-12-06 from the 2016 paper, finds that the 2020 table reprints that
+  paper's analytical column while its own analysis used the modeled one. At G1's -33.8 C pair,
+  two of the six histories, that is 14.5% against 17.0 +/- 1.1, beyond the one-range move above;
+  the four at -35.7 C use 28.6% in both
+  ([correction](../../research/phase10-levitation-conditions-correction.md), "What this changes
+  for Phase 10").
+- **Next discriminating experiment.** Rescore the -33.8 C pair at the 2016 analysis value, 14.5%,
+  with its forecast written first (not registered); then the 28.6% histories as "the test of the
+  kinetics" (lines 3162-3163). That was WP5a, dropped with WP5 at G4 (line 64).
+- **The agent's reading.** Not yet a lead: its score does not separate kinetics from rate scale,
+  and two of its six histories have published supersaturations further apart than its robustness
+  check moved them, so its result has no settled scope and uncertainty yet.
 
 ## What the instrument measurements mean for every lead
 
@@ -496,12 +509,12 @@ Each lead's unresolved checks are listed under it; these are the other negatives
   4261-4274): an overrule could withdraw G5's reading or `slope`'s. Readings to overrule (lines
   4287-4290): "None changes G4's consequence for January." The detached worktree (lines
   4244-4250): a local prune. None of these three changes a lead. The 2016 levitation paper (lines
-  4251-4260): the source the governed correction of `research/pokrifka-2020.md` and
-  `research/harrison-2016.md` needs ([PROGRESS](../PROGRESS.md), Next step, item 3); it could
-  change lead 8's conditions. Whether either outside draft is sent, and by whom (lines 4178-4180).
+  4251-4260) no longer waits: the agent read it on 2026-12-06 from the Internet Archive's copy of
+  the publisher's PDF, and lead 8 carries the correction it supports. Whether either outside draft
+  is sent, and by whom (lines 4178-4180).
 - **The two outside drafts** (WP7, lines 2898-2902). The Eq. 3.35 note is drafted at
   [eq-3-35-erratum-note.md](../drafts/eq-3-35-erratum-note.md); nothing is sent. The levitation
-  draft is not written: it waits for the owed source correction (lines 4259-4260).
+  draft is not written yet; the source correction it waited for is recorded (2026-12-06).
 
 ## Sources
 
@@ -511,5 +524,5 @@ Each lead's unresolved checks are listed under it; these are the other negatives
 | Warm lead, forecast and pressure | [review, November 26](../plans/phase10-review-nov26.md); [front-forecast plan](../plans/hil-front-forecast-nov26.md) and [results](../../evidence/hil-front-forecast-2026-11-26/results.json); [warm refinement plan](../plans/hil-warm-refinement.md); [supply-onset plan](../plans/hil-supply-onset-nov13.md); [W4 findings](../../evidence/hil-results-review-2026-11-11/warm/findings.md); [BLD plan](../plans/hil-bld-growth-dynamics-oct21.md); [central-filling plan](../plans/hil-central-filling-nov11.md); [onset follow-up](../../evidence/hil-onset-followup-2026-11-13/analysis/README.md); [November 17 analysis](../../evidence/hil-onset-pressure-2026-11-16/analysis-nov17.json); [failure diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json) |
 | Cold lead | [October 18 cold](../../evidence/hil-results-review-2026-10-18/cold/findings.md); [October 21 cold](../../evidence/hil-results-review-2026-10-21/cold/README.md); [C1 findings](../../evidence/hil-results-review-2026-11-11/cold/findings.md); [exploration plan](../plans/hil-exploration-nov18.md); [lead 2's saved-field read](../../evidence/phase10-lead2-saved-field/README.md) and its [review](../../evidence/phase10-lead2-saved-field/review.md) |
 | Facet, seed and history leads | [facet readout](../../evidence/hil-results-review-2026-10-21/facet/README.md); [seed notes](../../evidence/hil-results-review-2026-10-18/seed/notes.md); [domain-seed plan](../plans/hil-domain-seed-oct19.md); [H1 findings](../../evidence/hil-results-review-2026-11-11/history/findings.md); [October 21 history](../../evidence/hil-results-review-2026-10-21/history-pressure/README.md); [adaptive discovery](../plans/post-phase10-adaptive-discovery.md) |
-| Instrument | [WP1](../../evidence/phase10-known-answer-v1/README.md); [WP1b](../../evidence/phase10-known-answer-balance-v1/README.md); [WP3](../../evidence/phase10-oracle-modes-v1/README.md); [G1 results](../../evidence/phase10-kinetic-sphere-v1/README.md) and its [source currency](../../research/phase10-wp2-source-currency.md); [V1 to V3](../../evidence/phase10-axisymmetric-v1/README.md); [V1b](../../evidence/phase10-axisymmetric-v1b/README.md); [V4](../../evidence/phase10-axisymmetric-v4/README.md); [V5](../../evidence/phase10-axisymmetric-v5/README.md); [G4 review](../../evidence/phase10-gate-g4/review.md); [January](../../evidence/phase10-axisymmetric-jan/README.md) and its [review](../../evidence/phase10-axisymmetric-jan/review.md); [corner follow-up](../../evidence/phase10-axisymmetric-corner/README.md) and its [review](../../evidence/phase10-axisymmetric-corner/review.md) |
+| Instrument | [WP1](../../evidence/phase10-known-answer-v1/README.md); [WP1b](../../evidence/phase10-known-answer-balance-v1/README.md); [WP3](../../evidence/phase10-oracle-modes-v1/README.md); [G1 results](../../evidence/phase10-kinetic-sphere-v1/README.md), its [source currency](../../research/phase10-wp2-source-currency.md) and the [levitation-conditions correction](../../research/phase10-levitation-conditions-correction.md); [V1 to V3](../../evidence/phase10-axisymmetric-v1/README.md); [V1b](../../evidence/phase10-axisymmetric-v1b/README.md); [V4](../../evidence/phase10-axisymmetric-v4/README.md); [V5](../../evidence/phase10-axisymmetric-v5/README.md); [G4 review](../../evidence/phase10-gate-g4/review.md); [January](../../evidence/phase10-axisymmetric-jan/README.md) and its [review](../../evidence/phase10-axisymmetric-jan/review.md); [corner follow-up](../../evidence/phase10-axisymmetric-corner/README.md) and its [review](../../evidence/phase10-axisymmetric-corner/review.md) |
 | Erratum draft | [eq-3-35-erratum-note.md](../drafts/eq-3-35-erratum-note.md) |

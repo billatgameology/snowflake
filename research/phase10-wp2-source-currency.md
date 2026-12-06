@@ -10,6 +10,13 @@ the prism facet. The group's 0.008 to 1 comes from the shape of each scaled grow
 the absolute growth level. A second reading, of the project's own copies, is in its own section
 below.
 
+**Corrected 2026-12-06.** The 2016 paper, read since, prints two supersaturations per experiment,
+analytical and modeled, and its own analysis used the modeled ones except at -35.7 C. Table 1(b)
+of the 2020 paper reprints the analytical column. That answers this record's open question about
+column (b), withdraws its objection to CAL-02 and adds the 2016 analysis value, 14.5%, to the
+-33.8 C pair's published values. The [levitation-conditions correction](phase10-levitation-conditions-correction.md) owns
+those changes; the rest of this record stands as written.
+
 ## How the check was done and its limits
 
 | Topic | Detail |
@@ -248,7 +255,8 @@ Table 1(a) values to 0.02 points, so the axis calibration is sound.
   P8-04 attribute the change in fitted kinetics to recalibration, whereas the 2020 coefficients do
   not use supersaturation and the change is the fitting target. `harrison-2016.md`: CUR-01 and
   LIM-03 say several starting radii were corrected. Those records are bound into Phase 8B and
-  Phase 9 evidence and are not changed here; a governed correction is owed.
+  Phase 9 evidence and are not changed here; a governed correction is owed, recorded on
+  2026-12-06 in the [levitation-conditions correction](phase10-levitation-conditions-correction.md).
 - **arXiv:2306.13087v1 (M1), read whole.** Eq. (6) is the exponential law with no prefactor
   (p. 6); every non-faceted surface is given a coefficient of one (p. 6); the author calls the
   functional forms ad hoc (p. 6) and attaches the exponential law to 0 to -30 C (p. 4); no model
