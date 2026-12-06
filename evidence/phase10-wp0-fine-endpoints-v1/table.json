@@ -1,0 +1,4603 @@
+{
+  "schema": "phase10-wp0-fine-endpoints-table-v1",
+  "scope": "Development evidence about one implementation (aggregate-hv-g1h1-v6), not a validation claim.",
+  "protocol": {
+    "document": "docs/plans/phase10-two-month-program-nov30.md",
+    "section": "WP0 closeout protocol: fine endpoint table (registered 2026-12-06, before any fine-row result is read)",
+    "registrationCommit": "95108775f082cd60828f15cf0c90cf11ac6e453e"
+  },
+  "definitions": {
+    "switch": "First completed state at or after the 5 s cutoff (analyzer basalWidthHistory.boundaryFrameCycle).",
+    "F_fill": "Mean over the registered central region's cells of fill f at the switch, attached cells counting 1 (block C's local fill).",
+    "F_occ": "Attached fraction of the registered central region from the analyzer frame's probe counts at offsets +/-(floor(h/2)+1).",
+    "D": "Analyzer frame enclosureWitnesses.maxStraightOpenDepthBelowAxialEnvelopeUm: deepest laterally enclosed, straight-axis-open layer below the outward occupied axial envelope.",
+    "T_common": "Analyzer group's minimum terminal age over the operands of the call; D_age at its at-or-before state.",
+    "survival": "At least one original interval (open at the switch) still open at the 9.8 um stop; otherwise absent at the cutoff or closed.",
+    "faces": "deltaF = F_fill(wide) - F_fill(narrow); deltaS = D_size(narrow) - D_size(wide); deltaA = D_age(narrow) - D_age(wide). Positive reads same, zero none, negative opposite.",
+    "profile": "Local fill by plane z (um) and hex ring; hexRadiusTimesDxUm is the ring's hex radius scaled by dx, not a Cartesian distance."
+  },
+  "T_common": [
+    {
+      "condition": "-4.5/0.003375/101325",
+      "rows": [
+        "gd21-bld-w1-t4p5-c025-early5-w3",
+        "gd21-bld-w2-t4p5-w4-early5",
+        "cf11-hil-c-h1-w6-s5",
+        "cf11-hil-c-h1-w8-s5",
+        "cf11-hil-c-h3-w6-s5",
+        "cf11-hil-c-h3-w8-s5"
+      ],
+      "seconds": 66.49712254309645
+    }
+  ],
+  "fineStatus": {
+    "cf11-hil-c-h1-w6-s5": {
+      "status": "size-endpoint",
+      "stopReason": "size-target",
+      "terminalCycle": 4534,
+      "terminalSimTimeSeconds": 66.49712254309645,
+      "extent": 57,
+      "exitCode": 0,
+      "errors": [],
+      "missingLabels": []
+    },
+    "cf11-hil-c-h1-w8-s5": {
+      "status": "size-endpoint",
+      "stopReason": "size-target",
+      "terminalCycle": 4522,
+      "terminalSimTimeSeconds": 66.53573642396009,
+      "extent": 57,
+      "exitCode": 0,
+      "errors": [],
+      "missingLabels": []
+    },
+    "cf11-hil-c-h3-w6-s5": {
+      "status": "size-endpoint",
+      "stopReason": "size-target",
+      "terminalCycle": 4623,
+      "terminalSimTimeSeconds": 67.68544206534918,
+      "extent": 57,
+      "exitCode": 0,
+      "errors": [],
+      "missingLabels": []
+    },
+    "cf11-hil-c-h3-w8-s5": {
+      "status": "size-endpoint",
+      "stopReason": "size-target",
+      "terminalCycle": 4614,
+      "terminalSimTimeSeconds": 67.73011329325074,
+      "extent": 57,
+      "exitCode": 0,
+      "errors": [],
+      "missingLabels": []
+    }
+  },
+  "operands": {
+    "gd21-bld-w1-t4p5-c025-early5-w3": {
+      "rowId": "gd21-bld-w1-t4p5-c025-early5-w3",
+      "representation": "coarse N64, 0.35 um, seed 2/1",
+      "widthCells": 3,
+      "seedRadius": 2,
+      "seedThickness": 1,
+      "dxUm": 0.35,
+      "dimsN": 64,
+      "region": {
+        "zOffsetCells": 1,
+        "zUm": 0.35,
+        "hexRadiusCells": 1,
+        "sites": 14
+      },
+      "terminal": {
+        "cycle": 1523,
+        "simTimeSeconds": 77.05818766378351,
+        "extent": 29,
+        "stopReason": "size-target"
+      },
+      "switch": {
+        "cycle": 131,
+        "simTimeSeconds": 5.021064751997452,
+        "F_occ": {
+          "attached": 0,
+          "sites": 14,
+          "fraction": 0
+        }
+      },
+      "commonSize": {
+        "targetCenterSpanUm": 9.8,
+        "selectedCycle": 1523,
+        "actualCenterSpanUm": 9.799999999999999,
+        "exactTarget": true,
+        "F_occ": {
+          "attached": 0,
+          "sites": 14,
+          "fraction": 0
+        },
+        "D_size": 2.0999999999999996,
+        "terminalOpenLayers": 14,
+        "waist": {
+          "probeFullLayerCount": 1,
+          "lowerOffset": 0,
+          "upperOffset": 0,
+          "centerSpanUm": 0,
+          "inclusiveThicknessUm": 0.35
+        },
+        "seedWaist": {
+          "probeFullLayerCount": 1,
+          "lowerOffset": 0,
+          "upperOffset": 0,
+          "centerSpanUm": 0,
+          "inclusiveThicknessUm": 0.35
+        },
+        "addedWaistUm": 0
+      },
+      "survival": {
+        "originalIntervals": 4,
+        "survivingAtStop": 4,
+        "newPostCutoffIntervals": 10,
+        "reading": "survives",
+        "maxOriginalDepthUm": 2.0999999999999996
+      },
+      "commonAge": [
+        {
+          "fraction": 0,
+          "requestedTimeSeconds": 0,
+          "atOrBefore": {
+            "cycle": 0,
+            "simTimeSeconds": 0,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          },
+          "nextEvent": {
+            "cycle": 1,
+            "simTimeSeconds": 0.03887929786068754,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          }
+        },
+        {
+          "fraction": 0.25,
+          "requestedTimeSeconds": 16.624280635774113,
+          "atOrBefore": {
+            "cycle": 446,
+            "simTimeSeconds": 16.60262008076319,
+            "D": 0.7,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          },
+          "nextEvent": {
+            "cycle": 447,
+            "simTimeSeconds": 16.70717838949884,
+            "D": 0.7,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          }
+        },
+        {
+          "fraction": 0.5,
+          "requestedTimeSeconds": 33.248561271548226,
+          "atOrBefore": {
+            "cycle": 782,
+            "simTimeSeconds": 33.23334624551049,
+            "D": 1.4,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          },
+          "nextEvent": {
+            "cycle": 783,
+            "simTimeSeconds": 33.2714240276221,
+            "D": 1.4,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          }
+        },
+        {
+          "fraction": 0.75,
+          "requestedTimeSeconds": 49.87284190732234,
+          "atOrBefore": {
+            "cycle": 1074,
+            "simTimeSeconds": 49.84627843110424,
+            "D": 1.75,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          },
+          "nextEvent": {
+            "cycle": 1075,
+            "simTimeSeconds": 49.98748672748341,
+            "D": 1.75,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          }
+        },
+        {
+          "fraction": 1,
+          "requestedTimeSeconds": 66.49712254309645,
+          "atOrBefore": {
+            "cycle": 1353,
+            "simTimeSeconds": 66.44183052215061,
+            "D": 2.0999999999999996,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          },
+          "nextEvent": {
+            "cycle": 1354,
+            "simTimeSeconds": 66.59343617294591,
+            "D": 2.0999999999999996,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          }
+        }
+      ],
+      "localFill": {
+        "source": "recovered-state summary (replay consistent with the original event prefix)",
+        "switch": {
+          "tick": 131,
+          "simTimeSeconds": 5.021064751997452,
+          "F_fill": 0.6168244754381975,
+          "cells": 14,
+          "attached": 0,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": {
+            "min": 0.5755063242444574,
+            "max": 0.6237108339704877,
+            "mean": 0.6168244754381975
+          },
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "zUm": -0.35,
+              "attached": false,
+              "fill": 0.5755063242444574
+            },
+            {
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "zUm": 0.35,
+              "attached": false,
+              "fill": 0.5755063242444574
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 0,
+              "meanFillAttachedAsOne": 0.5755063242444574
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 6,
+              "attached": 0,
+              "meanFillAttachedAsOne": 0.6237108339704877
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 0,
+              "meanFillAttachedAsOne": 0.5755063242444574
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 6,
+              "attached": 0,
+              "meanFillAttachedAsOne": 0.6237108339704877
+            }
+          ]
+        },
+        "afterSwitch": {
+          "tick": 132,
+          "simTimeSeconds": 5.053675364495798,
+          "F_fill": 0.6191574639945506,
+          "cells": 14,
+          "attached": 0,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": {
+            "min": 0.5755063306871173,
+            "max": 0.6264326528791229,
+            "mean": 0.6191574639945506
+          },
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "zUm": -0.35,
+              "attached": false,
+              "fill": 0.5755063306871173
+            },
+            {
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "zUm": 0.35,
+              "attached": false,
+              "fill": 0.5755063306871173
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 0,
+              "meanFillAttachedAsOne": 0.5755063306871173
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 6,
+              "attached": 0,
+              "meanFillAttachedAsOne": 0.6264326528791228
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 0,
+              "meanFillAttachedAsOne": 0.5755063306871173
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 6,
+              "attached": 0,
+              "meanFillAttachedAsOne": 0.6264326528791228
+            }
+          ]
+        }
+      }
+    },
+    "gd21-bld-w2-t4p5-w4-early5": {
+      "rowId": "gd21-bld-w2-t4p5-w4-early5",
+      "representation": "coarse N64, 0.35 um, seed 2/1",
+      "widthCells": 4,
+      "seedRadius": 2,
+      "seedThickness": 1,
+      "dxUm": 0.35,
+      "dimsN": 64,
+      "region": {
+        "zOffsetCells": 1,
+        "zUm": 0.35,
+        "hexRadiusCells": 1,
+        "sites": 14
+      },
+      "terminal": {
+        "cycle": 1558,
+        "simTimeSeconds": 77.27576076756682,
+        "extent": 29,
+        "stopReason": "size-target"
+      },
+      "switch": {
+        "cycle": 127,
+        "simTimeSeconds": 5.026772717363253,
+        "F_occ": {
+          "attached": 14,
+          "sites": 14,
+          "fraction": 1
+        }
+      },
+      "commonSize": {
+        "targetCenterSpanUm": 9.8,
+        "selectedCycle": 1558,
+        "actualCenterSpanUm": 9.799999999999999,
+        "exactTarget": true,
+        "F_occ": {
+          "attached": 14,
+          "sites": 14,
+          "fraction": 1
+        },
+        "D_size": 0,
+        "terminalOpenLayers": 0,
+        "waist": {
+          "probeFullLayerCount": 15,
+          "lowerOffset": -7,
+          "upperOffset": 7,
+          "centerSpanUm": 4.8999999999999995,
+          "inclusiveThicknessUm": 5.25
+        },
+        "seedWaist": {
+          "probeFullLayerCount": 1,
+          "lowerOffset": 0,
+          "upperOffset": 0,
+          "centerSpanUm": 0,
+          "inclusiveThicknessUm": 0.35
+        },
+        "addedWaistUm": 4.9
+      },
+      "survival": {
+        "originalIntervals": 2,
+        "survivingAtStop": 0,
+        "newPostCutoffIntervals": 10,
+        "reading": "closed",
+        "maxOriginalDepthUm": 0
+      },
+      "commonAge": [
+        {
+          "fraction": 0,
+          "requestedTimeSeconds": 0,
+          "atOrBefore": {
+            "cycle": 0,
+            "simTimeSeconds": 0,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          },
+          "nextEvent": {
+            "cycle": 1,
+            "simTimeSeconds": 0.04278028960789103,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 14,
+              "fraction": 0
+            }
+          }
+        },
+        {
+          "fraction": 0.25,
+          "requestedTimeSeconds": 16.624280635774113,
+          "atOrBefore": {
+            "cycle": 441,
+            "simTimeSeconds": 16.55811189005333,
+            "D": 0,
+            "F_occ": {
+              "attached": 14,
+              "sites": 14,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 442,
+            "simTimeSeconds": 16.662655381086577,
+            "D": 0,
+            "F_occ": {
+              "attached": 14,
+              "sites": 14,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 0.5,
+          "requestedTimeSeconds": 33.248561271548226,
+          "atOrBefore": {
+            "cycle": 791,
+            "simTimeSeconds": 33.2294716960018,
+            "D": 0,
+            "F_occ": {
+              "attached": 14,
+              "sites": 14,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 792,
+            "simTimeSeconds": 33.26755399161672,
+            "D": 0,
+            "F_occ": {
+              "attached": 14,
+              "sites": 14,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 0.75,
+          "requestedTimeSeconds": 49.87284190732234,
+          "atOrBefore": {
+            "cycle": 1091,
+            "simTimeSeconds": 49.7585349510564,
+            "D": 0,
+            "F_occ": {
+              "attached": 14,
+              "sites": 14,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 1092,
+            "simTimeSeconds": 49.89977599416544,
+            "D": 0,
+            "F_occ": {
+              "attached": 14,
+              "sites": 14,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 1,
+          "requestedTimeSeconds": 66.49712254309645,
+          "atOrBefore": {
+            "cycle": 1387,
+            "simTimeSeconds": 66.43901383417179,
+            "D": 0,
+            "F_occ": {
+              "attached": 14,
+              "sites": 14,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 1388,
+            "simTimeSeconds": 66.59129082464412,
+            "D": 0,
+            "F_occ": {
+              "attached": 14,
+              "sites": 14,
+              "fraction": 1
+            }
+          }
+        }
+      ],
+      "localFill": {
+        "source": "recovered-state summary (replay consistent with the original event prefix)",
+        "switch": {
+          "tick": 127,
+          "simTimeSeconds": 5.026772717363253,
+          "F_fill": 1,
+          "cells": 14,
+          "attached": 14,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": null,
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "zUm": -0.35,
+              "attached": true,
+              "fill": 1
+            },
+            {
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "zUm": 0.35,
+              "attached": true,
+              "fill": 1
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            }
+          ]
+        },
+        "afterSwitch": {
+          "tick": 128,
+          "simTimeSeconds": 5.059360116787433,
+          "F_fill": 1,
+          "cells": 14,
+          "attached": 14,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": null,
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "zUm": -0.35,
+              "attached": true,
+              "fill": 1
+            },
+            {
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "zUm": 0.35,
+              "attached": true,
+              "fill": 1
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            }
+          ]
+        }
+      }
+    },
+    "cf11-hil-c-h1-w6-s5": {
+      "rowId": "cf11-hil-c-h1-w6-s5",
+      "representation": "fine N126, 0.175 um, seed 4/1",
+      "widthCells": 6,
+      "seedRadius": 4,
+      "seedThickness": 1,
+      "dxUm": 0.175,
+      "dimsN": 126,
+      "region": {
+        "zOffsetCells": 1,
+        "zUm": 0.175,
+        "hexRadiusCells": 2,
+        "sites": 38
+      },
+      "terminal": {
+        "cycle": 4534,
+        "simTimeSeconds": 66.49712254309645,
+        "extent": 57,
+        "stopReason": "size-target"
+      },
+      "switch": {
+        "cycle": 401,
+        "simTimeSeconds": 5.005876624510995,
+        "F_occ": {
+          "attached": 38,
+          "sites": 38,
+          "fraction": 1
+        }
+      },
+      "commonSize": {
+        "targetCenterSpanUm": 9.8,
+        "selectedCycle": 4534,
+        "actualCenterSpanUm": 9.799999999999999,
+        "exactTarget": true,
+        "F_occ": {
+          "attached": 38,
+          "sites": 38,
+          "fraction": 1
+        },
+        "D_size": 2.275,
+        "terminalOpenLayers": 28,
+        "waist": {
+          "probeFullLayerCount": 3,
+          "lowerOffset": -1,
+          "upperOffset": 1,
+          "centerSpanUm": 0.35,
+          "inclusiveThicknessUm": 0.5249999999999999
+        },
+        "seedWaist": {
+          "probeFullLayerCount": 1,
+          "lowerOffset": 0,
+          "upperOffset": 0,
+          "centerSpanUm": 0,
+          "inclusiveThicknessUm": 0.175
+        },
+        "addedWaistUm": 0.3499999999999999
+      },
+      "survival": {
+        "originalIntervals": 8,
+        "survivingAtStop": 8,
+        "newPostCutoffIntervals": 20,
+        "reading": "survives",
+        "maxOriginalDepthUm": 2.275
+      },
+      "commonAge": [
+        {
+          "fraction": 0,
+          "requestedTimeSeconds": 0,
+          "atOrBefore": {
+            "cycle": 0,
+            "simTimeSeconds": 0,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 38,
+              "fraction": 0
+            }
+          },
+          "nextEvent": {
+            "cycle": 1,
+            "simTimeSeconds": 0.014593768299049664,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 38,
+              "fraction": 0
+            }
+          }
+        },
+        {
+          "fraction": 0.25,
+          "requestedTimeSeconds": 16.624280635774113,
+          "atOrBefore": {
+            "cycle": 1141,
+            "simTimeSeconds": 16.607541734987546,
+            "D": 1.0499999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 1142,
+            "simTimeSeconds": 16.654320347009445,
+            "D": 1.0499999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 0.5,
+          "requestedTimeSeconds": 33.248561271548226,
+          "atOrBefore": {
+            "cycle": 2242,
+            "simTimeSeconds": 33.24310900086932,
+            "D": 1.575,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 2243,
+            "simTimeSeconds": 33.25704898350215,
+            "D": 1.575,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 0.75,
+          "requestedTimeSeconds": 49.87284190732234,
+          "atOrBefore": {
+            "cycle": 3422,
+            "simTimeSeconds": 49.86890214238554,
+            "D": 1.9249999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 3423,
+            "simTimeSeconds": 49.8830146752129,
+            "D": 1.9249999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 1,
+          "requestedTimeSeconds": 66.49712254309645,
+          "atOrBefore": {
+            "cycle": 4534,
+            "simTimeSeconds": 66.49712254309645,
+            "D": 2.275,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": null
+        }
+      ],
+      "localFill": {
+        "source": "campaign readout, decoded retained full states",
+        "switch": {
+          "tick": 401,
+          "simTimeSeconds": 5.005876624510995,
+          "F_fill": 1,
+          "cells": 38,
+          "attached": 38,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": null,
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "zUm": -0.175,
+              "attached": true,
+              "fill": 1
+            },
+            {
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "zUm": 0.175,
+              "attached": true,
+              "fill": 1
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            }
+          ]
+        },
+        "afterSwitch": {
+          "tick": 402,
+          "simTimeSeconds": 5.016945819423387,
+          "F_fill": 1,
+          "cells": 38,
+          "attached": 38,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": null,
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "zUm": -0.175,
+              "attached": true,
+              "fill": 1
+            },
+            {
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "zUm": 0.175,
+              "attached": true,
+              "fill": 1
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            }
+          ]
+        },
+        "firstInactiveBoundary": {
+          "completedCycles": 401,
+          "simTimeSeconds": 5.005876624510995,
+          "cells": [
+            {
+              "offset": [
+                -2,
+                0,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                -1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                0,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                0,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                0,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                0,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                -1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                0,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                0,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                0,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            }
+          ]
+        },
+        "readoutCentralAttachedCount": 38,
+        "centralRegionSites": 38
+      }
+    },
+    "cf11-hil-c-h1-w8-s5": {
+      "rowId": "cf11-hil-c-h1-w8-s5",
+      "representation": "fine N126, 0.175 um, seed 4/1",
+      "widthCells": 8,
+      "seedRadius": 4,
+      "seedThickness": 1,
+      "dxUm": 0.175,
+      "dimsN": 126,
+      "region": {
+        "zOffsetCells": 1,
+        "zUm": 0.175,
+        "hexRadiusCells": 2,
+        "sites": 38
+      },
+      "terminal": {
+        "cycle": 4522,
+        "simTimeSeconds": 66.53573642396009,
+        "extent": 57,
+        "stopReason": "size-target"
+      },
+      "switch": {
+        "cycle": 398,
+        "simTimeSeconds": 5.003783679570893,
+        "F_occ": {
+          "attached": 38,
+          "sites": 38,
+          "fraction": 1
+        }
+      },
+      "commonSize": {
+        "targetCenterSpanUm": 9.8,
+        "selectedCycle": 4522,
+        "actualCenterSpanUm": 9.799999999999999,
+        "exactTarget": true,
+        "F_occ": {
+          "attached": 38,
+          "sites": 38,
+          "fraction": 1
+        },
+        "D_size": 1.9249999999999998,
+        "terminalOpenLayers": 24,
+        "waist": {
+          "probeFullLayerCount": 7,
+          "lowerOffset": -3,
+          "upperOffset": 3,
+          "centerSpanUm": 1.0499999999999998,
+          "inclusiveThicknessUm": 1.2249999999999999
+        },
+        "seedWaist": {
+          "probeFullLayerCount": 1,
+          "lowerOffset": 0,
+          "upperOffset": 0,
+          "centerSpanUm": 0,
+          "inclusiveThicknessUm": 0.175
+        },
+        "addedWaistUm": 1.0499999999999998
+      },
+      "survival": {
+        "originalIntervals": 6,
+        "survivingAtStop": 4,
+        "newPostCutoffIntervals": 20,
+        "reading": "survives",
+        "maxOriginalDepthUm": 1.9249999999999998
+      },
+      "commonAge": [
+        {
+          "fraction": 0,
+          "requestedTimeSeconds": 0,
+          "atOrBefore": {
+            "cycle": 0,
+            "simTimeSeconds": 0,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 38,
+              "fraction": 0
+            }
+          },
+          "nextEvent": {
+            "cycle": 1,
+            "simTimeSeconds": 0.015614721116125491,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 38,
+              "fraction": 0
+            }
+          }
+        },
+        {
+          "fraction": 0.25,
+          "requestedTimeSeconds": 16.624280635774113,
+          "atOrBefore": {
+            "cycle": 1134,
+            "simTimeSeconds": 16.623280130955525,
+            "D": 0.7,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 1135,
+            "simTimeSeconds": 16.670058742977425,
+            "D": 0.7,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 0.5,
+          "requestedTimeSeconds": 33.248561271548226,
+          "atOrBefore": {
+            "cycle": 2227,
+            "simTimeSeconds": 33.24548408654394,
+            "D": 1.2249999999999999,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 2228,
+            "simTimeSeconds": 33.259424069171956,
+            "D": 1.2249999999999999,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 0.75,
+          "requestedTimeSeconds": 49.87284190732234,
+          "atOrBefore": {
+            "cycle": 3407,
+            "simTimeSeconds": 49.86661299161425,
+            "D": 1.575,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 3408,
+            "simTimeSeconds": 49.879505886721866,
+            "D": 1.575,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 1,
+          "requestedTimeSeconds": 66.49712254309645,
+          "atOrBefore": {
+            "cycle": 4519,
+            "simTimeSeconds": 66.48880753405598,
+            "D": 1.9249999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 4520,
+            "simTimeSeconds": 66.50444849500595,
+            "D": 1.9249999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        }
+      ],
+      "localFill": {
+        "source": "campaign readout, decoded retained full states",
+        "switch": {
+          "tick": 398,
+          "simTimeSeconds": 5.003783679570893,
+          "F_fill": 1,
+          "cells": 38,
+          "attached": 38,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": null,
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "zUm": -0.175,
+              "attached": true,
+              "fill": 1
+            },
+            {
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "zUm": 0.175,
+              "attached": true,
+              "fill": 1
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            }
+          ]
+        },
+        "afterSwitch": {
+          "tick": 399,
+          "simTimeSeconds": 5.015402622182426,
+          "F_fill": 1,
+          "cells": 38,
+          "attached": 38,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": null,
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "zUm": -0.175,
+              "attached": true,
+              "fill": 1
+            },
+            {
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "zUm": 0.175,
+              "attached": true,
+              "fill": 1
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.175,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.175,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            }
+          ]
+        },
+        "firstInactiveBoundary": {
+          "completedCycles": 398,
+          "simTimeSeconds": 5.003783679570893,
+          "cells": [
+            {
+              "offset": [
+                -2,
+                0,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                -1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                0,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                0,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -2,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -1,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                0,
+                -1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                0,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                -1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                0,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                0,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -2,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -1,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                0,
+                1
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            }
+          ]
+        },
+        "readoutCentralAttachedCount": 38,
+        "centralRegionSites": 38
+      }
+    },
+    "cf11-hil-c-h3-w6-s5": {
+      "rowId": "cf11-hil-c-h3-w6-s5",
+      "representation": "fine N126, 0.175 um, seed 4/3",
+      "widthCells": 6,
+      "seedRadius": 4,
+      "seedThickness": 3,
+      "dxUm": 0.175,
+      "dimsN": 126,
+      "region": {
+        "zOffsetCells": 2,
+        "zUm": 0.35,
+        "hexRadiusCells": 2,
+        "sites": 38
+      },
+      "terminal": {
+        "cycle": 4623,
+        "simTimeSeconds": 67.68544206534918,
+        "extent": 57,
+        "stopReason": "size-target"
+      },
+      "switch": {
+        "cycle": 394,
+        "simTimeSeconds": 5.008023410013196,
+        "F_occ": {
+          "attached": 38,
+          "sites": 38,
+          "fraction": 1
+        }
+      },
+      "commonSize": {
+        "targetCenterSpanUm": 9.8,
+        "selectedCycle": 4623,
+        "actualCenterSpanUm": 9.799999999999999,
+        "exactTarget": true,
+        "F_occ": {
+          "attached": 38,
+          "sites": 38,
+          "fraction": 1
+        },
+        "D_size": 2.275,
+        "terminalOpenLayers": 28,
+        "waist": {
+          "probeFullLayerCount": 5,
+          "lowerOffset": -2,
+          "upperOffset": 2,
+          "centerSpanUm": 0.7,
+          "inclusiveThicknessUm": 0.875
+        },
+        "seedWaist": {
+          "probeFullLayerCount": 3,
+          "lowerOffset": -1,
+          "upperOffset": 1,
+          "centerSpanUm": 0.35,
+          "inclusiveThicknessUm": 0.5249999999999999
+        },
+        "addedWaistUm": 0.3500000000000001
+      },
+      "survival": {
+        "originalIntervals": 8,
+        "survivingAtStop": 8,
+        "newPostCutoffIntervals": 20,
+        "reading": "survives",
+        "maxOriginalDepthUm": 2.275
+      },
+      "commonAge": [
+        {
+          "fraction": 0,
+          "requestedTimeSeconds": 0,
+          "atOrBefore": {
+            "cycle": 0,
+            "simTimeSeconds": 0,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 38,
+              "fraction": 0
+            }
+          },
+          "nextEvent": {
+            "cycle": 1,
+            "simTimeSeconds": 0.014918813621697733,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 38,
+              "fraction": 0
+            }
+          }
+        },
+        {
+          "fraction": 0.25,
+          "requestedTimeSeconds": 16.624280635774113,
+          "atOrBefore": {
+            "cycle": 1128,
+            "simTimeSeconds": 16.612779781342613,
+            "D": 1.0499999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 1129,
+            "simTimeSeconds": 16.625606714464976,
+            "D": 1.0499999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 0.5,
+          "requestedTimeSeconds": 33.248561271548226,
+          "atOrBefore": {
+            "cycle": 2268,
+            "simTimeSeconds": 33.23674559717797,
+            "D": 1.575,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 2269,
+            "simTimeSeconds": 33.251037588535965,
+            "D": 1.575,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 0.75,
+          "requestedTimeSeconds": 49.87284190732234,
+          "atOrBefore": {
+            "cycle": 3435,
+            "simTimeSeconds": 49.861243211982526,
+            "D": 1.9249999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 3436,
+            "simTimeSeconds": 49.87667115926003,
+            "D": 1.9249999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 1,
+          "requestedTimeSeconds": 66.49712254309645,
+          "atOrBefore": {
+            "cycle": 4548,
+            "simTimeSeconds": 66.48932599728855,
+            "D": 2.275,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 4549,
+            "simTimeSeconds": 66.50510074778883,
+            "D": 2.275,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        }
+      ],
+      "localFill": {
+        "source": "campaign readout, decoded retained full states",
+        "switch": {
+          "tick": 394,
+          "simTimeSeconds": 5.008023410013196,
+          "F_fill": 1,
+          "cells": 38,
+          "attached": 38,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": null,
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -2
+              ],
+              "zUm": -0.35,
+              "attached": true,
+              "fill": 1
+            },
+            {
+              "offset": [
+                0,
+                0,
+                2
+              ],
+              "zUm": 0.35,
+              "attached": true,
+              "fill": 1
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            }
+          ]
+        },
+        "afterSwitch": {
+          "tick": 395,
+          "simTimeSeconds": 5.019781531399108,
+          "F_fill": 1,
+          "cells": 38,
+          "attached": 38,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": null,
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -2
+              ],
+              "zUm": -0.35,
+              "attached": true,
+              "fill": 1
+            },
+            {
+              "offset": [
+                0,
+                0,
+                2
+              ],
+              "zUm": 0.35,
+              "attached": true,
+              "fill": 1
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            }
+          ]
+        },
+        "firstInactiveBoundary": {
+          "completedCycles": 394,
+          "simTimeSeconds": 5.008023410013196,
+          "cells": [
+            {
+              "offset": [
+                -2,
+                0,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                -1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                0,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                0,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                0,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                0,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                -1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                0,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                0,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                0,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                0,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            }
+          ]
+        },
+        "readoutCentralAttachedCount": 38,
+        "centralRegionSites": 38
+      }
+    },
+    "cf11-hil-c-h3-w8-s5": {
+      "rowId": "cf11-hil-c-h3-w8-s5",
+      "representation": "fine N126, 0.175 um, seed 4/3",
+      "widthCells": 8,
+      "seedRadius": 4,
+      "seedThickness": 3,
+      "dxUm": 0.175,
+      "dimsN": 126,
+      "region": {
+        "zOffsetCells": 2,
+        "zUm": 0.35,
+        "hexRadiusCells": 2,
+        "sites": 38
+      },
+      "terminal": {
+        "cycle": 4614,
+        "simTimeSeconds": 67.73011329325074,
+        "extent": 57,
+        "stopReason": "size-target"
+      },
+      "switch": {
+        "cycle": 392,
+        "simTimeSeconds": 5.006897154874841,
+        "F_occ": {
+          "attached": 38,
+          "sites": 38,
+          "fraction": 1
+        }
+      },
+      "commonSize": {
+        "targetCenterSpanUm": 9.8,
+        "selectedCycle": 4614,
+        "actualCenterSpanUm": 9.799999999999999,
+        "exactTarget": true,
+        "F_occ": {
+          "attached": 38,
+          "sites": 38,
+          "fraction": 1
+        },
+        "D_size": 1.9249999999999998,
+        "terminalOpenLayers": 24,
+        "waist": {
+          "probeFullLayerCount": 9,
+          "lowerOffset": -4,
+          "upperOffset": 4,
+          "centerSpanUm": 1.4,
+          "inclusiveThicknessUm": 1.575
+        },
+        "seedWaist": {
+          "probeFullLayerCount": 3,
+          "lowerOffset": -1,
+          "upperOffset": 1,
+          "centerSpanUm": 0.35,
+          "inclusiveThicknessUm": 0.5249999999999999
+        },
+        "addedWaistUm": 1.05
+      },
+      "survival": {
+        "originalIntervals": 6,
+        "survivingAtStop": 4,
+        "newPostCutoffIntervals": 20,
+        "reading": "survives",
+        "maxOriginalDepthUm": 1.9249999999999998
+      },
+      "commonAge": [
+        {
+          "fraction": 0,
+          "requestedTimeSeconds": 0,
+          "atOrBefore": {
+            "cycle": 0,
+            "simTimeSeconds": 0,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 38,
+              "fraction": 0
+            }
+          },
+          "nextEvent": {
+            "cycle": 1,
+            "simTimeSeconds": 0.015918264163074295,
+            "D": 0,
+            "F_occ": {
+              "attached": 0,
+              "sites": 38,
+              "fraction": 0
+            }
+          }
+        },
+        {
+          "fraction": 0.25,
+          "requestedTimeSeconds": 16.624280635774113,
+          "atOrBefore": {
+            "cycle": 1110,
+            "simTimeSeconds": 16.61478954562963,
+            "D": 0.7,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 1111,
+            "simTimeSeconds": 16.62755634739119,
+            "D": 0.7,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 0.5,
+          "requestedTimeSeconds": 33.248561271548226,
+          "atOrBefore": {
+            "cycle": 2253,
+            "simTimeSeconds": 33.24763312391929,
+            "D": 1.2249999999999999,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 2254,
+            "simTimeSeconds": 33.26192893039845,
+            "D": 1.2249999999999999,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 0.75,
+          "requestedTimeSeconds": 49.87284190732234,
+          "atOrBefore": {
+            "cycle": 3422,
+            "simTimeSeconds": 49.87255040978446,
+            "D": 1.575,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 3423,
+            "simTimeSeconds": 49.88771764758093,
+            "D": 1.575,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        },
+        {
+          "fraction": 1,
+          "requestedTimeSeconds": 66.49712254309645,
+          "atOrBefore": {
+            "cycle": 4536,
+            "simTimeSeconds": 66.48794631107835,
+            "D": 1.9249999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          },
+          "nextEvent": {
+            "cycle": 4537,
+            "simTimeSeconds": 66.50381946132157,
+            "D": 1.9249999999999998,
+            "F_occ": {
+              "attached": 38,
+              "sites": 38,
+              "fraction": 1
+            }
+          }
+        }
+      ],
+      "localFill": {
+        "source": "campaign readout, decoded retained full states",
+        "switch": {
+          "tick": 392,
+          "simTimeSeconds": 5.006897154874841,
+          "F_fill": 1,
+          "cells": 38,
+          "attached": 38,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": null,
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -2
+              ],
+              "zUm": -0.35,
+              "attached": true,
+              "fill": 1
+            },
+            {
+              "offset": [
+                0,
+                0,
+                2
+              ],
+              "zUm": 0.35,
+              "attached": true,
+              "fill": 1
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            }
+          ]
+        },
+        "afterSwitch": {
+          "tick": 393,
+          "simTimeSeconds": 5.018704979411363,
+          "F_fill": 1,
+          "cells": 38,
+          "attached": 38,
+          "attachedCellsHaveFillOne": true,
+          "unattachedFill": null,
+          "axisCells": [
+            {
+              "offset": [
+                0,
+                0,
+                -2
+              ],
+              "zUm": -0.35,
+              "attached": true,
+              "fill": 1
+            },
+            {
+              "offset": [
+                0,
+                0,
+                2
+              ],
+              "zUm": 0.35,
+              "attached": true,
+              "fill": 1
+            }
+          ],
+          "profileByPlaneAndRing": [
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": -0.35,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 0,
+              "hexRadiusTimesDxUm": 0,
+              "cells": 1,
+              "attached": 1,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 1,
+              "hexRadiusTimesDxUm": 0.175,
+              "cells": 6,
+              "attached": 6,
+              "meanFillAttachedAsOne": 1
+            },
+            {
+              "zUm": 0.35,
+              "hexRadiusCells": 2,
+              "hexRadiusTimesDxUm": 0.35,
+              "cells": 12,
+              "attached": 12,
+              "meanFillAttachedAsOne": 1
+            }
+          ]
+        },
+        "firstInactiveBoundary": {
+          "completedCycles": 392,
+          "simTimeSeconds": 5.006897154874841,
+          "cells": [
+            {
+              "offset": [
+                -2,
+                0,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                -1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                0,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                0,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -2,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -1,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                0,
+                -2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                0,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -2,
+                2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                -1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                0,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                -1,
+                2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                -1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                0,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                0,
+                2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                -1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                0,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                1,
+                1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -2,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                -1,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            },
+            {
+              "offset": [
+                2,
+                0,
+                2
+              ],
+              "presentOnBoundary": false,
+              "fill": null,
+              "sigmaBoundary": null,
+              "alphaHKBoundary": null,
+              "facet": null
+            }
+          ]
+        },
+        "readoutCentralAttachedCount": 38,
+        "centralRegionSites": 38
+      }
+    }
+  },
+  "coarseDemonstration": {
+    "gd21-bld-w1-t4p5-c025-early5-w3": {
+      "expected": {
+        "switchCycle": 131,
+        "switchSimTimeSeconds": 5.021064751997452,
+        "F_occ": 0,
+        "D_size": 2.0999999999999996,
+        "originalIntervals": 4,
+        "survivingAtStop": 4,
+        "terminalSimTimeSeconds": 77.05818766378351,
+        "actualSwitchSeconds": 5.021064751997452
+      },
+      "observed": {
+        "demonstration": {
+          "switchCycle": 131,
+          "switchSimTimeSeconds": 5.021064751997452,
+          "F_occ": 0,
+          "D_size": 2.0999999999999996,
+          "originalIntervals": 4,
+          "survivingAtStop": 4,
+          "terminalSimTimeSeconds": 77.05818766378351,
+          "actualSwitchSeconds": 5.021064751997452,
+          "exactTarget": true
+        },
+        "operands": {
+          "switchCycle": 131,
+          "switchSimTimeSeconds": 5.021064751997452,
+          "F_occ": 0,
+          "D_size": 2.0999999999999996,
+          "originalIntervals": 4,
+          "survivingAtStop": 4,
+          "terminalSimTimeSeconds": 77.05818766378351,
+          "actualSwitchSeconds": 5.021064751997452,
+          "exactTarget": true
+        }
+      },
+      "pinned": {
+        "spec": "922ac5d28cba7ad137ffd908f9521bb8b50fe73c4703a166460e6ed645b6497a",
+        "result": "dd55c5fe66d00af0b43183c901f54f7b277b5f4bdfa62c0d2d1d1776e77fc0ae",
+        "events": "c53833c2deb2c4098ad481bbc0f2b3d827c41ca936a9cf08cc68c758d7805bae"
+      },
+      "digestsMatch": true
+    },
+    "gd21-bld-w2-t4p5-w4-early5": {
+      "expected": {
+        "switchCycle": 127,
+        "switchSimTimeSeconds": 5.026772717363253,
+        "F_occ": 1,
+        "D_size": 0,
+        "originalIntervals": 2,
+        "survivingAtStop": 0,
+        "terminalSimTimeSeconds": 77.27576076756682,
+        "actualSwitchSeconds": 5.026772717363253
+      },
+      "observed": {
+        "demonstration": {
+          "switchCycle": 127,
+          "switchSimTimeSeconds": 5.026772717363253,
+          "F_occ": 1,
+          "D_size": 0,
+          "originalIntervals": 2,
+          "survivingAtStop": 0,
+          "terminalSimTimeSeconds": 77.27576076756682,
+          "actualSwitchSeconds": 5.026772717363253,
+          "exactTarget": true
+        },
+        "operands": {
+          "switchCycle": 127,
+          "switchSimTimeSeconds": 5.026772717363253,
+          "F_occ": 1,
+          "D_size": 0,
+          "originalIntervals": 2,
+          "survivingAtStop": 0,
+          "terminalSimTimeSeconds": 77.27576076756682,
+          "actualSwitchSeconds": 5.026772717363253,
+          "exactTarget": true
+        }
+      },
+      "pinned": {
+        "spec": "2066d5d5f95278105867245688557f7c109042f1fef0cfa93abd0cba24cbf573",
+        "result": "67e04fe307cc6be5293b4d9dc912624ecfb545d6359d862775befad2134fa6b2",
+        "events": "72d6a7a292bf25ec01144c19e237a51a5adb972f9bc5388db2017b2e6d62ed29"
+      },
+      "digestsMatch": true
+    }
+  },
+  "coarseFaces": {
+    "deltaF": {
+      "value": 0.3831755245618025,
+      "reading": "same"
+    },
+    "deltaS": {
+      "value": 2.0999999999999996,
+      "reading": "same"
+    },
+    "deltaA": {
+      "value": 2.0999999999999996,
+      "reading": "same"
+    }
+  },
+  "thickness": {
+    "h1": {
+      "scored": true,
+      "rows": {
+        "narrow": "cf11-hil-c-h1-w6-s5",
+        "wide": "cf11-hil-c-h1-w8-s5"
+      },
+      "faces": {
+        "deltaF": {
+          "value": 0,
+          "reading": "none"
+        },
+        "deltaS": {
+          "value": 0.3500000000000001,
+          "reading": "same"
+        },
+        "deltaA": {
+          "value": 0.3500000000000001,
+          "reading": "same"
+        }
+      },
+      "reading": "partial",
+      "binarySplit": {
+        "narrow": "survives",
+        "wide": "survives",
+        "reproduced": false
+      }
+    },
+    "h3": {
+      "scored": true,
+      "rows": {
+        "narrow": "cf11-hil-c-h3-w6-s5",
+        "wide": "cf11-hil-c-h3-w8-s5"
+      },
+      "faces": {
+        "deltaF": {
+          "value": 0,
+          "reading": "none"
+        },
+        "deltaS": {
+          "value": 0.3500000000000001,
+          "reading": "same"
+        },
+        "deltaA": {
+          "value": 0.3500000000000001,
+          "reading": "same"
+        }
+      },
+      "reading": "partial",
+      "binarySplit": {
+        "narrow": "survives",
+        "wide": "survives",
+        "reproduced": false
+      }
+    }
+  },
+  "verdict": "missed",
+  "binarySplit": {
+    "reproducedAtBoth": false,
+    "thicknessesReproduced": 0,
+    "consequence": "The 4.46875 s entry stands."
+  },
+  "forecasts": {
+    "F78": "miss",
+    "F79": "hit"
+  },
+  "checks": [
+    {
+      "id": "0",
+      "name": "the analyzer call holds exactly the coarse pair and every fine size endpoint",
+      "passed": true,
+      "detail": {
+        "analyzedIds": [
+          "gd21-bld-w1-t4p5-c025-early5-w3",
+          "gd21-bld-w2-t4p5-w4-early5",
+          "cf11-hil-c-h1-w6-s5",
+          "cf11-hil-c-h1-w8-s5",
+          "cf11-hil-c-h3-w6-s5",
+          "cf11-hil-c-h3-w8-s5"
+        ],
+        "expectedAnalyzed": [
+          "gd21-bld-w1-t4p5-c025-early5-w3",
+          "gd21-bld-w2-t4p5-w4-early5",
+          "cf11-hil-c-h1-w6-s5",
+          "cf11-hil-c-h1-w8-s5",
+          "cf11-hil-c-h3-w6-s5",
+          "cf11-hil-c-h3-w8-s5"
+        ],
+        "statuses": [
+          [
+            "gd21-bld-w1-t4p5-c025-early5-w3",
+            "complete"
+          ],
+          [
+            "gd21-bld-w2-t4p5-w4-early5",
+            "complete"
+          ],
+          [
+            "cf11-hil-c-h1-w6-s5",
+            "complete"
+          ],
+          [
+            "cf11-hil-c-h1-w8-s5",
+            "complete"
+          ],
+          [
+            "cf11-hil-c-h3-w6-s5",
+            "complete"
+          ],
+          [
+            "cf11-hil-c-h3-w8-s5",
+            "complete"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "1",
+      "name": "coarse demonstration reproduces the committed values: gd21-bld-w1-t4p5-c025-early5-w3",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "switchCycle": 131,
+          "switchSimTimeSeconds": 5.021064751997452,
+          "F_occ": 0,
+          "D_size": 2.0999999999999996,
+          "originalIntervals": 4,
+          "survivingAtStop": 4,
+          "terminalSimTimeSeconds": 77.05818766378351,
+          "actualSwitchSeconds": 5.021064751997452
+        },
+        "observed": {
+          "demonstration": {
+            "switchCycle": 131,
+            "switchSimTimeSeconds": 5.021064751997452,
+            "F_occ": 0,
+            "D_size": 2.0999999999999996,
+            "originalIntervals": 4,
+            "survivingAtStop": 4,
+            "terminalSimTimeSeconds": 77.05818766378351,
+            "actualSwitchSeconds": 5.021064751997452,
+            "exactTarget": true
+          },
+          "operands": {
+            "switchCycle": 131,
+            "switchSimTimeSeconds": 5.021064751997452,
+            "F_occ": 0,
+            "D_size": 2.0999999999999996,
+            "originalIntervals": 4,
+            "survivingAtStop": 4,
+            "terminalSimTimeSeconds": 77.05818766378351,
+            "actualSwitchSeconds": 5.021064751997452,
+            "exactTarget": true
+          }
+        },
+        "pinned": {
+          "spec": "922ac5d28cba7ad137ffd908f9521bb8b50fe73c4703a166460e6ed645b6497a",
+          "result": "dd55c5fe66d00af0b43183c901f54f7b277b5f4bdfa62c0d2d1d1776e77fc0ae",
+          "events": "c53833c2deb2c4098ad481bbc0f2b3d827c41ca936a9cf08cc68c758d7805bae"
+        },
+        "digestsMatch": true
+      }
+    },
+    {
+      "id": "1",
+      "name": "coarse demonstration reproduces the committed values: gd21-bld-w2-t4p5-w4-early5",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "switchCycle": 127,
+          "switchSimTimeSeconds": 5.026772717363253,
+          "F_occ": 1,
+          "D_size": 0,
+          "originalIntervals": 2,
+          "survivingAtStop": 0,
+          "terminalSimTimeSeconds": 77.27576076756682,
+          "actualSwitchSeconds": 5.026772717363253
+        },
+        "observed": {
+          "demonstration": {
+            "switchCycle": 127,
+            "switchSimTimeSeconds": 5.026772717363253,
+            "F_occ": 1,
+            "D_size": 0,
+            "originalIntervals": 2,
+            "survivingAtStop": 0,
+            "terminalSimTimeSeconds": 77.27576076756682,
+            "actualSwitchSeconds": 5.026772717363253,
+            "exactTarget": true
+          },
+          "operands": {
+            "switchCycle": 127,
+            "switchSimTimeSeconds": 5.026772717363253,
+            "F_occ": 1,
+            "D_size": 0,
+            "originalIntervals": 2,
+            "survivingAtStop": 0,
+            "terminalSimTimeSeconds": 77.27576076756682,
+            "actualSwitchSeconds": 5.026772717363253,
+            "exactTarget": true
+          }
+        },
+        "pinned": {
+          "spec": "2066d5d5f95278105867245688557f7c109042f1fef0cfa93abd0cba24cbf573",
+          "result": "67e04fe307cc6be5293b4d9dc912624ecfb545d6359d862775befad2134fa6b2",
+          "events": "72d6a7a292bf25ec01144c19e237a51a5adb972f9bc5388db2017b2e6d62ed29"
+        },
+        "digestsMatch": true
+      }
+    },
+    {
+      "id": "2",
+      "name": "coarse region occupancy from events equals the recovered state: gd21-bld-w1-t4p5-c025-early5-w3",
+      "passed": true,
+      "detail": {
+        "analyzerSwitchCycle": 131,
+        "recoveredTick": 131,
+        "fromEvents": 0,
+        "fromState": 0
+      }
+    },
+    {
+      "id": "2",
+      "name": "coarse region occupancy from events equals the recovered state: gd21-bld-w2-t4p5-w4-early5",
+      "passed": true,
+      "detail": {
+        "analyzerSwitchCycle": 127,
+        "recoveredTick": 127,
+        "fromEvents": 14,
+        "fromState": 14
+      }
+    },
+    {
+      "id": "2",
+      "name": "fine switch, region occupancy and terminal agree across event and decoded-state paths: cf11-hil-c-h1-w6-s5",
+      "passed": true,
+      "detail": {
+        "analyzerSwitchCycle": 401,
+        "readoutSwitchTick": 401,
+        "fromEvents": 38,
+        "fromState": 38,
+        "regionSites": [
+          38,
+          38
+        ],
+        "terminal": {
+          "label": 4534,
+          "reconstruction": 4534,
+          "analyzer": 4534
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "fine switch, region occupancy and terminal agree across event and decoded-state paths: cf11-hil-c-h1-w8-s5",
+      "passed": true,
+      "detail": {
+        "analyzerSwitchCycle": 398,
+        "readoutSwitchTick": 398,
+        "fromEvents": 38,
+        "fromState": 38,
+        "regionSites": [
+          38,
+          38
+        ],
+        "terminal": {
+          "label": 4522,
+          "reconstruction": 4522,
+          "analyzer": 4522
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "fine switch, region occupancy and terminal agree across event and decoded-state paths: cf11-hil-c-h3-w6-s5",
+      "passed": true,
+      "detail": {
+        "analyzerSwitchCycle": 394,
+        "readoutSwitchTick": 394,
+        "fromEvents": 38,
+        "fromState": 38,
+        "regionSites": [
+          38,
+          38
+        ],
+        "terminal": {
+          "label": 4623,
+          "reconstruction": 4623,
+          "analyzer": 4623
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "fine switch, region occupancy and terminal agree across event and decoded-state paths: cf11-hil-c-h3-w8-s5",
+      "passed": true,
+      "detail": {
+        "analyzerSwitchCycle": 392,
+        "readoutSwitchTick": 392,
+        "fromEvents": 38,
+        "fromState": 38,
+        "regionSites": [
+          38,
+          38
+        ],
+        "terminal": {
+          "label": 4614,
+          "reconstruction": 4614,
+          "analyzer": 4614
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "pair differs only in width: gd21-bld-w1-t4p5-c025-early5-w3 / gd21-bld-w2-t4p5-w4-early5",
+      "passed": true,
+      "detail": {
+        "differing": [],
+        "widths": [
+          3,
+          4
+        ],
+        "history": {
+          "mode": "early-only",
+          "cutoffSeconds": 5
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "pair differs only in width: cf11-hil-c-h1-w6-s5 / cf11-hil-c-h1-w8-s5",
+      "passed": true,
+      "detail": {
+        "differing": [],
+        "widths": [
+          6,
+          8
+        ],
+        "history": {
+          "mode": "early-only",
+          "cutoffSeconds": 5
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "pair differs only in width: cf11-hil-c-h3-w6-s5 / cf11-hil-c-h3-w8-s5",
+      "passed": true,
+      "detail": {
+        "differing": [],
+        "widths": [
+          6,
+          8
+        ],
+        "history": {
+          "mode": "early-only",
+          "cutoffSeconds": 5
+        }
+      }
+    },
+    {
+      "id": "4",
+      "name": "swapping the coarse widths reads opposite on every face",
+      "passed": true,
+      "detail": {
+        "deltaF": {
+          "value": -0.3831755245618025,
+          "reading": "opposite"
+        },
+        "deltaS": {
+          "value": -2.0999999999999996,
+          "reading": "opposite"
+        },
+        "deltaA": {
+          "value": -2.0999999999999996,
+          "reading": "opposite"
+        }
+      }
+    },
+    {
+      "id": "4",
+      "name": "a row against itself reads none on every face",
+      "passed": true,
+      "detail": {
+        "deltaF": {
+          "value": 0,
+          "reading": "none"
+        },
+        "deltaS": {
+          "value": 0,
+          "reading": "none"
+        },
+        "deltaA": {
+          "value": 0,
+          "reading": "none"
+        }
+      }
+    },
+    {
+      "id": "5",
+      "name": "W3's depth at T_common exceeds W4's",
+      "passed": true,
+      "detail": {
+        "value": 2.0999999999999996,
+        "reading": "same"
+      }
+    },
+    {
+      "id": "5",
+      "name": "the coarse pair reads same on its local-fill and common-size faces",
+      "passed": true,
+      "detail": {
+        "deltaF": {
+          "value": 0.3831755245618025,
+          "reading": "same"
+        },
+        "deltaS": {
+          "value": 2.0999999999999996,
+          "reading": "same"
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "role": "campaign readout (hil-central-filling-nov11-readout.ts campaign)",
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-wp0-closeout\\readout\\campaign-readout.json",
+      "bytes": 19100273,
+      "sha256": "2d23b1f319acc038d5b1dc4482ae5b1b88b7ad4075a63b991055f0f410ec5a50"
+    },
+    {
+      "role": "cavity analyzer on the block C operands (post-phase10-cavity-analysis.ts rows)",
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-wp0-closeout\\analysis\\c-operands.json",
+      "bytes": 2110799,
+      "sha256": "06f659c1b18721e6bd586dedc240e52c23c435376ea1db464b4b8e88a737bcf4"
+    },
+    {
+      "role": "cavity analyzer on the coarse pair alone (check 1's demonstration)",
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-wp0-closeout\\analysis\\coarse-demonstration.json",
+      "bytes": 476827,
+      "sha256": "85efe65fc897f8d772f3bc582fa9258d5052f3ecb7d7b069980035ad9132fe9f"
+    },
+    {
+      "role": "committed coarse operand pins",
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\evidence\\hil-central-filling-2026-11-11\\comparison-inputs.json",
+      "bytes": 6756,
+      "sha256": "302a732a14e50bf145cf167f5c00bbe74927dbc966310b3ff9601d6a8e2a9711"
+    },
+    {
+      "role": "committed coarse switch states C and C+1",
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\evidence\\warm-switch-analysis-2026-11-11\\recovered-state\\summary.json",
+      "bytes": 155360,
+      "sha256": "637f340ab2fcbc131c0ad378887ef7ca7200c163811032559a3c4d48921e6839"
+    },
+    {
+      "role": "committed coarse terminal outcomes",
+      "path": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\evidence\\hil-adventures-2026-11-12\\analysis-2026-11-13\\warm.json",
+      "bytes": 81849,
+      "sha256": "f5fbe9a6999bf2b69dac2aed0297e26c019cbf04006a70c19018a04fe0d04d92"
+    }
+  ],
+  "analyzerProvenance": {
+    "operands": {
+      "command": [
+        "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe",
+        "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\runner\\src\\post-phase10-cavity-analysis.ts",
+        "rows",
+        "out/phase10-wp0-closeout/analysis/c-operands.json",
+        "out/phase10-wp0-closeout/inputs/bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3",
+        "out/phase10-wp0-closeout/inputs/bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5",
+        "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11/rows/cf11-hil-c-h1-w6-s5",
+        "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11/rows/cf11-hil-c-h1-w8-s5",
+        "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11/rows/cf11-hil-c-h3-w6-s5",
+        "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11/rows/cf11-hil-c-h3-w8-s5"
+      ],
+      "node": "v24.13.1",
+      "analysisGitHead": "95108775f082cd60828f15cf0c90cf11ac6e453e",
+      "analysisWorktreeDirty": false
+    },
+    "demonstration": {
+      "command": [
+        "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe",
+        "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\runner\\src\\post-phase10-cavity-analysis.ts",
+        "rows",
+        "out/phase10-wp0-closeout/analysis/coarse-demonstration.json",
+        "out/phase10-wp0-closeout/inputs/bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3",
+        "out/phase10-wp0-closeout/inputs/bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5"
+      ],
+      "node": "v24.13.1",
+      "analysisGitHead": "95108775f082cd60828f15cf0c90cf11ac6e453e",
+      "analysisWorktreeDirty": false
+    }
+  },
+  "readoutProvenance": {
+    "createdAt": "2026-12-06T22:47:31.084Z",
+    "command": [
+      "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe",
+      "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\runner\\src\\hil-central-filling-nov11-readout.ts",
+      "campaign",
+      "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11",
+      "out/phase10-wp0-closeout/readout/campaign-readout.json"
+    ],
+    "census": {
+      "requestedRows": 40,
+      "sizeEndpoints": 40,
+      "rowsWithCaptures": 40,
+      "retainedStates": 944
+    }
+  },
+  "command": [
+    "C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node.exe",
+    "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\evidence\\phase10-wp0-fine-endpoints-v1\\score.mjs",
+    "--repo",
+    ".",
+    "--readout",
+    "out/phase10-wp0-closeout/readout/campaign-readout.json",
+    "--analysis",
+    "out/phase10-wp0-closeout/analysis/c-operands.json",
+    "--coarse-demo",
+    "out/phase10-wp0-closeout/analysis/coarse-demonstration.json",
+    "--out",
+    "out/phase10-wp0-closeout/score/table.json"
+  ]
+}

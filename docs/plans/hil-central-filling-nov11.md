@@ -1,8 +1,12 @@
 # Plan — HIL central-filling and growth-memory wave
 
 - **Phase:** active Phase 10, charter sections 2.5/3.2; accepted ADRs 0058–0060/0062.
-- **Status:** RUNNING, November13 at22:12Pacific:36/40 endpoints and4 fine workers,0 queued, no reported errors. Fine extents21/19/19/21 toward57; keep producer aa20f96 fixed.
-- **Started / last touched:** 2026-11-11 / 2026-11-13 by Codex.
+- **Status:** ENDED. The last fine row finished on 2026-11-30, and on 2026-12-06 the campaign
+  readout found 40 of 40 rows at their size endpoints. Block C is read: its prediction is missed
+  ([Block C endpoints](#block-c-endpoints--december-6)). Blocks A and B are unanalyzed. Producer
+  `aa20f96` stays fixed and its checkout is read only.
+- **Started / last touched:** 2026-11-11 by Codex / 2026-12-06 by Claude Opus 5.5 for the Phase 10
+  program (block C and preservation only).
 - **Authority:** maker requests the next wave entirely on HIL, using its 20-worker allocation,
   with a finite queue as large as scientifically useful. Existing resumability/no wall-limit direction remains.
 - **Checkout:** reuse `codex/hil-oct31-resume-record` at
@@ -159,6 +163,10 @@ NAS collection `hil-central-filling@2026-11-11` after completion, with immutable
 copy-first publication and fresh restore under ADR0051/0061. Register the owner before durable
 placement. Git holds code, concise results, manifests and receipts. Keep all original outputs;
 the separate completed October21 HIL preservation remains outstanding and its checkout stays open.
+Done 2026-12-06 by the Phase 10 program: the campaign's output and WP0's readout of it are
+`hil-central-filling@2026-11-11`, active after copy-first publication and two verified fresh
+restores ([preservation plan](phase10-program-preservation-dec01.md), section E). The originals
+here are retained.
 
 November11 bounded source-currency check reopened [M1 v2](https://arxiv.org/abs/1910.09067),
 [TAX2 v1](https://arxiv.org/abs/2306.13087) and the
@@ -258,6 +266,39 @@ capacity measurement was repeated for this operational status check.
 
 The [November13 live snapshot](../../evidence/hil-adventures-2026-11-12/status-2026-11-13.json) records the four fine rows at632-674 completed updates,7.84611225552792-8.546667805908633 simulated seconds and extents17/15/17/17. All four remain active; the slow growth is not a scientific failure or elapsed-time stopping criterion.
 
+## Block C endpoints — December 6
+
+The maker handed this plan's block C readout and the campaign's preservation to the
+[Phase 10 two-month program](phase10-two-month-program-nov30.md) on 2026-12-06 with "Hand it
+over", read-only on this checkout. Its
+[WP0 closeout protocol](phase10-two-month-program-nov30.md#wp0-closeout-protocol-fine-endpoint-table-registered-2026-12-06-before-any-fine-row-result-is-read),
+committed at `9510877` before any fine-row result was read, fixed the operational reading of
+"same direction": three faces per fine thickness (local fill of the central region at the 5 s
+switch, opening depth at the exact 9.8 µm span and at the common age T_common), each signed so the
+coarse pair is positive, all three required at both thicknesses. Values from its
+[table](../../evidence/phase10-wp0-fine-endpoints-v1/table.json) (SHA-256 `3de51b35…`); the
+[results page](../../evidence/phase10-wp0-fine-endpoints-v1/README.md) has every face, sample and
+check, and one non-author recomputation matched every number and reading among 181 compared
+fields (its one listed mismatch is a label for the same meaning).
+
+| Row | Status, stop | Terminal cycle, age (s), extent | F_fill / F_occ at the switch | D_size (µm) | D_age at T_common (µm) | Original openings at the stop |
+|---|---|---|---|---|---|---|
+| `cf11-hil-c-h1-w6-s5` | size endpoint, `size-target` | 4,534, 66.49712254309645, 57 | 1 / 38 of 38 | 2.275 | 2.275 | 8 of 8 survive |
+| `cf11-hil-c-h1-w8-s5` | size endpoint, `size-target` | 4,522, 66.53573642396009, 57 | 1 / 38 of 38 | 1.9249999999999998 | 1.9249999999999998 | 4 of 6 survive |
+| `cf11-hil-c-h3-w6-s5` | size endpoint, `size-target` | 4,623, 67.68544206534918, 57 | 1 / 38 of 38 | 2.275 | 2.275 | 8 of 8 survive |
+| `cf11-hil-c-h3-w8-s5` | size endpoint, `size-target` | 4,614, 67.73011329325074, 57 | 1 / 38 of 38 | 1.9249999999999998 | 1.9249999999999998 | 4 of 6 survive |
+
+T_common is 66.49712254309645 s, the minimum terminal age over the six operands. The coarse pair
+reads at the switch W3 0 of 14 attached (local fill 0.6168244754381975) and W4 14 of 14 (1); at
+9.8 µm 2.0999999999999996 against 0 µm; 4 of 4 against 0 of 2 originals surviving.
+
+**Verdict: the prediction is missed.** Both fine thicknesses read "partial": the local-fill face
+reads "none" (every fine row has all 38 central sites attached at the switch), while both depth
+faces read "same" (the width-6 opening 0.35 µm deeper). In this plan's words, failure narrows the
+central-filling/opening contrast "to representation/seed". The coarse width-3/4 binary split is
+reproduced at neither thickness: both fine widths keep original openings to 9.8 µm. Development
+evidence about `aggregate-hv-g1h1-v6`, not continuum convergence or domain independence.
+
 ## Steps
 
 - [x] Register finite roster, predictions, permanent capture timing and scope before implementation.
@@ -265,6 +306,13 @@ The [November13 live snapshot](../../evidence/hil-adventures-2026-11-12/status-2
 - [x] Execute short capture/restart witness, required checks and bounded review.
 - [x] Commit/publish producer and launch20workers; record actual restart and log paths.
 - [ ] Analyze complete matched groups; preserve full output on NAS and verify recovery.
+  - [x] Block C: four fine endpoints and the verdict, 2026-12-06 (above).
+  - [ ] Blocks A and B: not analyzed. WP0's campaign readout covers all 40 rows and goes to the
+        NAS with the campaign; WP0 scored nothing for A or B.
+  - [x] Preserve on NAS and verify recovery: `hil-central-filling@2026-11-11`, section E of the
+        [preservation plan](phase10-program-preservation-dec01.md). Done 2026-12-06: published,
+        restored fresh twice and verified in full, 4,372 files and 8,786,614,182 bytes, and
+        registered active.
 
 ## Out of scope
 
@@ -287,3 +335,5 @@ No claim of continuum convergence, geometry-only causality or new ice physics.
 
 Will timing precede persistent opening across widths, and will the comparison survive smaller
 timesteps and the two finer seed representations? Those are outcomes, not launch prerequisites.
+Block C answered the second half for representation on 2026-12-06: not in the predicted form
+(missed, above). The timestep half belongs to blocks A and B, which are unanalyzed.

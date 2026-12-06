@@ -4521,17 +4521,30 @@
     {
       "assetId": "hil-central-filling",
       "version": "2026-11-11",
-      "state": "provisional",
+      "state": "active",
       "ownerWorkstream": "hil-central-filling-nov11",
       "locator": "collections/hil-central-filling/2026-11-11/payload",
       "historicalRepoPath": null,
       "legacyAliases": [],
       "storageClass": "external-evidence",
       "aggregate": {
-        "files": 0,
-        "bytes": 0
+        "files": 4372,
+        "bytes": 8786614182
       },
-      "ownerManifest": null,
+      "ownerManifest": {
+        "storage": "tracked",
+        "path": "docs/nas-assets/manifests/hil-central-filling/2026-11-11.json",
+        "format": "snowflake-nas-ledger-v1",
+        "bytes": 1210218,
+        "sha256": "9b4d7f36dcd9b8e9fe64214977e3ae3bd31797e0defd7425d3696cffed9e4741",
+        "selector": {
+          "kind": "path-prefixes",
+          "include": [
+            "collections/hil-central-filling/2026-11-11/payload"
+          ],
+          "exclude": []
+        }
+      },
       "rights": {
         "kind": "project-owned",
         "redistribution": "allowed"
@@ -4563,7 +4576,9 @@
           "docs/plans/phase10-two-month-program-nov30.md"
         ],
         "claimRefs": [
-          "evidence/hil-central-filling-2026-11-11/README.md"
+          "evidence/hil-central-filling-2026-11-11/README.md",
+          "evidence/phase10-wp0-fine-endpoints-v1/README.md",
+          "evidence/phase10-wp0-fine-endpoints-v1/table.json"
         ]
       },
       "provenance": {
@@ -4576,35 +4591,38 @@
         "record": "docs/plans/hil-central-filling-nov11.md"
       },
       "restore": {
-        "status": "documented",
+        "status": "tested",
         "command": "npm run assets:restore -- --collection hil-central-filling@2026-11-11 --to out/restores/hil-central-filling-2026-11-11",
         "verifyCommand": "npm run assets:verify-restored -- --collection hil-central-filling@2026-11-11 --from out/restores/hil-central-filling-2026-11-11",
         "record": "docs/plans/phase10-program-preservation-dec01.md"
       },
       "verification": {
-        "status": "unavailable",
-        "at": null,
-        "host": null,
-        "receipt": null,
+        "status": "full-hash",
+        "at": "2026-12-06",
+        "host": "HIL",
+        "receipt": "_control/receipts/publication/hil-central-filling/2026-11-11/hil-central-filling-20261111-publish.json",
         "limits": [
-          "Pending stable-source inventory, publication and fresh restore.",
-          "The 40-row HIL central-filling campaign at producer aa20f96 with its controls, record, verification, witness and triage folders, and WP0's closeout readout and analyzer outputs."
+          "Publication receipt SHA-256 e4bccb115c9213cebdba88c34af683dc5e23f511bb164cdeb087d41e3eef6624.",
+          "Fresh restore receipt _control/receipts/restore/hil-central-filling/2026-11-11/hil-central-filling-20261111-restore.json SHA-256 5869e831ea9208db399c834c8b8b0aee3d52faa6448fc96d342a4aa6f4ab7933.",
+          "Exact scope and verification: docs/nas-assets/manifests/hil-central-filling/2026-11-11-verification.json.",
+          "Workstation originals retained (the producer checkout, read only, and the task worktree) and re-verified at registration; NAS and workstation are distinct domains, but no off-site recovery or prune authorization.",
+          "The 40-row HIL central-filling campaign at producer aa20f96 with its controls, record, verification, witness and triage folders, and WP0's closeout readout and analyzer outputs; all 2979 files the readout and analyzer outputs name are present."
         ]
       },
       "storageDomains": [
         "snowcrystal-nas"
       ],
       "backup": {
-        "status": "required-missing",
+        "status": "verified",
         "independentDomains": [
           "hil-workstation-c"
         ],
-        "receipts": []
+        "receipts": [
+          "docs/nas-assets/manifests/hil-central-filling/2026-11-11-verification.json"
+        ]
       },
       "supersedes": [],
-      "unresolved": [
-        "Publication and fresh-stage recovery pending; originals retained."
-      ]
+      "unresolved": []
     }
   ],
   "overlays": [

@@ -1,0 +1,38 @@
+{
+  "schema": "phase10-wp0-run-receipt-v1",
+  "name": "score",
+  "argv": [
+    "node",
+    "evidence/phase10-wp0-fine-endpoints-v1/score.mjs",
+    "--repo",
+    ".",
+    "--readout",
+    "out/phase10-wp0-closeout/readout/campaign-readout.json",
+    "--analysis",
+    "out/phase10-wp0-closeout/analysis/c-operands.json",
+    "--coarse-demo",
+    "out/phase10-wp0-closeout/analysis/coarse-demonstration.json",
+    "--out",
+    "out/phase10-wp0-closeout/score/table.json"
+  ],
+  "cwd": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432",
+  "node": "v24.13.1",
+  "pid": 36496,
+  "startedAt": "2026-12-06T22:50:00.236Z",
+  "endedAt": "2026-12-06T22:50:00.326Z",
+  "wallSeconds": 0.09,
+  "exitCode": 0,
+  "signal": null,
+  "gitBefore": {
+    "head": "0ec3939e754d27d4542ef60da018d18cf6b88bba",
+    "clean": true,
+    "porcelain": ""
+  },
+  "gitAfter": {
+    "head": "0ec3939e754d27d4542ef60da018d18cf6b88bba",
+    "clean": true,
+    "porcelain": ""
+  },
+  "stdoutLog": "score.stdout.log",
+  "stderrLog": "score.stderr.log"
+}

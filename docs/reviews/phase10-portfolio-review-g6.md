@@ -35,6 +35,19 @@ copied that day from the [K5 results page](../../evidence/phase10-known-answer-g
 (`table.json`, key `arms.k5-v7.error`). No lead changed, and this update also had the author's
 pass only.
 
+**Amended a third time 2026-12-06** after WP0's fine endpoint table missed block C's registered
+prediction, applying item 6 of the
+[WP0 closeout protocol](../plans/phase10-two-month-program-nov30.md#wp0-closeout-protocol-fine-endpoint-table-registered-2026-12-06-before-any-fine-row-result-is-read)
+as registered before any fine-row result was read. Lead 1's summary row and section, the
+definitions under the summary table, the recommendation and its reasons 1 to 3, the Before G6
+paragraph, the alternatives, lead 6's next experiment, the pending WP0 entry and the Sources
+changed; no other lead did. Its numbers were copied that day from the
+[WP0 results page](../../evidence/phase10-wp0-fine-endpoints-v1/README.md) and its `table.json`
+(keys `thickness`, `operands` and `binarySplit`), whose numbers and readings one non-author
+recomputation matched among the 181 fields it compared; it did not recompute every `operands`
+value (waist, open layers, new intervals, axis cells, profile). The amendment itself had the
+author's pass only.
+
 ## The criterion
 
 From the [charter](../../project%20charter.md), Phase 10, line 441, verbatim:
@@ -51,7 +64,7 @@ lines 347-351; [WP1b](../../evidence/phase10-known-answer-balance-v1/README.md),
 
 | Lead | Matched comparison | Result in one line | Checks | Next discriminating experiment | The agent's reading |
 |---|---|---|---|---|---|
-| 1. Warm preparation history | Early-only width arm against broad control, coarse grid and two fine seeds (W4) | Opening depth 3.50 µm coarse and 4.025 µm on both fine seeds, 0 in every control, at 9.8 µm span | Timestep, spacing, seed thickness, +20 s readout, prospective forecast; unresolved: v6 dependence; every loss through geometric hole fill; cells above the kinetic length; the coarse width-3/4 survival split not carried to the fine rows at the interim, their endpoints unread; timestep halving shifts some depths and times; the race at 4.375 s depends on timestep and stepping mode | WP0's fine endpoint table against its registered prediction (waits for its executor or the maker); then a hole-fill-withheld early-width test (not registered) | Promising with a recorded unresolved check |
+| 1. Warm preparation history | Early-only width arm against broad control, coarse grid and two fine seeds (W4) | Opening depth 3.50 µm coarse and 4.025 µm on both fine seeds, 0 in every control, at 9.8 µm span | Timestep, spacing, seed thickness, +20 s readout, prospective forecast; failed: the coarse width-3/4 central-filling contrast missed its fine-row prediction (WP0); unresolved: v6 dependence; every loss through geometric hole fill; cells above the kinetic length; timestep halving shifts some depths and times; the race at 4.375 s depends on timestep and stepping mode | A hole-fill-withheld early-width test (not registered) | Narrowed to "representation/seed" by WP0's miss; not counted in the recommendation |
 | 2. Cold core/tip lag | Four facet preparations at matched tip stages; N64 and N96; three CFLs; 0.35 and 0.175 µm | Prism-enabled gap 2 lattice units at the tip 8 and 9 samples against 0 or 1; 0.70 µm against 0.35 and 0.175 µm at the 2.8 µm tip | Timestep, domain, spacing, seed thickness; saved-field read "row- or stage-dependent" at entry states; unresolved: stage-specific; one-cell representation and attachment law; sizes differ across representations; v6 dependence | Shared-geometry intervention (to be defined; not registered) | Promising with a recorded unresolved check |
 | 3. Facet competition | Basal-only, prism-only and both against neither, -6.5 and -9.5 C, CFL .05 and .025 | +6/-2/+4 axial layers at -6.5 C and +2/-4/-2 at -9.5 C at 16.499190872203283 s | Timestep on the axial contrasts; both-minus-neither signs repeat on a tall seed; unresolved: occupancy not converged in timestep; separate arms on one wide seed, one spacing and domain; not additive; prescribed dips; v6 dependence | Tall-seed basal-only and prism-only arms (not registered) | Promising with a recorded unresolved check |
 | 4. Environment-history head start | Warming switch at extent 7 against 15, three pressures, source statics | 2.80/2.10/2.10 µm more axial growth over 27.824753761835478 s; later half .70/0/.70 µm | Timestep and domain (N64 to N96) on a shorter window; unresolved: the deciding N96 window has no timestep check; memory carrier unknown; source controls partial; no spacing check; occupancy timestep-sensitive; v6 dependence | Common-state intervention varying one retained component (not registered) | Promising with a recorded unresolved check |
@@ -62,47 +75,57 @@ lines 347-351; [WP1b](../../evidence/phase10-known-answer-balance-v1/README.md),
 
 "Promising with a recorded unresolved check" means every part the criterion names is present, with
 at least one numerical check of the deciding quantity and the rest recorded as unresolved; "not
-yet a lead" means a part is missing or the effect repeats another lead. Sources are under each lead.
+yet a lead" means a part is missing or the effect repeats another lead; "narrowed" means a
+registered prediction missed and its registered consequence applies. Sources are under each lead.
 
 ### The agent's recommendation for G6
 
-**Count leads 1 to 4 as promising, each with its recorded unresolved checks, and close Phase 10 at
-G6.** The reasons, each checkable below:
+**Count leads 2 to 4 as promising, each with its recorded unresolved checks, and close Phase 10 at
+G6.** Until 2026-12-06 this read "leads 1 to 4"; lead 1 left it when WP0 missed its prediction
+(Before G6). The reasons, each checkable below:
 1. Each has every part the criterion names: a matched comparison; a result with its scope and
    uncertainty; a timestep check of its deciding quantity (for lead 4 only on a shorter window,
-   with the deciding window's check recorded as unresolved); spacing or domain checks (leads 1, 2
+   with the deciding window's check recorded as unresolved); spacing or domain checks (leads 2
    and 4; recorded as unresolved for lead 3); observation checks; and a next experiment aimed at
    its main unresolved check, as
    [decision 0062](../decisions/0062-continue-phase10-exploration.md) requires (lines 111-112).
-2. They are four effects on four of the charter's five tracks (line 433): a warm opening, a cold
-   tip lead, opposed facet responses and a history head start. Lead 3 answers the starting-shape
-   track's question ([adaptive discovery](../plans/post-phase10-adaptive-discovery.md), line 444)
-   only in part: its separate facet arms ran on one wide seed. Leads 2 and 3 share the facet
-   preparations but read different quantities at different temperatures; leads 1 and 4 both carry
-   a prepared state forward with its carrier unknown, but through different interventions and
-   observables. If the maker judges either pair one effect, three leads remain; if both, two.
+2. They are three effects on three of the charter's five tracks (line 433): a cold tip lead,
+   opposed facet responses and a history head start. Lead 3 answers the starting-shape track's
+   question ([adaptive discovery](../plans/post-phase10-adaptive-discovery.md), line 444) only in
+   part: its separate facet arms ran on one wide seed. Leads 2 and 3 share the facet preparations
+   but read different quantities at different temperatures; if the maker judges them one effect,
+   two leads remain.
 3. The criterion asks for each lead's next discriminating experiment, not its result. Each is
-   concrete and none is registered: lead 1's waits for WP0's executor or the maker; lead 2's
-   saved-field read ran before G6, and its next, a shared-geometry intervention, is still to be
-   defined; lead 3's tall-seed arms are N64 rows on the existing stepping, which the charter's
-   stop on new fine-grid rows does not cover (line 439), though under v6 they would carry its
-   recorded error; lead 4's needs a state-intervention contract first. More configurations of the
-   same effects would add no lead.
+   concrete and none is registered: lead 2's saved-field read ran before G6, and its next, a
+   shared-geometry intervention, is still to be defined; lead 3's tall-seed arms are N64 rows on
+   the existing stepping, which the charter's stop on new fine-grid rows does not cover (line
+   439), though under v6 they would carry its recorded error; lead 4's needs a state-intervention
+   contract first. More configurations of the same effects would add no lead.
 4. Closing grants nothing: the leads stay development evidence with their unresolved checks;
    decision 0062 started no Phase 11 (line 21), Phase 7 stays on hold, and what follows is the
    maker's charter decision.
 
-**Before G6.** One result could still change this page. WP0's fine endpoint table can test lead
-1: if it misses its registered prediction, lead 1 narrows to "representation/seed" in that
-prediction's words, and leads 2 to 4 still meet the criterion, so the recommendation stands with
-three leads. Lead 2's saved-field read, which the agent recommended here on 2026-12-05, was
+**Before G6.** The registered result this page was waiting for arrived on 2026-12-06: WP0's fine
+endpoint table missed block C's registered prediction. Both fine seed thicknesses read "partial":
+at the 5 s switch all 38 central sites are attached at both widths, so the local-fill face reads
+"none", while the width-6 opening is 0.35 µm deeper than the width-8 one at 9.8 µm and at the
+common age (lead 1). As this page said before the read, lead 1 therefore "narrows to
+'representation/seed' in that prediction's words, and leads 2 to 4 still meet the criterion, so the
+recommendation stands with three leads". WP0 did not retest lead 1's named comparison, W4's
+early-only against broad contrast. Blocks A and B of the central-filling plan are still
+unanalyzed (Pending results, below), and a maker decision can still change a lead. Lead 2's saved-field read, which the agent recommended here on 2026-12-05, was
 registered that day on the maker's "Yes, register it" and ran on 2026-12-06. Its reading,
 "row- or stage-dependent" at entry states, neither sharpens nor weakens lead 2's reading (lead 2,
 below).
 
 The alternatives, and what each changes:
-- *Count only leads 1 and 2, the two with a spacing check, and close.* Phase 10 closes; the facet
-  and history results stay candidates the maker did not accept.
+- *Also count lead 1, narrowed.* Four leads, and Phase 10 closes. W4's contrast keeps its
+  timestep, spacing and seed checks; what failed is the width-3/4 central-filling contrast this
+  page counts inside lead 1, which on 0.175 µm cells did not appear in the predicted form. The
+  maker would accept lead 1 with that failure recorded as its representation check.
+- *Count only leads 1 and 2, the two with a spacing check, and close.* This needs lead 1 counted
+  narrowed. Phase 10 closes; the facet and history results stay candidates the maker did not
+  accept.
 - *Also count lead 5.* Adds a lead that does not separate shape from volume and surface, whose
   later windows mostly tie, and whose deciding number has no timestep, spacing or domain check on
   the committed record.
@@ -150,8 +173,14 @@ sensitivity, not confidence intervals"
     the geometric hole-fill rule attached the central cell in that same layer" (review, line 23).
   - Scale: openings "a few cells wide on 0.35 µm cells, above the kinetic length of about
     0.14 µm" (program plan, lines 33-34); the 0.175 µm cells are above it too.
-  - Fine endpoints: at the interim "the coarse binary split between survival and loss does not"
-    carry across; the four endpoints are "still outstanding" (review, line 25).
+  - Fine endpoints, read 2026-12-06 and now a failed check: block C's prediction is missed
+    ([WP0 results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md); `table.json`, keys
+    `thickness` and `operands`). At the 5 s switch every fine row has all 38 central sites
+    attached, where coarse W3 has 0 of 14 and W4 14 of 14, so the local-fill face reads "none" at
+    both seed thicknesses. The width-6 opening is deeper than the width-8 one at both, 2.275
+    against 1.9249999999999998 µm at 9.8 µm and at the common age 66.49712254309645 s, and both
+    fine widths keep original openings to 9.8 µm (8 of 8 and 4 of 6), so the coarse binary split
+    is reproduced at neither thickness.
   - Timestep: halving it preserves persistence but shifts one depth, -5 C at fraction .10 and 3 s
     of preparation, from 2.8 to 2.45 µm ([supply-onset plan](../plans/hil-supply-onset-nov13.md),
     lines 156-158), and W4's fine thin broad time to size from 56.70347153158861 to
@@ -160,17 +189,21 @@ sensitivity, not confidence intervals"
     where the two finer archive rows attach "the 24-site lateral group first" (program plan, lines
     147 and 4233-4237; [WP3](../../evidence/phase10-oracle-modes-v1/README.md), line 39); the
     largest fixed timestep also gave the 12-site axial group (front-forecast plan, line 85).
-- **Next discriminating experiment.** WP0's four fine endpoints against their registered
-  prediction, "same direction of central-filling/opening contrast; failure narrows it to
-  representation/seed" ([central-filling plan](../plans/hil-central-filling-nov11.md), lines
-  82-84); waiting (see Pending). Then whether withholding geometric completion changes the fate of
-  matched early-width histories (review, line 52), an explicit extension of the chartered
-  experiment ([front-forecast plan](../plans/hil-front-forecast-nov26.md), line 67); not registered.
-- **The agent's reading.** Promising with a recorded unresolved check: the early-only against
-  broad contrast survived every timestep, spacing and seed check it received, but the coarse
-  width-3/4 survival split did not carry to the fine rows at the interim, every recorded loss ran
-  through hole filling, the cells are above the kinetic length and the numbers are v6's; the next
-  experiments address the fine grid and the hole fill.
+- **Next discriminating experiment.** The first, WP0's four fine endpoints against their
+  registered prediction, "same direction of central-filling/opening contrast; failure narrows it
+  to representation/seed" ([central-filling plan](../plans/hil-central-filling-nov11.md), line
+  88), ran and missed (above). The next is whether withholding geometric completion changes the
+  fate of matched early-width histories (review, line 52), an explicit extension of the chartered
+  experiment ([front-forecast plan](../plans/hil-front-forecast-nov26.md), line 67); not
+  registered.
+- **The agent's reading.** Narrowed to "representation/seed"; not counted in the recommendation,
+  as registered before the read. The early-only against broad contrast survived every timestep,
+  spacing and seed check it received, and WP0 did not retest it. What missed is the width-3/4
+  central-filling contrast at the switch: on 0.175 µm cells the central region is fully attached
+  at both widths while openings persist at both, so the coarse pairing of a center filled at the
+  switch with lost openings did not hold on the finer cells. Every recorded loss in
+  the 393 reviewed histories ran through hole filling, the cells are above the kinetic length and
+  the numbers are v6's. Counting lead 1 narrowed is an alternative under the recommendation.
 
 ### 2. Cold core/tip lag
 
@@ -375,7 +408,10 @@ sensitivity, not confidence intervals"
   timesteps a 24-site lateral one (line 85), and event stepping attaches the axial group (lead 1).
 - **Next discriminating experiment.** The 4.46875 s pair (line 91) is closed: "The timing-bisection
   series closes without the proposed 4.46875 s pair" (charter, line 439); the plan calls its reason
-  "My judgment, not a measured result" (program plan, lines 2954-2959).
+  "My judgment, not a measured result" (program plan, lines 2954-2959). WP0's fine endpoints
+  reproduced the coarse width-3/4 binary split at neither seed thickness, so the entry that
+  closed the pair stands ([WP0 results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md);
+  `table.json`, key `binarySplit`).
 - **The agent's reading.** Not yet a lead: part of lead 1, and its only next experiment is closed.
 
 ### 7. Pressure and vapor transport
@@ -499,13 +535,13 @@ Each lead's unresolved checks are listed under it; these are the other negatives
 
 ## Pending results and open decisions
 
-- **WP0's long run.** It ended on 2026-11-30 ("the row's `exit.json` was written at 15:57"); its
-  exit record is unread. Its endpoint table and decision 0061 preservation wait for the
-  central-filling plan's executor or the maker (program plan, lines 380-388; Open questions, lines
-  4204-4207). It could narrow lead 1 and, if it reproduces the coarse width-3 against width-4
-  binary split, reopen the timing bisection (lines 2959-2960). The owning plan's last step,
-  "Analyze complete matched groups; preserve full output on NAS and verify recovery", is also
-  still open ([central-filling plan](../plans/hil-central-filling-nov11.md), line 267).
+- **WP0's long run.** No longer pending. The maker handed its closeout to this program on
+  2026-12-06 ("Hand it over"), and it was read that day under the registered protocol: block C's
+  prediction is missed (lead 1), and the binary split is reproduced at neither fine thickness, so
+  the timing bisection stays closed (lead 6). The campaign's decision 0061 preservation is
+  `hil-central-filling@2026-11-11` ([preservation plan](../plans/phase10-program-preservation-dec01.md),
+  section E). Blocks A and B of the [central-filling plan](../plans/hil-central-filling-nov11.md)
+  are unanalyzed; until they are, they could still bear on lead 1's timing and timestep checks.
 - **Lead 2's saved-field read.** Registered 2026-12-05 and run 2026-12-06; G6's reading and the
   scope sentence are under lead 2.
 - **Waiting for the maker** (program plan, Open questions). K5 no longer waits: it ran on
@@ -532,7 +568,7 @@ Each lead's unresolved checks are listed under it; these are the other negatives
 | Area | Records |
 |---|---|
 | Governance | [charter](../../project%20charter.md), lines 431-441; [decision 0062](../decisions/0062-continue-phase10-exploration.md); [decision 0063](../decisions/0063-adopt-phase10-instrument-and-measurement-program.md); [decision 0064](../decisions/0064-add-boundary-pixel-balance-surface-policy.md); [decision 0065](../decisions/0065-add-event-stepping-accelerated-relaxation-and-rough-site-completion.md); [program plan](../plans/phase10-two-month-program-nov30.md); [PROGRESS](../PROGRESS.md) |
-| Warm lead, forecast and pressure | [review, November 26](../plans/phase10-review-nov26.md); [front-forecast plan](../plans/hil-front-forecast-nov26.md) and [results](../../evidence/hil-front-forecast-2026-11-26/results.json); [warm refinement plan](../plans/hil-warm-refinement.md); [supply-onset plan](../plans/hil-supply-onset-nov13.md); [W4 findings](../../evidence/hil-results-review-2026-11-11/warm/findings.md); [BLD plan](../plans/hil-bld-growth-dynamics-oct21.md); [central-filling plan](../plans/hil-central-filling-nov11.md); [onset follow-up](../../evidence/hil-onset-followup-2026-11-13/analysis/README.md); [November 17 analysis](../../evidence/hil-onset-pressure-2026-11-16/analysis-nov17.json); [failure diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json) |
+| Warm lead, forecast and pressure | [review, November 26](../plans/phase10-review-nov26.md); [front-forecast plan](../plans/hil-front-forecast-nov26.md) and [results](../../evidence/hil-front-forecast-2026-11-26/results.json); [warm refinement plan](../plans/hil-warm-refinement.md); [supply-onset plan](../plans/hil-supply-onset-nov13.md); [W4 findings](../../evidence/hil-results-review-2026-11-11/warm/findings.md); [BLD plan](../plans/hil-bld-growth-dynamics-oct21.md); [central-filling plan](../plans/hil-central-filling-nov11.md); [WP0 fine endpoints](../../evidence/phase10-wp0-fine-endpoints-v1/README.md); [onset follow-up](../../evidence/hil-onset-followup-2026-11-13/analysis/README.md); [November 17 analysis](../../evidence/hil-onset-pressure-2026-11-16/analysis-nov17.json); [failure diagnosis](../../evidence/hil-exploration-2026-11-18/failure-diagnosis-nov22.json) |
 | Cold lead | [October 18 cold](../../evidence/hil-results-review-2026-10-18/cold/findings.md); [October 21 cold](../../evidence/hil-results-review-2026-10-21/cold/README.md); [C1 findings](../../evidence/hil-results-review-2026-11-11/cold/findings.md); [exploration plan](../plans/hil-exploration-nov18.md); [lead 2's saved-field read](../../evidence/phase10-lead2-saved-field/README.md) and its [review](../../evidence/phase10-lead2-saved-field/review.md) |
 | Facet, seed and history leads | [facet readout](../../evidence/hil-results-review-2026-10-21/facet/README.md); [seed notes](../../evidence/hil-results-review-2026-10-18/seed/notes.md); [domain-seed plan](../plans/hil-domain-seed-oct19.md); [H1 findings](../../evidence/hil-results-review-2026-11-11/history/findings.md); [October 21 history](../../evidence/hil-results-review-2026-10-21/history-pressure/README.md); [adaptive discovery](../plans/post-phase10-adaptive-discovery.md) |
 | Instrument | [WP1](../../evidence/phase10-known-answer-v1/README.md); [WP1b](../../evidence/phase10-known-answer-balance-v1/README.md); [WP3](../../evidence/phase10-oracle-modes-v1/README.md); [G1 results](../../evidence/phase10-kinetic-sphere-v1/README.md), its [source currency](../../research/phase10-wp2-source-currency.md) and the [levitation-conditions correction](../../research/phase10-levitation-conditions-correction.md); [V1 to V3](../../evidence/phase10-axisymmetric-v1/README.md); [V1b](../../evidence/phase10-axisymmetric-v1b/README.md); [V4](../../evidence/phase10-axisymmetric-v4/README.md); [V5](../../evidence/phase10-axisymmetric-v5/README.md); [G4 review](../../evidence/phase10-gate-g4/review.md); [January](../../evidence/phase10-axisymmetric-jan/README.md) and its [review](../../evidence/phase10-axisymmetric-jan/review.md); [corner follow-up](../../evidence/phase10-axisymmetric-corner/README.md) and its [review](../../evidence/phase10-axisymmetric-corner/review.md) |

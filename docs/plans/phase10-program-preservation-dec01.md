@@ -9,8 +9,10 @@
   2026-12-05 (`6b350d7`), then published, fresh-restored by the transaction and by the catalogue
   CLI and registered active the same day; its bindings are committed (`1cc2f11`), and exact
   `npm.cmd test` passed there. E, the HIL central-filling campaign and WP0's readout of it,
-  registered 2026-12-06; its publication follows. Done for A to D, except the detached
-  worktree's removal, which stays a separate prune decision (below).
+  registered 2026-12-06 (`b8007fb`), then published, fresh-restored by the transaction and by the
+  catalogue CLI and registered active the same day; its bindings are committed with WP0's results,
+  and the exact suite at that commit follows. Done for A to D, except the detached worktree's
+  removal, which stays a separate prune decision (below).
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -327,10 +329,11 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
 - [x] E, register (2026-12-06): section E, the provisional entry in `docs/nas-assets.json`, its
   `["provisional", 0, 0]` census line and the script; `check`, the focused catalogue test (9 of 9)
   and Rule 7 on the changed files; committed before any placement.
-- [ ] E, the lifecycle commands below; record the results here.
-- [ ] E, its census line to `["active", 4_372, 8_786_614_182]`, the focused catalogue test and
-  Rule 7; the owner manifest, receipt copies, verification record and catalogue committed as one
-  unit with WP0's results, and exact `npm.cmd test` at that commit on a clean tree.
+- [x] E, the lifecycle commands below (2026-12-06; record below).
+- [x] E, its census line to `["active", 4_372, 8_786_614_182]`, the focused catalogue test (9 of 9)
+  and Rule 7; the owner manifest, receipt copies, verification record and catalogue committed as
+  one unit with WP0's results (the commit that ticks this box).
+- [ ] E, exact `npm.cmd test` at that commit on a clean tree; its receipt committed beside A to D's.
 
 ## Exact bounded lifecycle commands
 
@@ -577,6 +580,64 @@ receipts (equal SHA-256).
 - The NAS gained 398 files, 846,993,263 bytes. The transaction released its locks and removed its
   NAS staging folder; no step wrote to stderr or was repeated. Nothing was pruned or moved: the
   sources, the local staging and both restore folders remain.
+
+### E. `hil-central-filling@2026-11-11`
+
+Run on 2026-12-06 from 23:04:00Z to 23:33:30Z (15:04 to 15:33 Pacific) from the task worktree root
+on this host (Node v24.13.1, the NAS at `z:/`), by the program session (Claude Opus 5.5) under the
+maker's "Hand it over", after the registration commit `b8007fb`. No process was writing to the
+source trees: the campaign's last row ended on 2026-11-30, and WP0's runs had finished. The
+producer checkout was opened for reading only and no process was started there. Each step is
+exactly the command in E's lifecycle list, wrapped only to write its stdout, stderr, exit code and
+UTC start and end as `<step>.log`, `.err`, `.exit` and `.times` under
+`out/nas-save-hil-central-filling-2026-11-11/logs/`. Every stderr file is empty. After the CLI
+steps, their results were appended to the verification record as `existingCliChecks`, as for A
+to D. The tracked receipt copies are byte-identical to the NAS receipts (equal SHA-256).
+
+| Step | Start (UTC) | End (UTC) | Exit |
+|---|---|---|---:|
+| `check` | 23:04:00.214 | 23:04:09.373 | 0 |
+| `prepare` | 23:04:09.405 | 23:04:43.693 | 0 |
+| `publish` | 23:04:43.723 | 23:17:54.668 | 0 |
+| `restore` | 23:17:54.697 | 23:28:59.101 | 0 |
+| `register` | 23:28:59.132 | 23:29:08.363 | 0 |
+| `assets:verify --full` | 23:29:08.397 | 23:30:41.149 | 0 |
+| `assets:restore` (CLI) | 23:30:41.193 | 23:33:20.473 | 0 |
+| `assets:verify-restored` (CLI) | 23:33:20.505 | 23:33:30.017 | 0 |
+
+- `check` matched the pin, and its completeness and exclusion results equal the files `prepare`
+  saved: 3,059 mentions name 2,979 distinct files, all 2,979 present with equal bytes and SHA-256,
+  none missing and no path named with two digests; 3 mentions name committed records outside the
+  selection and 40 the extracted coarse members; 1,393 files are unnamed, counted by folder as
+  registered. `restores/` equals `warm-switch-recovery@2026-11-11`'s owner manifest in all 103
+  files (none differing).
+- Source, local staging, NAS staging, NAS final, transaction restore and CLI restore: each
+  **4,372 files, 8,786,614,182 bytes**, tree SHA-256
+  `b934e0bb8be12e402e2513b45f6c4f07938803a932a3b2604c110f69da9b5281`. `register` re-inventoried the
+  workstation originals and found them equal to the staged selection. `assets:verify --full`:
+  manifest, aggregate and payload verified in full (4,372 files, 8,786,614,182 bytes), no defect.
+- Publication receipt `_control/receipts/publication/hil-central-filling/2026-11-11/hil-central-filling-20261111-publish.json`,
+  SHA-256 `e4bccb115c9213cebdba88c34af683dc5e23f511bb164cdeb087d41e3eef6624` (tracked copy
+  `docs/nas-assets/manifests/hil-central-filling/2026-11-11-publication-receipt.json`, 983 bytes).
+- Restore receipt `_control/receipts/restore/hil-central-filling/2026-11-11/hil-central-filling-20261111-restore.json`,
+  SHA-256 `5869e831ea9208db399c834c8b8b0aee3d52faa6448fc96d342a4aa6f4ab7933` (tracked copy
+  `docs/nas-assets/manifests/hil-central-filling/2026-11-11-restore-receipt.json`, 958 bytes).
+- Owner manifest [`2026-11-11.json`](../nas-assets/manifests/hil-central-filling/2026-11-11.json),
+  1,210,218 bytes, SHA-256 `9b4d7f36dcd9b8e9fe64214977e3ae3bd31797e0defd7425d3696cffed9e4741`,
+  bound in the catalogue: active, full-hash verification dated 2026-12-06, backup verified
+  (`hil-workstation-c`). WP0's results page and table joined the entry's `claimRefs` after
+  `register`.
+- Verification record [`2026-11-11-verification.json`](../nas-assets/manifests/hil-central-filling/2026-11-11-verification.json),
+  8,574 bytes, SHA-256 `b80fdb451fb571117ca65a63fc83d60ca757f2b2f3bcb1b269e4a869883406e5` (with the
+  producer, parts, completeness and exclusion summaries and the CLI results).
+- Fresh restores: transaction `out/restores/hil-central-filling-2026-11-11/`, CLI
+  `out/restores/hil-central-filling-2026-11-11-cli/`, 4,372 files each. Census line
+  `["active", 4_372, 8_786_614_182]`; the catalogue test passed 9 of 9.
+- The NAS gained 4,372 files, 8,786,614,182 bytes. The publication removed its NAS staging
+  folder and both transactions released their locks (the `publish` staging folder and both lock
+  folders are empty, and no local restore staging folder remains); no step wrote to stderr or was
+  repeated. Nothing was pruned or moved: the producer's originals,
+  `out/phase10-wp0-closeout/`, the local staging and both restore folders remain.
 
 ## The detached worktree and the task worktree's closeout
 

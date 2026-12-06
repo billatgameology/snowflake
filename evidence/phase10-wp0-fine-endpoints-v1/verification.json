@@ -1,0 +1,351 @@
+{
+  "schema": "phase10-wp0-review-v1",
+  "protocol": "docs/plans/phase10-two-month-program-nov30.md, section 'WP0 closeout protocol: fine endpoint table', item 8 (Review)",
+  "reviewer": {
+    "model": "claude-sonnet-5-5",
+    "role": "non-author recomputation (Rule 10); a check, not a second review (Rule 14B)",
+    "context": "fresh: one workflow subagent given the protocol's location, the raw input paths and the order of work; not the author's conversation",
+    "workflowRunId": "wf_0e7eaee1-8c2",
+    "startedAt": "2026-12-06T22:51:45.991Z",
+    "lastProgressAt": "2026-12-06T22:54:35.234Z",
+    "toolCalls": 20,
+    "tokens": 135666,
+    "instructedOrder": [
+      "write its own script and results from the readout and analyzer outputs before opening table.json or score.mjs",
+      "then compare every value with table.json exactly",
+      "then the provenance checks (a) to (f)",
+      "then read score.mjs and list departures from the protocol text"
+    ],
+    "files": [
+      {
+        "path": "review/own-results.json",
+        "bytes": 10066,
+        "sha256": "01628fb03d7646df94de6835c6a1e15e5c418424b0ac8d8e7a676991d6eacb9f",
+        "sourceModifiedUtc": "2026-12-06T22:52:45.866Z"
+      },
+      {
+        "path": "review/recompute.mjs",
+        "bytes": 7146,
+        "sha256": "63e97d3a977230fc175ca987e3f38a67638e45356c9f2ab06724c97083b28053",
+        "sourceModifiedUtc": "2026-12-06T22:52:43.121Z"
+      },
+      {
+        "path": "review/compare.mjs",
+        "bytes": 3296,
+        "sha256": "975e847cb3564b11ce1673edce8b5d7e0bff62edee2002a0a7f669f174e3edd0",
+        "sourceModifiedUtc": "2026-12-06T22:53:10.985Z"
+      },
+      {
+        "path": "review/prov.mjs",
+        "bytes": 2360,
+        "sha256": "00781496f6bb9e3d1dec16c10dd3268d1b90ec548cdc93ba7edaf55c0fffe174",
+        "sourceModifiedUtc": "2026-12-06T22:53:27.921Z"
+      }
+    ],
+    "orderSupport": "The copied files' modification times (own-results.json before compare.mjs) agree with the instructed order; they are not proof of it."
+  },
+  "result": {
+    "ownResultsFile": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/wp0/recompute/own-results.json",
+    "ownScript": "C:/Users/biao3/AppData/Local/Temp/claude/b9bb4fea776bc6e1/ec92fa2b-049f-4a62-925c-c3d0369768ff/scratchpad/wp0/recompute/recompute.mjs",
+    "recomputed": {
+      "T_common_seconds": 66.49712254309645,
+      "operands": {
+        "W3": {
+          "switchCycle": 131,
+          "switchSimTimeSeconds": 5.021064751997452,
+          "F_occ_switch": "0/14=0",
+          "F_fill_switch": 0.6168244754381975,
+          "D_size": 2.0999999999999996,
+          "D_age": 2.0999999999999996,
+          "commonSizeCycle": 1523,
+          "exactTarget": true,
+          "originalIntervals": 4,
+          "survivingAtStop": 4,
+          "survivalReading": "survives",
+          "terminalCycle": 1523,
+          "terminalSimTimeSeconds": 77.05818766378351
+        },
+        "W4": {
+          "switchCycle": 127,
+          "switchSimTimeSeconds": 5.026772717363253,
+          "F_occ_switch": "14/14=1",
+          "F_fill_switch": 1,
+          "D_size": 0,
+          "D_age": 0,
+          "commonSizeCycle": 1558,
+          "exactTarget": true,
+          "originalIntervals": 2,
+          "survivingAtStop": 0,
+          "survivalReading": "lost (table label: closed)",
+          "terminalCycle": 1558,
+          "terminalSimTimeSeconds": 77.27576076756682
+        },
+        "h1-w6": {
+          "switchCycle": 401,
+          "switchSimTimeSeconds": 5.005876624510995,
+          "F_occ_switch": "38/38=1",
+          "F_fill_switch": 1,
+          "D_size": 2.275,
+          "D_age": 2.275,
+          "commonSizeCycle": 4534,
+          "exactTarget": true,
+          "originalIntervals": 8,
+          "survivingAtStop": 8,
+          "survivalReading": "survives",
+          "terminalCycle": 4534,
+          "terminalSimTimeSeconds": 66.49712254309645
+        },
+        "h1-w8": {
+          "switchCycle": 398,
+          "switchSimTimeSeconds": 5.003783679570893,
+          "F_occ_switch": "38/38=1",
+          "F_fill_switch": 1,
+          "D_size": 1.9249999999999998,
+          "D_age": 1.9249999999999998,
+          "commonSizeCycle": 4522,
+          "exactTarget": true,
+          "originalIntervals": 6,
+          "survivingAtStop": 4,
+          "survivalReading": "survives",
+          "terminalCycle": 4522,
+          "terminalSimTimeSeconds": 66.53573642396009
+        },
+        "h3-w6": {
+          "switchCycle": 394,
+          "switchSimTimeSeconds": 5.008023410013196,
+          "F_occ_switch": "38/38=1",
+          "F_fill_switch": 1,
+          "D_size": 2.275,
+          "D_age": 2.275,
+          "commonSizeCycle": 4623,
+          "exactTarget": true,
+          "originalIntervals": 8,
+          "survivingAtStop": 8,
+          "survivalReading": "survives",
+          "terminalCycle": 4623,
+          "terminalSimTimeSeconds": 67.68544206534918
+        },
+        "h3-w8": {
+          "switchCycle": 392,
+          "switchSimTimeSeconds": 5.006897154874841,
+          "F_occ_switch": "38/38=1",
+          "F_fill_switch": 1,
+          "D_size": 1.9249999999999998,
+          "D_age": 1.9249999999999998,
+          "commonSizeCycle": 4614,
+          "exactTarget": true,
+          "originalIntervals": 6,
+          "survivingAtStop": 4,
+          "survivalReading": "survives",
+          "terminalCycle": 4614,
+          "terminalSimTimeSeconds": 67.73011329325074
+        }
+      },
+      "coarseFaces": {
+        "deltaF": 0.3831755245618025,
+        "deltaS": 2.0999999999999996,
+        "deltaA": 2.0999999999999996,
+        "readings": [
+          "same",
+          "same",
+          "same"
+        ]
+      },
+      "thickness": {
+        "h1": {
+          "deltaF": 0,
+          "deltaS": 0.3500000000000001,
+          "deltaA": 0.3500000000000001,
+          "readings": [
+            "none",
+            "same",
+            "same"
+          ],
+          "thicknessReading": "partial",
+          "binarySplitReproduced": false
+        },
+        "h3": {
+          "deltaF": 0,
+          "deltaS": 0.3500000000000001,
+          "deltaA": 0.3500000000000001,
+          "readings": [
+            "none",
+            "same",
+            "same"
+          ],
+          "thicknessReading": "partial",
+          "binarySplitReproduced": false
+        }
+      },
+      "binarySplitReproducedAtBoth": false,
+      "binarySplitReproducedAtNeither": true,
+      "verdict": "missed",
+      "F78_mark": "miss",
+      "F79_mark": "hit",
+      "F_occ_two_ways_fine": "analyzer probe counts and readout decoded centralCells agree exactly (38/38) on all four fine rows; switch ticks equal the readout width-last-active second-state ticks; terminal label ticks equal reconstruction terminal cycles"
+    },
+    "comparison": {
+      "fieldsCompared": 181,
+      "mismatches": [
+        "W4 survival label: own 'lost' vs table 'closed' (protocol offers 'absent at the cutoff' or 'closed'; same meaning, not a value difference)"
+      ],
+      "largestAbsoluteDifference": 0,
+      "notes": [
+        "All numeric and categorical fields matched exactly (T_common, six operands' switch cycle/time, F_occ, F_fill, common size cycle/D_size, at-or-before cycle and D_age at all five fractions plus next-event D at fraction 1, survival counts, terminal cycle/time, coarse and both fine thickness faces and readings, verdict, binary split, F78 miss, F79 hit).",
+        "Both fine thicknesses read none/same/same = partial: every fine row is fully attached at the switch (F_fill=1), so deltaF is exactly 0.",
+        "Both fine thicknesses keep w8 surviving (h1: 8 of 8 vs 4 of 6; h3: 8 of 8 vs 4 of 6), so the coarse binary split reproduces at neither thickness.",
+        "Negative controls recomputed: swapped coarse widths read opposite on all three faces, self-comparison reads none on all three.",
+        "Coarse direction at T_common holds (W3 D_age 2.1 above W4 0)."
+      ]
+    },
+    "provenanceChecks": [
+      {
+        "check": "(a) protocol commit precedes readout createdAt and readout receipt startedAt",
+        "passed": true,
+        "evidence": "Commit 95108775 committed 2026-12-06T14:45:10-08:00 = 22:45:10Z. Readout createdAt 22:47:31.084Z; readout receipt startedAt 22:46:32.269Z."
+      },
+      {
+        "check": "(b) readout, analyzer and coarse-demo receipts: HEAD 95108775, clean before and after, exit 0",
+        "passed": true,
+        "evidence": "campaign-readout, c-operands and coarse-demonstration receipts all show gitBefore and gitAfter head 95108775f082cd60828f15cf0c90cf11ac6e453e, clean true, porcelain empty, exitCode 0. Coarse demo ran 22:46:09Z, before the readout 22:46:32Z."
+      },
+      {
+        "check": "(c) scorer commit precedes score receipt startedAt; clean tree, HEAD 0ec3939",
+        "passed": true,
+        "evidence": "Commit 0ec3939e is 2026-12-06T14:49:52-08:00 = 22:49:52Z; score.receipt startedAt 22:50:00.236Z; head 0ec3939e754d27d4542ef60da018d18cf6b88bba clean before and after, exit 0."
+      },
+      {
+        "check": "(d) coarse analyzer source sha256 (spec, result, events) equal comparison-inputs.json pins",
+        "passed": true,
+        "evidence": "For W3 and W4, the sha256 recorded in the analyzer sources equals the pin, and re-hashing the extracted files on disk also equals the pin (6 of 6, bytes also equal)."
+      },
+      {
+        "check": "(e) coarse demonstration equals committed coarse values",
+        "passed": true,
+        "evidence": "Demo W3: switch tick 131 time 5.021064751997452, region attached 0 of 14 (recovered patch 0), D_size 2.0999999999999996, originals 4 and surviving 4, terminal 77.05818766378351. W4: tick 127 time 5.026772717363253, attached 14 of 14, D 0, originals 2 surviving 0, terminal 77.27576076756682. All equal recovered-state summary and warm.json."
+      },
+      {
+        "check": "(f) sha256 and size of the three output files equal digests in table.json inputs",
+        "passed": true,
+        "evidence": "All six inputs listed in table.json (readout, c-operands, coarse demonstration, and three committed coarse records) re-hash to the recorded sha256 and byte counts. Also evidence/.../table.json is byte-identical (sha256 3de51b35...) to out/phase10-wp0-closeout/score/table.json, and all 16 table checks passed."
+      }
+    ],
+    "protocolFindings": [
+      "Check 5 in score.mjs also requires the coarse pair to read same on the local-fill and common-size faces, not only the age face the protocol names. It did not fire (coarse readings are same on all three), so no number or reading changes.",
+      "Check 3 in score.mjs compares the analyzer row fields and early-only/5 s history mode, not the full width history the protocol mentions. No effect on any value.",
+      "The scorer labels a lost survival as 'closed' (or 'absent at the cutoff' when no original intervals). The protocol allows both wordings. Not a departure in meaning.",
+      "If check 5 failed, score.mjs sets the deltaA reading to 'void' and thicknessReading would then treat it as partial. The protocol says only that the face is void; moot here because the check passed.",
+      "Otherwise score.mjs matches the protocol on region definition, F_fill (attached counts 1, fine from width-last-active second state, coarse from recovered patch), F_occ from probe counts, D_size at 9.8 um, D_age at the at-or-before state of fraction 1, face signs, thickness readings, verdict rule, binary-split rule and F78/F79 marks."
+    ],
+    "notChecked": [
+      "Whether the analyzer and readout code themselves compute probe counts, depths and intervals correctly (I used their outputs as raw inputs).",
+      "Reported-but-not-deciding items (waist, added waist, terminal open layers, new post-cutoff interval counts, width-first-inactive boundary values, axis cells, profile by ring) were not recomputed.",
+      "The readout's decoded checkpoint bytes (retained generation digests) and the original producer checkout were not opened.",
+      "The NAS preservation, decision 0061 recovery bindings, evidence MANIFEST pinning and the results page were not checked.",
+      "Whether the retained restore of bld-growth-dynamics and the tar extraction are faithful beyond the sha256 pins matching.",
+      "The negative controls were recomputed with my own script but I did not inspect the scorer's execution of them beyond the 4:true entries in table.json.",
+      "Git history was read only through git log and the receipts; I did not independently verify that the working tree at run time matched the commits beyond the recorded porcelain.",
+      "Protocol text reading of 'same direction' on ties and the Rule 14 adequacy of the scoring definition were not assessed."
+    ],
+    "blocker": false
+  },
+  "authorDisposition": {
+    "blocker": false,
+    "findings": [
+      {
+        "finding": "Check 5 in score.mjs also requires the coarse pair to read 'same' on the local-fill and common-size faces, not only the age face the protocol names.",
+        "disposition": "Stricter than registered; it did not fire (the coarse pair reads 'same' on all three faces). No value, reading or mark changes. Recorded as a limit on the results page."
+      },
+      {
+        "finding": "Check 3 in score.mjs compares the analyzer's row fields and the early-only/5 s history, not the full width history.",
+        "disposition": "The analyzer's row is an 18-field projection of spec.json; score.mjs compares all of it except id and width, and experimentalBasalWidthHistory is one of those fields. The projection is not every recorded field, so the author diffed each pair's full spec.json (pair-spec-diff.json, below): each pair differs only in experimentalBasalWidthCells (top level and row) and row.id. No value changes."
+      },
+      {
+        "finding": "The scorer labels lost survival 'closed' (or 'absent at the cutoff' with no original intervals).",
+        "disposition": "Both are the protocol's own wordings (item 3, Survival). No change."
+      },
+      {
+        "finding": "If check 5 failed, score.mjs would set the age face to 'void' and read the thickness as partial; the protocol says only that the face is void.",
+        "disposition": "Moot: check 5 passed. Recorded as a limit on the results page."
+      }
+    ]
+  },
+  "supplement": {
+    "pairSpecDiff": {
+      "by": "the author, after the review, read-only",
+      "files": [
+        {
+          "path": "pair-spec-diff.mjs",
+          "bytes": 2053,
+          "sha256": "696f6f42b020113e8f2ae624c1d47127898b747c8d5159e88af0915384316133",
+          "sourceModifiedUtc": "2026-12-06T22:55:32.550Z"
+        },
+        {
+          "path": "pair-spec-diff.json",
+          "bytes": 2863,
+          "sha256": "59d638a826bd5e565c58f4ca448f3415baab2fe582ddd501c043643da5a538f9",
+          "sourceModifiedUtc": "2026-12-06T22:55:32.607Z"
+        }
+      ],
+      "pairs": [
+        {
+          "pair": "coarse",
+          "narrow": {
+            "file": "gd21-bld-w1-t4p5-c025-early5-w3/spec.json",
+            "bytes": 1167,
+            "sha256": "922ac5d28cba7ad137ffd908f9521bb8b50fe73c4703a166460e6ed645b6497a"
+          },
+          "wide": {
+            "file": "gd21-bld-w2-t4p5-w4-early5/spec.json",
+            "bytes": 1162,
+            "sha256": "2066d5d5f95278105867245688557f7c109042f1fef0cfa93abd0cba24cbf573"
+          },
+          "leafCount": 39,
+          "differingPaths": [
+            "experimentalBasalWidthCells",
+            "row.experimentalBasalWidthCells",
+            "row.id"
+          ]
+        },
+        {
+          "pair": "h1",
+          "narrow": {
+            "file": "cf11-hil-c-h1-w6-s5/spec.json",
+            "bytes": 1449,
+            "sha256": "333b5a4dc60ebd61edf536318059e6444ee06aec677534f7507e912837a05e58"
+          },
+          "wide": {
+            "file": "cf11-hil-c-h1-w8-s5/spec.json",
+            "bytes": 1449,
+            "sha256": "e8612489d7c77a3e9464d14c15dfb72528baec35379d8babf9a11899d63e6f1c"
+          },
+          "leafCount": 51,
+          "differingPaths": [
+            "experimentalBasalWidthCells",
+            "row.experimentalBasalWidthCells",
+            "row.id"
+          ]
+        },
+        {
+          "pair": "h3",
+          "narrow": {
+            "file": "cf11-hil-c-h3-w6-s5/spec.json",
+            "bytes": 1449,
+            "sha256": "fec31e96638c27384485521a969b1436006cb5c93206dd18d8c07262863f814e"
+          },
+          "wide": {
+            "file": "cf11-hil-c-h3-w8-s5/spec.json",
+            "bytes": 1449,
+            "sha256": "308ce27f9cae0b55feb7ba180b135bd064326a855cea7de43dd62b7ae55912ac"
+          },
+          "leafCount": 51,
+          "differingPaths": [
+            "experimentalBasalWidthCells",
+            "row.experimentalBasalWidthCells",
+            "row.id"
+          ]
+        }
+      ]
+    }
+  }
+}

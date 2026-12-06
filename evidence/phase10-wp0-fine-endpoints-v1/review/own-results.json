@@ -1,0 +1,495 @@
+{
+ "T_common": 66.49712254309645,
+ "T_common_ownMinOfResults": 66.49712254309645,
+ "operands": {
+  "W3": {
+   "switchCycle": 131,
+   "switchSimTimeSeconds": 5.021064751997452,
+   "probeSites": 7,
+   "offsetsUsed": [
+    -1,
+    1
+   ],
+   "probeOccupiedCounts": [
+    0,
+    0
+   ],
+   "F_occ_analyzer": 0,
+   "recoveredTick": 131,
+   "recoveredTime": 5.021064751997452,
+   "patchCells": 14,
+   "F_fill_switch": 0.6168244754381975,
+   "patchAttached": 0,
+   "F_occ_recovered": 0,
+   "F_occ_agree": true,
+   "switchTickAgree": true,
+   "F_occ_switch": 0,
+   "F_occ_attachedOverSites": 0,
+   "commonSizeCycle": 1523,
+   "exactTarget": true,
+   "actualCenterSpanUm": 9.799999999999999,
+   "D_size": 2.0999999999999996,
+   "ageRequestedTime": 66.49712254309645,
+   "ageRequestMatchesTcommon": true,
+   "ageAtOrBeforeCycle": 1353,
+   "ageAtOrBeforeTime": 66.44183052215061,
+   "ageNextEvent": 1354,
+   "D_age": 2.0999999999999996,
+   "D_age_nextEvent": 2.0999999999999996,
+   "quarters": [
+    {
+     "f": 0,
+     "cycle": 0,
+     "D": 0
+    },
+    {
+     "f": 0.25,
+     "cycle": 446,
+     "D": 0.7
+    },
+    {
+     "f": 0.5,
+     "cycle": 782,
+     "D": 1.4
+    },
+    {
+     "f": 0.75,
+     "cycle": 1074,
+     "D": 1.75
+    },
+    {
+     "f": 1,
+     "cycle": 1353,
+     "D": 2.0999999999999996
+    }
+   ],
+   "originalIntervals": 4,
+   "survivingAtStop": 4,
+   "survivalReading": "survives",
+   "terminalCycle": 1523,
+   "terminalSimTimeSeconds": 77.05818766378351
+  },
+  "W4": {
+   "switchCycle": 127,
+   "switchSimTimeSeconds": 5.026772717363253,
+   "probeSites": 7,
+   "offsetsUsed": [
+    -1,
+    1
+   ],
+   "probeOccupiedCounts": [
+    7,
+    7
+   ],
+   "F_occ_analyzer": 1,
+   "recoveredTick": 127,
+   "recoveredTime": 5.026772717363253,
+   "patchCells": 14,
+   "F_fill_switch": 1,
+   "patchAttached": 14,
+   "F_occ_recovered": 1,
+   "F_occ_agree": true,
+   "switchTickAgree": true,
+   "F_occ_switch": 1,
+   "F_occ_attachedOverSites": 1,
+   "commonSizeCycle": 1558,
+   "exactTarget": true,
+   "actualCenterSpanUm": 9.799999999999999,
+   "D_size": 0,
+   "ageRequestedTime": 66.49712254309645,
+   "ageRequestMatchesTcommon": true,
+   "ageAtOrBeforeCycle": 1387,
+   "ageAtOrBeforeTime": 66.43901383417179,
+   "ageNextEvent": 1388,
+   "D_age": 0,
+   "D_age_nextEvent": 0,
+   "quarters": [
+    {
+     "f": 0,
+     "cycle": 0,
+     "D": 0
+    },
+    {
+     "f": 0.25,
+     "cycle": 441,
+     "D": 0
+    },
+    {
+     "f": 0.5,
+     "cycle": 791,
+     "D": 0
+    },
+    {
+     "f": 0.75,
+     "cycle": 1091,
+     "D": 0
+    },
+    {
+     "f": 1,
+     "cycle": 1387,
+     "D": 0
+    }
+   ],
+   "originalIntervals": 2,
+   "survivingAtStop": 0,
+   "survivalReading": "lost",
+   "terminalCycle": 1558,
+   "terminalSimTimeSeconds": 77.27576076756682
+  },
+  "h1-w6": {
+   "switchCycle": 401,
+   "switchSimTimeSeconds": 5.005876624510995,
+   "probeSites": 19,
+   "offsetsUsed": [
+    -1,
+    1
+   ],
+   "probeOccupiedCounts": [
+    19,
+    19
+   ],
+   "F_occ_analyzer": 1,
+   "readoutStateTick": 401,
+   "readoutStateTime": 5.005876624510995,
+   "status": "size-endpoint",
+   "stopReason": "size-target",
+   "F_occ_readout": 1,
+   "F_occ_readout_fromCells": 1,
+   "centralCellCount": 38,
+   "F_fill_switch": 1,
+   "unattachedFill": null,
+   "switchTickAgree": true,
+   "F_occ_agree": true,
+   "terminalLabelTick": 4534,
+   "readoutTerminalCycle": 4534,
+   "F_occ_switch": 1,
+   "F_occ_attachedOverSites": 1,
+   "commonSizeCycle": 4534,
+   "exactTarget": true,
+   "actualCenterSpanUm": 9.799999999999999,
+   "D_size": 2.275,
+   "ageRequestedTime": 66.49712254309645,
+   "ageRequestMatchesTcommon": true,
+   "ageAtOrBeforeCycle": 4534,
+   "ageAtOrBeforeTime": 66.49712254309645,
+   "ageNextEvent": null,
+   "D_age": 2.275,
+   "quarters": [
+    {
+     "f": 0,
+     "cycle": 0,
+     "D": 0
+    },
+    {
+     "f": 0.25,
+     "cycle": 1141,
+     "D": 1.0499999999999998
+    },
+    {
+     "f": 0.5,
+     "cycle": 2242,
+     "D": 1.575
+    },
+    {
+     "f": 0.75,
+     "cycle": 3422,
+     "D": 1.9249999999999998
+    },
+    {
+     "f": 1,
+     "cycle": 4534,
+     "D": 2.275
+    }
+   ],
+   "originalIntervals": 8,
+   "survivingAtStop": 8,
+   "survivalReading": "survives",
+   "terminalCycle": 4534,
+   "terminalSimTimeSeconds": 66.49712254309645
+  },
+  "h1-w8": {
+   "switchCycle": 398,
+   "switchSimTimeSeconds": 5.003783679570893,
+   "probeSites": 19,
+   "offsetsUsed": [
+    -1,
+    1
+   ],
+   "probeOccupiedCounts": [
+    19,
+    19
+   ],
+   "F_occ_analyzer": 1,
+   "readoutStateTick": 398,
+   "readoutStateTime": 5.003783679570893,
+   "status": "size-endpoint",
+   "stopReason": "size-target",
+   "F_occ_readout": 1,
+   "F_occ_readout_fromCells": 1,
+   "centralCellCount": 38,
+   "F_fill_switch": 1,
+   "unattachedFill": null,
+   "switchTickAgree": true,
+   "F_occ_agree": true,
+   "terminalLabelTick": 4522,
+   "readoutTerminalCycle": 4522,
+   "F_occ_switch": 1,
+   "F_occ_attachedOverSites": 1,
+   "commonSizeCycle": 4522,
+   "exactTarget": true,
+   "actualCenterSpanUm": 9.799999999999999,
+   "D_size": 1.9249999999999998,
+   "ageRequestedTime": 66.49712254309645,
+   "ageRequestMatchesTcommon": true,
+   "ageAtOrBeforeCycle": 4519,
+   "ageAtOrBeforeTime": 66.48880753405598,
+   "ageNextEvent": 4520,
+   "D_age": 1.9249999999999998,
+   "D_age_nextEvent": 1.9249999999999998,
+   "quarters": [
+    {
+     "f": 0,
+     "cycle": 0,
+     "D": 0
+    },
+    {
+     "f": 0.25,
+     "cycle": 1134,
+     "D": 0.7
+    },
+    {
+     "f": 0.5,
+     "cycle": 2227,
+     "D": 1.2249999999999999
+    },
+    {
+     "f": 0.75,
+     "cycle": 3407,
+     "D": 1.575
+    },
+    {
+     "f": 1,
+     "cycle": 4519,
+     "D": 1.9249999999999998
+    }
+   ],
+   "originalIntervals": 6,
+   "survivingAtStop": 4,
+   "survivalReading": "survives",
+   "terminalCycle": 4522,
+   "terminalSimTimeSeconds": 66.53573642396009
+  },
+  "h3-w6": {
+   "switchCycle": 394,
+   "switchSimTimeSeconds": 5.008023410013196,
+   "probeSites": 19,
+   "offsetsUsed": [
+    -2,
+    2
+   ],
+   "probeOccupiedCounts": [
+    19,
+    19
+   ],
+   "F_occ_analyzer": 1,
+   "readoutStateTick": 394,
+   "readoutStateTime": 5.008023410013196,
+   "status": "size-endpoint",
+   "stopReason": "size-target",
+   "F_occ_readout": 1,
+   "F_occ_readout_fromCells": 1,
+   "centralCellCount": 38,
+   "F_fill_switch": 1,
+   "unattachedFill": null,
+   "switchTickAgree": true,
+   "F_occ_agree": true,
+   "terminalLabelTick": 4623,
+   "readoutTerminalCycle": 4623,
+   "F_occ_switch": 1,
+   "F_occ_attachedOverSites": 1,
+   "commonSizeCycle": 4623,
+   "exactTarget": true,
+   "actualCenterSpanUm": 9.799999999999999,
+   "D_size": 2.275,
+   "ageRequestedTime": 66.49712254309645,
+   "ageRequestMatchesTcommon": true,
+   "ageAtOrBeforeCycle": 4548,
+   "ageAtOrBeforeTime": 66.48932599728855,
+   "ageNextEvent": 4549,
+   "D_age": 2.275,
+   "D_age_nextEvent": 2.275,
+   "quarters": [
+    {
+     "f": 0,
+     "cycle": 0,
+     "D": 0
+    },
+    {
+     "f": 0.25,
+     "cycle": 1128,
+     "D": 1.0499999999999998
+    },
+    {
+     "f": 0.5,
+     "cycle": 2268,
+     "D": 1.575
+    },
+    {
+     "f": 0.75,
+     "cycle": 3435,
+     "D": 1.9249999999999998
+    },
+    {
+     "f": 1,
+     "cycle": 4548,
+     "D": 2.275
+    }
+   ],
+   "originalIntervals": 8,
+   "survivingAtStop": 8,
+   "survivalReading": "survives",
+   "terminalCycle": 4623,
+   "terminalSimTimeSeconds": 67.68544206534918
+  },
+  "h3-w8": {
+   "switchCycle": 392,
+   "switchSimTimeSeconds": 5.006897154874841,
+   "probeSites": 19,
+   "offsetsUsed": [
+    -2,
+    2
+   ],
+   "probeOccupiedCounts": [
+    19,
+    19
+   ],
+   "F_occ_analyzer": 1,
+   "readoutStateTick": 392,
+   "readoutStateTime": 5.006897154874841,
+   "status": "size-endpoint",
+   "stopReason": "size-target",
+   "F_occ_readout": 1,
+   "F_occ_readout_fromCells": 1,
+   "centralCellCount": 38,
+   "F_fill_switch": 1,
+   "unattachedFill": null,
+   "switchTickAgree": true,
+   "F_occ_agree": true,
+   "terminalLabelTick": 4614,
+   "readoutTerminalCycle": 4614,
+   "F_occ_switch": 1,
+   "F_occ_attachedOverSites": 1,
+   "commonSizeCycle": 4614,
+   "exactTarget": true,
+   "actualCenterSpanUm": 9.799999999999999,
+   "D_size": 1.9249999999999998,
+   "ageRequestedTime": 66.49712254309645,
+   "ageRequestMatchesTcommon": true,
+   "ageAtOrBeforeCycle": 4536,
+   "ageAtOrBeforeTime": 66.48794631107835,
+   "ageNextEvent": 4537,
+   "D_age": 1.9249999999999998,
+   "D_age_nextEvent": 1.9249999999999998,
+   "quarters": [
+    {
+     "f": 0,
+     "cycle": 0,
+     "D": 0
+    },
+    {
+     "f": 0.25,
+     "cycle": 1110,
+     "D": 0.7
+    },
+    {
+     "f": 0.5,
+     "cycle": 2253,
+     "D": 1.2249999999999999
+    },
+    {
+     "f": 0.75,
+     "cycle": 3422,
+     "D": 1.575
+    },
+    {
+     "f": 1,
+     "cycle": 4536,
+     "D": 1.9249999999999998
+    }
+   ],
+   "originalIntervals": 6,
+   "survivingAtStop": 4,
+   "survivalReading": "survives",
+   "terminalCycle": 4614,
+   "terminalSimTimeSeconds": 67.73011329325074
+  }
+ },
+ "readoutAnalyzerCommonTimes": {
+  "W3": 66.49712254309645,
+  "W4": 66.49712254309645,
+  "h1-w6": 66.49712254309645,
+  "h1-w8": 66.49712254309645,
+  "h3-w6": 66.49712254309645,
+  "h3-w8": 66.49712254309645
+ },
+ "coarse": {
+  "deltaF": 0.3831755245618025,
+  "deltaS": 2.0999999999999996,
+  "deltaA": 2.0999999999999996,
+  "readings": [
+   "same",
+   "same",
+   "same"
+  ],
+  "thicknessReading": "same direction"
+ },
+ "coarseDirectionAtTcommonOK": true,
+ "thickness": {
+  "h1": {
+   "deltaF": 0,
+   "deltaS": 0.3500000000000001,
+   "deltaA": 0.3500000000000001,
+   "readings": [
+    "none",
+    "same",
+    "same"
+   ],
+   "thicknessReading": "partial"
+  },
+  "h3": {
+   "deltaF": 0,
+   "deltaS": 0.3500000000000001,
+   "deltaA": 0.3500000000000001,
+   "readings": [
+    "none",
+    "same",
+    "same"
+   ],
+   "thicknessReading": "partial"
+  }
+ },
+ "negControls": {
+  "swapped": [
+   "opposite",
+   "opposite",
+   "opposite"
+  ],
+  "self": [
+   "none",
+   "none",
+   "none"
+  ]
+ },
+ "binarySplit": {
+  "h1": false,
+  "h3": false,
+  "coarse": true
+ },
+ "binarySplitReproducedBoth": false,
+ "binarySplitReproducedNeither": true,
+ "verdict": "missed",
+ "marks": {
+  "F78_true": false,
+  "F79_true": true
+ }
+}

@@ -1,0 +1,95 @@
+[
+ {
+  "pair": "coarse",
+  "narrow": {
+   "file": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-wp0-closeout\\inputs\\bld-growth-dynamics-oct21\\rows\\gd21-bld-w1-t4p5-c025-early5-w3\\spec.json",
+   "bytes": 1167,
+   "sha256": "922ac5d28cba7ad137ffd908f9521bb8b50fe73c4703a166460e6ed645b6497a"
+  },
+  "wide": {
+   "file": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-wp0-closeout\\inputs\\bld-growth-dynamics-oct21\\rows\\gd21-bld-w2-t4p5-w4-early5\\spec.json",
+   "bytes": 1162,
+   "sha256": "2066d5d5f95278105867245688557f7c109042f1fef0cfa93abd0cba24cbf573"
+  },
+  "leafCount": 39,
+  "differing": [
+   {
+    "path": "experimentalBasalWidthCells",
+    "narrow": "3",
+    "wide": "4"
+   },
+   {
+    "path": "row.experimentalBasalWidthCells",
+    "narrow": "3",
+    "wide": "4"
+   },
+   {
+    "path": "row.id",
+    "narrow": "\"gd21-bld-w1-t4p5-c025-early5-w3\"",
+    "wide": "\"gd21-bld-w2-t4p5-w4-early5\""
+   }
+  ]
+ },
+ {
+  "pair": "h1",
+  "narrow": {
+   "file": "C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\out\\hil-central-filling-nov11\\rows\\cf11-hil-c-h1-w6-s5\\spec.json",
+   "bytes": 1449,
+   "sha256": "333b5a4dc60ebd61edf536318059e6444ee06aec677534f7507e912837a05e58"
+  },
+  "wide": {
+   "file": "C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\out\\hil-central-filling-nov11\\rows\\cf11-hil-c-h1-w8-s5\\spec.json",
+   "bytes": 1449,
+   "sha256": "e8612489d7c77a3e9464d14c15dfb72528baec35379d8babf9a11899d63e6f1c"
+  },
+  "leafCount": 51,
+  "differing": [
+   {
+    "path": "experimentalBasalWidthCells",
+    "narrow": "6",
+    "wide": "8"
+   },
+   {
+    "path": "row.experimentalBasalWidthCells",
+    "narrow": "6",
+    "wide": "8"
+   },
+   {
+    "path": "row.id",
+    "narrow": "\"cf11-hil-c-h1-w6-s5\"",
+    "wide": "\"cf11-hil-c-h1-w8-s5\""
+   }
+  ]
+ },
+ {
+  "pair": "h3",
+  "narrow": {
+   "file": "C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\out\\hil-central-filling-nov11\\rows\\cf11-hil-c-h3-w6-s5\\spec.json",
+   "bytes": 1449,
+   "sha256": "fec31e96638c27384485521a969b1436006cb5c93206dd18d8c07262863f814e"
+  },
+  "wide": {
+   "file": "C:\\Users\\biao3\\.codex\\worktrees\\hil-oct31-resume-record\\snowflake\\out\\hil-central-filling-nov11\\rows\\cf11-hil-c-h3-w8-s5\\spec.json",
+   "bytes": 1449,
+   "sha256": "308ce27f9cae0b55feb7ba180b135bd064326a855cea7de43dd62b7ae55912ac"
+  },
+  "leafCount": 51,
+  "differing": [
+   {
+    "path": "experimentalBasalWidthCells",
+    "narrow": "6",
+    "wide": "8"
+   },
+   {
+    "path": "row.experimentalBasalWidthCells",
+    "narrow": "6",
+    "wide": "8"
+   },
+   {
+    "path": "row.id",
+    "narrow": "\"cf11-hil-c-h3-w6-s5\"",
+    "wide": "\"cf11-hil-c-h3-w8-s5\""
+   }
+  ]
+ }
+]

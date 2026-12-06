@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 3335,
- "totalBytes": 367739174,
+ "fileCount": 3362,
+ "totalBytes": 367934302,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -13345,6 +13345,114 @@
   "phase10-wp0-fine-endpoints-v1/score.mjs": {
    "bytes": 25209,
    "sha256": "9722629756cfb7ff09fc2a9d548a77b8a82693acea693adf872c6ec62be62cf8"
+  },
+  "phase10-wp0-fine-endpoints-v1/README.md": {
+   "bytes": 14919,
+   "sha256": "b75a5c428335de2d4c1ff35fc0930edba18590b598d20012241151afdd73a886"
+  },
+  "phase10-wp0-fine-endpoints-v1/pair-spec-diff.json": {
+   "bytes": 2863,
+   "sha256": "59d638a826bd5e565c58f4ca448f3415baab2fe582ddd501c043643da5a538f9"
+  },
+  "phase10-wp0-fine-endpoints-v1/pair-spec-diff.mjs": {
+   "bytes": 2053,
+   "sha256": "696f6f42b020113e8f2ae624c1d47127898b747c8d5159e88af0915384316133"
+  },
+  "phase10-wp0-fine-endpoints-v1/review/compare.mjs": {
+   "bytes": 3296,
+   "sha256": "975e847cb3564b11ce1673edce8b5d7e0bff62edee2002a0a7f669f174e3edd0"
+  },
+  "phase10-wp0-fine-endpoints-v1/review/own-results.json": {
+   "bytes": 10066,
+   "sha256": "01628fb03d7646df94de6835c6a1e15e5c418424b0ac8d8e7a676991d6eacb9f"
+  },
+  "phase10-wp0-fine-endpoints-v1/review/prov.mjs": {
+   "bytes": 2360,
+   "sha256": "00781496f6bb9e3d1dec16c10dd3268d1b90ec548cdc93ba7edaf55c0fffe174"
+  },
+  "phase10-wp0-fine-endpoints-v1/review/recompute.mjs": {
+   "bytes": 7146,
+   "sha256": "63e97d3a977230fc175ca987e3f38a67638e45356c9f2ab06724c97083b28053"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/c-operands.receipt.json": {
+   "bytes": 1533,
+   "sha256": "99123a9095ce07e1b8f31fb8440240ed39785f6924308488bc9c2c2b5ca58985"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/c-operands.stderr.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/c-operands.stdout.log": {
+   "bytes": 542,
+   "sha256": "45b850f3d68d38f8943af49e217993d2384aadf5fccef937f46c7b4fb35328a3"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/campaign-readout.receipt.json": {
+   "bytes": 958,
+   "sha256": "c9fbe625253ac5e516100ea606735d21ce785b69a31b992faa177a8dbe7ac2fc"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/campaign-readout.stderr.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/campaign-readout.stdout.log": {
+   "bytes": 341,
+   "sha256": "113933aa69e5034a7799fc93a35f03f4d45a790e3589f5f8cc544e1da8e15b75"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/coarse-demonstration.receipt.json": {
+   "bytes": 1062,
+   "sha256": "134305b9cca1b9d7454394bf31ab9604dba08056a49c0da1d9e6867b53f7bea0"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/coarse-demonstration.stderr.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/coarse-demonstration.stdout.log": {
+   "bytes": 344,
+   "sha256": "d8b21f225af6ae64a7c7f97a17f269d97fe9176258a3fac0a18117c5c563e646"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/extract-coarse-receipt.json": {
+   "bytes": 4426,
+   "sha256": "2f43e1154971303a1a0b007a3d16ae740e5e43741140b9603321a3348d1fb6bf"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/extract-coarse.log": {
+   "bytes": 19,
+   "sha256": "e8e68e1a6658f65df105dcbe66e3b0a5f9b6387dbaba97c1eab431924422ac05"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/restore-bld.stderr.log": {
+   "bytes": 42,
+   "sha256": "c7863016e6c6867e30e298649cd0b8b3a7e4bc18fdcb85cabbdc71eae0e16690"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/restore-bld.stdout.log": {
+   "bytes": 694,
+   "sha256": "efad1c4e85e902cc51f9c454be48c41f81eaf1d19d28adc97e0952bd9f9d573e"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/score.receipt.json": {
+   "bytes": 1071,
+   "sha256": "ae7fed587f6f88965b0582dc70fa27b986790e490c5d7c47d4adf92852b68494"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/score.stderr.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/score.stdout.log": {
+   "bytes": 194,
+   "sha256": "1b02f1e71ab3a0c12b4b01ccffdbe88f3a5fd0742ff546c7a9af7a7cefa4f2c6"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/verify-restored-bld.stderr.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase10-wp0-fine-endpoints-v1/runs/verify-restored-bld.stdout.log": {
+   "bytes": 702,
+   "sha256": "7e3175ff902929c968b239af66f28128ae3afd6c55f6471ab47efc377f4ada3f"
+  },
+  "phase10-wp0-fine-endpoints-v1/table.json": {
+   "bytes": 123611,
+   "sha256": "3de51b35d5ed7ddb25c11f1d74d5abaadde6cc092deb13ee4981dd8c11ad8004"
+  },
+  "phase10-wp0-fine-endpoints-v1/verification.json": {
+   "bytes": 16886,
+   "sha256": "1d9f1e17ec807aab4c74af6954ab2c8a811c02fa45b3652deeb44c5d8cacb738"
   }
  }
 }

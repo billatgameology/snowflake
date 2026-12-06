@@ -1,0 +1,199 @@
+{
+  "identity": "hil-central-filling@2026-11-11",
+  "verifiedAt": "2026-12-06T23:29:08.334Z",
+  "producer": {
+    "checkout": "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake",
+    "commit": "aa20f969f8b25ad98cf7a25f1015a4f373080657",
+    "accessed": "read only, from the task worktree"
+  },
+  "payload": {
+    "fileCount": 4372,
+    "totalBytes": 8786614182,
+    "treeSha256": "b934e0bb8be12e402e2513b45f6c4f07938803a932a3b2604c110f69da9b5281"
+  },
+  "parts": {
+    "hil-central-filling-nov11-controls": {
+      "root": "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11-controls",
+      "fileCount": 23,
+      "totalBytes": 191675
+    },
+    "hil-central-filling-nov11-record": {
+      "root": "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11-record",
+      "fileCount": 5,
+      "totalBytes": 271093
+    },
+    "hil-central-filling-nov11-verification": {
+      "root": "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11-verification",
+      "fileCount": 8,
+      "totalBytes": 374104
+    },
+    "hil-central-filling-nov11-witness": {
+      "root": "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11-witness",
+      "fileCount": 154,
+      "totalBytes": 170379826
+    },
+    "hil-central-filling-nov11": {
+      "root": "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11",
+      "fileCount": 4157,
+      "totalBytes": 8577914312
+    },
+    "hil-central-filling-triage-20261112T1920": {
+      "root": "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-triage-20261112T1920",
+      "fileCount": 2,
+      "totalBytes": 15606444
+    },
+    "status-nov16.json": {
+      "root": "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/status-nov16.json",
+      "fileCount": 1,
+      "totalBytes": 53290
+    },
+    "phase10-wp0-closeout": {
+      "root": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432/out/phase10-wp0-closeout",
+      "fileCount": 22,
+      "totalBytes": 21823438
+    }
+  },
+  "completeness": {
+    "mentions": 3059,
+    "named": 2979,
+    "namedPresent": 2979,
+    "missing": 0,
+    "conflicts": 0,
+    "skipped": {
+      "outsideTheSelection": 3,
+      "closeoutScratch": 40
+    },
+    "unnamedCounts": {
+      "hil-central-filling-nov11-controls/": 23,
+      "hil-central-filling-nov11-record/": 5,
+      "hil-central-filling-nov11-verification/": 8,
+      "hil-central-filling-nov11-witness/": 154,
+      "hil-central-filling-nov11/": 14,
+      "hil-central-filling-nov11/rows/*/attempts/": 224,
+      "hil-central-filling-nov11/rows/*/captures/": 559,
+      "hil-central-filling-nov11/rows/*/<file>": 120,
+      "hil-central-filling-nov11/rows/*/resume/": 264,
+      "hil-central-filling-triage-20261112T1920/": 2,
+      "phase10-wp0-closeout/": 19,
+      "status-nov16.json": 1
+    }
+  },
+  "excluded": {
+    "restores": {
+      "files": 103,
+      "bytes": 56351044,
+      "heldBy": "warm-switch-recovery@2026-11-11",
+      "ownerManifest": "docs/nas-assets/manifests/warm-switch-recovery/2026-11-11.json",
+      "ownerManifestFiles": 103,
+      "differing": []
+    },
+    "closeoutScratch": {
+      "files": 20,
+      "bytes": 14828147,
+      "heldBy": "bld-growth-dynamics@2026-10-21-v1 (extracted members)"
+    },
+    "emptyFolder": "phase10-c0v-s6-worker-progress-tests"
+  },
+  "publicationReceiptPath": "_control/receipts/publication/hil-central-filling/2026-11-11/hil-central-filling-20261111-publish.json",
+  "publicationReceiptSha256": "e4bccb115c9213cebdba88c34af683dc5e23f511bb164cdeb087d41e3eef6624",
+  "restoreReceiptPath": "_control/receipts/restore/hil-central-filling/2026-11-11/hil-central-filling-20261111-restore.json",
+  "restoreReceiptSha256": "5869e831ea9208db399c834c8b8b0aee3d52faa6448fc96d342a4aa6f4ab7933",
+  "freshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\hil-central-filling-2026-11-11",
+  "manifest": {
+    "path": "docs/nas-assets/manifests/hil-central-filling/2026-11-11.json",
+    "bytes": 1210218,
+    "sha256": "9b4d7f36dcd9b8e9fe64214977e3ae3bd31797e0defd7425d3696cffed9e4741"
+  },
+  "allPayloadFilesRestored": true,
+  "originalsRetained": true,
+  "pruningAuthorized": false,
+  "cliFreshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\hil-central-filling-2026-11-11-cli",
+  "existingCliChecks": [
+    {
+      "command": "npm.cmd run assets:verify -- --collection hil-central-filling@2026-11-11 --full",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-06T23:29:08.397Z",
+      "finishedAt": "2026-12-06T23:30:41.149Z",
+      "exitCode": 0,
+      "stdoutSha256": "f7da01de0ef9bdbeec9dbc1a91e7cedfb5e3d7c6f0c6f5b3a535379df6a3802c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-assets-readonly-report-v1",
+        "command": "verify",
+        "ok": true,
+        "scope": "explicit-single-collection-full-hash",
+        "mount": "attached",
+        "collections": [
+          {
+            "identity": "hil-central-filling@2026-11-11",
+            "state": "active",
+            "manifest": "verified",
+            "aggregate": "verified",
+            "payload": "verified-full"
+          }
+        ],
+        "overlays": [],
+        "defects": [],
+        "limitations": [],
+        "fullPayloadTotals": {
+          "files": 4372,
+          "bytes": 8786614182
+        },
+        "limits": [
+          "Payload hashing was limited to the one explicitly selected collection and its registered selector rows.",
+          "No publication, restoration, movement, quarantine, or deletion is available in this command."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:restore -- --collection hil-central-filling@2026-11-11 --to out/restores/hil-central-filling-2026-11-11-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-06T23:30:41.193Z",
+      "finishedAt": "2026-12-06T23:33:20.473Z",
+      "exitCode": 0,
+      "stdoutSha256": "48e79d1225aafbbdb74f6958e20fbb42434d9d16855f69284b0580234ead8b1e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "restore",
+        "ok": true,
+        "collection": "hil-central-filling@2026-11-11",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 4372,
+        "totalBytes": 8786614182,
+        "treeSha256": "b934e0bb8be12e402e2513b45f6c4f07938803a932a3b2604c110f69da9b5281",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:verify-restored -- --collection hil-central-filling@2026-11-11 --from out/restores/hil-central-filling-2026-11-11-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-06T23:33:20.505Z",
+      "finishedAt": "2026-12-06T23:33:30.017Z",
+      "exitCode": 0,
+      "stdoutSha256": "7ba82972a40cf7d2aacd2f91c74b58e57ee90cf7a93dc12f302fff22ceb74af2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "verify",
+        "ok": true,
+        "collection": "hil-central-filling@2026-11-11",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 4372,
+        "totalBytes": 8786614182,
+        "treeSha256": "b934e0bb8be12e402e2513b45f6c4f07938803a932a3b2604c110f69da9b5281",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    }
+  ]
+}

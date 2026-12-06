@@ -1,0 +1,5 @@
+
+> virtual-cloud-chamber@0.0.0 assets:verify-restored
+> node scripts/nas-asset-restore.ts verify --collection bld-growth-dynamics@2026-10-21-v1 --from out/restores/bld-growth-dynamics-2026-10-21-v1
+
+{"format":"snowflake-nas-legacy-restore-report-v1","command":"verify","ok":true,"collection":"bld-growth-dynamics@2026-10-21-v1","destinationScope":"repo-out-restores","fileCount":2,"totalBytes":196041058,"treeSha256":"768f8b0b8dcefa92efd8da0ee4006c8e6e755c5d172fe9d750ea842ec4db2753","durableReceiptWritten":false,"pruneAuthorized":false,"limits":["This result verifies one fresh local staging tree and is not a durable publication receipt.","This command never grants local or NAS prune authority."]}

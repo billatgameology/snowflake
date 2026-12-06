@@ -1,0 +1,106 @@
+{
+  "archive": "out/restores/bld-growth-dynamics-2026-10-21-v1/bld-growth-dynamics-oct21-output.tar.gz",
+  "archiveSha256": "1ea7534583258c46c585c478571ee6bd117044968b0c0d5d82c15563df601173",
+  "files": [
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3/boundary-e13.json",
+      "bytes": 186876,
+      "sha256": "32d6b1bac734093f5a76ce790739614d2de9689e281ab171904647da507a7b23"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3/boundary-e17.json",
+      "bytes": 367425,
+      "sha256": "234cf429273ed18fe053f936089977aea887529007352d5806599800adcd36b1"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3/boundary-e21.json",
+      "bytes": 558198,
+      "sha256": "245a7630efbdcf5602524dbe38ac91b33cd78848f21c86d7c77900c9b5497229"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3/boundary-e25.json",
+      "bytes": 742631,
+      "sha256": "6c46ee8499380b962929d553082e14544333d407670627f2ca121ec19ce4b63d"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3/boundary-e5.json",
+      "bytes": 24165,
+      "sha256": "3d106d0d39026b025a0734b173bbeb33d153549355e7edc1a105248eb499994a"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3/boundary-e9.json",
+      "bytes": 87917,
+      "sha256": "9253489c507d94577d07fbb4b3cdc5b051b2b8743063272e58db6ada27d70706"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3/events.jsonl",
+      "bytes": 5361421,
+      "sha256": "c53833c2deb2c4098ad481bbc0f2b3d827c41ca936a9cf08cc68c758d7805bae"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3/exit.json",
+      "bytes": 457,
+      "sha256": "8c6a91fd01c63d712922ff490ca3224f4bf5b0981b9728bcd8390494882e8579"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3/result.json",
+      "bytes": 2393,
+      "sha256": "dd55c5fe66d00af0b43183c901f54f7b277b5f4bdfa62c0d2d1d1776e77fc0ae"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3/spec.json",
+      "bytes": 1167,
+      "sha256": "922ac5d28cba7ad137ffd908f9521bb8b50fe73c4703a166460e6ed645b6497a"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5/boundary-e13.json",
+      "bytes": 179248,
+      "sha256": "ef70baa63b3c24f73bf3a25b713b98183adb059f85664cccdc382472d24cde7c"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5/boundary-e17.json",
+      "bytes": 364958,
+      "sha256": "7b7353425e703601acb851ff9191fddcfe8be3081ea4b8f92463418379c1be50"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5/boundary-e21.json",
+      "bytes": 561857,
+      "sha256": "118e8dacafabac6f60c1426f50533439d4d9eff2f327f6cf4d7fdd4485bf97d3"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5/boundary-e25.json",
+      "bytes": 759990,
+      "sha256": "c8fe059a8690c0f99b8087137beb8811c8853316bde277b44646fb0a4290365f"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5/boundary-e5.json",
+      "bytes": 24140,
+      "sha256": "6b8cf8906f2c78ceffa4762fbeb94da9b9f7b8c88ad723c407c6ecff11c008af"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5/boundary-e9.json",
+      "bytes": 77825,
+      "sha256": "52a17932de383ce0da004320d80462b19b2abd6afea876470f74e807f920594a"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5/events.jsonl",
+      "bytes": 5523477,
+      "sha256": "72d6a7a292bf25ec01144c19e237a51a5adb972f9bc5388db2017b2e6d62ed29"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5/exit.json",
+      "bytes": 452,
+      "sha256": "d64fd6164c939b02d6cbf531adc7e341c6871c48f37ca46fee6148eee5b7adcf"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5/result.json",
+      "bytes": 2388,
+      "sha256": "67e04fe307cc6be5293b4d9dc912624ecfb545d6359d862775befad2134fa6b2"
+    },
+    {
+      "path": "bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5/spec.json",
+      "bytes": 1162,
+      "sha256": "2066d5d5f95278105867245688557f7c109042f1fef0cfa93abd0cba24cbf573"
+    }
+  ]
+}

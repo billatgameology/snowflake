@@ -1,0 +1,32 @@
+{
+  "schema": "phase10-wp0-run-receipt-v1",
+  "name": "coarse-demonstration",
+  "argv": [
+    "node",
+    "runner/src/post-phase10-cavity-analysis.ts",
+    "rows",
+    "out/phase10-wp0-closeout/analysis/coarse-demonstration.json",
+    "out/phase10-wp0-closeout/inputs/bld-growth-dynamics-oct21/rows/gd21-bld-w1-t4p5-c025-early5-w3",
+    "out/phase10-wp0-closeout/inputs/bld-growth-dynamics-oct21/rows/gd21-bld-w2-t4p5-w4-early5"
+  ],
+  "cwd": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432",
+  "node": "v24.13.1",
+  "pid": 24536,
+  "startedAt": "2026-12-06T22:46:09.579Z",
+  "endedAt": "2026-12-06T22:46:09.992Z",
+  "wallSeconds": 0.413,
+  "exitCode": 0,
+  "signal": null,
+  "gitBefore": {
+    "head": "95108775f082cd60828f15cf0c90cf11ac6e453e",
+    "clean": true,
+    "porcelain": ""
+  },
+  "gitAfter": {
+    "head": "95108775f082cd60828f15cf0c90cf11ac6e453e",
+    "clean": true,
+    "porcelain": ""
+  },
+  "stdoutLog": "coarse-demonstration.stdout.log",
+  "stderrLog": "coarse-demonstration.stderr.log"
+}

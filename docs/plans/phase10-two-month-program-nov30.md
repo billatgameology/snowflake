@@ -36,7 +36,8 @@ reconstructed histories ended when the geometric hole-fill rule attached the cen
 same layer. At the interim observation of the four fine rows, which use a 5 s preparation, the
 coarse width-3 against width-4 split between survival and loss did not carry across, although
 halving the timestep preserved the endpoint class in all 72 pairs
-([review, November 26](phase10-review-nov26.md)).
+([review, November 26](phase10-review-nov26.md)). Read in full on 2026-12-06, the four fine
+endpoints reproduce that split at neither seed thickness (WP0).
 Each is a property of the instrument, so December changes the instrument and runs the WP2 sphere
 comparison, and January asks the resolved-geometry science questions. (G4 narrowed January on
 2026-12-01 to one question about the instrument, which rule for stepped surfaces converges; Plan
@@ -63,7 +64,7 @@ silently.
 | G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows; the ratio is the one decision 0065's test (ii) defines, total plain over total accelerated wall time | Field difference at most 1e-6 of the far-field value. The ratio opens nothing while G2 has not passed (test (ii)); with G2 passed, a ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. **Reported 2026-12-01, early, from WP3's committed table:** on test (ii)'s three archived N64 rows plain over accelerated relaxation wall time is 6.464029465563995 (202.1 s over 31.3 s, 157 relaxations each) and plain over accelerated sweeps 17.09; accelerated and plain fields agree within 5.3e-10 of `sigmaInfinity` at every matched tick, and the plain runs reproduce the archived batches. The six timing runs shared the host, and contention, if it acted, lowers the ratio. The ratio lies from 3 to under 10 and G2 has not passed, so it opens nothing: WP8 stays closed unless the maker opens it. Test (iii) did not match on c00625, so K5 waits for the maker ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md), with its one non-author review, G3's). **K5 ran on 2026-12-06 after the maker's "Yes, run K5":** `k5-v7` meets its time-to-size check (e = +0.0317), and its matched v6 control stopped at the contact guard before reaching size ([K5 results](../../evidence/phase10-known-answer-growth-v1/README.md)). The maker accepted it as read the same day. |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. **Reported 2026-12-01, early, from the four committed tables: V1–V3 are not all at their marks, V4 reads "not converged" and V5 is met.** V1 growing at 16 cells per radius reads +2.50% and +3.27% against 2%, while V2 and V3 are met and V1b is met at 32 cells ([V1–V3](../../evidence/phase10-axisymmetric-v1/README.md), [V1b](../../evidence/phase10-axisymmetric-v1b/README.md)). Hollow depth differs by 18.69% between 0.1 and 0.05 µm at 8 s, while `L`, `R0` and the control pass ([V4](../../evidence/phase10-axisymmetric-v4/README.md)). On marked case C v7 (-8 C) at 0.04375 µm, `solver-axi`'s `uniform-facet` arms grow 1.0242 and 1.0154 of the oracle's geometric mass growth ([V5](../../evidence/phase10-axisymmetric-v5/README.md)); V5 does not test the rule V4 found not to converge, "matched cross-check" is the agent's reading, and an overrule of the marked case could make V5 unmet (case A's basal arm reads 1.138). By the rule January narrows as WP4 states: WP5 and WP6 are dropped by name and January holds one question, which rule for stepped surfaces converges (Plan changes). K5, which was to report with G4, is decided at G3 (WP3 item 10 step 6). One non-author gate review found no blocker ([review](../../evidence/phase10-gate-g4/review.md)). |
 | G5 | 2027-01-15 | The stepped-surface question's candidate rules (re-targeted at G4 on 2026-12-01; it read each WP5 comparison before, Plan changes) | Each candidate rule the question's protocol registers is read "converged", "not converged" or "not read" by the converged test and thresholds that protocol registers, with its grid error, or dropped by name. Unfinished candidates are cut, not extended. A rule that converges is reported to G6 as a numerical finding, not a lead and not a physical identification. **Reported 2026-12-01, early, from January's committed table: both registered candidates read "not converged".** Between 0.1 and 0.05 µm at 8 s hollow depth differs by 16.13% under `all-top` and 35.84% under `slope`, with `L` at 5.72% and 10.44%; grid error at 8 s, `D`'s increments 0.4519, 0.4506 and 0.4341 µm under `all-top` and 0.1207, 0.4266 and 0.8035 µm under `slope`, measured, not extrapolated. The floor arm and the second window are dropped by name, untriggered. No registered rule converges: a numerical finding for G6 about these lattice rules in `solver-axi`, not a lead ([results](../../evidence/phase10-axisymmetric-jan/README.md), [review](../../evidence/phase10-axisymmetric-jan/review.md)). |
-| G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. **Ready to read since 2026-12-06:** the [portfolio review](../reviews/phase10-portfolio-review-g6.md), amended that day for lead 2's saved-field read, recommends counting leads 1 to 4 and closing. The read itself reads "row- or stage-dependent" at entry states ([results](../../evidence/phase10-lead2-saved-field/README.md)). |
+| G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. **Ready to read since 2026-12-06:** the [portfolio review](../reviews/phase10-portfolio-review-g6.md), amended that day for lead 2's saved-field read and again for WP0's missed prediction, recommends counting leads 2 to 4 and closing; lead 1 narrows to "representation/seed", as registered before the read ([WP0 results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md)). Lead 2's read reads "row- or stage-dependent" at entry states ([results](../../evidence/phase10-lead2-saved-field/README.md)). |
 
 ## Approach
 
@@ -191,8 +192,8 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F75 | In both arms the attached set is exactly D6h-invariant at every shape readout | 90% | K5 | **Hit** |
 | F76 | In both K5 arms every row's ledger residual is within its first-order rounding bound (K5 entry of Plan changes, ledger reading) | 95% | K5 | **Hit**: at most 1.10% and 1.06% of the bound |
 | F77 | At least one K5 arm's largest ledger residual exceeds item 5's registered 1e-9 sites | 90% | K5 | **Hit**: 1.46e-8 and 4.87e-9 sites |
-| F78 | Block C's prediction is met: both fine thicknesses read "same direction" on all three faces ([WP0 closeout protocol](#wp0-closeout-protocol-fine-endpoint-table-registered-2026-12-06-before-any-fine-row-result-is-read), item 5). Written with the November 26 interim in view: the narrower width's advantage carried, but the central-fill face or a tie at depth 0 can still miss | 45% | WP0 | |
-| F79 | The coarse binary split (w6 survives at the 9.8 µm stop, w8 does not) is reproduced at neither fine thickness. Written with the interim in view, which says the split did not carry | 80% | WP0 | |
+| F78 | Block C's prediction is met: both fine thicknesses read "same direction" on all three faces ([WP0 closeout protocol](#wp0-closeout-protocol-fine-endpoint-table-registered-2026-12-06-before-any-fine-row-result-is-read), item 5). Written with the November 26 interim in view: the narrower width's advantage carried, but the central-fill face or a tie at depth 0 can still miss | 45% | WP0 | **Miss**: both thicknesses read "partial"; the local-fill face reads "none" (38 of 38 central sites attached at the switch in all four rows) and both depth faces "same" (0.3500000000000001 µm) ([results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md)) |
+| F79 | The coarse binary split (w6 survives at the 9.8 µm stop, w8 does not) is reproduced at neither fine thickness. Written with the interim in view, which says the split did not carry | 80% | WP0 | **Hit**: w6 keeps 8 of 8 original intervals and w8 4 of 6 at both thicknesses |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -408,7 +409,7 @@ Dates are targets that assume work starts Monday 2026-11-30.
 
 ### WP0 — Close the bisection series (Nov 30 to Dec 6)
 
-- [ ] Leave the remaining fine-grid run and its producer untouched: producer `aa20f96` in the
+- [x] Leave the remaining fine-grid run and its producer untouched: producer `aa20f96` in the
       `codex/hil-oct31-resume-record` checkout at
       `C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake`, owned by the
       [central-filling plan](hil-central-filling-nov11.md). The maker reports one run still going
@@ -420,12 +421,21 @@ Dates are targets that assume work starts Monday 2026-11-30.
       and 29, unread. Session 1, 2026-11-30 19:46 Pacific, again from the process list and
       file timestamps only: PIDs 612 and 30832 are gone, no process names that checkout, and the
       row's `exit.json` was written at 15:57 that day. The run has ended; its exit record is
-      unread.
-- [ ] When it ends, record the four fine-row endpoints in that owning plan as its registered
+      unread. Done 2026-12-06: from the maker's "Hand it over" on, this program's sessions opened
+      files in that checkout for reading only and started no process there. At staging the
+      producer's seven selected `out/` entries held 4,350 files and 8,764,790,744 bytes, the
+      protocol's pre-read metadata walk (item 9); `register` found the originals unchanged since
+      staging, and the producer's `restores/` equals `warm-switch-recovery@2026-11-11`'s owner
+      manifest ([preservation plan](phase10-program-preservation-dec01.md), section E).
+- [x] When it ends, record the four fine-row endpoints in that owning plan as its registered
       representation check of the 5 s width contrast on 0.175 µm cells, and run the decision 0061
       preservation steps. That check is not continuum convergence or domain independence, and no
       fine row uses the 4.4375 s or 4.50 s preparation. Check: endpoint table committed; NAS
-      restore verified.
+      restore verified. Done 2026-12-06: the endpoints and the verdict, missed, are in the
+      owning plan's Block C section and on the
+      [results page](../../evidence/phase10-wp0-fine-endpoints-v1/README.md), committed with
+      `hil-central-filling@2026-11-11`'s bindings after its publication, two fresh restores and
+      full verification (Plan changes).
 - [x] Do not launch the 4.46875 s pair. Check: the reason is recorded under Tried and rejected
       below and `PROGRESS.md` Next step no longer proposes it. Done 2026-11-29.
 
@@ -3208,11 +3218,14 @@ and WP6's first use was 5d's needles. The step below is kept as registered.
 
 **Started early, 2026-12-05,** once every package feeding the review had closed (Plan changes).
 
-- [ ] Results page per package, written as each package closes. Check: each page committed and
+- [x] Results page per package, written as each package closes. Check: each page committed and
       pinned in `evidence/MANIFEST.json`. Checked 2026-12-05: the twelve pages of the closed
       packages (WP1, WP1b, WP2, WP3, V1 to V3, V1b, V4, V5 and the G4 review, January, the
       corner-cell follow-up and the closure probe) are tracked and pinned. Open until WP0 closes;
-      WP5 and WP6 were dropped at G4 and WP8 is closed, so they owe no page.
+      WP5 and WP6 were dropped at G4 and WP8 is closed, so they owe no page. Done 2026-12-06:
+      lead 2's read and K5 have their pinned pages, and WP0's
+      [page](../../evidence/phase10-wp0-fine-endpoints-v1/README.md) is committed and pinned with
+      its results.
 - [x] Portfolio review in the form the Phase 10 criterion requires, for the maker on Jan 29.
       Check: review committed by 2027-01-29. Done 2026-12-05, early:
       [portfolio review](../reviews/phase10-portfolio-review-g6.md), with its one non-author
@@ -3420,6 +3433,9 @@ are kept as registered.
   lattice. The 4.46875 s pair is therefore not launched. Revisit this entry if the fine endpoints
   recorded in WP0 reproduce the coarse width-3 against width-4 binary split. WP5b asks the
   physical question on a grid that resolves the kinetic length and has no hole-fill rule.
+  *Checked 2026-12-06:* the fine endpoints reproduce the split at neither seed thickness (w6 and w8
+  both keep original openings at the 9.8 µm stop), so the entry stands
+  ([WP0 results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md)).
 - **GPU port now, and a new 3D continuum solver (considered at planning, not started).** Reasons in
   decision 0063, Alternatives considered.
 - **Two closures for the growing sphere's lag, and three area-factor windows (WP4 design probe,
@@ -5027,6 +5043,58 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   - *Targets.* Read, score and preserve by 2026-12-08.
   - *Checks.* Plan text only: `runner/test/progress-index.test.ts`, Rule 7 on the file with the
     whole-word scan for the two banned stems, and the new links resolved.
+- **2026-12-06, WP0 read, scored and reviewed (the agent's).** Item 1's steps ran in order at
+  `9510877`: the coarse collection's restore and verification and the extraction of the two
+  coarse rows' 20 members (all equal to the member index), then, each through
+  `run-with-receipt.mjs` with a clean tree before and after, the analyzer on the coarse pair alone
+  (check 1 reproduced every committed coarse value), the campaign readout (40 rows, exit 0: 40
+  size endpoints and 944 retained states) and the analyzer on the six operands. `score.mjs` was
+  committed at `0ec3939` before it scored. The receipts and logs are in the
+  [results folder](../../evidence/phase10-wp0-fine-endpoints-v1/README.md).
+  - *Result.* **Missed** (item 5): both fine thicknesses read "partial". At the 5 s switch all 38
+    central sites are attached in all four fine rows, so the local-fill face reads "none", while
+    both depth faces read "same": the width-6 opening is 0.3500000000000001 µm deeper at 9.8 µm
+    and at T_common, 66.49712254309645 s. F78 is a miss and F79 a hit. The binary split is
+    reproduced at neither thickness, so the 4.46875 s entry stands (Tried and rejected). Item 6
+    applied the same day: lead 1 narrows to "representation/seed", and the
+    [portfolio review](../reviews/phase10-portfolio-review-g6.md) now recommends leads 2 to 4.
+  - *Review.* One Claude Sonnet 5.5 recomputation in a fresh context (`wf_0e7eaee1-8c2`) was
+    instructed to write its own script and results before it opened `table.json`; its files'
+    modification times agree with that order but do not prove it. Every number and reading among 181
+    compared fields matched, and provenance checks (a) to (f) passed, including that the protocol
+    commit precedes the readout's `createdAt`. Its four findings on the scorer's departures from
+    the protocol text change no value, reading or mark (`blocker` false): check 5 is stricter than
+    registered, a void age face would read "partial", "closed" is one of the protocol's own
+    wordings, and check 3 compares the analyzer's 18-field projection of each spec rather than the
+    whole width history. For that last one the author diffed each pair's full `spec.json`
+    afterwards: each pair differs only in its width (top level and row) and its row id.
+  - *Audit of the page and records.* Before the commit, three read-only lenses (numbers, claims,
+    cross-document consistency) on fresh Claude Sonnet 5.5 contexts without the author's
+    conversation, each lens's findings then put to one Claude Opus 5.5 refuter (workflow
+    `wf_7de6c766-4b9`), confirmed 11 of 16 findings, seven distinct defects, all applied: line
+    locators into the central-filling plan that its new Status lines had shifted; the review order,
+    which the record supports only as instructed; the portfolio review's statement that blocks A
+    and B change no lead; that review's scope for the recomputation and its list of changed blocks;
+    and two stale "unread" statements. None changed a number, reading or mark. It did not open
+    `out/`, the producer checkout or the NAS.
+  - *Beyond item 8's list.* The results folder also holds the reviewer's script and results
+    (`review/`) and the pair spec diff, both pinned. Item 9's "packer's member indexes" assumed an
+    archive layer; the collection is loose files, and its owner manifest is the file list item 9
+    guards ([preservation plan](phase10-program-preservation-dec01.md), section E).
+  - *Records.* The [central-filling plan](hil-central-filling-nov11.md) holds the four endpoints
+    and the verdict, with its blocks A and B still unanalyzed. WP0's boxes are ticked once the NAS
+    restore is verified (next entry).
+- **2026-12-06, the central-filling campaign on the NAS (the agent's).** Under item 9 and section E
+  of the [preservation plan](phase10-program-preservation-dec01.md), registered at `b8007fb`
+  before any placement, `hil-central-filling@2026-11-11` ran its eight lifecycle steps from
+  23:04:00Z to 23:33:30Z, each with exit 0 and empty stderr: published copy-first, restored fresh
+  by the transaction and by the catalogue CLI, verified in full and registered active, 4,372
+  files and 8,786,614,182 bytes (tree SHA-256 `b934e0bb…`). All 2,979 files the readout and
+  analyzer outputs name are present with their bytes and SHA-256. The producer's `restores/` is
+  left out because `warm-switch-recovery@2026-11-11` holds it byte for byte. The owner manifest,
+  receipt copies, verification record, catalogue entry (with WP0's page and table among its claim
+  references) and census line are committed with WP0's results. The producer checkout was read
+  only throughout, and nothing was pruned or moved. WP0's two boxes are ticked.
 
 ## Open questions
 
@@ -5187,13 +5255,17 @@ For the maker:
   committed, and the portfolio review's lead 2 quotes G6's reading, "row- or stage-dependent",
   with the scope sentence.
 - G6 (2027-01-29): which leads count and whether Phase 10 closes. The portfolio review, ready to
-  read now, recommends counting leads 1 to 4 and closing.
+  read now, recommends counting leads 2 to 4 and closing. Until 2026-12-06 it recommended leads 1
+  to 4; WP0's fine endpoints then missed block C's prediction, and lead 1 narrows to
+  "representation/seed" as registered. Counting lead 1 narrowed is one of the review's
+  alternatives.
 
 For the next session:
 
 - Has the remaining long run finished? WP0 depends on it. Answered 2026-11-30: it has; its exit
   record is unread and its endpoint table waits for the central-filling plan's executor or the
-  maker (the first WP0 step; For the maker).
+  maker (the first WP0 step; For the maker). Done 2026-12-06 after the maker's "Hand it over":
+  the table is read and scored (WP0).
 - Answered 2026-11-29 for the 2008 and 2015 papers: neither reports grid convergence for a
   facet-and-step rule (WP4 design note). Answered 2026-12-01 for the 2013 paper too: it was read
   and reports none ([record](../../research/libbrecht-2013-174806.md); WP4 design note).

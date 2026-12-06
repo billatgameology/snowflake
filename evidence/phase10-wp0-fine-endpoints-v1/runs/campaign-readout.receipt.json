@@ -1,0 +1,31 @@
+{
+  "schema": "phase10-wp0-run-receipt-v1",
+  "name": "campaign-readout",
+  "argv": [
+    "node",
+    "runner/src/hil-central-filling-nov11-readout.ts",
+    "campaign",
+    "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake/out/hil-central-filling-nov11",
+    "out/phase10-wp0-closeout/readout/campaign-readout.json"
+  ],
+  "cwd": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432",
+  "node": "v24.13.1",
+  "pid": 27416,
+  "startedAt": "2026-12-06T22:46:32.269Z",
+  "endedAt": "2026-12-06T22:47:31.189Z",
+  "wallSeconds": 58.92,
+  "exitCode": 0,
+  "signal": null,
+  "gitBefore": {
+    "head": "95108775f082cd60828f15cf0c90cf11ac6e453e",
+    "clean": true,
+    "porcelain": ""
+  },
+  "gitAfter": {
+    "head": "95108775f082cd60828f15cf0c90cf11ac6e453e",
+    "clean": true,
+    "porcelain": ""
+  },
+  "stdoutLog": "campaign-readout.stdout.log",
+  "stderrLog": "campaign-readout.stderr.log"
+}

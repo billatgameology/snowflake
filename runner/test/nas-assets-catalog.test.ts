@@ -205,8 +205,9 @@ describe("tracked NAS asset catalogue", () => {
       // Registered, published and fresh-restored 2026-12-05
       // (docs/plans/phase10-program-preservation-dec01.md, D).
       "phase10-stepped-surface-runs@2026-12-05": ["active", 398, 846_993_263],
-      // Registered 2026-12-06 (docs/plans/phase10-program-preservation-dec01.md, E).
-      "hil-central-filling@2026-11-11": ["provisional", 0, 0],
+      // Registered, published and fresh-restored 2026-12-06
+      // (docs/plans/phase10-program-preservation-dec01.md, E).
+      "hil-central-filling@2026-11-11": ["active", 4_372, 8_786_614_182],
     } as const;
 
     expect(Object.fromEntries(CATALOG.collections.map((collection) => [
