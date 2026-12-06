@@ -191,6 +191,8 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F75 | In both arms the attached set is exactly D6h-invariant at every shape readout | 90% | K5 | **Hit** |
 | F76 | In both K5 arms every row's ledger residual is within its first-order rounding bound (K5 entry of Plan changes, ledger reading) | 95% | K5 | **Hit**: at most 1.10% and 1.06% of the bound |
 | F77 | At least one K5 arm's largest ledger residual exceeds item 5's registered 1e-9 sites | 90% | K5 | **Hit**: 1.46e-8 and 4.87e-9 sites |
+| F78 | Block C's prediction is met: both fine thicknesses read "same direction" on all three faces ([WP0 closeout protocol](#wp0-closeout-protocol-fine-endpoint-table-registered-2026-12-06-before-any-fine-row-result-is-read), item 5). Written with the November 26 interim in view: the narrower width's advantage carried, but the central-fill face or a tie at depth 0 can still miss | 45% | WP0 | |
+| F79 | The coarse binary split (w6 survives at the 9.8 µm stop, w8 does not) is reproduced at neither fine thickness. Written with the interim in view, which says the split did not carry | 80% | WP0 | |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -426,6 +428,60 @@ Dates are targets that assume work starts Monday 2026-11-30.
       restore verified.
 - [x] Do not launch the 4.46875 s pair. Check: the reason is recorded under Tried and rejected
       below and `PROGRESS.md` Next step no longer proposes it. Done 2026-11-29.
+
+#### WP0 closeout protocol: fine endpoint table (registered 2026-12-06, before any fine-row result is read)
+
+The maker handed WP0's closeout to this program on 2026-12-06 with "Hand it over" (Open questions): the four fine rows' endpoint table, recorded in the [central-filling plan](hil-central-filling-nov11.md) against its block C prediction, and the decision 0061 preservation of the producer's output. The governing text, verbatim (central-filling plan, lines 82-84): "C: six early5 operands at-4.5: old coarse widths3/4 plus new fine thin/thick widths6/8. Use common physical age and size, and local fill in physical coordinates. Prediction is the same direction of central-filling/opening contrast; failure narrows it to representation/seed." Block A's comparison rules, which this protocol uses for C's "common physical age and size" (lines 70-75): "compute the minimum terminal age across every member, sample at quarters of that common age, and preserve at-or-before plus adjacent-event alternatives"; "opening depth, waist, and occupancy count (not mass)"; "Compare exact9.8um center span when attained, otherwise actual bracketing/overshoot. Never silently exclude an invalid member." The owning plan defines "same direction" no further, so this protocol fixes an operational reading before any fine-row result is read.
+
+The work reads a finished run: no solver change, no new run, no GPU. The producer checkout (`aa20f969f8b25ad98cf7a25f1015a4f373080657`, `C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake`) is read only. No file there is modified, moved or deleted, and no process is started there; every command runs from this worktree and writes below its `out/phase10-wp0-closeout/`. The owning plan's `summarize` command is not run, because it writes the campaign root's `summary.json`. Everything here is development evidence about one implementation (`aggregate-hv-g1h1-v6`): a representation check of the 5 s width contrast on 0.175 µm cells, not continuum convergence, domain independence or a validation claim. No fine row uses the 4.4375 s or 4.50 s preparation, and Phase 7 stays on hold.
+
+*Known before the read.*
+- *The coarse contrast* (item 4, check 1): at the switch W3 has 0 of its 14 central sites attached and W4 has 14 of 14. At 9.8 µm W3's opening is 2.0999999999999996 µm deep with all four original intervals open, and W4's depth is 0 with both of its original intervals lost. W4's depth is 0 at every committed sample.
+- *About the fine rows*, before this commit: process and file-date metadata (the WP0 boxes above); the four row folders' file counts and byte totals from a metadata walk (125, 112, 117 and 112 files for h1-w6, h1-w8, h3-w6 and h3-w8); and the November 26 interim. This plan's Tried and rejected quotes it, and its Goal (lines 36-39) and the portfolio review restate it: "At the interim observation of the four fine rows the coarse width-3 against width-4 binary split between survival and loss did not carry across, although the narrower-width advantage did". The author wrote those quotations, so this rule is not blind to the interim. It follows the prediction's words and the definitions already registered for blocks A and C and in the [front-forecast plan](hil-front-forecast-nov26.md) (line 34), and the table reports every face's values so that another reading can be applied.
+- No agent of this program opened a fine-row file, a campaign-level file written after November 13, or the readout before this commit.
+
+**1. Inputs.**
+- *Fine rows.* `cf11-hil-c-h{1|3}-w{6|8}-s5` under the producer's `out/hil-central-filling-nov11/rows/`, read by the owning plan's readout: `node runner/src/hil-central-filling-nov11-readout.ts campaign <producer>/out/hil-central-filling-nov11 out/phase10-wp0-closeout/readout/campaign-readout.json`. It reads all 40 rows read-only and checks every retained generation's digests, row, tick and time. Its import closure here differs from the producer's in three places: the retained-observation store (an additive option), the discovery lease and the solver's restore modes (decision 0065). The readout restores with no mode, which is the default path.
+- *Coarse operands.* `gd21-bld-w1-t4p5-c025-early5-w3` (W3) and `gd21-bld-w2-t4p5-w4-early5` (W4). `bld-growth-dynamics@2026-10-21-v1` is restored whole into this worktree (`npm run assets:restore -- --collection bld-growth-dynamics@2026-10-21-v1 --to out/restores/bld-growth-dynamics-2026-10-21-v1`, then `assets:verify-restored`). Each row's `spec.json`, `result.json`, `exit.json`, `events.jsonl` and `boundary-e{5,9,13,17,21,25}.json` are extracted with GNU tar 1.35 into `out/phase10-wp0-closeout/inputs/` (declared scratch). The spec, result and events digests must equal [comparison-inputs.json](../../evidence/hil-central-filling-2026-11-11/comparison-inputs.json). No other checkout's `out/` is read.
+- *Committed coarse states.* The switch states C in the [recovered-state summary](../../evidence/warm-switch-analysis-2026-11-11/recovered-state/summary.json): W3 at tick 131 and W4 at tick 127. They are replays consistent with the original event prefixes, not original checkpoints.
+- *One analyzer.* `node runner/src/post-phase10-cavity-analysis.ts rows <output> <row directories>`, with its default spans. It runs first on the coarse pair alone (check 1, before the readout) and then on the coarse pair and every fine row that the readout gives status `size-endpoint`.
+
+**2. States.**
+- *Switch*: the first completed state at or after 5 s: the analyzer's `basalWidthHistory.boundaryFrameCycle`, the second state of a fine row's `width-last-active` label, and the coarse state C.
+- *Common size*: the analyzer's 9.8 µm selection, exact or overshoot as recorded.
+- *Common age*: T_common, the analyzer group's minimum terminal age over the operands of the second call. The at-or-before state at T_common decides; its next-event state and the quarter samples are reported.
+
+**3. Measures.** They use the registered central region (hex radius ≤ 1 coarse and ≤ 2 fine, on z offsets ±(floor(h/2)+1): 14 and 38 sites) and the analyzer's definitions.
+- *F_fill*, local fill: the mean over the region's cells of `f` at the switch, with attached cells counting 1 (fine: the readout's `centralCells`; coarse: the recovered-state `patch`). It is reported with each cell's offset in µm and the plane's z (±0.35 µm coarse and h3, ±0.175 µm h1).
+- *F_occ*, occupancy: the region's attached fraction, from the analyzer frame's `probeOccupiedCount` at the two offsets over twice the probe's site count. The probe is the region's own hex ball, of radius floor(0.35 µm/dx) cells.
+- *D*, opening depth: the frame's `enclosureWitnesses.maxStraightOpenDepthBelowAxialEnvelopeUm`; D_size at the common size and D_age at T_common.
+- *Survival* at the 9.8 µm stop (front-forecast plan, line 34): at least one original interval (open at the switch) with no end. Otherwise the row reads "absent at the cutoff" or "closed".
+- *Reported, not deciding*: F_occ at every state above; unattached fills (min, mean, max) and the axis cells; the waist and its addition over the seed; terminal open layers; original and new interval counts; terminal age and cycle; the fine rows' `width-first-inactive` boundary values on the region; and the quarter samples.
+
+**4. Checks.** Each one fails the scorer by name.
+1. *Coarse demonstration* (lesson C6), before any fine row is read. On the coarse pair the analyzer reproduces the switch cycles 131 and 127 at 5.021064751997452 and 5.026772717363253 s, F_occ 0 and 1 at those frames, D_size 2.0999999999999996 and 0 µm, original intervals 4 of 4 and 0 of 2 surviving, and terminal ages 77.05818766378351 and 77.27576076756682 s. The sources are the [warm-switch summary](../../evidence/warm-switch-analysis-2026-11-11/summary.json), the recovered-state summary and the [adventures' warm.json](../../evidence/hil-adventures-2026-11-12/analysis-2026-11-13/warm.json). The extracted digests equal the pins.
+2. *Two paths agree.* For each fine row the analyzer's switch cycle equals the readout's `width-last-active` tick, and F_occ from events equals the readout's `centralAttachedCount`/38 from the decoded state. The readout's `terminal` label tick equals its reconstructed terminal cycle. The coarse F_occ equals the recovered-state count.
+3. *Pairs.* Each pair's rows agree in every recorded nonkinetic field and in the width history except the width (3 and 4 coarse, 6 and 8 fine).
+4. *Negative controls*, executed in the scorer: the coarse pair with its widths swapped reads "opposite" on every face, and a row compared with itself reads "none" on every face.
+5. *Coarse direction at T_common.* W3's D_age must exceed W4's. If it does not, that face is void for every pair and the table says so.
+
+**5. Direction and verdict.** Each fine thickness has three faces, each signed so that the coarse pair is positive: ΔF = F_fill(w8) − F_fill(w6), ΔS = D_size(w6) − D_size(w8) and ΔA = D_age(w6) − D_age(w8). A face reads "same" when its value is positive, "none" at zero and "opposite" when negative; the unrounded float64 values decide. A thickness reads "same direction" when all three faces read "same", "opposite" when any reads "opposite", and "partial" otherwise. The prediction is *met* when both thicknesses read "same direction", *missed* when any scored thickness reads "opposite" or "partial", and *incomplete* otherwise. A fine row that is not a size endpoint is reported by name with its status, stop reason, terminal age and extent, and its thickness is not scored.
+
+**6. What follows.**
+- *Lead 1* ([portfolio review](../reviews/phase10-portfolio-review-g6.md), "Before G6"). If the prediction is met, the fine-endpoint check under lead 1 becomes "same direction on 0.175 µm cells at both seed thicknesses", and lead 1's other unresolved checks and its reading stand. If it is missed, "lead 1 narrows to 'representation/seed' in that prediction's words, and leads 2 to 4 still meet the criterion, so the recommendation stands with three leads". If it is incomplete, lead 1 is unchanged and the missing row is named. Lead 1's named comparison (W4, early20 against broad) is not retested.
+- *The binary split.* Tried and rejected's entry on the 4.46875 s pair says: "Revisit this entry if the fine endpoints recorded in WP0 reproduce the coarse width-3 against width-4 binary split". The split is reproduced when, at both thicknesses, w6 survives and w8 does not. The entry is then revisited and the question goes to the maker; nothing is launched. A split at one thickness only is recorded, and the entry stands.
+
+**7. Forecasts.** F78 and F79 (Forecasts registered before any run) are the author's, written with the interim in view.
+
+**8. Records, review and checks.**
+- *Evidence*: `evidence/phase10-wp0-fine-endpoints-v1/`, pinned in `evidence/MANIFEST.json`: the results page, `score.mjs`, `table.json` (every value of items 3 to 5 and every input's bytes and SHA-256), the run receipts and logs, and the review's `verification.json`. The readout and analyzer outputs are bulk and go to the NAS with the campaign (item 9); `table.json` carries their digests.
+- *The owning plan* records the four endpoints (status, stop reason, terminal cycle and age, extent, F_fill, F_occ, D_size, D_age, survival) and the verdict. Its last step's analysis stays open for blocks A and B.
+- *Review*: one non-author recomputation in a fresh context (Sonnet 5.5) from the readout and analyzer outputs, with its own script, before it reads `table.json`. It recomputes every value, reading and the verdict, and checks that this protocol's commit precedes the readout's `createdAt`. It is a check, not a second review (Rule 14B).
+- *Suite*: the exact `npm.cmd test` at the results commit (Rule 6: evidence and claim logic).
+
+**9. Preservation** (decision 0061; [preservation plan](phase10-program-preservation-dec01.md), section E). The external-evidence collection `hil-central-filling@2026-11-11` takes from the producer's `out/` the campaign root, its controls, record, verification and witness folders, the November 12 triage folder and `status-nov16.json` (4,350 files and 8,764,790,744 bytes by the metadata walk), plus this protocol's readout and analyzer outputs. It leaves out `restores/`, which `warm-switch-recovery@2026-11-11` holds byte for byte, and the empty test folder. Publication is copy-first, followed by a fresh restore, a CLI restore and `assets:verify-restored`; the catalogue entry becomes active only after those pass. The producer checkout stays as the collection's independent workstation copy, and closing or pruning it is a separate decision under Rules 15 and 16. The packer's member indexes list fine-row file names, so packing starts only after this commit.
+
+*Targets*: read, score and preserve by 2026-12-08; the amended portfolio review before G6.
 
 ### WP1 — Known-answer tests for the 3D oracle (Nov 30 to Dec 18; needs 0063)
 
@@ -4949,6 +5005,28 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
       design probe's values and t_ref from physical constants.
   - *Closed 2026-12-06.* The maker answered "Accept as read" (Open questions). No rerun or
     larger-domain pair is registered, and K5 needs nothing more.
+- **2026-12-06, WP0 handed over and its closeout protocol registered (the agent's).** The maker
+  answered the Open question on WP0 with "Hand it over", after the agent recommended it on these
+  terms: read-only access to the producer checkout, with no file there modified, moved or deleted
+  and no process started there, and the readout run from this worktree. That relaxes the kickoff
+  brief's exclusion of that checkout for reading only. The [WP0 closeout
+  protocol](#wp0-closeout-protocol-fine-endpoint-table-registered-2026-12-06-before-any-fine-row-result-is-read)
+  is registered before any fine-row result is read, with F78 and F79.
+  - *Sources read for it.* One workflow (`wf_bf0ded97-eaa`) ran three read-only readers on
+    Claude Opus 5.5 without the shared conversation; none edited the repository. The first read
+    the committed coarse contrast, lead 1 and block C's definitions; the second the readout's and
+    analyzer's code; the third classified the producer's `out/` by name, size, time and hash
+    outside the row folders, with a process and open-handle check (no process names that
+    checkout, and nothing has been written there since 2026-11-30T23:57:18Z). None opened a file
+    in the four fine row folders; each withheld the interim clause it met and listed what it
+    did not open.
+  - *Choices the owning plan left open.* "Same direction" is read face by face (local fill at the
+    switch, depth at the common age and depth at the common size), and every face must agree at
+    both thicknesses; block A's common-age and common-size rules are used for C. The coarse
+    operands come from their NAS collection, not from another checkout's `out/`.
+  - *Targets.* Read, score and preserve by 2026-12-08.
+  - *Checks.* Plan text only: `runner/test/progress-index.test.ts`, Rule 7 on the file with the
+    whole-word scan for the two banned stems, and the new links resolved.
 
 ## Open questions
 
@@ -4987,7 +5065,10 @@ For the maker:
 - The long run ended on 2026-11-30 (WP0). Its checkout, plan and output belong to the
   central-filling plan's executor, and the kickoff brief keeps this program's sessions out of
   that checkout, so the endpoint table and the decision 0061 preservation wait for that
-  executor, or for the maker to hand them to this program.
+  executor, or for the maker to hand them to this program. **Answered 2026-12-06 with "Hand it
+  over":** both move to this program, read-only on that checkout. No file there is modified,
+  moved or deleted, and no campaign process is started; the readout runs from this worktree
+  (WP0 closeout protocol, Plan changes).
 - WP4 (registered 2026-11-30): if V1 growing misses its 2% mark at 16 cells, as the probe
   expects, the protocol reads the 32-cell growing rows before letting kinetics run in the
   axisymmetric solver (Plan changes). Keep that reading, or hold all kinetics there for the maker
