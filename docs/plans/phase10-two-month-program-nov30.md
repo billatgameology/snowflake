@@ -4372,6 +4372,32 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   - *Checks.* Plan and PROGRESS text only: `runner/test/progress-index.test.ts`, Rule 7 on both
     files with a whole-word scan for the two banned stems, and every relative link resolved. The
     exact suite runs at the read's named commit (the protocol's item 7).
+- **2026-12-06, lead 2's harness built (the agent's).** One workflow (`wf_3363f850-9b7`, all on
+  Claude Opus 5.5 without the shared conversation) built `verification/lead2-saved-field/`
+  (`inputs.ts`, `read.ts`, `main.ts`) and `runner/test/lead2-saved-field.test.ts`: one
+  implementer, three read-only reviewers (protocol conformance; numerical fidelity against the
+  solver and the published references; inputs, I/O, refusals and test strength) and one fixer.
+  No agent staged, restored or read an input of the twelve rows; the implementer disclosed that it
+  listed the names in this worktree's `out/` once and ran one recursive search from the worktree
+  root, and opened nothing there.
+  - *Reviews.* Four should-fix findings, all applied. Control D now reruns check 5 once per row,
+    that row alone on plane k + 1: moved all together, a cohort-level difference charged the thin
+    rows' planes to the thick rows' reported outcomes (two reviewers, each with an executed
+    probe). Tests now reach `stageReading` and `readSavedField` (voiding by check 5 and control
+    D, the first snapshot at a tip, elapsed time from the entry), and check 5's tests fail on each
+    compared field alone. Of four nits, two were applied (a mixed-cell group fixture for A = Q/S;
+    `main.ts`'s refusals through `spawnSync`, without building tar archives), one was not (check 3
+    compares the attached set, `attachedNow` and `holeFillCount` as registered, not the order in
+    which the event lists kinetic and hole-fill attachments; no reading uses that label), and one
+    is recorded next.
+  - *Item 5, read before any value is seen.* F64 to F66 name e33 and e37 as the h1 rows' tip-16
+    and tip-18 stage snapshots. If the rebuild puts a different snapshot first at either tip, the
+    named snapshot is not the stage's, and those forecasts close as not tested with the reason
+    printed. The listing says this cannot occur; this records the harness's reading of item 5,
+    not a change to it.
+  - *Checks.* `npx.cmd vitest run runner/test/lead2-saved-field.test.ts` (31 passed),
+    `npm.cmd run typecheck` (exit 0), Rule 7 lint clean on the four files, no `Math.random`. The
+    fixer's 15 mutants each failed the test file. The exact suite runs at the read's named commit.
 
 ## Open questions
 
