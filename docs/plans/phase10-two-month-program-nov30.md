@@ -189,6 +189,8 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F73 | Both arms' time-weighted mean boundary area over the sphere is at most 1.2 (item 5) | 70% | K5 | open |
 | F74 | Both arms reach `target` at half extent 40, each under the 24-hour cap | 70% | K5 | open |
 | F75 | In both arms the attached set is exactly D6h-invariant at every shape readout | 90% | K5 | open |
+| F76 | In both K5 arms every row's ledger residual is within its first-order rounding bound (K5 entry of Plan changes, ledger reading) | 95% | K5 | open |
+| F77 | At least one K5 arm's largest ledger residual exceeds item 5's registered 1e-9 sites | 90% | K5 | open |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -336,7 +338,13 @@ about +0.025. For F71 and F72, v6's growth totals at 0.1 (-18.3%, -23.3% and -25
 means at 0.1 were 0.94 and 0.98 up to radius 9.2, and its balls at `alphaHK` 1 roughened (1.51 and
 1.66); at K5's stop the radius over `X_0/alphaHK` is 4.3, between the probe's 0.1 and 1 starts (1.4
 and 14). F74 rests on arithmetic the costing replaces. F75: decision 0065 has D6h orbits tie exactly
-under both policies, the start set is exact and the accelerator's coefficients are scalars.
+under both policies, the start set is exact and the accelerator's coefficients are scalars. F76 and
+F77 were added on 2026-12-06 before launch, with the ledger reading in the K5 entry of Plan
+changes: F76 is a hit when every row of both arms stays within its rounding bound, F77 when either
+arm's largest residual exceeds 1e-9 sites; both read every row to each arm's stop. Bases: the
+costing's residuals were 1.1% of their bounds and about four times an uncorrelated walk of their
+rounding, and at that factor the stop's residual is of order 7e-9 sites against a bound near
+7.9e-6 (the agent's model of the run, non-transferable).
 
 ### Budget and limits
 
@@ -4789,7 +4797,70 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     tests, both typechecks, Rule 7 and the route test pass; a two-group smoke of `k5-v7` at half
     extent 40 ran 3 updates in 21 s, 427 to 737 sweeps per relaxation (the author's scratch run,
     non-transferable).
-  - *Next.* The costing (item 6), the review (item 9) and the exact suite, then the runs.
+  - *Costing (item 6), 2026-12-06 at `dcc646e`, clean tree.* Both arms ran together, each to its
+    30th group: `k5-v7` in 217.1 s (40 updates, 9 of them zero-time topology updates; 249 to 737
+    sweeps per relaxation) and `k5-v6` in 212.5 s (43 updates, 12 topology; 140 to 730 sweeps).
+    The projections, wall seconds times 1,400/30, are 2.81 and 2.75 hours, both under 15, so both
+    arms run at half extent 40 and item 2's fallback is not used. The records and logs are in
+    `out/phase10-known-answer-growth/cost/` (record SHA-256 `c514dca0...` for `k5-v7`,
+    `016d8ed9...` for `k5-v6`) and go to the evidence folder with the runs. Non-transferable
+    (Rule 11): this host, these arms, their first 30 groups.
+  - *Review (item 9), 2026-12-06, at `dcc646e`.* One non-author review of the protocol and the
+    implementation: Sonnet 5.5, in a fresh context that shared only the repository files with the
+    author. It re-ran the 10 unit tests (10 of 10) and the Rule 7 scan (clean over 5,098 files),
+    re-derived the reference by the closed form (59.76098673511509 s at half extent 40,
+    57.64806913216489 s at 36, 78.77690519031341 s in free space) and recomputed one small real
+    case's compactness mean. It did not run the exact suite, the typechecks, either command end to
+    end, the launcher or a full run, and read no `out/` tree. It found no blocker and nine
+    non-blocking points; the first eight are applied below, before launch, and the ninth (an
+    interruption leaves no record, so item 7's restarts are read from the receipts) stays manual.
+  - *Changes before launch (2026-12-06), from the review.* Item 4 lists the stops without an
+    order inside one update: the driver reads the stall first (a stalled event update places no
+    fill, so it cannot hide a target), then the target, then the contact guard, and each record
+    now carries the guard read at the stop (`contactAtStop`). A throw anywhere in a cycle, in the
+    update's own record or log line, or in the stop readout ends the run as `error` and still
+    writes the record. The forecasts read a target from the rows: a record whose target stop its
+    rows do not reach, or reach before their last row, is refused, and any other stop reads as no
+    target. F74 also compares each run's wall seconds with 24 hours, since the driver reads the cap
+    only at the start of a cycle; F73 misses on any mean above 1.2, even beside a missing one. The
+    table also refuses a run from a tree that was not clean, arms run from different commits, a
+    start other than the fresh ball at tick 0 and time 0, a relaxation tolerance, divergence
+    tolerance, seed, noise, sweep cap or `cflFill` other than the registered ones, and a hook list
+    other than K5's, which now names `testMode` beside the two hooks. Four new tests and additions
+    to two existing ones cover these (14 tests in all): every forecast bound, F73's and F26's
+    untested cases and F74's cap; a crossing inside a zero-time update; the added refusals; the
+    ledger bound below; the row-checked target; and a throw in an update's record. The costing
+    records, written before these changes, list two hooks and carry no `contactAtStop`; the table
+    never reads a costing record. The changes are the author's and were not reviewed again (Rule
+    14B's one engagement): the tests, both typechecks, a scratch dry run of each command and the
+    exact suite at the launch commit cover them.
+  - *Ledger reading, registered before launch (2026-12-06).* Item 5 reads the ledger identity
+    against 1e-9 sites absolute, a figure that small cases meet. The solver adds every boundary
+    cell's increment into one float64 total in each step (`fillLedger`), so by the stop the
+    identity carries the rounding of about 4.0 million additions on totals up to 27,000 sites. An
+    uncorrelated walk of that rounding gives about 1.7e-9 sites, and D6h orbits add equal
+    increments in turn, so the registered reading may fail by roundoff alone (a model of the run
+    with 1,400 steps spread like the shell's orbits and boundary counts growing as R², the agent's
+    arithmetic, non-transferable). The table therefore also reports
+    each row's residual over a first-order rounding bound computed from the rows
+    (`ledgerRoundingBound`: 2^-53 times the sum, over the updates so far, of the additions each made
+    times the mass after it, plus the mass's own sum and the identity's three operations). A
+    residual inside the bound is consistent with roundoff; one outside it is a ledger fault. The
+    registered 1e-9 reading is kept and reported as it falls. On the costing records the residuals,
+    2.0e-11 and 2.2e-11 sites after about 21,000 additions on totals up to 1,100 sites, were 1.1%
+    of their bounds and about four times an uncorrelated walk (a scratch dry run of `k5-table` on
+    copies relabelled as runs). At that factor the stop's residual is of order 7e-9 sites, against
+    a bound near 7.9e-6. F76 and F77 record the agent's expectation before launch.
+  - *Launch method (item 7).* `scripts/start-k5-growth-dec06.ps1 -Arm <arm> -Attempt <n>` starts
+    one arm as a hidden Node process with its own stdout, stderr, invocation and exit files in
+    `out/phase10-known-answer-growth/runs/logs/`. It holds a per-process keep-awake request
+    (`SetThreadExecutionState`, recorded in its invocation receipt) while it runs, because the
+    app's own hold lapses once the session is idle; no setting changes. Each wrapper is started
+    through `Invoke-CimMethod -ClassName Win32_Process -MethodName Create`, outside the desktop
+    app's process tree, so restarting the app does not end a run; a host restart still does, and
+    the arm then restarts from its start with the next attempt.
+  - *Next.* The launch from the commit that records this entry, the exact suite at that commit,
+    then `k5-table`, the non-author recomputation and the page.
 
 ## Open questions
 

@@ -14,10 +14,13 @@ import { growthReferenceTime } from "../../verification/known-answer/growth-refe
 import {
   assembleGrowthTable,
   buildGrowthCase,
+  crossingTime,
   geometricMass,
   growthSolverOptions,
+  k5Reference,
   k5Spec,
   k5StartRadius,
+  markForecasts,
   massOfRadius,
   packRow,
   radiusOfMass,
@@ -35,6 +38,7 @@ import {
   type GrowthCaseSpec,
   type GrowthRecord,
   type GrowthRow,
+  type GrowthScore,
   type GrowthStart,
   type K5Arm,
   type K5Policy,
@@ -188,6 +192,7 @@ describe("K5 (c): the driver", () => {
       expect((run.rows.at(-2) as GrowthRow).mass).toBeLessThan(stopMass);
       expect(run.readouts.map((readout) => readout.at)).toEqual(["start", "R4", "stop"]);
       expect(run.readouts.every((readout) => readout.d6hInvariant)).toBe(true);
+      expect(run.contactAtStop).toBe(false);
     }
   });
 
@@ -236,6 +241,7 @@ describe("K5 (c): the driver", () => {
       wallCapMilliseconds: 600_000,
     });
     expect(contact.stop.reason).toBe("domain-contact");
+    expect(contact.contactAtStop).toBe(true);
 
     let now = 0;
     const capped = runGrowth(buildGrowthCase(small("balance-hv-facet-v7")), {
@@ -271,6 +277,20 @@ describe("K5 (c): the driver", () => {
     const error = runGrowth(thrown, { stopMass: 1e9, readoutRadii: [], wallCapMilliseconds: 600_000 });
     expect(error.stop.reason).toBe("error");
     expect(error.stop.error).toMatch(/not allowed in state ready/);
+
+    // A throw in the update's own record (here the log line) still ends by name, with the rows kept.
+    const failing = runGrowth(buildGrowthCase(small("balance-hv-facet-v7")), {
+      stopMass: 1e9,
+      readoutRadii: [],
+      wallCapMilliseconds: 600_000,
+      onUpdate: (_row, index) => {
+        if (index === 1) throw new Error("log write failed");
+      },
+    });
+    expect([failing.stop.reason, failing.stop.error]).toEqual(["error", "log write failed"]);
+    expect(failing.stop.detail).toMatch(/record of the update/);
+    expect(failing.rows).toHaveLength(2);
+    expect(failing.readouts.at(-1)?.at).toBe("stop");
   });
 });
 
@@ -341,6 +361,7 @@ describe("K5 (d): the scoring and the table", () => {
       readouts: [{ at: "start", d6hInvariant: true }, { at: "stop", d6hInvariant: true }],
       groupsComplete: 2,
       stop: { reason: "target", detail: "synthetic", error: null },
+      contactAtStop: false,
       costing: null,
       run: { command: "c", node: "n", v8: "v", commit: "h", cleanTree: true, startedAt: "a", endedAt: "b", wallSeconds: 1, attempt: 1 },
     };
@@ -391,6 +412,41 @@ describe("K5 (d): the scoring and the table", () => {
     // A time that is not its predecessor's plus its fill step is caught.
     const torn = scoreGrowth(record("k5-v7", [ROWS[0] as GrowthRow, { ...(ROWS[1] as GrowthRow), simTimeSeconds: 11 }, ROWS[2] as GrowthRow]), reference);
     expect(torn.timeConsistent).toBe(false);
+    // A target stop is read from the rows: refused when they never reach the stop mass, or reach
+    // it before their last row.
+    expect(() => scoreGrowth(record("k5-v7", ROWS.slice(0, 2)), reference)).toThrow(/disagrees with its rows/);
+    expect(() => scoreGrowth(record("k5-v7", [...ROWS, row("step", 31, 1, 30_100, 30_200, 3_000, 100)]), reference)).toThrow(/disagrees with its rows/);
+  });
+
+  it("bounds the ledger's rounding from the rows, beside the registered 1e-9 reading", () => {
+    const exact = scoreGrowth(record("k5-v7", ROWS), reference);
+    expect([exact.ledgerLargestOverRoundingBound, exact.ledgerWithinRoundingBound, exact.ledgerWithinTolerance]).toEqual([0, true, true]);
+    // Written out: additions times the mass after them (500 boundary cells before the first step,
+    // 3 hole fills in the topology update, 520 cells before the last step), then the last row's
+    // 3,000 boundary cells and the identity's three operations, times 2^-53.
+    const bound = 2 ** -53 * (500 * 14_000 + 3 * 14_100 + 520 * 30_100 + 3_003 * 30_100);
+    const shifted = (residual: number): GrowthScore => {
+      const last = ROWS[2] as GrowthRow;
+      return scoreGrowth(record("k5-v7", [ROWS[0] as GrowthRow, ROWS[1] as GrowthRow, { ...last, fillLedgerIceCells: last.fillLedgerIceCells + residual }]), reference);
+    };
+    // Roundoff-sized: outside the registered 1e-9, inside the rounding bound.
+    const small = shifted(1e-8);
+    expect(relative(small.ledgerLargestOverRoundingBound, 1e-8 / bound)).toBeLessThanOrEqual(1e-3);
+    expect([small.ledgerWithinTolerance, small.ledgerWithinRoundingBound]).toEqual([false, true]);
+    // Past the bound, and a lost thousandth of a site, read as outside both.
+    expect([shifted(2e-8).ledgerWithinTolerance, shifted(2e-8).ledgerWithinRoundingBound]).toEqual([false, false]);
+    expect(shifted(1e-3).ledgerLargestOverRoundingBound).toBeGreaterThan(1e4);
+  });
+
+  it("reads a crossing in a zero-time update at that update's time, and weighs nothing after it", () => {
+    // A hole-fill update at 10 s lifts the mass from 14,000 past 28,165 without time passing.
+    const zeroTime = [row("step", 10, 10, 1_100, 14_000, 1_000, 0), row("topology", 10, 0, 28_200, 28_200, 520, 14_200)];
+    expect(crossingTime(START, zeroTime, 28_165)).toEqual({ seconds: 10, row: 1 });
+    const score = scoreGrowth(record("k5-v7", zeroTime), reference);
+    expect(score.timeToSizeSeconds).toBe(10);
+    expect(score.reachedTarget).toBe(true);
+    expect(relative(score.compactnessMean as number, measure(500, 1_027))).toBeLessThanOrEqual(1e-13);
+    expect(score.ledgerLargestResidual).toBe(0);
   });
 
   const REFERENCE_ROW = { id: "k1-ball12-a0p1", cavity: { kind: "hexPrism", circumradius: 40, halfHeight: 40 }, cavityRadius: { value: CAVITY_M40 } };
@@ -408,10 +464,47 @@ describe("K5 (d): the scoring and the table", () => {
     expect(table.comparison).toMatch(/k5-v7.*k5-v6/);
     expect(table.v6Note).toMatch(/0\.60 to 0\.79/);
     const outcome = Object.fromEntries(table.forecasts.map((mark) => [mark.id, mark.outcome]));
-    expect(outcome).toEqual({ F26: "hit", F69: "hit", F70: "hit", F71: "hit", F72: "hit", F73: "hit", F74: "hit", F75: "hit" });
+    // Exact synthetic ledgers: within the rounding bound (F76) and within 1e-9, so F77 misses.
+    expect(outcome).toEqual({ F26: "hit", F69: "hit", F70: "hit", F71: "hit", F72: "hit", F73: "hit", F74: "hit", F75: "hit", F76: "hit", F77: "miss" });
     const late = assembleGrowthTable([record("k5-v7", oneStep(0.12)), record("k5-v6", oneStep(0.05), (copy) => { (copy.stop as { reason: string }).reason = "error"; })], REFERENCE_ROW, CONDITIONS);
     const lateOutcome = Object.fromEntries(late.forecasts.map((mark) => [mark.id, mark.outcome]));
     expect(lateOutcome).toMatchObject({ F26: "miss", F69: "miss", F70: "miss", F71: "not tested", F72: "not tested", F74: "miss" });
+  });
+
+  it("marks every forecast bound inclusively, F73's and F26's untested cases, F74's cap, F75, F76 and F77", () => {
+    const base = scoreGrowth(record("k5-v7", oneStep(0.03)), k5Reference(CAVITY_M40, CONDITIONS));
+    expect([base.reachedTarget, base.runWallSeconds]).toEqual([true, 1]);
+    const v6Base: GrowthScore = { ...base, error: 0.35 };
+    const marks = (v7: Partial<GrowthScore>, v6: Partial<GrowthScore> = {}, extent = 40): Record<string, string> =>
+      Object.fromEntries(markForecasts({ ...base, ...v7 }, { ...v6Base, ...v6 }, extent).map((mark) => [mark.id, mark.outcome]));
+    const above = (value: number): number => value + 1e-12;
+    const below = (value: number): number => value - 1e-12;
+    // F70: e of k5-v7 from -0.02 to +0.07.
+    expect([marks({ error: -0.02 }).F70, marks({ error: 0.07 }).F70]).toEqual(["hit", "hit"]);
+    expect([marks({ error: below(-0.02) }).F70, marks({ error: above(0.07) }).F70]).toEqual(["miss", "miss"]);
+    // F26: |e| at most 0.10 and the mean at most 1.2 (both inclusive); a larger mean is not tested.
+    expect([marks({ error: 0.1 }).F26, marks({ error: -0.1 }).F26, marks({ error: above(0.1) }).F26]).toEqual(["hit", "hit", "miss"]);
+    expect([marks({ compactnessMean: 1.2 }).F26, marks({ compactnessMean: above(1.2) }).F26]).toEqual(["hit", "not tested"]);
+    expect(marks({ stop: "wall-cap", reachedTarget: false, error: null }).F26).toBe("not tested");
+    expect(marks({ stop: "error", reachedTarget: false, error: null }).F26).toBe("miss");
+    // F71: e of k5-v6 strictly above 0.10. F72: from 0.25 to 0.45.
+    expect([marks({}, { error: 0.1 }).F71, marks({}, { error: above(0.1) }).F71]).toEqual(["miss", "hit"]);
+    expect([marks({}, { error: 0.25 }).F72, marks({}, { error: 0.45 }).F72]).toEqual(["hit", "hit"]);
+    expect([marks({}, { error: below(0.25) }).F72, marks({}, { error: above(0.45) }).F72]).toEqual(["miss", "miss"]);
+    // F70 to F72 are not tested for an arm that did not reach the target; F69 then misses.
+    const unreached = marks({ stop: "domain-contact", reachedTarget: false, error: null }, { stop: "stalled", reachedTarget: false, error: null });
+    expect(unreached).toMatchObject({ F69: "miss", F70: "not tested", F71: "not tested", F72: "not tested", F74: "miss" });
+    // F73: any mean above 1.2 misses, even beside a missing one; a missing one alone is not tested.
+    expect(marks({ compactnessMean: null }, { compactnessMean: above(1.2) }).F73).toBe("miss");
+    expect(marks({ compactnessMean: null }, { compactnessMean: 1 }).F73).toBe("not tested");
+    expect(marks({ compactnessMean: 1.2 }, { compactnessMean: 1.2 }).F73).toBe("hit");
+    // F74: half extent 40, both targets, each run within 24 hours of wall time.
+    expect([marks({ runWallSeconds: 86_400 }).F74, marks({}, { runWallSeconds: 86_400.001 }).F74, marks({}, {}, 36).F74]).toEqual(["hit", "miss", "miss"]);
+    // F75: every readout of both arms exactly D6h-invariant.
+    expect([marks({}).F75, marks({}, { readoutsD6h: false }).F75]).toEqual(["hit", "miss"]);
+    // F76: both arms within the rounding bound. F77: either arm outside the registered 1e-9.
+    expect([marks({}).F76, marks({ ledgerWithinRoundingBound: false }).F76]).toEqual(["hit", "miss"]);
+    expect([marks({}).F77, marks({}, { ledgerWithinTolerance: false }).F77]).toEqual(["miss", "hit"]);
   });
 
   it("refuses a missing arm, a missing mode field, mixed modes, an unnamed policy pair and another cavity", () => {
@@ -424,5 +517,21 @@ describe("K5 (d): the scoring and the table", () => {
     expect(() => assembleGrowthTable([v7, v6], { ...REFERENCE_ROW, cavity: { kind: "hexPrism", circumradius: 36, halfHeight: 36 } }, CONDITIONS)).toThrow(/cavity/);
     expect(() => assembleGrowthTable([v7, record("k5-v6", oneStep(0.3), (copy) => { copy.purpose = "costing"; })], REFERENCE_ROW, CONDITIONS)).toThrow(/costing/);
     expect(() => assembleGrowthTable([v7, v6], REFERENCE_ROW, CONDITIONS)).not.toThrow();
+  });
+
+  it("refuses an unclean tree, two commits, a shifted start, unregistered conditions or hooks, and a missing contact flag", () => {
+    const v7 = record("k5-v7", oneStep(0));
+    const changed = (change: (copy: Record<string, unknown>) => void): (() => unknown) => () =>
+      assembleGrowthTable([v7, record("k5-v6", oneStep(0.3), change)], REFERENCE_ROW, CONDITIONS);
+    expect(changed((copy) => { (copy.run as { cleanTree: boolean }).cleanTree = false; })).toThrow(/not clean/);
+    expect(changed((copy) => { (copy.run as { commit: string }).commit = "other"; })).toThrow(/different commits/);
+    expect(changed((copy) => { (copy.start as { simTimeSeconds: number }).simTimeSeconds = 1; })).toThrow(/fresh 1,027-site ball/);
+    expect(changed((copy) => { (copy.start as { mass: number }).mass = 1_028; })).toThrow(/fresh 1,027-site ball/);
+    expect(changed((copy) => { (copy.conditions as { relaxTol: number }).relaxTol = 1e-8; })).toThrow(/registered conditions/);
+    expect(changed((copy) => { (copy.conditions as { relaxMaxSweeps: number }).relaxMaxSweeps = 50_000; })).toThrow(/registered conditions/);
+    expect(changed((copy) => { copy.cflFill = 0.25; })).toThrow(/registered conditions/);
+    expect(changed((copy) => { copy.hooks = ["testAlphaOverride", "testExtraSeedSites"]; })).toThrow(/hook list/);
+    expect(changed((copy) => { delete copy.contactAtStop; })).toThrow(/missing contactAtStop/);
+    expect(changed(() => {})).not.toThrow();
   });
 });

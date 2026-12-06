@@ -548,7 +548,8 @@ function runK5(args: readonly string[]): void {
     writeNew(recordPath, `${JSON.stringify(record)}\n`);
     process.stdout.write(
       `${arm}: ${run.rows.length} updates, ${run.groupsComplete} groups, stopped by ${run.stop.reason}` +
-        `${run.stop.error === null ? "" : ` (${run.stop.error})`}; ${record.run.wallSeconds.toFixed(0)} s wall` +
+        `${run.stop.error === null ? "" : ` (${run.stop.error})`}, contact at stop ${String(run.contactAtStop)}; ` +
+        `${record.run.wallSeconds.toFixed(0)} s wall` +
         `${costing === null ? "" : `; projection ${costing.projectedHours.toFixed(2)} h to ${costing.expectedGroups} groups (limit ${costing.limitHours} h)`}\n`,
     );
     if (run.stop.reason !== (groups === undefined ? "target" : "groups")) process.exitCode = 3;
@@ -595,7 +596,8 @@ function runK5Table(args: readonly string[]): void {
     process.stdout.write(
       `${arm} (${score.surfacePolicy}): stop ${score.stop}, t ${String(score.timeToSizeSeconds)} s against ` +
         `${score.referenceSeconds} s, e ${String(score.error)}, check ${score.checkMet ? "met" : "NOT MET"}; ` +
-        `compactness mean ${String(score.compactnessMean)}; ledger ${score.ledgerLargestResidual}; ` +
+        `compactness mean ${String(score.compactnessMean)}; ledger ${score.ledgerLargestResidual} ` +
+        `(${score.ledgerWithinTolerance ? "within" : "OUTSIDE"} 1e-9; ${score.ledgerLargestOverRoundingBound} of its rounding bound); ` +
         `D6h batches ${String(score.batchesD6h)}, readouts ${String(score.readoutsD6h)}\n`,
     );
   }

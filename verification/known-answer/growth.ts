@@ -37,10 +37,12 @@ export function isK5Arm(text: string | undefined): text is K5Arm {
   return text === "k5-v7" || text === "k5-v6";
 }
 
-/** Item 1: the constant every boundary pixel takes, and the hooks that impose it and the start. */
+/** Item 1: the constant every boundary pixel takes, and the hooks (with the flag that enables them). */
 export const K5_ALPHA_HK = 0.1;
-export const K5_HOOKS = ["testAlphaOverride", "testExtraSeedSites"] as const;
+export const K5_HOOKS = ["testMode", "testAlphaOverride", "testExtraSeedSites"] as const;
 export const K5_PRESSURE_PA = 101_325;
+/** Item 3: the solver's default relaxation cap, a convergence cap and not a chunk. */
+export const K5_RELAX_MAX_SWEEPS = 200_000;
 /** Item 5: the start ball (1,027 sites) and the stop mass, the radius-18 lattice ball's count. */
 export const K5_START_RADIUS = 6;
 export const K5_START_SITES = 1_027;
@@ -322,6 +324,8 @@ export interface GrowthRun {
   readonly readouts: readonly ShapeReadout[];
   readonly groupsComplete: number;
   readonly stop: GrowthStop;
+  /** The contact guard read at the stop, whatever the stop; null if the stop readout threw. */
+  readonly contactAtStop: boolean | null;
   readonly wallMilliseconds: number;
 }
 
@@ -331,9 +335,12 @@ function errorText(error: unknown): string {
 
 /**
  * Item 4: each cycle is one relaxField and, if it converged, one advanceSurface, until the first
- * named stop. A throw ends the run as `error` with its message; nothing is retried and no
- * tolerance is relaxed. After an update the stall comes first, then the target (the crossing lies
- * inside the update, before its attachments), then the contact guard, then the costing's groups.
+ * named stop. A throw anywhere in a cycle or in the stop readout ends the run as `error` with its
+ * message, and the record is still written; nothing is retried and no tolerance is relaxed. After
+ * an update the stall comes first (a stalled update places no fill, so it never hides a target),
+ * then the target (the crossing lies inside the update, before its attachments), then the contact
+ * guard, then the costing's groups. The wall cap is read at the start of each cycle; the contact
+ * guard is also read at the stop, whatever the stop, and recorded.
  */
 export function runGrowth(solver: LKSolver, options: GrowthRunOptions): GrowthRun {
   if (solver.steppingMode !== "event") throw new Error("K5's driver runs event stepping only");
@@ -382,48 +389,58 @@ export function runGrowth(solver: LKSolver, options: GrowthRunOptions): GrowthRu
       stop = { reason: "error", detail: `update after the relaxation of tick ${solver.tick} threw`, error: errorText(error) };
       break;
     }
-    const mode = solver.modeRecord();
-    const attachedNow = solver.lastAttached;
-    const row: GrowthRow = {
-      tick: solver.tick,
-      kind: mode.lastUpdateKind as LKUpdateKind,
-      simTimeSeconds: solver.simTimeSeconds,
-      fillStepSeconds: mode.lastUpdateFillStepSeconds ?? 0,
-      attachedSites: solver.attachedCount,
-      mass: geometricMass(solver),
-      boundaryCells: solver.boundarySize(),
-      sweeps,
-      wallMilliseconds: clock() - cycleStarted,
-      fillLedgerIceCells: solver.fillLedger,
-      holeFillDeficit: solver.holeFillDeficit,
-      saturationClippedFill: solver.saturationClippedFill,
-      holeFills: surface.holeFillCount,
-      batchD6h: isD6hInvariantSet(attachedNow, solver.dims, solver.center),
-    };
-    rows.push(row);
-    options.onUpdate?.(row, rows.length - 1);
-    while (pending.length > 0 && row.mass >= massOfRadius(pending[0] as number)) {
-      readouts.push(shapeReadout(solver, `R${String(pending[0])}`, rows.length - 1));
-      pending.shift();
-    }
-    if (attachedNow.length > 0 && lastGroupTime !== row.simTimeSeconds) {
-      groupTimes++;
-      lastGroupTime = row.simTimeSeconds;
-    }
-    const groupsComplete = groupTimes - (lastGroupTime === row.simTimeSeconds ? 1 : 0);
-    if (surface.stalled) {
-      stop = { reason: "stalled", detail: `update of tick ${solver.tick} stalled`, error: null };
-    } else if (row.mass >= options.stopMass) {
-      stop = { reason: "target", detail: `mass ${row.mass} reached ${options.stopMass} at tick ${solver.tick}`, error: null };
-    } else if (solver.domainContact()) {
-      stop = { reason: "domain-contact", detail: `domain contact after tick ${solver.tick}`, error: null };
-    } else if (options.groups !== undefined && groupsComplete >= options.groups) {
-      stop = { reason: "groups", detail: `${groupsComplete} groups complete at tick ${solver.tick}`, error: null };
+    try {
+      const mode = solver.modeRecord();
+      const attachedNow = solver.lastAttached;
+      const row: GrowthRow = {
+        tick: solver.tick,
+        kind: mode.lastUpdateKind as LKUpdateKind,
+        simTimeSeconds: solver.simTimeSeconds,
+        fillStepSeconds: mode.lastUpdateFillStepSeconds ?? 0,
+        attachedSites: solver.attachedCount,
+        mass: geometricMass(solver),
+        boundaryCells: solver.boundarySize(),
+        sweeps,
+        wallMilliseconds: clock() - cycleStarted,
+        fillLedgerIceCells: solver.fillLedger,
+        holeFillDeficit: solver.holeFillDeficit,
+        saturationClippedFill: solver.saturationClippedFill,
+        holeFills: surface.holeFillCount,
+        batchD6h: isD6hInvariantSet(attachedNow, solver.dims, solver.center),
+      };
+      rows.push(row);
+      options.onUpdate?.(row, rows.length - 1);
+      while (pending.length > 0 && row.mass >= massOfRadius(pending[0] as number)) {
+        readouts.push(shapeReadout(solver, `R${String(pending[0])}`, rows.length - 1));
+        pending.shift();
+      }
+      if (attachedNow.length > 0 && lastGroupTime !== row.simTimeSeconds) {
+        groupTimes++;
+        lastGroupTime = row.simTimeSeconds;
+      }
+      const groupsComplete = groupTimes - (lastGroupTime === row.simTimeSeconds ? 1 : 0);
+      if (surface.stalled) {
+        stop = { reason: "stalled", detail: `update of tick ${solver.tick} stalled`, error: null };
+      } else if (row.mass >= options.stopMass) {
+        stop = { reason: "target", detail: `mass ${row.mass} reached ${options.stopMass} at tick ${solver.tick}`, error: null };
+      } else if (solver.domainContact()) {
+        stop = { reason: "domain-contact", detail: `domain contact after tick ${solver.tick}`, error: null };
+      } else if (options.groups !== undefined && groupsComplete >= options.groups) {
+        stop = { reason: "groups", detail: `${groupsComplete} groups complete at tick ${solver.tick}`, error: null };
+      }
+    } catch (error) {
+      stop = { reason: "error", detail: `the record of the update of tick ${solver.tick} threw`, error: errorText(error) };
     }
   }
-  readouts.push(shapeReadout(solver, "stop", rows.length === 0 ? null : rows.length - 1));
+  let contactAtStop: boolean | null = null;
+  try {
+    contactAtStop = solver.domainContact();
+    readouts.push(shapeReadout(solver, "stop", rows.length === 0 ? null : rows.length - 1));
+  } catch (error) {
+    stop = { reason: "error", detail: `the stop readout after the ${stop.reason} stop (${stop.detail}) threw`, error: errorText(error) };
+  }
   const finalGroups = groupTimes - (rows.length > 0 && lastGroupTime === (rows.at(-1) as GrowthRow).simTimeSeconds ? 1 : 0);
-  return { start, rows, readouts, groupsComplete: finalGroups, stop, wallMilliseconds: clock() - began };
+  return { start, rows, readouts, groupsComplete: finalGroups, stop, contactAtStop, wallMilliseconds: clock() - began };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -492,6 +509,7 @@ export interface GrowthRecord {
   readonly readouts: readonly ShapeReadout[];
   readonly groupsComplete: number;
   readonly stop: GrowthStop;
+  readonly contactAtStop: boolean | null;
   readonly costing: CostingProjection | null;
   readonly run: GrowthRunBlock;
 }
@@ -598,6 +616,7 @@ export function assembleGrowthRecord(input: {
     readouts: run.readouts,
     groupsComplete: run.groupsComplete,
     stop: run.stop,
+    contactAtStop: run.contactAtStop,
     costing: input.costing,
     run: input.runBlock,
   };
@@ -682,6 +701,8 @@ export interface GrowthScore {
   readonly stopRadiusCells: number;
   readonly referenceSeconds: number;
   readonly timeToSizeSeconds: number | null;
+  /** The stop is `target` and the rows agree: the last row is the first to reach the stop mass. */
+  readonly reachedTarget: boolean;
   /** e = t_K5 / t_ref - 1. */
   readonly error: number | null;
   /** Item 5's check: the stop is `target` and |e| is at most 0.10. */
@@ -690,8 +711,13 @@ export interface GrowthScore {
   /** To t_K5 when the target was reached, else to the stop (F73's reading). */
   readonly compactnessMean: number | null;
   readonly compact: boolean | null;
+  /** The largest |m - (1,027 + fill ledger + hole-fill deficit)| over the start and every row. */
   readonly ledgerLargestResidual: number;
+  /** Item 5's registered reading: that residual is at most 1e-9 sites. */
   readonly ledgerWithinTolerance: boolean;
+  /** The largest residual over its row's first-order rounding bound (`ledgerRoundingBound`). */
+  readonly ledgerLargestOverRoundingBound: number;
+  readonly ledgerWithinRoundingBound: boolean;
   /** Every step's time is its predecessor's plus its fill step, and zero-time updates keep the time. */
   readonly timeConsistent: boolean;
   readonly largestStepClipping: number;
@@ -702,7 +728,10 @@ export interface GrowthScore {
   readonly topologyUpdates: number;
   readonly holeFills: number;
   readonly sweeps: number;
+  /** The cycles' wall time, summed from the rows. */
   readonly wallSeconds: number;
+  /** The run block's wall seconds from the run's start to its end (F74's cap). */
+  readonly runWallSeconds: number;
 }
 
 /** Seconds from one mass-equivalent radius to another; the table passes the registered reference. */
@@ -710,6 +739,19 @@ export type GrowthReference = (startRadiusCells: number, targetRadiusCells: numb
 
 export function k5Reference(cavityRadiusCells: number, conditions: GrowthReferenceConditions): GrowthReference {
   return (from, to) => growthReferenceTime(from, to, cavityRadiusCells, K5_ALPHA_HK, conditions);
+}
+
+/**
+ * A first-order bound, from the rows alone, on the rounding the ledger identity can carry after a
+ * row: unit roundoff u = 2^-53 times (the sum, over the updates so far, of the running-total
+ * additions each made times the mass after it, plus the mass's own sum and the identity's three
+ * operations). The solver adds every boundary cell's increment into one float64 total in each
+ * update in which time advances (and each hole fill's deficit into another), every running total
+ * is at most m, and each stored fill rounds by at most u. Reported beside item 5's registered
+ * 1e-9 reading, never in place of it: the plan's K5 entry gives the reason (pre-launch, 2026-12-06).
+ */
+export function ledgerRoundingBound(roundingSum: number, boundaryCells: number, mass: number): number {
+  return 2 ** -53 * (roundingSum + (boundaryCells + 3) * mass);
 }
 
 export function recordRows(record: GrowthRecord): GrowthRow[] {
@@ -726,6 +768,11 @@ export function scoreGrowth(record: GrowthRecord, reference: GrowthReference, hi
   const stopRadius = radiusOfMass(record.stopMass);
   const referenceSeconds = reference(startRadius, stopRadius);
   const crossing = crossingTime(start, rows, record.stopMass);
+  // Rule 9: a target stop is read from the rows, never taken from the record's word. Any other
+  // stop leaves the check unmet, even if its rows reach the mass (a throw after the update).
+  if (record.stop.reason === "target" && (crossing === null || crossing.row !== rows.length - 1)) {
+    throw new Error(`${record.arm}: the record's target stop disagrees with its rows`);
+  }
   const reached = record.stop.reason === "target" && crossing !== null;
   const timeToSize = reached ? crossing.seconds : null;
   const error = timeToSize === null ? null : timeToSize / referenceSeconds - 1;
@@ -740,13 +787,21 @@ export function scoreGrowth(record: GrowthRecord, reference: GrowthReference, hi
     };
   });
   const mean = compactnessMean(start, rows, reached ? crossing : null);
+  const overBound = (residual: number, bound: number): number => (residual === 0 ? 0 : residual / bound);
   let ledgerLargest = Math.abs(start.mass - record.startShape.sites);
+  let ledgerOverBound = overBound(ledgerLargest, ledgerRoundingBound(0, start.boundaryCells, start.mass));
+  let roundingSum = 0;
+  let boundaryBefore = start.boundaryCells;
   let timeConsistent = true;
   let largestClipping = 0;
   let timeBefore = start.simTimeSeconds;
   let clippedBefore = 0;
   for (const row of rows) {
-    ledgerLargest = Math.max(ledgerLargest, Math.abs(row.mass - (record.startShape.sites + row.fillLedgerIceCells + row.holeFillDeficit)));
+    const residual = Math.abs(row.mass - (record.startShape.sites + row.fillLedgerIceCells + row.holeFillDeficit));
+    ledgerLargest = Math.max(ledgerLargest, residual);
+    roundingSum += ((row.fillStepSeconds > 0 ? boundaryBefore : 0) + row.holeFills) * row.mass;
+    ledgerOverBound = Math.max(ledgerOverBound, overBound(residual, ledgerRoundingBound(roundingSum, row.boundaryCells, row.mass)));
+    boundaryBefore = row.boundaryCells;
     if (row.kind === "step") {
       if (!(row.fillStepSeconds > 0) || row.simTimeSeconds !== timeBefore + row.fillStepSeconds) timeConsistent = false;
       largestClipping = Math.max(largestClipping, row.saturationClippedFill - clippedBefore);
@@ -764,6 +819,7 @@ export function scoreGrowth(record: GrowthRecord, reference: GrowthReference, hi
     stopRadiusCells: stopRadius,
     referenceSeconds,
     timeToSizeSeconds: timeToSize,
+    reachedTarget: reached,
     error,
     checkMet: reached && error !== null && Math.abs(error) <= K5_ERROR_BOUND,
     history,
@@ -771,6 +827,8 @@ export function scoreGrowth(record: GrowthRecord, reference: GrowthReference, hi
     compact: mean === null ? null : mean <= K5_COMPACT_BOUND,
     ledgerLargestResidual: ledgerLargest,
     ledgerWithinTolerance: ledgerLargest <= K5_LEDGER_TOLERANCE,
+    ledgerLargestOverRoundingBound: ledgerOverBound,
+    ledgerWithinRoundingBound: ledgerOverBound <= 1,
     timeConsistent,
     largestStepClipping: largestClipping,
     batchesD6h: rows.every((row) => row.batchD6h),
@@ -781,6 +839,7 @@ export function scoreGrowth(record: GrowthRecord, reference: GrowthReference, hi
     holeFills: rows.reduce((total, row) => total + row.holeFills, 0),
     sweeps: rows.reduce((total, row) => total + row.sweeps, 0),
     wallSeconds: rows.reduce((total, row) => total + row.wallMilliseconds, 0) / 1000,
+    runWallSeconds: record.run.wallSeconds,
   };
 }
 
@@ -811,7 +870,19 @@ export interface GrowthTable {
   readonly extent: number;
   readonly cavity: { readonly referenceRow: string; readonly cavityRadiusCells: number };
   readonly modes: { readonly steppingMode: string; readonly relaxationMode: string; readonly boundaryZeroCrossing: string };
-  readonly arms: Readonly<Record<K5Arm, GrowthScore & { readonly counts: { readonly zeroTimeTopologyUpdates: number; readonly farFieldUpdates: number; readonly zeroCrossingCompletions: number }; readonly cleanTree: boolean; readonly commit: string; readonly attempt: number }>>;
+  readonly arms: Readonly<
+    Record<
+      K5Arm,
+      GrowthScore & {
+        readonly counts: { readonly zeroTimeTopologyUpdates: number; readonly farFieldUpdates: number; readonly zeroCrossingCompletions: number };
+        /** Reported, never a criterion: the contact guard read at the stop. */
+        readonly contactAtStop: boolean | null;
+        readonly cleanTree: boolean;
+        readonly commit: string;
+        readonly attempt: number;
+      }
+    >
+  >;
   /** e of k5-v7 less e of k5-v6; null unless both reached the target. */
   readonly errorDifferenceV7LessV6: number | null;
   readonly v6Note: typeof K5_OPERATING_RULE_8;
@@ -823,8 +894,9 @@ const COUNT_FIELDS = ["zeroTimeTopologyUpdates", "farFieldUpdates", "zeroCrossin
 
 /**
  * Refuses a missing arm, a missing mode field, mixed modes, an unnamed policy pair, a costing
- * record, a record not of K5's registered start and stop, and a reference row whose cavity is not
- * the runs' domain; then scores each arm from its rows and marks F26 and F69 to F75.
+ * record, a record not of K5's registered start, stop, conditions or hooks, a run from a tree that
+ * was not clean, arms run from different commits, and a reference row whose cavity is not the
+ * runs' domain; then scores each arm from its rows and marks F26 and F69 to F77.
  */
 export function assembleGrowthTable(
   records: readonly GrowthRecord[],
@@ -860,6 +932,12 @@ export function assembleGrowthTable(
       record.conditions.sigmaInfinity !== registered.sigmaInfinity ||
       record.conditions.dxUm !== registered.dxUm ||
       record.conditions.pressurePa !== K5_PRESSURE_PA ||
+      record.conditions.relaxTol !== registered.relaxTol ||
+      record.conditions.divTol !== registered.divTol ||
+      record.conditions.rngSeed !== registered.rngSeed ||
+      record.conditions.noiseEpsilon !== registered.noiseEpsilon ||
+      record.conditions.relaxMaxSweeps !== K5_RELAX_MAX_SWEEPS ||
+      record.cflFill !== "not-applicable" ||
       record.conditions.tempC !== conditions.tempC ||
       record.conditions.sigmaInfinity !== conditions.sigmaInfinity ||
       record.conditions.dxUm !== conditions.dxUm ||
@@ -867,8 +945,23 @@ export function assembleGrowthTable(
     ) {
       throw new Error(`${record.arm}: not K5's registered conditions, or not the reference's`);
     }
+    if (!Array.isArray(record.hooks) || record.hooks.length !== K5_HOOKS.length || record.hooks.some((hook, position) => hook !== K5_HOOKS[position])) {
+      throw new Error(`${record.arm}: its hook list is not K5's (${K5_HOOKS.join(", ")})`);
+    }
+    const start = record.start;
+    if (start.tick !== 0 || start.simTimeSeconds !== 0 || start.attachedSites !== K5_START_SITES || start.mass !== K5_START_SITES) {
+      throw new Error(`${record.arm}: its start is not the fresh 1,027-site ball at tick 0 and time 0`);
+    }
+    if (record.run.cleanTree !== true) throw new Error(`${record.arm}: run from a tree that was not clean`);
+    if (typeof record.run.wallSeconds !== "number" || !Number.isFinite(record.run.wallSeconds) || record.run.wallSeconds < 0) {
+      throw new Error(`${record.arm}: no run wall seconds`);
+    }
+    if (record.contactAtStop !== true && record.contactAtStop !== false && record.contactAtStop !== null) {
+      throw new Error(`${record.arm}: missing contactAtStop`);
+    }
   }
   const [v7, v6] = all as [GrowthRecord, GrowthRecord];
+  if (v7.run.commit !== v6.run.commit) throw new Error(`the arms ran from different commits (${v7.run.commit} and ${v6.run.commit})`);
   for (const field of MODE_FIELDS) {
     if (v7[field] !== v6[field]) throw new Error(`mixed modes: ${field} is ${v7[field]} in k5-v7 and ${v6[field]} in k5-v6`);
   }
@@ -899,6 +992,7 @@ export function assembleGrowthTable(
       farFieldUpdates: record.farFieldUpdates,
       zeroCrossingCompletions: record.zeroCrossingCompletions,
     },
+    contactAtStop: record.contactAtStop,
     cleanTree: record.run.cleanTree,
     commit: record.run.commit,
     attempt: record.run.attempt,
@@ -921,10 +1015,17 @@ export function assembleGrowthTable(
   };
 }
 
-/** The marking rules fixed with the protocol (plan, "Marking rules for F69-F75, and F26's reading"). */
+/**
+ * The marking rules fixed with the protocol (plan, "Marking rules for F69-F75, and F26's reading"), and F76
+ * and F77 added before launch with the ledger reading.
+ * A target is the row-checked `reachedTarget`. F73 misses on any mean above 1.2 and is not tested
+ * only when no mean exceeds it and one is missing; F74 also compares each run's wall seconds with
+ * item 4's 24 hours, since the driver reads the cap at the start of each cycle.
+ */
 export function markForecasts(v7: GrowthScore, v6: GrowthScore, extent: number): ForecastMark[] {
-  const target7 = v7.stop === "target";
-  const target6 = v6.stop === "target";
+  const target7 = v7.reachedTarget;
+  const target6 = v6.reachedTarget;
+  const capSeconds = K5_WALL_CAP_MILLISECONDS / 1000;
   const within = (value: number | null, low: number, high: number): boolean => value !== null && value >= low && value <= high;
   const marks: ForecastMark[] = [];
   let f26: ForecastOutcome;
@@ -948,25 +1049,39 @@ export function markForecasts(v7: GrowthScore, v6: GrowthScore, extent: number):
     outcome: !target6 ? "not tested" : within(v6.error, 0.25, 0.45) ? "hit" : "miss",
     detail: `k5-v6 e ${String(v6.error)}`,
   });
+  const means = [v7.compactnessMean, v6.compactnessMean];
   marks.push({
     id: "F73",
-    outcome:
-      v7.compactnessMean === null || v6.compactnessMean === null
+    outcome: means.some((mean) => mean !== null && mean > K5_COMPACT_BOUND)
+      ? "miss"
+      : means.some((mean) => mean === null)
         ? "not tested"
-        : v7.compactnessMean <= K5_COMPACT_BOUND && v6.compactnessMean <= K5_COMPACT_BOUND
-          ? "hit"
-          : "miss",
+        : "hit",
     detail: `means ${String(v7.compactnessMean)} and ${String(v6.compactnessMean)}`,
   });
   marks.push({
     id: "F74",
-    outcome: extent === K5_REGISTERED_EXTENT && target7 && target6 ? "hit" : "miss",
-    detail: `half extent ${extent}; stops ${v7.stop} and ${v6.stop}`,
+    outcome:
+      extent === K5_REGISTERED_EXTENT && target7 && target6 && v7.runWallSeconds <= capSeconds && v6.runWallSeconds <= capSeconds
+        ? "hit"
+        : "miss",
+    detail: `half extent ${extent}; stops ${v7.stop} and ${v6.stop}; run wall seconds ${v7.runWallSeconds} and ${v6.runWallSeconds} (cap ${capSeconds})`,
   });
   marks.push({
     id: "F75",
     outcome: v7.readoutsD6h && v6.readoutsD6h ? "hit" : "miss",
     detail: `readouts D6h-invariant: k5-v7 ${String(v7.readoutsD6h)}, k5-v6 ${String(v6.readoutsD6h)}`,
+  });
+  // F76 and F77, added before launch with the ledger reading (plan, K5 entry, 2026-12-06).
+  marks.push({
+    id: "F76",
+    outcome: v7.ledgerWithinRoundingBound && v6.ledgerWithinRoundingBound ? "hit" : "miss",
+    detail: `largest residual over its rounding bound: k5-v7 ${v7.ledgerLargestOverRoundingBound}, k5-v6 ${v6.ledgerLargestOverRoundingBound}`,
+  });
+  marks.push({
+    id: "F77",
+    outcome: !v7.ledgerWithinTolerance || !v6.ledgerWithinTolerance ? "hit" : "miss",
+    detail: `largest residual: k5-v7 ${v7.ledgerLargestResidual}, k5-v6 ${v6.ledgerLargestResidual} (registered 1e-9)`,
   });
   return marks;
 }
