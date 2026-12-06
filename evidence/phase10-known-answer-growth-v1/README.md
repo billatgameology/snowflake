@@ -36,10 +36,10 @@ than `target` leaves that arm's check unmet, and K5 goes to the maker with the r
 Values are rounded here and unrounded in the table.
 
 **The one comparison** is `k5-v7` against its matched `k5-v6` control, the two runs the same in
-everything but the surface policy. Its registered figure, the difference of the two arms' e at
-the stop, does not exist, because `k5-v6` has no t_K5 (`errorDifferenceV7LessV6` is null). The
-radius history is reported, not a criterion. It reads both arms at the same radii, all before
-the contact:
+everything but the surface policy. The protocol names that comparison but registers no figure for
+it. The table's figure, the difference of the two arms' e at the stop, does not exist, because
+`k5-v6` has no t_K5 (`errorDifferenceV7LessV6` is null). The radius history is reported, not a
+criterion. It reads both arms at the same radii, all before the contact:
 
 | R_m (cells) | t_ref (s) | `k5-v7` e | `k5-v6` e | v7 − v6 |
 |---|---|---|---|---|
@@ -81,7 +81,8 @@ test hook, so it does not test production kinetics either.
   from 124 to 737 per relaxation in v7 and from 61 to 730 in v6 (means 311.8 and 270.9; the
   author's tally from the rows).
 - **Symmetry.** In both arms every update's attached cells and the whole attached set at every
-  shape readout are exactly D6h-invariant.
+  shape readout are exactly D6h-invariant. These are the flags the runs recorded, from core's
+  exact `isD6hInvariantSet`; the records hold no attached set.
 - **Ledger.** The registered reading is m = 1,027 + `fillLedgerIceCells` + `holeFillDeficit`
   within 1e-9 sites. It fails in both arms; F77 expected at least one to fail:
   - `k5-v7`: the largest residual is 1.46e-8 sites, first above 1e-9 at tick 470 (mass 11,274
@@ -96,10 +97,12 @@ test hook, so it does not test production kinetics either.
 - **Compactness, F26's condition.** The time-weighted mean of the boundary-area measure is
   0.916 for `k5-v7` (to t_K5) and 0.972 for `k5-v6` (to its stop). Both are at most 1.2, so both
   bodies count as compact. An exact lattice ball reads 0.9914 at radius 6 and 0.8985 at radius 18.
-- **Shape readouts.** These are numerics readouts, never morphology evidence. Each is taken after
-  the first update at or above that radius's mass. Distances are in cells from the centre site,
-  and the last column is the mean boundary-cell distance over R_m, with its least and largest
-  values in brackets.
+- **Shape readouts.** These are numerics readouts, never morphology evidence. The start readout
+  is the start state. Those at R_m 9, 12 and 15, and `k5-v7`'s stop readout, are taken after the
+  first update at or above that radius's mass; `k5-v6`'s stop readout is the state after its last
+  update, tick 1,211, at the contact stop. Distances are in cells from the centre site, and the
+  last column is the mean boundary-cell distance over R_m, with its least and largest values in
+  brackets.
 
   | Readout | Arm | Mass (sites) | Compactness | Largest axial offset | Largest in-plane distance | Boundary distance over R_m |
   |---|---|---|---|---|---|---|
@@ -149,8 +152,12 @@ test hook, so it does not test production kinetics either.
 | F77 | At least one arm's largest ledger residual exceeds item 5's registered 1e-9 sites (90%) | **Hit**: 1.46e-8 and 4.87e-9 sites |
 
 F69 to F75 and F26's reading are the agent's, registered with the protocol. F76 and F77 were added
-before launch (commit `935a385`), with the ledger reading, before any run data existed. Two
-misses: both expected `k5-v6` to reach the stop radius at half extent 40, and it did not.
+before launch (commit `935a385`), with the ledger reading, before either full run started but
+after the costing at `dcc646e`. Their stated basis was the costing records' ledger residuals, 1.1%
+of their rounding bounds. Those records equal the runs' first 40 and 43 rows, which hold each
+arm's largest ratio (1.10% at row 3 of `k5-v7` and 1.06% at row 8 of `k5-v6`; the author's
+recomputation from the records). Two misses: both expected `k5-v6` to reach the stop radius at
+half extent 40, and it did not.
 
 ## Limits
 
@@ -158,7 +165,7 @@ misses: both expected `k5-v6` to reach the stop radius at half extent 40, and it
   mass), at one condition (-15 C, 101,325 Pa, `sigmaInfinity` 0.01, 0.35 µm cells), with
   `alphaHK` held at 0.1 everywhere by a test hook. The cell is 2.4 kinetic lengths wide. Production
   runs use a coefficient that depends on the surface supersaturation; nothing here tests that.
-- The v6 control did not reach the stop radius, so the registered comparison at the stop is
+- The v6 control did not reach the stop radius, so the table's comparison at the stop is
   missing. The v6 history and the v7 − v6 differences are reported readings, not criteria.
 - The reference is the sphere law in the walked cavity of K1's radius-12 rows, under two
   approximations:
@@ -173,8 +180,9 @@ misses: both expected `k5-v6` to reach the stop radius at half extent 40, and it
   unit tests, both typechecks, a scratch dry run of each command and the exact suite at the
   launch commit cover them.
 - Wall time is reported, never a criterion. The costing and the run times are this host's
-  (Rule 11, non-transferable). The costing projected 2.81 and 2.75 hours; the runs took 1.40 hours
-  (`k5-v7`, to its target) and 1.23 hours (`k5-v6`, to its contact).
+  (Rule 11, non-transferable). The costing projected 2.81 and 2.75 hours for 1,400 groups; the
+  runs completed 1,043 and 985 groups and took 1.40 hours (`k5-v7`, to its target) and 1.23 hours
+  (`k5-v6`, to its contact).
 
 ## How it ran
 
@@ -189,7 +197,9 @@ Each was started by
 through WMI (`Invoke-CimMethod -ClassName Win32_Process -MethodName Create`), so that a restart of
 the desktop app could not end it. The wrapper held a per-process keep-awake request while it ran.
 The exact suite ran beside them at the same commit and passed
-([`npm-test-935a385.log`](npm-test-935a385.log)). Receipts and logs are in [`logs/`](logs).
+([`npm-test-935a385.log`](npm-test-935a385.log)). It passed again at the results commit
+`174055c`, which pins this folder: 287 files, 3,871 tests passed and 23 skipped
+([`npm-test-174055c.log`](npm-test-174055c.log)). Receipts and logs are in [`logs/`](logs).
 
 **Costing (item 6).** Both arms ran together from their start to their 30th group at `dcc646e`:
 `k5-v7` in 217.1 s (40 updates), `k5-v6` in 212.5 s (43 updates). Wall seconds times 1,400/30
@@ -221,7 +231,8 @@ Each wrapper runs `node verification/known-answer/main.ts k5 <arm> --out
 - [`logs/`](logs): each arm's invocation and exit receipts, stdout and stderr.
 - [`review.md`](review.md): the non-author review at `dcc646e`, and the author's disposition.
 - [`verification.json`](verification.json): the non-author recomputation and provenance check,
-  the table's regeneration and the exact suite's receipt.
+  the table's regeneration and the exact suite's receipts at the launch and results commits.
 - [`recomputation/`](recomputation): the four scripts those two checks executed, copied as they
   ran. Their absolute paths point at this worktree and its scratch.
 - [`npm-test-935a385.log`](npm-test-935a385.log): the exact suite at the launch commit.
+- [`npm-test-174055c.log`](npm-test-174055c.log): the exact suite at the results commit.

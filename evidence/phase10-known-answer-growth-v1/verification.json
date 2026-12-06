@@ -1,6 +1,6 @@
 {
  "schema": "phase10-known-answer-growth-verification-v1",
- "scope": "K5 protocol item 9's non-author recomputation from the two run records (Rule 9), a provenance and determinism check of the runs, the author's regeneration of the table from this folder's records, and the exact full repository check at the launch commit. A check, not a second review, and not a scientific gate result.",
+ "scope": "K5 protocol item 9's non-author recomputation from the two run records (Rule 9), a provenance and determinism check of the runs, the author's regeneration of the table from this folder's records, and the exact full repository check at the launch commit and again at the results commit. A check, not a second review, and not a scientific gate result.",
  "workflow": {
   "id": "wf_b073809d-69b",
   "agents": 2,
@@ -1123,6 +1123,26 @@
    "log": "npm-test-935a385.log",
    "logSha256": "d8125f3da9d3d5f5a2dcedf1582ace5ae74b1f0e0ce39034f3dd50732dd01e99",
    "logByteLength": 191540
+  },
+  {
+   "purpose": "the exact suite at the results commit that pins this folder (K5 protocol item 8)",
+   "command": "npm.cmd test",
+   "head": "174055c34c106c9dfda63458e3be15362063fdf8",
+   "porcelainLinesAtStart": 0,
+   "porcelainLinesAtEnd": 0,
+   "started": "2026-12-06T18:53:08Z",
+   "finished": "2026-12-06T19:17:57Z",
+   "exitCode": 0,
+   "rule7FilesScanned": 5126,
+   "testFilesPassed": 287,
+   "testFilesTotal": 287,
+   "testsPassed": 3871,
+   "testsSkipped": 23,
+   "testsTotal": 3894,
+   "durationSeconds": 1474.92,
+   "log": "npm-test-174055c.log",
+   "logSha256": "b12cff0eb86980743c945f974f50e883bc8de23985d83d2d1625624a8fb4401b",
+   "logByteLength": 183790
   }
  ]
 }

@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 3332,
- "totalBytes": 367525861,
+ "fileCount": 3333,
+ "totalBytes": 367711388,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -13223,8 +13223,8 @@
    "sha256": "2ef2b7b2c405b61b21fbc467bf191868ee2868a7fe2f4a24137598f232322b33"
   },
   "phase10-known-answer-growth-v1/README.md": {
-   "bytes": 15668,
-   "sha256": "f83ad304762c0411e3c3e15df989c6b43ac388e6e63b404802df17ef6431d10d"
+   "bytes": 16697,
+   "sha256": "8f7eaa1e8cf6721b370866bda9d09981f8881550da2b04fb46c0b7bf1fd9a8aa"
   },
   "phase10-known-answer-growth-v1/costing/k5-v6.cost.json": {
    "bytes": 9809,
@@ -13331,8 +13331,12 @@
    "sha256": "716c0a1a535a42ae8d4f4454224ccd6d77e44ec41e75cede483e53bc1b24a312"
   },
   "phase10-known-answer-growth-v1/verification.json": {
-   "bytes": 44835,
-   "sha256": "d2309d7944f55672439af04f8b441e1a3cf3d42f4bb542703d646db40beecdd3"
+   "bytes": 45543,
+   "sha256": "5a648f9e8b9be5183fb3a2a036ffe5bdaa8dba97855a4574457e2619758c9a48"
+  },
+  "phase10-known-answer-growth-v1/npm-test-174055c.log": {
+   "bytes": 183790,
+   "sha256": "b12cff0eb86980743c945f974f50e883bc8de23985d83d2d1625624a8fb4401b"
   }
  }
 }
