@@ -1,0 +1,1191 @@
+{
+ "schema": "phase10-lead2-saved-field-inputs-v1",
+ "label": "development evidence about one implementation, not a validation claim",
+ "tar": {
+  "path": "C:/Program Files/Git/usr/bin/tar.exe",
+  "version": "tar (GNU tar) 1.35"
+ },
+ "collections": [
+  {
+   "key": "coarse",
+   "collection": "hil-exploration-results@2026-10-21",
+   "label": "hil-large-batch-oct11",
+   "archive": "hil-large-batch-oct11-output.tar.gz",
+   "archiveBytes": 169805041,
+   "archiveSha256": "8264fa65d556181793a12443b208ed7de87a4d1faccd648fb18fb1202f38aa60",
+   "memberIndexSha256": "b1306bb0960d4d0de0fc3ccd9cc01b193cea391d5209a2c3da239ea13d5715fd",
+   "members": [
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/spec.json",
+     "bytes": 1062,
+     "sha256": "d4899d457625eb3d01e33d5e1ccd557a438bfd9bceaf6393629dc574b8de21af",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/spec.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/result.json",
+     "bytes": 3359,
+     "sha256": "400a8a80e0acc685b2f1d3f4cab455d15d2985bf24df541074a5f4229e56a115",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/result.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/exit.json",
+     "bytes": 380,
+     "sha256": "98e1db273b30ce3940a7cc9bfcc0058d3bd467451b0c8a21d8cf20fa5a98d6b6",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/exit.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/events.jsonl",
+     "bytes": 5115896,
+     "sha256": "48d80af3162108d304ff563024d63b35153bbe8290da9443ddcf0c516bb917c2",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/events.jsonl"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e5.json",
+     "bytes": 21633,
+     "sha256": "1f52226ac41e18169e2d76147f2db6975ff6ba4ebbac06bba900539c378f45c1",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e5.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e7.json",
+     "bytes": 37771,
+     "sha256": "d570d6536b9ea144b637637d2cc7ac0ee8e6bbab4034a84171e15beb35e419e3",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e7.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e9.json",
+     "bytes": 77554,
+     "sha256": "f04407a89d15b9eeffdc173370e65fa4f168494d2681137be754831f7ea1072f",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e9.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e11.json",
+     "bytes": 154417,
+     "sha256": "997696906715630061d75153737bf0df96101bb04d11262704e13227b84968ad",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e11.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e13.json",
+     "bytes": 236107,
+     "sha256": "c8c8c3d9a759e66141221d49c9d572a03635033b11abf34c7b6073ff09da2654",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e13.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e15.json",
+     "bytes": 311433,
+     "sha256": "280f5782c6d9ba5b8ac315892f0255c06737b5d5e1176e73fd675d7a7ce0b709",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e15.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e17.json",
+     "bytes": 412931,
+     "sha256": "c102eab66101c78360c6c5d7b748bc19da1282278c0c165645daa80863fbb5b0",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e17.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e19.json",
+     "bytes": 462960,
+     "sha256": "514fa9cbe7b20a40fc2c769e46ff67b40d4505e1eed43b994660744993e8a15b",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e19.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e21.json",
+     "bytes": 569556,
+     "sha256": "8cc016c17e743d2812e28b51ed1848aae1bf09d834ea5a9200d8675083a925c4",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e21.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e23.json",
+     "bytes": 684746,
+     "sha256": "b46ca12b5cae0ae27cc0ffac4700b3fa230a2a58a4bc581825ac089a50e9083d",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e23.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e25.json",
+     "bytes": 767124,
+     "sha256": "752770888f49d80cfbc95a253c48d8e1e1f06bdfdc6cb640821d872571957e36",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e25.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e27.json",
+     "bytes": 904345,
+     "sha256": "553c9002491fb0f12c8d96869c34bdb7fe5d537e8478473902b7104397ac1d26",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither/boundary-e27.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/spec.json",
+     "bytes": 1071,
+     "sha256": "eb18ccfca6d9245c0da6b8e6ef8a2a2c73cef56c4b959dd2561fc7d5cf61a1c7",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/spec.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/result.json",
+     "bytes": 3363,
+     "sha256": "6956551c2aa7923b4142132da607200b17c90548a363d3853a4dd527447c84d3",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/result.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/exit.json",
+     "bytes": 386,
+     "sha256": "7ac813f7be30038cfba6895d4e6b7e4e941508a5d0990c57f832ce3816d1a76a",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/exit.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/events.jsonl",
+     "bytes": 5104863,
+     "sha256": "14c23c7236c75a31896d947cca38970b89b58535a76da049ed9b0bd80e84b2ff",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/events.jsonl"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e5.json",
+     "bytes": 21651,
+     "sha256": "7e34dcb61b046116cd609a7d6fe6c45597b4c017f38609753d0510cf52f57d0d",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e5.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e7.json",
+     "bytes": 37796,
+     "sha256": "c4c1cdabc383fdea341e17b842414847ac7769922244ad423c8f22bd233891e6",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e7.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e9.json",
+     "bytes": 77566,
+     "sha256": "75da7d8fb88ed9f22fc1ebdaa7a7577be4859b8a3db8d65236fdc0f36e8f3f74",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e9.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e11.json",
+     "bytes": 154340,
+     "sha256": "7799c84cd3ebca88a891d0975f0c20085a96b0e8ae993b1600a2241a5d3f3a3c",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e11.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e13.json",
+     "bytes": 238015,
+     "sha256": "83829875a1dd0281df7196f18e6e359841c64df06892d86d88b20bb27b07151f",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e13.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e15.json",
+     "bytes": 311389,
+     "sha256": "2d69578ae15b9743afe5633c50537352fabf8567199a3259de70f7071a1efa25",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e15.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e17.json",
+     "bytes": 412574,
+     "sha256": "1ebb19abfb65b69a2fc7b2ee04cfdcbece664cf07bcc03cb5ab7a914978f20c6",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e17.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e19.json",
+     "bytes": 463314,
+     "sha256": "9655ecb53b5ffe8dae103367afb62c20a56934e89182163da3a2ac12a1ca5ccb",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e19.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e21.json",
+     "bytes": 570075,
+     "sha256": "e703ae7dee9dcb576ed4ca3cea2d61cfffd421962556856656d255c0e2dc2165",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e21.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e23.json",
+     "bytes": 625300,
+     "sha256": "6a1fc0e0e062818ecbf540db3fe1fce2f54f6a9127392facd98ce933cd696d5c",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e23.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e25.json",
+     "bytes": 750727,
+     "sha256": "a676da0bda1852679a31d0180db9b406cfbf2aa6c89c44c0567c8de17a2a12d9",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e25.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e27.json",
+     "bytes": 809985,
+     "sha256": "632b79b30fbbf2bf2a8239c5bf7cb724136b4d3646dfafe410d882b4ffa1fccc",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only/boundary-e27.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/spec.json",
+     "bytes": 1071,
+     "sha256": "52dae5062777527a3632d0a162f3663f338113e5d2764fec5d951df34d50c96c",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/spec.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/result.json",
+     "bytes": 3352,
+     "sha256": "e6cb372c33959d8950fcc51bc3b811c3914ec37029fed242b357332a774fb67a",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/result.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/exit.json",
+     "bytes": 385,
+     "sha256": "e2ca5c04280c70bfd8df4ba0af79ebe74948d36cda45dcf7ee3f697a8eef199a",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/exit.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/events.jsonl",
+     "bytes": 1973142,
+     "sha256": "72f8d76f6e265243df652dcbb6eee9234ad72b2c74293f0d20495c606581370b",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/events.jsonl"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e5.json",
+     "bytes": 21603,
+     "sha256": "cb6c7deb22a0473247828ea2717c410b13b7fe363d9a21e56750928ecb9decea",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e5.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e7.json",
+     "bytes": 33421,
+     "sha256": "9ca1c5113d04c5d0a2643a3675ad9be7aac842951f5c49dfcb477d39adc98199",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e7.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e9.json",
+     "bytes": 45417,
+     "sha256": "e7b4dccfe0d44346dea1b2c998f368bbf475703102acd9915166072b99d956ec",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e9.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e11.json",
+     "bytes": 70720,
+     "sha256": "7df9df88ea7925a47d9f07d610c0a82551bf66941a7826a5d1a7d21d811e0bed",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e11.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e13.json",
+     "bytes": 87599,
+     "sha256": "1c8ff82f6f83ece658b5ae47322bdd20cdca0597fd3a6141141c6d0e532be734",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e13.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e15.json",
+     "bytes": 121505,
+     "sha256": "08be33df2985add2d47108565fb3ac34c0e06784e2fade60a8c0dec04a81338b",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e15.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e17.json",
+     "bytes": 142641,
+     "sha256": "38f519014137ebb6e46e7a8a6f5c8fca8b49e94c078b8b3d2695489e0ed12fc6",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e17.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e19.json",
+     "bytes": 204800,
+     "sha256": "5d3798bb045753a56861382a57e9ef8c90700fd498265a79f75e53d2c8a6f9b4",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e19.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e21.json",
+     "bytes": 235367,
+     "sha256": "fd0a7042511375cee7c5dfd29482dbf9643e616418255fa40506c1048406ec85",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e21.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e23.json",
+     "bytes": 275952,
+     "sha256": "101c6d40f36a1c90bb4bbe5609f856c58f589629adce01a981f689f68744c001",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e23.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e25.json",
+     "bytes": 323069,
+     "sha256": "3fe7cbdfda6a574e9619ce167595e3aab99103a945d5afa33133a19707460cba",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e25.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e27.json",
+     "bytes": 367567,
+     "sha256": "ff176ce8963a7daf5da0f7f853a2f344901a761ad92c832af3bbfec943031b52",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only/boundary-e27.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/spec.json",
+     "bytes": 1053,
+     "sha256": "0990bd6fcf8fd1d9fab2b8a42b0a10224fc32426e638c45287cfb86299df5c5f",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/spec.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/result.json",
+     "bytes": 3343,
+     "sha256": "968703f56097468725a0b0bd401a5fdf2565a47029bd877477783384a1f840ea",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/result.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/exit.json",
+     "bytes": 373,
+     "sha256": "3a32b3b4a0edb7a452970ce6b6edc8f5f57e218982a60a7f27717b87e6b4aae1",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/exit.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/events.jsonl",
+     "bytes": 1968442,
+     "sha256": "6c882941c60317b1082018b788dcebf667b2bb08bb47ebb41c91b0855428d6c9",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/events.jsonl"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e5.json",
+     "bytes": 21625,
+     "sha256": "0d848a9692f08d57534bbd467f72a5de840f100c43ffa1e33eaa28f0f5c302ff",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e5.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e7.json",
+     "bytes": 33367,
+     "sha256": "4c311b3a51ab15b143fefcd15028515d6a6d7515adbc1b4b7ba73fa8ef0b5dfa",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e7.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e9.json",
+     "bytes": 45307,
+     "sha256": "167476ae7a2763e3b39e742c1617aff3f7400107c94d06ffe2fa4d8f36650898",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e9.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e11.json",
+     "bytes": 70792,
+     "sha256": "ebcf3c2d54ec7cee3fd7bb5f756aa21e3b7a720ed372d94c4f20bc34fdd03550",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e11.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e13.json",
+     "bytes": 87496,
+     "sha256": "7d07d0def3ecd8e6fbbc19fd4a6cc56090123701f4579f82dfdd2eeb2ca7be96",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e13.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e15.json",
+     "bytes": 121443,
+     "sha256": "28763f4e81ff3504b3175aa7c1c8c9c0c1e6c256d1f51e6e3d7127ea8652a680",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e15.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e17.json",
+     "bytes": 142297,
+     "sha256": "83bd37ec3fe8ea58430afbb8ce54d27b4fb5fc51cc2e0f4fdcae56a2e1d40c05",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e17.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e19.json",
+     "bytes": 205109,
+     "sha256": "a8c6d0d20b757567e719719bebfef3ca52f52ad4498cff5d5577bc773b978abc",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e19.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e21.json",
+     "bytes": 235439,
+     "sha256": "1b22c680c308dfda10a9609c7e32a1128089a49e27f7cbd60633b80874205616",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e21.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e23.json",
+     "bytes": 275881,
+     "sha256": "a74dffa64b57dbadb5a073c0daa99cb98f13419212d016759cbd7ca0bc07bb1c",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e23.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e25.json",
+     "bytes": 313985,
+     "sha256": "e7a3dac3fca2f6bdfb1855a24775b3f0b914a217966964f3143a63a8294f12cf",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e25.json"
+    },
+    {
+     "path": "hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e27.json",
+     "bytes": 367673,
+     "sha256": "bdc168315467b19d841e146c7339681a5053dc06a41b50623e79778e5328f7f3",
+     "file": "coarse/hil-large-batch-oct11/rows/oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both/boundary-e27.json"
+    }
+   ]
+  },
+  {
+   "key": "fine",
+   "collection": "hil-growth-dynamics@2026-10-21-v1",
+   "label": "hil-gd21-campaign",
+   "archive": "hil-gd21-campaign-output.tar.gz",
+   "archiveBytes": 263767771,
+   "archiveSha256": "7b62ee779bc0e91ad30fefa40d79808f68e49619274d2948e1b379875347fb16",
+   "memberIndexSha256": "fd76641bb67ed102c1d3d8d9fdf911128736e0335a5b72848afd6808ef3740d9",
+   "members": [
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/spec.json",
+     "bytes": 1042,
+     "sha256": "d5b518895ec72dc55143d4a7e55aa1f3e048c298a17ef6f9dbddd8459d929bf9",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/spec.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/result.json",
+     "bytes": 3352,
+     "sha256": "9d6d4849b7273bb5771f1dcdaf68632a6d6f04a2c651830389b9f80e295f1016",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/result.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/exit.json",
+     "bytes": 406,
+     "sha256": "fb8927a1f40a25b95499cd7bd5ac33c7790945351c68bf8d680f9e43cbd658f5",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/exit.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/events.jsonl",
+     "bytes": 19381829,
+     "sha256": "eb3b9cd0480c5b80b9b57b94c4ff1f9e12d93b07cc6ee6fa9f1398a5938ec95d",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/events.jsonl"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e9.json",
+     "bytes": 57763,
+     "sha256": "d6b17eec7aafb4a28e4428278a25f92bc0a86267e68c9c26c49529a9c635296c",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e9.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e13.json",
+     "bytes": 172684,
+     "sha256": "30e8b496105be32996acf58fe08f8c42f693f0b1f54cd176273df53f27ba2a18",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e13.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e17.json",
+     "bytes": 379878,
+     "sha256": "efb330690aaf1ffc82d7f6957d2f80cd912e85864c84f4056f499a8482d30087",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e17.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e21.json",
+     "bytes": 665646,
+     "sha256": "070d3affd7cd1b606330ba6e5df2f982ba6a786965c24b4f2e35d61b38a84209",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e21.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e25.json",
+     "bytes": 960058,
+     "sha256": "e05274746ed8933d5e9116879da6a8abc1fa4775b224cbc2107b68e3b3e012e4",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e25.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e29.json",
+     "bytes": 1193088,
+     "sha256": "af2ca4097079e945ae9490dd5b455b9cc9eb53ac6f501fcfe7c865c4660b0def",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e29.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e33.json",
+     "bytes": 1449888,
+     "sha256": "ff99b8989d7de0876fd584e23c73557bae20b3cf9d4d014c0ab6edf5e37049cd",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e33.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e37.json",
+     "bytes": 1743329,
+     "sha256": "7e11d0aaea2c65ddf3913e019a35a23beb9acd6acf62899b085136ec0b229a6e",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e37.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e41.json",
+     "bytes": 2046615,
+     "sha256": "2fbf3687594c50dca16f0b5473e8d46d3158c0034a259b08e35250ee06ef87a3",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e41.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e45.json",
+     "bytes": 2374376,
+     "sha256": "b2a9f4c7709985cd173aafe192f60a56e936f1aec42f9163b92b15a2fd03c2ea",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e45.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e49.json",
+     "bytes": 2725043,
+     "sha256": "2c8cbeb364e920e5bde9955ff68443ff8cdf50ee2266c9b536da9b7ed4dbffb6",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e49.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e53.json",
+     "bytes": 3106336,
+     "sha256": "60eecb0b32850d8dcf9c165e78bcb5c90e261b6952e09620f1000cfe5dad5266",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-neither/boundary-e53.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/spec.json",
+     "bytes": 1051,
+     "sha256": "15ad310b4e7a6c8cb079cccd7c719b78018248bd93f258ab2a80f90d0151d8e3",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/spec.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/result.json",
+     "bytes": 3355,
+     "sha256": "5edc0268cb0b2ddd2086df24b99d6ec4ed3d83473ffa92934b71fac856bb7d31",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/result.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/exit.json",
+     "bytes": 409,
+     "sha256": "bc7a78ae42d846f85029b1f4d57aa6f5eeabfbaccf235be04c8a1a42a3e1f827",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/exit.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/events.jsonl",
+     "bytes": 18712839,
+     "sha256": "3fabbeb9bb010df13ca7a2af99a60265021bb25703a35f48074944e30c5f2da7",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/events.jsonl"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e9.json",
+     "bytes": 57717,
+     "sha256": "dd48f38ee73027f824eda9e0981e874f5d4b8673bab22de15e6cc8b3d44956be",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e9.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e13.json",
+     "bytes": 173266,
+     "sha256": "15165471bf9b81f8834f9ac6897c036cd1d4c5d6dabaa140740e139d8bd50a1a",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e13.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e17.json",
+     "bytes": 401240,
+     "sha256": "93f975899900aac9e76d3b70bb476e9d39f01ff09bb70ad53820da9536dfd136",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e17.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e21.json",
+     "bytes": 670648,
+     "sha256": "0beed583c5f2dd8dbb3eddf56d0ca18594a9ffe5cb56660e5ce7597a3affcc8a",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e21.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e25.json",
+     "bytes": 939038,
+     "sha256": "8300f497a2c66db828179d624086a02ed9ac64f5b136ed5286042e84425b8b47",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e25.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e29.json",
+     "bytes": 1193781,
+     "sha256": "db58842e9f0f1f3dfbedfb9b6f6d771fc0e72f42946c2f99e633d06433133530",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e29.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e33.json",
+     "bytes": 1451069,
+     "sha256": "555aded5b30fa4b348527b3fcff61d27ff2d9717ef59f63494b27555d01fba44",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e33.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e37.json",
+     "bytes": 1730921,
+     "sha256": "9a69292e07b14dfd764f2d349f1a73608020c28a623e4091f6b95cece94b4d3f",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e37.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e41.json",
+     "bytes": 2035067,
+     "sha256": "bd6065fdeeace41b8f39d7aedf30306679a9edce13d5bc17edb3fba1a68691c9",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e41.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e45.json",
+     "bytes": 2362616,
+     "sha256": "37500bb18139a2d07545e3660e3e1d1352578004248ed8382b97d13c25834006",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e45.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e49.json",
+     "bytes": 2714766,
+     "sha256": "99a5ceb96339d62904d31b8288b4cb02b9ac49aac02cf1971f65a6bb53fff822",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e49.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e53.json",
+     "bytes": 3089203,
+     "sha256": "ef9c2d4392a8da4c8ed994a28389a0ada561f9d5205321c961a4c27199b3c99c",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-basal-only/boundary-e53.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/spec.json",
+     "bytes": 1051,
+     "sha256": "4605058e17f2481df5236efab18a57f4bbfefb6d2dc56fc9b76feeeebaa5ef91",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/spec.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/result.json",
+     "bytes": 3344,
+     "sha256": "770b266a9387825da8b1773335dd7b33287503681f54b97b2587bd892b910c42",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/result.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/exit.json",
+     "bytes": 362,
+     "sha256": "8ea4a984e5856757b930a30b25907dc987318833cad89e058430919ef7d3d55e",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/exit.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/events.jsonl",
+     "bytes": 4513604,
+     "sha256": "03e517c46c72d8ee06e20ceecda1505e50aba349e3ef3406d6a83fb3840a76aa",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/events.jsonl"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e9.json",
+     "bytes": 57673,
+     "sha256": "f61ebc70b7c4c17acdef8531abfb54b2909da80b3798de9ac7579161664622f2",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e9.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e13.json",
+     "bytes": 99019,
+     "sha256": "89f95f882151becf08b54aa10ad96b70d58a6d6807dec43fb211e42e00f2bc21",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e13.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e17.json",
+     "bytes": 143902,
+     "sha256": "7b64f47ac0b3233462d7901c56e21b57bfcf4dabf58a794cc9a16ea62d27efc7",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e17.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e21.json",
+     "bytes": 213560,
+     "sha256": "8bc07c8ff88bb957aaaf6823f06b930b21d04cb9659c41ca2899d2195ce5bf49",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e21.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e25.json",
+     "bytes": 297628,
+     "sha256": "fc6209836a42eaa7f42a131af86dd00dddc41096dc15be5d5e8473d119515204",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e25.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e29.json",
+     "bytes": 418283,
+     "sha256": "8dd5413f0642a804deadad6877dcc51d42789e49d2c27c58b922a46d948454b6",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e29.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e33.json",
+     "bytes": 544738,
+     "sha256": "18571de6de75ab149d076b033fcf44105fbb1ad1924be5b8a5f5faa9149654d8",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e33.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e37.json",
+     "bytes": 674734,
+     "sha256": "06c3f478eeb4ff9e2478bc39bdcafd1e9487cfd577ddcabbc204af21b51376e5",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e37.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e41.json",
+     "bytes": 802104,
+     "sha256": "2ec08f59f2e221749dd131ab7f12a5679ad509eefa2696608200daac9918cbab",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e41.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e45.json",
+     "bytes": 978505,
+     "sha256": "6cc353ed9773cd79e50c618f57153c073a762749d223b4ea39539013e8819882",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e45.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e49.json",
+     "bytes": 1169599,
+     "sha256": "86d38a8a3a50e9a79bb3c81a00a0ec3d15852a350674c1cff774d3ac99a70d73",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e49.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e53.json",
+     "bytes": 1355513,
+     "sha256": "71455467f105325048a1f5317e7dfe45229ca608de73ac4e151ad5152f0d5037",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-prism-only/boundary-e53.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/spec.json",
+     "bytes": 1033,
+     "sha256": "c7881d19c1428e8ec41ba63f9333d91bf13db405066603dde5e91b2c0eec017c",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/spec.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/result.json",
+     "bytes": 3331,
+     "sha256": "8824bb38377aa99f64dc3ce743c852ab15567d4b7cc437cb43a55e87ac7866bd",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/result.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/exit.json",
+     "bytes": 350,
+     "sha256": "59c3c6de3d38722e30b972e16fd3674f8c7024f557ae34e1e233c554e12dbffa",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/exit.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/events.jsonl",
+     "bytes": 4506958,
+     "sha256": "83bd31700339837c259438da930c48f59555c716052cd258066ad196507da0da",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/events.jsonl"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e9.json",
+     "bytes": 57659,
+     "sha256": "4e14ba34890d0c733d4fb328ba3d7ff770d2087da08d7c1063d7721be1430ae8",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e9.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e13.json",
+     "bytes": 98902,
+     "sha256": "9928077e94314ddb8fa337cba72da6d8c737516e3e1e51f443c517e9a6a0f969",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e13.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e17.json",
+     "bytes": 143912,
+     "sha256": "4b6a1ccdcf85a88b7ebf472b154d7d757f99fb7b5c267289de84f9ae006ead08",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e17.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e21.json",
+     "bytes": 213336,
+     "sha256": "494da997ae96d2f0b2d19fb2803f49a88b811f1b41a3682b5813ebc7f4df5295",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e21.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e25.json",
+     "bytes": 297690,
+     "sha256": "b5ce381c4c695d85674cc3da0d674bebf1b62e78a1ee38f45cdd536cab246923",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e25.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e29.json",
+     "bytes": 418391,
+     "sha256": "d34864736f182b1f2a8e10700f2a5f73cf82f78da95447a4b64c70a4c5cabe2b",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e29.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e33.json",
+     "bytes": 545028,
+     "sha256": "05abec20e03a8aa01d5c2e5f2e57c90960cb945b8607388d5fa8448ce6c812b8",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e33.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e37.json",
+     "bytes": 670365,
+     "sha256": "449a873876e8f60e96e2de8dd6ab6fe0f817a102ef37ec23706a2d6d284c1a54",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e37.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e41.json",
+     "bytes": 792145,
+     "sha256": "e5673d03d934d0b38c30cb03813cc9ee9107edb36fdb9d147049134f55fc3701",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e41.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e45.json",
+     "bytes": 977755,
+     "sha256": "488633e81368c8b3f6bfca6624d08e86f5191e79d97ec6c992523e6a8b9259f5",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e45.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e49.json",
+     "bytes": 1169323,
+     "sha256": "b981fa32a04527c3c4a8ebe56c6bc52afddf6fd0735e38e91563524104028a1d",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e49.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e53.json",
+     "bytes": 1354379,
+     "sha256": "671ed5b6bf2502d8088fe93ed68feaf3eb8ebed9fb5fe26bc4ac5cec57eea5b0",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h1-both/boundary-e53.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/spec.json",
+     "bytes": 1042,
+     "sha256": "57368859aa3f3bd8ae3ce63ed7115195088b743987660db895c6879eaad25dd1",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/spec.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/result.json",
+     "bytes": 3352,
+     "sha256": "8982513826c8d74fe3fd08e02319bbd4d1a7a8905ee005b1b5c96cb87c6db634",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/result.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/exit.json",
+     "bytes": 405,
+     "sha256": "7a57247461f2306cab7c8695d60325542630f200d9461046c1efa275a902212b",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/exit.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/events.jsonl",
+     "bytes": 18431332,
+     "sha256": "8510aeafe8a1a2151d6385681237ca153d8cbd727a7d121a27cc029ec2882af4",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/events.jsonl"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e9.json",
+     "bytes": 80186,
+     "sha256": "91069179149c4853bcd6f7a03a88469cee9e0def309e4d05e93da97591aac7b8",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e9.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e13.json",
+     "bytes": 204282,
+     "sha256": "c4b0600998d227ddad1fb3085972746293f316a503e2d5d952dfecd1ce7b3ae4",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e13.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e17.json",
+     "bytes": 445336,
+     "sha256": "661155c189b9904c73b21995aec214bbb71c5ea15bfa1f13101f2ab373b85768",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e17.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e21.json",
+     "bytes": 658047,
+     "sha256": "8730d1eef9465a6b74a4f7e365077d78ab1638ca894de285253ecf6ddb5cdebf",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e21.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e25.json",
+     "bytes": 852426,
+     "sha256": "6bd3614944b3fd49c782a503330cdf6bb1be17e6cc23f46b736fc87f1a01bc08",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e25.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e29.json",
+     "bytes": 1085349,
+     "sha256": "ffd38f675445a1847e5c0291229008725eb09aee949e0412372a1a721dbf934e",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e29.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e33.json",
+     "bytes": 1327844,
+     "sha256": "bc7db2b777b717d4c880d43ce9b02d549e0b64d2f66cd02f8c5d385196127767",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e33.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e37.json",
+     "bytes": 1727131,
+     "sha256": "3dd9912d177e72e83f76a3da8d28ba81382ebb7b6dd7a725b803f7457733ad2f",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e37.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e41.json",
+     "bytes": 2037191,
+     "sha256": "fd6aa47fdbb2c1bfd6d5ea88889678ae0ecd92c057a64fa9e894a82eeec864a9",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e41.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e45.json",
+     "bytes": 2363700,
+     "sha256": "5b261a29dfc26ce0121f183210250664477a5a6622bf06304f8468845d3ba171",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e45.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e49.json",
+     "bytes": 2714764,
+     "sha256": "274346acf8be5177400abdbe468001b6cfdb35189ef993439ac439cdef6121f2",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e49.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e53.json",
+     "bytes": 3089142,
+     "sha256": "4f6aabc8cbae00b37c1988d8bd674e1eba309735de81fd23e41e8497792b7f15",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-neither/boundary-e53.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/spec.json",
+     "bytes": 1051,
+     "sha256": "1fb91e13bdca9e552853766b98d3d5f189170ab20bad15d617aa9649b695ea73",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/spec.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/result.json",
+     "bytes": 3361,
+     "sha256": "f1e606892cfe96bd0c0ac9b681f8a63b0dbf1925ba749ff980b02b928134db7d",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/result.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/exit.json",
+     "bytes": 409,
+     "sha256": "3cdb80e547b7f157dcf22a1d39d1858d6469842a38081b51b70a5335dadad347",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/exit.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/events.jsonl",
+     "bytes": 17417402,
+     "sha256": "bccb825c3777618267b42fbef33e774a71a7672b82f4522c2a55d01c5f7fb933",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/events.jsonl"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e9.json",
+     "bytes": 80192,
+     "sha256": "b25267b0d03fb7d20afd8c11bc2727d6564a24af740d3b7aab6d7a91e9388795",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e9.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e13.json",
+     "bytes": 208597,
+     "sha256": "a3360c6740ffa514a0d1e35fd61028122574e29b3c2878065c92b7a4fc72ef58",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e13.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e17.json",
+     "bytes": 428388,
+     "sha256": "b8a603daab29f35cc9310c51c46cb0358a560fac4c75c806f437eb5f80fcaed7",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e17.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e21.json",
+     "bytes": 658329,
+     "sha256": "8f4f6fbec9c02d3e934fc79efd8d3f0a31a7e96a19ce23b876e25f0fa0d80973",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e21.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e25.json",
+     "bytes": 853238,
+     "sha256": "45af47deacae7b31a7ae82e75e54d33f56c174cc38fcdd5ffdb9723c7f694072",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e25.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e29.json",
+     "bytes": 1072455,
+     "sha256": "0ba9b57de69071ebe761c67df1782062ede1adcb5dc0ae87fb76c536bb3dc940",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e29.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e33.json",
+     "bytes": 1327178,
+     "sha256": "22b57ac61a5923d8258a0393d2076c712138f6f11a7dab218de46394d4d7969d",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e33.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e37.json",
+     "bytes": 1594144,
+     "sha256": "db29e10b470d03abd3e4cddb43a3032371cdb19e63faeebf556157e71023e778",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e37.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e41.json",
+     "bytes": 1883789,
+     "sha256": "dce2e8a98ddb7769d128f5c8d35541373cb4fe2908673ec1373404ab69197870",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e41.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e45.json",
+     "bytes": 2197855,
+     "sha256": "0c4a51fbb4baab21f13ea7f57daf8b77207ff76f7e47970c69d7742bef686c02",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e45.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e49.json",
+     "bytes": 2534329,
+     "sha256": "b69f5762015b65f3a304bc5911dabaa7c3406a21d444cb53e1e994463f697391",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e49.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e53.json",
+     "bytes": 2894144,
+     "sha256": "28c9bd738c0e458cb222e5fbfbb9b24024482ddb4466922d0afa392575eac4c6",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-basal-only/boundary-e53.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/spec.json",
+     "bytes": 1051,
+     "sha256": "558d124eeb19edb65b971d69141e40a96f5fb5262f84baeecedb6f8cf1391cbf",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/spec.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/result.json",
+     "bytes": 3343,
+     "sha256": "3ca6b90f35113951cbfb209632824544efc17ce926b3c96df6a1f10a5bc74a33",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/result.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/exit.json",
+     "bytes": 362,
+     "sha256": "964e1977c456b611d589148529b18027f6a2bad8030a8d18e51939420419435d",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/exit.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/events.jsonl",
+     "bytes": 4878663,
+     "sha256": "2dc364c7cd5886a9ef44a5432687e89dfe99e5195238c1eccc60d9fdcea0ecde",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/events.jsonl"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e9.json",
+     "bytes": 80182,
+     "sha256": "5fca633c8bb0e96c429b80fad76e37a1f33e13b6f0b46dceda2273ab9569798e",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e9.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e13.json",
+     "bytes": 130353,
+     "sha256": "167dbec9d9cb7ec7c3be13ba5bebf2103dc0b2b9bde20ded603a0399b1de2991",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e13.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e17.json",
+     "bytes": 181701,
+     "sha256": "acb2ec5b54708787064e672757ac570c31bf36bd4f917c263d0f916557c8bd19",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e17.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e21.json",
+     "bytes": 260294,
+     "sha256": "52fb9b4ffc167fd8188f7cb1c068a577e085640022f08fda38344efeba012b22",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e21.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e25.json",
+     "bytes": 353167,
+     "sha256": "1ac187c76dc98ca0dbf42a68a9682caaec67a95a1328966da25038569149eba4",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e25.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e29.json",
+     "bytes": 482898,
+     "sha256": "efaec4dc7fed63a46c5cbcf2d5ca4932f48f8ae6164b43d4d50954c2d2563475",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e29.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e33.json",
+     "bytes": 617838,
+     "sha256": "ebf9e2674f25b758c2e13ca2132e9fa8cee2f889114282e3d33921b66377f0c4",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e33.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e37.json",
+     "bytes": 757008,
+     "sha256": "38834e9784e9216b73283569124cd3261d7065300924282115de6f6155646f03",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e37.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e41.json",
+     "bytes": 911956,
+     "sha256": "3edcdbd0f4a76e0565cd513635ab09fc1187389950271cb446b200def988ba0e",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e41.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e45.json",
+     "bytes": 1087943,
+     "sha256": "d728d19c5cb54c17a2e906f8ab5585070f3f27e646372372b8a2e89b7cd7d9b3",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e45.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e49.json",
+     "bytes": 1288249,
+     "sha256": "cca1eea7a856200987e9c4f7e0045aa199b5d73d2d298bf97f04a163b21a6bd9",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e49.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e53.json",
+     "bytes": 1482648,
+     "sha256": "f1a9fb3bd050129e84fb08ec6ba1517f92d925bf1a00cc1a9807d6c335d1a136",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-prism-only/boundary-e53.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/spec.json",
+     "bytes": 1033,
+     "sha256": "f87eed6db5ffec9523ba8fc9ed1298d89715331f5640651dffbc8cf0be71b9e4",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/spec.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/result.json",
+     "bytes": 3331,
+     "sha256": "9d410296da68a964bc18f0aeba46ffe6e80c3012fef134744ae98dddd8b16709",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/result.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/exit.json",
+     "bytes": 350,
+     "sha256": "d5d4fe221e5c718848fdfa29c022acfb797c0104dd3cf781b553d84058edaa82",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/exit.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/events.jsonl",
+     "bytes": 4881888,
+     "sha256": "202dfb1a07a7871ebc3a63daabdb6de15b62a18680e2447360308f2cbdb24a33",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/events.jsonl"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e9.json",
+     "bytes": 80106,
+     "sha256": "0e2b8774902d2178d03c3d20e35036808cf2c9378c0f0e97556df3e0a3494f00",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e9.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e13.json",
+     "bytes": 130361,
+     "sha256": "9085ee13552b8721679abb0aa5a6a08642560ec84ef1d579283f5f138695d15a",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e13.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e17.json",
+     "bytes": 181786,
+     "sha256": "638691746a01ef6c09d58d73ed952147922cfdb32b4beb06d1bc8ec9c5b21a26",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e17.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e21.json",
+     "bytes": 260066,
+     "sha256": "471a61474eb25e31eff7b38346b159ccd5d55aa77ab219d13586f382d5430e97",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e21.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e25.json",
+     "bytes": 361866,
+     "sha256": "e0a638c3a1997b9b3667141d340606676ec42e2b2d340ae9d5bce7346ed5e577",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e25.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e29.json",
+     "bytes": 483005,
+     "sha256": "3bf24aadac249686c64a7b3b348e552169b7a7c7f85b99e495c672dac94d7cbf",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e29.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e33.json",
+     "bytes": 615962,
+     "sha256": "d0b6c1a6980a479d3933ffdfe06b3e61edc1b9412cbc8e9124e5cc364087179f",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e33.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e37.json",
+     "bytes": 757200,
+     "sha256": "77601c186decede605286fa9b3ef86c30d1c88cbc25a42db62975b0ec75c5611",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e37.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e41.json",
+     "bytes": 911076,
+     "sha256": "a5ba03fa3ce658ffa3cd89f3f5a09a1d77ec367c2444b412a9424666727c0fbb",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e41.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e45.json",
+     "bytes": 1106267,
+     "sha256": "1182ca3aadfb7ee89c5d2b1c07caf89f8b78c0f7ae2a7fe5a3d1812a3c76ac14",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e45.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e49.json",
+     "bytes": 1288471,
+     "sha256": "093fbf61bc3e5918cc8f84e05636c8267f196d43f6cb72b6eeaaeb1e07184d4a",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e49.json"
+    },
+    {
+     "path": "hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e53.json",
+     "bytes": 1482706,
+     "sha256": "5057edf0c39cbba80e390003cd8c14342c76a36b9bf5dc01d6df35f470bfba40",
+     "file": "fine/hil-growth-dynamics-oct21/rows/gd21-hil-c1-h3-both/boundary-e53.json"
+    }
+   ]
+  }
+ ],
+ "c1Inputs": {
+  "compared": 48,
+  "problems": []
+ },
+ "problems": [],
+ "passed": true,
+ "command": "node verification/lead2-saved-field/main.ts inputs --coarse out/restores/hil-exploration-results-2026-10-21 --fine out/restores/hil-growth-dynamics-2026-10-21-v1 --tar \"C:/Program Files/Git/usr/bin/tar.exe\" --out out/phase10-lead2-saved-field/inputs"
+}

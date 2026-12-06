@@ -1,0 +1,7 @@
+label: line9-read
+command: node verification/lead2-saved-field/main.ts read --in out/phase10-lead2-saved-field/inputs --out out/phase10-lead2-saved-field/table.json
+start: 2026-12-06T08:20:42.580Z
+end: 2026-12-06T08:20:44.669Z
+wall_s: 2060e-3
+exit: 0
+peak_rss_mib: 386.5 (largest of 1 Node processes: C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-two-month-kickoff-2a4432\verification\lead2-saved-field\main.ts read --in out/phase10-lead2-saved-field/inputs --out out/phase10-lead2-saved-field/table.json)

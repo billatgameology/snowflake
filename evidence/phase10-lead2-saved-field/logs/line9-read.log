@@ -1,0 +1,43 @@
+read oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither: 1678 events, 12 snapshots
+read oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only: 1669 events, 12 snapshots
+read oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only: 701 events, 12 snapshots
+read oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both: 701 events, 12 snapshots
+read gd21-hil-c1-h1-neither: 5478 events, 12 snapshots
+read gd21-hil-c1-h1-basal-only: 5291 events, 12 snapshots
+read gd21-hil-c1-h1-prism-only: 1424 events, 12 snapshots
+read gd21-hil-c1-h1-both: 1423 events, 12 snapshots
+read gd21-hil-c1-h3-neither: 5203 events, 12 snapshots
+read gd21-hil-c1-h3-basal-only: 4981 events, 12 snapshots
+read gd21-hil-c1-h3-prism-only: 1446 events, 12 snapshots
+read gd21-hil-c1-h3-both: 1448 events, 12 snapshots
+oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither tip 8: no lagging ring (boundary-e21.json, 3.5559712045621907 s after entry)
+oct11-hil-cold-step-t14p4-f0p1-cfl0p025-neither tip 9: no lagging ring (boundary-e23.json, 0.1254287153174971 s after entry)
+oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only tip 8: no lagging ring (boundary-e21.json, 2.2632179363033487 s after entry)
+oct11-hil-cold-step-t14p4-f0p1-cfl0p025-basal-only tip 9: no lagging ring (boundary-e25.json, 3.5433761991823545 s after entry)
+oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only tip 8: vapor term dominates (boundary-e17.json, 0 s after entry)
+oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only tip 9: open tip side not ahead (boundary-e19.json, 0 s after entry)
+oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both tip 8: vapor term dominates (boundary-e17.json, 0 s after entry)
+oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both tip 9: open tip side not ahead (boundary-e19.json, 0 s after entry)
+gd21-hil-c1-h1-neither tip 16: no lagging ring (boundary-e45.json, 2.7334520239170814 s after entry)
+gd21-hil-c1-h1-neither tip 18: no lagging ring (boundary-e53.json, 3.372678551385654 s after entry)
+gd21-hil-c1-h1-basal-only tip 16: no lagging ring (boundary-e45.json, 1.4214116814788866 s after entry)
+gd21-hil-c1-h1-basal-only tip 18: no lagging ring (boundary-e53.json, 1.7317441046804944 s after entry)
+gd21-hil-c1-h1-prism-only tip 16: vapor term dominates (boundary-e33.json, 0 s after entry)
+gd21-hil-c1-h1-prism-only tip 18: vapor term dominates (boundary-e37.json, 0 s after entry)
+gd21-hil-c1-h1-both tip 16: vapor term dominates (boundary-e33.json, 0 s after entry)
+gd21-hil-c1-h1-both tip 18: vapor term dominates (boundary-e37.json, 0 s after entry)
+gd21-hil-c1-h3-neither tip 16: no lagging ring (boundary-e45.json, 0.6667625810494897 s after entry)
+gd21-hil-c1-h3-neither tip 18: no lagging ring (boundary-e53.json, 1.2118746393768163 s after entry)
+gd21-hil-c1-h3-basal-only tip 16: no lagging ring (boundary-e49.json, 2.745496044628414 s after entry)
+gd21-hil-c1-h3-basal-only tip 18: not available
+gd21-hil-c1-h3-prism-only tip 16: not available
+gd21-hil-c1-h3-prism-only tip 18: not available
+gd21-hil-c1-h3-both tip 16: not available
+gd21-hil-c1-h3-both tip 18: not available
+G6's reading: row- or stage-dependent (8 of 11 calls)
+F64: hit (4 of 4 clauses hold)
+F65: hit (4 of 4 clauses hold)
+F66: hit (4 of 4 clauses hold)
+F67: hit (2 of 2 clauses hold)
+F68: hit (1 of 1 clauses hold)
+host HIL, Node v24.13.1, wall 1.9 s, peak memory 386.5 MiB

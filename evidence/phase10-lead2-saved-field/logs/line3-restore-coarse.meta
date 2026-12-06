@@ -1,0 +1,7 @@
+label: line3-restore-coarse
+command: npm.cmd run assets:restore -- --collection hil-exploration-results@2026-10-21 --to out/restores/hil-exploration-results-2026-10-21
+start: 2026-12-06T08:20:30.052Z
+end: 2026-12-06T08:20:32.138Z
+wall_s: 2057e-3
+exit: 0
+peak_rss_mib: 110.3 (largest of 3 Node processes: C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-two-month-kickoff-2a4432\scripts\nas-asset-restore.ts restore --collection hil-exploration-results@2026-10-21 --to out/restores/hil-exploration-results-2026-10-21)

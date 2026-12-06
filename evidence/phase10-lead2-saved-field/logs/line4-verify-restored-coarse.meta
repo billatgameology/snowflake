@@ -1,0 +1,7 @@
+label: line4-verify-restored-coarse
+command: npm.cmd run assets:verify-restored -- --collection hil-exploration-results@2026-10-21 --from out/restores/hil-exploration-results-2026-10-21
+start: 2026-12-06T08:20:32.209Z
+end: 2026-12-06T08:20:33.206Z
+wall_s: 969e-3
+exit: 0
+peak_rss_mib: 118.8 (largest of 3 Node processes: C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-two-month-kickoff-2a4432\scripts\nas-asset-restore.ts verify --collection hil-exploration-results@2026-10-21 --from out/restores/hil-exploration-results-2026-10-21)

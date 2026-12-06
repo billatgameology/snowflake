@@ -1,0 +1,9 @@
+recorded 2026-12-06T08:20:26.422Z on the host of the lead 2 saved-field read (before line 2)
+host HIL
+platform win32 10.0.26300
+cpuModel Intel(R) Core(TM) Ultra 9 285K
+logicalCpus 24
+totalMemoryBytes 68023050240
+totalMemoryGiB 63.35
+node v24.13.1
+VCC_NAS_ROOT Z:/

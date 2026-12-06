@@ -1,0 +1,3 @@
+{"pid":26984,"argv":"C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node_modules\\npm\\bin\\npm-prefix.js","exitCode":0,"maxRssKiB":73904,"wallSeconds":0.072}
+{"pid":26536,"argv":"C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\scripts\\nas-assets.ts verify --collection hil-exploration-results@2026-10-21 --full","exitCode":0,"maxRssKiB":95680,"wallSeconds":3.085}
+{"pid":39288,"argv":"C:\\Users\\biao3\\AppData\\Local\\Programs\\nodejs\\node-v24.13.1-win-x64\\node_modules\\npm\\bin\\npm-cli.js run assets:verify -- --collection hil-exploration-results@2026-10-21 --full","exitCode":0,"maxRssKiB":78772,"wallSeconds":3.271}

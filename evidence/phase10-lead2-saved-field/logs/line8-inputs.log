@@ -1,0 +1,5 @@
+hil-exploration-results@2026-10-21 (hil-large-batch-oct11): 64 members extracted
+hil-growth-dynamics@2026-10-21-v1 (hil-gd21-campaign): 128 members extracted
+C1's 48 row files: equal
+check 1 (inputs): passed
+host HIL, Node v24.13.1, wall 5.6 s, peak memory 175.7 MiB

@@ -1,0 +1,10 @@
+2026-12-06T08:20:26.288Z start; HEAD e8de7e7172fd32b9b4648179a25ad980ed4ab5fc; status lines 0
+2026-12-06T08:20:30.038Z end line2-verify-coarse exit 0
+2026-12-06T08:20:32.195Z end line3-restore-coarse exit 0
+2026-12-06T08:20:33.263Z end line4-verify-restored-coarse exit 0
+2026-12-06T08:20:34.859Z end line5-verify-fine exit 0
+2026-12-06T08:20:35.987Z end line6-restore-fine exit 0
+2026-12-06T08:20:36.744Z end line7-verify-restored-fine exit 0
+2026-12-06T08:20:42.566Z end line8-inputs exit 0
+2026-12-06T08:20:44.728Z end line9-read exit 0
+2026-12-06T08:20:44.954Z done; HEAD e8de7e7172fd32b9b4648179a25ad980ed4ab5fc; status lines 0

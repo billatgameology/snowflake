@@ -1,0 +1,7 @@
+label: line7-verify-restored-fine
+command: npm.cmd run assets:verify-restored -- --collection hil-growth-dynamics@2026-10-21-v1 --from out/restores/hil-growth-dynamics-2026-10-21-v1
+start: 2026-12-06T08:20:36.001Z
+end: 2026-12-06T08:20:36.685Z
+wall_s: 657e-3
+exit: 0
+peak_rss_mib: 90.4 (largest of 3 Node processes: C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-two-month-kickoff-2a4432\scripts\nas-asset-restore.ts verify --collection hil-growth-dynamics@2026-10-21-v1 --from out/restores/hil-growth-dynamics-2026-10-21-v1)

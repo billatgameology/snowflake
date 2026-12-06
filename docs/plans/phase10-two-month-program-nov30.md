@@ -177,11 +177,11 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F61 | The follow-up's isolation reading is "like all-top" | 60% | WP4, G6 | **Hit**: "like all-top" on all three pairs |
 | F62 | `fcb-0p05`: no concave cell at any solve, a kink cell at every solve between 4 and 8 s, and 15 to 40 kink cells a solve over 4 to 8 s | 80% | WP4 | **Hit**: no concave cell; a kink cell at 1,659 of 1,659 solves; 26.84 kink cells a solve |
 | F63 | Every registered follow-up row takes under one hour, and the twenty-four under 4 core-hours | 85% | WP4 | **Hit**: longest 1,806.0 s (`v4t-0p05`); 10,002.7 s, 2.779 core-hours |
-| F64 | At h1-prism-only's and h1-both's stage snapshots e33 (tip 16) and e37 (tip 18), the tip side's open cells have a higher mean `sigmaOpp` than the lag's (lead 2 protocol, item 3) | 75% | WP7 | open |
-| F65 | At those four snapshots the tip side's rule-zero share (class [10] or an empty opposing mask) exceeds the lag's | 65% | WP7 | open |
-| F66 | None of those four reads "conductance term dominates" | 70% | WP7, G6 | open |
-| F67 | h1-prism-only and h1-both read the same at each stage, tip 16 and tip 18 | 85% | WP7, G6 | open |
-| F68 | h3-neither reads "not available" or "no lagging ring" at tip 18 | 90% | WP7 | open |
+| F64 | At h1-prism-only's and h1-both's stage snapshots e33 (tip 16) and e37 (tip 18), the tip side's open cells have a higher mean `sigmaOpp` than the lag's (lead 2 protocol, item 3) | 75% | WP7 | **Hit**, 4 of 4: S_P 0.00700079 to 0.00783215 against S_L 0.00630258 to 0.00733220; expected from entry geometry, not evidence about lead 2 |
+| F65 | At those four snapshots the tip side's rule-zero share (class [10] or an empty opposing mask) exceeds the lag's | 65% | WP7 | **Hit**, 4 of 4: 0.667 against 0.455 and 0.462; expected from entry geometry, not evidence about lead 2 |
+| F66 | None of those four reads "conductance term dominates" | 70% | WP7, G6 | **Hit**, 4 of 4: all read "vapor term dominates"; every open cell on both sides is rough, so W is zero to rounding, not negative as the basis expected |
+| F67 | h1-prism-only and h1-both read the same at each stage, tip 16 and tip 18 | 85% | WP7, G6 | **Hit**, 2 of 2: "vapor term dominates" at both tips |
+| F68 | h3-neither reads "not available" or "no lagging ring" at tip 18 | 90% | WP7 | **Hit**: "no lagging ring" at e53, gap 0, 1.212 s after entry |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -4398,6 +4398,30 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   - *Checks.* `npx.cmd vitest run runner/test/lead2-saved-field.test.ts` (31 passed),
     `npm.cmd run typecheck` (exit 0), Rule 7 lint clean on the four files, no `Math.random`. The
     fixer's 15 mutants each failed the test file. The exact suite runs at the read's named commit.
+- **2026-12-06, lead 2's saved-field read run (the agent's).** Item 7's lines 2 to 9 ran in order,
+  one process at a time, at `e8de7e7` on a clean tree, in 18.7 s
+  ([results](../../evidence/phase10-lead2-saved-field/README.md), `logs/`). Both collections passed
+  `assets:verify --full`, restore and `assets:verify-restored`; check 1 passed, with C1's 48 row
+  files equal. Checks 2 to 4 passed on all 144 snapshots and check 5 on all twelve rows. Controls
+  A, B and C failed wherever they apply, and control D failed on all twelve rows, as it must on the
+  eight thin ones. No snapshot or row reads "not read".
+  - *G6's reading.* "Row- or stage-dependent": 8 calls of at most 11, all entry states, all on
+    thickness-1 rows. Six read "vapor term dominates" (coarse at tip 8, h1 at tips 16 and 18).
+    There every open cell on both sides is rough, so A_P equals A_L and W is zero to rounding: the
+    tip ring's 12 open cells saw more vapor than the lag's rough cells. Two read "open tip side not
+    ahead" (coarse at tip 9, e19): six [20] cells just beyond the tip lower A_P, and W outweighs V.
+    No call reads "conductance term dominates". The control readings are as known before.
+  - *What the listing left open.* h3-both's e37 is at tip 17, so its tip-16 plateau ended before
+    5.054 s. Neither h3 prism-enabled row has a snapshot at tip 16 or 18 (e33, e37 and e41 at tips
+    15, 17 and 19), so the h3 rows give no call.
+  - *Forecasts.* F64 to F68 hit (forecast table). F64 and F65 follow from entry geometry. F66 hit
+    with W at zero, not negative as its basis expected.
+  - *Logs.* Each line's command, output, exit and peak memory (a `NODE_OPTIONS` preload,
+    `logs/peak-memory.mjs`) are in the evidence folder. Rule 7 lint is clean on the new `.md`,
+    `.mjs` and `.sh` files. The whole-word scan reported its one-line fixture and found nothing in
+    the folder's 52 files.
+  - *Next.* One non-author review that recomputes one prism-enabled stage snapshot, exact
+    `npm.cmd test` at the evidence commit, then the portfolio review's amendment.
 
 ## Open questions
 

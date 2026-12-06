@@ -1,0 +1,7 @@
+label: line8-inputs
+command: node verification/lead2-saved-field/main.ts inputs --coarse out/restores/hil-exploration-results-2026-10-21 --fine out/restores/hil-growth-dynamics-2026-10-21-v1 --tar C:/Program Files/Git/usr/bin/tar.exe --out out/phase10-lead2-saved-field/inputs
+start: 2026-12-06T08:20:36.759Z
+end: 2026-12-06T08:20:42.506Z
+wall_s: 5719e-3
+exit: 0
+peak_rss_mib: 175.7 (largest of 1 Node processes: C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-two-month-kickoff-2a4432\verification\lead2-saved-field\main.ts inputs --coarse out/restores/hil-exploration-results-2026-10-21 --fine out/restores/hil-growth-dynamics-2026-10-21-v1 --tar C:/Program Files/Git/usr/bin/tar.exe --out out/phase10-lead2-saved-field/inputs)

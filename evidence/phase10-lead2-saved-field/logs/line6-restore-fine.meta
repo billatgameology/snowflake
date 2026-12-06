@@ -1,0 +1,7 @@
+label: line6-restore-fine
+command: npm.cmd run assets:restore -- --collection hil-growth-dynamics@2026-10-21-v1 --to out/restores/hil-growth-dynamics-2026-10-21-v1
+start: 2026-12-06T08:20:34.873Z
+end: 2026-12-06T08:20:35.922Z
+wall_s: 1021e-3
+exit: 0
+peak_rss_mib: 92.5 (largest of 3 Node processes: C:\Users\biao3\Documents\GitHub\snowflake\.claude\worktrees\phase10-two-month-kickoff-2a4432\scripts\nas-asset-restore.ts restore --collection hil-growth-dynamics@2026-10-21-v1 --to out/restores/hil-growth-dynamics-2026-10-21-v1)
