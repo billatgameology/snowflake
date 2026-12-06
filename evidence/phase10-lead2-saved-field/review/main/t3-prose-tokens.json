@@ -1,0 +1,1077 @@
+[
+ {
+  "line": 1,
+  "tok": "2",
+  "ctx": "# Lead 2's saved-field read: tip side and lag at the registered tip stages"
+ },
+ {
+  "line": 3,
+  "tok": "1",
+  "ctx": "Development evidence about one implementation, `aggregate-hv-g1h1-v6`, not a validation claim;"
+ },
+ {
+  "line": 3,
+  "tok": "1",
+  "ctx": "Development evidence about one implementation, `aggregate-hv-g1h1-v6`, not a validation claim;"
+ },
+ {
+  "line": 3,
+  "tok": "6",
+  "ctx": "Development evidence about one implementation, `aggregate-hv-g1h1-v6`, not a validation claim;"
+ },
+ {
+  "line": 4,
+  "tok": "7",
+  "ctx": "Phase 7 stays on hold. The read follows the"
+ },
+ {
+  "line": 5,
+  "tok": "7",
+  "ctx": "[WP7 lead 2 protocol](../../docs/plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-"
+ },
+ {
+  "line": 5,
+  "tok": "2",
+  "ctx": "[WP7 lead 2 protocol](../../docs/plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-"
+ },
+ {
+  "line": 5,
+  "tok": "10",
+  "ctx": "[WP7 lead 2 protocol](../../docs/plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-"
+ },
+ {
+  "line": 5,
+  "tok": "30.",
+  "ctx": "[WP7 lead 2 protocol](../../docs/plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-"
+ },
+ {
+  "line": 5,
+  "tok": "7",
+  "ctx": "[WP7 lead 2 protocol](../../docs/plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-"
+ },
+ {
+  "line": 5,
+  "tok": "-2",
+  "ctx": "[WP7 lead 2 protocol](../../docs/plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-"
+ },
+ {
+  "line": 5,
+  "tok": "-2026",
+  "ctx": "[WP7 lead 2 protocol](../../docs/plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-"
+ },
+ {
+  "line": 5,
+  "tok": "-12",
+  "ctx": "[WP7 lead 2 protocol](../../docs/plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-"
+ },
+ {
+  "line": 5,
+  "tok": "-05",
+  "ctx": "[WP7 lead 2 protocol](../../docs/plans/phase10-two-month-program-nov30.md#wp7-lead-2-protocol-saved-"
+ },
+ {
+  "line": 6,
+  "tok": "4273e2",
+  "ctx": "registered at `a4273e2` before any read code. The harness and its test were committed at `e8de7e7`."
+ },
+ {
+  "line": 6,
+  "tok": "8",
+  "ctx": "registered at `a4273e2` before any read code. The harness and its test were committed at `e8de7e7`."
+ },
+ {
+  "line": 6,
+  "tok": "7e7",
+  "ctx": "registered at `a4273e2` before any read code. The harness and its test were committed at `e8de7e7`."
+ },
+ {
+  "line": 7,
+  "tok": "2026",
+  "ctx": "The read ran on 2026-12-06 at `e8de7e7` on a clean tree (`logs/head-at-start.txt`,"
+ },
+ {
+  "line": 7,
+  "tok": "-12",
+  "ctx": "The read ran on 2026-12-06 at `e8de7e7` on a clean tree (`logs/head-at-start.txt`,"
+ },
+ {
+  "line": 7,
+  "tok": "-06",
+  "ctx": "The read ran on 2026-12-06 at `e8de7e7` on a clean tree (`logs/head-at-start.txt`,"
+ },
+ {
+  "line": 7,
+  "tok": "8",
+  "ctx": "The read ran on 2026-12-06 at `e8de7e7` on a clean tree (`logs/head-at-start.txt`,"
+ },
+ {
+  "line": 7,
+  "tok": "7e7",
+  "ctx": "The read ran on 2026-12-06 at `e8de7e7` on a clean tree (`logs/head-at-start.txt`,"
+ },
+ {
+  "line": 13,
+  "tok": "1",
+  "ctx": "> (`aggregate-hv-g1h1-v6`) at -14.4 C and fraction 0.1, one kinetic preparation per row. The tip"
+ },
+ {
+  "line": 13,
+  "tok": "1",
+  "ctx": "> (`aggregate-hv-g1h1-v6`) at -14.4 C and fraction 0.1, one kinetic preparation per row. The tip"
+ },
+ {
+  "line": 13,
+  "tok": "6",
+  "ctx": "> (`aggregate-hv-g1h1-v6`) at -14.4 C and fraction 0.1, one kinetic preparation per row. The tip"
+ },
+ {
+  "line": 13,
+  "tok": "-14.4",
+  "ctx": "> (`aggregate-hv-g1h1-v6`) at -14.4 C and fraction 0.1, one kinetic preparation per row. The tip"
+ },
+ {
+  "line": 13,
+  "tok": "0.1",
+  "ctx": "> (`aggregate-hv-g1h1-v6`) at -14.4 C and fraction 0.1, one kinetic preparation per row. The tip"
+ },
+ {
+  "line": 15,
+  "tok": "1",
+  "ctx": "> partly filled cells get no credit for their fill. Every coarse and h1 prism-enabled stage"
+ },
+ {
+  "line": 21,
+  "tok": "8",
+  "ctx": "Operating rule 8: on WP1's 34 static rows v6, whose boundary and fill law v4 and v5 share,"
+ },
+ {
+  "line": 21,
+  "tok": "1",
+  "ctx": "Operating rule 8: on WP1's 34 static rows v6, whose boundary and fill law v4 and v5 share,"
+ },
+ {
+  "line": 21,
+  "tok": "34",
+  "ctx": "Operating rule 8: on WP1's 34 static rows v6, whose boundary and fill law v4 and v5 share,"
+ },
+ {
+  "line": 21,
+  "tok": "6,",
+  "ctx": "Operating rule 8: on WP1's 34 static rows v6, whose boundary and fill law v4 and v5 share,"
+ },
+ {
+  "line": 21,
+  "tok": "4",
+  "ctx": "Operating rule 8: on WP1's 34 static rows v6, whose boundary and fill law v4 and v5 share,"
+ },
+ {
+  "line": 21,
+  "tok": "5",
+  "ctx": "Operating rule 8: on WP1's 34 static rows v6, whose boundary and fill law v4 and v5 share,"
+ },
+ {
+  "line": 22,
+  "tok": "0.60",
+  "ctx": "credited the crystal with 0.60 to 0.79 of the vapor the field removed, and production kinetics and"
+ },
+ {
+  "line": 22,
+  "tok": "0.79",
+  "ctx": "credited the crystal with 0.60 to 0.79 of the vapor the field removed, and production kinetics and"
+ },
+ {
+  "line": 23,
+  "tok": "5",
+  "ctx": "growth were not tested. Arm differences are software ablations (lesson E5)."
+ },
+ {
+  "line": 25,
+  "tok": "3",
+  "ctx": "Terms (protocol items 3 and 4). On the central plane, the tip side P is the boundary cells at"
+ },
+ {
+  "line": 25,
+  "tok": "4",
+  "ctx": "Terms (protocol items 3 and 4). On the central plane, the tip side P is the boundary cells at"
+ },
+ {
+  "line": 26,
+  "tok": "1,",
+  "ctx": "radius T to T + 1, and the lag L the cells at K + 1 to T − 1, with T the tip and K the core."
+ },
+ {
+  "line": 26,
+  "tok": "1",
+  "ctx": "radius T to T + 1, and the lag L the cells at K + 1 to T − 1, with T the tip and K the core."
+ },
+ {
+  "line": 26,
+  "tok": "1,",
+  "ctx": "radius T to T + 1, and the lag L the cells at K + 1 to T − 1, with T the tip and K the core."
+ },
+ {
+  "line": 27,
+  "tok": "10",
+  "ctx": "Rule-zero cells (class [10], or an empty opposing mask) have zero demand whatever the vapor; every"
+ },
+ {
+  "line": 33,
+  "tok": "6",
+  "ctx": "## G6's reading"
+ },
+ {
+  "line": 35,
+  "tok": "8",
+  "ctx": "**Row- or stage-dependent.** There are 8 calls of at most 11, all at entry states, 0 s after the"
+ },
+ {
+  "line": 35,
+  "tok": "11,",
+  "ctx": "**Row- or stage-dependent.** There are 8 calls of at most 11, all at entry states, 0 s after the"
+ },
+ {
+  "line": 35,
+  "tok": "0",
+  "ctx": "**Row- or stage-dependent.** There are 8 calls of at most 11, all at entry states, 0 s after the"
+ },
+ {
+  "line": 49,
+  "tok": "3",
+  "ctx": "The other four prism-enabled positions read \"not available\". h3-prism-only and h3-both have no"
+ },
+ {
+  "line": 49,
+  "tok": "3",
+  "ctx": "The other four prism-enabled positions read \"not available\". h3-prism-only and h3-both have no"
+ },
+ {
+  "line": 50,
+  "tok": "16",
+  "ctx": "snapshot at tip 16 or tip 18: their e33, e37 and e41 sit at tips 15, 17 and 19. So all eight"
+ },
+ {
+  "line": 50,
+  "tok": "18",
+  "ctx": "snapshot at tip 16 or tip 18: their e33, e37 and e41 sit at tips 15, 17 and 19. So all eight"
+ },
+ {
+  "line": 50,
+  "tok": "33,",
+  "ctx": "snapshot at tip 16 or tip 18: their e33, e37 and e41 sit at tips 15, 17 and 19. So all eight"
+ },
+ {
+  "line": 50,
+  "tok": "37",
+  "ctx": "snapshot at tip 16 or tip 18: their e33, e37 and e41 sit at tips 15, 17 and 19. So all eight"
+ },
+ {
+  "line": 50,
+  "tok": "41",
+  "ctx": "snapshot at tip 16 or tip 18: their e33, e37 and e41 sit at tips 15, 17 and 19. So all eight"
+ },
+ {
+  "line": 50,
+  "tok": "15,",
+  "ctx": "snapshot at tip 16 or tip 18: their e33, e37 and e41 sit at tips 15, 17 and 19. So all eight"
+ },
+ {
+  "line": 50,
+  "tok": "17",
+  "ctx": "snapshot at tip 16 or tip 18: their e33, e37 and e41 sit at tips 15, 17 and 19. So all eight"
+ },
+ {
+  "line": 50,
+  "tok": "19.",
+  "ctx": "snapshot at tip 16 or tip 18: their e33, e37 and e41 sit at tips 15, 17 and 19. So all eight"
+ },
+ {
+  "line": 51,
+  "tok": "-1",
+  "ctx": "calls come from thickness-1 rows. Beside the reading are the twelve control readings: eleven read"
+ },
+ {
+  "line": 52,
+  "tok": "3",
+  "ctx": "\"no lagging ring\", and h3-basal-only reads \"not available\" at tip 18, which it reaches after its"
+ },
+ {
+  "line": 52,
+  "tok": "18,",
+  "ctx": "\"no lagging ring\", and h3-basal-only reads \"not available\" at tip 18, which it reaches after its"
+ },
+ {
+  "line": 57,
+  "tok": "6",
+  "ctx": "any reading bears on it is the maker's call at G6 (protocol item 4)."
+ },
+ {
+  "line": 57,
+  "tok": "4",
+  "ctx": "any reading bears on it is the maker's call at G6 (protocol item 4)."
+ },
+ {
+  "line": 61,
+  "tok": "8,",
+  "ctx": "- **The six \"vapor term dominates\" calls**: coarse at tip 8, and h1 at tips 16 and 18. P's open"
+ },
+ {
+  "line": 61,
+  "tok": "1",
+  "ctx": "- **The six \"vapor term dominates\" calls**: coarse at tip 8, and h1 at tips 16 and 18. P's open"
+ },
+ {
+  "line": 61,
+  "tok": "16",
+  "ctx": "- **The six \"vapor term dominates\" calls**: coarse at tip 8, and h1 at tips 16 and 18. P's open"
+ },
+ {
+  "line": 61,
+  "tok": "18.",
+  "ctx": "- **The six \"vapor term dominates\" calls**: coarse at tip 8, and h1 at tips 16 and 18. P's open"
+ },
+ {
+  "line": 62,
+  "tok": "12",
+  "ctx": "cells are 12 unfilled (3,0) cells in the tip ring, which are rough, and all 12 share one"
+ },
+ {
+  "line": 62,
+  "tok": "3,0",
+  "ctx": "cells are 12 unfilled (3,0) cells in the tip ring, which are rough, and all 12 share one"
+ },
+ {
+  "line": 62,
+  "tok": "12",
+  "ctx": "cells are 12 unfilled (3,0) cells in the tip ring, which are rough, and all 12 share one"
+ },
+ {
+  "line": 63,
+  "tok": "1",
+  "ctx": "`sigmaOpp` value. Every cell just beyond the tip (r = T + 1) is class [10], as are the tip ring's"
+ },
+ {
+  "line": 63,
+  "tok": "10",
+  "ctx": "`sigmaOpp` value. Every cell just beyond the tip (r = T + 1) is class [10], as are the tip ring's"
+ },
+ {
+  "line": 64,
+  "tok": "12",
+  "ctx": "other 12 unfilled cells. L's open cells are (3,0) rough cells in the incomplete rings."
+ },
+ {
+  "line": 64,
+  "tok": "3,0",
+  "ctx": "other 12 unfilled cells. L's open cells are (3,0) rough cells in the incomplete rings."
+ },
+ {
+  "line": 65,
+  "tok": "1",
+  "ctx": "- Every open cell on both sides is rough. Each has `alphaHKBoundary` 1 and the same conductance,"
+ },
+ {
+  "line": 66,
+  "tok": "1",
+  "ctx": "1/(1 + dx/X0): 0.293326 at 0.35 µm and 0.453599 at 0.175 µm."
+ },
+ {
+  "line": 66,
+  "tok": "1",
+  "ctx": "1/(1 + dx/X0): 0.293326 at 0.35 µm and 0.453599 at 0.175 µm."
+ },
+ {
+  "line": 66,
+  "tok": "0",
+  "ctx": "1/(1 + dx/X0): 0.293326 at 0.35 µm and 0.453599 at 0.175 µm."
+ },
+ {
+  "line": 66,
+  "tok": "0.293326",
+  "ctx": "1/(1 + dx/X0): 0.293326 at 0.35 µm and 0.453599 at 0.175 µm."
+ },
+ {
+  "line": 66,
+  "tok": "0.35",
+  "ctx": "1/(1 + dx/X0): 0.293326 at 0.35 µm and 0.453599 at 0.175 µm."
+ },
+ {
+  "line": 66,
+  "tok": "0.453599",
+  "ctx": "1/(1 + dx/X0): 0.293326 at 0.35 µm and 0.453599 at 0.175 µm."
+ },
+ {
+  "line": 66,
+  "tok": "0.175",
+  "ctx": "1/(1 + dx/X0): 0.293326 at 0.35 µm and 0.453599 at 0.175 µm."
+ },
+ {
+  "line": 67,
+  "tok": "4.9e-16",
+  "ctx": "- A_P and A_L agree within 4.9e-16 relative, and |W| is at most 1.7e-18. So D = V, and 3V/D"
+ },
+ {
+  "line": 67,
+  "tok": "1.7e-18",
+  "ctx": "- A_P and A_L agree within 4.9e-16 relative, and |W| is at most 1.7e-18. So D = V, and 3V/D"
+ },
+ {
+  "line": 67,
+  "tok": "3",
+  "ctx": "- A_P and A_L agree within 4.9e-16 relative, and |W| is at most 1.7e-18. So D = V, and 3V/D"
+ },
+ {
+  "line": 68,
+  "tok": "3.00000",
+  "ctx": "rounds to 3.00000."
+ },
+ {
+  "line": 72,
+  "tok": "9,",
+  "ctx": "- **The two \"open tip side not ahead\" calls**: coarse at tip 9, snapshot e19. P's 18 open cells"
+ },
+ {
+  "line": 72,
+  "tok": "19.",
+  "ctx": "- **The two \"open tip side not ahead\" calls**: coarse at tip 9, snapshot e19. P's 18 open cells"
+ },
+ {
+  "line": 72,
+  "tok": "18",
+  "ctx": "- **The two \"open tip side not ahead\" calls**: coarse at tip 9, snapshot e19. P's 18 open cells"
+ },
+ {
+  "line": 73,
+  "tok": "12",
+  "ctx": "are the tip ring's 12 rough cells and six (2,0) [20] cells just beyond it."
+ },
+ {
+  "line": 73,
+  "tok": "2,0",
+  "ctx": "are the tip ring's 12 rough cells and six (2,0) [20] cells just beyond it."
+ },
+ {
+  "line": 73,
+  "tok": "20",
+  "ctx": "are the tip ring's 12 rough cells and six (2,0) [20] cells just beyond it."
+ },
+ {
+  "line": 74,
+  "tok": "20",
+  "ctx": "- The six [20] cells carry 0.320 of P's summed q."
+ },
+ {
+  "line": 74,
+  "tok": "0.320",
+  "ctx": "- The six [20] cells carry 0.320 of P's summed q."
+ },
+ {
+  "line": 75,
+  "tok": "0.276485",
+  "ctx": "- A_P (0.276485 for prism-only, 0.276443 for both) falls below the rough value that L's open"
+ },
+ {
+  "line": 75,
+  "tok": "0.276443",
+  "ctx": "- A_P (0.276485 for prism-only, 0.276443 for both) falls below the rough value that L's open"
+ },
+ {
+  "line": 77,
+  "tok": "−0.000120650",
+  "ctx": "- W (−0.000120650 and −0.000120575) outweighs V (0.0000946838 and 0.0000948810), so D is"
+ },
+ {
+  "line": 77,
+  "tok": "−0.000120575",
+  "ctx": "- W (−0.000120650 and −0.000120575) outweighs V (0.0000946838 and 0.0000948810), so D is"
+ },
+ {
+  "line": 77,
+  "tok": "0.0000946838",
+  "ctx": "- W (−0.000120650 and −0.000120575) outweighs V (0.0000946838 and 0.0000948810), so D is"
+ },
+ {
+  "line": 77,
+  "tok": "0.0000948810",
+  "ctx": "- W (−0.000120650 and −0.000120575) outweighs V (0.0000946838 and 0.0000948810), so D is"
+ },
+ {
+  "line": 78,
+  "tok": "−0.0000259658",
+  "ctx": "−0.0000259658 and −0.0000256936."
+ },
+ {
+  "line": 78,
+  "tok": "−0.0000256936",
+  "ctx": "−0.0000259658 and −0.0000256936."
+ },
+ {
+  "line": 79,
+  "tok": "144",
+  "ctx": "- **Across all 144 snapshots** (not only the calls), no P or L cell has an empty opposing mask, so"
+ },
+ {
+  "line": 80,
+  "tok": "10",
+  "ctx": "every rule-zero cell is class [10]. No open cell has `sigmaOpp` ≤ 0. No central-plane boundary"
+ },
+ {
+  "line": 80,
+  "tok": "0.",
+  "ctx": "every rule-zero cell is class [10]. No open cell has `sigmaOpp` ≤ 0. No central-plane boundary"
+ },
+ {
+  "line": 81,
+  "tok": "2",
+  "ctx": "cell lies at r ≥ T + 2 or inside the core."
+ },
+ {
+  "line": 88,
+  "tok": "8",
+  "ctx": "of every stage snapshot (radius, class, counts, mask count, fields, q). Operating rule 8's note"
+ },
+ {
+  "line": 115,
+  "tok": "24",
+  "ctx": "## All 24 stage positions"
+ },
+ {
+  "line": 119,
+  "tok": "1",
+  "ctx": "and h1 prism-enabled stage snapshot is its stage's entry state; no snapshot saves those plateaus'"
+ },
+ {
+  "line": 149,
+  "tok": "11",
+  "ctx": "Coarse rows are `oct11-hil-cold-step-t14p4-f0p1-cfl0p025-<arm>` (N64, 0.35 µm); fine rows are"
+ },
+ {
+  "line": 149,
+  "tok": "14",
+  "ctx": "Coarse rows are `oct11-hil-cold-step-t14p4-f0p1-cfl0p025-<arm>` (N64, 0.35 µm); fine rows are"
+ },
+ {
+  "line": 149,
+  "tok": "4",
+  "ctx": "Coarse rows are `oct11-hil-cold-step-t14p4-f0p1-cfl0p025-<arm>` (N64, 0.35 µm); fine rows are"
+ },
+ {
+  "line": 149,
+  "tok": "0",
+  "ctx": "Coarse rows are `oct11-hil-cold-step-t14p4-f0p1-cfl0p025-<arm>` (N64, 0.35 µm); fine rows are"
+ },
+ {
+  "line": 149,
+  "tok": "1",
+  "ctx": "Coarse rows are `oct11-hil-cold-step-t14p4-f0p1-cfl0p025-<arm>` (N64, 0.35 µm); fine rows are"
+ },
+ {
+  "line": 149,
+  "tok": "0",
+  "ctx": "Coarse rows are `oct11-hil-cold-step-t14p4-f0p1-cfl0p025-<arm>` (N64, 0.35 µm); fine rows are"
+ },
+ {
+  "line": 149,
+  "tok": "025",
+  "ctx": "Coarse rows are `oct11-hil-cold-step-t14p4-f0p1-cfl0p025-<arm>` (N64, 0.35 µm); fine rows are"
+ },
+ {
+  "line": 149,
+  "tok": "64,",
+  "ctx": "Coarse rows are `oct11-hil-cold-step-t14p4-f0p1-cfl0p025-<arm>` (N64, 0.35 µm); fine rows are"
+ },
+ {
+  "line": 149,
+  "tok": "0.35",
+  "ctx": "Coarse rows are `oct11-hil-cold-step-t14p4-f0p1-cfl0p025-<arm>` (N64, 0.35 µm); fine rows are"
+ },
+ {
+  "line": 150,
+  "tok": "21",
+  "ctx": "`gd21-hil-c1-h<1|3>-<arm>` (N126, 0.175 µm). `table.json`'s `rows` also hold all 144 snapshots'"
+ },
+ {
+  "line": 150,
+  "tok": "1",
+  "ctx": "`gd21-hil-c1-h<1|3>-<arm>` (N126, 0.175 µm). `table.json`'s `rows` also hold all 144 snapshots'"
+ },
+ {
+  "line": 150,
+  "tok": "1",
+  "ctx": "`gd21-hil-c1-h<1|3>-<arm>` (N126, 0.175 µm). `table.json`'s `rows` also hold all 144 snapshots'"
+ },
+ {
+  "line": 150,
+  "tok": "3",
+  "ctx": "`gd21-hil-c1-h<1|3>-<arm>` (N126, 0.175 µm). `table.json`'s `rows` also hold all 144 snapshots'"
+ },
+ {
+  "line": 150,
+  "tok": "126,",
+  "ctx": "`gd21-hil-c1-h<1|3>-<arm>` (N126, 0.175 µm). `table.json`'s `rows` also hold all 144 snapshots'"
+ },
+ {
+  "line": 150,
+  "tok": "0.175",
+  "ctx": "`gd21-hil-c1-h<1|3>-<arm>` (N126, 0.175 µm). `table.json`'s `rows` also hold all 144 snapshots'"
+ },
+ {
+  "line": 150,
+  "tok": "144",
+  "ctx": "`gd21-hil-c1-h<1|3>-<arm>` (N126, 0.175 µm). `table.json`'s `rows` also hold all 144 snapshots'"
+ },
+ {
+  "line": 153,
+  "tok": "64",
+  "ctx": "## Forecasts F64 to F68"
+ },
+ {
+  "line": 153,
+  "tok": "68",
+  "ctx": "## Forecasts F64 to F68"
+ },
+ {
+  "line": 156,
+  "tok": "64",
+  "ctx": "every clause holds on every snapshot it names. F64 and F65 are expected from the geometry of entry"
+ },
+ {
+  "line": 156,
+  "tok": "65",
+  "ctx": "every clause holds on every snapshot it names. F64 and F65 are expected from the geometry of entry"
+ },
+ {
+  "line": 157,
+  "tok": "2.",
+  "ctx": "states: a hit is not evidence about lead 2."
+ },
+ {
+  "line": 167,
+  "tok": "33",
+  "ctx": "At all four named snapshots, e33 and e37 are the stage snapshots, so item 5's not-tested closure"
+ },
+ {
+  "line": 167,
+  "tok": "37",
+  "ctx": "At all four named snapshots, e33 and e37 are the stage snapshots, so item 5's not-tested closure"
+ },
+ {
+  "line": 167,
+  "tok": "5",
+  "ctx": "At all four named snapshots, e33 and e37 are the stage snapshots, so item 5's not-tested closure"
+ },
+ {
+  "line": 170,
+  "tok": "66",
+  "ctx": "F66 hit for a different reason than its basis gave. The basis expected [20] cells and a negative W."
+ },
+ {
+  "line": 170,
+  "tok": "20",
+  "ctx": "F66 hit for a different reason than its basis gave. The basis expected [20] cells and a negative W."
+ },
+ {
+  "line": 171,
+  "tok": "20",
+  "ctx": "At those four snapshots no P or L cell is [20], and W is zero to rounding."
+ },
+ {
+  "line": 173,
+  "tok": "68",
+  "ctx": "F68 hit at e53, where h3-neither has gap 0, 1.212 s after its tip-18 entry."
+ },
+ {
+  "line": 173,
+  "tok": "53,",
+  "ctx": "F68 hit at e53, where h3-neither has gap 0, 1.212 s after its tip-18 entry."
+ },
+ {
+  "line": 173,
+  "tok": "3",
+  "ctx": "F68 hit at e53, where h3-neither has gap 0, 1.212 s after its tip-18 entry."
+ },
+ {
+  "line": 173,
+  "tok": "0,",
+  "ctx": "F68 hit at e53, where h3-neither has gap 0, 1.212 s after its tip-18 entry."
+ },
+ {
+  "line": 173,
+  "tok": "1.212",
+  "ctx": "F68 hit at e53, where h3-neither has gap 0, 1.212 s after its tip-18 entry."
+ },
+ {
+  "line": 173,
+  "tok": "-18",
+  "ctx": "F68 hit at e53, where h3-neither has gap 0, 1.212 s after its tip-18 entry."
+ },
+ {
+  "line": 179,
+  "tok": "1.",
+  "ctx": "- **Check 1.**"
+ },
+ {
+  "line": 180,
+  "tok": "2",
+  "ctx": "- Lines 2 to 7 passed for both collections: `assets:verify --full` (payload `verified-full`),"
+ },
+ {
+  "line": 180,
+  "tok": "7",
+  "ctx": "- Lines 2 to 7 passed for both collections: `assets:verify --full` (payload `verified-full`),"
+ },
+ {
+  "line": 182,
+  "tok": "2026",
+  "ctx": "`hil-exploration-results@2026-10-21` (18 files, 739,465,345 bytes) and"
+ },
+ {
+  "line": 182,
+  "tok": "-10",
+  "ctx": "`hil-exploration-results@2026-10-21` (18 files, 739,465,345 bytes) and"
+ },
+ {
+  "line": 182,
+  "tok": "-21",
+  "ctx": "`hil-exploration-results@2026-10-21` (18 files, 739,465,345 bytes) and"
+ },
+ {
+  "line": 182,
+  "tok": "18",
+  "ctx": "`hil-exploration-results@2026-10-21` (18 files, 739,465,345 bytes) and"
+ },
+ {
+  "line": 182,
+  "tok": "739,465,345",
+  "ctx": "`hil-exploration-results@2026-10-21` (18 files, 739,465,345 bytes) and"
+ },
+ {
+  "line": 183,
+  "tok": "2026",
+  "ctx": "`hil-growth-dynamics@2026-10-21-v1` (4 files, 264,715,578 bytes)."
+ },
+ {
+  "line": 183,
+  "tok": "-10",
+  "ctx": "`hil-growth-dynamics@2026-10-21-v1` (4 files, 264,715,578 bytes)."
+ },
+ {
+  "line": 183,
+  "tok": "-21",
+  "ctx": "`hil-growth-dynamics@2026-10-21-v1` (4 files, 264,715,578 bytes)."
+ },
+ {
+  "line": 183,
+  "tok": "1",
+  "ctx": "`hil-growth-dynamics@2026-10-21-v1` (4 files, 264,715,578 bytes)."
+ },
+ {
+  "line": 183,
+  "tok": "4",
+  "ctx": "`hil-growth-dynamics@2026-10-21-v1` (4 files, 264,715,578 bytes)."
+ },
+ {
+  "line": 183,
+  "tok": "264,715,578",
+  "ctx": "`hil-growth-dynamics@2026-10-21-v1` (4 files, 264,715,578 bytes)."
+ },
+ {
+  "line": 184,
+  "tok": "8,",
+  "ctx": "- In line 8, the archives' and member indexes' sha256 equal the owner manifests'. All 64 coarse"
+ },
+ {
+  "line": 184,
+  "tok": "256",
+  "ctx": "- In line 8, the archives' and member indexes' sha256 equal the owner manifests'. All 64 coarse"
+ },
+ {
+  "line": 184,
+  "tok": "64",
+  "ctx": "- In line 8, the archives' and member indexes' sha256 equal the owner manifests'. All 64 coarse"
+ },
+ {
+  "line": 185,
+  "tok": "128",
+  "ctx": "and 128 fine members were extracted and equal their index entries, and C1's 48 row files are"
+ },
+ {
+  "line": 185,
+  "tok": "1",
+  "ctx": "and 128 fine members were extracted and equal their index entries, and C1's 48 row files are"
+ },
+ {
+  "line": 185,
+  "tok": "48",
+  "ctx": "and 128 fine members were extracted and equal their index entries, and C1's 48 row files are"
+ },
+ {
+  "line": 187,
+  "tok": "9,",
+  "ctx": "- In line 9, every spec, result and snapshot identity check passed. The read stops on a failure."
+ },
+ {
+  "line": 188,
+  "tok": "2",
+  "ctx": "- **Checks 2 to 5 and controls A to D**, by row:"
+ },
+ {
+  "line": 188,
+  "tok": "5",
+  "ctx": "- **Checks 2 to 5 and controls A to D**, by row:"
+ },
+ {
+  "line": 205,
+  "tok": "1,",
+  "ctx": "Each row's first snapshot is its seed state, which has no event n − 1, so control A does not apply"
+ },
+ {
+  "line": 208,
+  "tok": "-5",
+  "ctx": "Control D is a check-5 rerun with one row at a time on plane k + 1. It also failed on the four"
+ },
+ {
+  "line": 208,
+  "tok": "1.",
+  "ctx": "Control D is a check-5 rerun with one row at a time on plane k + 1. It also failed on the four"
+ },
+ {
+  "line": 209,
+  "tok": "-3",
+  "ctx": "thickness-3 rows, where the protocol only reports its outcome. On plane k + 1:"
+ },
+ {
+  "line": 209,
+  "tok": "1",
+  "ctx": "thickness-3 rows, where the protocol only reports its outcome. On plane k + 1:"
+ },
+ {
+  "line": 210,
+  "tok": "3",
+  "ctx": "- h3-neither enters tip 16 at cycle 3379, and h3-basal-only at 3503. C1's central-plane entries"
+ },
+ {
+  "line": 210,
+  "tok": "16",
+  "ctx": "- h3-neither enters tip 16 at cycle 3379, and h3-basal-only at 3503. C1's central-plane entries"
+ },
+ {
+  "line": 210,
+  "tok": "3379,",
+  "ctx": "- h3-neither enters tip 16 at cycle 3379, and h3-basal-only at 3503. C1's central-plane entries"
+ },
+ {
+  "line": 210,
+  "tok": "3",
+  "ctx": "- h3-neither enters tip 16 at cycle 3379, and h3-basal-only at 3503. C1's central-plane entries"
+ },
+ {
+  "line": 210,
+  "tok": "3503.",
+  "ctx": "- h3-neither enters tip 16 at cycle 3379, and h3-basal-only at 3503. C1's central-plane entries"
+ },
+ {
+  "line": 210,
+  "tok": "1",
+  "ctx": "- h3-neither enters tip 16 at cycle 3379, and h3-basal-only at 3503. C1's central-plane entries"
+ },
+ {
+  "line": 211,
+  "tok": "3385",
+  "ctx": "are 3385 and 3509."
+ },
+ {
+  "line": 211,
+  "tok": "3509.",
+  "ctx": "are 3385 and 3509."
+ },
+ {
+  "line": 212,
+  "tok": "3",
+  "ctx": "- h3-prism-only enters at 675 against C1's 720, and h3-both at 674 against 718."
+ },
+ {
+  "line": 212,
+  "tok": "675",
+  "ctx": "- h3-prism-only enters at 675 against C1's 720, and h3-both at 674 against 718."
+ },
+ {
+  "line": 212,
+  "tok": "1",
+  "ctx": "- h3-prism-only enters at 675 against C1's 720, and h3-both at 674 against 718."
+ },
+ {
+  "line": 212,
+  "tok": "720,",
+  "ctx": "- h3-prism-only enters at 675 against C1's 720, and h3-both at 674 against 718."
+ },
+ {
+  "line": 212,
+  "tok": "3",
+  "ctx": "- h3-prism-only enters at 675 against C1's 720, and h3-both at 674 against 718."
+ },
+ {
+  "line": 212,
+  "tok": "674",
+  "ctx": "- h3-prism-only enters at 675 against C1's 720, and h3-both at 674 against 718."
+ },
+ {
+  "line": 212,
+  "tok": "718.",
+  "ctx": "- h3-prism-only enters at 675 against C1's 720, and h3-both at 674 against 718."
+ },
+ {
+  "line": 216,
+  "tok": "2",
+  "ctx": "Lines 2 to 9 of item 7 ran in order, one process at a time, by `logs/run-registered.sh`. The run"
+ },
+ {
+  "line": 216,
+  "tok": "9",
+  "ctx": "Lines 2 to 9 of item 7 ran in order, one process at a time, by `logs/run-registered.sh`. The run"
+ },
+ {
+  "line": 216,
+  "tok": "7",
+  "ctx": "Lines 2 to 9 of item 7 ran in order, one process at a time, by `logs/run-registered.sh`. The run"
+ },
+ {
+  "line": 217,
+  "tok": "2026",
+  "ctx": "started 2026-12-06T08:20:26.288Z and ended at 08:20:44.954Z (`logs/orchestrator.log`). Every Node pr"
+ },
+ {
+  "line": 217,
+  "tok": "-12",
+  "ctx": "started 2026-12-06T08:20:26.288Z and ended at 08:20:44.954Z (`logs/orchestrator.log`). Every Node pr"
+ },
+ {
+  "line": 217,
+  "tok": "-06",
+  "ctx": "started 2026-12-06T08:20:26.288Z and ended at 08:20:44.954Z (`logs/orchestrator.log`). Every Node pr"
+ },
+ {
+  "line": 217,
+  "tok": "08",
+  "ctx": "started 2026-12-06T08:20:26.288Z and ended at 08:20:44.954Z (`logs/orchestrator.log`). Every Node pr"
+ },
+ {
+  "line": 217,
+  "tok": "20",
+  "ctx": "started 2026-12-06T08:20:26.288Z and ended at 08:20:44.954Z (`logs/orchestrator.log`). Every Node pr"
+ },
+ {
+  "line": 217,
+  "tok": "26.288",
+  "ctx": "started 2026-12-06T08:20:26.288Z and ended at 08:20:44.954Z (`logs/orchestrator.log`). Every Node pr"
+ },
+ {
+  "line": 217,
+  "tok": "08",
+  "ctx": "started 2026-12-06T08:20:26.288Z and ended at 08:20:44.954Z (`logs/orchestrator.log`). Every Node pr"
+ },
+ {
+  "line": 217,
+  "tok": "20",
+  "ctx": "started 2026-12-06T08:20:26.288Z and ended at 08:20:44.954Z (`logs/orchestrator.log`). Every Node pr"
+ },
+ {
+  "line": 217,
+  "tok": "44.954",
+  "ctx": "started 2026-12-06T08:20:26.288Z and ended at 08:20:44.954Z (`logs/orchestrator.log`). Every Node pr"
+ },
+ {
+  "line": 221,
+  "tok": "11",
+  "ctx": "The host is HIL: Windows 11 (10.0.26300), Intel Core Ultra 9 285K, 24 logical processors,"
+ },
+ {
+  "line": 221,
+  "tok": "10.0",
+  "ctx": "The host is HIL: Windows 11 (10.0.26300), Intel Core Ultra 9 285K, 24 logical processors,"
+ },
+ {
+  "line": 221,
+  "tok": "26300",
+  "ctx": "The host is HIL: Windows 11 (10.0.26300), Intel Core Ultra 9 285K, 24 logical processors,"
+ },
+ {
+  "line": 221,
+  "tok": "9",
+  "ctx": "The host is HIL: Windows 11 (10.0.26300), Intel Core Ultra 9 285K, 24 logical processors,"
+ },
+ {
+  "line": 221,
+  "tok": "285",
+  "ctx": "The host is HIL: Windows 11 (10.0.26300), Intel Core Ultra 9 285K, 24 logical processors,"
+ },
+ {
+  "line": 221,
+  "tok": "24",
+  "ctx": "The host is HIL: Windows 11 (10.0.26300), Intel Core Ultra 9 285K, 24 logical processors,"
+ },
+ {
+  "line": 222,
+  "tok": "63.35",
+  "ctx": "63.35 GiB, Node v24.13.1, `VCC_NAS_ROOT` `Z:/` (`logs/host.txt`)."
+ },
+ {
+  "line": 222,
+  "tok": "24.13",
+  "ctx": "63.35 GiB, Node v24.13.1, `VCC_NAS_ROOT` `Z:/` (`logs/host.txt`)."
+ },
+ {
+  "line": 222,
+  "tok": "1,",
+  "ctx": "63.35 GiB, Node v24.13.1, `VCC_NAS_ROOT` `Z:/` (`logs/host.txt`)."
+ },
+ {
+  "line": 250,
+  "tok": "10",
+  "ctx": "`out/phase10-lead2-saved-field/inputs/`. Both are declared scratch and are never committed (Rule"
+ },
+ {
+  "line": 250,
+  "tok": "2",
+  "ctx": "`out/phase10-lead2-saved-field/inputs/`. Both are declared scratch and are never committed (Rule"
+ },
+ {
+  "line": 251,
+  "tok": "15,",
+  "ctx": "15, decision 0061)."
+ },
+ {
+  "line": 251,
+  "tok": "0061",
+  "ctx": "15, decision 0061)."
+ },
+ {
+  "line": 256,
+  "tok": "3",
+  "ctx": "after entry. At six of them the split compares cells of one class. The h3 prism-enabled rows"
+ },
+ {
+  "line": 257,
+  "tok": "-3",
+  "ctx": "have no stage snapshot, so no reading comes from a thickness-3 prism-enabled row."
+ },
+ {
+  "line": 258,
+  "tok": "6",
+  "ctx": "- **Central plane only.** Means describe cells, not independent samples: copies under the D6h"
+ },
+ {
+  "line": 261,
+  "tok": "9",
+  "ctx": "counterfactuals, arm-pair contrasts, fill-time races and other leads (protocol item 9)."
+ },
+ {
+  "line": 274,
+  "tok": "256",
+  "ctx": "Each file's bytes and sha256 are pinned in `evidence/MANIFEST.json`. The non-author review follows"
+ },
+ {
+  "line": 275,
+  "tok": "7",
+  "ctx": "this page's commit (protocol item 7)."
+ }
+]

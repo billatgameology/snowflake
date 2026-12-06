@@ -1,3 +1,3 @@
 fixture (one line holding one banned stem): 1 hit(s) reported
-whole-word scan for the two banned stems: 52 files (.md 1, .json 2, .txt 5, .err 8, .exit 8, .log 9, .meta 8, .jsonl 8, .mjs 2, .sh 1), 0 hits
+whole-word scan for the two banned stems: 72 files (.md 2, .json 4, .txt 5, .err 8, .exit 8, .log 18, .meta 8, .jsonl 8, .mjs 10, .sh 1), 0 hits
 stem scan exit 0

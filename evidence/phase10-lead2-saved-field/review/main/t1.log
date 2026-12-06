@@ -1,0 +1,53 @@
+snapshot: table="boundary-e19.json" blind="boundary-e19.json" rel=0
+completedCycles: table=412 blind=412 rel=0
+rows.snapshot completedCycles: table=412 blind=412 rel=0
+entry cycle: table=412 blind=412 rel=0
+entry time: table=7.08673640290484 blind=7.08673640290484 rel=0
+snapshot time (rows): table=7.08673640290484 blind=7.08673640290484 rel=0
+elapsed: table=0 blind=0 rel=0
+T: table=9 blind=9 rel=0
+K: table=7 blind=7 rel=0
+gap: table=2 blind=2 rel=0
+P cells: table=42 blind=42 rel=0
+P cells count field: table=42 blind=42 rel=0
+P open: table=18 blind=18 rel=0
+P ruleZero: table=24 blind=24 rel=0
+P inhibited: table=24 blind=24 rel=0
+P emptyMask: table=0 blind=0 rel=0
+P Q: table=0.002026791600668343 blind=0.002026791600668343 rel=0
+P S: table=0.007330554420442053 blind=0.007330554420442053 rel=0
+P A: table=0.2764854449503046 blind=0.2764854449503046 rel=0
+P byCounts: table="[[\"1,0\",24],[\"2,0\",6],[\"3,0\",12]]" blind="[[\"1,0\",24],[\"2,0\",6],[\"3,0\",12]]" rel=0
+P qShares rough: table=0.680290764455708 blind=0.680290764455708 rel=0
+P qShares prism: table=0.31970923554429204 blind=0.31970923554429204 rel=0
+P radii: table="[[\"r10-class10\",12],[\"r10-open\",6],[\"r9-class10\",12],[\"r9-open\",12]]" blind="[[\"r10-class10\",12],[\"r10-open\",6],[\"r9-class10\",12],[\"r9-open\",12]]" rel=0
+L cells: table=18 blind=18 rel=0
+L cells count field: table=18 blind=18 rel=0
+L open: table=12 blind=12 rel=0
+L ruleZero: table=6 blind=6 rel=0
+L inhibited: table=6 blind=6 rel=0
+L emptyMask: table=0 blind=0 rel=0
+L Q: table=0.0020527574496304085 blind=0.0020527574496304085 rel=0
+L S: table=0.006998220308698487 blind=0.006998220308698487 rel=0
+L A: table=0.2933256398171574 blind=0.2933256398171574 rel=0
+L byCounts: table="[[\"1,0\",6],[\"3,0\",12]]" blind="[[\"1,0\",6],[\"3,0\",12]]" rel=0
+L qShares rough: table=1 blind=1 rel=0
+L qShares prism: table=0 blind=0 rel=0
+L radii: table="[[\"r8-class10\",6],[\"r8-open\",12]]" blind="[[\"r8-class10\",6],[\"r8-open\",12]]" rel=0
+D: table=-0.000025965848962065333 blind=-0.000025965848962065333 rel=0
+V: table=0.00009468383035891611 blind=0.00009468383035891611 rel=0
+W: table=-0.00012064967932098163 blind=-0.00012064967932098163 rel=0
+reading: table="open tip side not ahead" blind="open tip side not ahead" rel=0
+rule: table="v" blind="v" rel=0
+boundary-e5.json table n=0 tip=2 core=2 | blind n=0 tip=2 core=2 time eq
+boundary-e7.json table n=40 tip=3 core=2 | blind n=40 tip=3 core=2 time eq
+boundary-e9.json table n=83 tip=4 core=3 | blind n=83 tip=4 core=3 time eq
+boundary-e11.json table n=166 tip=5 core=4 | blind n=166 tip=5 core=4 time eq
+boundary-e13.json table n=210 tip=6 core=4 | blind n=210 tip=6 core=4 time eq
+boundary-e15.json table n=288 tip=7 core=5 | blind n=288 tip=7 core=5 time eq
+boundary-e17.json table n=330 tip=8 core=6 | blind n=330 tip=8 core=6 time eq
+boundary-e19.json table n=412 tip=9 core=7 | blind n=412 tip=9 core=7 time eq
+boundary-e21.json table n=456 tip=10 core=7 | blind n=456 tip=10 core=7 time eq
+boundary-e23.json table n=533 tip=11 core=8 | blind n=533 tip=11 core=8 time eq
+boundary-e25.json table n=577 tip=12 core=9 | blind n=577 tip=12 core=9 time eq
+boundary-e27.json table n=657 tip=13 core=9 | blind n=657 tip=13 core=9 time eq

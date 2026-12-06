@@ -1,0 +1,15 @@
+table.inputsReceiptSha256 == sha256(inputs.json): true
+table.json == out original: true
+inputs.json == out receipt: true
+coarse: archiveSha in owner manifest true, memberIndexSha in owner manifest true, members 64
+fine: archiveSha in owner manifest true, memberIndexSha in owner manifest true, members 128
+expected protocol digests: 8264fa65 true, b1306bb0 true, 7b62ee77 true, fd76641b true
+receipt members total 192; c1Inputs {"compared":48,"problems":[]}; problems 0; passed true
+extracted members matching receipt bytes+sha256 on disk: 192 ok, 0 bad
+rows 12, members per row: 16
+folder files 54, pinned and matching 54, problems [], pins for folder 54
+pins without a file: []
+manifest top keys: schema,movedFrom,movedTo,note,fileCount
+exit files 8: line2-verify-coarse.exit=0 line3-restore-coarse.exit=0 line4-verify-restored-coarse.exit=0 line5-verify-fine.exit=0 line6-restore-fine.exit=0 line7-verify-restored-fine.exit=0 line8-inputs.exit=0 line9-read.exit=0
+err sizes line2-verify-coarse.err:0 line3-restore-coarse.err:0 line4-verify-restored-coarse.err:0 line5-verify-fine.err:0 line6-restore-fine.err:0 line7-verify-restored-fine.err:0 line8-inputs.err:0 line9-read.err:0
+head-at-start e8de7e7172fd32b9b4648179a25ad980ed4ab5fc; tree-at-start bytes 0

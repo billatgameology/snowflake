@@ -3,7 +3,7 @@
 - **Phase:** Phase 10 — Continuing exploration toward multiple promising leads (decision 0062), with the scope added by decision 0063
 - **Status:** in progress
 - **Started:** 2026-11-29 (session 1 began the evening before the dated schedule, which still counts from Monday 2026-11-30)
-- **Last touched:** 2026-12-05 by Claude Opus 5.5 (local session 1)
+- **Last touched:** 2026-12-06 by Claude Opus 5.5 (local session 1)
 
 Decision [0063](../decisions/0063-adopt-phase10-instrument-and-measurement-program.md) carries the
 charter amendment this plan depends on. The maker accepted it on 2026-11-29 and the charter is at
@@ -4419,9 +4419,32 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   - *Logs.* Each line's command, output, exit and peak memory (a `NODE_OPTIONS` preload,
     `logs/peak-memory.mjs`) are in the evidence folder. Rule 7 lint is clean on the new `.md`,
     `.mjs` and `.sh` files. The whole-word scan reported its one-line fixture and found nothing in
-    the folder's 52 files.
+    the 52 files the folder held before the scan wrote its two logs.
   - *Next.* One non-author review that recomputes one prism-enabled stage snapshot, exact
     `npm.cmd test` at the evidence commit, then the portfolio review's amendment.
+- **2026-12-06, lead 2's non-author review (the agent's).** One workflow (`wf_ce46506f-d88`) ran
+  item 7's review on Claude Sonnet 5.5, without the shared conversation
+  ([review](../../evidence/phase10-lead2-saved-field/review.md)). Verdict: no blocker.
+  - *Blind step.* It read the protocol, the definitions the protocol cites and coarse
+    prism-only's staged files, and no read code or result. With its own code it recomputed e19,
+    the tip-9 stage snapshot: groups, rule-zero counts by kind, Q, S, A, D, V, W and the reading
+    "open tip side not ahead" all equal `table.json`'s exactly.
+  - *Review step.* Without the harness, it recomputed all 24 readings, G6's reading, F64 to F68's
+    marks and every row's checks and controls from `table.json`. It also checked the page's 73
+    table rows and 23 prose claims, and the digests, byte copies and pins.
+  - *Applied.* Two should-fix items and one note, all wording on the results page. Eleven is item
+    4's cap on calls, not the number of positions. At six of the eight calls every open cell is
+    rough, so W is zero to rounding and any positive D reads "vapor term dominates". Control C
+    failed on exactly the snapshots with a prism cell of positive `sigmaBoundary`. The read's
+    entry above now says which 52 files the first stem scan covered. The other notes need no
+    change (the review's Author's disposition).
+  - *The author's checks.* The blind step's structured output equals `table.json`'s e19 entry.
+    Its transcript shows it opened only the files it was allowed, and neither step wrote outside
+    its scratch folder. Rule 7 lint is clean on the folder's 13 `.md`, `.mjs` and `.sh` files.
+    The stem scan reported its fixture and found nothing in the folder's 72 files, its own two
+    logs as the first run left them. All 72 are pinned, and the manifest now holds 3,297 files.
+  - *Next.* Exact `npm.cmd test` at this commit (item 7, line 10), then the portfolio review's
+    amendment.
 
 ## Open questions
 

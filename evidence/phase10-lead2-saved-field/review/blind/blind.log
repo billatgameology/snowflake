@@ -1,0 +1,279 @@
+{
+ "entry": {
+  "n": 412,
+  "time": 7.08673640290484,
+  "tip": 9,
+  "core": 7,
+  "count": 573
+ },
+ "roster": [
+  {
+   "path": "boundary-e5.json",
+   "completedCycles": 0,
+   "tip": 2,
+   "core": 2,
+   "time": 0,
+   "stateTime": 0,
+   "count": 19
+  },
+  {
+   "path": "boundary-e7.json",
+   "completedCycles": 40,
+   "tip": 3,
+   "core": 2,
+   "time": 0.6568788187614741,
+   "stateTime": 0.6568788187614741,
+   "count": 31
+  },
+  {
+   "path": "boundary-e9.json",
+   "completedCycles": 83,
+   "tip": 4,
+   "core": 3,
+   "time": 1.2895688397045695,
+   "stateTime": 1.2895688397045695,
+   "count": 43
+  },
+  {
+   "path": "boundary-e11.json",
+   "completedCycles": 166,
+   "tip": 5,
+   "core": 4,
+   "time": 2.540152960653517,
+   "stateTime": 2.540152960653517,
+   "count": 73
+  },
+  {
+   "path": "boundary-e13.json",
+   "completedCycles": 210,
+   "tip": 6,
+   "core": 4,
+   "time": 3.2299458159933807,
+   "stateTime": 3.2299458159933807,
+   "count": 91
+  },
+  {
+   "path": "boundary-e15.json",
+   "completedCycles": 288,
+   "tip": 7,
+   "core": 5,
+   "time": 4.594844633144826,
+   "stateTime": 4.594844633144826,
+   "count": 279
+  },
+  {
+   "path": "boundary-e17.json",
+   "completedCycles": 330,
+   "tip": 8,
+   "core": 6,
+   "time": 5.447706987034821,
+   "stateTime": 5.447706987034821,
+   "count": 375
+  },
+  {
+   "path": "boundary-e19.json",
+   "completedCycles": 412,
+   "tip": 9,
+   "core": 7,
+   "time": 7.08673640290484,
+   "stateTime": 7.08673640290484,
+   "count": 573
+  },
+  {
+   "path": "boundary-e21.json",
+   "completedCycles": 456,
+   "tip": 10,
+   "core": 7,
+   "time": 7.962309936746468,
+   "stateTime": 7.962309936746468,
+   "count": 663
+  },
+  {
+   "path": "boundary-e23.json",
+   "completedCycles": 533,
+   "tip": 11,
+   "core": 8,
+   "time": 9.42001972471565,
+   "stateTime": 9.42001972471565,
+   "count": 813
+  },
+  {
+   "path": "boundary-e25.json",
+   "completedCycles": 577,
+   "tip": 12,
+   "core": 9,
+   "time": 10.335814193331753,
+   "stateTime": 10.335814193331753,
+   "count": 1127
+  },
+  {
+   "path": "boundary-e27.json",
+   "completedCycles": 657,
+   "tip": 13,
+   "core": 9,
+   "time": 11.995660081875359,
+   "stateTime": 11.995660081875359,
+   "count": 1547
+  }
+ ],
+ "stage": {
+  "path": "boundary-e19.json",
+  "triggerExtent": 19,
+  "actualExtent": 19,
+  "completedCycles": 412,
+  "simTimeSeconds": 7.08673640290484
+ },
+ "rosterStatesTipsFirstAt": {
+  "2": {
+   "n": 0,
+   "time": 0,
+   "core": 2
+  },
+  "3": {
+   "n": 40,
+   "time": 0.6568788187614741,
+   "core": 2
+  },
+  "4": {
+   "n": 83,
+   "time": 1.2895688397045695,
+   "core": 3
+  },
+  "5": {
+   "n": 166,
+   "time": 2.540152960653517,
+   "core": 4
+  },
+  "6": {
+   "n": 210,
+   "time": 3.2299458159933807,
+   "core": 4
+  },
+  "7": {
+   "n": 288,
+   "time": 4.594844633144826,
+   "core": 5
+  },
+  "8": {
+   "n": 330,
+   "time": 5.447706987034821,
+   "core": 6
+  },
+  "9": {
+   "n": 412,
+   "time": 7.08673640290484,
+   "core": 7
+  },
+  "10": {
+   "n": 456,
+   "time": 7.962309936746468,
+   "core": 7
+  },
+  "11": {
+   "n": 533,
+   "time": 9.42001972471565,
+   "core": 8
+  },
+  "12": {
+   "n": 577,
+   "time": 10.335814193331753,
+   "core": 9
+  },
+  "13": {
+   "n": 657,
+   "time": 11.995660081875359,
+   "core": 9
+  },
+  "14": {
+   "n": 701,
+   "time": 13.021584254370845,
+   "core": 10
+  }
+ },
+ "stageSnapshot": {
+  "path": "boundary-e19.json",
+  "completedCycles": 412,
+  "entryCycle": 412,
+  "entryTime": 7.08673640290484,
+  "elapsed": 0,
+  "snapTime": 7.08673640290484
+ },
+ "result": {
+  "T": 9,
+  "K": 7,
+  "gap": 2,
+  "planeCells": 60,
+  "mismatches": 0,
+  "other": {
+   "hi": 0,
+   "lo": 0
+  },
+  "P": {
+   "cells": 42,
+   "open": 18,
+   "ruleZeroInhibited": 24,
+   "ruleZeroEmptyMask": 0,
+   "bothInhibitedAndEmptyMask": 0,
+   "openNonPositiveSigmaOpp": 0,
+   "Q": 0.002026791600668343,
+   "S": 0.007330554420442053,
+   "A": 0.2764854449503046,
+   "byCounts": {
+    "3,0": 12,
+    "1,0": 24,
+    "2,0": 6
+   },
+   "qSharesByClass": {
+    "rough": 0.680290764455708,
+    "prism": 0.31970923554429204
+   },
+   "radii": {
+    "r9-open": 12,
+    "r9-class10": 12,
+    "r10-class10": 12,
+    "r10-open": 6
+   }
+  },
+  "L": {
+   "cells": 18,
+   "open": 12,
+   "ruleZeroInhibited": 6,
+   "ruleZeroEmptyMask": 0,
+   "bothInhibitedAndEmptyMask": 0,
+   "openNonPositiveSigmaOpp": 0,
+   "Q": 0.0020527574496304085,
+   "S": 0.006998220308698487,
+   "A": 0.2933256398171574,
+   "byCounts": {
+    "3,0": 12,
+    "1,0": 6
+   },
+   "qSharesByClass": {
+    "rough": 1
+   },
+   "radii": {
+    "r8-open": 12,
+    "r8-class10": 6
+   }
+  },
+  "D": -0.000025965848962065333,
+  "V": 0.00009468383035891611,
+  "W": -0.00012064967932098163,
+  "identityResidual": 1.8973538018496328e-19,
+  "reading": "open tip side not ahead"
+ },
+ "rosterTips": [
+  "boundary-e5.json n=0 tip=2 core=2",
+  "boundary-e7.json n=40 tip=3 core=2",
+  "boundary-e9.json n=83 tip=4 core=3",
+  "boundary-e11.json n=166 tip=5 core=4",
+  "boundary-e13.json n=210 tip=6 core=4",
+  "boundary-e15.json n=288 tip=7 core=5",
+  "boundary-e17.json n=330 tip=8 core=6",
+  "boundary-e19.json n=412 tip=9 core=7",
+  "boundary-e21.json n=456 tip=10 core=7",
+  "boundary-e23.json n=533 tip=11 core=8",
+  "boundary-e25.json n=577 tip=12 core=9",
+  "boundary-e27.json n=657 tip=13 core=9"
+ ]
+}

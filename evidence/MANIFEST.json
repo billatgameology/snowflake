@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 3279,
- "totalBytes": 365916229,
+ "fileCount": 3297,
+ "totalBytes": 366042749,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -12907,8 +12907,8 @@
    "sha256": "93768a1edade68215875815cedb410124337b6743f8cd208ce360b23bbc833bd"
   },
   "phase10-lead2-saved-field/README.md": {
-   "bytes": 20760,
-   "sha256": "14bace5c3b1a0967b980c870f65c084db310a7ab9d3c35493ac326e4e2b0cfc0"
+   "bytes": 23060,
+   "sha256": "586bec25b11f174520be77d363cda64e9c560665f9ffbb9c476310ae358267c9"
   },
   "phase10-lead2-saved-field/inputs.json": {
    "bytes": 60983,
@@ -13095,16 +13095,16 @@
    "sha256": "da5e9655e958b03da7e27aed8cb7fb83bf6719d640a8a5047edbb7d84540c44a"
   },
   "phase10-lead2-saved-field/logs/rule7.log": {
-   "bytes": 373,
-   "sha256": "63064a699bdade44f4a5e79ec6d8328cb36584f93f089892552060d7f6ea88f5"
+   "bytes": 1216,
+   "sha256": "a3fcf44e741e09412e8d673b1fa4b88caed8943b63bd3f4719a1a90688e4c6a0"
   },
   "phase10-lead2-saved-field/logs/run-registered.sh": {
    "bytes": 4716,
    "sha256": "d83a0ef7eef81bc886f595c65a20ebe21921b0862d72570ac40dab6f5a28da01"
   },
   "phase10-lead2-saved-field/logs/stem-scan.log": {
-   "bytes": 222,
-   "sha256": "47d94a67f28d0ed702ac8c99f57c0751eb743a385afd948aaaa2c5958442cbd8"
+   "bytes": 224,
+   "sha256": "efda16d4f75f4bf7bd4a602faaa9d2da3d7faf91e43b0baf515b6137265db0a8"
   },
   "phase10-lead2-saved-field/logs/stem-scan.mjs": {
    "bytes": 2565,
@@ -13121,6 +13121,78 @@
   "phase10-lead2-saved-field/table.json": {
    "bytes": 1152877,
    "sha256": "75f437603f8e008bd745ea73b003a6c44deb9e3e6378049dcd182bd9cfab84fe"
+  },
+  "phase10-lead2-saved-field/review/blind/blind-out.json": {
+   "bytes": 5221,
+   "sha256": "ba194299fb3bd36d30e9b9ce4484f8bdc79a1757a1de955e1d14dd26a55a7512"
+  },
+  "phase10-lead2-saved-field/review/blind/blind.log": {
+   "bytes": 5222,
+   "sha256": "a33287407b5a1ea72299b0bad1dbc6352a23364e1ffec268295fd3e4f5c97d41"
+  },
+  "phase10-lead2-saved-field/review/blind/blind.mjs": {
+   "bytes": 6852,
+   "sha256": "bf3f75a220b513213ed19d2e14f676a8484d7262133c12cd00b09603270bd076"
+  },
+  "phase10-lead2-saved-field/review/main/t1.log": {
+   "bytes": 3238,
+   "sha256": "42cdc896b6cd9012a216a2277667457b489504e17431aa63dbd1ce614b04d24c"
+  },
+  "phase10-lead2-saved-field/review/main/t1.mjs": {
+   "bytes": 4082,
+   "sha256": "632057a639510d25bd784b9c932f6ac07559c7a4ce22f247bce92740e645f78c"
+  },
+  "phase10-lead2-saved-field/review/main/t1b.mjs": {
+   "bytes": 4142,
+   "sha256": "fb21b12edc9f9ef951b5cf8320c3b3bcc0fd2253be4056878819b0339c2a1d76"
+  },
+  "phase10-lead2-saved-field/review/main/t2.log": {
+   "bytes": 7004,
+   "sha256": "66632f7f9a1299b2d4ce47dd2a5c1a2bc8981dea4c61dee530310619fd3b59f9"
+  },
+  "phase10-lead2-saved-field/review/main/t2.mjs": {
+   "bytes": 15495,
+   "sha256": "f571660caed16675c519ef0c08c75b11e9a553feff92f308dc763437cc0a2933"
+  },
+  "phase10-lead2-saved-field/review/main/t3-prose-tokens.json": {
+   "bytes": 28564,
+   "sha256": "5e3d625894183e0582da19bc2c7fe07af25fe6b0251417edc47911c65df84033"
+  },
+  "phase10-lead2-saved-field/review/main/t3.log": {
+   "bytes": 128,
+   "sha256": "232f338832d3ab1fbc03064e861c88eec61fc27c577cb80c25abd70fd08ba54e"
+  },
+  "phase10-lead2-saved-field/review/main/t3.mjs": {
+   "bytes": 6605,
+   "sha256": "d5a9fbdd2c8bd63fd6d9b4bc0e627087a0599f067355a90e6c0d27b5a7c3c206"
+  },
+  "phase10-lead2-saved-field/review/main/t3b.log": {
+   "bytes": 100,
+   "sha256": "b3b48fd86ac8020e85cf85a9bbcf98592ee6d2ce421dbe29bca9751f178249b5"
+  },
+  "phase10-lead2-saved-field/review/main/t3b.mjs": {
+   "bytes": 5808,
+   "sha256": "4e14c7907963aa4be6fa29d2a3eeadbb1bb7083ec6438db1415a1839e30de0a6"
+  },
+  "phase10-lead2-saved-field/review/main/t4.log": {
+   "bytes": 1261,
+   "sha256": "b7f3a58241a8c314c899624fa299e0654ba7598b192979b990a48e844decedf1"
+  },
+  "phase10-lead2-saved-field/review/main/t4.mjs": {
+   "bytes": 5031,
+   "sha256": "844fae3b3f01555212ea401eb6a01ab1a9f37eadc2ab69aa800ec82d62f7ce15"
+  },
+  "phase10-lead2-saved-field/review/main/t5.log": {
+   "bytes": 1951,
+   "sha256": "540a3a1264177328e8cef006f99801e4b04b33beb5b362e34d01b2b6ef3ae377"
+  },
+  "phase10-lead2-saved-field/review/main/t5.mjs": {
+   "bytes": 2102,
+   "sha256": "54441a179b9214727a82b87863c330a38e7819533bc99a5308b6a1f54258b352"
+  },
+  "phase10-lead2-saved-field/review.md": {
+   "bytes": 20569,
+   "sha256": "4dd3eddd344245e57cc31b7414843d562ef7badd66104d0e3a458c2f0070de28"
   }
  }
 }

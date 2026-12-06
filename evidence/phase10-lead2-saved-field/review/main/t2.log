@@ -1,0 +1,62 @@
+== Stage positions (24)
+stage readings matching recorded: 24 of 24
+distinct (row,tip) stages: 24
+== Stage snapshot choice: first snapshot whose tip == stage tip
+== G6
+prism-enabled positions 12, calls 8
+mine G6: row- or stage-dependent; labels: vapor term dominates | open tip side not ahead
+g6.callsOutOfEleven=8 of 11 prismEnabledPositions=12 notRead=[]
+prism-enabled 'not available': gd21-hil-c1-h3-prism-only@16, gd21-hil-c1-h3-prism-only@18, gd21-hil-c1-h3-both@16, gd21-hil-c1-h3-both@18
+controls 12: {"no lagging ring":11,"not available":1}
+3V/D t14p4-f0p1-cfl0p025-prism-only tip 8 = 3.00000  |W|/V 1.602e-15 A rel diff 1.89e-16 facets P {"basal":0,"prism":0,"inhibited":24,"rough":12} L {"basal":0,"prism":0,"inhibited":6,"rough":12}
+3V/D t14p4-f0p1-cfl0p025-prism-only tip 9 = -10.93943  |W|/V 1.274e+0 A rel diff 5.74e-2 facets P {"basal":0,"prism":6,"inhibited":24,"rough":12} L {"basal":0,"prism":0,"inhibited":6,"rough":12}
+3V/D -step-t14p4-f0p1-cfl0p025-both tip 8 = 3.00000  |W|/V 0.000e+0 A rel diff 0.00e+0 facets P {"basal":0,"prism":0,"inhibited":24,"rough":12} L {"basal":0,"prism":0,"inhibited":6,"rough":12}
+3V/D -step-t14p4-f0p1-cfl0p025-both tip 9 = -11.07838  |W|/V 1.271e+0 A rel diff 5.76e-2 facets P {"basal":0,"prism":6,"inhibited":24,"rough":12} L {"basal":0,"prism":0,"inhibited":6,"rough":12}
+3V/D gd21-hil-c1-h1-prism-only tip 16 = 3.00000  |W|/V 0.000e+0 A rel diff 0.00e+0 facets P {"basal":0,"prism":0,"inhibited":24,"rough":12} L {"basal":0,"prism":0,"inhibited":30,"rough":36}
+3V/D gd21-hil-c1-h1-prism-only tip 18 = 3.00000  |W|/V 4.615e-15 A rel diff 3.67e-16 facets P {"basal":0,"prism":0,"inhibited":24,"rough":12} L {"basal":0,"prism":0,"inhibited":36,"rough":42}
+3V/D gd21-hil-c1-h1-both tip 16 = 3.00000  |W|/V 7.385e-15 A rel diff 4.90e-16 facets P {"basal":0,"prism":0,"inhibited":24,"rough":12} L {"basal":0,"prism":0,"inhibited":30,"rough":36}
+3V/D gd21-hil-c1-h1-both tip 18 = 3.00000  |W|/V 3.498e-15 A rel diff 3.67e-16 facets P {"basal":0,"prism":0,"inhibited":24,"rough":12} L {"basal":0,"prism":0,"inhibited":36,"rough":42}
+== Forecasts
+F64 mine hit 4/4 | rec hit 4/4
+F65 mine hit 4/4 | rec hit 4/4
+F66 mine hit 4/4 | rec hit 4/4
+F67 mine hit 2/2 | rec hit 2/2
+F68 mine hit 1/1 | rec hit 1/1
+F64-66 inputs prism-only tip 16: S_P 0.007832146119389163 S_L 0.007332200671584523 rzP 0.6666666666666666 rzL 0.45454545454545453 vapor term dominates
+F64-66 inputs prism-only tip 18: S_P 0.007181844834183927 S_L 0.006632370300179953 rzP 0.6666666666666666 rzL 0.46153846153846156 vapor term dominates
+F64-66 inputs c1-h1-both tip 16: S_P 0.007800359133677108 S_L 0.007299873909666487 rzP 0.6666666666666666 rzL 0.45454545454545453 vapor term dominates
+F64-66 inputs c1-h1-both tip 18: S_P 0.007000787615813035 S_L 0.0063025774381921355 rzP 0.6666666666666666 rzL 0.46153846153846156 vapor term dominates
+S_P range 0.007000787615813035 to 0.007832146119389163; S_L range 0.0063025774381921355 to 0.007332200671584523
+== Checks and controls
+p4-f0p1-cfl0p025-neither n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 0 C pass 0 prismPos 12 maxLaw 6.84175e-15 c5 true D failed(72) notRead 0 rowC not applicable
+f0p1-cfl0p025-basal-only n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 0 C pass 0 prismPos 12 maxLaw 6.23807e-15 c5 true D failed(77) notRead 0 rowC not applicable
+f0p1-cfl0p025-prism-only n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 7 C pass 5 prismPos 7 maxLaw 2.12608e-14 c5 true D failed(68) notRead 0 rowC failed
+FAIL control C oct11-hil-cold-step-t14p4-f0p1-cfl0p025-prism-only
+t14p4-f0p1-cfl0p025-both n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 7 C pass 5 prismPos 7 maxLaw 2.03171e-14 c5 true D failed(68) notRead 0 rowC failed
+FAIL control C oct11-hil-cold-step-t14p4-f0p1-cfl0p025-both
+gd21-hil-c1-h1-neither   n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 0 C pass 0 prismPos 12 maxLaw 5.31519e-15 c5 true D failed(15) notRead 0 rowC not applicable
+d21-hil-c1-h1-basal-only n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 0 C pass 0 prismPos 12 maxLaw 5.25968e-15 c5 true D failed(15) notRead 0 rowC not applicable
+d21-hil-c1-h1-prism-only n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 5 C pass 7 prismPos 5 maxLaw 9.54792e-15 c5 true D failed(23) notRead 0 rowC failed
+FAIL control C gd21-hil-c1-h1-prism-only
+gd21-hil-c1-h1-both      n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 5 C pass 7 prismPos 5 maxLaw 1.09912e-14 c5 true D failed(23) notRead 0 rowC failed
+FAIL control C gd21-hil-c1-h1-both
+gd21-hil-c1-h3-neither   n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 0 C pass 0 prismPos 12 maxLaw 5.09315e-15 c5 true D failed(8) notRead 0 rowC not applicable
+d21-hil-c1-h3-basal-only n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 0 C pass 0 prismPos 12 maxLaw 5.45397e-15 c5 true D failed(11) notRead 0 rowC not applicable
+d21-hil-c1-h3-prism-only n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 8 C pass 4 prismPos 8 maxLaw 1.05471e-14 c5 true D failed(14) notRead 0 rowC failed
+FAIL control C gd21-hil-c1-h3-prism-only
+gd21-hil-c1-h3-both      n=12 c2/3/4 12/12/12 A fail 11 na 1 B fail 12 C fail 8 C pass 4 prismPos 8 maxLaw 9.76996e-15 c5 true D failed(14) notRead 0 rowC failed
+FAIL control C gd21-hil-c1-h3-both
+all rows pass checks 2-5 and no notRead: true
+total snapshots 144
+max law difference over all: 2.12608e-14
+emptyMask total in P/L over 144: 0; nonpos open: 0; beyond nonzero snapshots 0; inside nonzero 0
+beyond/inside example {"cells":0,"open":0,"ruleZero":0} 0
+at the eight calls: holeFillEligible 0, attaches 0
+5-prism-only tip 8: open 24 nonRough 0 alphaHK set 1 rz non-[10] 0 P-open distinct sigmaOpp 1 r=T+1 cells 12 all [10] true tip ring cells 24 tip ring open 12 nZ>0 any false
+5-prism-only tip 9: open 30 nonRough 6 alphaHK set 1|0.6062495519715833 rz non-[10] 0 P-open distinct sigmaOpp 2 r=T+1 cells 18 all [10] false tip ring cells 24 tip ring open 12 nZ>0 any false
+fl0p025-both tip 8: open 24 nonRough 0 alphaHK set 1 rz non-[10] 0 P-open distinct sigmaOpp 1 r=T+1 cells 12 all [10] true tip ring cells 24 tip ring open 12 nZ>0 any false
+fl0p025-both tip 9: open 30 nonRough 6 alphaHK set 1|0.6055848695779606 rz non-[10] 0 P-open distinct sigmaOpp 2 r=T+1 cells 18 all [10] false tip ring cells 24 tip ring open 12 nZ>0 any false
+1-prism-only tip 16: open 48 nonRough 0 alphaHK set 1 rz non-[10] 0 P-open distinct sigmaOpp 1 r=T+1 cells 12 all [10] true tip ring cells 24 tip ring open 12 nZ>0 any false
+1-prism-only tip 18: open 54 nonRough 0 alphaHK set 1 rz non-[10] 0 P-open distinct sigmaOpp 1 r=T+1 cells 12 all [10] true tip ring cells 24 tip ring open 12 nZ>0 any false
+l-c1-h1-both tip 16: open 48 nonRough 0 alphaHK set 1 rz non-[10] 0 P-open distinct sigmaOpp 1 r=T+1 cells 12 all [10] true tip ring cells 24 tip ring open 12 nZ>0 any false
+l-c1-h1-both tip 18: open 54 nonRough 0 alphaHK set 1 rz non-[10] 0 P-open distinct sigmaOpp 1 r=T+1 cells 12 all [10] true tip ring cells 24 tip ring open 12 nZ>0 any false

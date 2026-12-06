@@ -35,6 +35,10 @@ W = ½(A_P − A_L)(S_P + S_L).
 **Row- or stage-dependent.** There are 8 calls of at most 11, all at entry states, 0 s after the
 stage entry. No snapshot or row reads "not read".
 
+At six of the eight calls every open cell on both sides is rough, so W is zero to rounding. There
+any positive D reads "vapor term dominates" (3V = 3D ≥ 2D): the label says only that the tip
+side's open cells saw more vapor than the lag's (see "What the calls are made of").
+
 | Row | Stage | Snapshot | After entry (s) | Call | P rule-zero (share) | L rule-zero (share) |
 |---|---|---|---|---|---|---|
 | coarse prism-only | tip 8 (2.80 µm) | e17 | 0 | vapor term dominates | 24 (0.667) | 6 (0.333) |
@@ -48,7 +52,9 @@ stage entry. No snapshot or row reads "not read".
 
 The other four prism-enabled positions read "not available". h3-prism-only and h3-both have no
 snapshot at tip 16 or tip 18: their e33, e37 and e41 sit at tips 15, 17 and 19. So all eight
-calls come from thickness-1 rows. Beside the reading are the twelve control readings: eleven read
+calls come from thickness-1 rows. Eleven is the protocol's cap on calls (item 4), not the number
+of positions: of the twelve prism-enabled positions, h3-prism-only's at tip 16 was known before
+the read to have no snapshot. Beside the reading are the twelve control readings: eleven read
 "no lagging ring", and h3-basal-only reads "not available" at tip 18, which it reaches after its
 last snapshot.
 
@@ -203,7 +209,9 @@ Every check passed wherever it ran, and every control failed where the protocol 
 | h3-both | 12 / 12 / 12 | 9.76996e-15 | failed (on 11; 1 at n = 0) | failed (on 12) | failed (on 8) | passed | failed, 14 differences (reported) |
 
 Each row's first snapshot is its seed state, which has no event n − 1, so control A does not apply
-there.
+there. Control C failed on exactly the snapshots that hold a prism cell of positive
+`sigmaBoundary` (`prismPositive`): 7 of 12 in each coarse row, 5 in each h1 row and 8 in each h3
+row. The protocol asks for at least one failure in each prism-enabled row.
 
 Control D is a check-5 rerun with one row at a time on plane k + 1. It also failed on the four
 thickness-3 rows, where the protocol only reports its outcome. On plane k + 1:
@@ -262,6 +270,27 @@ The restored collections stay in `out/restores/` and the extracted members in
 - **No physical claim.** The read does not show why tips lead in this implementation or in
   nature, and makes no physical, mechanism or validation claim.
 
+## Review
+
+One non-author review (protocol item 7), [`review.md`](review.md), by Claude Sonnet 5.5, which
+shares no conversation with the author (Claude Opus 5.5: the main session and its build agents).
+A separate blind step on the same model recomputed coarse prism-only's tip-9 stage snapshot, e19,
+from the staged inputs with its own code. It read the protocol and the definitions it cites, but
+no read code or result ([`review/blind/`](review/blind/)). **Verdict: no blocker.** With its
+scripts and logs in [`review/main/`](review/main/), the review re-executed:
+- the blind comparison against `table.json`: every compared value is equal, among them the
+  groups, rule-zero counts by kind, Q, S, A, D, V, W and the reading;
+- all 24 readings, G6's reading, F64 to F68's marks and every row's checks and controls, from
+  `table.json` without the harness;
+- the committed page's 73 table rows and 23 prose claims, against `table.json`, `inputs.json`
+  and `logs/`;
+- the digests, the byte copies, the 192 staged members and the manifest pins.
+
+It did not re-execute lines 2 to 7, nor checks 1 to 5 and controls A to D from the raw snapshots
+(it read their recorded outcomes). Nor did it re-execute the cell law, the harness's test or the
+exact suite. Its two should-fix items, both wording, are applied on this page, and so is its
+note on control C. The author's disposition closes `review.md`.
+
 ## Files
 
 | File | What it is |
@@ -270,6 +299,7 @@ The restored collections stay in `out/restores/` and the extracted members in
 | `table.json` | Byte copy of `out/phase10-lead2-saved-field/table.json` (1,152,877 bytes, sha256 `75f43760…`) |
 | `inputs.json` | Byte copy of `out/phase10-lead2-saved-field/inputs/receipt.json`: collections, archive and index digests, each member's path, bytes and sha256 (sha256 `04dc7135…`, which `table.json` records) |
 | `logs/` | Lines 2 to 9 (`.meta`, `.log`, `.err`, `.exit`, `.peak.jsonl`), `host.txt`, `orchestrator.log`, the head and tree at start and end, `run-registered.sh`, `peak-memory.mjs`, and the Rule 7 checks (`rule7.log`; `stem-scan.mjs` and `stem-scan.log`) |
+| `review.md` | The non-author review, with the author's disposition |
+| `review/` | The review's scripts and logs: `blind/` (`blind.mjs`, its log and its output) and `main/` (`t1.mjs` to `t5.mjs` and `t1b.mjs`, their logs, and `t3-prose-tokens.json`) |
 
-Each file's bytes and sha256 are pinned in `evidence/MANIFEST.json`. The non-author review follows
-this page's commit (protocol item 7).
+Each file's bytes and sha256 are pinned in `evidence/MANIFEST.json`.
