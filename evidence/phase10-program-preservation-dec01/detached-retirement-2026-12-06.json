@@ -1,0 +1,114 @@
+{
+  "schema": "phase10-detached-worktree-retirement-v1",
+  "recordedBy": "Claude Opus 5.5, the Phase 10 program session",
+  "authority": "The maker's standing direction of 2026-12-06, \"don't ask me anymore, proceed until i tell you to stop\", applied to the program plan's open question on this worktree, whose recorded recommendation was to remove it now. It was carried out by moving its output, not deleting it, so no retained output file was deleted and no Rule 15 prune decision was used.",
+  "worktree": {
+    "path": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-detached-runs",
+    "head": "3759550246868e8e6b67b4929b201b51799e9226",
+    "detachedHead": true,
+    "headIsAncestorOf": {
+      "branch": "claude/phase10-two-month-kickoff-2a4432",
+      "commit": "93a17920786f8173d9dbb1c8f3e5723918162fc1"
+    },
+    "trackedChangesAndUntrackedFiles": 0,
+    "ignoredEntries": [
+      "app/dist/",
+      "node_modules/",
+      "out/"
+    ]
+  },
+  "processCheck": "A read-only scan of every readable process's command line, executable and working directory (276 processes) found none in this worktree other than the scanning shell, whose command text named it.",
+  "output": {
+    "root": "out/",
+    "fileCount": 1228,
+    "totalBytes": 1516625744,
+    "treeSha256": "48168bae6a5fc26833a50d5778a562fe1d707b6d4ad61f067510a5e3cb0a652d",
+    "folders": {
+      "phase10-axisymmetric-v4/": {
+        "files": 190,
+        "bytes": 266500658
+      },
+      "phase10-oracle-modes/": {
+        "files": 1038,
+        "bytes": 1250125086
+      },
+      "phase10-c0v-s6-worker-progress-tests/": {
+        "files": 0,
+        "bytes": 0
+      }
+    }
+  },
+  "copiesInTheTaskWorktree": [
+    {
+      "selection": "phase10-oracle-modes/ except inputs/",
+      "files": 1019,
+      "bytes": 1188116660,
+      "copyAt": "out/nas-save-phase10-oracle-modes-runs-2026-12-01/payload/",
+      "everyFileByteIdentical": true,
+      "collection": "phase10-oracle-modes-runs@2026-12-01"
+    },
+    {
+      "selection": "phase10-axisymmetric-v4/",
+      "files": 190,
+      "bytes": 266500658,
+      "copyAt": "out/nas-save-phase10-axisymmetric-runs-2026-12-01/payload/v4/",
+      "everyFileByteIdentical": true,
+      "collection": "phase10-axisymmetric-runs@2026-12-01"
+    },
+    {
+      "selection": "phase10-oracle-modes/inputs/",
+      "files": 19,
+      "bytes": 62008426,
+      "copyAt": "out/phase10-oracle-modes/inputs/",
+      "everyFileByteIdentical": true,
+      "note": "Declared scratch: extracted members of hil-front-forecast@2026-11-26 and hil-exploration@2026-11-18."
+    }
+  ],
+  "move": {
+    "from": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-detached-runs/out",
+    "to": "C:/Users/biao3/Documents/GitHub/snowflake/out/phase10-retired-2026-12-06/phase10-detached-runs/out",
+    "method": "One directory rename on the same volume (Git Bash mv), between two UTC clock reads.",
+    "startedUtc": "2026-12-07T01:33:46Z",
+    "finishedUtc": "2026-12-07T01:33:46Z",
+    "after": {
+      "fileCount": 1228,
+      "totalBytes": 1516625744,
+      "treeSha256": "48168bae6a5fc26833a50d5778a562fe1d707b6d4ad61f067510a5e3cb0a652d"
+    },
+    "everyFileEqualAfter": true,
+    "inventory": "scripts/nas-asset-lib.ts inventoryStableTree, before and after the move",
+    "inventoryCopies": {
+      "relocation-before.json": "49679ab0eb3aa540d583f1d833ff763f5372871962a52dd98d3d5f6ac95621e5",
+      "relocation-after.json": "92adddde304a7d9c1485e2016a462751d9cf0900681475bd4ba932749cde9161",
+      "note": "Kept beside the moved tree, in the primary checkout's ignored out/phase10-retired-2026-12-06/phase10-detached-runs/."
+    }
+  },
+  "removal": {
+    "command": "git worktree remove C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-detached-runs (no --force)",
+    "exit": 0,
+    "deletedWithTheCheckout": {
+      "trackedFilesAt": "3759550246868e8e6b67b4929b201b51799e9226",
+      "app/dist/": {
+        "files": 181,
+        "bytes": 15952393,
+        "kind": "rebuildable app build"
+      },
+      "node_modules/": {
+        "files": 4509,
+        "bytes": 116199545,
+        "kind": "rebuildable dependencies"
+      }
+    },
+    "leftovers": "Six npm workspace junctions under node_modules/@vcc/ (app, core, runner, solver-axi, solver-cpu, solver-gpu) that pointed into the removed checkout. Each was confirmed a junction whose target no longer existed and removed as a link entry by a non-recursive directory delete, followed by the two empty folders and the empty worktree folder.",
+    "worktreesAfter": [
+      "C:/Users/biao3/Documents/GitHub/snowflake (main, 09c843e)",
+      "C:/Users/biao3/.codex/worktrees/hil-adventures-nov12/snowflake",
+      "C:/Users/biao3/.codex/worktrees/hil-growth-dynamics-oct21/snowflake",
+      "C:/Users/biao3/.codex/worktrees/hil-oct31-resume-record/snowflake",
+      "C:/Users/biao3/.codex/worktrees/hil-onset-followup-nov13/snowflake",
+      "C:/Users/biao3/.codex/worktrees/hil-supply-onset-nov13/snowflake",
+      "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432 (this program's branch)"
+    ]
+  },
+  "notDone": "No output file was deleted and nothing was pruned. The moved originals, the task worktree's staging copies and the NAS collections remain; pruning any of them is a separate decision under Rule 15."
+}

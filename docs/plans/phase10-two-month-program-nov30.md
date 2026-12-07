@@ -5112,6 +5112,34 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   detached worktree (the maker's decision) and this one, none touched. The agent reads the
   maker's words as covering later backup pushes of this branch, not integration into main, which
   still waits for the maker.
+- **2026-12-06, the maker's standing direction (the maker's).** After the push the maker wrote
+  "why am i required to keep giving input? you're on bypass permission and should just keep going
+  without my input?" and then "don't ask me anymore, proceed until i tell you to stop". From then
+  on the agent puts no questions to the maker. Where this plan left the maker a choice that the
+  agent may make, the agent's recorded recommendation applies (Open questions): WP8 stays closed;
+  January gets no transport candidate, so G5's reading and `slope`'s stand; V4's forecast counting
+  and V5's "matched cross-check" stand; and the detached worktree is retired now (next entry).
+  Three things stay with the maker, recorded rather than asked: G6, the charter decision on
+  2027-01-29; sending either outside draft, because the kickoff brief says "Send nothing outside
+  the project. Draft only."; and any Rule 15 prune of retained output. Integration into main no
+  longer waits for a question. It is the last step of the task worktree's closeout
+  ([preservation plan](phase10-program-preservation-dec01.md), closeout section), after Rule 16's
+  reconcile steps.
+- **2026-12-06, the detached worktree retired without a prune (the agent's).** The
+  recommendation in Open questions applied under the standing direction, carried out by moving
+  the output, not deleting it. The worktree's `out/` held 1,228 files and 1,516,625,744 bytes: A's
+  source (1,019 files), B's `v4/` (190) and `phase10-oracle-modes/inputs/` (19, declared scratch).
+  Every one has a byte-identical copy in this worktree, in the two collections' `out/nas-save-*`
+  staging and in `out/phase10-oracle-modes/inputs/`. A process scan found nothing running there.
+  The tree was then moved by one rename, on 2026-12-07 at 01:33:46Z, to the primary checkout's
+  `out/phase10-retired-2026-12-06/phase10-detached-runs/out/`. The repository's
+  `inventoryStableTree` found every file equal after the move (tree SHA-256 `48168bae…` both
+  times). `git worktree remove` without `--force` then removed the clean checkout at `3759550`,
+  an ancestor of this branch, with its rebuildable `app/dist/` and `node_modules/`. The six
+  dangling npm workspace junctions it left were removed as links
+  ([receipt](../../evidence/phase10-program-preservation-dec01/detached-retirement-2026-12-06.json)).
+  Nothing was pruned: the moved originals, the staging and the NAS collections remain. The worktree
+  list now holds the primary checkout, the five Codex worktrees and this one.
 
 ## Open questions
 
@@ -5123,7 +5151,10 @@ For the maker:
   remains to check before sending: the Eq. 3.35 note (2026-12-05,
   [draft](../drafts/eq-3-35-erratum-note.md)) and the levitation note (2026-12-06,
   [draft](../drafts/levitation-comparison-note.md)), which reports G1's comparison and asks the
-  measuring group about the supersaturations, the particles' shape and prior work.
+  measuring group about the supersaturations, the particles' shape and prior work. Still yours
+  after the standing direction of 2026-12-06 (Plan changes): the kickoff brief keeps the agent
+  from sending anything outside the project, so both stay unsent until you send them or say who
+  does.
 - G2 (reported 2026-11-30): accept the oracle's growth bias and carry it on every 3D result, or
   open a decision record for a surface closure that credits the crystal with the vapor its field
   removes? The results page has the numbers and the mechanism. Answered 2026-11-30 with "Draft
@@ -5204,14 +5235,19 @@ For the maker:
 - WP8 (G3, 2026-12-01): the ratio, 6.464, lies from 3 to 10 and G2 has not passed, so WP8 stays
   closed unless you open it. The agent recommends leaving it closed: January's one question runs
   in `solver-axi`, and WP8's warm pair needs decision 0059's width option, which the balance
-  policy refuses.
+  policy refuses. Settled 2026-12-06 by the standing direction (Plan changes): closed, as
+  recommended.
 - The detached worktree `.claude/worktrees/phase10-detached-runs` (2026-12-01): its useful output,
   WP3's runs and V4's rows, is on the NAS (restored twice and verified) and staged byte for byte
   in this worktree's `out/nas-save-*`. Removing it deletes its original copies, a local prune that
   Rule 15 makes your decision; the rest of it is a clean checkout at `3759550`, rebuildable
   `node_modules/` and declared-scratch inputs. Remove it now, or keep it until the program's final
   closeout? The agent recommends removing it now, after an exact-target check that every file it
-  deletes has a byte-identical copy in the staging; nothing else depends on it.
+  deletes has a byte-identical copy in the staging; nothing else depends on it. Settled 2026-12-06
+  by the standing direction: retired that day without a prune. Its output was moved, not deleted,
+  to the primary checkout's `out/phase10-retired-2026-12-06/phase10-detached-runs/out/`, and the
+  clean checkout was removed (Plan changes,
+  [receipt](../../evidence/phase10-program-preservation-dec01/detached-retirement-2026-12-06.json)).
 - The 2016 levitation paper (Harrison et al., J. Atmos. Sci. 73, 2743-2758, DOI
   10.1175/JAS-D-15-0234.1), 2026-12-01: it is the missing source for the owed correction of
   `research/pokrifka-2020.md` and `research/harrison-2016.md`, which call the 2020 table corrected
@@ -5240,7 +5276,9 @@ For the maker:
   registered changes; if you hold that no January code should have preceded your answer, G5's
   reading is withdrawn until you give it. Also yours to overrule: the protocol reads `slope`'s
   step factor as a lattice rule within decision 0063 item 3, not new attachment kinetics; read
-  the other way, `slope`'s reading is withdrawn pending an amendment.
+  the other way, `slope`'s reading is withdrawn pending an amendment. Settled 2026-12-06 by the
+  standing direction: no transport candidate, and the protocol's reading of `slope`'s step factor
+  holds, so G5's reading and `slope`'s stand.
 - After G5 (2026-12-01): no registered rule converges. Both January rules and `top-terrace` keep
   kink and concave cells at coefficient one, while `uniform-facet`, which gives every boundary
   cell core's basal law, converges at 8 s only. Register a follow-up question for G6, a rule that
@@ -5256,7 +5294,8 @@ For the maker:
 - Readings you may overrule, each with the numbers an overrule would read on its results page:
   V4's forecast counting (growth solves only; F39, F40, F44 and F45), and V5's "matched
   cross-check" for case C only, with its marked case, compactness bound and denominator. None
-  changes G4's consequence for January.
+  changes G4's consequence for January. Settled 2026-12-06 by the standing direction: neither is
+  overruled.
 - Lead 2's saved-field read (2026-12-05): the
   [portfolio review](../reviews/phase10-portfolio-review-g6.md) names it as the cold core/tip
   lead's next discriminating experiment, which the C1 findings call "the next low-cost analysis":
@@ -5275,7 +5314,8 @@ For the maker:
   read now, recommends counting leads 2 to 4 and closing. Until 2026-12-06 it recommended leads 1
   to 4; WP0's fine endpoints then missed block C's prediction, and lead 1 narrows to
   "representation/seed" as registered. Counting lead 1 narrowed is one of the review's
-  alternatives.
+  alternatives. It stays yours under the standing direction (Plan changes); nothing in this plan
+  decides it.
 
 For the next session:
 

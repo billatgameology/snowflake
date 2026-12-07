@@ -48,6 +48,12 @@ recomputation matched among the 181 fields it compared; it did not recompute eve
 value (waist, open layers, new intervals, axis cells, profile). The amendment itself had the
 author's pass only.
 
+**Updated 2026-12-06** after the maker's standing direction, "don't ask me anymore, proceed until
+i tell you to stop" (program plan, Plan changes). Only the "Waiting for the maker" entry changed:
+the items for which the agent's recommendation was on record are settled by it, and G6 and the
+outside drafts stay with the maker. No lead changed, and this update also had the author's pass
+only.
+
 ## The criterion
 
 From the [charter](../../project%20charter.md), Phase 10, line 441, verbatim:
@@ -553,10 +559,15 @@ Each lead's unresolved checks are listed under it; these are the other negatives
   width option, which v7 refuses. January's transport candidate and the `slope` reading (lines
   4261-4274): an overrule could withdraw G5's reading or `slope`'s. Readings to overrule (lines
   4287-4290): "None changes G4's consequence for January." The detached worktree (lines
-  4244-4250): a local prune. None of these three changes a lead. The 2016 levitation paper (lines
+  4244-4250): a local prune. None of these three changes a lead. On 2026-12-06 the maker wrote
+  "don't ask me anymore, proceed until i tell you to stop", and the agent's recommendations now
+  apply to all four: WP8 stays closed, January gets no transport candidate, neither reading is
+  overruled, and the detached worktree was retired that day without a prune, its output moved
+  rather than deleted (program plan, Plan changes). The 2016 levitation paper (lines
   4251-4260) no longer waits: the agent read it on 2026-12-06 from the Internet Archive's copy of
-  the publisher's PDF, and lead 8 carries the correction it supports. Whether either outside draft
-  is sent, and by whom (lines 4178-4180).
+  the publisher's PDF, and lead 8 carries the correction it supports. Still the maker's: G6 itself,
+  and whether either outside draft is sent, and by whom (lines 4178-4180); the agent sends nothing
+  outside the project.
 - **The two outside drafts** (WP7, lines 2898-2902). The Eq. 3.35 note is drafted at
   [eq-3-35-erratum-note.md](../drafts/eq-3-35-erratum-note.md); nothing is sent. The levitation
   note, which waited for the source correction, is drafted at

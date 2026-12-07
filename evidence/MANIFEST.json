@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 3364,
- "totalBytes": 368087548,
+ "fileCount": 3365,
+ "totalBytes": 368092914,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -13461,6 +13461,10 @@
   "phase10-program-preservation-dec01/verification-2026-12-06.json": {
    "bytes": 1867,
    "sha256": "805fc646a40699af398113c9a30166d4b73544d9350a1466895d0e5d2a7d334d"
+  },
+  "phase10-program-preservation-dec01/detached-retirement-2026-12-06.json": {
+   "bytes": 5366,
+   "sha256": "c02d63e8fcd6039b7dc115e6350ca115e681faead6a38cc6cf48c41cc661b9c9"
   }
  }
 }

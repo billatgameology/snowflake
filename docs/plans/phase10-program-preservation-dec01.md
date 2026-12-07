@@ -11,8 +11,9 @@
   `npm.cmd test` passed there. E, the HIL central-filling campaign and WP0's readout of it,
   registered 2026-12-06 (`b8007fb`), then published, fresh-restored by the transaction and by the
   catalogue CLI and registered active the same day; its bindings are committed with WP0's results
-  (`f585030`), and exact `npm.cmd test` passed there. Done for A to E, except the detached
-  worktree's removal, which stays a separate prune decision (below).
+  (`f585030`), and exact `npm.cmd test` passed there. Done for A to E. The program session retired
+  the detached worktree on 2026-12-06 without a prune: its output was moved to the primary
+  checkout's `out/`, then the clean checkout was removed (below).
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -655,6 +656,13 @@ to D. The tracked receipt copies are byte-identical to the NAS receipts (equal S
   V4's runs: that is a local prune of external evidence and a separate reviewed exact-target decision
   (Rule 15), which this plan does not make. The catalogue's workstation domain then rests on this
   worktree's `out/nas-save-<asset-id>-2026-12-01/payload/` and restores, which stay.
+  *Done 2026-12-06 by the program session, without a prune*, under the maker's standing direction
+  ([program plan](phase10-two-month-program-nov30.md), Plan changes). Each of the 1,228 files in
+  its `out/` had a byte-identical copy in this worktree. The tree was moved by one rename to the
+  primary checkout's `out/phase10-retired-2026-12-06/phase10-detached-runs/out/` and verified
+  equal file by file. The clean checkout at `3759550` was then removed with `git worktree remove`
+  ([receipt](../../evidence/phase10-program-preservation-dec01/detached-retirement-2026-12-06.json)).
+  The moved originals stay; pruning them is still a separate decision.
 - The task worktree's full closeout is a later step: the development runs, the known-answer outputs
   (`out/phase10-known-answer*/`), `out/intake/`, `out/restores/` (exact copies of immutable
   collections), this plan's staging, and anything else its inventory finds then.
