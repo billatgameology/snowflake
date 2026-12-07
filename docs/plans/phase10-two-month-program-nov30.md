@@ -194,6 +194,8 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F77 | At least one K5 arm's largest ledger residual exceeds item 5's registered 1e-9 sites | 90% | K5 | **Hit**: 1.46e-8 and 4.87e-9 sites |
 | F78 | Block C's prediction is met: both fine thicknesses read "same direction" on all three faces ([WP0 closeout protocol](#wp0-closeout-protocol-fine-endpoint-table-registered-2026-12-06-before-any-fine-row-result-is-read), item 5). Written with the November 26 interim in view: the narrower width's advantage carried, but the central-fill face or a tie at depth 0 can still miss | 45% | WP0 | **Miss**: both thicknesses read "partial"; the local-fill face reads "none" (38 of 38 central sites attached at the switch in all four rows) and both depth faces "same" (0.3500000000000001 µm) ([results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md)) |
 | F79 | The coarse binary split (w6 survives at the 9.8 µm stop, w8 does not) is reproduced at neither fine thickness. Written with the interim in view, which says the split did not carry | 80% | WP0 | **Hit**: w6 keeps 8 of 8 original intervals and w8 4 of 6 at both thicknesses |
+| F80 | Block A's prediction is missed: width-4 rows with an unfilled center at the switch exist, and none reads "advancing" ([WP7 lead 1 protocol](#wp7-lead-1-protocol-central-filling-blocks-a-and-b-registered-2026-12-06-before-any-block-a-or-b-result-is-read), item 5). Written with the November 12 triage in view, which reports no opening advancing more than one coarse cell in these rows; the residual is a difference between its reader and the analyzer | 85% | WP7 | |
+| F81 | Block B reads "met": all 12 CFL pairs share their class. Written with the triage in view; its summary states no class, and the 2.25 to 2.75 s cutoffs straddle width 4's central filling, where one update's displacement can change whether an opening exists at the switch | 45% | WP7 | |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -3252,6 +3254,11 @@ and WP6's first use was 5d's needles. The step below is kept as registered.
       [review](../../evidence/phase10-lead2-saved-field/review.md) found no blocker (`6beb9c1`).
       Exact `npm.cmd test` passed at `6beb9c1`, and the portfolio review's lead 2 was amended
       the same day.
+- [ ] Lead 1's blocks A and B read, for G6 (the maker's standing direction, 2026-12-06). Check:
+      the [protocol](#wp7-lead-1-protocol-central-filling-blocks-a-and-b-registered-2026-12-06-before-any-block-a-or-b-result-is-read)
+      committed before any block A or B result is read; then the read, one results page and one
+      non-author recomputation by 2026-12-08, and the portfolio review's lead 1 amended the same
+      day. Registered 2026-12-06.
 
 #### WP7 lead 2 protocol: saved-field read (registered 2026-12-05, before any read code)
 
@@ -3376,6 +3383,103 @@ Line 1 runs during the build. Lines 2 to 9 run in order, one process at a time, 
 - Other leads, temperatures, fractions or time steps, the N64 and N96 crossings among them.
 - Reinterpreting C1's or October 18's conclusions ("Completed evidence is not reinterpreted", decision 0063 item 2); check 5 only reproduces their numbers.
 - Any physical, mechanism or validation claim.
+
+#### WP7 lead 1 protocol: central-filling blocks A and B (registered 2026-12-06, before any block A or B result is read)
+
+The portfolio review's Pending results say that blocks A and B of the [central-filling plan](hil-central-filling-nov11.md) "are unanalyzed; until they are, they could still bear on lead 1's timing and timestep checks". PROGRESS names their read as the next deliverable under the maker's standing direction (Plan changes, 2026-12-06). The governing text, verbatim. A's prediction (lines 67-72): "Primary prediction: some width4 preparation cutoffs before central filling will leave an opening that advances after enhancement ends, whereas later cutoffs allow the center to fill. This may fail: early termination can also prevent rim establishment, and nonmonotone responses are allowed. Width3 is the matched selection control. A width4 opening would strengthen the timing account; its absence despite an unfilled center would show central occupancy alone is insufficient. This still does not isolate geometry from partial fill/vapor/lag, which evolve together." A's comparisons (lines 74-79): "For each temperature A's 12-member cohort, compute the minimum terminal age across every member, sample at quarters of that common age, and preserve at-or-before plus adjacent-event alternatives. Also compare each cutoff's width3/4 pair on its own labeled shared window, post-switch added axial/lateral span, opening depth, waist, and occupancy count (not mass). Compare exact9.8um center span when attained, otherwise actual bracketing/overshoot. Never silently exclude an invalid member." B (lines 81-84): "B: per temperature/width six-member cohort of the three matching cutoffs at both CFLs; report the three pairwise comparisons separately. Prediction is qualitative agreement of establishment versus suppression; displacement by one update is measured with actual switch brackets, not called an exact-time boundary. Disagreement directs the next numerical investigation." The owning plan defines neither "advances" nor "establishment versus suppression", so items 3 and 5 fix operational readings, with the triage below in view.
+
+The work reads finished runs: no solver change, no new run, no GPU. Every row is read from this worktree's verified restore of `hil-central-filling@2026-11-11` ([preservation plan](phase10-program-preservation-dec01.md), section E). The producer checkout is not read, and no file there is touched. Everything here is development evidence about one implementation (`aggregate-hv-g1h1-v6`) on 0.35 µm cells with one seed: a comparison within the model, not physical causality, continuum convergence, domain independence or a validation claim. Phase 7 stays on hold.
+
+*Known before the read.*
+- *The triage.* The November 12 [triage](../../evidence/hil-adventures-2026-11-12/central-filling-triage.json) (SHA-256 `1f2ba79504521197f57907ad40db71fefa21e2cb79c858180e839cd81487c006`) covers all 36 rows. The [adventures plan](hil-adventures-nov12.md) summarizes it (lines 15-21): "No observed opening advanced more than one coarse cell (.35um) in these individual histories; even width4 cutoffs2/2.25, before central attachment, did not rescue advancing openings. This weakens central occupancy alone as a selector in this measured set, without isolating geometry/fill/vapor causes." Its Tried and rejected repeats it (line 260). Its completed analysis reused the four cutoff-4 A rows as operands, reports "4.25s resealing versus4.5/4.75s persistence at both temperatures; width4 controls reseal" (lines 227-228), and lists "central emptiness is insufficient" among known traps (line 237).
+- *What the agent has seen*: that summary; the triage's field names and two of its rows (`cf11-hil-a-t4p5-w3-s2` and `-s2p25`: switch ticks 50 and 56, no central site attached at the switch, maximum open depth 0); the [status receipt](../../evidence/hil-central-filling-2026-11-11/status-2026-11-12.json), with all 36 rows at extent 29; and the specs, in which an A row and its B row differ only in id and `cflFill`.
+- *Not read before this commit*: the readout's A and B rows, any analyzer output on an A or B row, the triage's other 34 rows, and the A-row entries of the adventures' `warm.json` and `row-inputs.json`.
+- So the triage's summary already answers A's question informally. This read registers that answer with the program's analyzer, a second path through the readout and executed controls, and adds B's classes, which the summary does not state. "Advances" takes the triage's own boundary, so that the verdict can be set against that record, and every row's values are reported so that another reading can be applied.
+
+**1. Inputs.**
+- *Rows*: the 36 folders `cf11-hil-{a|b}-t{4p5|5}-w{3|4}-s*` under `out/restores/hil-central-filling-2026-11-11/hil-central-filling-nov11/rows/`. Every file the analyzer reads must equal its entry in the [owner manifest](../nas-assets/manifests/hil-central-filling/2026-11-11.json) (SHA-256 `9b4d7f36dcd9b8e9fe64214977e3ae3bd31797e0defd7425d3696cffed9e4741`) in bytes and SHA-256.
+- *Readout*: WP0's campaign readout, restored at `out/restores/hil-central-filling-2026-11-11/phase10-wp0-closeout/readout/campaign-readout.json`. It must equal the pin in WP0's [`table.json`](../../evidence/phase10-wp0-fine-endpoints-v1/table.json): 19,100,273 bytes, SHA-256 `2d23b1f319acc038d5b1dc4482ae5b1b88b7ad4075a63b991055f0f410ec5a50`. It is not rerun.
+- *Triage*: the file above, used only by check 5.
+- *Analyzer*: `node runner/src/post-phase10-cavity-analysis.ts rows <output> <row directories>` with its default spans, in 18 calls. Each runs through WP0's `run-with-receipt.mjs`, with its receipt and log in `out/phase10-lead1-blocks-ab/logs/`, and writes below `out/phase10-lead1-blocks-ab/analysis/`. The analyzer groups rows by temperature, supersaturation and pressure, so each call makes one group.
+  - *A cohorts*: one call per temperature with its 12 A rows (`a-t4p5.json`, `a-t5.json`).
+  - *A pairs*: one per temperature and cutoff with its width-3 and width-4 rows (`a-pair-t4p5-s2.json` to `a-pair-t5-s4.json`, 12 files).
+  - *B cohorts*: one per temperature and width with its three B rows and the A rows of cutoffs 2.25, 2.5 and 2.75 s (`b-t4p5-w3.json` to `b-t5-w4.json`, 4 files).
+
+**2. States.**
+- *Switch*: the first completed state at or after the row's cutoff: the analyzer's `basalWidthHistory.boundaryFrameCycle`, and the last state of the readout's `width-last-active` label. Its bracket (`cutoffBoundary`) and `actualSwitchTimeSeconds` are reported.
+- *Common age*: the call's `commonTerminalTimeSeconds`, the minimum terminal age of its rows: T_A for an A cohort, T_pair for a pair and T_B for a B cohort. Its quarter samples are reported, each at-or-before with its next-event state.
+- *Common size*: the 9.8 µm selection, exact or overshoot as recorded.
+
+**3. Measures.** They use the registered central region (hex radius ≤ 1 on z offsets ±1, 14 sites) and the analyzer's definitions.
+- *F_occ*, occupancy: the region's attached fraction at the switch, from the frame's `probeOccupiedCount` at offsets ±1 over twice the probe's `siteCount`. The center is *unfilled* at the switch when F_occ < 1, and *filled* when F_occ = 1.
+- *F_fill*, local fill: the mean of `f` over the readout's `centralCells` at the switch, with attached cells counting 1. Reported.
+- *Tip advance*: for each original interval (open at the switch, `originalOpeningIntervals`), n = `postCutoff.maxTipAdvanceWhileOpenUm` / 0.35 µm. It counts the planes by which that side's tip advanced after the switch while the interval stayed open. Each n must lie within 1e-9 of an integer.
+- *Class* of a row, the first that applies:
+  1. "advancing": some original interval has n ≥ 2, more than one coarse cell (the triage's boundary);
+  2. "survives": some original interval is open at the stop;
+  3. "closed": original intervals existed, and all ended;
+  4. "absent at the cutoff": none existed.
+
+  Classes 2 to 4 are the [front-forecast plan](hil-front-forecast-nov26.md)'s distinction (line 34).
+- *Reported, not deciding*:
+  - the rows whose largest n is 1, and whether each advancing interval survives;
+  - new post-switch intervals and their n;
+  - at the switch, at each common age and at 9.8 µm: D (`enclosureWitnesses.maxStraightOpenDepthBelowAxialEnvelopeUm`), straight-open layers, the waist and the attached count;
+  - for each A pair, from each row's switch to T_pair: the added axial (k) and lateral (i, j) spans and the added attached count (occupancy count, not mass), with D and the waist at T_pair;
+  - terminal cycle and age.
+
+**4. Checks.** Each one fails the scorer by name.
+1. *Inputs*: every analyzer source equals its owner-manifest entry, and the readout equals WP0's pin.
+2. *Two paths agree*: for each row, the analyzer's switch cycle and age equal the last state of the readout's `width-last-active` label, and its F_occ count equals that state's `centralAttachedCount` over its 14 `centralCells`. The analyzer's terminal cycle and age equal the readout's `terminal` label.
+3. *Matching*: the A calls report `differingFields` `[]` and the B calls `["cflFill"]`. A rows have CFL 0.025 and B rows 0.0125, and each row's width and cutoff match its id.
+4. *Negative controls*, executed by the scorer on copies:
+   - Injecting n = 2 into an original interval of one unfilled-center width-4 row turns a missed A into met. If A reads met, removing those rows' advancing intervals turns it missed.
+   - The same injection into a filled-center width-4 row, if one exists, and into a width-3 row leaves A unchanged.
+   - Changing one B row's class, to "advancing" if it is not and to "absent at the cutoff" if it is, makes its pair "disagree" and B missed.
+   - A row paired with itself reads "same class".
+5. *Triage*: for every row, the triage's `switchTick`, `switchTimeSeconds` and `centralAttachedAtSwitch` equal the analyzer's switch cycle, age and F_occ count. Its other fields are compared and every difference is reported without failing, because they come from another reader whose definitions this protocol does not fix. Those fields are `maximumTipAdvanceWhileOpenUm`, `maximumOpenDepthUm`, `originalOpeningMaxAdvanceAfterSwitchUm` and the terminal ones.
+
+**5. Verdicts.**
+- *A*, over both temperatures:
+  - *met* if some width-4 row with an unfilled center at its switch reads "advancing";
+  - *missed* if such rows exist and none does;
+  - *untestable* if no width-4 row has an unfilled center at its switch.
+
+  The width-3 rows are the control and do not enter the verdict. Reported beside it, per temperature: each width-4 cutoff's F_occ and class, the cutoffs whose center is filled ("whereas later cutoffs allow the center to fill"), and each width-3 class. A missed A is, in the governing text's words, the "absence despite an unfilled center" that "would show central occupancy alone is insufficient".
+- *B*: each of the 12 pairs (same temperature, width and cutoff, at CFL 0.025 and 0.0125) reads "same class", "same on advancing" when only the class differs, or "disagree" when one row is "advancing" and the other is not.
+  - B is *met* if every pair reads "same class";
+  - *partial* if none disagrees but some differ in class;
+  - *missed* if any disagrees.
+
+  Reported for each pair: both switch brackets, the switch-time difference, F_occ at both switches, and D at T_B and at 9.8 µm. A pair that differs in class is named as where "the next numerical investigation" starts; nothing is launched.
+- A row that is not an admissible size endpoint (readout status `size-endpoint`, 9.8 µm attained) is named with its status, stop reason, terminal age and extent, and is not scored. A and B then read *incomplete*, unless the scored rows already give a met A or a missed B.
+
+**6. What follows.**
+- *Lead 1* ([portfolio review](../reviews/phase10-portfolio-review-g6.md)). A's verdict becomes lead 1's timing check at the switch, B's becomes its timestep check at the 2.25 to 2.75 s cutoffs, and both replace the Pending entry on blocks A and B.
+  - A missed A or a met B leaves lead 1's narrowing and the recommendation (leads 2 to 4) unchanged.
+  - A met A is recorded as strengthening "the timing account" on 0.35 µm cells only, beside WP0's failed representation check. The recommendation still stands with three leads, and the change is recorded for the maker as an alternative, not asked.
+  - A partial or missed B is recorded as an unresolved timestep check of lead 1.
+- *The owning plan* records the 36 rows' classes and both verdicts in a dated section, ticks its step and answers the timestep half of its Open question.
+- *The triage*: if this read contradicts the adventures plan's summary, a dated correction is added beside it (Rule 13). A contradiction is an A or B row with n ≥ 2, or a failed check 5. Otherwise the results page cites the triage as consistent.
+- Nothing is launched, and lead 1's named comparison (W4, early-only against broad) is not retested.
+
+**7. Forecasts.** F80 and F81 (Forecasts registered before any run) are the author's, written with the triage in view.
+
+**8. Records, review and checks.**
+- *Evidence*: `evidence/phase10-lead1-blocks-ab-v1/`, pinned in `evidence/MANIFEST.json`. It holds the results page, `score.mjs`, `table.json` (every value of items 3 to 5, and every input's bytes and SHA-256), the run receipts and logs, and the recomputation's files. `score.mjs` is committed before it first reads an analyzer output; any later change is committed separately and listed on the results page.
+- *Review*: one non-author recomputation in a fresh context (Sonnet 5.5) from the analyzer outputs and the readout, with its own script, before it reads `table.json`. It recomputes every F_occ, n, class and verdict, and checks that this protocol's commit precedes the analyzer outputs. It is a check, not a second review (Rule 14B).
+- *Suite*: the exact `npm.cmd test` at the results commit (Rule 6: evidence and claim logic).
+
+**9. Preservation.** The analyzer outputs and logs below `out/phase10-lead1-blocks-ab/` are bulk and untracked. `table.json` carries their digests, and they go to the NAS with this worktree's closeout before the worktree closes (decision 0061). The rows are already in `hil-central-filling@2026-11-11`.
+
+*Targets*: read and score by 2026-12-08; amend the portfolio review the same day.
+
+*Excluded*:
+- new runs, reruns or solver changes, and GPU;
+- block C, which WP0 read;
+- comparisons across temperatures;
+- the producer checkout;
+- any physical, mechanism or validation claim: "This still does not isolate geometry from partial fill/vapor/lag, which evolve together".
 
 ### WP8 — Optional: questions only 3D can answer (Jan 4 to Jan 22; opens when G2 passes and the G3 ratio is 10 or more)
 
@@ -5140,6 +5244,14 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   ([receipt](../../evidence/phase10-program-preservation-dec01/detached-retirement-2026-12-06.json)).
   Nothing was pruned: the moved originals, the staging and the NAS collections remain. The worktree
   list now holds the primary checkout, the five Codex worktrees and this one.
+- **2026-12-06, lead 1's blocks A and B read registered (the agent's).** Under the standing
+  direction, the read that PROGRESS names next is registered as the
+  [WP7 lead 1 protocol](#wp7-lead-1-protocol-central-filling-blocks-a-and-b-registered-2026-12-06-before-any-block-a-or-b-result-is-read),
+  with forecasts F80 and F81, before any block A or B result is read. It reads this worktree's
+  restore of `hil-central-filling@2026-11-11` and WP0's readout, with no run. The November 12
+  triage already reports no opening advancing more than one coarse cell in these 36 rows, so the
+  protocol states what was known, takes that record's boundary for "advances", and adds B's
+  classes, which the triage's summary does not state. WP7 gains a box for it.
 
 ## Open questions
 
