@@ -5341,6 +5341,17 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     287 test files; 3,871 tests passed and 23 skipped;
     [receipt](../../evidence/phase10-program-preservation-dec01/verification-2026-12-06-fg.json)).
     It is also the first full suite over the N8 record, committed after lead 1's suite.
+  - *Check.* Before main, one read-only check of the records added since `4ea92cd` (two Claude
+    Opus 5.5 subagents with fresh context and the author's brief, one for numbers and artifacts and
+    one for Git and Rule 16 claims, then one skeptic per non-nit finding) found no wrong number,
+    hash, path or count. It recomputed both trees from the restores, the NAS payloads and the
+    originals, hashed every receipt and owner manifest (the private one without printing it) and
+    re-derived the suite counts from the log. Its two confirmed should-fix findings are fixed in the
+    commit after `f1a0ac7`: PROGRESS said main had been fast-forwarded before it was, and "that
+    collection's binding commit `1cc2f11`" read as covering F and G once they joined the list. So
+    are its three nits: the Pacific date in two records, the census comment, and the bytes in the
+    check-versus-prepare sentence. It did not rerun the suite, enter the Codex worktrees or print
+    private manifest contents.
   - *Rule 16 and integration.* After the suite, on 2026-12-06 Pacific,
     `git worktree list --porcelain`, `git branch -vv` and `git for-each-ref` showed seven worktrees.
     The primary checkout is on `main` at `09c843e`, equal to `origin/main` and clean; its ignored

@@ -848,7 +848,7 @@ as for A to E. The tracked receipt copies are byte-identical to the NAS receipts
   saved: all 18 analyzer outputs lead 1's committed table names are present with equal bytes and
   SHA-256, none missing; all 29 top-level `out/` entries are classified (the 28 of section F and
   this collection's own operation folder, which then held only step logs), and every exclusion check
-  passed; the two results differ only in that folder's growing log count.
+  passed; the two results differ only in that folder's step-log file and byte counts, which grew.
 - Source, local staging, NAS staging, NAS final, transaction restore and CLI restore: each **3,225
   files, 1,498,574,492 bytes**, tree SHA-256
   `dde1f0b7b851e89a16bda4a0aca668bb0478038c739db21607c15d802e3a98b5`. `register` re-inventoried the

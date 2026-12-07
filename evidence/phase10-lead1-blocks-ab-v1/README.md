@@ -247,7 +247,7 @@ The 18 analyzer outputs (16,348,784 bytes) are bulk and untracked under
 `out/phase10-lead1-blocks-ab/analysis/`. `table.json` records each one's bytes and SHA-256 under
 `inputs`. With the run's scores and logs they are on the NAS in `phase10-closeout-runs@2026-12-06`
 (external evidence, decision 0061), under `phase10-lead1-blocks-ab/`, published, fresh-restored
-and verified in full on 2026-12-06; `prepare` refused unless all 18 were present with the bytes and
-SHA-256 the table records
+and verified in full on 2026-12-06 Pacific; `prepare` refused unless all 18 were present with the
+bytes and SHA-256 the table records
 ([preservation plan](../../docs/plans/phase10-program-preservation-dec01.md), section F).
 The rows themselves are in `hil-central-filling@2026-11-11`.
