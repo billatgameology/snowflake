@@ -5101,6 +5101,17 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   ([receipt](../../evidence/phase10-program-preservation-dec01/verification-2026-12-06.json)).
   The producer checkout was read only throughout, and nothing was pruned or moved. WP0's two boxes
   are ticked.
+- **2026-12-06, the branch pushed as a backup (the maker's).** The maker answered "Yes, push it" to
+  pushing this branch to GitHub as a backup without merging, and, when asked again because
+  `origin` (`github.com/billatgameology/snowflake`) is public, "should just keep going without my
+  input". The branch `claude/phase10-two-month-kickoff-2a4432` went to `origin` through the commit
+  that adds this entry, with no merge and no PR; the two outside drafts are public with it and
+  still unsent. Before the push, the 93 commits over `origin/main` (2,155 new blobs, 94,199,897
+  bytes, the largest 1,210,218) held no risky file name and no credential-shaped string, and the
+  worktree list held the primary checkout on `main`, five Codex worktrees (their owners'), the
+  detached worktree (the maker's decision) and this one, none touched. The agent reads the
+  maker's words as covering later backup pushes of this branch, not integration into main, which
+  still waits for the maker.
 
 ## Open questions
 
