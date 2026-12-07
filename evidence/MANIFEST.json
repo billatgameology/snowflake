@@ -3,8 +3,8 @@
  "movedFrom": "out/ (gitignored), plus the byte-identical tracked arm64 fingerprint formerly under docs/",
  "movedTo": "evidence/ (tracked)",
  "note": "Historical sweep digests were computed before their move and re-verified afterward. The arm64 fingerprint preserves the exact former docs/ Git blob (18398 bytes, SHA-256 d6686f8e...). The x64 fingerprint is the complete 2026-08-01 lightweight fixture re-execution backing the exact per-entry comparison; it reproduces registered digest 2a9f64b3. These are preserved claim-backing bytes, not regenerated production sweeps.",
- "fileCount": 3362,
- "totalBytes": 367934302,
+ "fileCount": 3364,
+ "totalBytes": 368087548,
  "files": {
   "post-phase10-wave-2026-10-01/npm-test.log": {
    "bytes": 114857,
@@ -13347,8 +13347,8 @@
    "sha256": "9722629756cfb7ff09fc2a9d548a77b8a82693acea693adf872c6ec62be62cf8"
   },
   "phase10-wp0-fine-endpoints-v1/README.md": {
-   "bytes": 14919,
-   "sha256": "b75a5c428335de2d4c1ff35fc0930edba18590b598d20012241151afdd73a886"
+   "bytes": 15272,
+   "sha256": "7d9a4eda61dad3773be93fe09f901a4ff3383348433083116be33afd5352d6b4"
   },
   "phase10-wp0-fine-endpoints-v1/pair-spec-diff.json": {
    "bytes": 2863,
@@ -13453,6 +13453,14 @@
   "phase10-wp0-fine-endpoints-v1/verification.json": {
    "bytes": 16886,
    "sha256": "1d9f1e17ec807aab4c74af6954ab2c8a811c02fa45b3652deeb44c5d8cacb738"
+  },
+  "phase10-program-preservation-dec01/npm-test-f585030.log": {
+   "bytes": 151026,
+   "sha256": "d435630a1f8c0c6c7e30d1a7ca28934a6d85dcd8beb8ec0a2afbc0d5e2af290e"
+  },
+  "phase10-program-preservation-dec01/verification-2026-12-06.json": {
+   "bytes": 1867,
+   "sha256": "805fc646a40699af398113c9a30166d4b73544d9350a1466895d0e5d2a7d334d"
   }
  }
 }

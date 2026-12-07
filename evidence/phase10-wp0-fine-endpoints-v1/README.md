@@ -129,6 +129,11 @@ would have written "no verdict" and exited 1.
 - *Coarse direction at T_common*: W3's D_age, 2.0999999999999996 µm at cycle 1,353, exceeds W4's,
   0 at cycle 1,387.
 
+Exact `npm.cmd test` (protocol item 8) passed at the results commit `f585030`, which carries this
+page as it stood before this sentence was added: 287 of 287 test files, 3,871 tests passed and 23
+skipped, on a clean tree from 2026-12-06 23:52:34Z to 2026-12-07 00:17:31Z
+([receipt](../phase10-program-preservation-dec01/verification-2026-12-06.json)).
+
 ## Review
 
 One non-author recomputation (Rule 10): Claude Sonnet 5.5, a fresh workflow subagent without the

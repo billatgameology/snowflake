@@ -10,9 +10,9 @@
   CLI and registered active the same day; its bindings are committed (`1cc2f11`), and exact
   `npm.cmd test` passed there. E, the HIL central-filling campaign and WP0's readout of it,
   registered 2026-12-06 (`b8007fb`), then published, fresh-restored by the transaction and by the
-  catalogue CLI and registered active the same day; its bindings are committed with WP0's results,
-  and the exact suite at that commit follows. Done for A to D, except the detached worktree's
-  removal, which stays a separate prune decision (below).
+  catalogue CLI and registered active the same day; its bindings are committed with WP0's results
+  (`f585030`), and exact `npm.cmd test` passed there. Done for A to E, except the detached
+  worktree's removal, which stays a separate prune decision (below).
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -333,7 +333,13 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
 - [x] E, its census line to `["active", 4_372, 8_786_614_182]`, the focused catalogue test (9 of 9)
   and Rule 7; the owner manifest, receipt copies, verification record and catalogue committed as
   one unit with WP0's results (the commit that ticks this box).
-- [ ] E, exact `npm.cmd test` at that commit on a clean tree; its receipt committed beside A to D's.
+- [x] E, exact `npm.cmd test` at that commit on a clean tree; its receipt committed beside A to D's.
+  Done 2026-12-06 Pacific at the binding commit `f585030`, which also carries WP0's results: exit
+  0, 287 of 287 test files, 3,871 tests passed and 23 skipped, Rule 7 clean on 5,161 files, the
+  tree clean before and after and HEAD unchanged, from 2026-12-06 23:52:34Z to 2026-12-07
+  00:17:31Z ([receipt](../../evidence/phase10-program-preservation-dec01/verification-2026-12-06.json),
+  [log](../../evidence/phase10-program-preservation-dec01/npm-test-f585030.log)). The catalogue
+  test passed 9 of 9 and the evidence integrity test 7 of 7 within it.
 
 ## Exact bounded lifecycle commands
 

@@ -433,9 +433,11 @@ Dates are targets that assume work starts Monday 2026-11-30.
       fine row uses the 4.4375 s or 4.50 s preparation. Check: endpoint table committed; NAS
       restore verified. Done 2026-12-06: the endpoints and the verdict, missed, are in the
       owning plan's Block C section and on the
-      [results page](../../evidence/phase10-wp0-fine-endpoints-v1/README.md), committed with
-      `hil-central-filling@2026-11-11`'s bindings after its publication, two fresh restores and
-      full verification (Plan changes).
+      [results page](../../evidence/phase10-wp0-fine-endpoints-v1/README.md), committed at
+      `f585030` with `hil-central-filling@2026-11-11`'s bindings after its publication, two fresh
+      restores and full verification (Plan changes). Exact `npm.cmd test` passed there: 287 of 287
+      test files, 3,871 tests passed and 23 skipped
+      ([receipt](../../evidence/phase10-program-preservation-dec01/verification-2026-12-06.json)).
 - [x] Do not launch the 4.46875 s pair. Check: the reason is recorded under Tried and rejected
       below and `PROGRESS.md` Next step no longer proposes it. Done 2026-11-29.
 
@@ -5093,8 +5095,12 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   analyzer outputs name are present with their bytes and SHA-256. The producer's `restores/` is
   left out because `warm-switch-recovery@2026-11-11` holds it byte for byte. The owner manifest,
   receipt copies, verification record, catalogue entry (with WP0's page and table among its claim
-  references) and census line are committed with WP0's results. The producer checkout was read
-  only throughout, and nothing was pruned or moved. WP0's two boxes are ticked.
+  references) and census line are committed with WP0's results at `f585030`, where exact
+  `npm.cmd test`, item 8's suite, then passed: 287 of 287 test files, 3,871 tests passed and 23
+  skipped, from 2026-12-06 23:52:34Z to 2026-12-07 00:17:31Z
+  ([receipt](../../evidence/phase10-program-preservation-dec01/verification-2026-12-06.json)).
+  The producer checkout was read only throughout, and nothing was pruned or moved. WP0's two boxes
+  are ticked.
 
 ## Open questions
 

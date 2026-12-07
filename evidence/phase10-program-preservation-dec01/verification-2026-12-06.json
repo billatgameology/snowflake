@@ -1,0 +1,39 @@
+{
+ "schema": "phase10-program-preservation-verification-v1",
+ "scope": "exact full repository check at the commit that carries WP0's results and the NAS bindings of section E of docs/plans/phase10-program-preservation-dec01.md (Rule 6: evidence integrity, publication and claim logic): Rule 7 lint, both typechecks and every Vitest suite. It covers the active catalogue entry hil-central-filling@2026-11-11 and its census line, its tracked owner manifest and receipts, and evidence/phase10-wp0-fine-endpoints-v1 (the WP0 closeout protocol's item 8 suite). It is not a scientific gate result.",
+ "fullChecks": [
+  {
+   "purpose": "at f585030, after the registration commit b8007fb and the publication, fresh restores and registration of hil-central-filling@2026-11-11, with WP0's results pinned",
+   "command": "npm.cmd test",
+   "checkout": "the task worktree .claude/worktrees/phase10-two-month-kickoff-2a4432, clean before and after",
+   "head": "f5850301ee48ca90e5f6b0bc27710acf3fac1bc5",
+   "tree": "257362362031197c18e15a2c44a1ac561603ad33",
+   "node": "v24.13.1",
+   "started": "2026-12-06T23:52:34Z",
+   "finished": "2026-12-07T00:17:31Z",
+   "exitCode": 0,
+   "testFilesFailed": 0,
+   "testFilesPassed": 287,
+   "testFilesSkipped": 0,
+   "testFilesTotal": 287,
+   "testsFailed": 0,
+   "testsPassed": 3871,
+   "testsSkipped": 23,
+   "testsTotal": 3894,
+   "durationSeconds": 1483.28,
+   "wallSeconds": 1497.731,
+   "lintRule7": "clean (5161 files scanned)",
+   "treeCleanBefore": true,
+   "treeCleanAfter": true,
+   "headUnchanged": true,
+   "namedTestFiles": {
+    "runner/test/nas-assets-catalog.test.ts": 9,
+    "runner/test/evidence-integrity.test.ts": 7,
+    "runner/test/progress-index.test.ts": 11
+   },
+   "log": "npm-test-f585030.log",
+   "logSha256": "d435630a1f8c0c6c7e30d1a7ca28934a6d85dcd8beb8ec0a2afbc0d5e2af290e",
+   "logBytes": 151026
+  }
+ ]
+}

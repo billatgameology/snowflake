@@ -162,7 +162,10 @@ Bulk captures/events/checkpoints stay in local out during execution, then govern
 NAS collection `hil-central-filling@2026-11-11` after completion, with immutable inventory,
 copy-first publication and fresh restore under ADR0051/0061. Register the owner before durable
 placement. Git holds code, concise results, manifests and receipts. Keep all original outputs;
-the separate completed October21 HIL preservation remains outstanding and its checkout stays open.
+the separate completed October21 HIL campaign, whose preservation was outstanding when this plan
+was written, was published and freshly restored on 2026-11-26 as
+`hil-growth-dynamics@2026-10-21-v1` ([record](hil-phase10-nov26-preservation.md)); its checkout
+stays open.
 Done 2026-12-06 by the Phase 10 program: the campaign's output and WP0's readout of it are
 `hil-central-filling@2026-11-11`, active after copy-first publication and two verified fresh
 restores ([preservation plan](phase10-program-preservation-dec01.md), section E). The originals
@@ -312,7 +315,7 @@ evidence about `aggregate-hv-g1h1-v6`, not continuum convergence or domain indep
   - [x] Preserve on NAS and verify recovery: `hil-central-filling@2026-11-11`, section E of the
         [preservation plan](phase10-program-preservation-dec01.md). Done 2026-12-06: published,
         restored fresh twice and verified in full, 4,372 files and 8,786,614,182 bytes, and
-        registered active.
+        registered active; its bindings are committed with block C's results at `f585030`.
 
 ## Out of scope
 
