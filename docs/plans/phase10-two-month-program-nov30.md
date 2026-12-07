@@ -5337,6 +5337,25 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     records). F holds all 18 analyzer outputs lead 1's table names, so item 9 of the lead 1
     protocol is met, and F's check classified every other top-level `out/` entry and checked it
     against what holds it. The originals stay; nothing was pruned.
+  - *Suite.* Exact `npm.cmd test` passed at the bindings commit `d7eff88` on a clean tree (287 of
+    287 test files; 3,871 tests passed and 23 skipped;
+    [receipt](../../evidence/phase10-program-preservation-dec01/verification-2026-12-06-fg.json)).
+    It is also the first full suite over the N8 record, committed after lead 1's suite.
+  - *Rule 16 and integration.* After the suite, on 2026-12-06 Pacific,
+    `git worktree list --porcelain`, `git branch -vv` and `git for-each-ref` showed seven worktrees.
+    The primary checkout is on `main` at `09c843e`, equal to `origin/main` and clean; its ignored
+    `out/` keeps, among older retained output, the detached worktree's moved originals (A and B),
+    which stay. Five Codex worktrees on their own `codex/*` branches belong to other work and were
+    neither entered nor changed. This worktree, on `claude/phase10-two-month-kickoff-2a4432` and 0
+    commits behind `origin/main`, holds no change outside the commit that carries this entry; that
+    branch, local and on `origin`, is the task's only ref, with no stash and no backup ref (the
+    `refs/codex/*` refs, the tag `run/bld-first-batch-2026-10-08` and
+    `origin/explore/film-part1-plan` belong to other work). Its ignored entries are those the
+    preservation plan's closeout section classifies: `node_modules/` and `app/dist/` (rebuildable),
+    `out/` (the 28 entries section F classifies, plus F's and G's operation folders) and the
+    research staging that C, G and `research-private-freeze@2026-08-11` hold. They stay, and so does
+    the worktree, whose removal would delete the originals (a separate Rule 15 decision). `main` is
+    then fast-forwarded to the commit that carries this entry and pushed: no merge commit and no PR.
 
 ## Open questions
 

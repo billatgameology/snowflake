@@ -17,8 +17,8 @@
   checkout's `out/`, then the clean checkout was removed (below). F, the task worktree's
   remaining run outputs, and G, two downloaded source copies, registered 2026-12-06 (`4ea92cd`) for
   the task worktree's closeout, then published, fresh-restored by the transaction and by the
-  catalogue CLI and registered active the same day (Pacific); their bindings are committed in the
-  commit that ticks their census step.
+  catalogue CLI and registered active the same day (Pacific); their bindings are committed
+  (`d7eff88`), and exact `npm.cmd test` passed there. Done for F and G.
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -488,8 +488,13 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
   manifest, the receipt copies, verification records and catalogue committed as one unit, with the
   locators in the program plan, PROGRESS, the 2016 copies' research record and lead 1's results
   page (the commit that ticks this box; the catalogue test passed 9 of 9).
-- [ ] F and G, exact `npm.cmd test` at that commit on a clean tree; its receipt committed beside
-  A to E's.
+- [x] F and G, exact `npm.cmd test` at that commit on a clean tree; its receipt committed beside A
+  to E's. Done 2026-12-06 Pacific at the bindings commit `d7eff88`: exit 0, 287 of 287 test files,
+  3,871 tests passed and 23 skipped, Rule 7 clean on 5,245 files, the tree clean before and after
+  and HEAD unchanged, from 2026-12-07 04:06:49Z to 2026-12-07 04:31:50Z
+  ([receipt](../../evidence/phase10-program-preservation-dec01/verification-2026-12-06-fg.json),
+  [log](../../evidence/phase10-program-preservation-dec01/npm-test-d7eff88.log)). The catalogue test
+  passed 9 of 9 and the evidence integrity test 7 of 7 within it.
 
 ## Exact bounded lifecycle commands
 
