@@ -180,6 +180,11 @@ All 137 checks of protocol item 4 pass (`table.json`, key `checks`):
   its pair disagree and B missed. A row paired with itself read "same class".
 - 36 triage identity checks (check 5).
 
+Exact `npm.cmd test` at the results commit `21c1347`, which pins this folder (item 8), passed:
+287 of 287 test files, 3,871 tests passed and 23 skipped, Rule 7 clean on 5,231 files, the tree clean
+before and after and HEAD unchanged ([`npm-test-21c1347.log`](npm-test-21c1347.log); receipt in
+[`verification.json`](verification.json), `fullChecks`).
+
 ## Review
 
 One non-author recomputation (Sonnet 5.5, a fresh workflow subagent given the protocol's location,

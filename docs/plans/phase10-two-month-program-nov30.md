@@ -5303,7 +5303,10 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     the 19 receipts with their logs and the call list (`runs/`), and the recomputation's files
     (`review/`, `verification.json`), all pinned. The 18 analyzer outputs (16,348,784 bytes) stay
     untracked under `out/phase10-lead1-blocks-ab/` until the closeout's NAS collection (item 9).
-    Exact `npm.cmd test` at the results commit is item 8's suite.
+    Exact `npm.cmd test` at the results commit `21c1347`, item 8's suite, then passed: 287 of 287 test files,
+    3,871 tests passed and 23 skipped, Rule 7 clean on 5,231 files, the tree clean before and after and
+    HEAD unchanged, from 2026-12-07 02:36:54Z to 2026-12-07 03:02:09Z
+    ([receipt](../../evidence/phase10-lead1-blocks-ab-v1/verification.json), [log](../../evidence/phase10-lead1-blocks-ab-v1/npm-test-21c1347.log)).
 
 ## Open questions
 

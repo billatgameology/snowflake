@@ -113,5 +113,39 @@
     "blocker": false,
     "summary": "My own script recomputed all 36 rows from the 18 analyzer outputs and the readout, and it reproduced the scorer's table with zero differences across 1124 exactly compared fields: A is missed (four unfilled width-4 rows, all closed with n 0) and B is met (all 12 pairs same class). The census is 26 closed and 10 absent at the cutoff, with no n of 2 or more, and the triage switch fields equal mine in all 36 rows. Provenance checks 3a to 3e all pass. score.mjs has no departure from protocol items 2 to 5 that could change a class, a verdict or a reported number; the minor differences (scored also requires a size selection, the terminal label is compared by tick only) change nothing here."
   },
-  "authorDisposition": "No blocker. The two differences the reviewer notes in score.mjs change no class, verdict or reported number here: a scored row also needs a 9.8 um size selection (all 36 have one, exact), and the terminal label is compared by tick, with the terminal age compared through the readout's reconstruction. Both are recorded, not changed. The reviewer's notChecked list stands as the review's limits; the results page's reported, not deciding values (depths, waists, spans, fills, new intervals and the triage's non-identity fields) rest on the scorer alone."
+  "authorDisposition": "No blocker. The two differences the reviewer notes in score.mjs change no class, verdict or reported number here: a scored row also needs a 9.8 um size selection (all 36 have one, exact), and the terminal label is compared by tick, with the terminal age compared through the readout's reconstruction. Both are recorded, not changed. The reviewer's notChecked list stands as the review's limits; the results page's reported, not deciding values (depths, waists, spans, fills, new intervals and the triage's non-identity fields) rest on the scorer alone.",
+  "fullChecks": [
+    {
+      "purpose": "the exact suite at the results commit 21c1347, which pins this folder (WP7 lead 1 protocol item 8; Rule 6: evidence and claim logic); not a scientific gate result",
+      "command": "npm.cmd test",
+      "checkout": "the task worktree .claude/worktrees/phase10-two-month-kickoff-2a4432, clean before and after",
+      "head": "21c1347b23c4c53889bb95bd2338b31b5bd4cb49",
+      "tree": "34c606b415d2a444f877ddb92ae93a852d533ced",
+      "node": "v24.13.1",
+      "started": "2026-12-07T02:36:54Z",
+      "finished": "2026-12-07T03:02:09Z",
+      "exitCode": 0,
+      "rule7FilesScanned": 5231,
+      "testFilesFailed": 0,
+      "testFilesPassed": 287,
+      "testFilesSkipped": 0,
+      "testFilesTotal": 287,
+      "testsFailed": 0,
+      "testsPassed": 3871,
+      "testsSkipped": 23,
+      "testsTotal": 3894,
+      "durationSeconds": 1500.57,
+      "wallSeconds": 1515.177,
+      "treeCleanBefore": true,
+      "treeCleanAfter": true,
+      "headUnchanged": true,
+      "namedTestFiles": {
+        "runner/test/evidence-integrity.test.ts": 7,
+        "runner/test/progress-index.test.ts": 11
+      },
+      "log": "npm-test-21c1347.log",
+      "logSha256": "0f51f7025c7dcf927b895d9fa75d10bb78a5486209a29fd495ddc398415ab871",
+      "logByteLength": 151663
+    }
+  ]
 }
