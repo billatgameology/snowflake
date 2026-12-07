@@ -2,11 +2,11 @@
 
 - **Phase:** active Phase 10, charter sections 2.5/3.2; accepted ADRs 0058–0060/0062.
 - **Status:** ENDED. The last fine row finished on 2026-11-30, and on 2026-12-06 the campaign
-  readout found 40 of 40 rows at their size endpoints. Block C is read: its prediction is missed
-  ([Block C endpoints](#block-c-endpoints--december-6)). Blocks A and B are unanalyzed. Producer
-  `aa20f96` stays fixed and its checkout is read only.
+  readout found 40 of 40 rows at their size endpoints. Predictions: block C's is missed
+  ([Block C endpoints](#block-c-endpoints--december-6)), A's is missed and B's is met
+  ([Blocks A and B](#blocks-a-and-b--december-6)). Producer `aa20f96` stays fixed; its checkout is read only.
 - **Started / last touched:** 2026-11-11 by Codex / 2026-12-06 by Claude Opus 5.5 for the Phase 10
-  program (block C and preservation only).
+  program (blocks A, B and C, and preservation only).
 - **Authority:** maker requests the next wave entirely on HIL, using its 20-worker allocation,
   with a finite queue as large as scientifically useful. Existing resumability/no wall-limit direction remains.
 - **Checkout:** reuse `codex/hil-oct31-resume-record` at
@@ -302,16 +302,51 @@ central-filling/opening contrast "to representation/seed". The coarse width-3/4 
 reproduced at neither thickness: both fine widths keep original openings to 9.8 µm. Development
 evidence about `aggregate-hv-g1h1-v6`, not continuum convergence or domain independence.
 
+## Blocks A and B — December 6
+
+The [Phase 10 two-month program](phase10-two-month-program-nov30.md) read blocks A and B on
+2026-12-06 under the maker's standing direction, from its verified restore of
+`hil-central-filling@2026-11-11`, without reading or touching this checkout. Its
+[WP7 lead 1 protocol](phase10-two-month-program-nov30.md#wp7-lead-1-protocol-central-filling-blocks-a-and-b-registered-2026-12-06-before-any-block-a-or-b-result-is-read)
+was committed at `f9e492e` before any block A or B result was read, with the November 12 triage in
+view. It fixed the readings. An opening "advances" when, after the switch, its side's tip advances
+at least two planes, more than one coarse cell (the triage's boundary), while an original opening
+(open at the switch) stays open. Each row reads "advancing", "survives", "closed" or "absent at
+the cutoff". The center is unfilled at the switch when fewer than all 14 of its sites are
+attached. Values from its [table](../../evidence/phase10-lead1-blocks-ab-v1/table.json) (SHA-256
+`7144173e…`); the [results page](../../evidence/phase10-lead1-blocks-ab-v1/README.md) has every
+row, pair and check, and one non-author recomputation matched all 1,124 values it compared.
+
+| Width 4, both temperatures | Region attached at the switch | Original openings | Class |
+|---|---|---|---|
+| Cutoffs 2 and 2.25 s (A; B at 2.25 s) | 0 of 14 | 2 per row, none advancing (largest n 0) | closed |
+| Cutoffs 2.5, 2.75 and 3 s (A; B at 2.5 and 2.75 s) | 14 of 14 | none | absent at the cutoff |
+| Cutoff 4 s (A) | 14 of 14 | 2 per row, n 0 | closed |
+
+Every width-3 row, in A and B, has 0 of 14 sites attached at the switch and reads "closed"; the
+largest n is 1, at 3 s at both temperatures and at 4 s at -5 C. D is 0 at 9.8 µm in all 36 rows.
+
+**Verdicts: A's prediction is missed and B's is met.** A: the four width-4 rows with an unfilled
+center at the switch (2 and 2.25 s at both temperatures) left no advancing opening. In this plan's
+words, that "absence despite an unfilled center would show central occupancy alone is
+insufficient", here at the 2 and 2.25 s cutoffs on 0.35 µm cells; later width-4 cutoffs let
+the center fill, from 2.5 s on. B: all 12 CFL pairs share their class (8 closed, 4 absent at the
+cutoff), with switch ages differing by -0.04007482860457445 to +0.006915941365881917 s. The
+registered read agrees with the November 12 triage: no row advanced more than one coarse cell.
+Development evidence about `aggregate-hv-g1h1-v6`, not continuum convergence or a physical causal
+claim; "This still does not isolate geometry from partial fill/vapor/lag, which evolve together."
+
 ## Steps
 
 - [x] Register finite roster, predictions, permanent capture timing and scope before implementation.
 - [x] Implement smallest observation seam, roster/entry and retained readout.
 - [x] Execute short capture/restart witness, required checks and bounded review.
 - [x] Commit/publish producer and launch20workers; record actual restart and log paths.
-- [ ] Analyze complete matched groups; preserve full output on NAS and verify recovery.
+- [x] Analyze complete matched groups; preserve full output on NAS and verify recovery.
   - [x] Block C: four fine endpoints and the verdict, 2026-12-06 (above).
-  - [ ] Blocks A and B: not analyzed. WP0's campaign readout covers all 40 rows and goes to the
-        NAS with the campaign; WP0 scored nothing for A or B.
+  - [x] Blocks A and B: A missed and B met, 2026-12-06, under the program's WP7 lead 1 protocol
+        ([Blocks A and B](#blocks-a-and-b--december-6)); its 18 analyzer outputs go to the NAS with
+        the program worktree's closeout (that protocol's item 9).
   - [x] Preserve on NAS and verify recovery: `hil-central-filling@2026-11-11`, section E of the
         [preservation plan](phase10-program-preservation-dec01.md). Done 2026-12-06: published,
         restored fresh twice and verified in full, 4,372 files and 8,786,614,182 bytes, and
@@ -339,4 +374,7 @@ No claim of continuum convergence, geometry-only causality or new ice physics.
 Will timing precede persistent opening across widths, and will the comparison survive smaller
 timesteps and the two finer seed representations? Those are outcomes, not launch prerequisites.
 Block C answered the second half for representation on 2026-12-06: not in the predicted form
-(missed, above). The timestep half belongs to blocks A and B, which are unanalyzed.
+(missed, above). Blocks A and B answered the timestep half the same day: at the 2.25 to 2.75 s
+cutoffs every row's class held at the smaller timestep. No row of either block kept an advancing or
+surviving original opening, and block A's timing prediction missed at the 2 and 2.25 s width-4
+cutoffs, where the center was unfilled at the switch (above); later cutoffs are outside both blocks.

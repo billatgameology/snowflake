@@ -64,7 +64,7 @@ silently.
 | G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows; the ratio is the one decision 0065's test (ii) defines, total plain over total accelerated wall time | Field difference at most 1e-6 of the far-field value. The ratio opens nothing while G2 has not passed (test (ii)); with G2 passed, a ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. **Reported 2026-12-01, early, from WP3's committed table:** on test (ii)'s three archived N64 rows plain over accelerated relaxation wall time is 6.464029465563995 (202.1 s over 31.3 s, 157 relaxations each) and plain over accelerated sweeps 17.09; accelerated and plain fields agree within 5.3e-10 of `sigmaInfinity` at every matched tick, and the plain runs reproduce the archived batches. The six timing runs shared the host, and contention, if it acted, lowers the ratio. The ratio lies from 3 to under 10 and G2 has not passed, so it opens nothing: WP8 stays closed unless the maker opens it. Test (iii) did not match on c00625, so K5 waits for the maker ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md), with its one non-author review, G3's). **K5 ran on 2026-12-06 after the maker's "Yes, run K5":** `k5-v7` meets its time-to-size check (e = +0.0317), and its matched v6 control stopped at the contact guard before reaching size ([K5 results](../../evidence/phase10-known-answer-growth-v1/README.md)). The maker accepted it as read the same day. |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. **Reported 2026-12-01, early, from the four committed tables: V1–V3 are not all at their marks, V4 reads "not converged" and V5 is met.** V1 growing at 16 cells per radius reads +2.50% and +3.27% against 2%, while V2 and V3 are met and V1b is met at 32 cells ([V1–V3](../../evidence/phase10-axisymmetric-v1/README.md), [V1b](../../evidence/phase10-axisymmetric-v1b/README.md)). Hollow depth differs by 18.69% between 0.1 and 0.05 µm at 8 s, while `L`, `R0` and the control pass ([V4](../../evidence/phase10-axisymmetric-v4/README.md)). On marked case C v7 (-8 C) at 0.04375 µm, `solver-axi`'s `uniform-facet` arms grow 1.0242 and 1.0154 of the oracle's geometric mass growth ([V5](../../evidence/phase10-axisymmetric-v5/README.md)); V5 does not test the rule V4 found not to converge, "matched cross-check" is the agent's reading, and an overrule of the marked case could make V5 unmet (case A's basal arm reads 1.138). By the rule January narrows as WP4 states: WP5 and WP6 are dropped by name and January holds one question, which rule for stepped surfaces converges (Plan changes). K5, which was to report with G4, is decided at G3 (WP3 item 10 step 6). One non-author gate review found no blocker ([review](../../evidence/phase10-gate-g4/review.md)). |
 | G5 | 2027-01-15 | The stepped-surface question's candidate rules (re-targeted at G4 on 2026-12-01; it read each WP5 comparison before, Plan changes) | Each candidate rule the question's protocol registers is read "converged", "not converged" or "not read" by the converged test and thresholds that protocol registers, with its grid error, or dropped by name. Unfinished candidates are cut, not extended. A rule that converges is reported to G6 as a numerical finding, not a lead and not a physical identification. **Reported 2026-12-01, early, from January's committed table: both registered candidates read "not converged".** Between 0.1 and 0.05 µm at 8 s hollow depth differs by 16.13% under `all-top` and 35.84% under `slope`, with `L` at 5.72% and 10.44%; grid error at 8 s, `D`'s increments 0.4519, 0.4506 and 0.4341 µm under `all-top` and 0.1207, 0.4266 and 0.8035 µm under `slope`, measured, not extrapolated. The floor arm and the second window are dropped by name, untriggered. No registered rule converges: a numerical finding for G6 about these lattice rules in `solver-axi`, not a lead ([results](../../evidence/phase10-axisymmetric-jan/README.md), [review](../../evidence/phase10-axisymmetric-jan/review.md)). |
-| G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. **Ready to read since 2026-12-06:** the [portfolio review](../reviews/phase10-portfolio-review-g6.md), amended that day for lead 2's saved-field read and again for WP0's missed prediction, recommends counting leads 2 to 4 and closing; lead 1 narrows to "representation/seed", as registered before the read ([WP0 results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md)). Lead 2's read reads "row- or stage-dependent" at entry states ([results](../../evidence/phase10-lead2-saved-field/README.md)). |
+| G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. **Ready to read since 2026-12-06:** the [portfolio review](../reviews/phase10-portfolio-review-g6.md), amended four times that day (for lead 2's saved-field read, the levitation-conditions correction, WP0's missed prediction and lead 1's blocks A and B), recommends counting leads 2 to 4 and closing; lead 1 narrows to "representation/seed", as registered before the read ([WP0 results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md)). Blocks A and B leave that unchanged: block A's prediction is missed and block B's is met ([results](../../evidence/phase10-lead1-blocks-ab-v1/README.md)). Lead 2's read reads "row- or stage-dependent" at entry states ([results](../../evidence/phase10-lead2-saved-field/README.md)). |
 
 ## Approach
 
@@ -194,8 +194,8 @@ scorer's output. Keep every row, hit or miss, and record the outcome beside it.
 | F77 | At least one K5 arm's largest ledger residual exceeds item 5's registered 1e-9 sites | 90% | K5 | **Hit**: 1.46e-8 and 4.87e-9 sites |
 | F78 | Block C's prediction is met: both fine thicknesses read "same direction" on all three faces ([WP0 closeout protocol](#wp0-closeout-protocol-fine-endpoint-table-registered-2026-12-06-before-any-fine-row-result-is-read), item 5). Written with the November 26 interim in view: the narrower width's advantage carried, but the central-fill face or a tie at depth 0 can still miss | 45% | WP0 | **Miss**: both thicknesses read "partial"; the local-fill face reads "none" (38 of 38 central sites attached at the switch in all four rows) and both depth faces "same" (0.3500000000000001 µm) ([results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md)) |
 | F79 | The coarse binary split (w6 survives at the 9.8 µm stop, w8 does not) is reproduced at neither fine thickness. Written with the interim in view, which says the split did not carry | 80% | WP0 | **Hit**: w6 keeps 8 of 8 original intervals and w8 4 of 6 at both thicknesses |
-| F80 | Block A's prediction is missed: width-4 rows with an unfilled center at the switch exist, and none reads "advancing" ([WP7 lead 1 protocol](#wp7-lead-1-protocol-central-filling-blocks-a-and-b-registered-2026-12-06-before-any-block-a-or-b-result-is-read), item 5). Written with the November 12 triage in view, which reports no opening advancing more than one coarse cell in these rows; the residual is a difference between its reader and the analyzer | 85% | WP7 | |
-| F81 | Block B reads "met": all 12 CFL pairs share their class. Written with the triage in view; its summary states no class, and the 2.25 to 2.75 s cutoffs straddle width 4's central filling, where one update's displacement can change whether an opening exists at the switch | 45% | WP7 | |
+| F80 | Block A's prediction is missed: width-4 rows with an unfilled center at the switch exist, and none reads "advancing" ([WP7 lead 1 protocol](#wp7-lead-1-protocol-central-filling-blocks-a-and-b-registered-2026-12-06-before-any-block-a-or-b-result-is-read), item 5). Written with the November 12 triage in view, which reports no opening advancing more than one coarse cell in these rows; the residual is a difference between its reader and the analyzer | 85% | WP7 | **Hit**: at both temperatures the width-4 center is unfilled (0 of 14 sites attached) at the 2 and 2.25 s switches, and those four rows read "closed", largest n 0 ([results](../../evidence/phase10-lead1-blocks-ab-v1/README.md)) |
+| F81 | Block B reads "met": all 12 CFL pairs share their class. Written with the triage in view; its summary states no class, and the 2.25 to 2.75 s cutoffs straddle width 4's central filling, where one update's displacement can change whether an opening exists at the switch | 45% | WP7 | **Hit**: all 12 pairs read "same class", 8 "closed" and 4 "absent at the cutoff"; the switch ages differ by -0.04007482860457445 to +0.006915941365881917 s |
 
 Planning-session values behind F1–F4, for comparison with WP2: continuum over measurement at 300 s
 is 1.8 to 2.8 (history 731b: 5.2); M1 over measurement is 0.93 to 1.23 at 4% and 1.61 to 2.22 at
@@ -3229,12 +3229,15 @@ and WP6's first use was 5d's needles. The step below is kept as registered.
       WP5 and WP6 were dropped at G4 and WP8 is closed, so they owe no page. Done 2026-12-06:
       lead 2's read and K5 have their pinned pages, and WP0's
       [page](../../evidence/phase10-wp0-fine-endpoints-v1/README.md) is committed and pinned with
-      its results.
+      its results. Lead 1's blocks A and B read has its
+      [page](../../evidence/phase10-lead1-blocks-ab-v1/README.md) too, pinned with its results.
 - [x] Portfolio review in the form the Phase 10 criterion requires, for the maker on Jan 29.
       Check: review committed by 2027-01-29. Done 2026-12-05, early:
       [portfolio review](../reviews/phase10-portfolio-review-g6.md), with its one non-author
       [review](../reviews/phase10-portfolio-review-g6-review.md); amended if a later result or a
-      maker decision changes a lead before G6. Amended 2026-12-06 for lead 2's saved-field read.
+      maker decision changes a lead before G6. Amended four times on 2026-12-06: for lead 2's
+      saved-field read, the levitation-conditions correction, WP0's missed prediction and lead
+      1's blocks A and B.
 - [x] Two drafts for the maker to send or not: the Eq. 3.35 misprint note for the monograph's
       author, and the levitation comparison with shape questions for the group that measured it.
       Check: drafts exist; nothing is sent by an agent. The Eq. 3.35 note exists since 2026-12-05
@@ -3254,11 +3257,15 @@ and WP6's first use was 5d's needles. The step below is kept as registered.
       [review](../../evidence/phase10-lead2-saved-field/review.md) found no blocker (`6beb9c1`).
       Exact `npm.cmd test` passed at `6beb9c1`, and the portfolio review's lead 2 was amended
       the same day.
-- [ ] Lead 1's blocks A and B read, for G6 (the maker's standing direction, 2026-12-06). Check:
+- [x] Lead 1's blocks A and B read, for G6 (the maker's standing direction, 2026-12-06). Check:
       the [protocol](#wp7-lead-1-protocol-central-filling-blocks-a-and-b-registered-2026-12-06-before-any-block-a-or-b-result-is-read)
       committed before any block A or B result is read; then the read, one results page and one
       non-author recomputation by 2026-12-08, and the portfolio review's lead 1 amended the same
-      day. Registered 2026-12-06.
+      day. Registered 2026-12-06. Done 2026-12-06: the protocol was committed at `f9e492e` and
+      the scorer at `c18f1aa`, before it read any output; block A's prediction is missed and
+      block B's is met ([results](../../evidence/phase10-lead1-blocks-ab-v1/README.md)). Its one non-author recomputation matched all
+      1,124 values it compared and found no blocker, and the portfolio review's lead 1 was
+      amended the same day.
 
 #### WP7 lead 2 protocol: saved-field read (registered 2026-12-05, before any read code)
 
@@ -5252,6 +5259,51 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   triage already reports no opening advancing more than one coarse cell in these 36 rows, so the
   protocol states what was known, takes that record's boundary for "advances", and adds B's
   classes, which the triage's summary does not state. WP7 gains a box for it.
+- **2026-12-06, lead 1's blocks A and B read and scored (the agent's).** Item 1's 18 analyzer
+  calls ran from this worktree at `f9e492e`, in parallel through WP0's `run-with-receipt.mjs`,
+  from 2026-12-07T01:56:28.816Z to 01:56:30.478Z; each exited 0 with empty stderr. `score.mjs`
+  was committed at `c18f1aa` before it read any output and ran there in 0.219 s; its
+  `table.json` is the results folder's, byte for byte ([results](../../evidence/phase10-lead1-blocks-ab-v1/README.md)).
+  - *Result* (item 5). **Block A's prediction is missed and block B's is met.** At both
+    temperatures the width-4 center is unfilled at the 2 and 2.25 s switches (0 of 14 sites
+    attached) and filled from 2.5 s on (14 of 14). The four unfilled-center rows' original
+    intervals all closed with largest n 0, and no row of the 36 reads "advancing". All 12 CFL
+    pairs read "same class", 8 "closed" and 4 "absent at the cutoff", with switch ages differing
+    by -0.04007482860457445 to +0.006915941365881917 s. All 137 checks pass, among them the five
+    executed negative controls and check 5's triage identity in all 36 rows. F80 and F81 hit.
+  - *What followed* (item 6). Lead 1's narrowing and the recommendation (leads 2 to 4) are
+    unchanged. The [portfolio review](../reviews/phase10-portfolio-review-g6.md) was amended a
+    fourth time, and the [central-filling plan](hil-central-filling-nov11.md) records the 36
+    classes and both verdicts in a dated section, ticks its step and answers its Open question.
+    The triage stands as written. The scorer compared the triage's `terminalOccupancy`, a
+    reported field, with the terminal region count, which is not its quantity; the results page
+    says so and, recomputed from `table.json`, finds it equal to the terminal attached count in
+    36 of 36 rows.
+  - *Review.* One Claude Sonnet 5.5 recomputation in a fresh context (`wf_dbb6dee9-87f`) was
+    instructed to write and run its own script before it opened `table.json`; its transcript and
+    its files' modification times agree with that order but do not prove it. It matched all
+    1,124 values it compared, its provenance checks (a) to (e) pass, and it found no blocker. Its
+    two notes on `score.mjs`, that a scored row also needs a 9.8 µm size selection and that the
+    terminal is compared by tick, with its age through the readout's reconstruction, change no
+    class, verdict or number; they are recorded, not changed
+    ([verification](../../evidence/phase10-lead1-blocks-ab-v1/verification.json)).
+  - *Audit of the page and records.* Before the commit, three read-only lenses (numbers, claims,
+    cross-document consistency) on fresh Claude Sonnet 5.5 contexts without the author's
+    conversation, then one Claude Opus 5.5 refuter (workflow `wf_e77aef09-800`), raised seven
+    findings; the numbers lens found none. The refuter confirmed one, now applied: the G6 row
+    listed three of the portfolio review's four amendments. It refuted six as accurate under the
+    protocol's definitions. Of those, the author applied the refuter's two optional
+    clarifications (the review's summary row says "more than one coarse cell", and the
+    central-filling plan's step says where the analyzer outputs go) and two tightenings (that
+    plan's Open question answer keeps to item 6's timestep half, and the results page says which
+    call values the recomputation read rather than rederived). The review's sentence on unfilled
+    centers stands as written: it is true over every row it names. None of this changed a number,
+    verdict or reading. The lenses were told not to open `out/`, the producer checkout or the NAS.
+  - *Records.* The results folder holds the page, `score.mjs`, `launch-calls.mjs`, `table.json`,
+    the 19 receipts with their logs and the call list (`runs/`), and the recomputation's files
+    (`review/`, `verification.json`), all pinned. The 18 analyzer outputs (16,348,784 bytes) stay
+    untracked under `out/phase10-lead1-blocks-ab/` until the closeout's NAS collection (item 9).
+    Exact `npm.cmd test` at the results commit is item 8's suite.
 
 ## Open questions
 
@@ -5425,8 +5477,8 @@ For the maker:
 - G6 (2027-01-29): which leads count and whether Phase 10 closes. The portfolio review, ready to
   read now, recommends counting leads 2 to 4 and closing. Until 2026-12-06 it recommended leads 1
   to 4; WP0's fine endpoints then missed block C's prediction, and lead 1 narrows to
-  "representation/seed" as registered. Counting lead 1 narrowed is one of the review's
-  alternatives. It stays yours under the standing direction (Plan changes); nothing in this plan
+  "representation/seed" as registered; blocks A and B, read the same day, leave that
+  unchanged. Counting lead 1 narrowed is one of the review's alternatives. It stays yours under the standing direction (Plan changes); nothing in this plan
   decides it.
 
 For the next session:

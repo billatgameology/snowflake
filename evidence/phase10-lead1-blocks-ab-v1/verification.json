@@ -1,0 +1,117 @@
+{
+  "schema": "phase10-lead1-blocks-ab-review-v1",
+  "protocol": "docs/plans/phase10-two-month-program-nov30.md, section 'WP7 lead 1 protocol: central-filling blocks A and B', item 8 (Review)",
+  "reviewer": {
+    "model": "claude-sonnet-5-5",
+    "role": "non-author recomputation (Rule 10); a check, not a second review (Rule 14B)",
+    "context": "fresh: one workflow subagent given the protocol's location, the raw input paths and the order of work; not the author's conversation",
+    "workflowRunId": "wf_dbb6dee9-87f",
+    "startedAt": "2026-12-07T02:04:06.806Z",
+    "lastProgressAt": "2026-12-07T02:07:10.948Z",
+    "toolCalls": 22,
+    "tokens": 153957,
+    "instructedOrder": [
+      "write and run its own script from the 18 analyzer outputs, the readout and the triage before opening table.json, score.mjs or any results page",
+      "then compare every value with table.json by exact equality",
+      "then the provenance checks (a) to (e)",
+      "then read score.mjs and list departures from protocol items 2 to 5"
+    ],
+    "files": [
+      {
+        "path": "review/recompute.mjs",
+        "bytes": 10941,
+        "sha256": "eb70d2dac26d93ec66b3588ddb83ea3a5ce5811539e7a0a09ad8f47fe9069058",
+        "sourceModifiedUtc": "2026-12-07T02:05:31.900Z"
+      },
+      {
+        "path": "review/own-results.json",
+        "bytes": 83179,
+        "sha256": "f94d00f951d0d3ccce8b1192e0e5a359cffbf415fc49fa0b080d466ec8ecda43",
+        "sourceModifiedUtc": "2026-12-07T02:05:32.906Z"
+      },
+      {
+        "path": "review/compare.mjs",
+        "bytes": 7375,
+        "sha256": "a8e304f2bc9a4c440c6623815cd5345f074c34d354aa8a64488d10cf6f59c012",
+        "sourceModifiedUtc": "2026-12-07T02:06:20.123Z"
+      },
+      {
+        "path": "review/compare-results.json",
+        "bytes": 116,
+        "sha256": "4ad9fbbee0c697bebecff85e7e760a1d202a30a883d9840bd8c1a9c5b370b743",
+        "sourceModifiedUtc": "2026-12-07T02:06:21.035Z"
+      }
+    ],
+    "orderSupport": "The reviewer's transcript shows recompute.mjs written at 2026-12-07T02:05:31.870Z and run at 02:05:32.536Z, table.json first opened at 02:05:41.571Z, compare.mjs written at 02:06:20.092Z and score.mjs first read at 02:06:33.393Z, with no later write to recompute.mjs or own-results.json; the files' modification times agree. They support the instructed order; they do not prove it."
+  },
+  "result": {
+    "ownScriptPaths": [
+      "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432/evidence/phase10-lead1-blocks-ab-v1/review/recompute.mjs",
+      "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432/evidence/phase10-lead1-blocks-ab-v1/review/compare.mjs"
+    ],
+    "ownResultsPath": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432/evidence/phase10-lead1-blocks-ab-v1/review/own-results.json",
+    "rowsRecomputed": 36,
+    "fieldsCompared": 1124,
+    "differences": [],
+    "verdicts": {
+      "ownA": "missed",
+      "ownB": "met",
+      "tableA": "missed",
+      "tableB": "met"
+    },
+    "classCensus": "26 closed, 10 absent at the cutoff, 0 advancing, 0 survives (36 rows, all readout status size-endpoint). No row has n >= 2; three width-3 A rows (a-t4p5-w3-s3, a-t5-w3-s3, a-t5-w3-s4) have largest n = 1, none an advancing interval. Width-4 unfilled at the switch (F_occ 0 of 14): a-t4p5-w4-s2, -s2p25, a-t5-w4-s2, -s2p25, all closed with n 0; width-4 cutoffs 2.5, 2.75 and 3 s are filled (14 of 14) and absent at the cutoff, cutoff 4 s filled and closed. All 12 B pairs read same class.",
+    "provenance": [
+      {
+        "check": "3a analyzer outputs written at f9e492e, clean",
+        "passed": true,
+        "detail": "All 18 analyzer outputs have provenance.analysisGitHead f9e492e57e1552d22df0a29bfd680ab83904b1ef and analysisWorktreeDirty false."
+      },
+      {
+        "check": "3b analyzer mtimes after f9e492e commit time",
+        "passed": true,
+        "detail": "f9e492e committed 2026-12-06T17:55:50-08:00; all 18 analyzer files have later modification times (generatedAt about 2026-12-07T01:56Z)."
+      },
+      {
+        "check": "3c table.json provenance and mtime",
+        "passed": true,
+        "detail": "provenance.gitHead is c18f1aad8df2573d2afc0d5819f0f390113a9a0b, worktreeDirty false; mtime 2026-12-07T02:02:05.774Z is after c18f1aa commit time 2026-12-06T18:02:00-08:00 (2026-12-07T02:02:00Z)."
+      },
+      {
+        "check": "3d f9e492e is an ancestor of c18f1aa",
+        "passed": true,
+        "detail": "git merge-base --is-ancestor succeeded; git log f9e492e..c18f1aa shows only c18f1aa."
+      },
+      {
+        "check": "3e receipts exit code 0",
+        "passed": true,
+        "detail": "19 receipt files in out/phase10-lead1-blocks-ab/logs (18 analyzer calls plus score.receipt.json), all exitCode 0."
+      },
+      {
+        "check": "order of work",
+        "passed": true,
+        "detail": "recompute.mjs was written and run, and own-results.json written, before table.json, score.mjs or any results page was opened. I first listed the contents of the analysis and logs directories and read analyzer output keys and the readout and triage structure to learn formats; I did not read any table.json or score.mjs content until after compare.mjs was written and run."
+      },
+      {
+        "check": "two paths and triage identity (own recomputation)",
+        "passed": true,
+        "detail": "For all 36 rows: analyzer switch cycle and time equal the readout width-last-active last state tick and time; F_occ count equals that state's centralAttachedCount with 14 centralCells; terminal cycle and time equal the readout terminal label and reconstruction. Triage switchTick, switchTimeSeconds and centralAttachedAtSwitch equal the analyzer switch cycle, time and F_occ count in all 36 rows. Every n is within 1e-9 of an integer. Per-row values agree across every call that holds the row. differingFields: A cohort and pair calls [], four B calls [cflFill]."
+      }
+    ],
+    "departuresFromProtocol": [
+      "The task listed the readout, triage and 18 analyzer outputs as the only inputs; while learning formats I also read the analyzer source file runner/src/post-phase10-cavity-analysis.ts only via grep for endExclusive (not opened in full), which is within the instructions.",
+      "Row class and verdict logic applied item 3 and 5 literally; for an unscored row I implemented the incomplete rule (A incomplete unless met; B incomplete unless a pair disagrees), but no row was unscored so this path was not exercised.",
+      "Open-at-stop was taken as originalOpeningIntervals[].endExclusive being null or undefined, per the analyzer's EnclosureEpisode type; no original interval was open in any of the 56 original intervals."
+    ],
+    "notChecked": [
+      "D (maxStraightOpenDepthBelowAxialEnvelopeUm), straight-open layers, waist and attached count at the switch, common-age quarters, 9.8 um and T_B were not recomputed; neither were F_fill, the A-pair added spans and added attached counts, new post-switch intervals, and the readout-vs-triage non-identity field differences.",
+      "Check 1 content (each analyzer source SHA-256 against the owner manifest, readout bytes and digest against WP0's pin) and the scorer's executed negative controls were not re-executed; I only compared that the table's recorded check results agree with my own findings where I had an independent value (triage identity, two-path agreement, differingFields).",
+      "The analyzer itself (cavity detection, probeOccupiedCount, tip-advance computation) and the readout's centralAttachedCount were taken as given; the 14 sites were not recounted from decoded states or raw rows.",
+      "Results page README.md, the F80 and F81 forecast outcomes, the portfolio review amendment and the exact npm test were not examined.",
+      "B pairs' D at T_B and 9.8 um and the bracket objects were not recomputed (the switch cycle, time, difference and F_occ were).",
+      "Table compare covers only values in own-results.json mapped by hand to table paths (1124 fields); table fields I did not map (samples, localFill, whole, sourceCount, size.state, inputs) are unverified."
+    ],
+    "blocker": false,
+    "summary": "My own script recomputed all 36 rows from the 18 analyzer outputs and the readout, and it reproduced the scorer's table with zero differences across 1124 exactly compared fields: A is missed (four unfilled width-4 rows, all closed with n 0) and B is met (all 12 pairs same class). The census is 26 closed and 10 absent at the cutoff, with no n of 2 or more, and the triage switch fields equal mine in all 36 rows. Provenance checks 3a to 3e all pass. score.mjs has no departure from protocol items 2 to 5 that could change a class, a verdict or a reported number; the minor differences (scored also requires a size selection, the terminal label is compared by tick only) change nothing here."
+  },
+  "authorDisposition": "No blocker. The two differences the reviewer notes in score.mjs change no class, verdict or reported number here: a scored row also needs a 9.8 um size selection (all 36 have one, exact), and the terminal label is compared by tick, with the terminal age compared through the readout's reconstruction. Both are recorded, not changed. The reviewer's notChecked list stands as the review's limits; the results page's reported, not deciding values (depths, waists, spans, fills, new intervals and the triage's non-identity fields) rest on the scorer alone."
+}

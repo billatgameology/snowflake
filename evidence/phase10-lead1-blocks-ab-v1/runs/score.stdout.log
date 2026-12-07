@@ -1,0 +1,20 @@
+{
+  "out": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\phase10-lead1-blocks-ab\\score\\table.json",
+  "allChecksPassed": true,
+  "failed": [],
+  "verdicts": {
+    "A": "missed",
+    "B": "met",
+    "provisional": null
+  },
+  "forecasts": {
+    "F80": "hit",
+    "F81": "hit"
+  },
+  "classes": {
+    "advancing": 0,
+    "survives": 0,
+    "closed": 26,
+    "absent at the cutoff": 10
+  }
+}

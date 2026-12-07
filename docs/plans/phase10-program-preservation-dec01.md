@@ -664,8 +664,10 @@ to D. The tracked receipt copies are byte-identical to the NAS receipts (equal S
   ([receipt](../../evidence/phase10-program-preservation-dec01/detached-retirement-2026-12-06.json)).
   The moved originals stay; pruning them is still a separate decision.
 - The task worktree's full closeout is a later step: the development runs, the known-answer outputs
-  (`out/phase10-known-answer*/`), `out/intake/`, `out/restores/` (exact copies of immutable
-  collections), this plan's staging, and anything else its inventory finds then.
+  (`out/phase10-known-answer*/`), lead 1's blocks A and B analyzer outputs
+  (`out/phase10-lead1-blocks-ab/`, item 9 of the program plan's WP7 lead 1 protocol),
+  `out/intake/`, `out/restores/` (exact copies of immutable collections), this plan's staging,
+  and anything else its inventory finds then.
 - E's originals stay where they are: the producer checkout, read only to this program, and the
   task worktree's `out/phase10-wp0-closeout/`. Closing or pruning the producer checkout is its
   owner's separate decision under Rules 15 and 16; publishing E removes the need to keep that

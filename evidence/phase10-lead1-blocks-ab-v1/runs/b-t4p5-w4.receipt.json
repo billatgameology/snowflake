@@ -1,0 +1,36 @@
+{
+  "schema": "phase10-wp0-run-receipt-v1",
+  "name": "b-t4p5-w4",
+  "argv": [
+    "node",
+    "runner/src/post-phase10-cavity-analysis.ts",
+    "rows",
+    "out\\phase10-lead1-blocks-ab\\analysis\\b-t4p5-w4.json",
+    "out\\restores\\hil-central-filling-2026-11-11\\hil-central-filling-nov11\\rows\\cf11-hil-a-t4p5-w4-s2p25",
+    "out\\restores\\hil-central-filling-2026-11-11\\hil-central-filling-nov11\\rows\\cf11-hil-a-t4p5-w4-s2p5",
+    "out\\restores\\hil-central-filling-2026-11-11\\hil-central-filling-nov11\\rows\\cf11-hil-a-t4p5-w4-s2p75",
+    "out\\restores\\hil-central-filling-2026-11-11\\hil-central-filling-nov11\\rows\\cf11-hil-b-t4p5-w4-s2p25",
+    "out\\restores\\hil-central-filling-2026-11-11\\hil-central-filling-nov11\\rows\\cf11-hil-b-t4p5-w4-s2p5",
+    "out\\restores\\hil-central-filling-2026-11-11\\hil-central-filling-nov11\\rows\\cf11-hil-b-t4p5-w4-s2p75"
+  ],
+  "cwd": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432",
+  "node": "v24.13.1",
+  "pid": 28716,
+  "startedAt": "2026-12-07T01:56:29.010Z",
+  "endedAt": "2026-12-07T01:56:30.296Z",
+  "wallSeconds": 1.286,
+  "exitCode": 0,
+  "signal": null,
+  "gitBefore": {
+    "head": "f9e492e57e1552d22df0a29bfd680ab83904b1ef",
+    "clean": true,
+    "porcelain": ""
+  },
+  "gitAfter": {
+    "head": "f9e492e57e1552d22df0a29bfd680ab83904b1ef",
+    "clean": true,
+    "porcelain": ""
+  },
+  "stdoutLog": "b-t4p5-w4.stdout.log",
+  "stderrLog": "b-t4p5-w4.stderr.log"
+}

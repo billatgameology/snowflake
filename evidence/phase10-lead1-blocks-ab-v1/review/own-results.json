@@ -1,0 +1,2989 @@
+{
+  "schema": "lead1-blocks-ab-own-recompute-v1",
+  "rowCount": 36,
+  "calls": {
+    "a-pair-t4p5-s2": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 73.11121692714747,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t4p5-w3-s2",
+        "cf11-hil-a-t4p5-w4-s2"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t4p5-s2p25": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 73.33609643281629,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t4p5-w3-s2p25",
+        "cf11-hil-a-t4p5-w4-s2p25"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t4p5-s2p5": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 73.6749229135414,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t4p5-w3-s2p5",
+        "cf11-hil-a-t4p5-w4-s2p5"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t4p5-s2p75": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 75.00097906044122,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t4p5-w3-s2p75",
+        "cf11-hil-a-t4p5-w4-s2p75"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t4p5-s3": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 74.92528922353165,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t4p5-w3-s3",
+        "cf11-hil-a-t4p5-w4-s3"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t4p5-s4": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 76.92909865671278,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t4p5-w3-s4",
+        "cf11-hil-a-t4p5-w4-s4"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t5-s2": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 74.46926615273286,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t5-w3-s2",
+        "cf11-hil-a-t5-w4-s2"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t5-s2p25": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 74.89066500892164,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t5-w3-s2p25",
+        "cf11-hil-a-t5-w4-s2p25"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t5-s2p5": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 75.29065013037199,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t5-w3-s2p5",
+        "cf11-hil-a-t5-w4-s2p5"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t5-s2p75": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 75.30241494993484,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t5-w3-s2p75",
+        "cf11-hil-a-t5-w4-s2p75"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t5-s3": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 75.34774673350604,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t5-w3-s3",
+        "cf11-hil-a-t5-w4-s3"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-pair-t5-s4": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 77.49374968537998,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t5-w3-s4",
+        "cf11-hil-a-t5-w4-s4"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-t4p5": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 73.11121692714747,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t4p5-w3-s2",
+        "cf11-hil-a-t4p5-w3-s2p25",
+        "cf11-hil-a-t4p5-w3-s2p5",
+        "cf11-hil-a-t4p5-w3-s2p75",
+        "cf11-hil-a-t4p5-w3-s3",
+        "cf11-hil-a-t4p5-w3-s4",
+        "cf11-hil-a-t4p5-w4-s2",
+        "cf11-hil-a-t4p5-w4-s2p25",
+        "cf11-hil-a-t4p5-w4-s2p5",
+        "cf11-hil-a-t4p5-w4-s2p75",
+        "cf11-hil-a-t4p5-w4-s3",
+        "cf11-hil-a-t4p5-w4-s4"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "a-t5": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 74.46926615273286,
+      "differingFields": [],
+      "rowIds": [
+        "cf11-hil-a-t5-w3-s2",
+        "cf11-hil-a-t5-w3-s2p25",
+        "cf11-hil-a-t5-w3-s2p5",
+        "cf11-hil-a-t5-w3-s2p75",
+        "cf11-hil-a-t5-w3-s3",
+        "cf11-hil-a-t5-w3-s4",
+        "cf11-hil-a-t5-w4-s2",
+        "cf11-hil-a-t5-w4-s2p25",
+        "cf11-hil-a-t5-w4-s2p5",
+        "cf11-hil-a-t5-w4-s2p75",
+        "cf11-hil-a-t5-w4-s3",
+        "cf11-hil-a-t5-w4-s4"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "b-t4p5-w3": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 72.87928313038074,
+      "differingFields": [
+        "cflFill"
+      ],
+      "rowIds": [
+        "cf11-hil-a-t4p5-w3-s2p25",
+        "cf11-hil-a-t4p5-w3-s2p5",
+        "cf11-hil-a-t4p5-w3-s2p75",
+        "cf11-hil-b-t4p5-w3-s2p25",
+        "cf11-hil-b-t4p5-w3-s2p5",
+        "cf11-hil-b-t4p5-w3-s2p75"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "b-t4p5-w4": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 72.70115392803262,
+      "differingFields": [
+        "cflFill"
+      ],
+      "rowIds": [
+        "cf11-hil-a-t4p5-w4-s2p25",
+        "cf11-hil-a-t4p5-w4-s2p5",
+        "cf11-hil-a-t4p5-w4-s2p75",
+        "cf11-hil-b-t4p5-w4-s2p25",
+        "cf11-hil-b-t4p5-w4-s2p5",
+        "cf11-hil-b-t4p5-w4-s2p75"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "b-t5-w3": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 74.42166732650686,
+      "differingFields": [
+        "cflFill"
+      ],
+      "rowIds": [
+        "cf11-hil-a-t5-w3-s2p25",
+        "cf11-hil-a-t5-w3-s2p5",
+        "cf11-hil-a-t5-w3-s2p75",
+        "cf11-hil-b-t5-w3-s2p25",
+        "cf11-hil-b-t5-w3-s2p5",
+        "cf11-hil-b-t5-w3-s2p75"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0"
+      ]
+    },
+    "b-t5-w4": {
+      "groupCount": 1,
+      "commonTerminalTimeSeconds": 74.34845407959664,
+      "differingFields": [
+        "cflFill"
+      ],
+      "rowIds": [
+        "cf11-hil-a-t5-w4-s2p25",
+        "cf11-hil-a-t5-w4-s2p5",
+        "cf11-hil-a-t5-w4-s2p75",
+        "cf11-hil-b-t5-w4-s2p25",
+        "cf11-hil-b-t5-w4-s2p5",
+        "cf11-hil-b-t5-w4-s2p75"
+      ],
+      "allRequestedRowsAdmissible": true,
+      "rowStatuses": [
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0",
+        "complete:0"
+      ]
+    }
+  },
+  "rows": {
+    "cf11-hil-a-t4p5-w3-s2": {
+      "callsContaining": [
+        "a-pair-t4p5-s2",
+        "a-t4p5"
+      ],
+      "switchCycle": 50,
+      "switchTimeSeconds": 2.025744191905915,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1314,
+      "terminalTimeSeconds": 73.17573000245342,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 2,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 50,
+        "lastLabelStateTick": 50,
+        "lastLabelStateTime": 2.025744191905915,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1314,
+        "terminalLabelTime": 73.17573000245342,
+        "reconTerminalCycle": 1314,
+        "reconTerminalTime": 73.17573000245342,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w3-s2p25": {
+      "callsContaining": [
+        "a-pair-t4p5-s2p25",
+        "a-t4p5",
+        "b-t4p5-w3"
+      ],
+      "switchCycle": 56,
+      "switchTimeSeconds": 2.294747206997644,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1396,
+      "terminalTimeSeconds": 73.38808586184085,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 2.25,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 56,
+        "lastLabelStateTick": 56,
+        "lastLabelStateTime": 2.294747206997644,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1396,
+        "terminalLabelTime": 73.38808586184085,
+        "reconTerminalCycle": 1396,
+        "reconTerminalTime": 73.38808586184085,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w3-s2p5": {
+      "callsContaining": [
+        "a-pair-t4p5-s2p5",
+        "a-t4p5",
+        "b-t4p5-w3"
+      ],
+      "switchCycle": 61,
+      "switchTimeSeconds": 2.5189163862378123,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1466,
+      "terminalTimeSeconds": 73.9674351300487,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 2.5,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 61,
+        "lastLabelStateTick": 61,
+        "lastLabelStateTime": 2.5189163862378123,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1466,
+        "terminalLabelTime": 73.9674351300487,
+        "reconTerminalCycle": 1466,
+        "reconTerminalTime": 73.9674351300487,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w3-s2p75": {
+      "callsContaining": [
+        "a-pair-t4p5-s2p75",
+        "a-t4p5",
+        "b-t4p5-w3"
+      ],
+      "switchCycle": 67,
+      "switchTimeSeconds": 2.7879194013228843,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1459,
+      "terminalTimeSeconds": 75.14350363906347,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 2.75,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 67,
+        "lastLabelStateTick": 67,
+        "lastLabelStateTime": 2.7879194013228843,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1459,
+        "terminalLabelTime": 75.14350363906347,
+        "reconTerminalCycle": 1459,
+        "reconTerminalTime": 75.14350363906347,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w3-s3": {
+      "callsContaining": [
+        "a-pair-t4p5-s3",
+        "a-t4p5"
+      ],
+      "switchCycle": 72,
+      "switchTimeSeconds": 3.0120885805581357,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 1,
+          "nRounded": 1,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 1,
+          "nRounded": 1,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 1,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1404,
+      "terminalTimeSeconds": 74.92528922353165,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 3,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 72,
+        "lastLabelStateTick": 72,
+        "lastLabelStateTime": 3.0120885805581357,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1404,
+        "terminalLabelTime": 74.92528922353165,
+        "reconTerminalCycle": 1404,
+        "reconTerminalTime": 74.92528922353165,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w3-s4": {
+      "callsContaining": [
+        "a-pair-t4p5-s4",
+        "a-t4p5"
+      ],
+      "switchCycle": 101,
+      "switchTimeSeconds": 4.013214020291431,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": -2,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 2,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1561,
+      "terminalTimeSeconds": 76.92909865671278,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 4,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 101,
+        "lastLabelStateTick": 101,
+        "lastLabelStateTime": 4.013214020291431,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1561,
+        "terminalLabelTime": 76.92909865671278,
+        "reconTerminalCycle": 1561,
+        "reconTerminalTime": 76.92909865671278,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w4-s2": {
+      "callsContaining": [
+        "a-pair-t4p5-s2",
+        "a-t4p5"
+      ],
+      "switchCycle": 46,
+      "switchTimeSeconds": 2.0066832652628843,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1310,
+      "terminalTimeSeconds": 73.11121692714747,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 2,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 46,
+        "lastLabelStateTick": 46,
+        "lastLabelStateTime": 2.0066832652628843,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1310,
+        "terminalLabelTime": 73.11121692714747,
+        "reconTerminalCycle": 1310,
+        "reconTerminalTime": 73.11121692714747,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w4-s2p25": {
+      "callsContaining": [
+        "a-pair-t4p5-s2p25",
+        "a-t4p5",
+        "b-t4p5-w4"
+      ],
+      "switchCycle": 52,
+      "switchTimeSeconds": 2.2756862856324154,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1358,
+      "terminalTimeSeconds": 73.33609643281629,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 2.25,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 52,
+        "lastLabelStateTick": 52,
+        "lastLabelStateTime": 2.2756862856324154,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1358,
+        "terminalLabelTime": 73.33609643281629,
+        "reconTerminalCycle": 1358,
+        "reconTerminalTime": 73.33609643281629,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w4-s2p5": {
+      "callsContaining": [
+        "a-pair-t4p5-s2p5",
+        "a-t4p5",
+        "b-t4p5-w4"
+      ],
+      "switchCycle": 57,
+      "switchTimeSeconds": 2.500416126058739,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [],
+      "nonIntegerN": 0,
+      "maxN": null,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "absent at the cutoff",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1443,
+      "terminalTimeSeconds": 73.6749229135414,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 2.5,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 57,
+        "lastLabelStateTick": 57,
+        "lastLabelStateTime": 2.500416126058739,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1443,
+        "terminalLabelTime": 73.6749229135414,
+        "reconTerminalCycle": 1443,
+        "reconTerminalTime": 73.6749229135414,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w4-s2p75": {
+      "callsContaining": [
+        "a-pair-t4p5-s2p75",
+        "a-t4p5",
+        "b-t4p5-w4"
+      ],
+      "switchCycle": 63,
+      "switchTimeSeconds": 2.7710735860733045,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [],
+      "nonIntegerN": 0,
+      "maxN": null,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "absent at the cutoff",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1504,
+      "terminalTimeSeconds": 75.00097906044122,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 2.75,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 63,
+        "lastLabelStateTick": 63,
+        "lastLabelStateTime": 2.7710735860733045,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1504,
+        "terminalLabelTime": 75.00097906044122,
+        "reconTerminalCycle": 1504,
+        "reconTerminalTime": 75.00097906044122,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w4-s3": {
+      "callsContaining": [
+        "a-pair-t4p5-s3",
+        "a-t4p5"
+      ],
+      "switchCycle": 69,
+      "switchTimeSeconds": 3.0417119603868943,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [],
+      "nonIntegerN": 0,
+      "maxN": null,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "absent at the cutoff",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1420,
+      "terminalTimeSeconds": 74.95140685298769,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 3,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 69,
+        "lastLabelStateTick": 69,
+        "lastLabelStateTime": 3.0417119603868943,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1420,
+        "terminalLabelTime": 74.95140685298769,
+        "reconTerminalCycle": 1420,
+        "reconTerminalTime": 74.95140685298769,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t4p5-w4-s4": {
+      "callsContaining": [
+        "a-pair-t4p5-s4",
+        "a-t4p5"
+      ],
+      "switchCycle": 97,
+      "switchTimeSeconds": 4.024584702564979,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [
+        {
+          "offset": -2,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 2,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1554,
+      "terminalTimeSeconds": 76.96288123040168,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 4,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 97,
+        "lastLabelStateTick": 97,
+        "lastLabelStateTime": 4.024584702564979,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1554,
+        "terminalLabelTime": 76.96288123040168,
+        "reconTerminalCycle": 1554,
+        "reconTerminalTime": 76.96288123040168,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w3-s2": {
+      "callsContaining": [
+        "a-pair-t5-s2",
+        "a-t5"
+      ],
+      "switchCycle": 52,
+      "switchTimeSeconds": 2.034556146752752,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1442,
+      "terminalTimeSeconds": 74.62540921593713,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 2,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 52,
+        "lastLabelStateTick": 52,
+        "lastLabelStateTime": 2.034556146752752,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1442,
+        "terminalLabelTime": 74.62540921593713,
+        "reconTerminalCycle": 1442,
+        "reconTerminalTime": 74.62540921593713,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w3-s2p25": {
+      "callsContaining": [
+        "a-pair-t5-s2p25",
+        "a-t5",
+        "b-t5-w3"
+      ],
+      "switchCycle": 58,
+      "switchTimeSeconds": 2.2928000176586347,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1469,
+      "terminalTimeSeconds": 75.1334692613468,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 2.25,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 58,
+        "lastLabelStateTick": 58,
+        "lastLabelStateTime": 2.2928000176586347,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1469,
+        "terminalLabelTime": 75.1334692613468,
+        "reconTerminalCycle": 1469,
+        "reconTerminalTime": 75.1334692613468,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w3-s2p5": {
+      "callsContaining": [
+        "a-pair-t5-s2p5",
+        "a-t5",
+        "b-t5-w3"
+      ],
+      "switchCycle": 63,
+      "switchTimeSeconds": 2.5080032434048785,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1466,
+      "terminalTimeSeconds": 75.29065013037199,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 2.5,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 63,
+        "lastLabelStateTick": 63,
+        "lastLabelStateTime": 2.5080032434048785,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1466,
+        "terminalLabelTime": 75.29065013037199,
+        "reconTerminalCycle": 1466,
+        "reconTerminalTime": 75.29065013037199,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w3-s2p75": {
+      "callsContaining": [
+        "a-pair-t5-s2p75",
+        "a-t5",
+        "b-t5-w3"
+      ],
+      "switchCycle": 69,
+      "switchTimeSeconds": 2.7662471142903042,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1456,
+      "terminalTimeSeconds": 75.30241494993484,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 2.75,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 69,
+        "lastLabelStateTick": 69,
+        "lastLabelStateTime": 2.7662471142903042,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1456,
+        "terminalLabelTime": 75.30241494993484,
+        "reconTerminalCycle": 1456,
+        "reconTerminalTime": 75.30241494993484,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w3-s3": {
+      "callsContaining": [
+        "a-pair-t5-s3",
+        "a-t5"
+      ],
+      "switchCycle": 75,
+      "switchTimeSeconds": 3.024490985165111,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 1,
+          "nRounded": 1,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 1,
+          "nRounded": 1,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 1,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1459,
+      "terminalTimeSeconds": 75.36144552370466,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 3,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 75,
+        "lastLabelStateTick": 75,
+        "lastLabelStateTime": 3.024490985165111,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1459,
+        "terminalLabelTime": 75.36144552370466,
+        "reconTerminalCycle": 1459,
+        "reconTerminalTime": 75.36144552370466,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w3-s4": {
+      "callsContaining": [
+        "a-pair-t5-s4",
+        "a-t5"
+      ],
+      "switchCycle": 106,
+      "switchTimeSeconds": 4.016349819321067,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": -2,
+          "side": "lower",
+          "n": 1,
+          "nRounded": 1,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 2,
+          "side": "upper",
+          "n": 1,
+          "nRounded": 1,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 1,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1521,
+      "terminalTimeSeconds": 77.49374968537998,
+      "cflFill": 0.025,
+      "widthCells": 3,
+      "cutoffSeconds": 4,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 106,
+        "lastLabelStateTick": 106,
+        "lastLabelStateTime": 4.016349819321067,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1521,
+        "terminalLabelTime": 77.49374968537998,
+        "reconTerminalCycle": 1521,
+        "reconTerminalTime": 77.49374968537998,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w4-s2": {
+      "callsContaining": [
+        "a-pair-t5-s2",
+        "a-t5"
+      ],
+      "switchCycle": 48,
+      "switchTimeSeconds": 2.011579394996069,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1399,
+      "terminalTimeSeconds": 74.46926615273286,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 2,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 48,
+        "lastLabelStateTick": 48,
+        "lastLabelStateTime": 2.011579394996069,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1399,
+        "terminalLabelTime": 74.46926615273286,
+        "reconTerminalCycle": 1399,
+        "reconTerminalTime": 74.46926615273286,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w4-s2p25": {
+      "callsContaining": [
+        "a-pair-t5-s2p25",
+        "a-t5",
+        "b-t5-w4"
+      ],
+      "switchCycle": 54,
+      "switchTimeSeconds": 2.269823265921394,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1461,
+      "terminalTimeSeconds": 74.89066500892164,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 2.25,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 54,
+        "lastLabelStateTick": 54,
+        "lastLabelStateTime": 2.269823265921394,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1461,
+        "terminalLabelTime": 74.89066500892164,
+        "reconTerminalCycle": 1461,
+        "reconTerminalTime": 74.89066500892164,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w4-s2p5": {
+      "callsContaining": [
+        "a-pair-t5-s2p5",
+        "a-t5",
+        "b-t5-w4"
+      ],
+      "switchCycle": 60,
+      "switchTimeSeconds": 2.529110014377978,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [],
+      "nonIntegerN": 0,
+      "maxN": null,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "absent at the cutoff",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1459,
+      "terminalTimeSeconds": 75.36125968117871,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 2.5,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 60,
+        "lastLabelStateTick": 60,
+        "lastLabelStateTime": 2.529110014377978,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1459,
+        "terminalLabelTime": 75.36125968117871,
+        "reconTerminalCycle": 1459,
+        "reconTerminalTime": 75.36125968117871,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w4-s2p75": {
+      "callsContaining": [
+        "a-pair-t5-s2p75",
+        "a-t5",
+        "b-t5-w4"
+      ],
+      "switchCycle": 66,
+      "switchTimeSeconds": 2.7882444579408547,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [],
+      "nonIntegerN": 0,
+      "maxN": null,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "absent at the cutoff",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1450,
+      "terminalTimeSeconds": 75.49940529869903,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 2.75,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 66,
+        "lastLabelStateTick": 66,
+        "lastLabelStateTime": 2.7882444579408547,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1450,
+        "terminalLabelTime": 75.49940529869903,
+        "reconTerminalCycle": 1450,
+        "reconTerminalTime": 75.49940529869903,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w4-s3": {
+      "callsContaining": [
+        "a-pair-t5-s3",
+        "a-t5"
+      ],
+      "switchCycle": 71,
+      "switchTimeSeconds": 3.0041898275968046,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [],
+      "nonIntegerN": 0,
+      "maxN": null,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "absent at the cutoff",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1454,
+      "terminalTimeSeconds": 75.34774673350604,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 3,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 71,
+        "lastLabelStateTick": 71,
+        "lastLabelStateTime": 3.0041898275968046,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1454,
+        "terminalLabelTime": 75.34774673350604,
+        "reconTerminalCycle": 1454,
+        "reconTerminalTime": 75.34774673350604,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-a-t5-w4-s4": {
+      "callsContaining": [
+        "a-pair-t5-s4",
+        "a-t5"
+      ],
+      "switchCycle": 102,
+      "switchTimeSeconds": 4.027595365950434,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [
+        {
+          "offset": -2,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 2,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 1514,
+      "terminalTimeSeconds": 77.71748513748722,
+      "cflFill": 0.025,
+      "widthCells": 4,
+      "cutoffSeconds": 4,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 102,
+        "lastLabelStateTick": 102,
+        "lastLabelStateTime": 4.027595365950434,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 1514,
+        "terminalLabelTime": 77.71748513748722,
+        "reconTerminalCycle": 1514,
+        "reconTerminalTime": 77.71748513748722,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t4p5-w3-s2p25": {
+      "callsContaining": [
+        "b-t4p5-w3"
+      ],
+      "switchCycle": 110,
+      "switchTimeSeconds": 2.2546723783930696,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2710,
+      "terminalTimeSeconds": 72.87928313038074,
+      "cflFill": 0.0125,
+      "widthCells": 3,
+      "cutoffSeconds": 2.25,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 110,
+        "lastLabelStateTick": 110,
+        "lastLabelStateTime": 2.2546723783930696,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2710,
+        "terminalLabelTime": 72.87928313038074,
+        "reconTerminalCycle": 2710,
+        "reconTerminalTime": 72.87928313038074,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t4p5-w3-s2p5": {
+      "callsContaining": [
+        "b-t4p5-w3"
+      ],
+      "switchCycle": 121,
+      "switchTimeSeconds": 2.50125847554987,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2900,
+      "terminalTimeSeconds": 73.6145586627316,
+      "cflFill": 0.0125,
+      "widthCells": 3,
+      "cutoffSeconds": 2.5,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 121,
+        "lastLabelStateTick": 121,
+        "lastLabelStateTime": 2.50125847554987,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2900,
+        "terminalLabelTime": 73.6145586627316,
+        "reconTerminalCycle": 2900,
+        "reconTerminalTime": 73.6145586627316,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t4p5-w3-s2p75": {
+      "callsContaining": [
+        "b-t4p5-w3"
+      ],
+      "switchCycle": 133,
+      "switchTimeSeconds": 2.7702614906260328,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2998,
+      "terminalTimeSeconds": 74.52400569564843,
+      "cflFill": 0.0125,
+      "widthCells": 3,
+      "cutoffSeconds": 2.75,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 133,
+        "lastLabelStateTick": 133,
+        "lastLabelStateTime": 2.7702614906260328,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2998,
+        "terminalLabelTime": 74.52400569564843,
+        "reconTerminalCycle": 2998,
+        "reconTerminalTime": 74.52400569564843,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t4p5-w4-s2p25": {
+      "callsContaining": [
+        "b-t4p5-w4"
+      ],
+      "switchCycle": 103,
+      "switchTimeSeconds": 2.2601835541821176,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2651,
+      "terminalTimeSeconds": 72.70115392803262,
+      "cflFill": 0.0125,
+      "widthCells": 4,
+      "cutoffSeconds": 2.25,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 103,
+        "lastLabelStateTick": 103,
+        "lastLabelStateTime": 2.2601835541821176,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2651,
+        "terminalLabelTime": 72.70115392803262,
+        "reconTerminalCycle": 2651,
+        "reconTerminalTime": 72.70115392803262,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t4p5-w4-s2p5": {
+      "callsContaining": [
+        "b-t4p5-w4"
+      ],
+      "switchCycle": 114,
+      "switchTimeSeconds": 2.507332067424621,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [],
+      "nonIntegerN": 0,
+      "maxN": null,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "absent at the cutoff",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2845,
+      "terminalTimeSeconds": 73.38205152549452,
+      "cflFill": 0.0125,
+      "widthCells": 4,
+      "cutoffSeconds": 2.5,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 114,
+        "lastLabelStateTick": 114,
+        "lastLabelStateTime": 2.507332067424621,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2845,
+        "terminalLabelTime": 73.38205152549452,
+        "reconTerminalCycle": 2845,
+        "reconTerminalTime": 73.38205152549452,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t4p5-w4-s2p75": {
+      "callsContaining": [
+        "b-t4p5-w4"
+      ],
+      "switchCycle": 125,
+      "switchTimeSeconds": 2.755417261113514,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [],
+      "nonIntegerN": 0,
+      "maxN": null,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "absent at the cutoff",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2996,
+      "terminalTimeSeconds": 74.4101713263002,
+      "cflFill": 0.0125,
+      "widthCells": 4,
+      "cutoffSeconds": 2.75,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 125,
+        "lastLabelStateTick": 125,
+        "lastLabelStateTime": 2.755417261113514,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2996,
+        "terminalLabelTime": 74.4101713263002,
+        "reconTerminalCycle": 2996,
+        "reconTerminalTime": 74.4101713263002,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t5-w3-s2p25": {
+      "callsContaining": [
+        "b-t5-w3"
+      ],
+      "switchCycle": 114,
+      "switchTimeSeconds": 2.2540744271829696,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2915,
+      "terminalTimeSeconds": 74.42166732650686,
+      "cflFill": 0.0125,
+      "widthCells": 3,
+      "cutoffSeconds": 2.25,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 114,
+        "lastLabelStateTick": 114,
+        "lastLabelStateTime": 2.2540744271829696,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2915,
+        "terminalLabelTime": 74.42166732650686,
+        "reconTerminalCycle": 2915,
+        "reconTerminalTime": 74.42166732650686,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t5-w3-s2p5": {
+      "callsContaining": [
+        "b-t5-w3"
+      ],
+      "switchCycle": 126,
+      "switchTimeSeconds": 2.5123182980459373,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2915,
+      "terminalTimeSeconds": 75.00130815476439,
+      "cflFill": 0.0125,
+      "widthCells": 3,
+      "cutoffSeconds": 2.5,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 126,
+        "lastLabelStateTick": 126,
+        "lastLabelStateTime": 2.5123182980459373,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2915,
+        "terminalLabelTime": 75.00130815476439,
+        "reconTerminalCycle": 2915,
+        "reconTerminalTime": 75.00130815476439,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t5-w3-s2p75": {
+      "callsContaining": [
+        "b-t5-w3"
+      ],
+      "switchCycle": 138,
+      "switchTimeSeconds": 2.770562168889806,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2905,
+      "terminalTimeSeconds": 75.14610842694043,
+      "cflFill": 0.0125,
+      "widthCells": 3,
+      "cutoffSeconds": 2.75,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 138,
+        "lastLabelStateTick": 138,
+        "lastLabelStateTime": 2.770562168889806,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2905,
+        "terminalLabelTime": 75.14610842694043,
+        "reconTerminalCycle": 2905,
+        "reconTerminalTime": 75.14610842694043,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t5-w4-s2p25": {
+      "callsContaining": [
+        "b-t5-w4"
+      ],
+      "switchCycle": 107,
+      "switchTimeSeconds": 2.2546220109823105,
+      "foccAttached": 0,
+      "foccSites": 14,
+      "filled": false,
+      "intervals": [
+        {
+          "offset": -1,
+          "side": "lower",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        },
+        {
+          "offset": 1,
+          "side": "upper",
+          "n": 0,
+          "nRounded": 0,
+          "nIntegerOk": true,
+          "openAtStop": false
+        }
+      ],
+      "nonIntegerN": 0,
+      "maxN": 0,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "closed",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2885,
+      "terminalTimeSeconds": 74.34845407959664,
+      "cflFill": 0.0125,
+      "widthCells": 4,
+      "cutoffSeconds": 2.25,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 107,
+        "lastLabelStateTick": 107,
+        "lastLabelStateTime": 2.2546220109823105,
+        "centralAttachedCount": 0,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2885,
+        "terminalLabelTime": 74.34845407959664,
+        "reconTerminalCycle": 2885,
+        "reconTerminalTime": 74.34845407959664,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t5-w4-s2p5": {
+      "callsContaining": [
+        "b-t5-w4"
+      ],
+      "switchCycle": 119,
+      "switchTimeSeconds": 2.5138326069903716,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [],
+      "nonIntegerN": 0,
+      "maxN": null,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "absent at the cutoff",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2928,
+      "terminalTimeSeconds": 74.89597976898972,
+      "cflFill": 0.0125,
+      "widthCells": 4,
+      "cutoffSeconds": 2.5,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 119,
+        "lastLabelStateTick": 119,
+        "lastLabelStateTime": 2.5138326069903716,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2928,
+        "terminalLabelTime": 74.89597976898972,
+        "reconTerminalCycle": 2928,
+        "reconTerminalTime": 74.89597976898972,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    },
+    "cf11-hil-b-t5-w4-s2p75": {
+      "callsContaining": [
+        "b-t5-w4"
+      ],
+      "switchCycle": 130,
+      "switchTimeSeconds": 2.7513725136188594,
+      "foccAttached": 14,
+      "foccSites": 14,
+      "filled": true,
+      "intervals": [],
+      "nonIntegerN": 0,
+      "maxN": null,
+      "advancingIntervalsOpenAtStop": [],
+      "class": "absent at the cutoff",
+      "readoutStatus": "size-endpoint",
+      "readoutStopReason": "size-target",
+      "analyzerStopReason": "size-target",
+      "terminalCycle": 2917,
+      "terminalTimeSeconds": 74.96757357726788,
+      "cflFill": 0.0125,
+      "widthCells": 4,
+      "cutoffSeconds": 2.75,
+      "readout": {
+        "status": "size-endpoint",
+        "stopReason": "size-target",
+        "lastLabelTick": 130,
+        "lastLabelStateTick": 130,
+        "lastLabelStateTime": 2.7513725136188594,
+        "centralAttachedCount": 14,
+        "centralCellCount": 14,
+        "terminalLabelTick": 2917,
+        "terminalLabelTime": 74.96757357726788,
+        "reconTerminalCycle": 2917,
+        "reconTerminalTime": 74.96757357726788,
+        "reconExtent": 29
+      },
+      "twoPaths": {
+        "switchCycleEqualsReadoutTick": true,
+        "switchTimeEqualsReadout": true,
+        "foccEqualsReadoutCentral": true,
+        "centralCellsIs14": true,
+        "terminalCycleEqualsReadout": true,
+        "terminalTimeEqualsReadout": true
+      },
+      "triage": {
+        "switchTickEquals": true,
+        "switchTimeEquals": true,
+        "centralAttachedEquals": true
+      }
+    }
+  },
+  "crossCallDisagreements": [],
+  "unscoredRows": [],
+  "A": {
+    "verdict": "missed",
+    "width4UnfilledAtSwitch": [
+      "cf11-hil-a-t4p5-w4-s2",
+      "cf11-hil-a-t4p5-w4-s2p25",
+      "cf11-hil-a-t5-w4-s2",
+      "cf11-hil-a-t5-w4-s2p25"
+    ],
+    "width4UnfilledAdvancing": [],
+    "perTemperature": {
+      "5": {
+        "width4": [
+          {
+            "id": "cf11-hil-a-t5-w4-s2",
+            "foccAttached": 0,
+            "foccSites": 14,
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t5-w4-s2p25",
+            "foccAttached": 0,
+            "foccSites": 14,
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t5-w4-s2p5",
+            "foccAttached": 14,
+            "foccSites": 14,
+            "class": "absent at the cutoff"
+          },
+          {
+            "id": "cf11-hil-a-t5-w4-s2p75",
+            "foccAttached": 14,
+            "foccSites": 14,
+            "class": "absent at the cutoff"
+          },
+          {
+            "id": "cf11-hil-a-t5-w4-s3",
+            "foccAttached": 14,
+            "foccSites": 14,
+            "class": "absent at the cutoff"
+          },
+          {
+            "id": "cf11-hil-a-t5-w4-s4",
+            "foccAttached": 14,
+            "foccSites": 14,
+            "class": "closed"
+          }
+        ],
+        "width3": [
+          {
+            "id": "cf11-hil-a-t5-w3-s2",
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t5-w3-s2p25",
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t5-w3-s2p5",
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t5-w3-s2p75",
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t5-w3-s3",
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t5-w3-s4",
+            "class": "closed"
+          }
+        ],
+        "width4FilledCutoffs": [
+          2.5,
+          2.75,
+          3,
+          4
+        ]
+      },
+      "4p5": {
+        "width4": [
+          {
+            "id": "cf11-hil-a-t4p5-w4-s2",
+            "foccAttached": 0,
+            "foccSites": 14,
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t4p5-w4-s2p25",
+            "foccAttached": 0,
+            "foccSites": 14,
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t4p5-w4-s2p5",
+            "foccAttached": 14,
+            "foccSites": 14,
+            "class": "absent at the cutoff"
+          },
+          {
+            "id": "cf11-hil-a-t4p5-w4-s2p75",
+            "foccAttached": 14,
+            "foccSites": 14,
+            "class": "absent at the cutoff"
+          },
+          {
+            "id": "cf11-hil-a-t4p5-w4-s3",
+            "foccAttached": 14,
+            "foccSites": 14,
+            "class": "absent at the cutoff"
+          },
+          {
+            "id": "cf11-hil-a-t4p5-w4-s4",
+            "foccAttached": 14,
+            "foccSites": 14,
+            "class": "closed"
+          }
+        ],
+        "width3": [
+          {
+            "id": "cf11-hil-a-t4p5-w3-s2",
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t4p5-w3-s2p25",
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t4p5-w3-s2p5",
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t4p5-w3-s2p75",
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t4p5-w3-s3",
+            "class": "closed"
+          },
+          {
+            "id": "cf11-hil-a-t4p5-w3-s4",
+            "class": "closed"
+          }
+        ],
+        "width4FilledCutoffs": [
+          2.5,
+          2.75,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "pairs": [
+    {
+      "a": "cf11-hil-a-t4p5-w3-s2p25",
+      "b": "cf11-hil-b-t4p5-w3-s2p25",
+      "classA": "closed",
+      "classB": "closed",
+      "reading": "same class",
+      "switchCycleA": 56,
+      "switchCycleB": 110,
+      "switchTimeA": 2.294747206997644,
+      "switchTimeB": 2.2546723783930696,
+      "switchTimeDiff": -0.04007482860457445,
+      "foccA": 0,
+      "foccB": 0
+    },
+    {
+      "a": "cf11-hil-a-t4p5-w3-s2p5",
+      "b": "cf11-hil-b-t4p5-w3-s2p5",
+      "classA": "closed",
+      "classB": "closed",
+      "reading": "same class",
+      "switchCycleA": 61,
+      "switchCycleB": 121,
+      "switchTimeA": 2.5189163862378123,
+      "switchTimeB": 2.50125847554987,
+      "switchTimeDiff": -0.017657910687942202,
+      "foccA": 0,
+      "foccB": 0
+    },
+    {
+      "a": "cf11-hil-a-t4p5-w3-s2p75",
+      "b": "cf11-hil-b-t4p5-w3-s2p75",
+      "classA": "closed",
+      "classB": "closed",
+      "reading": "same class",
+      "switchCycleA": 67,
+      "switchCycleB": 133,
+      "switchTimeA": 2.7879194013228843,
+      "switchTimeB": 2.7702614906260328,
+      "switchTimeDiff": -0.01765791069685152,
+      "foccA": 0,
+      "foccB": 0
+    },
+    {
+      "a": "cf11-hil-a-t4p5-w4-s2p25",
+      "b": "cf11-hil-b-t4p5-w4-s2p25",
+      "classA": "closed",
+      "classB": "closed",
+      "reading": "same class",
+      "switchCycleA": 52,
+      "switchCycleB": 103,
+      "switchTimeA": 2.2756862856324154,
+      "switchTimeB": 2.2601835541821176,
+      "switchTimeDiff": -0.015502731450297791,
+      "foccA": 0,
+      "foccB": 0
+    },
+    {
+      "a": "cf11-hil-a-t4p5-w4-s2p5",
+      "b": "cf11-hil-b-t4p5-w4-s2p5",
+      "classA": "absent at the cutoff",
+      "classB": "absent at the cutoff",
+      "reading": "same class",
+      "switchCycleA": 57,
+      "switchCycleB": 114,
+      "switchTimeA": 2.500416126058739,
+      "switchTimeB": 2.507332067424621,
+      "switchTimeDiff": 0.006915941365881917,
+      "foccA": 14,
+      "foccB": 14
+    },
+    {
+      "a": "cf11-hil-a-t4p5-w4-s2p75",
+      "b": "cf11-hil-b-t4p5-w4-s2p75",
+      "classA": "absent at the cutoff",
+      "classB": "absent at the cutoff",
+      "reading": "same class",
+      "switchCycleA": 63,
+      "switchCycleB": 125,
+      "switchTimeA": 2.7710735860733045,
+      "switchTimeB": 2.755417261113514,
+      "switchTimeDiff": -0.015656324959790524,
+      "foccA": 14,
+      "foccB": 14
+    },
+    {
+      "a": "cf11-hil-a-t5-w3-s2p25",
+      "b": "cf11-hil-b-t5-w3-s2p25",
+      "classA": "closed",
+      "classB": "closed",
+      "reading": "same class",
+      "switchCycleA": 58,
+      "switchCycleB": 114,
+      "switchTimeA": 2.2928000176586347,
+      "switchTimeB": 2.2540744271829696,
+      "switchTimeDiff": -0.03872559047566515,
+      "foccA": 0,
+      "foccB": 0
+    },
+    {
+      "a": "cf11-hil-a-t5-w3-s2p5",
+      "b": "cf11-hil-b-t5-w3-s2p5",
+      "classA": "closed",
+      "classB": "closed",
+      "reading": "same class",
+      "switchCycleA": 63,
+      "switchCycleB": 126,
+      "switchTimeA": 2.5080032434048785,
+      "switchTimeB": 2.5123182980459373,
+      "switchTimeDiff": 0.0043150546410588575,
+      "foccA": 0,
+      "foccB": 0
+    },
+    {
+      "a": "cf11-hil-a-t5-w3-s2p75",
+      "b": "cf11-hil-b-t5-w3-s2p75",
+      "classA": "closed",
+      "classB": "closed",
+      "reading": "same class",
+      "switchCycleA": 69,
+      "switchCycleB": 138,
+      "switchTimeA": 2.7662471142903042,
+      "switchTimeB": 2.770562168889806,
+      "switchTimeDiff": 0.004315054599501877,
+      "foccA": 0,
+      "foccB": 0
+    },
+    {
+      "a": "cf11-hil-a-t5-w4-s2p25",
+      "b": "cf11-hil-b-t5-w4-s2p25",
+      "classA": "closed",
+      "classB": "closed",
+      "reading": "same class",
+      "switchCycleA": 54,
+      "switchCycleB": 107,
+      "switchTimeA": 2.269823265921394,
+      "switchTimeB": 2.2546220109823105,
+      "switchTimeDiff": -0.01520125493908342,
+      "foccA": 0,
+      "foccB": 0
+    },
+    {
+      "a": "cf11-hil-a-t5-w4-s2p5",
+      "b": "cf11-hil-b-t5-w4-s2p5",
+      "classA": "absent at the cutoff",
+      "classB": "absent at the cutoff",
+      "reading": "same class",
+      "switchCycleA": 60,
+      "switchCycleB": 119,
+      "switchTimeA": 2.529110014377978,
+      "switchTimeB": 2.5138326069903716,
+      "switchTimeDiff": -0.015277407387606523,
+      "foccA": 14,
+      "foccB": 14
+    },
+    {
+      "a": "cf11-hil-a-t5-w4-s2p75",
+      "b": "cf11-hil-b-t5-w4-s2p75",
+      "classA": "absent at the cutoff",
+      "classB": "absent at the cutoff",
+      "reading": "same class",
+      "switchCycleA": 66,
+      "switchCycleB": 130,
+      "switchTimeA": 2.7882444579408547,
+      "switchTimeB": 2.7513725136188594,
+      "switchTimeDiff": -0.036871944321995365,
+      "foccA": 14,
+      "foccB": 14
+    }
+  ],
+  "B": {
+    "verdict": "met"
+  },
+  "classCensus": {
+    "closed": 26,
+    "absent at the cutoff": 10
+  },
+  "allTwoPathsEqual": true,
+  "allTriageSwitchFieldsEqual": true,
+  "anyNonIntegerN": false,
+  "anyRowNGE2": []
+}

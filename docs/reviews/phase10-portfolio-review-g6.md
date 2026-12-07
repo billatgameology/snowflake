@@ -54,6 +54,16 @@ the items for which the agent's recommendation was on record are settled by it, 
 outside drafts stay with the maker. No lead changed, and this update also had the author's pass
 only.
 
+**Amended a fourth time 2026-12-06** after the read of the central-filling plan's blocks A and B,
+applying item 6 of the
+[WP7 lead 1 protocol](../plans/phase10-two-month-program-nov30.md#wp7-lead-1-protocol-central-filling-blocks-a-and-b-registered-2026-12-06-before-any-block-a-or-b-result-is-read)
+as registered before any block A or B result was read. Block A's prediction is missed and block
+B's is met. Lead 1's summary row, its Checks and reading, the Summary's paragraph on lead 1 and
+the pending WP0 entry changed; no other lead did, and the recommendation stands. Its numbers were
+copied that day from the [blocks A and B results page](../../evidence/phase10-lead1-blocks-ab-v1/README.md)
+and its `table.json`, which one non-author recomputation matched in all 1,124 values it compared.
+The amendment itself had the author's pass only.
+
 ## The criterion
 
 From the [charter](../../project%20charter.md), Phase 10, line 441, verbatim:
@@ -70,7 +80,7 @@ lines 347-351; [WP1b](../../evidence/phase10-known-answer-balance-v1/README.md),
 
 | Lead | Matched comparison | Result in one line | Checks | Next discriminating experiment | The agent's reading |
 |---|---|---|---|---|---|
-| 1. Warm preparation history | Early-only width arm against broad control, coarse grid and two fine seeds (W4) | Opening depth 3.50 µm coarse and 4.025 µm on both fine seeds, 0 in every control, at 9.8 µm span | Timestep, spacing, seed thickness, +20 s readout, prospective forecast; failed: the coarse width-3/4 central-filling contrast missed its fine-row prediction (WP0); unresolved: v6 dependence; every loss through geometric hole fill; cells above the kinetic length; timestep halving shifts some depths and times; the race at 4.375 s depends on timestep and stepping mode | A hole-fill-withheld early-width test (not registered) | Narrowed to "representation/seed" by WP0's miss; not counted in the recommendation |
+| 1. Warm preparation history | Early-only width arm against broad control, coarse grid and two fine seeds (W4) | Opening depth 3.50 µm coarse and 4.025 µm on both fine seeds, 0 in every control, at 9.8 µm span | Timestep (with block B's 12 CFL pairs), spacing, seed thickness, +20 s readout, prospective forecast; failed: the coarse width-3/4 central-filling contrast missed its fine-row prediction (WP0), and no opening advanced more than one coarse cell after a switch before central filling (block A); unresolved: v6 dependence; every loss through geometric hole fill; cells above the kinetic length; timestep halving shifts some depths and times; the race at 4.375 s depends on timestep and stepping mode | A hole-fill-withheld early-width test (not registered) | Narrowed to "representation/seed" by WP0's miss; not counted in the recommendation |
 | 2. Cold core/tip lag | Four facet preparations at matched tip stages; N64 and N96; three CFLs; 0.35 and 0.175 µm | Prism-enabled gap 2 lattice units at the tip 8 and 9 samples against 0 or 1; 0.70 µm against 0.35 and 0.175 µm at the 2.8 µm tip | Timestep, domain, spacing, seed thickness; saved-field read "row- or stage-dependent" at entry states; unresolved: stage-specific; one-cell representation and attachment law; sizes differ across representations; v6 dependence | Shared-geometry intervention (to be defined; not registered) | Promising with a recorded unresolved check |
 | 3. Facet competition | Basal-only, prism-only and both against neither, -6.5 and -9.5 C, CFL .05 and .025 | +6/-2/+4 axial layers at -6.5 C and +2/-4/-2 at -9.5 C at 16.499190872203283 s | Timestep on the axial contrasts; both-minus-neither signs repeat on a tall seed; unresolved: occupancy not converged in timestep; separate arms on one wide seed, one spacing and domain; not additive; prescribed dips; v6 dependence | Tall-seed basal-only and prism-only arms (not registered) | Promising with a recorded unresolved check |
 | 4. Environment-history head start | Warming switch at extent 7 against 15, three pressures, source statics | 2.80/2.10/2.10 µm more axial growth over 27.824753761835478 s; later half .70/0/.70 µm | Timestep and domain (N64 to N96) on a shorter window; unresolved: the deciding N96 window has no timestep check; memory carrier unknown; source controls partial; no spacing check; occupancy timestep-sensitive; v6 dependence | Common-state intervention varying one retained component (not registered) | Promising with a recorded unresolved check |
@@ -118,8 +128,9 @@ at the 5 s switch all 38 central sites are attached at both widths, so the local
 common age (lead 1). As this page said before the read, lead 1 therefore "narrows to
 'representation/seed' in that prediction's words, and leads 2 to 4 still meet the criterion, so the
 recommendation stands with three leads". WP0 did not retest lead 1's named comparison, W4's
-early-only against broad contrast. Blocks A and B of the central-filling plan are still
-unanalyzed (Pending results, below), and a maker decision can still change a lead. Lead 2's saved-field read, which the agent recommended here on 2026-12-05, was
+early-only against broad contrast. Blocks A and B of the central-filling plan, read the same day,
+leave that unchanged: block A's prediction is missed and block B's is met (lead 1). A maker
+decision can still change a lead. Lead 2's saved-field read, which the agent recommended here on 2026-12-05, was
 registered that day on the maker's "Yes, register it" and ran on 2026-12-06. Its reading,
 "row- or stage-dependent" at entry states, neither sharpens nor weakens lead 2's reading (lead 2,
 below).
@@ -168,7 +179,9 @@ sensitivity, not confidence intervals"
   time to size at -4.5 C still changes from 65.45642003632683 to 55.41259724182945 s under timestep
   halving; terminal-depth agreement is not general convergence" (lines 936-937).
 - **Checks.** Timestep: W4's depths agree at both CFLs, and all 72 timestep pairs of the 180-case
-  transfer agreed on survival class, maximum depth and open planes (review, line 33). Spacing and
+  transfer agreed on survival class, maximum depth and open planes (review, line 33). In the
+  central-filling campaign all 12 of block B's CFL pairs, at the 2.25 to 2.75 s cutoffs, share
+  their class ([blocks A and B](../../evidence/phase10-lead1-blocks-ab-v1/README.md)). Spacing and
   seed: same direction on both grids and fine seeds, but "Two spacings with changed seed
   voxelization do not establish continuum convergence" (warm refinement plan, line 454).
   Observation: survival at +20 s matched the size target for 682 earlier and 788 new original
@@ -187,6 +200,14 @@ sensitivity, not confidence intervals"
     against 1.9249999999999998 µm at 9.8 µm and at the common age 66.49712254309645 s, and both
     fine widths keep original openings to 9.8 µm (8 of 8 and 4 of 6), so the coarse binary split
     is reproduced at neither thickness.
+  - Timing at the switch, read 2026-12-06 and a failed check: block A's prediction is missed
+    ([results](../../evidence/phase10-lead1-blocks-ab-v1/README.md); `table.json`, keys `blockA`
+    and `rows`). At both temperatures the width-4 center is unfilled at the 2 and 2.25 s switches
+    (0 of 14 sites attached) and filled from 2.5 s on. The four unfilled-center width-4 rows left
+    no advancing opening: each had 2 original openings, which closed with no tip advance. No
+    original opening in the 36 rows survived to 9.8 µm, where D is 0 in every row. In the owning
+    plan's words, this "absence despite an unfilled center would show central occupancy alone is
+    insufficient", here at the 2 and 2.25 s cutoffs on 0.35 µm cells.
   - Timestep: halving it preserves persistence but shifts one depth, -5 C at fraction .10 and 3 s
     of preparation, from 2.8 to 2.45 µm ([supply-onset plan](../plans/hil-supply-onset-nov13.md),
     lines 156-158), and W4's fine thin broad time to size from 56.70347153158861 to
@@ -210,6 +231,9 @@ sensitivity, not confidence intervals"
   switch with lost openings did not hold on the finer cells. Every recorded loss in
   the 393 reviewed histories ran through hole filling, the cells are above the kinetic length and
   the numbers are v6's. Counting lead 1 narrowed is an alternative under the recommendation.
+  Blocks A and B add that an unfilled center at the switch left no advancing opening at cutoffs
+  from 2 to 4 s, and that at 2.25 to 2.75 s every row's class held at a halved timestep; neither
+  changes the reading.
 
 ### 2. Cold core/tip lag
 
@@ -547,7 +571,8 @@ Each lead's unresolved checks are listed under it; these are the other negatives
   the timing bisection stays closed (lead 6). The campaign's decision 0061 preservation is
   `hil-central-filling@2026-11-11` ([preservation plan](../plans/phase10-program-preservation-dec01.md),
   section E). Blocks A and B of the [central-filling plan](../plans/hil-central-filling-nov11.md)
-  are unanalyzed; until they are, they could still bear on lead 1's timing and timestep checks.
+  were read on 2026-12-06 under the program's WP7 lead 1 protocol: block A's prediction is missed
+  and block B's is met, which leaves lead 1's narrowing unchanged (lead 1).
 - **Lead 2's saved-field read.** Registered 2026-12-05 and run 2026-12-06; G6's reading and the
   scope sentence are under lead 2.
 - **Waiting for the maker** (program plan, Open questions). K5 no longer waits: it ran on

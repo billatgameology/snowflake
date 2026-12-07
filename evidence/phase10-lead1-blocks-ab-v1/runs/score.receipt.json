@@ -1,0 +1,42 @@
+{
+  "schema": "phase10-wp0-run-receipt-v1",
+  "name": "score",
+  "argv": [
+    "node",
+    "evidence/phase10-lead1-blocks-ab-v1/score.mjs",
+    "--repo",
+    ".",
+    "--readout",
+    "out/restores/hil-central-filling-2026-11-11/phase10-wp0-closeout/readout/campaign-readout.json",
+    "--analysis-dir",
+    "out/phase10-lead1-blocks-ab/analysis",
+    "--manifest",
+    "docs/nas-assets/manifests/hil-central-filling/2026-11-11.json",
+    "--triage",
+    "evidence/hil-adventures-2026-11-12/central-filling-triage.json",
+    "--wp0-table",
+    "evidence/phase10-wp0-fine-endpoints-v1/table.json",
+    "--out",
+    "out/phase10-lead1-blocks-ab/score/table.json"
+  ],
+  "cwd": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432",
+  "node": "v24.13.1",
+  "pid": 38764,
+  "startedAt": "2026-12-07T02:02:05.566Z",
+  "endedAt": "2026-12-07T02:02:05.785Z",
+  "wallSeconds": 0.219,
+  "exitCode": 0,
+  "signal": null,
+  "gitBefore": {
+    "head": "c18f1aad8df2573d2afc0d5819f0f390113a9a0b",
+    "clean": true,
+    "porcelain": ""
+  },
+  "gitAfter": {
+    "head": "c18f1aad8df2573d2afc0d5819f0f390113a9a0b",
+    "clean": true,
+    "porcelain": ""
+  },
+  "stdoutLog": "score.stdout.log",
+  "stderrLog": "score.stderr.log"
+}

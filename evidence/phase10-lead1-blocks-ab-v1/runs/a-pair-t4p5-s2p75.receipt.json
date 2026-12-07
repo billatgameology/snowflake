@@ -1,0 +1,32 @@
+{
+  "schema": "phase10-wp0-run-receipt-v1",
+  "name": "a-pair-t4p5-s2p75",
+  "argv": [
+    "node",
+    "runner/src/post-phase10-cavity-analysis.ts",
+    "rows",
+    "out\\phase10-lead1-blocks-ab\\analysis\\a-pair-t4p5-s2p75.json",
+    "out\\restores\\hil-central-filling-2026-11-11\\hil-central-filling-nov11\\rows\\cf11-hil-a-t4p5-w3-s2p75",
+    "out\\restores\\hil-central-filling-2026-11-11\\hil-central-filling-nov11\\rows\\cf11-hil-a-t4p5-w4-s2p75"
+  ],
+  "cwd": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432",
+  "node": "v24.13.1",
+  "pid": 38272,
+  "startedAt": "2026-12-07T01:56:28.892Z",
+  "endedAt": "2026-12-07T01:56:29.663Z",
+  "wallSeconds": 0.771,
+  "exitCode": 0,
+  "signal": null,
+  "gitBefore": {
+    "head": "f9e492e57e1552d22df0a29bfd680ab83904b1ef",
+    "clean": true,
+    "porcelain": ""
+  },
+  "gitAfter": {
+    "head": "f9e492e57e1552d22df0a29bfd680ab83904b1ef",
+    "clean": true,
+    "porcelain": ""
+  },
+  "stdoutLog": "a-pair-t4p5-s2p75.stdout.log",
+  "stderrLog": "a-pair-t4p5-s2p75.stderr.log"
+}
