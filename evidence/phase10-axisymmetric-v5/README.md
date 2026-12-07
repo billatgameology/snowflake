@@ -456,8 +456,11 @@ re-reading; the last ratio is 0.5895; check 11's end times are the rerun records
 not file times; and `G` includes the hole-fill deficit. N5 is closed: the four Node processes
 counted match four long-resident ones, and WP3's stage logs show that no WP3 run overlapped the
 rows (the author's check of those logs). N7, pinning this page and the review in `evidence/MANIFEST.json`, is a step of their
-commit, and N8, a rerun of the table from retained evidence, waits on the worktree's NAS closeout
-(Rules 15 and 16). Rechecking the arms for S1 found one statement the review did not flag, now
+commit. N8, a rerun of the table from retained evidence, ran on 2026-12-06, after the run folder's
+NAS preservation ([`n8/`](n8/receipt.json)): read from the catalogue CLI's verified restore of
+`phase10-axisymmetric-runs@2026-12-01`, the table equals this one in every field but its commit and
+the 84 `source` paths, which name the restore, and its console output equals `logs/table.log`.
+Rechecking the arms for S1 found one statement the review did not flag, now
 corrected: the case C arms differ by under 0.9 points on `c7` only, by 0.92 to 1.02 on `c6`.
 
 It did not rerun a row or the exact suite, recompute the operator, the Newton solves or checks 2

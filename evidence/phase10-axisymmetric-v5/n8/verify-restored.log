@@ -1,0 +1,5 @@
+
+> virtual-cloud-chamber@0.0.0 assets:verify-restored
+> node scripts/nas-asset-restore.ts verify --collection phase10-axisymmetric-runs@2026-12-01 --from out/restores/phase10-axisymmetric-runs-2026-12-01-cli
+
+{"format":"snowflake-nas-legacy-restore-report-v1","command":"verify","ok":true,"collection":"phase10-axisymmetric-runs@2026-12-01","destinationScope":"repo-out-restores","fileCount":773,"totalBytes":720682558,"treeSha256":"30381b70b1f46a4f820490977fa236de76015daa70dd1cc9aa3899f0c74f3bf8","durableReceiptWritten":false,"pruneAuthorized":false,"limits":["This result verifies one fresh local staging tree and is not a durable publication receipt.","This command never grants local or NAS prune authority."]}

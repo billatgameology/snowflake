@@ -5303,10 +5303,21 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     the 19 receipts with their logs and the call list (`runs/`), and the recomputation's files
     (`review/`, `verification.json`), all pinned. The 18 analyzer outputs (16,348,784 bytes) stay
     untracked under `out/phase10-lead1-blocks-ab/` until the closeout's NAS collection (item 9).
-    Exact `npm.cmd test` at the results commit `21c1347`, item 8's suite, then passed: 287 of 287 test files,
-    3,871 tests passed and 23 skipped, Rule 7 clean on 5,231 files, the tree clean before and after and
-    HEAD unchanged, from 2026-12-07 02:36:54Z to 2026-12-07 03:02:09Z
-    ([receipt](../../evidence/phase10-lead1-blocks-ab-v1/verification.json), [log](../../evidence/phase10-lead1-blocks-ab-v1/npm-test-21c1347.log)).
+    Exact `npm.cmd test` at the results commit `21c1347`, item 8's suite, then passed: 287 of 287
+    test files, 3,871 tests passed and 23 skipped, Rule 7 clean on 5,231 files, the tree clean
+    before and after and HEAD unchanged, from 2026-12-07 02:36:54Z to 2026-12-07 03:02:09Z
+    ([receipt](../../evidence/phase10-lead1-blocks-ab-v1/verification.json),
+    [log](../../evidence/phase10-lead1-blocks-ab-v1/npm-test-21c1347.log)).
+- **2026-12-06, the task worktree's closeout begun (the agent's).** Under the standing direction,
+  after lead 1's suite.
+  - *N8.* The V5 review's note N8, a rerun of the table from retained evidence, waited on the NAS
+    closeout. V5's run folder has been in `phase10-axisymmetric-runs@2026-12-01` since 2026-12-02
+    UTC, so the table was rerun from the catalogue CLI's restore of it, after
+    `assets:verify-restored` passed on that restore again (773 files, 720,682,558 bytes). At clean
+    `21c1347` the rerun equals the committed table in every field but its commit and the 84
+    `source` paths, which name the restore; every consumed digest is equal, and its console output
+    equals the committed table log byte for byte
+    ([receipt](../../evidence/phase10-axisymmetric-v5/n8/receipt.json)). The V5 page now says so.
 
 ## Open questions
 

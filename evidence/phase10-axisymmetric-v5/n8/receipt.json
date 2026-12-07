@@ -1,0 +1,80 @@
+{
+  "schema": "phase10-axisymmetric-v5-n8-v1",
+  "purpose": "V5 review note N8: rerun the table from retained evidence once its run folder is on the NAS (Rules 15 and 16); numerics development evidence, no new claim",
+  "collection": "phase10-axisymmetric-runs@2026-12-01",
+  "restore": {
+    "folder": "out/restores/phase10-axisymmetric-runs-2026-12-01-cli",
+    "note": "the catalogue CLI's fresh restore of the collection (preservation plan, section B), checked again here against the bound owner manifest",
+    "check": {
+      "command": "npm.cmd run assets:verify-restored -- --collection phase10-axisymmetric-runs@2026-12-01 --from out/restores/phase10-axisymmetric-runs-2026-12-01-cli",
+      "started": "2026-12-07T02:56:49.213Z",
+      "finished": "2026-12-07T02:56:50.746Z",
+      "exitCode": 0,
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "verify",
+        "ok": true,
+        "collection": "phase10-axisymmetric-runs@2026-12-01",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 773,
+        "totalBytes": 720682558,
+        "treeSha256": "30381b70b1f46a4f820490977fa236de76015daa70dd1cc9aa3899f0c74f3bf8",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      },
+      "log": "verify-restored.log"
+    }
+  },
+  "rerun": {
+    "command": "node verification/axisymmetric/main.ts table --set v5 --oracle out/restores/phase10-axisymmetric-runs-2026-12-01-cli/v5/oracle --in out/restores/phase10-axisymmetric-runs-2026-12-01-cli/v5/rows --regression out/restores/phase10-axisymmetric-runs-2026-12-01-cli/v5/v1v3-regression --regression-v1b out/restores/phase10-axisymmetric-runs-2026-12-01-cli/v5/v1b-regression --regression-v4 out/restores/phase10-axisymmetric-runs-2026-12-01-cli/v5/v4-regression --out <scratch>/table.json",
+    "head": "21c1347b23c4c53889bb95bd2338b31b5bd4cb49",
+    "treeCleanBefore": true,
+    "treeCleanAfter": true,
+    "started": "2026-12-07T02:56:50.760Z",
+    "finished": "2026-12-07T02:56:51.932Z",
+    "exitCode": 0,
+    "stderrBytes": 0,
+    "table": {
+      "bytes": 165878,
+      "sha256": "a260d77cbde92332873a7501ff8be47b2037a9962186b0666c392a966ce2d368"
+    },
+    "stdout": {
+      "bytes": 2004,
+      "sha256": "e28549d07dd629162107f2100e88e466518fe820f25c083f5b147b206c522c83"
+    },
+    "runScript": "run-n8.sh"
+  },
+  "committed": {
+    "table": {
+      "path": "evidence/phase10-axisymmetric-v5/table.json",
+      "bytes": 163442,
+      "sha256": "741914ee3fe5f958cb44de531298d535bfd85c2fbf47761896884ac4044011b5",
+      "commit": "2ea9558d310bad9d99b57906e63060f97a067e14"
+    },
+    "log": {
+      "path": "evidence/phase10-axisymmetric-v5/logs/table.log",
+      "bytes": 2004,
+      "sha256": "e28549d07dd629162107f2100e88e466518fe820f25c083f5b147b206c522c83"
+    }
+  },
+  "comparison": {
+    "script": "classify-diffs.mjs",
+    "differingLeaves": 85,
+    "byClass": {
+      "commit": 1,
+      "location": 84
+    },
+    "patterns": {
+      "commit $.commit": 1,
+      "location $.consumed[].source": 42,
+      "location $.oracleRows[].source": 5,
+      "location $.axiRows[].source": 37
+    },
+    "stdoutEqualsCommittedLog": true
+  },
+  "reading": "The rerun from the restored collection equals the committed table in every field except its commit and the 84 source paths, which name the restore instead of the original run folder; every consumed digest is equal, and its console output equals the committed table log byte for byte."
+}
