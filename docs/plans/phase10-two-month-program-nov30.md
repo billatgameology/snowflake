@@ -5332,6 +5332,11 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     lenses, each non-nit finding checked by a skeptic; Claude Opus 5.5 subagents with fresh
     context) found no blocker; its seven confirmed should-fix findings and eight nits were
     addressed before the registration commit (the preservation plan's register step).
+  - *NAS preservation.* F and G were published, fresh-restored by the transaction and by the
+    catalogue CLI and verified in full on 2026-12-06 Pacific (the preservation plan's executed
+    records). F holds all 18 analyzer outputs lead 1's table names, so item 9 of the lead 1
+    protocol is met, and F's check classified every other top-level `out/` entry and checked it
+    against what holds it. The originals stay; nothing was pruned.
 
 ## Open questions
 

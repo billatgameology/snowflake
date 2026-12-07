@@ -15,8 +15,10 @@
   (`f585030`), and exact `npm.cmd test` passed there. Done for A to E. The program session retired
   the detached worktree on 2026-12-06 without a prune: its output was moved to the primary
   checkout's `out/`, then the clean checkout was removed (below). F, the task worktree's
-  remaining run outputs, and G, two downloaded source copies, registered 2026-12-06 for the task
-  worktree's closeout; their placement follows the registration commit.
+  remaining run outputs, and G, two downloaded source copies, registered 2026-12-06 (`4ea92cd`) for
+  the task worktree's closeout, then published, fresh-restored by the transaction and by the
+  catalogue CLI and registered active the same day (Pacific); their bindings are committed in the
+  commit that ticks their census step.
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -480,12 +482,12 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
   non-active collection's folder without comparing counts, the intake check counts only C's own
   source rows, the completeness census in section F is scoped, G's departure from the earlier
   "new version of C" wording is recorded and propagated, and the shared text names F and G.
-- [ ] F, then G: the lifecycle commands below; record the results here.
-- [ ] F's census line to `["active", 3_225, 1_498_574_492]` and G's to `["active", 2, 3_547_344]`,
+- [x] F, then G: the lifecycle commands below (2026-12-06 Pacific; records below).
+- [x] F's census line to `["active", 3_225, 1_498_574_492]` and G's to `["active", 2, 3_547_344]`,
   with G's identity in the private-manifest list; the focused catalogue test and Rule 7; F's owner
   manifest, the receipt copies, verification records and catalogue committed as one unit, with the
   locators in the program plan, PROGRESS, the 2016 copies' research record and lead 1's results
-  page.
+  page (the commit that ticks this box; the catalogue test passed 9 of 9).
 - [ ] F and G, exact `npm.cmd test` at that commit on a clean tree; its receipt committed beside
   A to E's.
 
@@ -815,6 +817,119 @@ to D. The tracked receipt copies are byte-identical to the NAS receipts (equal S
   repeated. Nothing was pruned or moved: the producer's originals,
   `out/phase10-wp0-closeout/`, the local staging and both restore folders remain.
 
+### F. `phase10-closeout-runs@2026-12-06`
+
+Run on 2026-12-07 from 03:53:12Z to 04:01:52Z (19:53 to 20:01 Pacific on 2026-12-06) from the task
+worktree root on this host (Node v24.13.1, the NAS at `z:/`), by the program session (Claude Opus
+5.5) under the maker's standing direction, after the registration commit `4ea92cd`. No process was
+writing to the source trees. Each step is exactly the command in F's lifecycle list, wrapped only to
+write its stdout, stderr, exit code and UTC start and end as `<step>.log`, `.err`, `.exit` and
+`.times` under `out/nas-save-phase10-closeout-runs-2026-12-06/logs/`. Every stderr file is empty.
+After the CLI steps, their results were appended to the verification record as `existingCliChecks`,
+as for A to E. The tracked receipt copies are byte-identical to the NAS receipts (equal SHA-256).
+
+| Step | Start (UTC) | End (UTC) | Exit |
+|---|---|---|---:|
+| `check` | 03:53:12.875 | 03:53:18.655 | 0 |
+| `prepare` | 03:53:18.684 | 03:53:32.459 | 0 |
+| `publish` | 03:53:32.488 | 03:57:06.020 | 0 |
+| `restore` | 03:57:06.050 | 04:00:18.591 | 0 |
+| `register` | 04:00:18.621 | 04:00:21.644 | 0 |
+| `assets:verify --full` | 04:00:21.672 | 04:00:52.150 | 0 |
+| `assets:restore` (CLI) | 04:00:52.179 | 04:01:48.591 | 0 |
+| `assets:verify-restored` (CLI) | 04:01:48.620 | 04:01:52.146 | 0 |
+
+- `check` matched the pin, and its completeness and exclusion results equal the files `prepare`
+  saved: all 18 analyzer outputs lead 1's committed table names are present with equal bytes and
+  SHA-256, none missing; all 29 top-level `out/` entries are classified (the 28 of section F and
+  this collection's own operation folder, which then held only step logs), and every exclusion check
+  passed; the two results differ only in that folder's growing log count.
+- Source, local staging, NAS staging, NAS final, transaction restore and CLI restore: each **3,225
+  files, 1,498,574,492 bytes**, tree SHA-256
+  `dde1f0b7b851e89a16bda4a0aca668bb0478038c739db21607c15d802e3a98b5`. `register` re-inventoried the
+  workstation originals and found them equal to the staged selection. `assets:verify --full`:
+  manifest, aggregate and payload verified in full (3,225 files, 1,498,574,492 bytes), no defect.
+- Publication receipt
+  `_control/receipts/publication/phase10-closeout-runs/2026-12-06/phase10-closeout-runs-20261206-publish.json`,
+  SHA-256 `833d9e861490ecf5da47850bd3759a96ed796eb2307c834c98a18e9e72abea7d` (tracked copy
+  `docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06-publication-receipt.json`, 989 bytes).
+- Restore receipt
+  `_control/receipts/restore/phase10-closeout-runs/2026-12-06/phase10-closeout-runs-20261206-restore.json`,
+  SHA-256 `2568b1dde95ec97f52082d7a23988175b4d3c872ba79bda9071809509f5c930d` (tracked copy
+  `docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06-restore-receipt.json`, 970 bytes).
+- Owner manifest [`2026-12-06.json`](../nas-assets/manifests/phase10-closeout-runs/2026-12-06.json),
+  816,729 bytes, SHA-256 `0f28d57f19bc2a2a825306aff548b43bfc3946498eaeb81776cc22a7c0ba7e81`, bound
+  in the catalogue: active, full-hash verification dated 2026-12-07, backup verified
+  (`hil-workstation-c`).
+- Verification record
+  [`2026-12-06-verification.json`](../nas-assets/manifests/phase10-closeout-runs/2026-12-06-verification.json),
+  17,368 bytes, SHA-256 `2f771ad0405f3bc1fe67ca771707facdab23753ecacf8350d49143a830112f3d` (with the
+  parts, completeness and exclusion summaries and the CLI results).
+- Fresh restores: transaction `out/restores/phase10-closeout-runs-2026-12-06/`, CLI
+  `out/restores/phase10-closeout-runs-2026-12-06-cli/`, 3,225 files each. Census line
+  `["active", 3_225, 1_498_574_492]`; the catalogue test passed 9 of 9.
+- The NAS gained 3,225 files, 1,498,574,492 bytes. The publication removed its NAS staging folder
+  and both transactions released their locks (the `publish` staging folder and both lock folders are
+  empty); no step wrote to stderr or was repeated. Nothing was pruned or moved: the originals, the
+  local staging and both restore folders remain.
+
+### G. `phase10-levitation-sources@2026-12-06`
+
+Run on 2026-12-07 from 04:02:01Z to 04:02:04Z (20:02 Pacific on 2026-12-06) from the task worktree
+root on this host (Node v24.13.1, the NAS at `z:/`), by the program session (Claude Opus 5.5) under
+the maker's standing direction, after the registration commit `4ea92cd`. No process was writing to
+the source trees. Each step is exactly the command in G's lifecycle list, wrapped only to write its
+stdout, stderr, exit code and UTC start and end as `<step>.log`, `.err`, `.exit` and `.times` under
+`out/nas-save-phase10-levitation-sources-2026-12-06/logs/`. Every stderr file is empty. After the
+CLI steps, their results were appended to the verification record as `existingCliChecks`, as for A
+to E. The tracked receipt copies are byte-identical to the NAS receipts (equal SHA-256).
+
+| Step | Start (UTC) | End (UTC) | Exit |
+|---|---|---|---:|
+| `check` | 04:02:01.738 | 04:02:01.855 | 0 |
+| `prepare` | 04:02:01.885 | 04:02:02.038 | 0 |
+| `publish` | 04:02:02.066 | 04:02:02.455 | 0 |
+| `restore` | 04:02:02.484 | 04:02:02.792 | 0 |
+| `register` | 04:02:02.820 | 04:02:02.961 | 0 |
+| `assets:verify --full` | 04:02:02.989 | 04:02:03.466 | 0 |
+| `assets:restore` (CLI) | 04:02:03.494 | 04:02:04.027 | 0 |
+| `assets:verify-restored` (CLI) | 04:02:04.055 | 04:02:04.530 | 0 |
+
+- `check` and `prepare`: both files equal the research record's bytes and SHA-256, and no other file
+  is in the two folders.
+- Source, local staging, NAS staging, NAS final, transaction restore and CLI restore: each **2
+  files, 3,547,344 bytes**, tree SHA-256
+  `cae4f752553fa0705194319a369eb76ff8bd34e2633d06dc3d37087832b2a253`. `register` re-inventoried the
+  workstation originals and found them equal to the staged selection. `assets:verify --full`:
+  manifest, aggregate and payload verified in full (2 files, 3,547,344 bytes), no defect.
+- Publication receipt
+  `_control/receipts/publication/phase10-levitation-sources/2026-12-06/phase10-levitation-sources-20261206-publish.json`,
+  SHA-256 `a82b0dfa2d84f5a907e36ad621e1f161879fcb54745891bc7e8e45c347ea7b24` (tracked copy
+  `docs/nas-assets/manifests/phase10-levitation-sources/2026-12-06-publication-receipt.json`, 986
+  bytes).
+- Restore receipt
+  `_control/receipts/restore/phase10-levitation-sources/2026-12-06/phase10-levitation-sources-20261206-restore.json`,
+  SHA-256 `994b1e5a67406f6cefedbcefc2b654462f2e024dd62ebd2d39cc3d006b15dc99` (tracked copy
+  `docs/nas-assets/manifests/phase10-levitation-sources/2026-12-06-restore-receipt.json`, 994
+  bytes).
+- NAS-private owner manifest
+  `collections/phase10-levitation-sources/2026-12-06/manifest.private.jsonl`, 698 bytes, SHA-256
+  `37cb3af3acefb5222f30f729780fcc7df8cd0dca808db503b8961533e7988e3f`, written once by `register`,
+  bound in the catalogue: active, full-hash verification dated 2026-12-07, backup verified
+  (`hil-workstation-c`).
+- Verification record
+  [`2026-12-06-verification.json`](../nas-assets/manifests/phase10-levitation-sources/2026-12-06-verification.json),
+  5,608 bytes, SHA-256 `f83a2ca548fb674c95aa8320d16f988b416cd47235d116a66676b38eb35b4628` (with the
+  source record and the CLI results).
+- Fresh restores: transaction `out/restores/phase10-levitation-sources-2026-12-06/`, CLI
+  `out/restores/phase10-levitation-sources-2026-12-06-cli/`, 2 files each. Census line
+  `["active", 2, 3_547_344]`, with the identity in the private-manifest list; the catalogue test
+  passed 9 of 9.
+- The NAS gained 2 files, 3,547,344 bytes and the private owner manifest. The publication removed
+  its NAS staging folder and both transactions released their locks (the `publish` staging folder
+  and both lock folders are empty); no step wrote to stderr or was repeated. Nothing was pruned or
+  moved: the originals, the local staging and both restore folders remain.
+
 ## The detached worktree and the task worktree's closeout
 
 - The detached worktree's useful output is A's source and B's `v4/`. The rest of its `out/` is
@@ -843,6 +958,8 @@ to D. The tracked receipt copies are byte-identical to the NAS receipts (equal S
   monograph, which `research-private-freeze@2026-08-11` holds; `node_modules/` and `app/dist/` are
   rebuildable. Removing the worktree would still delete the workstation originals, as for the
   detached worktree: that is a separate decision (Rule 15), and moving them first keeps them.
+  *F and G were published, fresh-restored twice and verified in full on 2026-12-06 Pacific*
+  (records above); the originals stay where they are.
 - E's originals stay where they are: the producer checkout, read only to this program, and the
   task worktree's `out/phase10-wp0-closeout/`. Closing or pruning the producer checkout is its
   owner's separate decision under Rules 15 and 16; publishing E removes the need to keep that

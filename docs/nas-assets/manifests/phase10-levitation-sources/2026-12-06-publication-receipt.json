@@ -1,0 +1,26 @@
+{
+  "format": "snowflake-nas-publication-receipt-v1",
+  "transactionId": "phase10-levitation-sources-20261206-publish",
+  "identity": "phase10-levitation-sources@2026-12-06",
+  "locator": "collections/phase10-levitation-sources/2026-12-06/payload",
+  "source": {
+    "fileCount": 2,
+    "totalBytes": 3547344,
+    "treeSha256": "cae4f752553fa0705194319a369eb76ff8bd34e2633d06dc3d37087832b2a253"
+  },
+  "staged": {
+    "fileCount": 2,
+    "totalBytes": 3547344,
+    "treeSha256": "cae4f752553fa0705194319a369eb76ff8bd34e2633d06dc3d37087832b2a253"
+  },
+  "final": {
+    "fileCount": 2,
+    "totalBytes": 3547344,
+    "treeSha256": "cae4f752553fa0705194319a369eb76ff8bd34e2633d06dc3d37087832b2a253"
+  },
+  "verifiedAt": "2026-12-07T04:02:02.401Z",
+  "limits": [
+    "This receipt contains aggregate digests only; private filenames and host paths are intentionally omitted.",
+    "Tracked catalogue registration and a committed Git binding are outside this fixture transaction core."
+  ]
+}

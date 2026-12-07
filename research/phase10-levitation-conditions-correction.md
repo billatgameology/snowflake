@@ -23,10 +23,11 @@
   confirmed the title, authors, DOI, volume and pages. The publisher answers automated access with
   HTTP 403. Both copies are ignored local staging, as
   `research/intake-harrison-2016-pdf/jas-d-15-0234.1.capture-20240808003941.pdf` and
-  `research/intake-harrison-2016/jas-d-15-0234.1.capture-20240729204602.html`. They go to the NAS
-  as their own private-source collection, `phase10-levitation-sources@2026-12-06`, before this
-  worktree closes (Rule 15; [preservation plan](../docs/plans/phase10-program-preservation-dec01.md),
-  section G), not into a new version of the program's sources collection as this record first said.
+  `research/intake-harrison-2016/jas-d-15-0234.1.capture-20240729204602.html`. They are on the NAS
+  as their own private-source collection, `phase10-levitation-sources@2026-12-06`, published,
+  fresh-restored and verified in full on 2026-12-06
+  ([preservation plan](../docs/plans/phase10-program-preservation-dec01.md), section G), not in a
+  new version of the program's sources collection as this record first said.
 
 ## What H16 prints
 

@@ -209,8 +209,8 @@ describe("tracked NAS asset catalogue", () => {
       // (docs/plans/phase10-program-preservation-dec01.md, E).
       "hil-central-filling@2026-11-11": ["active", 4_372, 8_786_614_182],
       // Registered 2026-12-06 (docs/plans/phase10-program-preservation-dec01.md, F and G).
-      "phase10-closeout-runs@2026-12-06": ["provisional", 0, 0],
-      "phase10-levitation-sources@2026-12-06": ["provisional", 0, 0],
+      "phase10-closeout-runs@2026-12-06": ["active", 3_225, 1_498_574_492],
+      "phase10-levitation-sources@2026-12-06": ["active", 2, 3_547_344],
     } as const;
 
     expect(Object.fromEntries(CATALOG.collections.map((collection) => [
@@ -383,6 +383,7 @@ describe("tracked NAS asset catalogue", () => {
       "post-phase9-intake@2026-08-13",
       "phase10-source-intake@2026-08-21-v1",
       "phase10-program-sources@2026-12-01",
+      "phase10-levitation-sources@2026-12-06",
     ]);
     for (const collection of privateSelections) {
       const identity = `${collection.assetId}@${collection.version}`;

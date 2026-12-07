@@ -1,0 +1,116 @@
+{
+  "identity": "phase10-levitation-sources@2026-12-06",
+  "verifiedAt": "2026-12-07T04:02:02.933Z",
+  "payload": {
+    "fileCount": 2,
+    "totalBytes": 3547344,
+    "treeSha256": "cae4f752553fa0705194319a369eb76ff8bd34e2633d06dc3d37087832b2a253"
+  },
+  "sourceRoot": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\research",
+  "sourceRecords": [
+    "research/phase10-levitation-conditions-correction.md"
+  ],
+  "publicationReceiptPath": "_control/receipts/publication/phase10-levitation-sources/2026-12-06/phase10-levitation-sources-20261206-publish.json",
+  "publicationReceiptSha256": "a82b0dfa2d84f5a907e36ad621e1f161879fcb54745891bc7e8e45c347ea7b24",
+  "restoreReceiptPath": "_control/receipts/restore/phase10-levitation-sources/2026-12-06/phase10-levitation-sources-20261206-restore.json",
+  "restoreReceiptSha256": "994b1e5a67406f6cefedbcefc2b654462f2e024dd62ebd2d39cc3d006b15dc99",
+  "freshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-levitation-sources-2026-12-06",
+  "manifest": {
+    "storage": "nas-private",
+    "path": "collections/phase10-levitation-sources/2026-12-06/manifest.private.jsonl",
+    "bytes": 698,
+    "sha256": "37cb3af3acefb5222f30f729780fcc7df8cd0dca808db503b8961533e7988e3f"
+  },
+  "allPayloadFilesRestored": true,
+  "originalsRetained": true,
+  "pruningAuthorized": false,
+  "cliFreshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-levitation-sources-2026-12-06-cli",
+  "existingCliChecks": [
+    {
+      "command": "npm.cmd run assets:verify -- --collection phase10-levitation-sources@2026-12-06 --full",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-07T04:02:02.989Z",
+      "finishedAt": "2026-12-07T04:02:03.466Z",
+      "exitCode": 0,
+      "stdoutSha256": "dfa77c5d83688ebcf7422a2df85f75df8dd184bb4a502c399025762f4ec8efb7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-assets-readonly-report-v1",
+        "command": "verify",
+        "ok": true,
+        "scope": "explicit-single-collection-full-hash",
+        "mount": "attached",
+        "collections": [
+          {
+            "identity": "phase10-levitation-sources@2026-12-06",
+            "state": "active",
+            "manifest": "verified",
+            "aggregate": "verified",
+            "payload": "verified-full"
+          }
+        ],
+        "overlays": [],
+        "defects": [],
+        "limitations": [],
+        "fullPayloadTotals": {
+          "files": 2,
+          "bytes": 3547344
+        },
+        "limits": [
+          "Payload hashing was limited to the one explicitly selected collection and its registered selector rows.",
+          "No publication, restoration, movement, quarantine, or deletion is available in this command."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:restore -- --collection phase10-levitation-sources@2026-12-06 --to out/restores/phase10-levitation-sources-2026-12-06-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-07T04:02:03.494Z",
+      "finishedAt": "2026-12-07T04:02:04.027Z",
+      "exitCode": 0,
+      "stdoutSha256": "4ac2cbcc102196242660e6a1141ddae877eaf240241adbea16168e44fd7e1f15",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "restore",
+        "ok": true,
+        "collection": "phase10-levitation-sources@2026-12-06",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 2,
+        "totalBytes": 3547344,
+        "treeSha256": "cae4f752553fa0705194319a369eb76ff8bd34e2633d06dc3d37087832b2a253",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:verify-restored -- --collection phase10-levitation-sources@2026-12-06 --from out/restores/phase10-levitation-sources-2026-12-06-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-07T04:02:04.055Z",
+      "finishedAt": "2026-12-07T04:02:04.530Z",
+      "exitCode": 0,
+      "stdoutSha256": "6698e94beaeab64d052ade1594d24628aa5a7fd6dc9879729bc762670b471f6f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "verify",
+        "ok": true,
+        "collection": "phase10-levitation-sources@2026-12-06",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 2,
+        "totalBytes": 3547344,
+        "treeSha256": "cae4f752553fa0705194319a369eb76ff8bd34e2633d06dc3d37087832b2a253",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    }
+  ]
+}

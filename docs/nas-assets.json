@@ -4627,17 +4627,30 @@
     {
       "assetId": "phase10-closeout-runs",
       "version": "2026-12-06",
-      "state": "provisional",
+      "state": "active",
       "ownerWorkstream": "phase10-two-month-program-nov30",
       "locator": "collections/phase10-closeout-runs/2026-12-06/payload",
       "historicalRepoPath": null,
       "legacyAliases": [],
       "storageClass": "external-evidence",
       "aggregate": {
-        "files": 0,
-        "bytes": 0
+        "files": 3225,
+        "bytes": 1498574492
       },
-      "ownerManifest": null,
+      "ownerManifest": {
+        "storage": "tracked",
+        "path": "docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06.json",
+        "format": "snowflake-nas-ledger-v1",
+        "bytes": 816729,
+        "sha256": "0f28d57f19bc2a2a825306aff548b43bfc3946498eaeb81776cc22a7c0ba7e81",
+        "selector": {
+          "kind": "path-prefixes",
+          "include": [
+            "collections/phase10-closeout-runs/2026-12-06/payload"
+          ],
+          "exclude": []
+        }
+      },
       "rights": {
         "kind": "project-owned",
         "redistribution": "allowed"
@@ -4685,50 +4698,65 @@
         "record": "docs/plans/phase10-program-preservation-dec01.md"
       },
       "restore": {
-        "status": "documented",
+        "status": "tested",
         "command": "npm run assets:restore -- --collection phase10-closeout-runs@2026-12-06 --to out/restores/phase10-closeout-runs-2026-12-06",
         "verifyCommand": "npm run assets:verify-restored -- --collection phase10-closeout-runs@2026-12-06 --from out/restores/phase10-closeout-runs-2026-12-06",
         "record": "docs/plans/phase10-program-preservation-dec01.md"
       },
       "verification": {
-        "status": "unavailable",
-        "at": null,
-        "host": null,
-        "receipt": null,
+        "status": "full-hash",
+        "at": "2026-12-07",
+        "host": "HIL",
+        "receipt": "_control/receipts/publication/phase10-closeout-runs/2026-12-06/phase10-closeout-runs-20261206-publish.json",
         "limits": [
-          "Pending stable-source inventory, publication and fresh restore.",
-          "The task worktree's remaining run outputs: the WP4 build lanes' development runs, the WP1 and WP1b known-answer outputs, lead 1's blocks A and B analyzer outputs and the operation records of hil-central-filling@2026-11-11, phase10-oracle-modes-runs@2026-12-01, phase10-axisymmetric-runs@2026-12-01, phase10-program-sources@2026-12-01 and phase10-stepped-surface-runs@2026-12-05."
+          "Publication receipt SHA-256 833d9e861490ecf5da47850bd3759a96ed796eb2307c834c98a18e9e72abea7d.",
+          "Fresh restore receipt _control/receipts/restore/phase10-closeout-runs/2026-12-06/phase10-closeout-runs-20261206-restore.json SHA-256 2568b1dde95ec97f52082d7a23988175b4d3c872ba79bda9071809509f5c930d.",
+          "Exact scope and verification: docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06-verification.json.",
+          "Workstation originals retained in the task worktree and re-verified at registration; NAS and workstation are distinct domains, but no off-site recovery or prune authorization.",
+          "The task worktree's remaining run outputs: the WP4 build lanes' development runs, the WP1 and WP1b known-answer outputs, lead 1's blocks A and B analyzer outputs and the operation records of hil-central-filling@2026-11-11, phase10-oracle-modes-runs@2026-12-01, phase10-axisymmetric-runs@2026-12-01, phase10-program-sources@2026-12-01 and phase10-stepped-surface-runs@2026-12-05; all 18 analyzer outputs lead 1's committed table names are present. The development runs have no exact recipe (their code was not committed when they ran)."
         ]
       },
       "storageDomains": [
         "snowcrystal-nas"
       ],
       "backup": {
-        "status": "required-missing",
+        "status": "verified",
         "independentDomains": [
           "hil-workstation-c"
         ],
-        "receipts": []
+        "receipts": [
+          "docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06-verification.json"
+        ]
       },
       "supersedes": [],
-      "unresolved": [
-        "Publication and fresh-stage recovery pending; originals retained."
-      ]
+      "unresolved": []
     },
     {
       "assetId": "phase10-levitation-sources",
       "version": "2026-12-06",
-      "state": "provisional",
+      "state": "active",
       "ownerWorkstream": "phase10-two-month-program-nov30",
       "locator": "collections/phase10-levitation-sources/2026-12-06/payload",
       "historicalRepoPath": null,
       "legacyAliases": [],
       "storageClass": "private-source",
       "aggregate": {
-        "files": 0,
-        "bytes": 0
+        "files": 2,
+        "bytes": 3547344
       },
-      "ownerManifest": null,
+      "ownerManifest": {
+        "storage": "nas-private",
+        "path": "collections/phase10-levitation-sources/2026-12-06/manifest.private.jsonl",
+        "format": "snowflake-nas-private-owner-jsonl-v1",
+        "bytes": 698,
+        "sha256": "37cb3af3acefb5222f30f729780fcc7df8cd0dca808db503b8961533e7988e3f",
+        "selector": {
+          "kind": "jsonl-field-equals",
+          "recordType": "file",
+          "field": "collection",
+          "equals": "phase10-levitation-sources@2026-12-06"
+        }
+      },
       "rights": {
         "kind": "restricted-third-party",
         "redistribution": "restricted"
@@ -4758,18 +4786,21 @@
         "record": "docs/plans/phase10-program-preservation-dec01.md"
       },
       "restore": {
-        "status": "documented",
+        "status": "tested",
         "command": "npm run assets:restore -- --collection phase10-levitation-sources@2026-12-06 --to out/restores/phase10-levitation-sources-2026-12-06",
         "verifyCommand": "npm run assets:verify-restored -- --collection phase10-levitation-sources@2026-12-06 --from out/restores/phase10-levitation-sources-2026-12-06",
         "record": "docs/plans/phase10-program-preservation-dec01.md"
       },
       "verification": {
-        "status": "unavailable",
-        "at": null,
-        "host": null,
-        "receipt": null,
+        "status": "full-hash",
+        "at": "2026-12-07",
+        "host": "HIL",
+        "receipt": "_control/receipts/publication/phase10-levitation-sources/2026-12-06/phase10-levitation-sources-20261206-publish.json",
         "limits": [
-          "Pending stable-source inventory, publication, private owner manifest and fresh restore.",
+          "Publication receipt SHA-256 a82b0dfa2d84f5a907e36ad621e1f161879fcb54745891bc7e8e45c347ea7b24.",
+          "Fresh restore receipt _control/receipts/restore/phase10-levitation-sources/2026-12-06/phase10-levitation-sources-20261206-restore.json SHA-256 994b1e5a67406f6cefedbcefc2b654462f2e024dd62ebd2d39cc3d006b15dc99.",
+          "Exact scope and verification: docs/nas-assets/manifests/phase10-levitation-sources/2026-12-06-verification.json.",
+          "Workstation originals retained in the task worktree research/ intake folders and re-verified at registration; each copy also has its recorded Internet Archive origin. No off-site recovery or prune authorization.",
           "The two copies of Harrison et al. 2016 the program read for its levitation-conditions correction."
         ]
       },
@@ -4777,16 +4808,16 @@
         "snowcrystal-nas"
       ],
       "backup": {
-        "status": "required-missing",
+        "status": "verified",
         "independentDomains": [
           "hil-workstation-c"
         ],
-        "receipts": []
+        "receipts": [
+          "docs/nas-assets/manifests/phase10-levitation-sources/2026-12-06-verification.json"
+        ]
       },
       "supersedes": [],
-      "unresolved": [
-        "Publication, private owner manifest and fresh-stage recovery pending; originals retained."
-      ]
+      "unresolved": []
     }
   ],
   "overlays": [

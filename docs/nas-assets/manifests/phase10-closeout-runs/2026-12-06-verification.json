@@ -1,0 +1,569 @@
+{
+  "identity": "phase10-closeout-runs@2026-12-06",
+  "verifiedAt": "2026-12-07T04:00:21.614Z",
+  "payload": {
+    "fileCount": 3225,
+    "totalBytes": 1498574492,
+    "treeSha256": "dde1f0b7b851e89a16bda4a0aca668bb0478038c739db21607c15d802e3a98b5"
+  },
+  "parts": {
+    "phase10-axisymmetric-dev": {
+      "fileCount": 308,
+      "totalBytes": 197584251
+    },
+    "phase10-axisymmetric-dev-v1b": {
+      "fileCount": 573,
+      "totalBytes": 329269586
+    },
+    "phase10-axisymmetric-dev-v4": {
+      "fileCount": 698,
+      "totalBytes": 451681629
+    },
+    "phase10-axisymmetric-dev-v5": {
+      "fileCount": 717,
+      "totalBytes": 489822786
+    },
+    "phase10-known-answer": {
+      "fileCount": 462,
+      "totalBytes": 516731
+    },
+    "phase10-known-answer-balance": {
+      "fileCount": 135,
+      "totalBytes": 244635
+    },
+    "phase10-known-answer-balance-checks": {
+      "fileCount": 53,
+      "totalBytes": 8693842
+    },
+    "phase10-known-answer-balance-resume": {
+      "fileCount": 2,
+      "totalBytes": 5163
+    },
+    "phase10-known-answer-balance-run-logs": {
+      "fileCount": 11,
+      "totalBytes": 6278
+    },
+    "phase10-lead1-blocks-ab": {
+      "fileCount": 77,
+      "totalBytes": 17385722
+    },
+    "nas-save-hil-central-filling-2026-11-11": {
+      "fileCount": 39,
+      "totalBytes": 2037848
+    },
+    "nas-save-phase10-axisymmetric-runs-2026-12-01": {
+      "fileCount": 38,
+      "totalBytes": 481144
+    },
+    "nas-save-phase10-oracle-modes-runs-2026-12-01": {
+      "fileCount": 37,
+      "totalBytes": 562833
+    },
+    "nas-save-phase10-program-sources-2026-12-01": {
+      "fileCount": 37,
+      "totalBytes": 19064
+    },
+    "nas-save-phase10-stepped-surface-runs-2026-12-05": {
+      "fileCount": 38,
+      "totalBytes": 262980
+    }
+  },
+  "completeness": {
+    "named": 18,
+    "namedPresent": 18,
+    "missing": 0
+  },
+  "exclusions": {
+    "entries": 29,
+    "unknown": [],
+    "failed": [],
+    "result": {
+      "intake": {
+        "copiesOf": "phase10-program-sources@2026-12-01",
+        "files": 3,
+        "bytes": 1989676,
+        "notACopy": [],
+        "ok": true
+      },
+      "nas-save-hil-central-filling-2026-11-11": {
+        "collection": "hil-central-filling@2026-11-11",
+        "state": "active",
+        "payload": {
+          "files": 4372,
+          "bytes": 8786614182
+        },
+        "operationRecords": {
+          "files": 39,
+          "bytes": 2037848,
+          "inSelection": true
+        },
+        "ok": true
+      },
+      "nas-save-phase10-axisymmetric-runs-2026-12-01": {
+        "collection": "phase10-axisymmetric-runs@2026-12-01",
+        "state": "active",
+        "payload": {
+          "files": 773,
+          "bytes": 720682558
+        },
+        "operationRecords": {
+          "files": 38,
+          "bytes": 481144,
+          "inSelection": true
+        },
+        "ok": true
+      },
+      "nas-save-phase10-closeout-runs-2026-12-06": {
+        "collection": "phase10-closeout-runs@2026-12-06",
+        "state": "provisional",
+        "payload": {
+          "files": 0,
+          "bytes": 0
+        },
+        "operationRecords": {
+          "files": 6,
+          "bytes": 11121,
+          "inSelection": false
+        },
+        "ok": true
+      },
+      "nas-save-phase10-oracle-modes-runs-2026-12-01": {
+        "collection": "phase10-oracle-modes-runs@2026-12-01",
+        "state": "active",
+        "payload": {
+          "files": 1019,
+          "bytes": 1188116660
+        },
+        "operationRecords": {
+          "files": 37,
+          "bytes": 562833,
+          "inSelection": true
+        },
+        "ok": true
+      },
+      "nas-save-phase10-program-sources-2026-12-01": {
+        "collection": "phase10-program-sources@2026-12-01",
+        "state": "active",
+        "payload": {
+          "files": 8,
+          "bytes": 5643854
+        },
+        "operationRecords": {
+          "files": 37,
+          "bytes": 19064,
+          "inSelection": true
+        },
+        "ok": true
+      },
+      "nas-save-phase10-stepped-surface-runs-2026-12-05": {
+        "collection": "phase10-stepped-surface-runs@2026-12-05",
+        "state": "active",
+        "payload": {
+          "files": 398,
+          "bytes": 846993263
+        },
+        "operationRecords": {
+          "files": 38,
+          "bytes": 262980,
+          "inSelection": true
+        },
+        "ok": true
+      },
+      "phase10-axisymmetric": {
+        "heldBy": "phase10-axisymmetric-runs@2026-12-01",
+        "prefix": "v1v3/",
+        "files": 112,
+        "declaredScratch": {
+          "files": 0,
+          "bytes": 0
+        },
+        "collectionFiles": 112,
+        "differing": [],
+        "onlyLocal": [],
+        "onlyInCollection": [],
+        "ok": true
+      },
+      "phase10-axisymmetric-corner": {
+        "heldBy": "phase10-stepped-surface-runs@2026-12-05",
+        "prefix": "corner/",
+        "files": 205,
+        "declaredScratch": {
+          "files": 0,
+          "bytes": 0
+        },
+        "collectionFiles": 205,
+        "differing": [],
+        "onlyLocal": [],
+        "onlyInCollection": [],
+        "ok": true
+      },
+      "phase10-axisymmetric-jan": {
+        "heldBy": "phase10-stepped-surface-runs@2026-12-05",
+        "prefix": "jan/",
+        "files": 193,
+        "declaredScratch": {
+          "files": 0,
+          "bytes": 0
+        },
+        "collectionFiles": 193,
+        "differing": [],
+        "onlyLocal": [],
+        "onlyInCollection": [],
+        "ok": true
+      },
+      "phase10-axisymmetric-v1b": {
+        "heldBy": "phase10-axisymmetric-runs@2026-12-01",
+        "prefix": "v1b/",
+        "files": 141,
+        "declaredScratch": {
+          "files": 0,
+          "bytes": 0
+        },
+        "collectionFiles": 141,
+        "differing": [],
+        "onlyLocal": [],
+        "onlyInCollection": [],
+        "ok": true
+      },
+      "phase10-axisymmetric-v5": {
+        "heldBy": "phase10-axisymmetric-runs@2026-12-01",
+        "prefix": "v5/",
+        "files": 330,
+        "declaredScratch": {
+          "files": 0,
+          "bytes": 0
+        },
+        "collectionFiles": 330,
+        "differing": [],
+        "onlyLocal": [],
+        "onlyInCollection": [],
+        "ok": true
+      },
+      "phase10-c0v-s6-worker-progress-tests": {
+        "empty": true,
+        "entries": 0,
+        "ok": true
+      },
+      "phase10-k5-suite": {
+        "pinnedIn": "evidence/phase10-known-answer-growth-v1/",
+        "files": 2,
+        "declaredScratch": {
+          "files": 0,
+          "bytes": 0
+        },
+        "pinnedCopies": 2,
+        "unpinned": [],
+        "ok": true
+      },
+      "phase10-known-answer-growth": {
+        "pinnedIn": "evidence/phase10-known-answer-growth-v1/",
+        "files": 20,
+        "declaredScratch": {
+          "files": 0,
+          "bytes": 0
+        },
+        "pinnedCopies": 20,
+        "unpinned": [],
+        "ok": true
+      },
+      "phase10-lead2-saved-field": {
+        "pinnedIn": "evidence/phase10-lead2-saved-field/",
+        "files": 194,
+        "declaredScratch": {
+          "files": 192,
+          "bytes": 214706940
+        },
+        "pinnedCopies": 2,
+        "unpinned": [],
+        "ok": true
+      },
+      "phase10-oracle-modes": {
+        "declaredScratch": [
+          "inputs"
+        ],
+        "found": [
+          "inputs"
+        ],
+        "ok": true
+      },
+      "phase10-wp0-closeout": {
+        "heldBy": "hil-central-filling@2026-11-11",
+        "prefix": "phase10-wp0-closeout/",
+        "files": 42,
+        "declaredScratch": {
+          "files": 20,
+          "bytes": 14828147
+        },
+        "collectionFiles": 22,
+        "differing": [],
+        "onlyLocal": [],
+        "onlyInCollection": [],
+        "ok": true
+      },
+      "restores": [
+        {
+          "folder": "bld-growth-dynamics-2026-10-21-v1",
+          "collection": "bld-growth-dynamics@2026-10-21-v1",
+          "state": "active",
+          "local": {
+            "files": 2,
+            "bytes": 196041058
+          },
+          "ok": true
+        },
+        {
+          "folder": "hil-central-filling-2026-11-11",
+          "collection": "hil-central-filling@2026-11-11",
+          "state": "active",
+          "local": {
+            "files": 4372,
+            "bytes": 8786614182
+          },
+          "ok": true
+        },
+        {
+          "folder": "hil-central-filling-2026-11-11-cli",
+          "collection": "hil-central-filling@2026-11-11",
+          "state": "active",
+          "local": {
+            "files": 4372,
+            "bytes": 8786614182
+          },
+          "ok": true
+        },
+        {
+          "folder": "hil-exploration-2026-11-18",
+          "collection": "hil-exploration@2026-11-18",
+          "state": "active",
+          "local": {
+            "files": 10,
+            "bytes": 4180556927
+          },
+          "ok": true
+        },
+        {
+          "folder": "hil-exploration-results-2026-10-21",
+          "collection": "hil-exploration-results@2026-10-21",
+          "state": "active",
+          "local": {
+            "files": 18,
+            "bytes": 739465345
+          },
+          "ok": true
+        },
+        {
+          "folder": "hil-front-forecast-2026-11-26",
+          "collection": "hil-front-forecast@2026-11-26",
+          "state": "active",
+          "local": {
+            "files": 8,
+            "bytes": 195162421
+          },
+          "ok": true
+        },
+        {
+          "folder": "hil-growth-dynamics-2026-10-21-v1",
+          "collection": "hil-growth-dynamics@2026-10-21-v1",
+          "state": "active",
+          "local": {
+            "files": 4,
+            "bytes": 264715578
+          },
+          "ok": true
+        },
+        {
+          "folder": "phase10-axisymmetric-runs-2026-12-01",
+          "collection": "phase10-axisymmetric-runs@2026-12-01",
+          "state": "active",
+          "local": {
+            "files": 773,
+            "bytes": 720682558
+          },
+          "ok": true
+        },
+        {
+          "folder": "phase10-axisymmetric-runs-2026-12-01-cli",
+          "collection": "phase10-axisymmetric-runs@2026-12-01",
+          "state": "active",
+          "local": {
+            "files": 773,
+            "bytes": 720682558
+          },
+          "ok": true
+        },
+        {
+          "folder": "phase10-oracle-modes-runs-2026-12-01",
+          "collection": "phase10-oracle-modes-runs@2026-12-01",
+          "state": "active",
+          "local": {
+            "files": 1019,
+            "bytes": 1188116660
+          },
+          "ok": true
+        },
+        {
+          "folder": "phase10-oracle-modes-runs-2026-12-01-cli",
+          "collection": "phase10-oracle-modes-runs@2026-12-01",
+          "state": "active",
+          "local": {
+            "files": 1019,
+            "bytes": 1188116660
+          },
+          "ok": true
+        },
+        {
+          "folder": "phase10-program-sources-2026-12-01",
+          "collection": "phase10-program-sources@2026-12-01",
+          "state": "active",
+          "local": {
+            "files": 8,
+            "bytes": 5643854
+          },
+          "ok": true
+        },
+        {
+          "folder": "phase10-program-sources-2026-12-01-cli",
+          "collection": "phase10-program-sources@2026-12-01",
+          "state": "active",
+          "local": {
+            "files": 8,
+            "bytes": 5643854
+          },
+          "ok": true
+        },
+        {
+          "folder": "phase10-stepped-surface-runs-2026-12-05",
+          "collection": "phase10-stepped-surface-runs@2026-12-05",
+          "state": "active",
+          "local": {
+            "files": 398,
+            "bytes": 846993263
+          },
+          "ok": true
+        },
+        {
+          "folder": "phase10-stepped-surface-runs-2026-12-05-cli",
+          "collection": "phase10-stepped-surface-runs@2026-12-05",
+          "state": "active",
+          "local": {
+            "files": 398,
+            "bytes": 846993263
+          },
+          "ok": true
+        },
+        {
+          "folder": "research-private-freeze-2026-08-11",
+          "collection": "research-private-freeze@2026-08-11",
+          "state": "active",
+          "local": {
+            "files": 3778,
+            "bytes": 2024519833
+          },
+          "ok": true
+        }
+      ]
+    }
+  },
+  "publicationReceiptPath": "_control/receipts/publication/phase10-closeout-runs/2026-12-06/phase10-closeout-runs-20261206-publish.json",
+  "publicationReceiptSha256": "833d9e861490ecf5da47850bd3759a96ed796eb2307c834c98a18e9e72abea7d",
+  "restoreReceiptPath": "_control/receipts/restore/phase10-closeout-runs/2026-12-06/phase10-closeout-runs-20261206-restore.json",
+  "restoreReceiptSha256": "2568b1dde95ec97f52082d7a23988175b4d3c872ba79bda9071809509f5c930d",
+  "freshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-closeout-runs-2026-12-06",
+  "manifest": {
+    "path": "docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06.json",
+    "bytes": 816729,
+    "sha256": "0f28d57f19bc2a2a825306aff548b43bfc3946498eaeb81776cc22a7c0ba7e81"
+  },
+  "allPayloadFilesRestored": true,
+  "originalsRetained": true,
+  "pruningAuthorized": false,
+  "cliFreshRestore": "C:\\Users\\biao3\\Documents\\GitHub\\snowflake\\.claude\\worktrees\\phase10-two-month-kickoff-2a4432\\out\\restores\\phase10-closeout-runs-2026-12-06-cli",
+  "existingCliChecks": [
+    {
+      "command": "npm.cmd run assets:verify -- --collection phase10-closeout-runs@2026-12-06 --full",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-07T04:00:21.672Z",
+      "finishedAt": "2026-12-07T04:00:52.150Z",
+      "exitCode": 0,
+      "stdoutSha256": "017dfbdb0bba742b03c6e341b38435f51541af96a4846761fd7896afb2b6c557",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-assets-readonly-report-v1",
+        "command": "verify",
+        "ok": true,
+        "scope": "explicit-single-collection-full-hash",
+        "mount": "attached",
+        "collections": [
+          {
+            "identity": "phase10-closeout-runs@2026-12-06",
+            "state": "active",
+            "manifest": "verified",
+            "aggregate": "verified",
+            "payload": "verified-full"
+          }
+        ],
+        "overlays": [],
+        "defects": [],
+        "limitations": [],
+        "fullPayloadTotals": {
+          "files": 3225,
+          "bytes": 1498574492
+        },
+        "limits": [
+          "Payload hashing was limited to the one explicitly selected collection and its registered selector rows.",
+          "No publication, restoration, movement, quarantine, or deletion is available in this command."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:restore -- --collection phase10-closeout-runs@2026-12-06 --to out/restores/phase10-closeout-runs-2026-12-06-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-07T04:00:52.179Z",
+      "finishedAt": "2026-12-07T04:01:48.591Z",
+      "exitCode": 0,
+      "stdoutSha256": "dd47c3551f08c56ea09e3592ba620d33447f2c11e5ae270e5bccec8e5a1c2ce7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "restore",
+        "ok": true,
+        "collection": "phase10-closeout-runs@2026-12-06",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 3225,
+        "totalBytes": 1498574492,
+        "treeSha256": "dde1f0b7b851e89a16bda4a0aca668bb0478038c739db21607c15d802e3a98b5",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    },
+    {
+      "command": "npm.cmd run assets:verify-restored -- --collection phase10-closeout-runs@2026-12-06 --from out/restores/phase10-closeout-runs-2026-12-06-cli",
+      "cwd": "C:/Users/biao3/Documents/GitHub/snowflake/.claude/worktrees/phase10-two-month-kickoff-2a4432",
+      "startedAt": "2026-12-07T04:01:48.620Z",
+      "finishedAt": "2026-12-07T04:01:52.146Z",
+      "exitCode": 0,
+      "stdoutSha256": "6244e8000bcf0e3cc1428d601b670e475e3b63de2127930f9e9c70cb1658eab0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "format": "snowflake-nas-legacy-restore-report-v1",
+        "command": "verify",
+        "ok": true,
+        "collection": "phase10-closeout-runs@2026-12-06",
+        "destinationScope": "repo-out-restores",
+        "fileCount": 3225,
+        "totalBytes": 1498574492,
+        "treeSha256": "dde1f0b7b851e89a16bda4a0aca668bb0478038c739db21607c15d802e3a98b5",
+        "durableReceiptWritten": false,
+        "pruneAuthorized": false,
+        "limits": [
+          "This result verifies one fresh local staging tree and is not a durable publication receipt.",
+          "This command never grants local or NAS prune authority."
+        ]
+      }
+    }
+  ]
+}
