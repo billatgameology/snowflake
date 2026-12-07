@@ -5318,6 +5318,20 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     `source` paths, which name the restore; every consumed digest is equal, and its console output
     equals the committed table log byte for byte
     ([receipt](../../evidence/phase10-axisymmetric-v5/n8/receipt.json)). The V5 page now says so.
+  - *Registered.* The worktree's remaining useful untracked output goes to the NAS as two new
+    collections of the [preservation plan](phase10-program-preservation-dec01.md), registered
+    before any placement: F, `phase10-closeout-runs@2026-12-06` (external evidence: the WP4
+    build lanes' development runs, WP1's and WP1b's run outputs, lead 1's blocks A and B analyzer
+    outputs, which item 9 of the lead 1 protocol sends to the NAS, and A to E's operation records;
+    3,225 files, 1,498,574,492 bytes), and G, `phase10-levitation-sources@2026-12-06` (private
+    source: the 2016 paper's two copies; 2 files, 3,547,344 bytes). G departs from this plan's
+    2026-12-06 entries, which said the copies would join a new version of the program's sources
+    collection: a version is an immutable snapshot of a whole collection, so that version would
+    republish C's eight files beside the two new ones, while a new asset holds only the new files,
+    as D does beside B. The research record and PROGRESS now name G. One bounded review (three
+    lenses, each non-nit finding checked by a skeptic; Claude Opus 5.5 subagents with fresh
+    context) found no blocker; its seven confirmed should-fix findings and eight nits were
+    addressed before the registration commit (the preservation plan's register step).
 
 ## Open questions
 

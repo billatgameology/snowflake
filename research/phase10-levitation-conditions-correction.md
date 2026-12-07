@@ -17,12 +17,16 @@
   `20240808003941` of `journals.ametsoc.org/downloadpdf/view/journals/atsc/73/7/jas-d-15-0234.1.pdf`,
   fetched on 2026-12-06 in its original-bytes form): 2,398,170 bytes, SHA-256
   `f53ef821f66a7d33a7ef59eeb12764063b16cec3f7eeb3a0fc22ef27d668c031`, 16 pages. The archive's
-  capture of the publisher's full-text page (2024-07-29, capture `20240729204602`; 1,149,174
-  bytes, SHA-256 `39d2e81b65416393fc7b171534485cc7832f51016a9641ec8e937945335fba34`) confirmed
-  the title, authors, DOI, volume and pages. The publisher answers automated access with HTTP 403.
-  Both copies are ignored local staging, in `research/intake-harrison-2016-pdf/` and
-  `research/intake-harrison-2016/`; they join the program's sources collection on the NAS before
-  this worktree closes (Rule 15).
+  capture of the publisher's full-text page (2024-07-29, capture `20240729204602`; the copy
+  carries the page URL `journals.ametsoc.org/view/journals/atsc/73/7/jas-d-15-0234.1.xml`;
+  1,149,174 bytes, SHA-256 `39d2e81b65416393fc7b171534485cc7832f51016a9641ec8e937945335fba34`)
+  confirmed the title, authors, DOI, volume and pages. The publisher answers automated access with
+  HTTP 403. Both copies are ignored local staging, as
+  `research/intake-harrison-2016-pdf/jas-d-15-0234.1.capture-20240808003941.pdf` and
+  `research/intake-harrison-2016/jas-d-15-0234.1.capture-20240729204602.html`. They go to the NAS
+  as their own private-source collection, `phase10-levitation-sources@2026-12-06`, before this
+  worktree closes (Rule 15; [preservation plan](../docs/plans/phase10-program-preservation-dec01.md),
+  section G), not into a new version of the program's sources collection as this record first said.
 
 ## What H16 prints
 

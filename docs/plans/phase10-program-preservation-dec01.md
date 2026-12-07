@@ -1,7 +1,8 @@
 # Plan — Preserve the Phase 10 program's run outputs and downloaded sources on the NAS
 
 - **Phase:** Phase 10, two-month program (WP3 and WP4 evidence-run outputs; the program's sources;
-  from 2026-12-06, the HIL central-filling campaign handed over with WP0)
+  from 2026-12-06, the HIL central-filling campaign handed over with WP0 and the task worktree's
+  closeout)
 - **Status:** A, B and C published, fresh-restored by the transaction and by the catalogue CLI,
   and registered active (2026-12-02 UTC, 2026-12-01 Pacific); their owner manifests, receipts,
   verification records and catalogue are committed (`d45f734`), and exact `npm.cmd test` passed
@@ -13,7 +14,9 @@
   catalogue CLI and registered active the same day; its bindings are committed with WP0's results
   (`f585030`), and exact `npm.cmd test` passed there. Done for A to E. The program session retired
   the detached worktree on 2026-12-06 without a prune: its output was moved to the primary
-  checkout's `out/`, then the clean checkout was removed (below).
+  checkout's `out/`, then the clean checkout was removed (below). F, the task worktree's
+  remaining run outputs, and G, two downloaded source copies, registered 2026-12-06 for the task
+  worktree's closeout; their placement follows the registration commit.
 - **Started:** 2026-12-01, Claude Opus 5.5, a subagent of the program session (its brief, not the
   program's full history).
 - **Authority:** [decision 0061](../decisions/0061-nas-backup-before-worktree-closeout.md) (bulk run
@@ -32,7 +35,8 @@ simulation, scientific claim or interpretation.
 Publish to the NAS, with a verified fresh restore, the bulk evidence-run outputs the program's
 committed tables and row records cite by digest but Git does not hold, and the research sources the
 program downloaded that are not already on the NAS. That is what lets the recorded detached
-worktree be removed (Rule 16) and, later, the task worktree close. Precedent:
+worktree be removed (Rule 16) and, later, the task worktree close; F and G, added 2026-12-06,
+cover what the task worktree still held. Precedent:
 [warm-switch recovery](warm-switch-recovery-preservation.md) (a loose payload through
 `inventoryStableTree`, `publishCollectionFixture` and `restoreCollectionFixture`); the private owner
 manifest follows `phase10-source-intake@2026-08-21-v1` (`runner/src/phase10-b-acquisition.ts`).
@@ -246,19 +250,142 @@ into loss (the `restores/` comparison); and a new top-level entry dropped withou
 classification). The existing checks compare the copy with the selection, not the selection with
 the records or with another collection. Each costs one hash or one manifest read.
 
+### F. `phase10-closeout-runs@2026-12-06` (added 2026-12-06)
+
+The task worktree's remaining run outputs, preserved for its closeout (decision 0061): the WP4
+build lanes' development runs, the WP1 and WP1b known-answer outputs, lead 1's blocks A and B
+analyzer outputs (item 9 of the program plan's
+[WP7 lead 1 protocol](phase10-two-month-program-nov30.md#wp7-lead-1-protocol-central-filling-blocks-a-and-b-registered-2026-12-06-before-any-block-a-or-b-result-is-read))
+and the operation records of A to E. External evidence, project-owned, public metadata, not
+served, permanent, immutable; owner workstream `phase10-two-month-program-nov30`. Registered by the
+program session (Claude Opus 5.5) on 2026-12-06, after lead 1's results commit `21c1347`; the
+counts are the script's read-only `check` output that day. Each source folder under the task
+worktree's `out/` maps to the payload folder of the same name.
+
+| Payload folder | Files | Bytes | Content |
+|---|---:|---:|---|
+| `phase10-axisymmetric-dev/` | 308 | 197,584,251 | V1 to V3 build runs (`rows/`, `rows-recheck/`, `rows-jacobi-probe/`, `v2-preview/`, `format-check/`) and their logs |
+| `phase10-axisymmetric-dev-v1b/` | 573 | 329,269,586 | V1b build runs, conformance, V1–V3 regressions and table previews |
+| `phase10-axisymmetric-dev-v4/` | 698 | 451,681,629 | V4 build runs and smoke runs, V1–V3 and V1b regressions, table previews and logs |
+| `phase10-axisymmetric-dev-v5/` | 717 | 489,822,786 | V5 build runs, mutants, check 11's fix and harness runs, V1–V3, V1b and V4 regressions |
+| `phase10-known-answer/` | 462 | 516,731 | WP1's run output (`final/`, `reproduce-570526e/`, `resume-proof/`, `run-2026-11-30/`) |
+| `phase10-known-answer-balance/` | 135 | 244,635 | WP1b's 34 rows, table, acceptance file and logs |
+| `phase10-known-answer-balance-checks/` | 53 | 8,693,842 | WP1b's v6 rows and table, CLI refusals, smoke run and logs |
+| `phase10-known-answer-balance-resume/` | 2 | 5,163 | WP1b's restart proof |
+| `phase10-known-answer-balance-run-logs/` | 11 | 6,278 | WP1b's run logs |
+| `phase10-lead1-blocks-ab/` | 77 | 17,385,722 | lead 1's 18 analyzer outputs (`analysis/`), scores and logs |
+| `nas-save-<asset-id>-<version>/` of A to E, without `payload/` | 189 | 3,363,869 | the lifecycle operation records: step logs, inventories, completeness and exclusion lists, publication and restore results |
+| **Selection** | **3,225** | **1,498,574,492** | tree SHA-256 `dde1f0b7b851e89a16bda4a0aca668bb0478038c739db21607c15d802e3a98b5` |
+
+The four development folders are B's exclusion (2,296 files, 1,468,358,252 bytes). The five
+operation folders hold 39 (E), 38 (B), 37 (A), 37 (C) and 38 (D) records.
+
+Class. External evidence for the whole selection, the stronger retention (decision 0061 forbids
+the cache label for claim inputs, not the reverse). Lead 1's analyzer outputs are bulk claim
+inputs: its committed table names them by digest. The known-answer folders are the run output
+behind WP1's and WP1b's committed rows and tables. V1's results page cites
+`phase10-axisymmetric-dev/rows-recheck` for its item 3 amendment, whose committed commands read
+`rows/`, `rows-recheck/` and `rows-jacobi-probe/`. The development folders are not evidence rows,
+and their code was not committed when they ran, so they have no exact recipe; the entry records
+reproducibility `none` for the collection. The known-answer and lead 1 parts have their commands
+and commits in their results pages.
+
+Completeness. Lead 1's committed `table.json` names its 18 analyzer outputs by path, bytes and
+SHA-256: **all 18 are present with those bytes and SHA-256; none is missing.** `prepare` refuses
+otherwise. Other committed records cite files of the selection by SHA-256 too (all 1,773
+distinct non-empty digests of the selection searched in every file at `HEAD` on 2026-12-06):
+WP1b's `acceptance.json` names `phase10-known-answer-balance/table.json` by path, bytes and
+SHA-256 (a byte copy is pinned in `evidence/phase10-known-answer-balance-v1/`); WP1b's
+`checks/cli-refusals.log` quotes the SHA-256 of a refused control, `incomplete-table.json`, of
+which `phase10-known-answer-balance-checks/` holds two copies; and A to E's tracked verification
+records give the SHA-256 of their catalogue-CLI checks' stdout, 15 logs among the operation
+records. Every other cited digest is also held by pinned evidence or a tracked owner manifest.
+Outside lead 1's 18, 16 cited files have no other tracked holder: the two fixture copies and 14 of
+the 15 logs. All are present with the cited digests, and the pinned tree that `prepare` checks
+binds every selected file; the completeness check names only lead 1's 18 because item 9 of its
+protocol sends them to the NAS.
+
+Exclusions. The script classifies every other top-level entry of `out/` and checks it against what
+holds it; `prepare` refuses an unclassified entry or a failed check. All 28 entries were classified
+on 2026-12-06, before F's own operation folder existed, and every check passed:
+- Held whole by a published collection, file for file against its tracked owner manifest:
+  `phase10-axisymmetric/` (B's `v1v3/`, 112 files), `phase10-axisymmetric-v1b/` (B's `v1b/`, 141),
+  `phase10-axisymmetric-v5/` (B's `v5/`, 330), `phase10-axisymmetric-jan/` (D's `jan/`, 193),
+  `phase10-axisymmetric-corner/` (D's `corner/`, 205) and `phase10-wp0-closeout/` (E's, 22).
+  The last also holds `inputs/` (20 files, 14,828,147 bytes), declared scratch by WP0's closeout
+  protocol (item 1), as in E.
+- Every file with a byte-identical copy pinned in evidence: `phase10-known-answer-growth/` (20
+  files) and `phase10-k5-suite/` (2) in `evidence/phase10-known-answer-growth-v1/`, and
+  `phase10-lead2-saved-field/`'s table and receipt in `evidence/phase10-lead2-saved-field/`. Its
+  other 192 files (214,706,940 bytes) are the extracted members under `inputs/coarse/` and
+  `inputs/fine/`, declared scratch by lead 2's protocol (Staging).
+- `intake/`: three PDFs, each with the bytes and SHA-256 of one of C's eight files (the monograph
+  row C's script also carries, a file C does not hold, does not count).
+- `phase10-oracle-modes/`: only `inputs/`, declared scratch by WP3's item 9 (A's exclusion).
+- `phase10-c0v-s6-worker-progress-tests/`: empty.
+- `restores/`: 16 fresh restores of active catalogue collections, each with its collection's file
+  count and bytes.
+- The five operation folders of A to E: each `payload/` has its collection's file count and bytes.
+  Their records are in the selection.
+
+F's and G's own operation folders are the exception. A collection cannot hold the records of its
+own publication, and G's records are not in F because F's selection is pinned before G runs. Their
+`payload/` folders are copies of F and G. Their records are covered by the tracked receipt copies,
+the verification records (each catalogue-CLI check with its stdout SHA-256 and parsed report) and
+this plan's executed records; the raw step logs and inventories stay in `out/` as workstation-only
+operational records (F's tracked owner manifest and G's NAS-private one carry the full file
+lists). Nothing is deleted.
+
+The script is D's with these parts, E's classification of every top-level entry, a part for the
+operation records that skips `payload/`, and one added guard, fail-closed (Rule 14A): the
+exclusion checks. The plausible failure is accidental: a folder believed preserved elsewhere gains
+a file after its collection was published, and the closeout then leaves that file on the
+workstation alone, which a later prune would turn into loss. The existing checks compare each copy
+with its own selection, not the excluded folders with the collections said to hold them. The guard
+costs two hash passes (inventory and verification) over the 1,242 files of the held, pinned and
+intake folders and stat walks of the restores and staged payloads.
+
+### G. `phase10-levitation-sources@2026-12-06` (added 2026-12-06)
+
+The two copies of Harrison et al. (2016) the program downloaded on 2026-12-06 for its
+levitation-conditions correction
+([record](../../research/phase10-levitation-conditions-correction.md)). Private source, as C:
+restricted third-party, private, not served, maker-approved deletion only, garbage collection
+plan-only, immutable. Owner manifest NAS-private at
+`collections/phase10-levitation-sources/2026-12-06/manifest.private.jsonl`, in C's format, written
+once by `register` after publication. It is a new asset, not a second version of C, for D's
+reason: a catalogue version is an immutable snapshot of one collection, and these are new files.
+The program plan's 2026-12-06 entries, the record and PROGRESS had said the copies would join the
+program's sources collection, a new version of C; that version would have had to republish C's
+eight files beside the two new ones, so G replaces it, and the record, the program plan and
+PROGRESS now name G. Source: the task worktree's ignored `research/`; the record gives each copy's
+file name, Internet Archive capture, page, bytes and SHA-256. Registered with F.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `intake-harrison-2016-pdf/jas-d-15-0234.1.capture-20240808003941.pdf` | 2,398,170 | `f53ef821…` |
+| `intake-harrison-2016/jas-d-15-0234.1.capture-20240729204602.html` | 1,149,174 | `39d2e81b…` |
+| **Selection** | **3,547,344** (2 files) | tree `cae4f752553fa0705194319a369eb76ff8bd34e2633d06dc3d37087832b2a253` |
+
+`check` and `prepare` compare each file with the record's bytes and SHA-256 (both equal on
+2026-12-06) and refuse any other file in the two folders. Neither SHA-256 appears in a tracked
+owner manifest, `docs/nas-ledger.json`, `research/media-inventory.json`, the catalogue or any of
+the eight NAS-private owner manifests (read only, 2026-12-06), so no existing collection holds
+these bytes. The script is C's with these two files and no added refusal.
+
 ### Layout, guards and the existing checks
 
-- Local operation directory: task `out/nas-save-<asset-id>-2026-12-01/` (prepared `payload/`,
+- Local operation directory: task `out/nas-save-<asset-id>-<version>/` (prepared `payload/`,
   inventories, publication and restore results). Transaction fresh restore: task
-  `out/restores/<asset-id>-2026-12-01/`. CLI fresh restore: task
-  `out/restores/<asset-id>-2026-12-01-cli/`. NAS: `collections/<asset-id>/2026-12-01/payload/`,
+  `out/restores/<asset-id>-<version>/`. CLI fresh restore: task
+  `out/restores/<asset-id>-<version>-cli/`. NAS: `collections/<asset-id>/<version>/payload/`,
   receipts under `_control/receipts/`.
 - Each script's modes: `check` (read-only; copies and writes nothing), `prepare`, `publish`,
   `restore`, `register`. `prepare` refuses a selection other than the pinned one (file count, bytes,
   tree SHA-256 above). Every copy step re-inventories its source before and after and refuses on any
   change; `publish` and `restore` refuse existing targets. `register` re-verifies the workstation
-  originals, writes the owner manifest (tracked for A and B; NAS-private, write-once, for C), flips
-  the entry to active and writes the receipt copies and the verification record.
+  originals, writes the owner manifest (tracked for A, B, D, E and F; NAS-private, write-once, for
+  C and G), flips the entry to active and writes the receipt copies and the verification record.
 - Rule 14A for the added guards (the pin, B's completeness check, C's record digests). Plausible
   failure: a source tree changes between registration and publication (for example V5's N8 table
   rerun, which waits on this closeout), or the selection omits a file a committed record names.
@@ -278,10 +405,9 @@ the records or with another collection. Each costs one hash or one manifest read
 
 ## Done when
 
-Each collection (A to C, D from 2026-12-05 and E from 2026-12-06) has a copy-first immutable NAS
-publication, verified final bytes, a tracked owner manifest (A, B, D, E) or a NAS-private owner
-manifest (C) bound
-in the catalogue, and a
+Each collection (A to C, D from 2026-12-05, and E, F and G from 2026-12-06) has a copy-first
+immutable NAS publication, verified final bytes, a tracked owner manifest (A, B, D, E, F) or a
+NAS-private owner manifest (C, G) bound in the catalogue, and a
 successful fresh-stage restore of every payload file, by the transaction and by the catalogue CLI.
 This plan records the exact commands, counts and receipts, and the manifests, receipts and
 catalogue are committed. No local or NAS bytes are pruned and no worktree is closed by this plan.
@@ -341,6 +467,27 @@ catalogue are committed. No local or NAS bytes are pruned and no worktree is clo
   00:17:31Z ([receipt](../../evidence/phase10-program-preservation-dec01/verification-2026-12-06.json),
   [log](../../evidence/phase10-program-preservation-dec01/npm-test-f585030.log)). The catalogue
   test passed 9 of 9 and the evidence integrity test 7 of 7 within it.
+- [x] F and G, register (2026-12-06): sections F and G, the two provisional entries in
+  `docs/nas-assets.json`, their `["provisional", 0, 0]` census lines and the two scripts;
+  `check`, the focused catalogue test and Rule 7 on the changed files; committed before any
+  placement. Reviewed first, once (Rule 14B): three lenses (script logic, numbers, governance),
+  each non-nit finding then checked by a skeptic; Claude Opus 5.5 subagents with fresh context and
+  the author's brief, read-only. They re-hashed the whole selection, searched `HEAD` for its
+  digests and emulated the exclusion guard against the catalogue; they ran no lifecycle mode, no
+  `assets:*` command and no full suite, and did not read the NAS-private manifests (the author
+  then searched all eight for G's digests: none). No blocker; seven confirmed should-fix findings
+  and eight nits, all addressed before the commit: the exclusion guard no longer passes a
+  non-active collection's folder without comparing counts, the intake check counts only C's own
+  source rows, the completeness census in section F is scoped, G's departure from the earlier
+  "new version of C" wording is recorded and propagated, and the shared text names F and G.
+- [ ] F, then G: the lifecycle commands below; record the results here.
+- [ ] F's census line to `["active", 3_225, 1_498_574_492]` and G's to `["active", 2, 3_547_344]`,
+  with G's identity in the private-manifest list; the focused catalogue test and Rule 7; F's owner
+  manifest, the receipt copies, verification records and catalogue committed as one unit, with the
+  locators in the program plan, PROGRESS, the 2016 copies' research record and lead 1's results
+  page.
+- [ ] F and G, exact `npm.cmd test` at that commit on a clean tree; its receipt committed beside
+  A to E's.
 
 ## Exact bounded lifecycle commands
 
@@ -402,14 +549,36 @@ npm.cmd run assets:restore -- --collection hil-central-filling@2026-11-11 --to o
 npm.cmd run assets:verify-restored -- --collection hil-central-filling@2026-11-11 --from out/restores/hil-central-filling-2026-11-11-cli
 ```
 
-The catalogue's declared restore uses `out/restores/<asset-id>-2026-12-01`, the destination the
+```powershell
+node docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06-preserve.mjs check
+node docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06-preserve.mjs prepare
+node docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06-preserve.mjs publish
+node docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06-preserve.mjs restore
+node docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06-preserve.mjs register
+npm.cmd run assets:verify -- --collection phase10-closeout-runs@2026-12-06 --full
+npm.cmd run assets:restore -- --collection phase10-closeout-runs@2026-12-06 --to out/restores/phase10-closeout-runs-2026-12-06-cli
+npm.cmd run assets:verify-restored -- --collection phase10-closeout-runs@2026-12-06 --from out/restores/phase10-closeout-runs-2026-12-06-cli
+```
+
+```powershell
+node docs/nas-assets/manifests/phase10-levitation-sources/2026-12-06-preserve.mjs check
+node docs/nas-assets/manifests/phase10-levitation-sources/2026-12-06-preserve.mjs prepare
+node docs/nas-assets/manifests/phase10-levitation-sources/2026-12-06-preserve.mjs publish
+node docs/nas-assets/manifests/phase10-levitation-sources/2026-12-06-preserve.mjs restore
+node docs/nas-assets/manifests/phase10-levitation-sources/2026-12-06-preserve.mjs register
+npm.cmd run assets:verify -- --collection phase10-levitation-sources@2026-12-06 --full
+npm.cmd run assets:restore -- --collection phase10-levitation-sources@2026-12-06 --to out/restores/phase10-levitation-sources-2026-12-06-cli
+npm.cmd run assets:verify-restored -- --collection phase10-levitation-sources@2026-12-06 --from out/restores/phase10-levitation-sources-2026-12-06-cli
+```
+
+The catalogue's declared restore uses `out/restores/<asset-id>-<version>`, the destination the
 catalogue test pins for active entries. In this worktree that folder holds the transaction restore,
 so the CLI restore here uses `-cli`; a fresh checkout uses the declared commands. Later recovery
 into another absent folder below `out/restores/` uses the same two CLI commands.
 
 If a step fails after `publish`, the final collection and its receipt stay visible on the NAS: do
-not delete or retry; record the state and ask (decision 0051, section 3). C's `register` accepts an
-already-written private owner manifest only if its bytes are identical.
+not delete or retry; record the state and ask (decision 0051, section 3). C's and G's `register`
+accept an already-written private owner manifest only if its bytes are identical.
 
 ## Executed preservation record
 
@@ -663,11 +832,17 @@ to D. The tracked receipt copies are byte-identical to the NAS receipts (equal S
   equal file by file. The clean checkout at `3759550` was then removed with `git worktree remove`
   ([receipt](../../evidence/phase10-program-preservation-dec01/detached-retirement-2026-12-06.json)).
   The moved originals stay; pruning them is still a separate decision.
-- The task worktree's full closeout is a later step: the development runs, the known-answer outputs
-  (`out/phase10-known-answer*/`), lead 1's blocks A and B analyzer outputs
-  (`out/phase10-lead1-blocks-ab/`, item 9 of the program plan's WP7 lead 1 protocol),
-  `out/intake/`, `out/restores/` (exact copies of immutable collections), this plan's staging,
-  and anything else its inventory finds then.
+- The task worktree's closeout, inventoried on 2026-12-06 by F's `check` and
+  `git status --ignored`: F takes the development runs, the known-answer outputs, lead 1's
+  analyzer outputs (item 9 of the program plan's WP7 lead 1 protocol) and A to E's operation
+  records; G takes the two 2016 source copies in `research/`. Every other top-level `out/` entry
+  is held by A to E, pinned in evidence, declared scratch, a fresh restore of an active collection
+  or empty (section F); F's and G's own operation folders, which their lifecycles create, hold
+  copies of F and G and operational records that the tracked receipts, verification records and
+  executed records cover (section F). The other ignored research files are C's eight and the
+  monograph, which `research-private-freeze@2026-08-11` holds; `node_modules/` and `app/dist/` are
+  rebuildable. Removing the worktree would still delete the workstation originals, as for the
+  detached worktree: that is a separate decision (Rule 15), and moving them first keeps them.
 - E's originals stay where they are: the producer checkout, read only to this program, and the
   task worktree's `out/phase10-wp0-closeout/`. Closing or pruning the producer checkout is its
   owner's separate decision under Rules 15 and 16; publishing E removes the need to keep that
@@ -675,11 +850,22 @@ to D. The tracked receipt copies are byte-identical to the NAS receipts (equal S
 
 ## Out of scope
 
-Pruning local or NAS bytes; closing or removing any worktree; the development runs, known-answer
-outputs and restored inputs; serving; an independent off-site copy; any change to the committed
-tables, results pages, the program plan or PROGRESS (other lanes own them).
+Pruning local or NAS bytes; closing or removing any worktree; restored inputs; serving; an
+independent off-site copy; any change to the committed tables; changes to results pages, the
+program plan, PROGRESS or research records beyond the locators and bindings the steps name (their
+owners make those).
 
 ## Tried and rejected
+
+- G as a new version of `phase10-program-sources`, as the program plan's 2026-12-06 entries said:
+  a version is an immutable snapshot of the whole collection, so it would have republished C's
+  eight files beside the two new ones (or presented two files as the whole collection). G is a new
+  asset, as D is beside B.
+- In F's exclusion guard (draft), passing the restore or staging folder of any non-active catalogue
+  collection without comparing counts: the review showed it would admit folders named for 15 legacy
+  provisional or unavailable entries unchecked. The guard now requires an active collection for a
+  restore and equal counts everywhere; F's and G's own folders pass only with their entries'
+  counts.
 
 - Publishing straight from the source folders: `publishCollectionFixture` inventories its whole
   source root, which for A includes `inputs/` and for B spans two worktrees. `prepare` stages the

@@ -4623,6 +4623,170 @@
       },
       "supersedes": [],
       "unresolved": []
+    },
+    {
+      "assetId": "phase10-closeout-runs",
+      "version": "2026-12-06",
+      "state": "provisional",
+      "ownerWorkstream": "phase10-two-month-program-nov30",
+      "locator": "collections/phase10-closeout-runs/2026-12-06/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "external-evidence",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "project-owned",
+        "redistribution": "allowed"
+      },
+      "privacy": "public",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "permanent",
+        "garbageCollection": {
+          "policy": "never",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": {
+        "charterRefs": [
+          "project charter.md"
+        ],
+        "decisionRefs": [
+          "docs/decisions/0061-nas-backup-before-worktree-closeout.md"
+        ],
+        "planRefs": [
+          "docs/plans/phase10-program-preservation-dec01.md",
+          "docs/plans/phase10-two-month-program-nov30.md"
+        ],
+        "claimRefs": [
+          "evidence/phase10-axisymmetric-v1/README.md",
+          "evidence/phase10-known-answer-v1/README.md",
+          "evidence/phase10-known-answer-balance-v1/README.md",
+          "evidence/phase10-lead1-blocks-ab-v1/README.md",
+          "evidence/phase10-lead1-blocks-ab-v1/table.json"
+        ]
+      },
+      "provenance": {
+        "record": "docs/plans/phase10-program-preservation-dec01.md",
+        "producerCommit": null,
+        "command": "node docs/nas-assets/manifests/phase10-closeout-runs/2026-12-06-preserve.mjs prepare"
+      },
+      "reproducibility": {
+        "kind": "none",
+        "record": "docs/plans/phase10-program-preservation-dec01.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection phase10-closeout-runs@2026-12-06 --to out/restores/phase10-closeout-runs-2026-12-06",
+        "verifyCommand": "npm run assets:verify-restored -- --collection phase10-closeout-runs@2026-12-06 --from out/restores/phase10-closeout-runs-2026-12-06",
+        "record": "docs/plans/phase10-program-preservation-dec01.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Pending stable-source inventory, publication and fresh restore.",
+          "The task worktree's remaining run outputs: the WP4 build lanes' development runs, the WP1 and WP1b known-answer outputs, lead 1's blocks A and B analyzer outputs and the operation records of hil-central-filling@2026-11-11, phase10-oracle-modes-runs@2026-12-01, phase10-axisymmetric-runs@2026-12-01, phase10-program-sources@2026-12-01 and phase10-stepped-surface-runs@2026-12-05."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "Publication and fresh-stage recovery pending; originals retained."
+      ]
+    },
+    {
+      "assetId": "phase10-levitation-sources",
+      "version": "2026-12-06",
+      "state": "provisional",
+      "ownerWorkstream": "phase10-two-month-program-nov30",
+      "locator": "collections/phase10-levitation-sources/2026-12-06/payload",
+      "historicalRepoPath": null,
+      "legacyAliases": [],
+      "storageClass": "private-source",
+      "aggregate": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ownerManifest": null,
+      "rights": {
+        "kind": "restricted-third-party",
+        "redistribution": "restricted"
+      },
+      "privacy": "private",
+      "serve": {
+        "policy": "deny",
+        "prefixes": []
+      },
+      "retention": {
+        "policy": "maker-approved-delete-only",
+        "garbageCollection": {
+          "policy": "plan-only",
+          "graceDays": null,
+          "approver": "maker"
+        }
+      },
+      "mutability": "immutable",
+      "externalEvidenceAuthority": null,
+      "provenance": {
+        "record": "docs/plans/phase10-program-preservation-dec01.md",
+        "producerCommit": null,
+        "command": "node docs/nas-assets/manifests/phase10-levitation-sources/2026-12-06-preserve.mjs prepare"
+      },
+      "reproducibility": {
+        "kind": "source-origin",
+        "record": "docs/plans/phase10-program-preservation-dec01.md"
+      },
+      "restore": {
+        "status": "documented",
+        "command": "npm run assets:restore -- --collection phase10-levitation-sources@2026-12-06 --to out/restores/phase10-levitation-sources-2026-12-06",
+        "verifyCommand": "npm run assets:verify-restored -- --collection phase10-levitation-sources@2026-12-06 --from out/restores/phase10-levitation-sources-2026-12-06",
+        "record": "docs/plans/phase10-program-preservation-dec01.md"
+      },
+      "verification": {
+        "status": "unavailable",
+        "at": null,
+        "host": null,
+        "receipt": null,
+        "limits": [
+          "Pending stable-source inventory, publication, private owner manifest and fresh restore.",
+          "The two copies of Harrison et al. 2016 the program read for its levitation-conditions correction."
+        ]
+      },
+      "storageDomains": [
+        "snowcrystal-nas"
+      ],
+      "backup": {
+        "status": "required-missing",
+        "independentDomains": [
+          "hil-workstation-c"
+        ],
+        "receipts": []
+      },
+      "supersedes": [],
+      "unresolved": [
+        "Publication, private owner manifest and fresh-stage recovery pending; originals retained."
+      ]
     }
   ],
   "overlays": [
