@@ -4937,8 +4937,8 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   - *The finding.* Its Table 1 prints two supersaturations per experiment, analytical and modeled.
     Its analysis used the modeled ones from -30.9 to -33.8 C (2.5% to 14.5%) and 28.6% at
     -35.7 C. Table 1(b) of the 2020 paper reprints the analytical column at all eight
-    temperatures: 16% to 67% above the 2016 analysis values below -35.7 C, equal at -35.7 C. The
-    archive is a third set, which for families 712 and 716 matches neither 2016 column.
+    temperatures: 16% to 67% above the 2016 analysis values from -30.9 to -33.8 C, equal at -35.7 C.
+    The archive is a third set, which for families 712 and 716 matches neither 2016 column.
   - *The correction.* The
     [levitation-conditions correction](../../research/phase10-levitation-conditions-correction.md)
     owns it, as `research/phase9-sato-source-correction.md` did for its source:
@@ -5367,6 +5367,12 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
     research staging that C, G and `research-private-freeze@2026-08-11` hold. They stay, and so does
     the worktree, whose removal would delete the originals (a separate Rule 15 decision). `main` is
     then fast-forwarded to the commit that carries this entry and pushed: no merge commit and no PR.
+- **2026-12-08, a wording fix found while summarizing for the maker (the agent's).** A read-only
+  pass over the records (Claude Opus 5.5 subagents with fresh context, then one checker) found
+  that this plan's 2026-12-06 levitation entry and PROGRESS put the 2020 table's 16% to 67% gap
+  "below -35.7 C". Finding 2 of the correction record puts it at the seven warmer temperatures,
+  from -30.9 to -33.8 C, with the two sets equal at -35.7 C. Both sentences now say so; no
+  number, reading or lead changes.
 
 ## Open questions
 
