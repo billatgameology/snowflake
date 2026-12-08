@@ -67,6 +67,7 @@ const CONTRADICTORY_STATE_PATTERNS = [
   /Phase 9 (?:may|can|will) (?:use|run on)\b.*\bWindows Phase 6\b/iu,
   /Phase 9 (?:may|can|will) score\b.*\bbefore S0B\b/iu,
   /Phase 6 (?:is|remains) (?:active|incomplete|pending)\b/iu,
+  /Phase 10 (?:is|remains|stays) (?:active|open|ongoing)\b/iu,
   /ladder is executing\b/iu,
   /pending ladder verdict\b/iu,
 ];
@@ -105,7 +106,7 @@ function currentIndexErrors(text: string): string[] {
     "Phase 6 is COMPLETE (2026-08-20)",
     "Phase 8 is COMPLETE (Phase 8A 2026-08-10; Phase 8B 2026-08-12)",
     "Phase 9 is COMPLETE (development-only, 2026-08-13)",
-    "Phase 10 is ACTIVE (continuing exploration, 2026-10-10)",
+    "Phase 10 is COMPLETE (three development leads accepted at G6, 2026-12-08)",
     "Phase 7 remains unstarted and independently eligible",
     "No C1–C5 row, habit row, validation claim or downstream authorization was earned.",
     "Do not resume retired S6 execution or reuse refused attempts.",
@@ -122,7 +123,8 @@ function currentIndexErrors(text: string): string[] {
     if (countExactLine(text, heading) !== 1) errors.push(`expected exactly one ${heading}`);
   }
   for (const [phase, prefix] of [[7, PHASE7_GATE_PREFIX], [8, PHASE8_GATE_PREFIX],
-    [9, PHASE9_GATE_PREFIX], [10, "| 10 | **Active exploration; August verification package complete-negative** |"]] as const) {
+    [9, PHASE9_GATE_PREFIX],
+    [10, "| 10 | **Complete 2026-12-08 (G6: leads 2 to 4 accepted); August verification package complete-negative** |"]] as const) {
     const rows = lines.filter((line) => line.startsWith(`| ${phase} |`));
     if (rows.length !== 1 || !rows[0]?.startsWith(prefix)) errors.push(`ambiguous Phase ${phase} gate row`);
   }
@@ -317,6 +319,7 @@ describe("compact progress index and byte-exact historical record", () => {
     expect(currentIndexErrors(text)).toEqual([]);
     for (const phrase of [
       "Phase 6 is COMPLETE (2026-08-20)",
+      "Phase 10 is COMPLETE (three development leads accepted at G6, 2026-12-08)",
       "Phase 7 remains unstarted and independently eligible",
       "Do not resume retired S6 execution or reuse refused attempts.",
       "(progress-history-through-2026-10-07.md)",
@@ -328,6 +331,8 @@ describe("compact progress index and byte-exact historical record", () => {
     }
     expect(currentIndexErrors(`${text}\nPhase 9 may grant quantitative validation.\n`))
       .toContain("contradictory current-state claim: Phase 9 may grant quantitative validation.");
+    expect(currentIndexErrors(`${text}\nPhase 10 remains open under ADR 0062.\n`))
+      .toContain("contradictory current-state claim: Phase 10 remains open under ADR 0062.");
     const updatedLine = /^- \*\*Last updated:\*\*[^\r\n]*/mu;
     expect(currentIndexErrors(text.replace(updatedLine, "- **Last updated:** 2026-11-01"))).toEqual([]);
     expect(currentIndexErrors(text.replace(updatedLine, "- **Last updated:** 2026-02-30")))

@@ -1,6 +1,7 @@
 # Phase 10 portfolio review for G6
 
-**Status.** Drafted 2026-12-05 by Claude Opus 5.5, the program session's agent, early, for the
+**Status.** Decided at G6 on 2026-12-08, early (the note before The criterion). Drafted 2026-12-05
+by Claude Opus 5.5, the program session's agent, early, for the
 maker's decision at G6 on 2027-01-29; amended if a later result or a maker decision changes a lead
 before then. What G6 decides ([gates table](../plans/phase10-two-month-program-nov30.md), line 66):
 "The maker decides which leads count and whether Phase 10 closes." Claim boundary: development
@@ -63,6 +64,12 @@ the pending WP0 entry changed; no other lead did, and the recommendation stands.
 copied that day from the [blocks A and B results page](../../evidence/phase10-lead1-blocks-ab-v1/README.md)
 and its `table.json`, which one non-author recomputation matched in all 1,124 values it compared.
 The amendment itself had the author's pass only.
+
+**Decided at G6 on 2026-12-08, early.** Asked "Decide G6 now instead of on 2027-01-29?", the maker
+answered "Count 2–4 and close", taking the recommendation below as written: leads 2 to 4 count as
+promising, each with its recorded unresolved checks, and Phase 10 closes (program plan, gates table
+and Plan changes). This note, the Status's first sentence and the G6 sentence of the "Waiting for
+the maker" entry are the only changes; no lead, reading or number changed.
 
 ## The criterion
 
@@ -590,9 +597,9 @@ Each lead's unresolved checks are listed under it; these are the other negatives
   overruled, and the detached worktree was retired that day without a prune, its output moved
   rather than deleted (program plan, Plan changes). The 2016 levitation paper (lines
   4251-4260) no longer waits: the agent read it on 2026-12-06 from the Internet Archive's copy of
-  the publisher's PDF, and lead 8 carries the correction it supports. Still the maker's: G6 itself,
-  and whether either outside draft is sent, and by whom (lines 4178-4180); the agent sends nothing
-  outside the project.
+  the publisher's PDF, and lead 8 carries the correction it supports. G6 was decided on
+  2026-12-08 (the "Decided at G6" note at the top). Still the maker's: whether either outside draft is sent,
+  and by whom (lines 4178-4180); the agent sends nothing outside the project.
 - **The two outside drafts** (WP7, lines 2898-2902). The Eq. 3.35 note is drafted at
   [eq-3-35-erratum-note.md](../drafts/eq-3-35-erratum-note.md); nothing is sent. The levitation
   note, which waited for the source correction, is drafted at

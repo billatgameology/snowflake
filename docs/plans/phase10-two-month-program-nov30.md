@@ -1,13 +1,13 @@
 # Plan — Phase 10 two-month program: measure the instrument, then reach measurements
 
 - **Phase:** Phase 10 — Continuing exploration toward multiple promising leads (decision 0062), with the scope added by decision 0063
-- **Status:** in progress
+- **Status:** complete 2026-12-08: at G6, decided early, the maker counted leads 2 to 4 and closed Phase 10 (gates table; Plan changes)
 - **Started:** 2026-11-29 (session 1 began the evening before the dated schedule, which still counts from Monday 2026-11-30)
-- **Last touched:** 2026-12-06 by Claude Opus 5.5 (local session 1)
+- **Last touched:** 2026-12-08 by Claude Opus 5.5 (local session 1)
 
 Decision [0063](../decisions/0063-adopt-phase10-instrument-and-measurement-program.md) carries the
-charter amendment this plan depends on. The maker accepted it on 2026-11-29 and the charter is at
-v1.32, so every work package is open. The plan as the cloud planning session wrote it, before any
+charter amendment this plan depends on. The maker accepted it on 2026-11-29, which put the charter
+at v1.32 and opened every work package. The plan as the cloud planning session wrote it, before any
 of the changes listed under [Plan changes](#plan-changes), is commit `536f757`.
 
 ## Goal
@@ -64,7 +64,7 @@ silently.
 | G3 | 2026-12-18 | Wall-time ratio, sweep counts and field agreement of the accelerated oracle on three archived N64 rows; the ratio is the one decision 0065's test (ii) defines, total plain over total accelerated wall time | Field difference at most 1e-6 of the far-field value. The ratio opens nothing while G2 has not passed (test (ii)); with G2 passed, a ratio of 10 or more opens WP8. Under 3, stop optimizing. From 3 to 10, WP8 stays closed unless the maker opens it. **Reported 2026-12-01, early, from WP3's committed table:** on test (ii)'s three archived N64 rows plain over accelerated relaxation wall time is 6.464029465563995 (202.1 s over 31.3 s, 157 relaxations each) and plain over accelerated sweeps 17.09; accelerated and plain fields agree within 5.3e-10 of `sigmaInfinity` at every matched tick, and the plain runs reproduce the archived batches. The six timing runs shared the host, and contention, if it acted, lowers the ratio. The ratio lies from 3 to under 10 and G2 has not passed, so it opens nothing: WP8 stays closed unless the maker opens it. Test (iii) did not match on c00625, so K5 waits for the maker ([WP3 results](../../evidence/phase10-oracle-modes-v1/README.md), with its one non-author review, G3's). **K5 ran on 2026-12-06 after the maker's "Yes, run K5":** `k5-v7` meets its time-to-size check (e = +0.0317), and its matched v6 control stopped at the contact guard before reaching size ([K5 results](../../evidence/phase10-known-answer-growth-v1/README.md)). The maker accepted it as read the same day. |
 | G4 | 2026-12-24 | Axisymmetric solver: V1–V3 errors, V4 grid convergence, V5 cross-check | V1–V3 at their marks. V4 converged means the two finest grids differ by under 5%. Not converged: January narrows as WP4 states. **Reported 2026-12-01, early, from the four committed tables: V1–V3 are not all at their marks, V4 reads "not converged" and V5 is met.** V1 growing at 16 cells per radius reads +2.50% and +3.27% against 2%, while V2 and V3 are met and V1b is met at 32 cells ([V1–V3](../../evidence/phase10-axisymmetric-v1/README.md), [V1b](../../evidence/phase10-axisymmetric-v1b/README.md)). Hollow depth differs by 18.69% between 0.1 and 0.05 µm at 8 s, while `L`, `R0` and the control pass ([V4](../../evidence/phase10-axisymmetric-v4/README.md)). On marked case C v7 (-8 C) at 0.04375 µm, `solver-axi`'s `uniform-facet` arms grow 1.0242 and 1.0154 of the oracle's geometric mass growth ([V5](../../evidence/phase10-axisymmetric-v5/README.md)); V5 does not test the rule V4 found not to converge, "matched cross-check" is the agent's reading, and an overrule of the marked case could make V5 unmet (case A's basal arm reads 1.138). By the rule January narrows as WP4 states: WP5 and WP6 are dropped by name and January holds one question, which rule for stepped surfaces converges (Plan changes). K5, which was to report with G4, is decided at G3 (WP3 item 10 step 6). One non-author gate review found no blocker ([review](../../evidence/phase10-gate-g4/review.md)). |
 | G5 | 2027-01-15 | The stepped-surface question's candidate rules (re-targeted at G4 on 2026-12-01; it read each WP5 comparison before, Plan changes) | Each candidate rule the question's protocol registers is read "converged", "not converged" or "not read" by the converged test and thresholds that protocol registers, with its grid error, or dropped by name. Unfinished candidates are cut, not extended. A rule that converges is reported to G6 as a numerical finding, not a lead and not a physical identification. **Reported 2026-12-01, early, from January's committed table: both registered candidates read "not converged".** Between 0.1 and 0.05 µm at 8 s hollow depth differs by 16.13% under `all-top` and 35.84% under `slope`, with `L` at 5.72% and 10.44%; grid error at 8 s, `D`'s increments 0.4519, 0.4506 and 0.4341 µm under `all-top` and 0.1207, 0.4266 and 0.8035 µm under `slope`, measured, not extrapolated. The floor arm and the second window are dropped by name, untriggered. No registered rule converges: a numerical finding for G6 about these lattice rules in `solver-axi`, not a lead ([results](../../evidence/phase10-axisymmetric-jan/README.md), [review](../../evidence/phase10-axisymmetric-jan/review.md)). |
-| G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. **Ready to read since 2026-12-06:** the [portfolio review](../reviews/phase10-portfolio-review-g6.md), amended four times that day (for lead 2's saved-field read, the levitation-conditions correction, WP0's missed prediction and lead 1's blocks A and B), recommends counting leads 2 to 4 and closing; lead 1 narrows to "representation/seed", as registered before the read ([WP0 results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md)). Blocks A and B leave that unchanged: block A's prediction is missed and block B's is met ([results](../../evidence/phase10-lead1-blocks-ab-v1/README.md)). Lead 2's read reads "row- or stage-dependent" at entry states ([results](../../evidence/phase10-lead2-saved-field/README.md)). |
+| G6 | 2027-01-29 | The portfolio | The maker decides which leads count and whether Phase 10 closes. **Ready to read since 2026-12-06:** the [portfolio review](../reviews/phase10-portfolio-review-g6.md), amended four times that day (for lead 2's saved-field read, the levitation-conditions correction, WP0's missed prediction and lead 1's blocks A and B), recommends counting leads 2 to 4 and closing; lead 1 narrows to "representation/seed", as registered before the read ([WP0 results](../../evidence/phase10-wp0-fine-endpoints-v1/README.md)). Blocks A and B leave that unchanged: block A's prediction is missed and block B's is met ([results](../../evidence/phase10-lead1-blocks-ab-v1/README.md)). Lead 2's read reads "row- or stage-dependent" at entry states ([results](../../evidence/phase10-lead2-saved-field/README.md)). **Decided 2026-12-08, early, by the maker:** asked "Decide G6 now instead of on 2027-01-29?", the maker answered "Count 2–4 and close". Leads 2 to 4 (cold core/tip lag, facet competition, environment-history head start) count as promising model-development leads, each with the unresolved checks the review records under it, and Phase 10 closes under its charter criterion. Lead 1 stays narrowed, and leads 5 to 8 stay "not yet a lead" and are not counted. Every lead stays development evidence: no validation, held-out credit or physical identification. No Phase 11 opens, Phase 7 stays on hold, and what follows is the maker's charter decision (Plan changes). |
 
 ## Approach
 
@@ -5373,6 +5373,74 @@ Budget and limits). Commit `536f757` holds the plan before any of them.
   "below -35.7 C". Finding 2 of the correction record puts it at the seven warmer temperatures,
   from -30.9 to -33.8 C, with the two sets equal at -35.7 C. Both sentences now say so; no
   number, reading or lead changes.
+- **2026-12-08, G6 decided early (the maker's).** The maker asked for a summary and for what
+  waits on them ("give me summary of what you did, and what are the things you waiting on me?
+  explain more"). The agent's answer set out each lead, the recommendation and its alternatives,
+  and that the maker could judge leads 2 and 3 to be one effect. It ended "Do you want to decide
+  G6 now, counting leads 2 to 4 and closing Phase 10, or wait for January 29?", with the question
+  "Decide G6 now instead of on 2027-01-29?" and two answers, "Count 2–4 and close" and "Wait for
+  Jan 29". The maker answered "Count 2–4 and close". The standing direction's entry lists G6 among
+  the things "recorded rather than asked"; it was put as a question because the maker asked what
+  waits on them, and only the maker can decide it. The date was this plan's: the charter and
+  decision 0063 bound the program to 2026-11-30 to 2027-01-31 and give G6 no date, and no record
+  forbade an earlier decision.
+  - *What it decides.* The [portfolio review](../reviews/phase10-portfolio-review-g6.md)'s
+    recommendation, taken as written: leads 2 (cold core/tip lag), 3 (facet competition) and 4
+    (environment-history head start) count as promising model-development leads, each with the
+    unresolved checks the review records under it, and Phase 10 closes under its charter
+    criterion (charter, line 441). The answer counts three leads, as the recommendation does; read
+    as one effect, leads 2 and 3 would leave two, still more than one. The maker took the review's
+    readings as they stand, among them reason 3's that each next experiment is concrete, although
+    lead 2's is still to be defined and lead 4's needs a state-intervention contract first. Lead 1
+    stays narrowed to "representation/seed". Leads 5 to 8 stay "not yet a lead" and are not
+    counted; for lead 8 that is the review's reading by the criterion, although G1's rule named the
+    cold regime a lead (G1 row).
+  - *What it does not do.* Every lead stays development evidence in this model, with no physical
+    identification, validation or held-out credit. No Phase 11 opens, Phase 7 stays on maker hold,
+    and each lead's next discriminating experiment stays unregistered. What follows is the maker's
+    charter decision; until then nothing starts under this plan.
+  - *Where it is recorded.* The G6 row, this plan's Status and Open questions, the portfolio
+    review's status, the adaptive discovery plan's status, README's phase list and PROGRESS, whose
+    older lines that read as live (among them the warm plan "now authorized", a resume command and
+    an execution worktree "now active") now read as history. PROGRESS's index test pinned the
+    phrase "Phase 10 is ACTIVE" and the active gate-row prefix; it now pins the completed status.
+    Its contradictory-state patterns gain one for Phase 10 being active or open, as Phase 6 has
+    one: a stale "remains open" line could send a later session into work nobody authorized, and
+    the required phrase alone would not catch it.
+  - *No decision record.* The closure is the event the charter criterion names; it contradicts
+    and extends no clause, so Rule 5 does not apply. The charter defines intended behavior and
+    PROGRESS records state (PROGRESS, line 3): Phases 6 and 9 completed without a charter edit,
+    and the August package's closure took decision 0054 only because it needed an exception to its
+    Done when. The charter's Phase 10 text keeps its 2026-10-10 and 2026-11-30 wording, an active
+    phase that continues its waves and a program to 2027-01-31 (lines 433 to 439). PROGRESS's
+    Phase 10 entry names that disagreement, and the text changes with the maker's next charter
+    decision.
+  - *Check.* Before the commit, one read-only check (two Claude Opus 5.5 subagents with fresh
+    context and the author's brief, one on sources and one on stale state, then one refuter;
+    workflow `wf_3012a82c-25a`) found one blocker: PROGRESS's new Next step listed only F's and
+    G's originals as what the worktree holds and dropped the line that keeps it registered. The
+    refuter confirmed it and every should-fix finding: "leads 5 to 8 are not leads" had lost
+    "yet"; the backup census gave the wrong denominator and the integration sentence was written
+    before the integration; the standing direction, the levitation correction and the push
+    authority had dropped out of PROGRESS; PROGRESS did not name the charter's active-phase
+    wording; and the adaptive plan's Status, PROGRESS's central-filling sentence and README's phase
+    line were stale. All are fixed. Of the nits, the fuller question, the reading of the next
+    experiments, the Next step's scope, four stale PROGRESS lines and the portfolio review's
+    opening Status are applied;
+    the HIL plans' "active Phase 10" headers and the run-history page stay as dated history. A
+    confirmation pass (one Claude Opus 5.5 agent with fresh context, workflow `wf_ab8f3005-0b8`)
+    found 19 of the 21 findings fixed and two partly fixed, both because the Next step's "while no
+    work is authorized" was unscoped; it now reads "no phase work". Its two new nits are applied:
+    the staging and restores are part of the workstation domain, not all of it, and the move
+    includes correcting the four catalogue entries whose limits place the originals in this
+    worktree (C, E, F and G of the preservation plan). Neither pass opened anything under `out/`,
+    the Codex worktrees or the NAS, and neither ran a suite.
+  - *This plan.* Every gate has its tracked artifact or dated record, and the portfolio review was
+    in front of the maker, who decided on 2026-12-08 rather than the 2027-01-29 the Done when
+    names: the gate moved on the maker's answer, not silently. The plan is complete. The outside
+    drafts stay the maker's (Open questions), and so does any Rule 15 prune. This worktree's whole
+    ignored output, not only F's and G's originals, is to be moved to the primary checkout before
+    the worktree is removed (PROGRESS, Next step).
 
 ## Open questions
 
@@ -5548,7 +5616,8 @@ For the maker:
   to 4; WP0's fine endpoints then missed block C's prediction, and lead 1 narrows to
   "representation/seed" as registered; blocks A and B, read the same day, leave that
   unchanged. Counting lead 1 narrowed is one of the review's alternatives. It stays yours under the standing direction (Plan changes); nothing in this plan
-  decides it.
+  decides it. **Answered 2026-12-08 with "Count 2–4 and close":** leads 2 to 4 count, each with
+  its recorded unresolved checks, and Phase 10 closes (gates table, Plan changes).
 
 For the next session:
 

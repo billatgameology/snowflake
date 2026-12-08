@@ -243,8 +243,10 @@ a preserved result. Ignored paths grant no blanket deletion authority; follow AG
 - Phase 7: not started, but independently eligible under decision 0046; its own committed plan
   and isolated worktree are required before work begins.
 - Phase 8: complete (Phase 8A 2026-08-10; Phase 8B 2026-08-12). Phase 9: complete
-  (development-only, 2026-08-13). Phase 10: complete-negative (2026-08-25), retaining B refusal,
-  C0 criterion NO-PASS, C0V incomplete/non-PASS and zero S6 execution credit.
+  (development-only, 2026-08-13). Phase 10: complete (2026-12-08): at G6 the maker accepted three
+  model-development leads, development evidence with no validation label. Its August verification
+  package is complete-negative (2026-08-25), retaining B refusal, C0 criterion NO-PASS, C0V
+  incomplete/non-PASS and zero S6 execution credit.
 
 For the live status, trust the compact `docs/PROGRESS.md` index over this summary. Its linked
 pre-compaction archive is historical, not current authority. For intended behavior, the authority
